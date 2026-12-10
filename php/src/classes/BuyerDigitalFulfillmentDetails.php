@@ -13,7 +13,7 @@ final class BuyerDigitalFulfillmentDetails extends Model {
      */
     public function getDeliveredAt(): ?string { return $this->get('delivered_at'); }
     public function hasDeliveredAt(): bool { return $this->has('delivered_at'); }
-    /** URL where the buyer can access the delivered digital goods. Omitted when the merchant hasn't set one. `null` when the buyer no longer has download access, for example after the covered lines are refunded.
+    /** HTTPS URL where the buyer can access the delivered digital goods. Omitted when the merchant hasn't set a valid link. `null` when the buyer no longer has download access, for example after the covered lines are refunded.
      * @return string|null
      */
     public function getDeliveryUrl(): string|null { return $this->get('delivery_url'); }

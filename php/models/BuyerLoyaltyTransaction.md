@@ -1,0 +1,23 @@
+[Model index](../MODELS.md) · [Runtime guide](../RUNTIME.md)
+
+## BuyerLoyaltyTransaction
+
+An immutable signed change to a loyalty account's points balance.
+
+Response model.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `created_at` | Required | string | When the resource was created. Format: `date-time`. |
+| `customer_id` | Required | string | The Flint ID of the customer. pattern: `^cus_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `description` | Required | string or null | Description shown to the buyer. Null when no description is recorded. maxLength: `255`. |
+| `earnings` | Required | Array of [LoyaltyTransactionEarning](../models/LoyaltyTransactionEarning.md#loyaltytransactionearning) or null | Points per earning rule for program earns and earn reversals. Null when no program earning rules contributed to the posting. |
+| `loyalty_account_id` | Required | string | The Flint ID of the account. pattern: `^lya_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `loyalty_program_id` | Required | string | The Flint ID of the program. pattern: `^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `loyalty_reward_id` | Required | string or null | The related reward ID for a redemption or redemption reversal. Null when the posting has no associated reward. The reward must belong to the account's program. pattern: `^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `loyalty_transaction_id` | Required | string | The Flint ID of the transaction. pattern: `^lyt_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `order_id` | Required | string or null | The related order ID. Null when the posting has no associated order. On an API posting this labels the transaction without affecting order earning. pattern: `^ord_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `origin` | Required | string | Whether Flint or an API caller posted this entry. Values: `"program"`, `"api"`. |
+| `points` | Required | integer | The signed change to the account's balance. Always nonzero. Format: `int64`. |
+| `transaction_type` | Required | string | Why points were added or removed. Values: `"earn"`, `"earn_reversal"`, `"redeem"`, `"redeem_reversal"`, `"adjustment"`, `"forfeiture"`. |
+

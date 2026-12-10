@@ -5,13 +5,14 @@ namespace Flint;
  * @property-read int $attempted_payment_count
  * @property-read int $checked_in_ticket_count
  * @property-read string $computed_at
+ * @property-read list<MoneyValue> $dispute_lost_totals
  * @property-read int $failed_payment_count
  * @property-read int $paid_order_count
  * @property-read list<MoneyValue> $paid_totals
  * @property-read list<MoneyValue> $refunded_totals
  * Presence-aware response; omitted optional fields return null. */
 final class PaymentLinkSalesSummary extends Model {
-    /** @param array{'attempted_payment_count': int, 'checked_in_ticket_count': int, 'computed_at': string, 'failed_payment_count': int, 'paid_order_count': int, 'paid_totals': list<mixed>, 'refunded_totals': list<mixed>, ...}|object $values */
+    /** @param array{'attempted_payment_count': int, 'checked_in_ticket_count': int, 'computed_at': string, 'dispute_lost_totals': list<mixed>, 'failed_payment_count': int, 'paid_order_count': int, 'paid_totals': list<mixed>, 'refunded_totals': list<mixed>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentLinkSalesSummary')); }
     /** All recorded card attempts from this link, including pending attempts and retries. Format: int64.
      * @return int
@@ -28,6 +29,11 @@ final class PaymentLinkSalesSummary extends Model {
      */
     public function getComputedAt(): string { return $this->get('computed_at'); }
     public function hasComputedAt(): bool { return $this->has('computed_at'); }
+    /** Principal lost to disputes in integer minor units on the same paid orders as paid_totals. One Money object per currency with paid orders, sorted by currency, including zero when there are no losses. Empty array when there are no paid orders. [] (Value): {@see MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return list<MoneyValue>
+     */
+    public function getDisputeLostTotals(): array { return $this->get('dispute_lost_totals'); }
+    public function hasDisputeLostTotals(): bool { return $this->has('dispute_lost_totals'); }
     /** Recorded failed card attempts from this link. A successful retry does not erase previous failures. Format: int64.
      * @return int
      */

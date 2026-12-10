@@ -1,15 +1,16 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { GiftCardNotification, GiftCardNotificationListResponse } from '../declarations/types-30.js';
 import type {
+    GiftCardNotification,
+    GiftCardNotificationListResponse,
     GiftCardNotificationResponse,
     GiftCardNotificationsCancelParams,
     GiftCardNotificationsCreateParams,
     GiftCardNotificationsGetParams,
     GiftCardNotificationsListParams
 } from '../declarations/types-31.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -26,35 +27,34 @@ export type {
 } from '../runtime.js';
 export type {
     GiftCardNotificationsCancelParams,
+    GiftCardNotification,
     GiftCardNotificationResponse,
     GiftCardNotificationsCreateParams,
     GiftCardNotificationsGetParams,
     GiftCardNotificationsListParams,
-    GiftCardNotificationRecipientInput
-} from '../declarations/types-31.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    GiftCardNotification,
     GiftCardNotificationListResponse,
     GiftCardNotificationDelivery,
     GiftCardNotificationDeliveryAttempt,
     GiftCardNotificationDeliveryEvent,
-    GiftCardNotificationRecipient
-} from '../declarations/types-30.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+    GiftCardNotificationRecipient,
+    GiftCardNotificationRecipientInput
+} from '../declarations/types-31.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CancelGiftCardNotificationRequestInput } from '../declarations/types-5.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { CreateGiftCardNotificationRequestInput } from '../declarations/types-10.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
+export type { CreateGiftCardNotificationRequestInput } from '../declarations/types-11.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCancelGiftCardNotificationRequest } from '../declarations/types-84.js';
-export { makeCreateGiftCardNotificationRequest } from '../declarations/types-86.js';
-export { makeGiftCardNotificationRecipient } from '../declarations/types-90.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeCancelGiftCardNotificationRequest } from '../declarations/types-87.js';
+export { makeCreateGiftCardNotificationRequest } from '../declarations/types-89.js';
+export { makeGiftCardNotificationRecipient } from '../declarations/types-94.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
 export interface GiftCardNotificationsResource {
     /**
  * Cancels a notification before sending starts or after confirmed failure. A sending or
@@ -76,7 +76,10 @@ export interface GiftCardNotificationsResource {
     /**
  * Creates a recipient email notification, immediately or up to 90 days from now. A resend creates
  * a new resource with resend_of_notification_id. An unconfirmed send must be resolved before
- * another send is requested. Sending does not change gift card value or order fulfillment.
+ * another send is requested. Sending does not change gift card value or order fulfillment. In live
+ * mode, a notification due now fails with 409 MERCHANT_NOT_READY until the merchant's account can
+ * accept payments. A scheduled notification that is still blocked when due is canceled with
+ * status_reason merchant_not_ready.
  *
  * `POST /v1/gift-card-notifications`
  * @see https://developers.withflintpay.com/docs/api/gift-cards#createGiftCardNotification

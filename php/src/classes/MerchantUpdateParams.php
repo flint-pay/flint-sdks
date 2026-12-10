@@ -33,7 +33,7 @@ final class MerchantUpdateParams extends Model {
      */
     public function getApiVersion(): string { return $this->get('api_version'); }
     public function hasApiVersion(): bool { return $this->has('api_version'); }
-    /** Business name buyers see. Limited to 120 characters (Unicode code points) before trimming surrounding whitespace. The trimmed name must not be empty. The name cannot be cleared. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. minLength: 1. maxLength: 120.
+    /** Business name buyers see. Limited to 120 characters (Unicode code points) before trimming surrounding whitespace. The trimmed name must not be empty. Use a single line without links, phone numbers, email addresses, an @ sign, or angle brackets. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. The name cannot be cleared. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. minLength: 1. maxLength: 120.
      * @return string
      * @throws SdkError When business_name is omitted; use hasBusinessName() or valueOrDefault().
      */
@@ -81,7 +81,7 @@ final class MerchantUpdateParams extends Model {
      */
     public function getPhone(): string|null { return $this->get('phone'); }
     public function hasPhone(): bool { return $this->has('phone'); }
-    /** One bare support email address with no display name or whitespace, a valid host, and at most 320 characters. Send null to clear it. Once the merchant can accept live payments, clearing is available only to merchants exempt from the support email requirement. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+    /** One bare support email address with no display name or whitespace, a valid host, and at most 320 characters. Use your own support address. withflintpay.com and its subdomains are reserved for Flint. Send null to clear it. Once the merchant can accept live payments, clearing is available only to merchants exempt from the support email requirement. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. minLength: 1.
      * @return string|null
      * @throws SdkError When support_email is omitted; use hasSupportEmail() or valueOrDefault().
      */

@@ -58,7 +58,7 @@ final class InvoiceScheduleEntryInput extends Model {
      */
     public function getPaidMoney(): mixed { return $this->get('paid_money'); }
     public function hasPaidMoney(): bool { return $this->has('paid_money'); }
-    /** The entry's payment status, computed when the invoice is read. It follows the entry's balance and due time, not the invoice's status. Value enum: "pending", "due", "partially_satisfied", "satisfied", "overdue", "refunded".
+    /** The entry's payment status, computed when the invoice is read. It follows the entry's balance and due time. Voiding the invoice cancels any entry with a remaining balance. Value enum: "pending", "due", "partially_satisfied", "satisfied", "overdue", "refunded", "voided".
      * @return string
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */

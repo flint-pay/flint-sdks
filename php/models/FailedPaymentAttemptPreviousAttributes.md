@@ -15,7 +15,7 @@ Response model.
 | `card_fingerprint` | Optional | string or null | Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw provider fingerprint. `card_fingerprint`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_fingerprint). |
 | `card_last4` | Optional | string or null | Last four card digits recorded before authorization. Not a unique card identity. `card_last4`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescard_last4). |
 | `created_at` | Optional | string or null | UTC time the attempt was created. `created_at`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescreated_at). |
-| `decline_code` | Optional | string or null | Stable decline code recorded for this attempt. `decline_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesdecline_code). |
+| `decline_code` | Optional | string or null | Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. `decline_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesdecline_code). |
 | `payment_attempt_id` | Optional | string or null | Identity of the failed attempt. `payment_attempt_id`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributespayment_attempt_id). |
 | `shop_id` | Optional | string or null | Shop that created the order, when present. `shop_id`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesshop_id). |
 
@@ -121,15 +121,15 @@ anyOf variant 2.
 
 ### FailedPaymentAttemptPreviousAttributes.decline_code variant 1
 
-anyOf variant 1: Stable decline code recorded for this attempt..
+anyOf variant 1: Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer..
 
-- Value shape: string. Stable decline code recorded for this attempt. 
+- Value shape: string. Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. 
 
 ### FailedPaymentAttemptPreviousAttributes.decline_code variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Stable decline code recorded for this attempt. 
+- Value shape: null. Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. 
 
 ### FailedPaymentAttemptPreviousAttributes.payment_attempt_id
 

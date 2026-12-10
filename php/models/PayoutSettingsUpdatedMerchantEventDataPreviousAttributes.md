@@ -22,7 +22,7 @@ Response model.
 | `statement_descriptor` | Optional | string or null | Text shown on your bank statement for payouts. Absent when none is set. `statement_descriptor`: [declared alternatives](../models/PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.md#payoutsettingsupdatedmerchanteventdatapreviousattributesstatement_descriptor). |
 | `status` | Optional | string or null | Whether payouts can run: enabled, disabled, blocked, or pending. When it isn't enabled, blocked_reasons says why and next_actions lists any steps Flint can suggest. Values: `"enabled"`, `"disabled"`, `"blocked"`, `"pending"`. `status`: [declared alternatives](../models/PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.md#payoutsettingsupdatedmerchanteventdatapreviousattributesstatus). |
 | `updated_at` | Optional | string or null | When the stored payout settings record was last updated, as an RFC 3339 UTC instant at second precision. Without a stored record, this is your processor's update time. `null` when there is no stored record and your processor supplied no update time. `updated_at`: [declared alternatives](../models/PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.md#payoutsettingsupdatedmerchanteventdatapreviousattributesupdated_at). |
-| `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion). |
+| `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version). |
 | `weekly_payout_days` | Optional | Array of string or null | Days of the week weekly payouts are sent. Accounts set up outside Flint can report saturday or sunday; when you change the schedule, Flint accepts monday through friday. Items values: `"monday"`, `"tuesday"`, `"wednesday"`, `"thursday"`, `"friday"`, `"saturday"`, `"sunday"`. `weekly_payout_days`: [declared alternatives](../models/PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.md#payoutsettingsupdatedmerchanteventdatapreviousattributesweekly_payout_days). |
 
 ### PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.blocked_reasons
@@ -227,7 +227,7 @@ anyOf variant 2.
 
 ### PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.version
 
-Declared alternatives: [PaymentSplitCanceledEvent.data fields 1.previous_attributes.version](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 
 ### PayoutSettingsUpdatedMerchantEventDataPreviousAttributes.weekly_payout_days
 

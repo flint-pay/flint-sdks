@@ -95,7 +95,7 @@ anyOf variant 2.
 
 Summary of the source invoice. Returned only with expand=invoice.
 
-Field definitions: [shared fields](CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice).
+Field definitions: [shared fields](CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1
 
@@ -112,51 +112,51 @@ anyOf variant 2.
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.collection_block_status
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.collection_block_status](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescollection_block_status).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.collection_block_status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1collection_block_status).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.created_at
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.invoice variant 1.created_at](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice-variant-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.created_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1created_at).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.customer_id
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.invoice variant 1.customer_id](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice-variant-1customer_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.customer_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1customer_id).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.due_date
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.invoice variant 1.due_date](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice-variant-1due_date).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.due_date](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1due_date).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.invoice_id
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.invoice variant 1.invoice_id](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice-variant-1invoice_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.invoice_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1invoice_id).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.invoice_number
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.invoice_number](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributesinvoice_number).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.invoice_number](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1invoice_number).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.is_overdue
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.is_overdue](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributesis_overdue).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.is_overdue](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1is_overdue).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.order_id
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.invoice variant 1.order_id](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice-variant-1order_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.order_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1order_id).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.refund_status
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.refund_status](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributesrefund_status).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.refund_status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1refund_status).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.status
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.status](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributesstatus).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1status).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.supported_actions
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.supported_actions](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributessupported_actions).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.supported_actions](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1supported_actions).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice variant 1.updated_at
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.invoice variant 1.updated_at](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesinvoice-variant-1updated_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.updated_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1updated_at).
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.invoice_id
 
@@ -359,9 +359,22 @@ anyOf variant 2.
 | `percent` | Optional | number or null | The original tax rate in percentage points, with up to four decimal places. Present on percentage rows. `percent`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1percent). |
 | `price_mode` | Optional | string or null | Whether the invoice price already included the tax. Values: `"additive"`, `"inclusive"`. `price_mode`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1price_mode). |
 | `tax_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The tax amount credited by this row in the invoice currency. |
-| `tax_type` | Optional | string or null | The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`. `tax_type`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1tax_type). |
-| `taxability_reason` | Optional | string or null | Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`. `taxability_reason`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1taxability_reason). |
+| `tax_type` | Optional | string or null | The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`, `"none"`. `tax_type`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1tax_type). |
+| `taxability_reason` | Optional | string or null | Why the source invoice charged tax at this rate or charged no tax. Values: [10 declared values](#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1-taxability_reason-values). `taxability_reason`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_breakdowns-variant-1-fields-1taxability_reason). |
 | `taxable_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The taxable amount credited by this row in the invoice currency. |
+
+#### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.tax_breakdowns variant 1.[] fields 1 taxability_reason values
+
+- `"standard_rated"`
+- `"not_taxable"`
+- `"customer_exempt"`
+- `"tax_disabled"`
+- `"location_required"`
+- `"calculation_incomplete"`
+- `"reverse_charge"`
+- `"not_collecting"`
+- `"not_supported"`
+- `"not_subject_to_tax"`
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.tax_breakdowns variant 1.[] fields 1 variant 1: `calculation_type` = `"percentage"`
 
@@ -457,7 +470,7 @@ anyOf variant 2.
 
 anyOf variant 1: The kind of tax credited by this row..
 
-- Value shape: string. The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`.
+- Value shape: string. The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`, `"none"`.
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.tax_breakdowns variant 1.[] fields 1.tax_type variant 2
 
@@ -471,7 +484,7 @@ anyOf variant 2.
 
 anyOf variant 1: Why the source invoice charged tax at this rate or charged no tax..
 
-- Value shape: string. Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`.
+- Value shape: string. Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`, `"not_collecting"`, `"not_supported"`, `"not_subject_to_tax"`.
 
 ### CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.tax_breakdowns variant 1.[] fields 1.taxability_reason variant 2
 

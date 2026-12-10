@@ -67,7 +67,7 @@ Declared alternatives: [PaymentReviewClosedMerchantEventDataPreviousAttributes.c
 
 ### PaymentReviewClosedMerchantEvent.data fields 1.previous_attributes.customer
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.customer](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributescustomer).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.customer](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributescustomer).
 
 ### PaymentReviewClosedMerchantEvent.data fields 1.previous_attributes.customer_id
 
@@ -95,7 +95,7 @@ Declared alternatives: [PaymentReviewClosedMerchantEventDataPreviousAttributes.o
 
 ### PaymentReviewClosedMerchantEvent.data fields 1.previous_attributes.order
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.order](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesorder).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.order](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesorder).
 
 ### PaymentReviewClosedMerchantEvent.data fields 1.previous_attributes.order_id
 

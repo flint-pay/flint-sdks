@@ -84,11 +84,11 @@ Patch object: fields you send are applied, fields you omit are unchanged. Checko
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `contract_url` | Conditional | string | An `https://` URL of the contract the buyer agrees to, linked in checkout. minLength: `1`. |
-| `refund_policy_url` | Conditional | string | An `https://` URL of your refund policy, linked in checkout. minLength: `1`. |
+| `contract_url` | Conditional | string | An `https://` URL of the contract the buyer agrees to, linked in checkout. The URL must not include a username or password. minLength: `1`. |
+| `refund_policy_url` | Conditional | string | An `https://` URL of your refund policy, linked in checkout. The URL must not include a username or password. minLength: `1`. |
 | `require_terms_of_service` | Conditional | boolean | Whether the buyer must accept the terms of service before paying. |
-| `shipping_policy_url` | Conditional | string | An `https://` URL of your shipping policy, linked in checkout. minLength: `1`. |
-| `terms_of_service_url` | Conditional | string | An `https://` URL of your terms of service, linked in checkout. minLength: `1`. |
+| `shipping_policy_url` | Conditional | string | An `https://` URL of your shipping policy, linked in checkout. The URL must not include a username or password. minLength: `1`. |
+| `terms_of_service_url` | Conditional | string | An `https://` URL of your terms of service, linked in checkout. The URL must not include a username or password. minLength: `1`. |
 
 ### CreateShopRequest.legal variant 1
 
@@ -159,9 +159,9 @@ Patch object: fields you send are applied, fields you omit are unchanged. Checko
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `cancel_url` | Conditional | string | Where the buyer goes when they leave checkout without paying. The session stays open until it expires. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
-| `expired_url` | Conditional | string | Where Flint sends a buyer who opens the session after it expires. Without it, the buyer sees Flint's expired-checkout page. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
-| `success_url` | Conditional | string | Where the buyer goes after paying. Flint adds checkout_session_id and order_id query parameters, replacing any with those names. The redirect doesn't prove payment: confirm with the order.paid webhook or by reading the session. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
+| `cancel_url` | Conditional | string | Where the buyer goes when they leave checkout without paying. The session stays open until it expires. Absolute HTTPS URL without a username or password. Test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
+| `expired_url` | Conditional | string | Where Flint sends a buyer who opens the session after it expires. Without it, the buyer sees Flint's expired-checkout page. Absolute HTTPS URL without a username or password. Test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
+| `success_url` | Conditional | string | Where the buyer goes after paying. Flint adds checkout_session_id and order_id query parameters, replacing any with those names. The redirect doesn't prove payment: confirm with the order.paid webhook or by reading the session. Absolute HTTPS URL without a username or password. Test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
 
 ### CreateShopRequest.redirects variant 1
 

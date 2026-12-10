@@ -8,9 +8,9 @@ import type {
     CustomerDeletionRequestsGetParams,
     CustomerDeletionRequestsListParams,
     CustomerDeletionRequestsResolveParams
-} from '../declarations/types-17.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-18.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -33,20 +33,21 @@ export type {
     CustomerDeletionRequestsListParams,
     CustomerDeletionRequestListResponse,
     CustomerDeletionRequestsResolveParams
-} from '../declarations/types-17.js';
-export type { RequestOptions, ResourceReference, ResolveCustomerDeletionRequestInput } from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-18.js';
+export type { RequestOptions, ResourceReference, ResolveCustomerDeletionRequestInput } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateCustomerDeletionRequestInput, CreateCustomerDeletionRequest } from '../declarations/types-9.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ErrorResourceReference } from '../declarations/types-27.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export { makeCreateCustomerDeletionRequest } from '../declarations/types-85.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeResolveCustomerDeletionRequest } from '../declarations/types-95.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ErrorResourceReference } from '../declarations/types-28.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
+export { makeCreateCustomerDeletionRequest } from '../declarations/types-88.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeResolveCustomerDeletionRequest } from '../declarations/types-99.js';
 export interface CustomerDeletionRequestsResource {
     /**
  * Creates a deletion request for merchant review, or returns the customer's open request
@@ -97,9 +98,9 @@ export interface CustomerDeletionRequestsResource {
     listItems(params?: CustomerDeletionRequestsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<CustomerDeletionRequest>;
     /**
  * Approves or rejects a pending deletion request. Approval returns processing while account data
- * and buyer credentials are deleted asynchronously. A failed deletion can be approved again but
- * cannot be rejected. Approval is blocked while the customer has non-canceled subscriptions or
- * usable saved payment methods.
+ * and buyer credentials are deleted asynchronously. Approve a failed request again to retry with
+ * its original cascade options. Flint rechecks current blockers on every approval. Rejecting a
+ * pending merchant-started request withdraws it without emailing the buyer.
  *
  * `POST /v1/customer-deletion-requests/{customer_deletion_request_id}/resolve`
  * @param customer_deletion_request_id Flint customer deletion request ID. Must be a valid ID with

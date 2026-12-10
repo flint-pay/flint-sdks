@@ -13,6 +13,6 @@ Request input.
 | `description` | Optional | string | Buyer-visible description of the method. Omitted when it has none. |
 | `display_position` | Required | integer | Position in which this method displays among the others. Lower values display first. Format: `int32`. |
 | `name` | Required | string | Buyer-visible name of the method. |
-| `recommendation_priority` | Optional | integer | Marks this method as recommended. Within each choice group, the available method with the lowest value is recommended and listed first. Ties go to the lower display_position, then the method ID. Null never recommends the method. Format: `int32`. |
+| `recommendation_priority` | Optional | integer | Marks this method as recommended. Within each choice group, the available method with the lowest value is recommended and listed first. Ties go to the lower display_position, then the method ID. While a shipment or local delivery method that ranks higher still waits on the destination address, no method in the group is recommended. Null never recommends the method. Format: `int32`. |
 | `type` | Required | string | Delivery type of the method. Values: `"shipment"`, `"pickup"`, `"local_delivery"`. |
 

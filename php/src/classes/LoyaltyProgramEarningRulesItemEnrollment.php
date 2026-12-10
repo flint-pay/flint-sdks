@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+namespace Flint;
+/**
+ * @property-read string $loyalty_earning_rule_id
+ * @property-read string|null $name
+ * @property-read int $points
+ * @property-read LoyaltyEarningSchedule|null $schedule
+ * @property-read string $type
+ * Presence-aware response; omitted optional fields return null. */
+final class LoyaltyProgramEarningRulesItemEnrollment extends Model {
+    /** @param array{'loyalty_earning_rule_id': string, 'name': string|null, 'points': int, 'schedule': mixed, 'type': string, ...}|object $values */
+    public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('LoyaltyProgramEarningRulesItemEnrollment')); }
+    /** The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern: ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * @return string
+     */
+    public function getLoyaltyEarningRuleId(): string { return $this->get('loyalty_earning_rule_id'); }
+    public function hasLoyaltyEarningRuleId(): bool { return $this->has('loyalty_earning_rule_id'); }
+    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255.
+     * @return string|null
+     */
+    public function getName(): string|null { return $this->get('name'); }
+    public function hasName(): bool { return $this->has('name'); }
+    /** Number of points earned each time this rule awards points. Format: int64. minimum: 1. maximum: 1000000.
+     * @return int
+     */
+    public function getPoints(): int { return $this->get('points'); }
+    public function hasPoints(): bool { return $this->has('points'); }
+    /** When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@see LoyaltyEarningSchedule}. The time window in which an earning rule applies. anyOf[2] (Value): null.
+     * @return LoyaltyEarningSchedule|null
+     */
+    public function getSchedule(): LoyaltyEarningSchedule|null { return $this->get('schedule'); }
+    public function hasSchedule(): bool { return $this->has('schedule'); }
+    /** Selects how the rule earns points. Value enum: "enrollment".
+     * @return string
+     */
+    public function getType(): string { return $this->get('type'); }
+    public function hasType(): bool { return $this->has('type'); }
+}

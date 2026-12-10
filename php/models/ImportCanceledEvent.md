@@ -159,6 +159,20 @@ anyOf variant 2.
 
 - Value shape: null. The type of records this import creates. 
 
+### ImportCanceledEvent.data fields 1.previous_attributes.kept_count
+
+### ImportCanceledEvent.data fields 1.previous_attributes.kept_count variant 1
+
+anyOf variant 1: The number of records kept in the current or most recent removal run. Zero until removal runs..
+
+- Value shape: integer. The number of records kept in the current or most recent removal run. Zero until removal runs. The number of records kept in the current or most recent removal run. Zero until removal runs. Format: `int32`. 
+
+### ImportCanceledEvent.data fields 1.previous_attributes.kept_count variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The number of records kept in the current or most recent removal run. Zero until removal runs. 
+
 ### ImportCanceledEvent.data fields 1.previous_attributes.name
 
 ### ImportCanceledEvent.data fields 1.previous_attributes.name variant 1
@@ -201,19 +215,47 @@ anyOf variant 2.
 
 - Value shape: null. Why this import is waiting. Present only while pending. 
 
+### ImportCanceledEvent.data fields 1.previous_attributes.removal_status
+
+### ImportCanceledEvent.data fields 1.previous_attributes.removal_status variant 1
+
+anyOf variant 1: The state of record removal. Null when removal has not been requested..
+
+- Value shape: string. The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`.
+
+### ImportCanceledEvent.data fields 1.previous_attributes.removal_status variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The state of record removal. Null when removal has not been requested. 
+
+### ImportCanceledEvent.data fields 1.previous_attributes.removed_count
+
+### ImportCanceledEvent.data fields 1.previous_attributes.removed_count variant 1
+
+anyOf variant 1: The number of records removed across removal runs. Zero until removal runs..
+
+- Value shape: integer. The number of records removed across removal runs. Zero until removal runs. The number of records removed across removal runs. Zero until removal runs. Format: `int32`. 
+
+### ImportCanceledEvent.data fields 1.previous_attributes.removed_count variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The number of records removed across removal runs. Zero until removal runs. 
+
 ### ImportCanceledEvent.data fields 1.previous_attributes.send_webhook_events
 
 ### ImportCanceledEvent.data fields 1.previous_attributes.send_webhook_events variant 1
 
-anyOf variant 1: Whether to send ordinary events for records created by this import..
+anyOf variant 1: Whether Flint sends ordinary events for records created or removed by this import..
 
-- Value shape: boolean. Whether to send ordinary events for records created by this import. 
+- Value shape: boolean. Whether Flint sends ordinary events for records created or removed by this import. 
 
 ### ImportCanceledEvent.data fields 1.previous_attributes.send_webhook_events variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Whether to send ordinary events for records created by this import. 
+- Value shape: null. Whether Flint sends ordinary events for records created or removed by this import. 
 
 ### ImportCanceledEvent.data fields 1.previous_attributes.started_at
 
@@ -239,7 +281,7 @@ anyOf variant 2.
 
 anyOf variant 1: Actions the current import can take..
 
-- Value shape: Array of string. Actions the current import can take. Items values: `"cancel"`, `"start"`.
+- Value shape: Array of string. Actions the current import can take. Items values: `"cancel"`, `"remove_records"`, `"start"`.
 
 ### ImportCanceledEvent.data fields 1.previous_attributes.supported_actions variant 2
 

@@ -8,7 +8,7 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `capabilities` | Optional | Array of [PartnerAppPlatformCapabilityPreviousAttributes](../models/PartnerAppPlatformCapabilityPreviousAttributes.md#partnerappplatformcapabilitypreviousattributes) or null | One entry per platform capability, in the same order for every app. `capabilities`: [declared alternatives](../models/PartnerAppPlatformPreviousAttributes.md#partnerappplatformpreviousattributescapabilities). |
+| `capabilities` | Optional | Array of [PartnerAppPlatformCapabilityPreviousAttributes](../models/PartnerAppPlatformCapabilityPreviousAttributes.md#partnerappplatformcapabilitypreviousattributes) or null | One entry per platform capability in the published order. payment_splits appears only when the app declares it. `capabilities`: [declared alternatives](../models/PartnerAppPlatformPreviousAttributes.md#partnerappplatformpreviousattributescapabilities). |
 | `current_terms` | Optional | [PartnerAppPlatformCurrentTermsPreviousAttributes](../models/PartnerAppPlatformCurrentTermsPreviousAttributes.md#partnerappplatformcurrenttermspreviousattributes) or null | The platform terms version Flint accepts now. Send its platform_terms_version to accept-platform-terms. The app has accepted it when terms_acceptance.platform_terms_version is the same. `current_terms`: [declared alternatives](../models/PartnerAppPlatformPreviousAttributes.md#partnerappplatformpreviousattributescurrent_terms). |
 | `limits` | Optional | [PartnerAppPlatformLimitsPreviousAttributes](../models/PartnerAppPlatformLimitsPreviousAttributes.md#partnerappplatformlimitspreviousattributes) or null | The platform's live merchant and monthly volume limits, present once Flint has approved or limited the app. Limits are soft: crossing one never refuses or interrupts a payment or an onboarding step. Flint staff are alerted and may limit or pause the app. |
 | `requirements` | Optional | Array of string or null | What's outstanding before Flint can review the app, `[]` when nothing is. Flint moves the app to pending_review when the last one is met. Items values: `"owner_merchant_onboarding"`, `"platform_profile"`, `"platform_terms"`. `requirements`: [declared alternatives](../models/PartnerAppPlatformPreviousAttributes.md#partnerappplatformpreviousattributesrequirements). |
@@ -20,15 +20,15 @@ Response model.
 
 ### PartnerAppPlatformPreviousAttributes.capabilities variant 1
 
-anyOf variant 1: One entry per platform capability, in the same order for every app..
+anyOf variant 1: One entry per platform capability in the published order. payment_splits appears only when the app declares it..
 
-- Value shape: Array of [PartnerAppPlatformCapabilityPreviousAttributes](../models/PartnerAppPlatformCapabilityPreviousAttributes.md#partnerappplatformcapabilitypreviousattributes). One entry per platform capability, in the same order for every app. 
+- Value shape: Array of [PartnerAppPlatformCapabilityPreviousAttributes](../models/PartnerAppPlatformCapabilityPreviousAttributes.md#partnerappplatformcapabilitypreviousattributes). One entry per platform capability in the published order. payment_splits appears only when the app declares it. 
 
 ### PartnerAppPlatformPreviousAttributes.capabilities variant 2
 
 anyOf variant 2.
 
-- Value shape: null. One entry per platform capability, in the same order for every app. 
+- Value shape: null. One entry per platform capability in the published order. payment_splits appears only when the app declares it. 
 
 ### PartnerAppPlatformPreviousAttributes.current_terms
 

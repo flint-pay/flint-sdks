@@ -1,0 +1,1 @@
+{"shared":"PayoutSettingsAutomaticIntervalChange","phpRepresentation":{"kind":"record","fields":{"interval":{"kind":"value","type":"string"},"volume_threshold_money":{"kind":"entity","name":"MoneyValue"},"volume_window_days":{"kind":"value","type":"int"}}},"dependencies":["MoneyValue","PayoutSettingsAutomaticIntervalChange"]}

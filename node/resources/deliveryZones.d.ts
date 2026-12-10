@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliveryZone } from '../declarations/types-25.js';
 import type {
+    DeliveryZone,
     DeliveryZoneListResponse,
     DeliveryZoneResponse,
     DeliveryZonesCreateParams,
@@ -10,8 +10,8 @@ import type {
     DeliveryZonesListParams,
     DeliveryZonesUpdateParams
 } from '../declarations/types-26.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -28,58 +28,59 @@ export type {
 } from '../runtime.js';
 export type {
     DeliveryZonesCreateParams,
+    DeliveryZone,
     DeliveryZoneResponse,
     DeliveryZonesDeleteParams,
     DeliveryZonesGetParams,
     DeliveryZonesListParams,
     DeliveryZoneListResponse,
     DeliveryZonesUpdateParams,
-    DeliveryZoneConfigurationRequestInput
-} from '../declarations/types-26.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    DeliveryZone,
+    DeliveryZoneConfigurationRequestInput,
     DeliveryStateConditionRequestInput,
     DeliveryZoneConfiguration,
     DeliveryStateCondition
-} from '../declarations/types-25.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-26.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateDeliveryZoneRequestInput } from '../declarations/types-10.js';
-export type { DeliveryCountryConditionRequestInput, DeliveryDistanceRequestInput, DeliveryDistance } from '../declarations/types-19.js';
+export type { DeliveryCountryConditionRequestInput, DeliveryDistanceRequestInput, DeliveryDistance } from '../declarations/types-20.js';
 export type {
     DeliveryPostalCodeConditionRequestInput,
     DeliveryPostalCodeValueRequestInput,
     DeliveryPostalCodeCondition,
     DeliveryPostalCodeValue
-} from '../declarations/types-21.js';
+} from '../declarations/types-22.js';
 export type {
     DeliveryRadiusConditionRequestInput,
     DeliveryRadiusOriginInput,
     DeliveryRadiusCondition,
     DeliveryRadiusOrigin
-} from '../declarations/types-23.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+} from '../declarations/types-24.js';
+export type { MetadataRequestInput, MetadataMap, MoneyValue, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateDeliveryZoneRequestInput } from '../declarations/types-79.js';
-export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-20.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { UpdateDeliveryZoneRequestInput } from '../declarations/types-82.js';
+export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-21.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateDeliveryZoneRequest } from '../declarations/types-86.js';
+export { makeCreateDeliveryZoneRequest } from '../declarations/types-89.js';
 export {
     makeDeliveryCountryConditionRequest,
     makeDeliveryDistanceRequest,
     makeDeliveryPostalCodeConditionRequest,
-    makeDeliveryPostalCodeValueRequest,
+    makeDeliveryPostalCodeValueRequest
+} from '../declarations/types-92.js';
+export {
     makeDeliveryRadiusConditionRequest,
-    makeDeliveryRadiusOrigin
-} from '../declarations/types-89.js';
-export { makeDeliveryStateConditionRequest, makeDeliveryZoneConfigurationRequest } from '../declarations/types-90.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateDeliveryZoneRequest } from '../declarations/types-98.js';
+    makeDeliveryRadiusOrigin,
+    makeDeliveryStateConditionRequest,
+    makeDeliveryZoneConfigurationRequest
+} from '../declarations/types-93.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdateDeliveryZoneRequest } from '../declarations/types-101.js';
 export interface DeliveryZonesResource {
     /**
  * Delivery zones define versioned geographic eligibility. Creation publishes immutable revision 1.

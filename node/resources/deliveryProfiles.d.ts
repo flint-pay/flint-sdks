@@ -1,18 +1,22 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliveryProfile, DeliveryProfileAssignment, DeliveryProfileAssignmentResponse } from '../declarations/types-22.js';
 import type {
+    DeliveryProfile,
+    DeliveryProfileAssignment,
+    DeliveryProfileAssignmentResponse,
     DeliveryProfileListResponse,
     DeliveryProfileResponse,
     DeliveryProfilesAssignToUnconfiguredParams,
-    DeliveryProfilesCreateParams,
+    DeliveryProfilesCreateParams
+} from '../declarations/types-23.js';
+import type {
     DeliveryProfilesDeleteParams,
     DeliveryProfilesGetParams,
     DeliveryProfilesListParams,
     DeliveryProfilesUpdateParams
-} from '../declarations/types-23.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-24.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -29,46 +33,46 @@ export type {
 } from '../runtime.js';
 export type {
     DeliveryProfilesAssignToUnconfiguredParams,
+    DeliveryProfileAssignment,
+    DeliveryProfileAssignmentResponse,
     DeliveryProfilesCreateParams,
+    DeliveryProfile,
     DeliveryProfileResponse,
-    DeliveryProfilesDeleteParams,
-    DeliveryProfilesGetParams,
-    DeliveryProfilesListParams,
     DeliveryProfileListResponse,
-    DeliveryProfilesUpdateParams,
     DeliveryProfileUnconfiguredAssignment,
     DeliveryProfileConfigurationRequestInput,
     DeliveryProfileOriginPolicyRequestInput,
     DeliveryProfileOriginPolicyInputFixedLocationInput,
     DeliveryProfileOriginPolicyInputInventoryRoutingInput,
     DeliveryProfileOriginPolicyInputMethodOriginInput,
-    DeliveryProfileOriginPolicy,
-    DeliveryProfileDiagnostics
-} from '../declarations/types-23.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    DeliveryProfileAssignment,
-    DeliveryProfileAssignmentResponse,
-    DeliveryProfile,
     DeliveryProfileConfigurationInputNoneInput,
     DeliveryProfileConfigurationInputRequiredInput,
     DeliveryProfileConfigurationInputQuoteInput,
     DeliveryProfileConfigurationInputManualInput,
-    DeliveryProfileConfiguration
-} from '../declarations/types-22.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+    DeliveryProfileConfiguration,
+    DeliveryProfileOriginPolicy,
+    DeliveryProfileDiagnostics
+} from '../declarations/types-23.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type {
+    DeliveryProfilesDeleteParams,
+    DeliveryProfilesGetParams,
+    DeliveryProfilesListParams,
+    DeliveryProfilesUpdateParams
+} from '../declarations/types-24.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AssignToUnconfiguredDeliveryProfileRequestInput, AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { CreateDeliveryProfileRequestInput } from '../declarations/types-9.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { UpdateDeliveryProfileRequestInput } from '../declarations/types-79.js';
-export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-20.js';
-export { makeAssignToUnconfiguredDeliveryProfileRequest } from '../declarations/types-84.js';
-export { makeCreateDeliveryProfileRequest } from '../declarations/types-85.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue, MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
+export type { CreateDeliveryProfileRequestInput } from '../declarations/types-10.js';
+export type { UpdateDeliveryProfileRequestInput } from '../declarations/types-82.js';
+export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-21.js';
+export { makeAssignToUnconfiguredDeliveryProfileRequest } from '../declarations/types-87.js';
+export { makeCreateDeliveryProfileRequest } from '../declarations/types-89.js';
 export {
     makeDeliveryProfileConfigurationInputManual,
     makeDeliveryProfileConfigurationInputNone,
@@ -79,9 +83,9 @@ export {
     makeDeliveryProfileOriginPolicyInputInventoryRouting,
     makeDeliveryProfileOriginPolicyInputMethodOrigin,
     makeDeliveryProfileOriginPolicyRequest
-} from '../declarations/types-89.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateDeliveryProfileRequest } from '../declarations/types-97.js';
+} from '../declarations/types-93.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdateDeliveryProfileRequest } from '../declarations/types-101.js';
 export interface DeliveryProfilesResource {
     /**
  * Assigns this active delivery profile to physical product variants and bundle components that

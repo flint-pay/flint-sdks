@@ -27,6 +27,7 @@ Response model.
 | `origin` | Required | string | `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Values: `"flint"`, `"provider_dashboard"`, `"imported"`. |
 | `phone` | Required | string or null | Customer phone number. `null` when none is set. |
 | `price_list_id` | Required | string or null | ID of the customer's direct wholesale price list. `null` when none is set. An inactive list can be assigned but does not apply. Not returned to customer sessions. pattern: `^prl_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `purchases` | Optional | [CustomerPurchases](../models/CustomerPurchases.md#customerpurchases) | Paid order counts, most recent purchase, and settlement totals computed when read. Present when expand includes purchases. A customer’s paid order activity and settlement totals, computed when read. `purchases`: [field definitions](../models/CustomerResponse.md#customerresponsedatapurchases). |
 | `receivables` | Optional | [CustomerReceivables](../models/CustomerReceivables.md#customerreceivables) | What this customer owes you on invoices: the outstanding and overdue amounts, one balance per currency. Present only when `expand` includes `receivables`. A customer's receivable balances by currency and when they were observed. `receivables`: [field definitions](../models/CustomerResponse.md#customerresponsedatareceivables). |
 | `segment` | Required | string or null | Free-form label you assign, such as wholesale, so promotion and delivery rules can match groups of customers. It is not an ID; Flint does not check it against any resource. `null` when none is set. Not returned to customer sessions. |
 | `shipping_address` | Required | [Address](../models/Address.md#address) or null | The customer's default shipping address: a copy of the address of the saved address marked is_default_shipping. Read-only; change it through /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no saved address is the shipping default. |
@@ -44,6 +45,10 @@ Field definitions: [CustomerResponse.data.marketing_consent](../models/CustomerR
 ### Customer.metadata
 
 Field definitions: [OrderResponse.data.charges[].metadata](../models/OrderResponse.md#orderresponsedatachargesmetadata).
+
+### Customer.purchases fields 1
+
+Field definitions: [CustomerResponse.data.purchases](../models/CustomerResponse.md#customerresponsedatapurchases).
 
 ### Customer.receivables fields 1
 

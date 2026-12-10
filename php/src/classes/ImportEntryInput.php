@@ -9,14 +9,15 @@ namespace Flint;
  * @property-read string $outcome
  * @property-read int $position
  * @property-read string|\DateTimeInterface $processed_at
+ * @property-read array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'reason'?: string, 'status': string, ...}|object|null $removal
  * @property-read ImportEntryResourceInput|array<array-key, mixed>|\stdClass $resource
  * @property-read string|null $source_reference
  * @property-read string $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class ImportEntryInput extends Model {
-    /** @param array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string|\DateTimeInterface, 'resource'?: ImportEntryResourceInput|array<array-key, mixed>|\stdClass, 'source_reference': string|null, 'status': string, ...}|object $values */
+    /** @param array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string|\DateTimeInterface, 'removal': array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'reason'?: string, 'status': string, ...}|object|null, 'resource'?: ImportEntryResourceInput|array<array-key, mixed>|\stdClass, 'source_reference': string|null, 'status': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportEntryInput')); }
-    /** The error that prevented this entry from succeeding. The public error for one failed import entry.
+    /** The error that prevented this entry from succeeding. The error for a failed import entry or a record kept during removal.
      * @return ImportEntryErrorInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When error is omitted; use hasError() or valueOrDefault().
      */
@@ -58,6 +59,12 @@ final class ImportEntryInput extends Model {
      */
     public function getProcessedAt(): string|\DateTimeInterface { return $this->get('processed_at'); }
     public function hasProcessedAt(): bool { return $this->has('processed_at'); }
+    /** The record removal result. Null when Flint has yet to check the entry. anyOf[1] (Value): {@see ImportEntryRemovalInput}. The result of checking a record for removal. anyOf[2] (Value): null.
+     * @return array{'error'?: ImportEntryErrorInput|array<array-key, mixed>|\stdClass, 'reason'?: string, 'status': string, ...}|object|null
+     * @throws SdkError When removal is omitted; use hasRemoval() or valueOrDefault().
+     */
+    public function getRemoval(): mixed { return $this->get('removal'); }
+    public function hasRemoval(): bool { return $this->has('removal'); }
     /** The record this entry created or matched. Can also be present when a product was created but its opening stock failed. A reference to the record associated with an import entry.
      * @return ImportEntryResourceInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When resource is omitted; use hasResource() or valueOrDefault().

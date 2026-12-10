@@ -8,9 +8,9 @@ import type {
     PaymentMethodDomainsGetParams,
     PaymentMethodDomainsListParams,
     PaymentMethodDomainsUpdateParams
-} from '../declarations/types-55.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-58.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -34,20 +34,21 @@ export type {
     PaymentMethodDomainListResponse,
     PaymentMethodDomainsUpdateParams,
     PaymentMethodDomainPaymentOptionStatus
-} from '../declarations/types-55.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-58.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreatePaymentMethodDomainRequestInput, CreatePaymentMethodDomainRequest } from '../declarations/types-13.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdatePaymentMethodDomainRequestInput } from '../declarations/types-80.js';
-export { makeCreatePaymentMethodDomainRequest } from '../declarations/types-87.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdatePaymentMethodDomainRequest } from '../declarations/types-98.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
+export type { UpdatePaymentMethodDomainRequestInput } from '../declarations/types-83.js';
+export { makeCreatePaymentMethodDomainRequest } from '../declarations/types-90.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdatePaymentMethodDomainRequest } from '../declarations/types-102.js';
 export interface PaymentMethodDomainsResource {
     /**
  * Registers one exact domain or subdomain for Apple Pay and Google Pay in the selected Flint

@@ -54,7 +54,7 @@ The funding disposition recorded for this lost dispute. `null` when you have not
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `created_at` | Conditional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
+| `created_at` | Conditional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
 | `disposition` | Conditional | string or null | What the merchant decided about the card's value after the funding payment lost a dispute. Values: `"honor_value"`. `disposition`: [declared alternatives](../models/GiftCardFundingLossResolutionPreviousAttributes.md#giftcardfundinglossresolutionpreviousattributesdisposition). |
 | `gift_card_funding_disposition_id` | Conditional | string or null | ID of the funding disposition recorded for the lost dispute. `gift_card_funding_disposition_id`: [declared alternatives](../models/GiftCardFundingDisputePreviousAttributes.md#giftcardfundingdisputepreviousattributesresolution-variant-1gift_card_funding_disposition_id). |
 | `reason_message` | Conditional | string or null | The note you gave when you created the disposition. `reason_message`: [declared alternatives](../models/GiftCardFundingLossResolutionPreviousAttributes.md#giftcardfundinglossresolutionpreviousattributesreason_message). |
@@ -74,7 +74,7 @@ anyOf variant 2.
 
 ### GiftCardFundingDisputePreviousAttributes.resolution variant 1.created_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### GiftCardFundingDisputePreviousAttributes.resolution variant 1.disposition
 

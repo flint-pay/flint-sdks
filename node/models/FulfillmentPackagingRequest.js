@@ -1,13 +1,13 @@
-import { d9307 as c0, d9308 as c4, d9310 as c8, d9309 as c14, d9305 as c15 } from '../descriptors/data/426.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d8989 as c1, d8990 as c16 } from '../descriptors/data/407.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9260 as c2, d9262 as c5, d9263 as c6, d9264 as c7, d9265 as c10, d9266 as c11, d9267 as c12, d9268 as c13 } from '../descriptors/data/423.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d8315 as c3 } from '../descriptors/data/369.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9311 as c9 } from '../descriptors/data/427.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9260 as d9260 } from '../descriptors/data/423.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d9635 as c0, d9636 as c4, d9638 as c8, d9639 as c9, d9637 as c14, d9633 as c15 } from '../descriptors/data/442.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9312 as c1, d9313 as c16 } from '../descriptors/data/422.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9588 as c2 } from '../descriptors/data/438.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d8635 as c3 } from '../descriptors/data/383.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9590 as c5, d9591 as c6, d9592 as c7, d9593 as c10, d9594 as c11, d9595 as c12, d9596 as c13 } from '../descriptors/data/439.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9588 as d9588 } from '../descriptors/data/438.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9260;
+const read = d9588;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CreatePackageItemRequest"]:c0(),["DimensionsRequest"]:c1(),["FulfillmentPackagingRequest"]:c2(),["MetadataRequest"]:c3(),["ReturnShipmentLineItemAllocationRequest"]:c4(),["SharedCodec1326"]:c5(),["SharedCodec1327"]:c6(),["SharedCodec1328"]:c7(),["SharedCodec1329"]:c8(),["SharedCodec1330"]:c9(),["SharedCodec1334"]:c10(),["SharedCodec1335"]:c11(),["SharedCodec2964"]:c12(),["SharedCodec2965"]:c13(),["SharedCodec529"]:c14(),["SinglePackageCreateRequest"]:c15(),["WeightRequest"]:c16()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CreatePackageItemRequest"]:c0(),["DimensionsRequest"]:c1(),["FulfillmentPackagingRequest"]:c2(),["MetadataRequest"]:c3(),["ReturnShipmentLineItemAllocationRequest"]:c4(),["SharedCodec1351"]:c5(),["SharedCodec1352"]:c6(),["SharedCodec1353"]:c7(),["SharedCodec1354"]:c8(),["SharedCodec1355"]:c9(),["SharedCodec1359"]:c10(),["SharedCodec1360"]:c11(),["SharedCodec3076"]:c12(),["SharedCodec3077"]:c13(),["SharedCodec552"]:c14(),["SinglePackageCreateRequest"]:c15(),["WeightRequest"]:c16()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeFulfillmentPackagingRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

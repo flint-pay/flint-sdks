@@ -8,7 +8,7 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `event_type` | Required | string | Current event type to send. merchant delivers merchant events; partner_app delivers partner lifecycle events; installed_merchants delivers merchant events permitted by the install read scopes. The event catalog lists event_sources for each type. Values: [315 declared values](#createwebhooktesteventrequestinput-event_type-values). |
+| `event_type` | Required | string | Current event type to send. merchant delivers merchant events; partner_app delivers partner lifecycle events; installed_merchants delivers merchant events permitted by the install read scopes. The event catalog lists event_sources for each type. Values: [327 declared values](#createwebhooktesteventrequestinput-event_type-values). |
 
 #### CreateWebhookTestEventRequestInput event_type values
 
@@ -30,6 +30,7 @@ Request input.
 - `"checkout_session.invalidated"`
 - `"checkout_session.paid"`
 - `"checkout_session.partially_paid"`
+- `"checkout_session.placed"`
 - `"checkout_session.updated"`
 - `"credit_note.balance_updated"`
 - `"credit_note.created"`
@@ -164,6 +165,16 @@ Request input.
 - `"license_key_pool.low_stock"`
 - `"license_key_pool.out_of_stock"`
 - `"license_key_pool.updated"`
+- `"loyalty_account.archived"`
+- `"loyalty_account.created"`
+- `"loyalty_account.updated"`
+- `"loyalty_program.archived"`
+- `"loyalty_program.created"`
+- `"loyalty_program.updated"`
+- `"loyalty_reward.archived"`
+- `"loyalty_reward.created"`
+- `"loyalty_reward.updated"`
+- `"loyalty_transaction.created"`
 - `"merchant.readiness_updated"`
 - `"merchant.updated"`
 - `"merchant_billing_balance.updated"`
@@ -182,6 +193,7 @@ Request input.
 - `"order.paid"`
 - `"order.partially_paid"`
 - `"order.partially_refunded"`
+- `"order.placed_on_account"`
 - `"order.refunded"`
 - `"order.updated"`
 - `"order_edit.canceled"`

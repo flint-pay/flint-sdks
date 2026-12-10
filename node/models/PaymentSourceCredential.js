@@ -1,9 +1,10 @@
-import { d10389 as c0, d10391 as c1, d10392 as c2, d10393 as c3, d10394 as c4, d10395 as c5 } from '../descriptors/data/487.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10389 as d10389 } from '../descriptors/data/487.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d10837 as c0, d10839 as c1, d10840 as c2, d10841 as c3 } from '../descriptors/data/509.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d10842 as c4, d10843 as c5 } from '../descriptors/data/510.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d10837 as d10837 } from '../descriptors/data/509.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10389;
+const read = d10837;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["PaymentSourceCredential"]:c0(),["ReaderPaymentSourceTip"]:c1(),["SharedCodec2352"]:c2(),["SharedCodec2353"]:c3(),["SharedCodec2354"]:c4(),["SharedCodec2355"]:c5()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["PaymentSourceCredential"]:c0(),["ReaderPaymentSourceTip"]:c1(),["SharedCodec2478"]:c2(),["SharedCodec2479"]:c3(),["SharedCodec2480"]:c4(),["SharedCodec2481"]:c5()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makePaymentSourceCredential(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

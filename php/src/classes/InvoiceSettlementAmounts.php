@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read ?MoneyValue $billed_total_money
  * @property-read MoneyValue $credited_money
  * @property-read MoneyValue $currently_due_money
  * @property-read MoneyValue $late_fee_money
@@ -12,8 +13,13 @@ namespace Flint;
  * @property-read MoneyValue $written_off_money
  * Presence-aware response; omitted optional fields return null. */
 final class InvoiceSettlementAmounts extends Model {
-    /** @param array{'credited_money': mixed, 'currently_due_money': mixed, 'late_fee_money': mixed, 'net_collected_money': mixed, 'outstanding_money': mixed, 'paid_money': mixed, 'refunded_money': mixed, 'written_off_money': mixed, ...}|object $values */
+    /** @param array{'billed_total_money'?: mixed, 'credited_money': mixed, 'currently_due_money': mixed, 'late_fee_money': mixed, 'net_collected_money': mixed, 'outstanding_money': mixed, 'paid_money': mixed, 'refunded_money': mixed, 'written_off_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceSettlementAmounts')); }
+    /** The invoice price plus late fees after waivers, before payments, allocated credit notes, or write-offs. Use outstanding_money for the remaining balance. Older webhook events may omit this field. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return ?MoneyValue
+     */
+    public function getBilledTotalMoney(): ?MoneyValue { return $this->get('billed_total_money'); }
+    public function hasBilledTotalMoney(): bool { return $this->has('billed_total_money'); }
     /** Credit note credit allocated to this invoice, minus reversed allocations. Unallocated credit is not included. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */

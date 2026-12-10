@@ -1,12 +1,12 @@
-import { d317 as c0 } from '../descriptors/data/16.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9470 as c1, d9472 as c2, d9474 as c3 } from '../descriptors/data/435.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9500 as c4, d9496 as c5, d9497 as c6, d9498 as c7, d9501 as c13, d9502 as c14, d9503 as c15, d9499 as c16 } from '../descriptors/data/437.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9475 as c8, d9476 as c9, d9477 as c10, d9478 as c11, d9479 as c12, d9484 as c17, d9485 as c18, d9486 as c19, d9487 as c20, d9488 as c21, d9489 as c22, d9490 as c23 } from '../descriptors/data/436.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d317 as d317 } from '../descriptors/data/16.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d331 as c0 } from '../descriptors/data/17.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9801 as c1, d9803 as c2, d9805 as c3 } from '../descriptors/data/451.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9831 as c4, d9827 as c5, d9828 as c6, d9829 as c7, d9832 as c13, d9833 as c14, d9834 as c15, d9830 as c16 } from '../descriptors/data/453.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9806 as c8, d9807 as c9, d9808 as c10, d9809 as c11, d9810 as c12, d9815 as c17, d9816 as c18, d9817 as c19, d9818 as c20, d9819 as c21, d9820 as c22, d9821 as c23 } from '../descriptors/data/452.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d331 as d331 } from '../descriptors/data/17.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d317;
+const read = d331;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CreateInventoryAdjustmentRequest"]:c0(),["InventoryAdjustmentConditionChangeLineRequest"]:c1(),["InventoryAdjustmentQuantityLineRequest"]:c2(),["InventoryAdjustmentSetLineRequest"]:c3(),["InventorySourceSystemRequest"]:c4(),["SharedCodec1491"]:c5(),["SharedCodec1492"]:c6(),["SharedCodec1493"]:c7(),["SharedCodec1494"]:c8(),["SharedCodec1495"]:c9(),["SharedCodec1496"]:c10(),["SharedCodec1497"]:c11(),["SharedCodec1498"]:c12(),["SharedCodec461"]:c13(),["SharedCodec462"]:c14(),["SharedCodec463"]:c15(),["SharedCodec464"]:c16(),["SharedCodec465"]:c17(),["SharedCodec466"]:c18(),["SharedCodec467"]:c19(),["SharedCodec468"]:c20(),["SharedCodec469"]:c21(),["SharedCodec470"]:c22(),["SharedCodec471"]:c23()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CreateInventoryAdjustmentRequest"]:c0(),["InventoryAdjustmentConditionChangeLineRequest"]:c1(),["InventoryAdjustmentQuantityLineRequest"]:c2(),["InventoryAdjustmentSetLineRequest"]:c3(),["InventorySourceSystemRequest"]:c4(),["SharedCodec1520"]:c5(),["SharedCodec1521"]:c6(),["SharedCodec1522"]:c7(),["SharedCodec1523"]:c8(),["SharedCodec1524"]:c9(),["SharedCodec1525"]:c10(),["SharedCodec1526"]:c11(),["SharedCodec1527"]:c12(),["SharedCodec484"]:c13(),["SharedCodec485"]:c14(),["SharedCodec486"]:c15(),["SharedCodec487"]:c16(),["SharedCodec488"]:c17(),["SharedCodec489"]:c18(),["SharedCodec490"]:c19(),["SharedCodec491"]:c20(),["SharedCodec492"]:c21(),["SharedCodec493"]:c22(),["SharedCodec494"]:c23()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreateInventoryAdjustmentRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

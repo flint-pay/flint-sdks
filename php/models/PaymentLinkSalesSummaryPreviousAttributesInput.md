@@ -11,6 +11,7 @@ Request input.
 | `attempted_payment_count` | Optional | integer or null | All recorded card attempts from this link, including pending attempts and retries. `attempted_payment_count`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputattempted_payment_count). |
 | `checked_in_ticket_count` | Optional | integer or null | Tickets for this payment link that are checked in now, counted when the summary is read. Undoing a check-in or voiding a ticket lowers it. 0 for links that have issued no tickets. `checked_in_ticket_count`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputchecked_in_ticket_count). |
 | `computed_at` | Optional | string or null | UTC time at which the summary was computed, at second precision. `computed_at`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputcomputed_at). |
+| `dispute_lost_totals` | Optional | Array of [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Principal lost to disputes in integer minor units on the same paid orders as paid_totals. One Money object per currency with paid orders, sorted by currency, including zero when there are no losses. Empty array when there are no paid orders. `dispute_lost_totals`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputdispute_lost_totals). |
 | `failed_payment_count` | Optional | integer or null | Recorded failed card attempts from this link. A successful retry does not erase previous failures. `failed_payment_count`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputfailed_payment_count). |
 | `paid_order_count` | Optional | integer or null | Number of orders whose collection has completed, across all currencies, including fully and partially refunded orders. `paid_order_count`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputpaid_order_count). |
 | `paid_totals` | Optional | Array of [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Gross paid totals in integer minor units, one Money object per currency with paid orders, sorted by currency. Refunds are not subtracted. Empty array when there are no paid orders. `paid_totals`: [declared alternatives](../models/PaymentLinkSalesSummaryPreviousAttributesInput.md#paymentlinksalessummarypreviousattributesinputpaid_totals). |
@@ -57,6 +58,20 @@ anyOf variant 1: UTC time at which the summary was computed, at second precision
 anyOf variant 2.
 
 - Value shape: null. UTC time at which the summary was computed, at second precision. 
+
+### PaymentLinkSalesSummaryPreviousAttributesInput.dispute_lost_totals
+
+### PaymentLinkSalesSummaryPreviousAttributesInput.dispute_lost_totals variant 1
+
+anyOf variant 1: Principal lost to disputes in integer minor units on the same paid orders as paid_totals. One Money object per currency with paid orders, sorted by currency, including zero when there are no losses. Empty array when there are no paid orders..
+
+- Value shape: Array of [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput). Principal lost to disputes in integer minor units on the same paid orders as paid_totals. One Money object per currency with paid orders, sorted by currency, including zero when there are no losses. Empty array when there are no paid orders. 
+
+### PaymentLinkSalesSummaryPreviousAttributesInput.dispute_lost_totals variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Principal lost to disputes in integer minor units on the same paid orders as paid_totals. One Money object per currency with paid orders, sorted by currency, including zero when there are no losses. Empty array when there are no paid orders. 
 
 ### PaymentLinkSalesSummaryPreviousAttributesInput.failed_payment_count
 

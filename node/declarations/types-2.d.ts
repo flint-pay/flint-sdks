@@ -1,13 +1,18 @@
-import type { BuyerCheckoutProblemResource, BuyerAction } from './types-1.js';
 import type {
+    BuyerPauseCapability,
+    BuyerRetentionOffer,
+    BuyerPauseCapabilityInput,
     BuyerOrderPaymentAttempt,
     BuyerPaymentCollection,
     BuyerRefund,
     BuyerOrderLineItemModifier,
-    BuyerPaymentErrorSummary,
-    BuyerOrderTaxExemption
+    BuyerInvoicePaymentAttempt,
+    BuyerInvoiceSnapshot
 } from './types-3.js';
 import type {
+    BuyerSkipCapability,
+    BuyerRetentionOfferRequestInput,
+    BuyerSkipCapabilityInput,
     BuyerSetupCollection,
     BuyerReturnReplacementLineItemRequest,
     BuyerReturnReplacementLineItemRequestInput,
@@ -19,45 +24,216 @@ import type {
     CheckoutCustomTextConfig,
     CheckoutCustomerPrefill,
     CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge,
+    CheckoutGiftCardChallenge
+} from './types-6.js';
+import type {
     CheckoutMerchantSupport,
     CheckoutOnAccountTerms,
     CheckoutPaymentConfig,
     CheckoutPaymentMethodSave,
     CheckoutPrefill,
     CheckoutPromotionConfig,
-    CheckoutRedirects
-} from './types-6.js';
-import type { CheckoutSessionTax, CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-7.js';
-import type { CustomField, CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-16.js';
+    CheckoutRedirects,
+    CheckoutSessionTax
+} from './types-7.js';
+import type { CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-8.js';
+import type { CustomField } from './types-17.js';
 import type { Image } from './types-32.js';
-import type { LegalSettings, InvoiceTip } from './types-40.js';
-import type { LicenseKeyInventoryAvailability } from './types-41.js';
-import type { ResponseMeta } from './types-65.js';
-import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-13.js';
-import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-66.js';
-import type { ReturnResolutionLineItemRequest, ReturnResolutionLineItemRequestInput } from './types-68.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
-import type { TaxCurrencyConversion, TaxIdentity, TaxReverseCharge } from './types-77.js';
+import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-41.js';
+import type { ResponseMeta } from './types-68.js';
+import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-14.js';
+import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
+import type { ReturnResolutionLineItemRequest, ReturnResolutionLineItemRequestInput } from './types-71.js';
+import type { CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-16.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-48.js';
+import type { TaxCurrencyConversion, TaxIdentity } from './types-80.js';
 import type { Address } from './types-0.js';
-import type { MarketingConsent } from './types-42.js';
-import type { ErrorResourceReference } from './types-27.js';
-import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './types-18.js';
-import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-49.js';
-import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-59.js';
-import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-56.js';
-import type { SubscriptionIntervalOption } from './types-74.js';
+import type { MarketingConsent } from './types-45.js';
+import type { ErrorResourceReference } from './types-28.js';
+import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './types-19.js';
+import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-52.js';
+import type { PricingAmounts } from './types-61.js';
+import type { PricingAmountsPreviousAttributes } from './types-62.js';
+import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-59.js';
+import type { SubscriptionIntervalOption } from './types-76.js';
 import type { CardDetails } from './types-5.js';
-import type { StripeClientSetup } from './types-72.js';
-import type { FulfillmentChargeLink } from './types-28.js';
-import type { FulfillmentRecipient } from './types-29.js';
-import type { PickupFulfillmentDetails } from './types-57.js';
-import type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-70.js';
-import type { InvoiceDocumentRow, InvoiceLateFeePolicy, InvoiceDiscount, InvoiceLineItem } from './types-37.js';
-import type { InvoicePaymentOptionCostComparison } from './types-38.js';
-import type { InvoicePaymentTermsSnapshot, InvoiceScheduleEntry, InvoiceSettlementAmounts } from './types-39.js';
-import type { OrderCharge } from './types-47.js';
-import type { TaxBreakdown } from './types-76.js';
+import type { StripeClientSetup } from './types-75.js';
+import type { FulfillmentChargeLink, FulfillmentRecipient } from './types-29.js';
+import type { PickupFulfillmentDetails } from './types-60.js';
+import type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-73.js';
+import type { BuyerAction } from './types-1.js';
+import type { InvoiceDocumentRow, InvoiceLateFeePolicy } from './types-37.js';
+import type { InvoicePaymentOptionCostComparison, InvoicePaymentTermsSnapshot } from './types-39.js';
+import type { InvoiceScheduleEntry, InvoiceSettlementAmounts } from './types-40.js';
+/**
+ * Withdraw a requested Return belonging to the current buyer. An omitted reason defaults to
+ * buyer_request.
+ */
+export type BuyerCancelReturnRequest = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * The buyer withdrew the Return request. Defaults to buyer_request when omitted. Default:
+     * "buyer_request". Value enum: "buyer_request".
+     */
+    "reason"?: "buyer_request" | (string & {});
+    /** Optional detail about why the buyer withdrew the Return. minLength: 1. */
+    "reason_message"?: string;
+};
+/**
+ * Withdraw a requested Return belonging to the current buyer. An omitted reason defaults to
+ * buyer_request.
+ */
+export type BuyerCancelReturnRequestInput = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * The buyer withdrew the Return request. Defaults to buyer_request when omitted. Default:
+     * "buyer_request". Value enum: "buyer_request".
+     */
+    "reason"?: "buyer_request";
+    /** Optional detail about why the buyer withdrew the Return. minLength: 1. */
+    "reason_message"?: string;
+};
+/** What a store lets buyers do to their own subscriptions. minProperties: 1. */
+export type BuyerCapabilities = {
+    /**
+     * Whether buyers may change the shipping address and delivery method of their physical
+     * subscriptions. Default: true.
+     */
+    "can_update_delivery"?: boolean;
+    /**
+     * Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer
+     * is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of
+     * them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive",
+     * "missing_features", "switched_service", "unused", "customer_service", "too_complex",
+     * "low_quality", "other". [] (Value): string. Value enum: "too_expensive", "missing_features",
+     * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
+     */
+    "cancellation_reasons"?: Array<"too_expensive"
+        | "missing_features"
+        | "switched_service"
+        | "unused"
+        | "customer_service"
+        | "too_complex"
+        | "low_quality"
+        | "other"
+        | (string & {})>;
+    /**
+     * When a subscription a buyer cancels ends. end_of_period: at trial_end_at while trialing,
+     * current_period_end_at while active, or next_retry_at while past_due. buyer_chooses: the
+     * buyer picks the scheduled time or right away. When no scheduled cancellation time is
+     * available, including scheduled, incomplete, paused, and past_due without next_retry_at, the
+     * buyer may send cancel_immediately: true under either policy. Default: "end_of_period". Value
+     * enum: "end_of_period", "buyer_chooses".
+     */
+    "cancellation_timing"?: "end_of_period" | "buyer_chooses" | (string & {});
+    /**
+     * Replaced as a whole: send every field you want to keep. Whether buyers may pause, and for
+     * how long. Omit it to let buyers pause with no limit. Whether buyers may pause their own
+     * subscriptions. Send at least one field. minProperties: 1.
+     */
+    "pause"?: BuyerPauseCapability;
+    /**
+     * Replaced as a whole: send every field you want to keep. The offer a buyer sees before
+     * canceling. The buyer can always decline it and cancel. Omit it for no offer. The offer a
+     * buyer sees before canceling. Send at least one field. minProperties: 1.
+     */
+    "retention_offer"?: BuyerRetentionOffer;
+    /**
+     * Replaced as a whole: send every field you want to keep. Whether buyers may skip renewals.
+     * Omit it to allow skipping with no consecutive limit. Whether buyers may skip renewals. Send
+     * at least one field. minProperties: 1.
+     */
+    "skip"?: BuyerSkipCapability;
+};
+/** What a store lets buyers do to their own subscriptions. minProperties: 1. */
+export type BuyerCapabilitiesRequestInput = {
+    /**
+     * Whether buyers may change the shipping address and delivery method of their physical
+     * subscriptions. Default: true.
+     */
+    "can_update_delivery"?: boolean;
+    /**
+     * Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer
+     * is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of
+     * them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive",
+     * "missing_features", "switched_service", "unused", "customer_service", "too_complex",
+     * "low_quality", "other". [] (Value): string. Value enum: "too_expensive", "missing_features",
+     * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
+     */
+    "cancellation_reasons"?: Array<"too_expensive"
+        | "missing_features"
+        | "switched_service"
+        | "unused"
+        | "customer_service"
+        | "too_complex"
+        | "low_quality"
+        | "other">;
+    /**
+     * When a subscription a buyer cancels ends. end_of_period: at trial_end_at while trialing,
+     * current_period_end_at while active, or next_retry_at while past_due. buyer_chooses: the
+     * buyer picks the scheduled time or right away. When no scheduled cancellation time is
+     * available, including scheduled, incomplete, paused, and past_due without next_retry_at, the
+     * buyer may send cancel_immediately: true under either policy. Default: "end_of_period". Value
+     * enum: "end_of_period", "buyer_chooses".
+     */
+    "cancellation_timing"?: "end_of_period" | "buyer_chooses";
+    /**
+     * Replaced as a whole: send every field you want to keep. Whether buyers may pause, and for
+     * how long. Omit it to let buyers pause with no limit. Whether buyers may pause their own
+     * subscriptions. Send at least one field. minProperties: 1.
+     */
+    "pause"?: BuyerPauseCapabilityInput;
+    /**
+     * Replaced as a whole: send every field you want to keep. The offer a buyer sees before
+     * canceling. The buyer can always decline it and cancel. Omit it for no offer. The offer a
+     * buyer sees before canceling. Send at least one field. minProperties: 1.
+     */
+    "retention_offer"?: BuyerRetentionOfferRequestInput;
+    /**
+     * Replaced as a whole: send every field you want to keep. Whether buyers may skip renewals.
+     * Omit it to allow skipping with no consecutive limit. Whether buyers may skip renewals. Send
+     * at least one field. minProperties: 1.
+     */
+    "skip"?: BuyerSkipCapabilityInput;
+};
+/**
+ * A checkout problem shown to the buyer, including whether it blocks completion and how to resolve
+ * it.
+ */
+export type BuyerCheckoutProblemResource = {
+    /** Whether the checkout cannot complete until the problem is resolved. */
+    "blocks_completion": boolean;
+    /**
+     * Which condition affects the checkout. Value enum: "delivery_selection_stale",
+     * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
+     * "processor_payments_paused", "payment_account_disconnected".
+     */
+    "code": "delivery_selection_stale"
+        | "delivery_selection_invalid"
+        | "delivery_unreadable"
+        | "payment_in_progress"
+        | "processor_payments_paused"
+        | "payment_account_disconnected"
+        | (string & {});
+    /**
+     * What the caller can do about the problem, and whether retrying the same request can help.
+     * Guidance for recovering from a payment error: whether and how to retry (`retry`), and
+     * optional next steps.
+     */
+    "remediation"?: BuyerErrorRemediation;
+    /** How serious the problem is. Value enum: "error". */
+    "severity": "error" | (string & {});
+};
 /** A session in which a buyer completes an order's payment. */
 export type BuyerCheckoutSession = {
     /**
@@ -105,7 +281,8 @@ export type BuyerCheckoutSession = {
      */
     "can_identify_customer"?: boolean;
     /**
-     * Whether this credential can place the order on account now. Present when
+     * Whether the buyer is eligible to order on account with this credential. The order is ready
+     * to place on account now when supported_actions includes place_on_account. Present when
      * payments.on_account_enabled is true. Returned only to the checkout credential; never in
      * webhook payloads.
      */
@@ -217,8 +394,8 @@ export type BuyerCheckoutSession = {
      */
     "inventory_availability"?: LicenseKeyInventoryAvailability;
     /**
-     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
-     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     * ID of the invoice a session of type invoice collects payment for. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      */
     "invoice_id"?: string;
     /**
@@ -263,7 +440,14 @@ export type BuyerCheckoutSession = {
      */
     "merchant_support"?: CheckoutMerchantSupport;
     /**
-     * The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned
+     * ID of the invoice Flint issued when the buyer placed the order on account. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "on_account_invoice_id"?: string;
+    /**
+     * The invoice terms shown to the buyer. Present when can_place_on_account is true, or after
+     * placement when the credential acts for the customer and the terms are available. If the
+     * placement response omits them, read the placed checkout session to retrieve them. Returned
      * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
      * on-account order.
      */
@@ -273,12 +457,13 @@ export type BuyerCheckoutSession = {
      * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
      * only to the checkout credential; never in webhook payloads. Value enum:
      * "verification_required", "customer_not_approved", "payment_terms_missing",
-     * "order_not_eligible", "gift_card_applied", "currency_not_supported",
-     * "credit_limit_exceeded", "payment_in_progress", null.
+     * "customer_email_missing", "order_not_eligible", "gift_card_applied",
+     * "currency_not_supported", "credit_limit_exceeded", "payment_in_progress", null.
      */
     "on_account_unavailable_reason"?: "verification_required"
         | "customer_not_approved"
         | "payment_terms_missing"
+        | "customer_email_missing"
         | "order_not_eligible"
         | "gift_card_applied"
         | "currency_not_supported"
@@ -445,9 +630,9 @@ export type BuyerCheckoutSession = {
     /**
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
-     * "partially_paid", "expired", "closed", "invalidated".
+     * "partially_paid", "expired", "closed", "invalidated", "placed".
      */
-    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
+    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
     /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
@@ -476,16 +661,16 @@ export type BuyerCheckoutSession = {
      */
     "tax"?: CheckoutSessionTax;
     /**
-     * Why the session ended. The checkout credential can still read its own closed or expired
-     * session; every other call is refused because the session is not open. order_paid_elsewhere
-     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
-     * session. order_mutated applies when an edit closes or completes its order, or ends an
-     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
-     * and headless sessions open. A session already past expires_at ends with expired before the
-     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
-     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
-     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
-     * "invoice_balance_changed".
+     * Why the session ended. The checkout credential can still read its own closed, expired, or
+     * placed session. placed_on_account means the buyer placed the order and Flint issued its
+     * invoice. order_paid_elsewhere applies only to invalidated sessions when payment succeeds or
+     * partially succeeds outside the session. order_mutated applies when an edit closes or
+     * completes its order, or ends an invoice, return-resolution, or subscription-plan session.
+     * Other merchant edits keep hosted and headless sessions open. A session already past
+     * expires_at ends with expired before the edit is applied. Value enum: "payment_succeeded",
+     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
+     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
+     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      */
     "terminal_reason"?: "payment_succeeded"
         | "payment_partially_succeeded"
@@ -498,6 +683,7 @@ export type BuyerCheckoutSession = {
         | "invoice_voided"
         | "invoice_uncollectible"
         | "invoice_balance_changed"
+        | "placed_on_account"
         | (string & {});
     /**
      * The theme checkout renders with: your branding settings, with the session's `title`,
@@ -570,7 +756,8 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "can_apply_promotion_code": boolean;
     /**
-     * Whether this credential can place the order on account now. Present when
+     * Whether the buyer is eligible to order on account with this credential. The order is ready
+     * to place on account now when supported_actions includes place_on_account. Present when
      * payments.on_account_enabled is true. Returned only to the checkout credential; never in
      * webhook payloads.
      */
@@ -682,8 +869,8 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "inventory_availability"?: LicenseKeyInventoryAvailability;
     /**
-     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
-     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     * ID of the invoice a session of type invoice collects payment for. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      */
     "invoice_id"?: string;
     /**
@@ -728,7 +915,14 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "merchant_support"?: CheckoutMerchantSupport;
     /**
-     * The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned
+     * ID of the invoice Flint issued when the buyer placed the order on account. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "on_account_invoice_id"?: string;
+    /**
+     * The invoice terms shown to the buyer. Present when can_place_on_account is true, or after
+     * placement when the credential acts for the customer and the terms are available. If the
+     * placement response omits them, read the placed checkout session to retrieve them. Returned
      * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
      * on-account order.
      */
@@ -738,12 +932,13 @@ export type BuyerCheckoutSessionLaunch = ({
      * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
      * only to the checkout credential; never in webhook payloads. Value enum:
      * "verification_required", "customer_not_approved", "payment_terms_missing",
-     * "order_not_eligible", "gift_card_applied", "currency_not_supported",
-     * "credit_limit_exceeded", "payment_in_progress", null.
+     * "customer_email_missing", "order_not_eligible", "gift_card_applied",
+     * "currency_not_supported", "credit_limit_exceeded", "payment_in_progress", null.
      */
     "on_account_unavailable_reason"?: "verification_required"
         | "customer_not_approved"
         | "payment_terms_missing"
+        | "customer_email_missing"
         | "order_not_eligible"
         | "gift_card_applied"
         | "currency_not_supported"
@@ -910,9 +1105,9 @@ export type BuyerCheckoutSessionLaunch = ({
     /**
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
-     * "partially_paid", "expired", "closed", "invalidated".
+     * "partially_paid", "expired", "closed", "invalidated", "placed".
      */
-    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
+    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
     /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
@@ -941,16 +1136,16 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "tax"?: CheckoutSessionTax;
     /**
-     * Why the session ended. The checkout credential can still read its own closed or expired
-     * session; every other call is refused because the session is not open. order_paid_elsewhere
-     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
-     * session. order_mutated applies when an edit closes or completes its order, or ends an
-     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
-     * and headless sessions open. A session already past expires_at ends with expired before the
-     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
-     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
-     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
-     * "invoice_balance_changed".
+     * Why the session ended. The checkout credential can still read its own closed, expired, or
+     * placed session. placed_on_account means the buyer placed the order and Flint issued its
+     * invoice. order_paid_elsewhere applies only to invalidated sessions when payment succeeds or
+     * partially succeeds outside the session. order_mutated applies when an edit closes or
+     * completes its order, or ends an invoice, return-resolution, or subscription-plan session.
+     * Other merchant edits keep hosted and headless sessions open. A session already past
+     * expires_at ends with expired before the edit is applied. Value enum: "payment_succeeded",
+     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
+     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
+     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      */
     "terminal_reason"?: "payment_succeeded"
         | "payment_partially_succeeded"
@@ -963,6 +1158,7 @@ export type BuyerCheckoutSessionLaunch = ({
         | "invoice_voided"
         | "invoice_uncollectible"
         | "invoice_balance_changed"
+        | "placed_on_account"
         | (string & {});
     /**
      * The theme checkout renders with: your branding settings, with the session's `title`,
@@ -1501,21 +1697,20 @@ export type BuyerCustomer = {
 /** A request to delete a customer's personal information. */
 export type BuyerCustomerDeletionRequest = {
     /**
-     * Total resources currently preventing approval, including resources beyond the
-     * blocking_resources cap. Present only for pending_review, including zero when nothing blocks
-     * approval. Computed at read time using the same rule as approval. Format: int64. minimum: 0.
+     * Total resources currently blocking deletion, including resources beyond the
+     * blocking_resources cap. Included when reading a pending_review or failed request, with zero
+     * when there are no blockers. Format: int64. minimum: 0.
      */
     "blocking_resource_count"?: number;
     /**
-     * Resources currently preventing approval, computed when the request is read. Present only for
-     * pending_review, including an empty array when nothing blocks approval. Uses the same
-     * references as RESOURCE_IN_USE: non-canceled subscriptions and active or pending payment
-     * methods, ordered by resource_type then resource_id, capped at 25 of each type. List the
-     * customer's subscriptions and payment methods for the remaining resources when
-     * blocking_resource_count exceeds this array's length. Approval rechecks the blockers;
-     * cancel_subscriptions and remove_payment_methods can clear the matching resources before
-     * erasure. [] (Value): {@link ErrorResourceReference}. A reference to a public resource named
-     * in an error, with its type, ID, and current status when available.
+     * Current non-canceled subscriptions and active or pending payment methods, ordered by
+     * resource_type then resource_id and capped at 25 of each type. Included when reading a
+     * pending_review or failed request, with an empty array when there are no blockers. List the
+     * customer's subscriptions and payment methods to find the remaining resources when
+     * blocking_resource_count exceeds this array's length. Approval rechecks the blockers. Saved
+     * cascade options can clear matching resources before erasure. [] (Value): {@link
+     * ErrorResourceReference}. A reference to a public resource named in an error, with its type,
+     * ID, and current status when available.
      */
     "blocking_resources"?: Array<ErrorResourceReference>;
     /**
@@ -1544,6 +1739,23 @@ export type BuyerCustomerDeletionRequest = {
      */
     "decision_reason": string | null;
     /**
+     * Machine-readable reason the deletion failed. Present only when status is failed. A failure
+     * without a more specific reason uses processing_failed. Value enum:
+     * "blocking_resources_added", "payment_method_removal_failed",
+     * "payment_provider_deletion_failed", "processing_failed", "subscription_cancellation_failed".
+     */
+    "failure_code"?: "blocking_resources_added"
+        | "payment_method_removal_failed"
+        | "payment_provider_deletion_failed"
+        | "processing_failed"
+        | "subscription_cancellation_failed"
+        | (string & {});
+    /**
+     * Flint's explanation and recovery instructions for failure_code. Present only when status is
+     * failed.
+     */
+    "failure_message"?: string;
+    /**
      * Payment method IDs whose archival completed for this request, sorted by ID. Empty when none
      * have completed. Read the request again while processing to see progress. [] (Value): string.
      * Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
@@ -1552,11 +1764,11 @@ export type BuyerCustomerDeletionRequest = {
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "requested_at": string;
     /**
-     * Who opened the request: buyer from the buyer account, or merchant on the buyer's behalf.
+     * Who opened the request. Import removal opens a request with requested_by set to import.
      * `null` when the source of a pre-existing request cannot be determined. Value enum: "buyer",
-     * "merchant", null.
+     * "merchant", "import", null.
      */
-    "requested_by": "buyer" | "merchant" | null | (string & {}) | null;
+    "requested_by": "buyer" | "merchant" | "import" | null | (string & {}) | null;
     /**
      * Unlike decided_at, which records the merchant's decision, this is the time of the most
      * recent resolved outcome: rejected, completed, or failed. Absent while pending_review or
@@ -1797,9 +2009,9 @@ export type BuyerDigitalFulfillmentDetails = {
      */
     "delivered_at"?: string;
     /**
-     * URL where the buyer can access the delivered digital goods. Omitted when the merchant hasn't
-     * set one. `null` when the buyer no longer has download access, for example after the covered
-     * lines are refunded.
+     * HTTPS URL where the buyer can access the delivered digital goods. Omitted when the merchant
+     * hasn't set a valid link. `null` when the buyer no longer has download access, for example
+     * after the covered lines are refunded.
      */
     "delivery_url"?: string | null;
 };
@@ -1979,9 +2191,10 @@ export type BuyerExpandedOrderSummary = {
     "governing_delivery_selection_id": string | null;
     /**
      * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
-     * after the day it was issued. It follows the invoice, so it changes without advancing the
-     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
-     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     * after the day it was issued. Fulfillment does not wait for payment while this is true. It
+     * follows the invoice, so it changes without advancing the order's `version`. `false` for an
+     * order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
+     * that is paid, credited or written off.
      */
     "is_on_payment_terms"?: boolean;
     /** Stable identifier of the expanded order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
@@ -2006,6 +2219,11 @@ export type BuyerExpandedOrderSummary = {
      * written-off amount. Value enum: "unpaid", "partially_paid", "paid".
      */
     "payment_status": "unpaid" | "partially_paid" | "paid" | (string & {});
+    /**
+     * When the buyer placed this order on account at checkout. Null when it was not placed on
+     * account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "placed_on_account_at": string | null;
     /**
      * Order totals before accounting for collected payments and refunds. The money totals for an
      * order or invoice: subtotal, discounts, charges, tax, requested tip, and total.
@@ -2111,14 +2329,15 @@ export type BuyerExpandedOrderSummaryPreviousAttributes = {
     "governing_delivery_selection_id"?: ((string) | (null));
     /**
      * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
-     * after the day it was issued. It follows the invoice, so it changes without advancing the
-     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
-     * invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1]
-     * (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a
-     * balance, and was due after the day it was issued. It follows the invoice, so it changes
-     * without advancing the order's `version`. `false` for an order with no invoice, a draft or
-     * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written
-     * off. anyOf[2] (Value): null.
+     * after the day it was issued. Fulfillment does not wait for payment while this is true. It
+     * follows the invoice, so it changes without advancing the order's `version`. `false` for an
+     * order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
+     * that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so
+     * it changes without advancing the order's `version`. `false` for an order with no invoice, a
+     * draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+     * written off. anyOf[2] (Value): null.
      */
     "is_on_payment_terms"?: ((boolean) | (null));
     /**
@@ -2158,6 +2377,13 @@ export type BuyerExpandedOrderSummaryPreviousAttributes = {
      * null.
      */
     "payment_status"?: (("unpaid" | "partially_paid" | "paid" | (string & {})) | (null));
+    /**
+     * When the buyer placed this order on account at checkout. Null when it was not placed on
+     * account. anyOf[1] (Value): string. When the buyer placed this order on account at checkout.
+     * Null when it was not placed on account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "placed_on_account_at"?: ((string) | (null));
     /**
      * Order totals before accounting for collected payments and refunds. anyOf[1] (Value): {@link
      * PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
@@ -2700,6 +2926,12 @@ export type BuyerFlintWalletStoreSetupResponse = {
 };
 /** Work required to deliver an order's items. */
 export type BuyerFulfillment = {
+    /**
+     * Earliest time Flint can complete this shipment fulfillment automatically. Null when
+     * automatic completion does not apply. A timestamp in the past means the shipment is due for
+     * the next hourly run. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "automatic_completion_at"?: string | null;
     /**
      * Order charges associated with this fulfillment. [] (Value): {@link FulfillmentChargeLink}.
      * Links a fulfillment to an order charge by `order_charge_id`.
@@ -3489,6 +3721,11 @@ export type BuyerInvoice = {
      */
     "payment_terms_snapshot"?: InvoicePaymentTermsSnapshot;
     /**
+     * The checkout session whose buyer placed this invoice's order on account. Null when you
+     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "placing_checkout_session_id": string | null;
+    /**
      * The buyer's purchase order number, printed on the invoice and PDF. It cannot change after
      * issue. `null` when unset.
      */
@@ -3545,15 +3782,14 @@ export type BuyerInvoice = {
     "service_date": string | null;
     /**
      * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining invoice
-     * balance. What is still owed: pricing_amounts.total_money + late_fee_money - paid_money -
-     * credited_money - written_off_money, never below zero. 0 on paid, credited, uncollectible,
-     * and voided invoices; equal to pricing_amounts.total_money on a draft. Refunds and card
-     * chargebacks don't change it. Lost bank returns reopen the balance. The bill settlement
-     * amounts plus credit notes, the amount due now, and late fees. Invoice paid_money includes
-     * late-fee payments and excludes reversed payments. Refunds and card chargeback losses do not
-     * reopen outstanding_money or reduce paid_money. net_collected_money is paid_money minus
-     * refunded_money, never below zero. Money collected, returned, waived, and still owed on a
-     * bill.
+     * balance. The remaining balance equals billed_total_money minus paid_money, credited_money,
+     * and written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
+     * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't change
+     * it. Lost bank returns reopen the balance. The bill settlement amounts plus credit notes, the
+     * amount due now, and late fees. Invoice paid_money includes late-fee payments and excludes
+     * reversed payments. Refunds and card chargeback losses do not reopen outstanding_money or
+     * reduce paid_money. net_collected_money is paid_money minus refunded_money, never below zero.
+     * Money collected, returned, waived, and still owed on a bill.
      */
     "settlement_amounts": InvoiceSettlementAmounts;
     /**
@@ -3695,340 +3931,4 @@ export type BuyerInvoiceListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-/** An attempt to collect payment for an invoice. */
-export type BuyerInvoicePaymentAttempt = {
-    /**
-     * When the attempt was canceled. An attempt canceled with its checkout session before payment
-     * started may not have it. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "canceled_at"?: string;
-    /**
-     * When cancellation of this attempt was last requested. It stays set when the payment
-     * processor refuses the cancellation or the payment settles first, so read status and
-     * canceled_at for the outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "cancellation_requested_at"?: string;
-    /**
-     * The hosted or headless checkout session the buyer pays through. Absent for automatic
-     * charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "checkout_session_id"?: string;
-    /**
-     * The amount this attempt collects: the outstanding balance, or the targeted schedule entry's
-     * outstanding amount. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "expected_amount_money": MoneyValue;
-    /**
-     * When a checkout attempt expires, matching its checkout session. Absent for automatic
-     * charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /** The invoice this attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-    "invoice_id": string;
-    /** Flint invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". */
-    "invoice_payment_attempt_id": string;
-    /**
-     * The schedule entry this attempt collects. Absent when the attempt collects the invoice
-     * balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Why the payment failed. Present only when status is failed. Why a payment attempt failed: a
-     * normalized `code`, a message, when it failed, and recovery guidance.
-     */
-    "last_payment_error"?: BuyerPaymentErrorSummary;
-    /**
-     * The payment intent behind this attempt. Absent until payment starts, such as a hosted
-     * attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card".
-     */
-    "rail": "card" | "ach_debit" | "gift_card" | (string & {});
-    /**
-     * When this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "settled_at"?: string;
-    /** When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "started_at"?: string;
-    /**
-     * Current payment attempt status. succeeded means this attempt completed successfully, even if
-     * the invoice still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-     * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-     */
-    "status": "open" | "succeeded" | "failed" | "canceled" | "expired" | "processing" | (string & {});
-    /**
-     * When this attempt last changed. Duplicate payment notifications preserve this timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-};
-/** A response containing `BuyerInvoice` data. */
-export type BuyerInvoiceResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A bill issued to a
-     * customer.
-     */
-    "data": BuyerInvoice;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Invoice details captured at issue. Buyer views omit merchant exemption evidence references. */
-export type BuyerInvoiceSnapshot = {
-    /**
-     * Billing address captured on the invoice. Kept after the customer is deleted, because an
-     * issued invoice must keep it. A postal address. Every address has country. Addresses Flint
-     * checked as complete (customer and saved addresses, merchant, location, invoice, order
-     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
-     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
-     * buyer locations and postal-code tax locations hold only what was provided, such as
-     * postal_code and country.
-     */
-    "billing_address"?: Address;
-    /** The backing order's buyer note, captured on the invoice. */
-    "buyer_note"?: string;
-    /**
-     * Buyer tax identity captured on the invoice. Null when none was recorded. anyOf[1] (Value):
-     * {@link TaxIdentity}. Merchant-provided legal identity displayed on invoices and credit
-     * notes. Flint does not verify IDs. On a customer, automatic tax sends the tax ID for an EU,
-     * GB, AU or NZ destination to its tax provider, which can apply a reverse charge; other IDs do
-     * not change tax treatment. Tax IDs are an owned collection in display order; replacing the
-     * array requires the parent's expected_version. Existing entries retain their document_tax_id;
-     * omit an entry to remove it, or omit its ID to add one. anyOf[2] (Value): null.
-     */
-    "buyer_tax_identity": ((TaxIdentity) | (null));
-    /**
-     * The backing order's service charges, frozen at issue. [] (Value): {@link OrderCharge}. An
-     * additional charge applied to an order.
-     */
-    "charges"?: Array<OrderCharge>;
-    /**
-     * Buyer name captured on the invoice. Kept after the customer is deleted, because an issued
-     * invoice must keep it.
-     */
-    "customer_display_name"?: string;
-    /** Buyer email captured on the invoice. */
-    "customer_email"?: string;
-    /**
-     * The discounts applied to the backing order, frozen at issue. [] (Value): {@link
-     * InvoiceDiscount}. A discount applied to an invoice, with its source, the discount amount,
-     * the amount actually applied, and any promotion.
-     */
-    "discounts"?: Array<InvoiceDiscount>;
-    /**
-     * The backing order's internal note, captured on the invoice. Merchant reads only; buyer reads
-     * leave it out.
-     */
-    "internal_note"?: string;
-    /**
-     * The billed line items, frozen at issue. A draft previews the backing order's lines. []
-     * (Value): {@link InvoiceLineItem}. A line item on an invoice.
-     */
-    "line_items"?: Array<InvoiceLineItem>;
-    /**
-     * Your business name as shown on the invoice. A draft shows your current name; issue freezes
-     * it.
-     */
-    "merchant_display_name"?: string;
-    /**
-     * The tip requested on the backing order, frozen at issue. Absent when none was requested. A
-     * tip requested on an invoice, set as a fixed amount or a percentage, with an optional name
-     * and description.
-     */
-    "requested_tip"?: InvoiceTip;
-    /**
-     * Seller tax identity captured on the invoice. Null when none was recorded. anyOf[1] (Value):
-     * {@link TaxIdentity}. Merchant-provided legal identity displayed on invoices and credit
-     * notes. Flint does not verify IDs. On a customer, automatic tax sends the tax ID for an EU,
-     * GB, AU or NZ destination to its tax provider, which can apply a reverse charge; other IDs do
-     * not change tax treatment. Tax IDs are an owned collection in display order; replacing the
-     * array requires the parent's expected_version. Existing entries retain their document_tax_id;
-     * omit an entry to remove it, or omit its ID to add one. anyOf[2] (Value): null.
-     */
-    "seller_tax_identity": ((TaxIdentity) | (null));
-    /**
-     * Tax jurisdiction rows for this invoice. A draft previews the backing order's current rows;
-     * issue freezes them, and the API, hosted invoice, and PDF share the frozen rows. External tax
-     * produces these rows, and so does automatic tax outside the US, one per national or
-     * provincial tax. US automatic tax doesn't, so a US automatic-tax invoice reports its tax in
-     * pricing_amounts and each line's tax_money. On a newly issued external-tax invoice, rows sum
-     * to Invoice.pricing_amounts.tax_money, and rows with price_mode inclusive sum to
-     * Invoice.pricing_amounts.inclusive_tax_money. A row's order_line_item_id matches the same
-     * field on InvoiceLineItem; order_charge_id names a charge in charges. Always [] when no tax
-     * rows apply. Some older external-tax invoices have no frozen rows. [] (Value): {@link
-     * TaxBreakdown}. The tax calculated for one jurisdiction on an order, line item, or charge,
-     * with the taxable amount, rate or flat amount, and tax.
-     */
-    "tax_breakdowns": Array<TaxBreakdown>;
-    /**
-     * VAT stated in the currency of the country that charges it, one entry per currency, frozen at
-     * issue. EU member states require their national currency and the UK requires sterling. Each
-     * entry gives the converted VAT, the converted taxable amount, and the rate with its source
-     * and date. Present for VAT above zero charged by an EU member state or the UK; always []
-     * otherwise, including reverse charge, invoices in that currency already, and invoices issued
-     * before conversions were recorded. The invoice PDF prints the same figures. [] (Value):
-     * {@link TaxCurrencyConversion}. VAT on an issued document converted into the currency of the
-     * country whose VAT is charged.
-     */
-    "tax_currency_conversions": Array<TaxCurrencyConversion>;
-    /**
-     * Exemption assessment captured on this invoice, without the merchant's evidence reference.
-     * Omitted when no assessment was recorded, including on older invoices. An exemption and a
-     * reverse charge never apply to the same invoice: when an exemption applies, Flint calculates
-     * no tax, so tax_reverse_charge is null. The recorded exemption assessment, without merchant
-     * evidence references.
-     */
-    "tax_exemption"?: BuyerOrderTaxExemption;
-    /**
-     * The order's reverse charge, frozen when the invoice is issued: the buyer accounts for the
-     * tax, and documents print "Reverse charge" with the buyer's tax ID. `null` when no reverse
-     * charge applies, including when an exemption applies: Flint calculates no tax for an exempt
-     * sale, so the two never appear on the same invoice. Drafts preview the order's current value.
-     * anyOf[1] (Value): {@link TaxReverseCharge}. The buyer accounts for the tax under the reverse
-     * charge. Rows that carry it have `taxability_reason` `reverse_charge` and no tax. anyOf[2]
-     * (Value): null.
-     */
-    "tax_reverse_charge"?: ((TaxReverseCharge) | (null));
-};
-/** A license key issued to the current buyer. */
-export type BuyerLicenseKey = {
-    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
-    "activation_limit": number | null;
-    /** Number of currently active installations. Format: int32. */
-    "active_activation_count": number;
-    /**
-     * ID of the component in the order line's bundle_components that this key was issued for. Null
-     * when the key belongs to a non-bundle order line or a subscription line. Example:
-     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id": string | null;
-    /**
-     * Whether the buyer can resend the license key email. The resend request checks cooldown and
-     * deliverability. [] (Value): {@link BuyerAction}. One thing a buyer can do with an order,
-     * subscription, invoice or return they read through /v1/me. Show the actions with is_required
-     * as what needs the buyer's attention, and the first available action as the primary action on
-     * the resource's page in your account.
-     */
-    "buyer_actions": Array<BuyerAction>;
-    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The current customer of the owning order or subscription. Null when the order has no linked
-     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-    /**
-     * When the key expires. Null when no expiry is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | null;
-    /**
-     * The full assigned key. Present only on list responses where Flint verified access to the
-     * key.
-     */
-    "key"?: string;
-    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
-    "key_last4": string | null;
-    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
-    "license_key_id": string;
-    /**
-     * The owning order or the order that started the subscription. Null when a subscription has no
-     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string | null;
-    /**
-     * The owning order line. Null when the key belongs to a subscription line. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string | null;
-    /**
-     * The product ID. For a bundle key, this identifies the component's product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /** How the key was supplied. Value enum: "generated", "pool". */
-    "source": "generated" | "pool" | (string & {});
-    /**
-     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
-     * "active", "disabled", "expired".
-     */
-    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-    /**
-     * The owning subscription. Null when the key belongs to an order line. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string | null;
-    /**
-     * The owning subscription line. Null when the key belongs to an order line. Example:
-     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
-     */
-    "subscription_line_item_id": string | null;
-    /**
-     * The key's position on the owning line, starting at 1. For a bundle line, keys are numbered
-     * in bundle_components order. Use bundle_component_id to identify the component. Format:
-     * int32.
-     */
-    "unit_ordinal": number;
-    /**
-     * When the license key version last changed. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-    /**
-     * The product variant ID. For a bundle key, this identifies the component's variant. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/** A top-level child of a license key representing one of the buyer's installations. */
-export type BuyerLicenseKeyActivation = {
-    /**
-     * Whether the buyer can release this activation. [] (Value): {@link BuyerAction}. One thing a
-     * buyer can do with an order, subscription, invoice or return they read through /v1/me. Show
-     * the actions with is_required as what needs the buyer's attention, and the first available
-     * action as the primary action on the resource's page in your account.
-     */
-    "buyer_actions": Array<BuyerAction>;
-    /** When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * When the activation was last checked, updated at most once an hour. Null when the activation
-     * has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "last_validated_at": string | null;
-    /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
-    "license_key_activation_id": string;
-    /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
-    "license_key_id": string;
-    /** The name supplied by the app. Null when erased. */
-    "name": string | null;
-    /** The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
-    "product_id": string;
-    /**
-     * When the activation was released. Null when it is active. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "released_at": string | null;
-    /** The activation state. Value enum: "active", "released". */
-    "status": "active" | "released" | (string & {});
-    /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
 };

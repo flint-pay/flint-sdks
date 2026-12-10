@@ -1,1 +1,1 @@
-{"shared":"InventorySourceSystem","phpRepresentation":{"kind":"record","fields":{"external_source_id":{"kind":"value","type":"string"},"type":{"kind":"value","type":"string"}}},"dependencies":["InventorySourceSystem","SharedCodec1491","SharedCodec1492","SharedCodec1493","SharedCodec464"]}
+{"shared":"InventorySourceSystem","phpRepresentation":{"kind":"record","fields":{"external_source_id":{"kind":"value","type":"string"},"type":{"kind":"value","type":"string"}}},"dependencies":["InventorySourceSystem","SharedCodec1520","SharedCodec1521","SharedCodec1522","SharedCodec487"]}

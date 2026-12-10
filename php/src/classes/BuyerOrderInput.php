@@ -25,9 +25,11 @@ namespace Flint;
  * @property-read bool $gift_card_tender_enabled
  * @property-read list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
+ * @property-read bool $has_unshipped_quantity
  * @property-read string|null $invoice_id
  * @property-read bool $is_on_payment_terms
  * @property-read list<BuyerOrderLineItemInput|array<array-key, mixed>|\stdClass> $line_items
+ * @property-read array{'can_apply_reward': bool, 'earned_points': int|null, 'estimated_points': int|null, 'loyalty_program_id': string, 'points_name': LoyaltyPointsNameInput|array<array-key, mixed>|\stdClass, ...}|object|null $loyalty
  * @property-read string $merchant_id
  * @property-read string $order_id
  * @property-read string $order_number
@@ -37,6 +39,7 @@ namespace Flint;
  * @property-read list<string> $payment_intent_ids
  * @property-read string $payment_link_id
  * @property-read string $payment_status
+ * @property-read string|\DateTimeInterface|null $placed_on_account_at
  * @property-read string|null $prepayment_order_id
  * @property-read PricingAmountsInput|array<array-key, mixed>|\stdClass $pricing_amounts
  * @property-read list<string> $refund_ids
@@ -59,7 +62,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerOrderInput extends Model {
-    /** @param array{'active_payment_attempt'?: BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass, 'authorization_amounts'?: OrderAuthorizationAmountsInput|array<array-key, mixed>|\stdClass, 'available_store_credit'?: list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'buyer_actions': list<BuyerActionInput|array<array-key, mixed>|\stdClass>, 'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'buyer_note'?: string, 'charges': list<BuyerOrderChargeInput|array<array-key, mixed>|\stdClass>, 'checkout_session_ids': list<string>, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'created_at': string|\DateTimeInterface, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'delivery'?: OrderDeliverySummaryInput|array<array-key, mixed>|\stdClass, 'delivery_destination'?: OrderDeliveryDestinationInput|array<array-key, mixed>|\stdClass, 'discounts': list<OrderDiscountInput|array<array-key, mixed>|\stdClass>, 'fulfillment_status'?: string, 'fulfillments': list<BuyerFulfillmentInput|array<array-key, mixed>|\stdClass>, 'gift_card_estimate'?: OrderGiftCardEstimateInput|array<array-key, mixed>|\stdClass, 'gift_card_settlements': list<OrderGiftCardSettlementInput|array<array-key, mixed>|\stdClass>, 'gift_card_tender_enabled': bool, 'gift_cards': list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'governing_delivery_selection_id': string|null, 'invoice_id': string|null, 'is_on_payment_terms': bool, 'line_items': list<BuyerOrderLineItemInput|array<array-key, mixed>|\stdClass>, 'merchant_id': string, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_collection'?: BuyerPaymentCollectionInput|array<array-key, mixed>|\stdClass, 'payment_intent_ids': list<string>, 'payment_link_id'?: string, 'payment_status': string, 'prepayment_order_id': string|null, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<OrderReturnCreditSettlementInput|array<array-key, mixed>|\stdClass>, 'return_resolution_id'?: string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'setup_collection'?: BuyerSetupCollectionInput|array<array-key, mixed>|\stdClass, 'shop_id'?: string, 'status': string, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string|\DateTimeInterface, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan_id'?: string, 'tax': BuyerOrderTaxInput|array<array-key, mixed>|\stdClass, 'ticketed_event'?: TicketedEventInput|array<array-key, mixed>|\stdClass, 'tips': list<BuyerTipInput|array<array-key, mixed>|\stdClass>, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass, 'authorization_amounts'?: OrderAuthorizationAmountsInput|array<array-key, mixed>|\stdClass, 'available_store_credit'?: list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'buyer_actions': list<BuyerActionInput|array<array-key, mixed>|\stdClass>, 'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'buyer_note'?: string, 'charges': list<BuyerOrderChargeInput|array<array-key, mixed>|\stdClass>, 'checkout_session_ids': list<string>, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'created_at': string|\DateTimeInterface, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'delivery'?: OrderDeliverySummaryInput|array<array-key, mixed>|\stdClass, 'delivery_destination'?: OrderDeliveryDestinationInput|array<array-key, mixed>|\stdClass, 'discounts': list<OrderDiscountInput|array<array-key, mixed>|\stdClass>, 'fulfillment_status'?: string, 'fulfillments': list<BuyerFulfillmentInput|array<array-key, mixed>|\stdClass>, 'gift_card_estimate'?: OrderGiftCardEstimateInput|array<array-key, mixed>|\stdClass, 'gift_card_settlements': list<OrderGiftCardSettlementInput|array<array-key, mixed>|\stdClass>, 'gift_card_tender_enabled': bool, 'gift_cards': list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'governing_delivery_selection_id': string|null, 'has_unshipped_quantity': bool, 'invoice_id': string|null, 'is_on_payment_terms': bool, 'line_items': list<BuyerOrderLineItemInput|array<array-key, mixed>|\stdClass>, 'loyalty': array{'can_apply_reward': bool, 'earned_points': int|null, 'estimated_points': int|null, 'loyalty_program_id': string, 'points_name': LoyaltyPointsNameInput|array<array-key, mixed>|\stdClass, ...}|object|null, 'merchant_id': string, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_collection'?: BuyerPaymentCollectionInput|array<array-key, mixed>|\stdClass, 'payment_intent_ids': list<string>, 'payment_link_id'?: string, 'payment_status': string, 'placed_on_account_at': string|\DateTimeInterface|null, 'prepayment_order_id': string|null, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<OrderReturnCreditSettlementInput|array<array-key, mixed>|\stdClass>, 'return_resolution_id'?: string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'setup_collection'?: BuyerSetupCollectionInput|array<array-key, mixed>|\stdClass, 'shop_id'?: string, 'status': string, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string|\DateTimeInterface, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan_id'?: string, 'tax': BuyerOrderTaxInput|array<array-key, mixed>|\stdClass, 'ticketed_event'?: TicketedEventInput|array<array-key, mixed>|\stdClass, 'tips': list<BuyerTipInput|array<array-key, mixed>|\stdClass>, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerOrderInput')); }
     /** The payment attempt currently collecting this order. Omitted when no attempt is active or its collection surface belongs to another caller. An attempt to pay an order.
      * @return BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass
@@ -73,7 +76,7 @@ final class BuyerOrderInput extends Model {
      */
     public function getAuthorizationAmounts(): mixed { return $this->get('authorization_amounts'); }
     public function hasAuthorizationAmounts(): bool { return $this->has('authorization_amounts'); }
-    /** Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. [] (Value): {@see OrderGiftCardSelectionInput}. A gift card available to pay an order, with its available balance and the last four characters of its code.
+    /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. [] (Value): {@see OrderGiftCardSelectionInput}. A gift card available to pay an order, with its available balance and the last four characters of its code.
      * @return list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When available_store_credit is omitted; use hasAvailableStoreCredit() or valueOrDefault().
      */
@@ -85,7 +88,7 @@ final class BuyerOrderInput extends Model {
      */
     public function getBuyerActions(): array { return $this->get('buyer_actions'); }
     public function hasBuyerActions(): bool { return $this->has('buyer_actions'); }
-    /** Email and phone saved when payment started, from the pay request's buyer_contact or the paying checkout session's saved contact. It does not change the linked customer. Buyer contact supplied with payment or saved during checkout.
+    /** Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. Buyer contact supplied with payment or saved during checkout.
      * @return CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When buyer_contact is omitted; use hasBuyerContact() or valueOrDefault().
      */
@@ -199,13 +202,19 @@ final class BuyerOrderInput extends Model {
      */
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
+    /** Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status.
+     * @return bool
+     * @throws SdkError When has_unshipped_quantity is omitted; use hasHasUnshippedQuantity() or valueOrDefault().
+     */
+    public function getHasUnshippedQuantity(): bool { return $this->get('has_unshipped_quantity'); }
+    public function hasHasUnshippedQuantity(): bool { return $this->has('has_unshipped_quantity'); }
     /** The invoice associated with this order. Null when the order has no linked invoice. A replacement invoice updates this ID. Voiding an invoice preserves the link except when a subscription renewal resumes payment on its order after stock becomes available. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      * @return string|null
      * @throws SdkError When invoice_id is omitted; use hasInvoiceId() or valueOrDefault().
      */
     public function getInvoiceId(): string|null { return $this->get('invoice_id'); }
     public function hasInvoiceId(): bool { return $this->has('invoice_id'); }
-    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off.
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off.
      * @return bool
      * @throws SdkError When is_on_payment_terms is omitted; use hasIsOnPaymentTerms() or valueOrDefault().
      */
@@ -217,6 +226,12 @@ final class BuyerOrderInput extends Model {
      */
     public function getLineItems(): array { return $this->get('line_items'); }
     public function hasLineItems(): bool { return $this->has('line_items'); }
+    /** Loyalty for an active program or a recorded earning decision. Null when there is neither an active program nor a recorded decision, or when loyalty data is temporarily unavailable. Points can change without advancing the order version. Order webhooks omit this field. Read the order for current points, or use loyalty_transaction.created and loyalty_account.updated to follow postings. anyOf[1] (Value): {@see OrderLoyaltyInput}. Loyalty points earned or estimated for this order. Example: {"can_apply_reward":true,"earned_points":null,"estimated_points":42,"loyalty_program_id":"lyp_01KEZF7C0083JRQXG1X4BTTXX3","points_name":{"plural":"beans","singular":"bean"}}. anyOf[2] (Value): null.
+     * @return array{'can_apply_reward': bool, 'earned_points': int|null, 'estimated_points': int|null, 'loyalty_program_id': string, 'points_name': LoyaltyPointsNameInput|array<array-key, mixed>|\stdClass, ...}|object|null
+     * @throws SdkError When loyalty is omitted; use hasLoyalty() or valueOrDefault().
+     */
+    public function getLoyalty(): mixed { return $this->get('loyalty'); }
+    public function hasLoyalty(): bool { return $this->has('loyalty'); }
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * @return string
      * @throws SdkError When merchant_id is omitted; use hasMerchantId() or valueOrDefault().
@@ -271,6 +286,12 @@ final class BuyerOrderInput extends Model {
      */
     public function getPaymentStatus(): string { return $this->get('payment_status'); }
     public function hasPaymentStatus(): bool { return $this->has('payment_status'); }
+    /** When the buyer placed this order on account at checkout. Null when it was not placed on account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When placed_on_account_at is omitted; use hasPlacedOnAccountAt() or valueOrDefault().
+     */
+    public function getPlacedOnAccountAt(): string|\DateTimeInterface|null { return $this->get('placed_on_account_at'); }
+    public function hasPlacedOnAccountAt(): bool { return $this->has('placed_on_account_at'); }
     /** Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * @return string|null
      * @throws SdkError When prepayment_order_id is omitted; use hasPrepaymentOrderId() or valueOrDefault().

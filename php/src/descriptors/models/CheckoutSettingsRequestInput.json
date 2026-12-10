@@ -1,1 +1,1 @@
-{"shared":"CheckoutSettingsRequest","dependencies":["CheckoutRecoveryEmailSettingsRequest","CheckoutSavedPaymentDetailsSettingsRequest","CheckoutSettingsRequest"]}
+{"shared":"CheckoutSettingsRequest","dependencies":["CheckoutDefaultDeliveryMethodsRequest","CheckoutRecoveryEmailSettingsRequest","CheckoutSavedPaymentDetailsSettingsRequest","CheckoutSettingsRequest","SharedCodec251","SharedCodec252","SharedCodec253"]}

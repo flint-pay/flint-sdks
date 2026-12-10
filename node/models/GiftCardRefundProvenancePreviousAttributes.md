@@ -20,7 +20,7 @@
 | `source_gift_card_id` | Optional | string or null | ID of the gift card the refunded value came from. `source_gift_card_id`: [declared alternatives](../models/GiftCardRefundProvenancePreviousAttributes.md#giftcardrefundprovenancepreviousattributessource_gift_card_id). |
 | `source_gift_card_redemption_id` | Optional | string or null | ID of the redemption whose refund created this load. Empty when a failed gift card purchase refund created it. `source_gift_card_redemption_id`: [declared alternatives](../models/GiftCardRefundProvenancePreviousAttributes.md#giftcardrefundprovenancepreviousattributessource_gift_card_redemption_id). |
 | `source_purchase_refund_allocation_id` | Optional | string or null | ID of the gift card purchase refund allocation whose failure created this load. Present only then. `source_purchase_refund_allocation_id`: [declared alternatives](../models/GiftCardRefundProvenancePreviousAttributes.md#giftcardrefundprovenancepreviousattributessource_purchase_refund_allocation_id). |
-| `source_refund_id` | Optional | string or null | ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. `source_refund_id`: [declared alternatives](../models/GiftCardRefundProvenancePreviousAttributes.md#giftcardrefundprovenancepreviousattributessource_refund_id). |
+| `source_refund_id` | Optional | string or null | ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. `source_refund_id`: [declared alternatives](../models/GiftCardRefundProvenancePreviousAttributes.md#giftcardrefundprovenancepreviousattributessource_refund_id). |
 
 ### GiftCardRefundProvenancePreviousAttributes.original_consideration_money
 
@@ -690,13 +690,13 @@ anyOf variant 2.
 
 ### GiftCardRefundProvenancePreviousAttributes.source_refund_id variant 1
 
-anyOf variant 1: ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it..
+anyOf variant 1: ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load..
 
-- Value shape: string. ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. 
+- Value shape: string. ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. 
 
 ### GiftCardRefundProvenancePreviousAttributes.source_refund_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. 
+- Value shape: null. ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. 
 

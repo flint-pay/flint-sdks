@@ -11,11 +11,11 @@ Response model.
 | `active_variant_count` | Optional | integer or null | Number of active variants belonging to the product. `active_variant_count`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesactive_variant_count). |
 | `categories` | Optional | Array of [CategoryReferencePreviousAttributes](../models/CategoryReferencePreviousAttributes.md#categoryreferencepreviousattributes) or null | Always present. Empty collections are returned as []. `categories`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescategories). |
 | `created_at` | Optional | string or null | When this resource was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescreated_at). |
-| `default_variant` | Optional | [ProductVariantPreviousAttributes](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributes) or null | The product's default variant, when one is set. `default_variant`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant). |
+| `default_variant` | Optional | [WebhookSnapshotProductVariantPreviousAttributes](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributes) or null | The product's default variant, when one is set. `default_variant`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant). |
 | `default_variant_id` | Optional | string or null | Identifier of the variant chosen as this product's default, when one is set. `default_variant_id`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant_id). |
 | `delivery_configuration_status` | Optional | string or null | Delivery readiness aggregated across the product's non-archived variants. Values: `"configured"`, `"action_required"`, `"not_applicable"`. `delivery_configuration_status`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdelivery_configuration_status). |
 | `description` | Optional | string or null | Description of the product shown to buyers. `description`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdescription). |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `images` | Optional | Array of [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | Images attached to this resource, in display order. The first image is primary. `images`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesimages). |
 | `is_available_for_sale` | Optional | boolean or null | Whether the product is active and has at least one active variant. `is_available_for_sale`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesis_available_for_sale). |
 | `merchant_id` | Optional | string or null | Identifier of the merchant that owns this resource. `merchant_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesmerchant_id). |
@@ -63,33 +63,34 @@ The product's default variant, when one is set.
 | `barcode` | Conditional | string or null | Barcode assigned to this sellable item. `barcode`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesbarcode). |
 | `compare_at_price_money` | Conditional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Reference unit price for sale display, in the same currency and strictly greater than unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity price breaks. |
 | `created_at` | Conditional | string or null | When this resource was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/ProductOptionPreviousAttributes.md#productoptionpreviousattributesvalues-variant-1-fields-1created_at). |
-| `delivery_configuration_reason` | Conditional | string or null | Reason the variant's delivery configuration needs attention. Values: `"delivery_profile_missing"`, `"delivery_profile_inactive"`. `delivery_configuration_reason`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesdelivery_configuration_reason). |
-| `delivery_configuration_status` | Conditional | string or null | Whether the variant's delivery configuration is ready, needs attention, or does not apply. Values: `"configured"`, `"action_required"`, `"not_applicable"`. `delivery_configuration_status`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesdelivery_configuration_status). |
+| `delivery_configuration_reason` | Conditional | string or null | Reason the variant's delivery configuration needs attention. Values: `"delivery_profile_missing"`, `"delivery_profile_inactive"`. `delivery_configuration_reason`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesdelivery_configuration_reason). |
+| `delivery_configuration_status` | Conditional | string or null | Whether the variant's delivery configuration is ready, needs attention, or does not apply. Values: `"configured"`, `"action_required"`, `"not_applicable"`. `delivery_configuration_status`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesdelivery_configuration_status). |
 | `delivery_profile_id` | Conditional | string or null | Identifier of the assigned delivery profile. Digital and service variants opt in to manual delivery with a required manual profile whose allowed_types is exactly [digital] or [service], matching the product type. Without a profile, delivery does not apply. `delivery_profile_id`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1delivery_profile_id). |
-| `effective_images` | Conditional | Array of [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | Images shown for the variant: its own gallery when nonempty, otherwise the product's gallery. `effective_images`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributeseffective_images). |
-| `external_reference_id` | Conditional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesinventory_item-variant-1external_reference_id). |
+| `digital_delivery_url` | Conditional | string or null | Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. `digital_delivery_url`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1digital_delivery_url). |
+| `effective_images` | Conditional | Array of [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | Images shown for the variant: its own gallery when nonempty, otherwise the product's gallery. `effective_images`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributeseffective_images). |
+| `external_reference_id` | Conditional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1external_reference_id). |
 | `gift_card_configuration` | Conditional | [GiftCardProductConfigurationPreviousAttributes](../models/GiftCardProductConfigurationPreviousAttributes.md#giftcardproductconfigurationpreviousattributes) or null | Gift card issuance terms. face_value_money is the reference denomination; unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with ties up. |
-| `images` | Conditional | Array of [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | The variant's own images in display order. An empty gallery inherits the product's images. `images`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesimages). |
+| `images` | Conditional | Array of [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | The variant's own images in display order. An empty gallery inherits the product's images. `images`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesimages). |
 | `inventory_availability` | Conditional | [InventoryAvailabilityPreviousAttributes](../models/InventoryAvailabilityPreviousAttributes.md#inventoryavailabilitypreviousattributes) or null | Whether one order line can buy this variant now. Imported license keys draw from the pool's available keys. Generated keys have no stock limit of their own. For tracked inventory, Flint uses `settings.inventory.default_routing_source` when set or the active Location in the current environment that has had inventory allocation enabled the longest. Returned by `GET /v1/products/{product_id}/variants/{variant_id}`, `GET /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find the stock gone. Variants that share an inventory item or pool are each evaluated alone. Check `is_available_for_sale` for the variant's sale status. Availability has no effect on `version`. |
 | `inventory_item_id` | Conditional | string or null | The inventory item this variant consumes. Present exactly when inventory_tracking is tracked. Several variants may share one inventory item. `inventory_item_id`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1inventory_item_id). |
-| `inventory_tracking` | Conditional | string or null | Whether sales of this variant consume an inventory item. Values: `"not_tracked"`, `"tracked"`. `inventory_tracking`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesinventory_tracking). |
-| `is_available_for_sale` | Conditional | boolean or null | Whether the variant and its product are both active. Stock isn't considered; `inventory_availability` reports it on reads. `is_available_for_sale`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesis_available_for_sale). |
-| `is_inheriting_product_images` | Conditional | boolean or null | Whether effective_images comes from the product's gallery because this variant's gallery is empty. `is_inheriting_product_images`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesis_inheriting_product_images). |
-| `license_key_configuration` | Conditional | (object and Alternative shapes (see declared variants) or null) or null | License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. `license_key_configuration`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributeslicense_key_configuration). |
-| `line_item_tax_category` | Conditional | string or null | Stored Flint line-item tax category. New digital-product variants default to digital_goods when omitted. The stored value remains editable. Unset uses the merchant default. Values: [12 declared values](#productarchivedmerchanteventdatapreviousattributesdefault_variant-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesline_item_tax_category). |
+| `inventory_tracking` | Conditional | string or null | Whether sales of this variant consume an inventory item. Values: `"not_tracked"`, `"tracked"`. `inventory_tracking`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesinventory_tracking). |
+| `is_available_for_sale` | Conditional | boolean or null | Whether the variant and its product are both active. Stock isn't considered; `inventory_availability` reports it on reads. `is_available_for_sale`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesis_available_for_sale). |
+| `is_inheriting_product_images` | Conditional | boolean or null | Whether effective_images comes from the product's gallery because this variant's gallery is empty. `is_inheriting_product_images`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesis_inheriting_product_images). |
+| `license_key_configuration` | Conditional | (object and Alternative shapes (see declared variants) or null) or null | License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. `license_key_configuration`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributeslicense_key_configuration). |
+| `line_item_tax_category` | Conditional | string or null | Stored Flint line-item tax category. New digital-product variants default to digital_goods when omitted. The stored value remains editable. Unset uses the merchant default. Values: [12 declared values](#productarchivedmerchanteventdatapreviousattributesdefault_variant-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesline_item_tax_category). |
 | `merchant_id` | Conditional | string or null | Identifier of the merchant that owns this resource. `merchant_id`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1merchant_id). |
 | `metadata` | Conditional | Map of string or null | Caller-owned metadata stored on this resource. `metadata`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesmetadata). |
-| `modifier_set` | Conditional | [ModifierSetPreviousAttributes](../models/ModifierSetPreviousAttributes.md#modifiersetpreviousattributes) or null | Attached modifier set, included when expand=modifier_set is requested. Requires commerce.catalog.read in addition to the resource's read scope. Present only when `expand` includes `modifier_set`; `null` when expanded and there is no related modifier set. Also included when `expand` includes `variants.modifier_set`. `modifier_set`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesmodifier_set). |
+| `modifier_set` | Conditional | [ModifierSetPreviousAttributes](../models/ModifierSetPreviousAttributes.md#modifiersetpreviousattributes) or null | Attached modifier set, included when expand=modifier_set is requested. Requires commerce.catalog.read in addition to the resource's read scope. Present only when `expand` includes `modifier_set`; `null` when expanded and there is no related modifier set. Also included when `expand` includes `variants.modifier_set`. `modifier_set`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesmodifier_set). |
 | `modifier_set_id` | Conditional | string or null | ID of the modifier set attached to the variant. `null` when no modifier set is attached. `modifier_set_id`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1modifier_set_id). |
-| `name` | Conditional | string or null | Variant name that distinguishes it from the product's other variants. `name`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesname). |
-| `position` | Conditional | integer or null | Display order among the product's variants, starting at zero. `position`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesposition). |
+| `name` | Conditional | string or null | Variant name that distinguishes it from the product's other variants. `name`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesname). |
+| `position` | Conditional | integer or null | Display order among the product's variants, starting at zero. `position`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesposition). |
 | `product_id` | Conditional | string or null | Identifier of the product this variant belongs to. `product_id`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1product_id). |
-| `quantity_price_breaks` | Conditional | Array of [QuantityPriceBreakPreviousAttributes](../models/QuantityPriceBreakPreviousAttributes.md#quantitypricebreakpreviousattributes) or null | Net unit prices in ascending minimum_quantity order. The largest minimum not above the line quantity applies; otherwise the base unit price applies. Empty when no breaks are configured. Gift card variants have no breaks. `quantity_price_breaks`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesquantity_price_breaks). |
+| `quantity_price_breaks` | Conditional | Array of [QuantityPriceBreakPreviousAttributes](../models/QuantityPriceBreakPreviousAttributes.md#quantitypricebreakpreviousattributes) or null | Net unit prices in ascending minimum_quantity order. The largest minimum not above the line quantity applies; otherwise the base unit price applies. Empty when no breaks are configured. Gift card variants have no breaks. `quantity_price_breaks`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesquantity_price_breaks). |
 | `release_date` | Conditional | string or null | Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date is after today in the merchant timezone are pre-orders. Existing order lines keep their release date. `release_date`: [declared alternatives](../models/ProductArchivedMerchantEventDataPreviousAttributes.md#productarchivedmerchanteventdatapreviousattributesdefault_variant-variant-1release_date). |
-| `selected_options` | Conditional | Array of [SelectedProductOptionPreviousAttributes](../models/SelectedProductOptionPreviousAttributes.md#selectedproductoptionpreviousattributes) or null | Always present. Empty collections are returned as []. `selected_options`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesselected_options). |
+| `selected_options` | Conditional | Array of [SelectedProductOptionPreviousAttributes](../models/SelectedProductOptionPreviousAttributes.md#selectedproductoptionpreviousattributes) or null | Always present. Empty collections are returned as []. `selected_options`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesselected_options). |
 | `sku` | Conditional | string or null | Stock keeping unit assigned to this sellable item. `sku`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributessku). |
-| `status` | Conditional | string or null | Variant lifecycle status. Archived variants remain readable and cannot be edited. Values: `"active"`, `"inactive"`, `"archived"`. `status`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesstatus). |
-| `taxable` | Conditional | boolean or null | Whether this item is subject to tax. `taxable`: [declared alternatives](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributestaxable). |
+| `status` | Conditional | string or null | Variant lifecycle status. Archived variants remain readable and cannot be edited. Values: `"active"`, `"inactive"`, `"archived"`. `status`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesstatus). |
+| `taxable` | Conditional | boolean or null | Whether this item is subject to tax. `taxable`: [declared alternatives](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributestaxable). |
 | `unit_dimensions` | Conditional | [DimensionsPreviousAttributes](../models/DimensionsPreviousAttributes.md#dimensionspreviousattributes) or null | Per-unit measurement. Omitted when unknown. |
 | `unit_price_money` | Conditional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Base unit price before quantity price breaks, in the currency's smallest unit. |
 | `unit_weight` | Conditional | [WeightPreviousAttributes](../models/WeightPreviousAttributes.md#weightpreviousattributes) or null | Per-unit measurement. Omitted when unknown. |
@@ -114,15 +115,15 @@ The product's default variant, when one is set.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1
 
-anyOf ProductVariantPreviousAttributes.
+anyOf WebhookSnapshotProductVariantPreviousAttributes.
 
-- Optional: `barcode`, `compare_at_price_money`, `created_at`, `delivery_configuration_reason`, `delivery_configuration_status`, `delivery_profile_id`, `effective_images`, `external_reference_id`, `gift_card_configuration`, `images`, `inventory_availability`, `inventory_item_id`, `inventory_tracking`, `is_available_for_sale`, `is_inheriting_product_images`, `license_key_configuration`, `line_item_tax_category`, `merchant_id`, `metadata`, `modifier_set`, `modifier_set_id`, `name`, `position`, `product_id`, `quantity_price_breaks`, `release_date`, `selected_options`, `sku`, `status`, `taxable`, `unit_dimensions`, `unit_price_money`, `unit_weight`, `updated_at`, `variant_id`, `version`.
+- Optional: `barcode`, `compare_at_price_money`, `created_at`, `delivery_configuration_reason`, `delivery_configuration_status`, `delivery_profile_id`, `digital_delivery_url`, `effective_images`, `external_reference_id`, `gift_card_configuration`, `images`, `inventory_availability`, `inventory_item_id`, `inventory_tracking`, `is_available_for_sale`, `is_inheriting_product_images`, `license_key_configuration`, `line_item_tax_category`, `merchant_id`, `metadata`, `modifier_set`, `modifier_set_id`, `name`, `position`, `product_id`, `quantity_price_breaks`, `release_date`, `selected_options`, `sku`, `status`, `taxable`, `unit_dimensions`, `unit_price_money`, `unit_weight`, `updated_at`, `variant_id`, `version`.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 2
 
 anyOf variant 2.
 
-- Undeclared: `barcode`, `compare_at_price_money`, `created_at`, `delivery_configuration_reason`, `delivery_configuration_status`, `delivery_profile_id`, `effective_images`, `external_reference_id`, `gift_card_configuration`, `images`, `inventory_availability`, `inventory_item_id`, `inventory_tracking`, `is_available_for_sale`, `is_inheriting_product_images`, `license_key_configuration`, `line_item_tax_category`, `merchant_id`, `metadata`, `modifier_set`, `modifier_set_id`, `name`, `position`, `product_id`, `quantity_price_breaks`, `release_date`, `selected_options`, `sku`, `status`, `taxable`, `unit_dimensions`, `unit_price_money`, `unit_weight`, `updated_at`, `variant_id`, `version`.
+- Undeclared: `barcode`, `compare_at_price_money`, `created_at`, `delivery_configuration_reason`, `delivery_configuration_status`, `delivery_profile_id`, `digital_delivery_url`, `effective_images`, `external_reference_id`, `gift_card_configuration`, `images`, `inventory_availability`, `inventory_item_id`, `inventory_tracking`, `is_available_for_sale`, `is_inheriting_product_images`, `license_key_configuration`, `line_item_tax_category`, `merchant_id`, `metadata`, `modifier_set`, `modifier_set_id`, `name`, `position`, `product_id`, `quantity_price_breaks`, `release_date`, `selected_options`, `sku`, `status`, `taxable`, `unit_dimensions`, `unit_price_money`, `unit_weight`, `updated_at`, `variant_id`, `version`.
 - Value shape: null. The product's default variant, when one is set. 
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.barcode
@@ -135,11 +136,11 @@ Declared alternatives: [ProductOptionPreviousAttributes.values variant 1.[] fiel
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.delivery_configuration_reason
 
-Declared alternatives: [ProductVariantPreviousAttributes.delivery_configuration_reason](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesdelivery_configuration_reason).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.delivery_configuration_reason](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesdelivery_configuration_reason).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.delivery_configuration_status
 
-Declared alternatives: [ProductVariantPreviousAttributes.delivery_configuration_status](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesdelivery_configuration_status).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.delivery_configuration_status](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesdelivery_configuration_status).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.delivery_profile_id
 
@@ -155,17 +156,31 @@ anyOf variant 2.
 
 - Value shape: null. Identifier of the assigned delivery profile. Digital and service variants opt in to manual delivery with a required manual profile whose allowed_types is exactly [digital] or [service], matching the product type. Without a profile, delivery does not apply. 
 
+### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.digital_delivery_url
+
+### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.digital_delivery_url variant 1
+
+anyOf variant 1: Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set..
+
+- Value shape: string. Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. Format: `uri`. maxLength: `2048`. Example: `"https://downloads.example.com/guide.pdf"`. 
+
+### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.digital_delivery_url variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. 
+
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.effective_images
 
-Declared alternatives: [ProductVariantPreviousAttributes.effective_images](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributeseffective_images).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.effective_images](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributeseffective_images).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.external_reference_id
 
-Declared alternatives: [InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.inventory_item variant 1.external_reference_id](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesinventory_item-variant-1external_reference_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.external_reference_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1external_reference_id).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.images
 
-Declared alternatives: [ProductVariantPreviousAttributes.images](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesimages).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.images](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesimages).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.inventory_item_id
 
@@ -183,23 +198,23 @@ anyOf variant 2.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.inventory_tracking
 
-Declared alternatives: [ProductVariantPreviousAttributes.inventory_tracking](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesinventory_tracking).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.inventory_tracking](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesinventory_tracking).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.is_available_for_sale
 
-Declared alternatives: [ProductVariantPreviousAttributes.is_available_for_sale](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesis_available_for_sale).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.is_available_for_sale](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesis_available_for_sale).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.is_inheriting_product_images
 
-Declared alternatives: [ProductVariantPreviousAttributes.is_inheriting_product_images](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesis_inheriting_product_images).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.is_inheriting_product_images](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesis_inheriting_product_images).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.license_key_configuration
 
-Declared alternatives: [ProductVariantPreviousAttributes.license_key_configuration](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributeslicense_key_configuration).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.license_key_configuration](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributeslicense_key_configuration).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.line_item_tax_category
 
-Declared alternatives: [ProductVariantPreviousAttributes.line_item_tax_category](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesline_item_tax_category).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.line_item_tax_category](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesline_item_tax_category).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.merchant_id
 
@@ -221,7 +236,7 @@ Declared alternatives: [BundleArchivedMerchantEventDataPreviousAttributes.metada
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.modifier_set
 
-Declared alternatives: [ProductVariantPreviousAttributes.modifier_set](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesmodifier_set).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.modifier_set](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesmodifier_set).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.modifier_set_id
 
@@ -239,11 +254,11 @@ anyOf variant 2.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.name
 
-Declared alternatives: [ProductVariantPreviousAttributes.name](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesname).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.name](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesname).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.position
 
-Declared alternatives: [ProductVariantPreviousAttributes.position](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesposition).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.position](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesposition).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.product_id
 
@@ -261,7 +276,7 @@ anyOf variant 2.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.quantity_price_breaks
 
-Declared alternatives: [ProductVariantPreviousAttributes.quantity_price_breaks](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesquantity_price_breaks).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.quantity_price_breaks](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesquantity_price_breaks).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.release_date
 
@@ -279,7 +294,7 @@ anyOf variant 2.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.selected_options
 
-Declared alternatives: [ProductVariantPreviousAttributes.selected_options](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesselected_options).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.selected_options](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesselected_options).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.sku
 
@@ -287,11 +302,11 @@ Declared alternatives: [BundleArchivedMerchantEventDataPreviousAttributes.sku](.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.status
 
-Declared alternatives: [ProductVariantPreviousAttributes.status](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributesstatus).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.status](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributesstatus).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.taxable
 
-Declared alternatives: [ProductVariantPreviousAttributes.taxable](../models/ProductVariantPreviousAttributes.md#productvariantpreviousattributestaxable).
+Declared alternatives: [WebhookSnapshotProductVariantPreviousAttributes.taxable](../models/WebhookSnapshotProductVariantPreviousAttributes.md#webhooksnapshotproductvariantpreviousattributestaxable).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.default_variant variant 1.updated_at
 
@@ -359,7 +374,7 @@ anyOf variant 2.
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ProductArchivedMerchantEventDataPreviousAttributes.images
 

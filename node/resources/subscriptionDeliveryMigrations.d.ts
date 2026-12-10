@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RequestOptions } from '../declarations/types-64.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     SubscriptionDeliveryMigration,
     SubscriptionDeliveryMigrationFailure,
@@ -11,8 +11,8 @@ import type {
     SubscriptionDeliveryMigrationsGetParams,
     SubscriptionDeliveryMigrationsListFailuresParams,
     SubscriptionDeliveryMigrationsListParams
-} from '../declarations/types-73.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-76.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -38,19 +38,20 @@ export type {
     SubscriptionDeliveryMigrationsListParams,
     SubscriptionDeliveryMigrationListResponse,
     SubscriptionDeliveryMigrationFailureReasonCount
-} from '../declarations/types-73.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-76.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateSubscriptionDeliveryMigrationRequestInput, Credentials } from '../declarations/types-15.js';
+export type { CreateSubscriptionDeliveryMigrationRequestInput, CreateSubscriptionDeliveryMigrationRequest } from '../declarations/types-15.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export type { CreateSubscriptionDeliveryMigrationRequest } from '../declarations/types-14.js';
-export { makeCreateSubscriptionDeliveryMigrationRequest } from '../declarations/types-88.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeCreateSubscriptionDeliveryMigrationRequest } from '../declarations/types-91.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
 export interface SubscriptionDeliveryMigrationsResource {
     /**
  * Each subscription is previewed before its delivery method changes. Progress and per-subscription

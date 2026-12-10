@@ -11,13 +11,13 @@ namespace Flint;
 final class PaymentLinkLegalPatchRequestInput extends Model {
     /** @param array{'contract_url'?: string|null, 'refund_policy_url'?: string|null, 'require_terms_of_service'?: bool, 'shipping_policy_url'?: string|null, 'terms_of_service_url'?: string|null}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentLinkLegalPatchRequestInput')); }
-    /** Send null to clear it. minLength: 1. maxLength: 2048.
+    /** Use an HTTPS URL without a username or password. Send null to clear it. minLength: 1. maxLength: 2048.
      * @return string|null
      * @throws SdkError When contract_url is omitted; use hasContractUrl() or valueOrDefault().
      */
     public function getContractUrl(): string|null { return $this->get('contract_url'); }
     public function hasContractUrl(): bool { return $this->has('contract_url'); }
-    /** Send null to clear it. minLength: 1. maxLength: 2048.
+    /** Use an HTTPS URL without a username or password. Send null to clear it. minLength: 1. maxLength: 2048.
      * @return string|null
      * @throws SdkError When refund_policy_url is omitted; use hasRefundPolicyUrl() or valueOrDefault().
      */
@@ -29,13 +29,13 @@ final class PaymentLinkLegalPatchRequestInput extends Model {
      */
     public function getRequireTermsOfService(): bool { return $this->get('require_terms_of_service'); }
     public function hasRequireTermsOfService(): bool { return $this->has('require_terms_of_service'); }
-    /** Send null to clear it. minLength: 1. maxLength: 2048.
+    /** Use an HTTPS URL without a username or password. Send null to clear it. minLength: 1. maxLength: 2048.
      * @return string|null
      * @throws SdkError When shipping_policy_url is omitted; use hasShippingPolicyUrl() or valueOrDefault().
      */
     public function getShippingPolicyUrl(): string|null { return $this->get('shipping_policy_url'); }
     public function hasShippingPolicyUrl(): bool { return $this->has('shipping_policy_url'); }
-    /** Send null to clear it. minLength: 1. maxLength: 2048.
+    /** Use an HTTPS URL without a username or password. Send null to clear it. minLength: 1. maxLength: 2048.
      * @return string|null
      * @throws SdkError When terms_of_service_url is omitted; use hasTermsOfServiceUrl() or valueOrDefault().
      */

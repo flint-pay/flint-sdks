@@ -2,12 +2,12 @@
 
 ## CheckoutBillingContact
 
-Billing details collected in Checkout for a successful payment.
+Billing details from the payment credential in Checkout or an embedded order payment.
 
 Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `address` | Required | [Address](../models/Address.md#address) or null | Billing address entered by the buyer. Null when no billing address was collected. |
-| `name` | Required | string | Billing name entered by the buyer. |
+| `address` | Required | [Address](../models/Address.md#address) or null | Billing address from the payment credential. Null when unavailable. |
+| `name` | Required | string | Billing name from the payment credential. Empty when unavailable. |
 

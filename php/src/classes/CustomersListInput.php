@@ -22,10 +22,13 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $created_before
  * @property-read string|\DateTimeInterface $updated_after
  * @property-read string|\DateTimeInterface $updated_before
+ * @property-read string|\DateTimeInterface $last_purchase_after
+ * @property-read string|\DateTimeInterface $last_purchase_before
+ * @property-read list<string>|string $subscription_status
  * @property-read list<string>|string $expand
  * Presence-aware input; omitted fields throw when accessed. */
 final class CustomersListInput extends Model {
-    /** @param array{'origin'?: string, 'status'?: list<string>|string, 'page_size'?: int, 'page_token'?: string, 'query'?: string, 'external_reference_id'?: string, 'email'?: string, 'price_list_id'?: string, 'segment'?: string, 'is_merchant_verified'?: bool, 'phone'?: string, 'test_clock_id'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'origin'?: string, 'status'?: list<string>|string, 'page_size'?: int, 'page_token'?: string, 'query'?: string, 'external_reference_id'?: string, 'email'?: string, 'price_list_id'?: string, 'segment'?: string, 'is_merchant_verified'?: bool, 'phone'?: string, 'test_clock_id'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'last_purchase_after'?: string|\DateTimeInterface, 'last_purchase_before'?: string|\DateTimeInterface, 'subscription_status'?: list<string>|string, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomersListInput')); }
     /** Exact match on the customer origin. Value enum: "flint", "imported".
      * @return string
@@ -51,7 +54,7 @@ final class CustomersListInput extends Model {
      */
     public function getPageToken(): string { return $this->get('page_token'); }
     public function hasPageToken(): bool { return $this->has('page_token'); }
-    /** Search across customer_id, name, email, phone number, and external_reference_id. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as cus_01.
+    /** Search across customer_id, name, email, phone number, and external_reference_id. With four or more digits, phone searches ignore spaces, dashes, dots, parentheses, and a leading plus sign. For example, 555-0141 matches +14155550141. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as cus_01.
      * @return string
      * @throws SdkError When query is omitted; use hasQuery() or valueOrDefault().
      */
@@ -99,7 +102,7 @@ final class CustomersListInput extends Model {
      */
     public function getTestClockId(): string { return $this->get('test_clock_id'); }
     public function hasTestClockId(): bool { return $this->has('test_clock_id'); }
-    /** Field to sort by. Defaults to created_at; ties are broken by customer_id. Default: "created_at". Value enum: "name", "email", "created_at", "updated_at".
+    /** Field to sort by. Defaults to created_at. Ties use customer_id in the same direction. Customers with no paid order sort as zero for purchases.net_collected_money and purchases.paid_order_count. For purchases.last_purchase_at, nulls sort first ascending and last descending. Default: "created_at". Value enum: "name", "email", "created_at", "updated_at", "purchases.net_collected_money", "purchases.paid_order_count", "purchases.last_purchase_at".
      * @return string
      * @throws SdkError When sort_by is omitted; use hasSortBy() or valueOrDefault().
      */
@@ -135,7 +138,25 @@ final class CustomersListInput extends Model {
      */
     public function getUpdatedBefore(): string|\DateTimeInterface { return $this->get('updated_before'); }
     public function hasUpdatedBefore(): bool { return $this->has('updated_before'); }
-    /** Include related objects in the response. Supported expansions: default_payment_method, receivables. Include the requested related resources using scoped batch reads for this page. Each relationship requires its existing target read scopes. Expansion changes the representation without changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum: "default_payment_method", "receivables". Value enum: "default_payment_method", "receivables". anyOf[1] (Value): Array of string.  [] enum: "default_payment_method", "receivables". anyOf[1][] (Value): string.  Value enum: "default_payment_method", "receivables". anyOf[2] (Value): string.  Value enum: "default_payment_method", "receivables".
+    /** Inclusive lower bound on purchases.last_purchase_at. Customers with no paid order never match. Format: date-time. Example: "2026-03-17T14:30:00Z".
+     * @return string|\DateTimeInterface
+     * @throws SdkError When last_purchase_after is omitted; use hasLastPurchaseAfter() or valueOrDefault().
+     */
+    public function getLastPurchaseAfter(): string|\DateTimeInterface { return $this->get('last_purchase_after'); }
+    public function hasLastPurchaseAfter(): bool { return $this->has('last_purchase_after'); }
+    /** Exclusive upper bound on purchases.last_purchase_at. Customers with no paid order never match. Format: date-time. Example: "2026-03-17T14:30:00Z".
+     * @return string|\DateTimeInterface
+     * @throws SdkError When last_purchase_before is omitted; use hasLastPurchaseBefore() or valueOrDefault().
+     */
+    public function getLastPurchaseBefore(): string|\DateTimeInterface { return $this->get('last_purchase_before'); }
+    public function hasLastPurchaseBefore(): bool { return $this->has('last_purchase_before'); }
+    /** Only customers with at least one subscription currently in one of these statuses. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled". Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled". anyOf[1][] (Value): string.  Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled". anyOf[2] (Value): string.  Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
+     * @return list<string>|string
+     * @throws SdkError When subscription_status is omitted; use hasSubscriptionStatus() or valueOrDefault().
+     */
+    public function getSubscriptionStatus(): mixed { return $this->get('subscription_status'); }
+    public function hasSubscriptionStatus(): bool { return $this->has('subscription_status'); }
+    /** Include related objects in the response. Supported expansions: default_payment_method, purchases, receivables. Include the requested related resources using scoped batch reads for this page. Each relationship requires its existing target read scopes. Expansion changes the representation without changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum: "default_payment_method", "purchases", "receivables". Value enum: "default_payment_method", "purchases", "receivables". anyOf[1] (Value): Array of string.  [] enum: "default_payment_method", "purchases", "receivables". anyOf[1][] (Value): string.  Value enum: "default_payment_method", "purchases", "receivables". anyOf[2] (Value): string.  Value enum: "default_payment_method", "purchases", "receivables".
      * @return list<string>|string
      * @throws SdkError When expand is omitted; use hasExpand() or valueOrDefault().
      */

@@ -23,7 +23,7 @@ final class FulfillmentsFailParams extends Model {
      */
     public function getExpectedVersion(): int { return $this->get('expected_version'); }
     public function hasExpectedVersion(): bool { return $this->has('expected_version'); }
-    /** When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+    /** When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When occurred_at is omitted; use hasOccurredAt() or valueOrDefault().
      */
@@ -35,7 +35,7 @@ final class FulfillmentsFailParams extends Model {
      */
     public function getReasonMessage(): string { return $this->get('reason_message'); }
     public function hasReasonMessage(): bool { return $this->has('reason_message'); }
-    /** Whether the failed fulfillment releases its quantities for another fulfillment. false preserves the allocation.
+    /** Whether the failed fulfillment releases its quantities for another fulfillment. false keeps the quantities assigned and writes off any stock still committed to them.
      * @return bool
      * @throws SdkError When release_quantity is omitted; use hasReleaseQuantity() or valueOrDefault().
      */

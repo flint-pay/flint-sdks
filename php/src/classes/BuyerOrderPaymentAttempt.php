@@ -13,13 +13,14 @@ namespace Flint;
  * @property-read string $order_payment_attempt_id
  * @property-read list<BuyerPaymentAttemptPaymentIntent> $payment_intents
  * @property-read ?OrderPaymentAttemptPaymentMethodSave $payment_method_save
+ * @property-read ?string $payment_return_status
  * @property-read list<PendingPaymentAction> $pending_actions
  * @property-read ?string $started_at
  * @property-read string $status
  * @property-read ?string $status_reason
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerOrderPaymentAttempt extends Model {
-    /** @param array{'completed_at'?: string, 'expected_outstanding_money': mixed, 'gift_card_redemptions': list<mixed>, 'idempotency_key': null, 'is_resumable': bool, 'last_payment_error'?: mixed, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<mixed>, 'payment_method_save'?: mixed, 'pending_actions': list<mixed>, 'started_at'?: string, 'status': string, 'status_reason'?: string, ...}|object $values */
+    /** @param array{'completed_at'?: string, 'expected_outstanding_money': mixed, 'gift_card_redemptions': list<mixed>, 'idempotency_key': null, 'is_resumable': bool, 'last_payment_error'?: mixed, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<mixed>, 'payment_method_save'?: mixed, 'payment_return_status'?: string, 'pending_actions': list<mixed>, 'started_at'?: string, 'status': string, 'status_reason'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerOrderPaymentAttempt')); }
     /** RFC3339 timestamp. Format: date-time.
      * @return ?string
@@ -76,6 +77,11 @@ final class BuyerOrderPaymentAttempt extends Model {
      */
     public function getPaymentMethodSave(): ?OrderPaymentAttemptPaymentMethodSave { return $this->get('payment_method_save'); }
     public function hasPaymentMethodSave(): bool { return $this->has('payment_method_save'); }
+    /** Current return outcome from Get order payment attempt. Absent when no return is known. Value enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged".
+     * @return ?string
+     */
+    public function getPaymentReturnStatus(): ?string { return $this->get('payment_return_status'); }
+    public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
     /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. [] (Value): {@see PendingPaymentAction}. Client-side action required before continuing a payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint without a replacement credential.
      * @return list<PendingPaymentAction>
      */

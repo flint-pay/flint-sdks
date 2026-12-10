@@ -10,8 +10,8 @@ Response model.
 | --- | --- | --- | --- |
 | `created_at` | Optional | string or null | When the modifier was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributescreated_at). |
 | `default_quantity` | Optional | integer or null | Whole-number quantity selected by default. Used only when the choice is available and selected_by_default is true. A modifier set can override this value; fractional quantities are not supported. `default_quantity`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesdefault_quantity). |
-| `line_item_tax_category` | Optional | string or null | Flint line-item tax category. Values: [12 declared values](#modifierpreviousattributes-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesline_item_tax_category). |
-| `metadata` | Optional | Map of string or null | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. `metadata`: [declared alternatives](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata). |
+| `line_item_tax_category` | Optional | string or null | Flint line-item tax category. Values: [12 declared values](#modifierpreviousattributes-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/OrderCalculatedLineItemTaxPreviousAttributes.md#ordercalculatedlineitemtaxpreviousattributesline_item_tax_category). |
+| `metadata` | Optional | Map of string or null | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. `metadata`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata). |
 | `modifier_group_id` | Optional | string or null | Identifier of the group that owns this modifier. For an inline group, read the group through its modifier set. `modifier_group_id`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesmodifier_group_id). |
 | `modifier_id` | Optional | string or null | Stable identifier of the modifier. In a replacement request, include it to retain a modifier or omit it to create one. `modifier_id`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesmodifier_id). |
 | `name` | Optional | string or null | Name of the choice shown to buyers. `name`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesname). |
@@ -69,21 +69,11 @@ anyOf variant 2.
 
 ### ModifierPreviousAttributes.line_item_tax_category
 
-### ModifierPreviousAttributes.line_item_tax_category variant 1
-
-anyOf variant 1: Flint line-item tax category..
-
-- Value shape: string. Flint line-item tax category. Values: `"general"`, `"physical_goods"`, `"digital_goods"`, `"software"`, `"saas"`, `"services"`, `"professional_services"`, `"food"`, `"prepared_food"`, `"clothing"`, `"medical_goods"`, `"admission"`.
-
-### ModifierPreviousAttributes.line_item_tax_category variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Flint line-item tax category. 
+Declared alternatives: [OrderCalculatedLineItemTaxPreviousAttributes.line_item_tax_category](../models/OrderCalculatedLineItemTaxPreviousAttributes.md#ordercalculatedlineitemtaxpreviousattributesline_item_tax_category).
 
 ### ModifierPreviousAttributes.metadata
 
-Declared alternatives: [OrderLineItemModifierPreviousAttributes.metadata](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.line_items variant 1.[] fields 1.modifiers variant 1.[] fields 1.metadata](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata).
 
 ### ModifierPreviousAttributes.modifier_group_id
 

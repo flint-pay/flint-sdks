@@ -14,7 +14,7 @@ Fields shared by merchant webhook payloads.
 | `created_at` | Required | string | When Flint recorded the event. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `data` | Required | object | The resource snapshot recorded for this event and rendered at the delivery API version. `data`: [field definitions](../models/MerchantWebhookEnvelope.md#merchantwebhookenvelopedata). |
 | `event_source` | Required | string | The origin of the event. Selects the webhook envelope and the fields in source. Values: `"merchant"`. |
-| `event_type` | Required | string | The resource change or condition this event announces. Values: [308 declared values](#merchantwebhookenvelope-event_type-values). |
+| `event_type` | Required | string | The resource change or condition this event announces. Values: [320 declared values](#merchantwebhookenvelope-event_type-values). |
 | `merchant_id` | Required | string | ID of the merchant this resource belongs to. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `mode` | Required | string | Environment used for this resource or request. Values: `"test"`, `"live"`. |
 | `payload_version` | Required | integer | 2 for every current event. 1 only for an event queued before 2026-10-16 and delivered afterwards, which keeps its previous data shape. Values: `1`, `2`. |
@@ -66,6 +66,16 @@ Fields shared by merchant webhook payloads.
 - `"modifier_set.created"`
 - `"modifier_set.updated"`
 - `"modifier_set.archived"`
+- `"loyalty_account.created"`
+- `"loyalty_account.updated"`
+- `"loyalty_account.archived"`
+- `"loyalty_transaction.created"`
+- `"loyalty_program.created"`
+- `"loyalty_program.updated"`
+- `"loyalty_program.archived"`
+- `"loyalty_reward.created"`
+- `"loyalty_reward.updated"`
+- `"loyalty_reward.archived"`
 - `"promotion.created"`
 - `"promotion.updated"`
 - `"promotion.archived"`
@@ -78,6 +88,7 @@ Fields shared by merchant webhook payloads.
 - `"checkout_session.partially_paid"`
 - `"checkout_session.created"`
 - `"checkout_session.updated"`
+- `"checkout_session.placed"`
 - `"checkout_session.paid"`
 - `"checkout_session.closed"`
 - `"checkout_session.expired"`
@@ -230,6 +241,7 @@ Fields shared by merchant webhook payloads.
 - `"order.inventory_exception_created"`
 - `"order.inventory_exception_resolved"`
 - `"order.partially_paid"`
+- `"order.placed_on_account"`
 - `"order.paid"`
 - `"order.refunded"`
 - `"order.updated"`

@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { CreateGiftCardLoadResult, CreateGiftCardLoadResultResponse } from '../declarations/types-10.js';
+import type { CreateGiftCardLoadResult, CreateGiftCardLoadResultResponse } from '../declarations/types-11.js';
 import type {
     GiftCardLoad,
     GiftCardLoadListResponse,
@@ -8,9 +8,9 @@ import type {
     GiftCardLoadsCreateParams,
     GiftCardLoadsGetParams,
     GiftCardLoadsListParams
-} from '../declarations/types-30.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-31.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -33,14 +33,27 @@ export type {
     GiftCardLoadsListParams,
     GiftCardLoadListResponse,
     GiftCardFundingSourceRequestInput,
+    GiftCardFundingSourceImportRequestInput,
+    GiftCardFundingSourceStoreCreditRequestInput,
+    GiftCardPurchaseRefundAllocation,
+    GiftCardPurchaseRefundRecovery,
+    GiftCardPurchaseRefundRecoveryDestination,
+    GiftCardFundingSourceStoreCredit
+} from '../declarations/types-31.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { CreateGiftCardLoadResult, CreateGiftCardLoadResultResponse, CreateGiftCardLoadRequestInput } from '../declarations/types-11.js';
+export type { ClientOptions } from '../declarations/types-8.js';
+export type { MoneyValueInput, MoneyValue } from '../declarations/types-48.js';
+export type {
     GiftCardFundingSourceExternalPaymentRequestInput,
     GiftCardFundingSourceFlintPaymentRequestInput,
     GiftCardFundingSourceFlintManualPaymentRequestInput,
-    GiftCardFundingSourceImportRequestInput,
     GiftCardFundingSourceAdjustmentRequestInput,
     GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
-    GiftCardFundingSourceStoreCreditRequestInput,
+    GiftCard,
+    GiftCardFundingDispute,
     GiftCardFundingLossResolution,
     GiftCardFundingSource,
     GiftCardFundingSourceExternalPayment,
@@ -49,32 +62,23 @@ export type {
     GiftCardFundingSourceImport,
     GiftCardFundingSourceAdjustment,
     GiftCardFundingSourceGiftCardRefund,
-    GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
-    GiftCardFundingSourceStoreCredit
+    GiftCardFundingSourceGiftCardPurchaseRefundRecovery
 } from '../declarations/types-30.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { CreateGiftCardLoadResult, CreateGiftCardLoadResultResponse, CreateGiftCardLoadRequestInput } from '../declarations/types-10.js';
-export type { ClientOptions } from '../declarations/types-8.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { GiftCard, GiftCardFundingDispute } from '../declarations/types-29.js';
+export type { Credentials } from '../declarations/types-16.js';
 export type {
     GiftCardRestriction,
     GiftCardTransaction,
     GiftCardPurchaseRefundValueHold,
-    GiftCardPurchaseRefundAllocation,
-    GiftCardPurchaseRefundRecovery,
-    GiftCardPurchaseRefundRecoveryDestination,
     GiftCardPurchaseRefundValueAllocation,
     GiftCardPurchaseRestoration,
     GiftCardRefundProvenance
-} from '../declarations/types-31.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+} from '../declarations/types-32.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateGiftCardLoadRequest } from '../declarations/types-86.js';
+export { makeCreateGiftCardLoadRequest } from '../declarations/types-89.js';
 export {
     makeGiftCardFundingSourceAdjustmentRequest,
     makeGiftCardFundingSourceExternalPaymentRequest,
@@ -85,8 +89,8 @@ export {
     makeGiftCardFundingSourceImportRequest,
     makeGiftCardFundingSourceRequest,
     makeGiftCardFundingSourceStoreCreditRequest
-} from '../declarations/types-90.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
+} from '../declarations/types-94.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
 export interface GiftCardLoadsResource {
     /**
  * Adds positive value with separately recorded consideration and funding provenance. Limits apply

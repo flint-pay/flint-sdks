@@ -21,7 +21,7 @@ Response model.
 | `icon` | Optional | [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | A square image, at least 128 by 128 pixels, shown where the store needs a small mark: browser tabs and compact headers. `icon`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributesicon). |
 | `logo` | Optional | [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | The merchant's public brand mark. `logo`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributeslogo). |
 | `merchant_id` | Optional | string or null | Stable identifier of the merchant. `merchant_id`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributesmerchant_id). |
-| `metadata` | Optional | Map of string or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. `metadata`: [declared alternatives](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata). |
+| `metadata` | Optional | Map of string or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. `metadata`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata). |
 | `payments_account` | Optional | [PaymentsAccountPreviousAttributes](../models/PaymentsAccountPreviousAttributes.md#paymentsaccountpreviousattributes) or null | The account payments run on in the environment selected by the credential. |
 | `phone` | Optional | string or null | The account's contact phone number, in international format such as +12125551234. `phone`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributesphone). |
 | `readiness` | Optional | [MerchantReadinessPreviousAttributes](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributes) or null | Whether the merchant can accept payments and receive payouts, and what is still needed. `readiness`: [declared alternatives](../models/MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.md#merchantreadinessupdatedmerchanteventdatapreviousattributesreadiness). |
@@ -38,7 +38,7 @@ Response model.
 
 The merchant's business address.
 
-Field definitions: [shared fields](TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address).
+Field definitions: [shared fields](OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1
 
@@ -55,27 +55,27 @@ anyOf variant 2.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1.city
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.city](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1city).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.city](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1city).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1.country
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1country).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.country](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1country).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1.line1
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line1](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line1).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.line1](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1line1).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1.line2
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line2](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line2).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.line2](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1line2).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1.postal_code
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.postal_code](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1postal_code).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.postal_code](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1postal_code).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.address variant 1.state
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.state](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1state).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.state](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1state).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.api_version
 
@@ -170,12 +170,12 @@ A square image, at least 128 by 128 pixels, shown where the store needs a small 
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `alt` | Conditional | string or null | Alternative text describing the image for accessibility. `alt`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt). |
+| `alt` | Conditional | string or null | Alternative text describing the image for accessibility. `alt`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesalt). |
 | `file_id` | Conditional | string or null | Identifier of the file attached as this image. `file_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesimages-variant-1-fields-1file_id). |
-| `height` | Conditional | integer or null | Image height in pixels, when known. `height`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight). |
+| `height` | Conditional | integer or null | Image height in pixels, when known. `height`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesheight). |
 | `source_reference` | Conditional | string or null | Caller-owned reference identifying this attachment within its gallery. `source_reference`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributessource_reference). |
-| `url` | Conditional | string or null | URL of the image. `url`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl). |
-| `width` | Conditional | integer or null | Image width in pixels, when known. `width`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth). |
+| `url` | Conditional | string or null | URL of the image. `url`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesurl). |
+| `width` | Conditional | integer or null | Image width in pixels, when known. `width`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth). |
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1
 
@@ -192,7 +192,7 @@ anyOf variant 2.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1.alt
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.alt](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt).
+Declared alternatives: [ImagePreviousAttributes.alt](../models/ImagePreviousAttributes.md#imagepreviousattributesalt).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1.file_id
 
@@ -200,7 +200,7 @@ Declared alternatives: [BundleArchivedMerchantEventDataPreviousAttributes.images
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1.height
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.height](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight).
+Declared alternatives: [ImagePreviousAttributes.height](../models/ImagePreviousAttributes.md#imagepreviousattributesheight).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1.source_reference
 
@@ -208,11 +208,11 @@ Declared alternatives: [ImageAttachmentPreviousAttributes.source_reference](../m
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1.url
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.url](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl).
+Declared alternatives: [ImagePreviousAttributes.url](../models/ImagePreviousAttributes.md#imagepreviousattributesurl).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.icon variant 1.width
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.width](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth).
+Declared alternatives: [ImagePreviousAttributes.width](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo
 
@@ -235,7 +235,7 @@ anyOf variant 2.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo variant 1.alt
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.alt](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt).
+Declared alternatives: [ImagePreviousAttributes.alt](../models/ImagePreviousAttributes.md#imagepreviousattributesalt).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo variant 1.file_id
 
@@ -243,7 +243,7 @@ Declared alternatives: [BundleArchivedMerchantEventDataPreviousAttributes.images
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo variant 1.height
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.height](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight).
+Declared alternatives: [ImagePreviousAttributes.height](../models/ImagePreviousAttributes.md#imagepreviousattributesheight).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo variant 1.source_reference
 
@@ -251,11 +251,11 @@ Declared alternatives: [ImageAttachmentPreviousAttributes.source_reference](../m
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo variant 1.url
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.url](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl).
+Declared alternatives: [ImagePreviousAttributes.url](../models/ImagePreviousAttributes.md#imagepreviousattributesurl).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.logo variant 1.width
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.width](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth).
+Declared alternatives: [ImagePreviousAttributes.width](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.merchant_id
 
@@ -273,7 +273,7 @@ anyOf variant 2.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.phone
 
@@ -296,9 +296,10 @@ Whether the merchant can accept payments and receive payouts, and what is still 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `capabilities` | Conditional | Array of [CapabilityReadinessPreviousAttributes](../models/CapabilityReadinessPreviousAttributes.md#capabilityreadinesspreviousattributes) or null | Readiness of each payment and money movement capability, with its own status, requirements, and next actions. `capabilities`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributescapabilities). |
-| `observed_at` | Conditional | string or null | RFC3339 timestamp. `observed_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
+| `observed_at` | Conditional | string or null | RFC3339 timestamp. `observed_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
 | `payments` | Conditional | [ReadinessAxisPreviousAttributes](../models/ReadinessAxisPreviousAttributes.md#readinessaxispreviousattributes) or null | Readiness to accept payments. `payments`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributespayments). |
 | `payouts` | Conditional | [ReadinessAxisPreviousAttributes](../models/ReadinessAxisPreviousAttributes.md#readinessaxispreviousattributes) or null | Readiness to receive payouts. `payouts`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributespayouts). |
+| `recommendations` | Conditional | Array of [ReadinessRecommendationPreviousAttributes](../models/ReadinessRecommendationPreviousAttributes.md#readinessrecommendationpreviousattributes) or null | Requirements the payment processor recommends but doesn't need to keep payments and payouts running. They never change readiness status. Empty when there are none. Each code appears once, with `identity_verification` first and the rest ordered by code. `recommendations`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesrecommendations). |
 | `requirements` | Conditional | [ReadinessRequirementsPreviousAttributes](../models/ReadinessRequirementsPreviousAttributes.md#readinessrequirementspreviousattributes) or null | Account information still needed, grouped by when it is due. Each capability also lists the requirements that affect it. `requirements`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesrequirements). |
 | `review_blocks_captures` | Conditional | boolean or null | Whether Flint's review prevents capturing authorized payments. Omitted when capture review status is unavailable. `review_blocks_captures`: [declared alternatives](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesreview_blocks_captures). |
 
@@ -306,13 +307,13 @@ Whether the merchant can accept payments and receive payouts, and what is still 
 
 anyOf MerchantReadinessPreviousAttributes.
 
-- Optional: `capabilities`, `observed_at`, `payments`, `payouts`, `requirements`, `review_blocks_captures`.
+- Optional: `capabilities`, `observed_at`, `payments`, `payouts`, `recommendations`, `requirements`, `review_blocks_captures`.
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 2
 
 anyOf variant 2.
 
-- Undeclared: `capabilities`, `observed_at`, `payments`, `payouts`, `requirements`, `review_blocks_captures`.
+- Undeclared: `capabilities`, `observed_at`, `payments`, `payouts`, `recommendations`, `requirements`, `review_blocks_captures`.
 - Value shape: null. Whether the merchant can accept payments and receive payouts, and what is still needed. 
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.capabilities
@@ -321,7 +322,7 @@ Declared alternatives: [MerchantReadinessPreviousAttributes.capabilities](../mod
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.observed_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.payments
 
@@ -330,6 +331,10 @@ Declared alternatives: [MerchantReadinessPreviousAttributes.payments](../models/
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.payouts
 
 Declared alternatives: [MerchantReadinessPreviousAttributes.payouts](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributespayouts).
+
+### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.recommendations
+
+Declared alternatives: [MerchantReadinessPreviousAttributes.recommendations](../models/MerchantReadinessPreviousAttributes.md#merchantreadinesspreviousattributesrecommendations).
 
 ### MerchantReadinessUpdatedMerchantEventDataPreviousAttributes.readiness variant 1.requirements
 

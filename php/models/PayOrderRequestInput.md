@@ -14,8 +14,9 @@ Request input.
 | `buyer_ip_address` | Conditional | string | minLength: `1`. maxLength: `64`. Input only. |
 | `client_action_type` | Optional | string | How to complete the authentication step. Flint's API returns a Stripe client secret only for client_action_type stripe. A url action opens in a redirect, popup, or iframe; Stripe's authentication page receives what it needs to run the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer, and the payment intent ends canceled with cancellation_reason payment_returned. The Stripe secret can also confirm the payment with another card, so use it only with handleNextAction. Reader credentials do not support url; omit client_action_type or send stripe for reader payments. Defaults to url for a new confirmation; omission on a continuation keeps the existing type. Default: `"url"`. Values: `"url"`, `"stripe"`. |
 | `expected_checkout_buyer_inputs` | Conditional | object | The answers and choices the buyer reviewed. Send with the checkout session's own credential. If they differ from the saved checkout details, payment does not start and Flint returns VERSION_CONFLICT. `expected_checkout_buyer_inputs`: [field definitions](../models/PayOrderRequestInput.md#payorderrequestinput-variant-1expected_checkout_buyer_inputs). |
+| `expected_delivery` | Conditional | object | The delivery address the buyer reviewed. Send an empty object for pickup. Requires expected_version. Payment does not start if the order is priced for a different address. `expected_delivery`: [field definitions](../models/PayOrderRequestInput.md#payorderrequestinput-variant-1expected_delivery). |
 | `expected_outstanding_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `expected_version` | Conditional | integer | Optional version from the order you reviewed. A mismatch returns VERSION_CONFLICT, even when the outstanding amount is unchanged. Starting a payment advances the order's version. After a declined or failed attempt, use the order returned in the pay response or read the order again before retrying. When accepted_gift_card_allocation is sent, its order_version must match this value. Format: `int64`. minimum: `1`. |
+| `expected_version` | Conditional | integer | Version from the order you reviewed. Required when you send expected_delivery. A mismatch returns VERSION_CONFLICT, even when the outstanding amount is unchanged. Starting a payment advances the order's version. After a declined or failed attempt, use the order returned in the pay response or read the order again before retrying. When accepted_gift_card_allocation is sent, its order_version must match this value. Format: `int64`. minimum: `1`. |
 | `payment_return_url` | Optional | string | Where Flint sends the buyer after a redirect or authentication step, adding only payment_intent_id for a payment, or payment_method_id for a setup. The completion message uses type flint.payment_action.completed and exactly that one subject key. Without it, the step ends on a Flint page that tells the parent or opener the step completed. Accepts an absolute HTTPS URL or an app return URL with a custom scheme other than http, javascript, data, file, blob, or about. Cannot contain credentials, a query, or a fragment. Query strings are deliberately excluded so credentials and provider state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode also accepts HTTP loopback URLs. With a checkout credential on order pay, omit payment_return_url; checkout sessions use their own configured return URL. minLength: `1`. maxLength: `2048`. |
 | `payment_source` | Conditional | [PaymentSourceCredentialInput](../models/PaymentSourceCredentialInput.md#paymentsourcecredentialinput) | A saved card on a checkout whose customer came from a code requires a code confirmed with this credential in the last 15 minutes when the order ships to a new address. Otherwise pay returns 409 ACTION_NOT_ALLOWED with reason verification_required and a next action to request purpose pay_to_new_address. Known addresses are saved addresses or destinations of earlier paid orders for this customer at this business; for a Flint wallet card, wallet addresses count too. Pickup and orders that ship nothing never require it. A merchant-named customer, typed card, Apple Pay, and Google Pay are unaffected. The credential you provide to pay an order: a payment source token, a saved payment method ID, or a Stripe confirmation token. |
 | `platform_fee` | Conditional | [PlatformFeeRequestInput](../models/PlatformFeeRequestInput.md#platformfeerequestinput) | A platform fee your partner app charges on the processor payment pay creates, checked against what that payment collects after gift cards. A pay that gift cards or a zero balance settle creates no processor payment and charges no fee. Only a partner app install token can send it; from any other credential it is INVALID_REQUEST with NOT_ALLOWED on platform_fee. A subscription_plan checkout session, or an order whose payment starts or renews a subscription, refuses it with INVALID_REQUEST and NOT_ALLOWED on platform_fee, because Flint's billing creates the renewals. Set platform_fee_rule on the subscription or its checkout session. amount_money.amount must be at least 1 minor unit; otherwise INVALID_REQUEST with INVALID_VALUE on platform_fee.amount_money.amount. Omit platform_fee to charge no fee. The fee must be in the payment's currency, at most the platform fee cap the merchant approved for this amount, and below the amount; otherwise INVALID_REQUEST with INVALID_VALUE on platform_fee.amount_money, with maximum_money when the cap or the amount bounds it. Without an approved cap in this currency it is ACTION_NOT_ALLOWED with reason platform_fee_consent_required. In live mode the partner app's platform_fees capability must be active; otherwise ACTION_NOT_ALLOWED with capability platform_fees and the reason the app's platform status gives. Test mode never checks the capability. Flint lowers the fee, or cancels it, when the cap or Flint's own fees leave less at confirm or capture, so the payment never fails because of it. Part of the request fingerprint. See Platform fees. A platform fee the partner app charges on the payment, beside Flint's fees. The installed merchant pays it, and Flint takes no share of it. |
@@ -35,7 +36,7 @@ oneOf with action: "pay": The `pay` variant of `PayOrderRequest`..
 - Condition: not (present(`splits`, `platform_fee`)).
 - Condition: not (present(`splits`, `save_payment_method`) and `save_payment_method`: Values: `true`.).
 - Condition: not (present(`splits`, `payment_source`) and `payment_source`: Alternative shapes (see declared variants)).
-- Optional: `accepted_gift_card_allocation`, `buyer_ip_address`, `expected_checkout_buyer_inputs`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`.
+- Optional: `accepted_gift_card_allocation`, `buyer_ip_address`, `expected_checkout_buyer_inputs`, `expected_delivery`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`.
 - Undeclared: `completion_behavior`, `payment_intents`, `setup_payment_source`, `order_payment_attempt_id`.
 - Constraints for `action`: Pay the order's outstanding balance with a payment source you send. Flint creates the payment for you. Values: `"pay"`.
 - Constraints for `buyer_ip_address`: The buyer's IP address, for risk screening, when your server pays on the buyer's behalf. Write-only.
@@ -46,7 +47,7 @@ oneOf with action: "pay": The `pay` variant of `PayOrderRequest`..
 oneOf with action: "confirm_payment_intents": The `confirm_payment_intents` variant of `PayOrderRequest`..
 
 - Required: `payment_intents`.
-- Optional: `accepted_gift_card_allocation`, `completion_behavior`, `expected_checkout_buyer_inputs`, `expected_version`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`.
+- Optional: `accepted_gift_card_allocation`, `completion_behavior`, `expected_checkout_buyer_inputs`, `expected_delivery`, `expected_version`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`.
 - Undeclared: `buyer_ip_address`, `payment_source`, `platform_fee`, `splits`, `setup_payment_source`, `order_payment_attempt_id`.
 - Constraints for `action`: Confirm payment intents you already created for the order. Values: `"confirm_payment_intents"`.
 - Constraints for `expected_outstanding_money`: The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
@@ -55,7 +56,7 @@ oneOf with action: "confirm_payment_intents": The `confirm_payment_intents` vari
 
 oneOf with action: "setup": The `setup` variant of `PayOrderRequest`..
 
-- Optional: `buyer_ip_address`, `expected_checkout_buyer_inputs`, `expected_version`, `setup_payment_source`.
+- Optional: `buyer_ip_address`, `expected_checkout_buyer_inputs`, `expected_delivery`, `expected_version`, `setup_payment_source`.
 - Undeclared: `accepted_gift_card_allocation`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`, `completion_behavior`, `payment_intents`, `order_payment_attempt_id`.
 - Constraints for `action`: Save a payment method on an order with no balance, without charging it. Send setup_payment_source to start; omit it to continue the same setup attempt after the buyer finishes its pending action. Values: `"setup"`.
 - Constraints for `buyer_ip_address`: The buyer's IP address for card-attempt limits. Send it with an API key or partner token when your server starts card setup on the buyer's behalf.
@@ -66,7 +67,7 @@ oneOf with action: "setup": The `setup` variant of `PayOrderRequest`..
 oneOf with action: "resume": The `resume` variant of `PayOrderRequest`..
 
 - Required: `order_payment_attempt_id`.
-- Undeclared: `accepted_gift_card_allocation`, `buyer_ip_address`, `expected_checkout_buyer_inputs`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`, `completion_behavior`, `payment_intents`, `setup_payment_source`.
+- Undeclared: `accepted_gift_card_allocation`, `buyer_ip_address`, `expected_checkout_buyer_inputs`, `expected_delivery`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`, `completion_behavior`, `payment_intents`, `setup_payment_source`.
 - Constraints for `action`: Continue a payment attempt after the buyer finishes its pending actions. Values: `"resume"`.
 - Constraints for `expected_outstanding_money`: Optional. When sent, Flint compares it with the amount fixed on the attempt, not the order's current balance.
 
@@ -98,11 +99,27 @@ The wording shown and the choice the buyer made. Omit if the checkbox was not sh
 | `accepted` | Required | boolean | Whether the buyer selected the marketing opt-in checkbox. |
 | `consent_text` | Required | string | The exact consent wording shown to the buyer. minLength: `1`. |
 
+### PayOrderRequestInput variant 1.expected_delivery
+
+The delivery address the buyer reviewed. Send an empty object for pickup. Requires expected_version. Payment does not start if the order is priced for a different address.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `address` | Optional | [DeliveryAddressRequestInput](../models/DeliveryAddressRequestInput.md#deliveryaddressrequestinput) | Destination address the buyer reviewed. Omit for pickup. A partial address for delivery quotes, previews, and buyer locations. Country is required when any member is present. |
+
 ### PayOrderRequestInput variant 2.expected_checkout_buyer_inputs
 
 Field definitions: [PayOrderRequestInput variant 1.expected_checkout_buyer_inputs](../models/PayOrderRequestInput.md#payorderrequestinput-variant-1expected_checkout_buyer_inputs).
 
+### PayOrderRequestInput variant 2.expected_delivery
+
+Field definitions: [PayOrderRequestInput variant 1.expected_delivery](../models/PayOrderRequestInput.md#payorderrequestinput-variant-1expected_delivery).
+
 ### PayOrderRequestInput variant 3.expected_checkout_buyer_inputs
 
 Field definitions: [PayOrderRequestInput variant 1.expected_checkout_buyer_inputs](../models/PayOrderRequestInput.md#payorderrequestinput-variant-1expected_checkout_buyer_inputs).
+
+### PayOrderRequestInput variant 3.expected_delivery
+
+Field definitions: [PayOrderRequestInput variant 1.expected_delivery](../models/PayOrderRequestInput.md#payorderrequestinput-variant-1expected_delivery).
 

@@ -19,7 +19,7 @@ final class UpdateCheckoutSessionRequestInput extends Model {
      */
     public function getBuyerContact(): mixed { return $this->get('buyer_contact'); }
     public function hasBuyerContact(): bool { return $this->has('buyer_contact'); }
-    /** Merged by key. Send a non-empty string to save an answer or null to remove that key. Checkbox answers are exactly true or false as strings. An empty object leaves all answers unchanged. Text and textarea answers containing card numbers return INVALID_REQUEST. Only the session’s own checkout credential can save answers, while the session is open and no payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
+    /** Merged by key. Send a non-empty string to save an answer or null to remove that key. Checkbox answers are exactly true or false as strings. An empty object leaves all answers unchanged. Text answers must be one line without line breaks or control characters. Text and textarea answers cannot contain Unicode bidirectional embedding, override, or isolate characters. Text and textarea answers containing card numbers return INVALID_REQUEST. Only the session’s own checkout credential can save answers, while the session is open and no payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
      * @return array<array-key, string|null>|\stdClass
      * @throws SdkError When custom_field_values is omitted; use hasCustomFieldValues() or valueOrDefault().
      */

@@ -15,7 +15,7 @@ Signature: `get(resource_id: InputValue<string>, params?: ResourceTimelinesGetPa
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `resource_id` | Required | string | Flint public API resource ID. |
-| `resource_type` | Optional | string | Optional resource type. Must match the resource_id prefix when present. Values: [57 declared values](#resourcetimelinesget-input-resource_type-values). |
+| `resource_type` | Optional | string | Optional resource type. Must match the resource_id prefix when present. Values: [58 declared values](#resourcetimelinesget-input-resource_type-values). |
 | `include` | Optional | Array of string | Timeline entry groups to include. Defaults to all applicable groups. Items values: `"requests"`, `"webhooks"`, `"attempts"`, `"image_mutations"`, `"license_key_pool_attestations"`, `"license_key_restriction_changes"`. |
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
@@ -46,6 +46,7 @@ Signature: `get(resource_id: InputValue<string>, params?: ResourceTimelinesGetPa
 - `"license_key"`
 - `"license_key_activation"`
 - `"license_key_pool"`
+- `"loyalty_account"`
 - `"merchant_billing_balance"`
 - `"merchant_billing_invoice"`
 - `"merchant_signup"`

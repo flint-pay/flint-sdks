@@ -28,7 +28,7 @@ Body model: [AcceptFulfillmentRequestInput](../models/MarkFulfillmentReadyReques
 | --- | --- | --- | --- |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
@@ -166,7 +166,7 @@ Body model: [CompleteFulfillmentRequestInput](../models/DispatchFulfillmentReque
 | `allow_refunded_units` | Optional | boolean | Set to true to hand over units the buyer no longer paid for. Defaults to false. |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
@@ -213,7 +213,7 @@ const result = await client.fulfillments.complete("ful_01KEZF7C00F24WVSTTWR1FQX5
 
 ### fulfillments.create
 
-Creates a fulfillment for the specified quantities on a paid order. Idempotency-Key is required for every request because an inline shipped package can consume inventory. Save the key before sending and retry the same key and body after a lost response. GET /v1/fulfillments supports order_id and external_reference_id filters, but not idempotency_key; an empty list does not prove creation failed. If replay cannot recover the result, contact support with the original key and request ID instead of creating another fulfillment. A line that does not require fulfillment returns 400 INVALID_REQUEST with detail code NOT_ALLOWED at line_items[i].order_line_item_id; an unknown line ID returns 404 RESOURCE_NOT_FOUND. Use this when you manage fulfillment outside checkout; checkout creates fulfillments for the buyer's delivery selections. While Flint is creating those fulfillments, requests for their quantities return OPERATION_IN_PROGRESS with reason delivery_selection_materializing. Retrieve the order and use its fulfillments. Fails with `ACTION_NOT_ALLOWED` and reason `status_not_reached` when the order is not paid. See the fulfillment guide. Refunded units that still needed fulfillment are unavailable for assignment, including when creating a fulfillment with shipped packages.
+Creates a fulfillment for the specified quantities on an order that is paid or on payment terms (`is_on_payment_terms`). Idempotency-Key is required for every request because an inline shipped package can consume inventory. Save the key before sending and retry the same key and body after a lost response. GET /v1/fulfillments supports order_id and external_reference_id filters, but not idempotency_key; an empty list does not prove creation failed. If replay cannot recover the result, contact support with the original key and request ID instead of creating another fulfillment. A line that does not require fulfillment returns 400 INVALID_REQUEST with detail code NOT_ALLOWED at line_items[i].order_line_item_id; an unknown line ID returns 404 RESOURCE_NOT_FOUND. Use this when you manage fulfillment outside checkout; checkout creates fulfillments for the buyer's delivery selections. While Flint is creating those fulfillments, requests for their quantities return OPERATION_IN_PROGRESS with reason delivery_selection_materializing. Retrieve the order and use its fulfillments. Fails with `ACTION_NOT_ALLOWED` and reason `status_not_reached` when the order is neither paid nor on payment terms. For an order on payment terms with tracked stock, the first fulfillment commits the order's stock; if stock no longer covers the order, the request returns `INVENTORY_INSUFFICIENT` and creates nothing. See the fulfillment guide. Refunded units that still needed fulfillment are unavailable for assignment, including when creating a fulfillment with shipped packages.
 
 `POST /v1/fulfillments`
 
@@ -242,7 +242,7 @@ Body model: [CreateFulfillmentRequestInput](../models/CreateFulfillmentRequest.m
 | `local_delivery_details` | Optional | [CreateDeliveryFulfillmentDetailsInput](../models/CreateDeliveryFulfillmentDetails.md#createdeliveryfulfillmentdetails) | Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local delivery details you supply when creating a fulfillment: courier, timing window, instructions, and tracking. |
 | `location_id` | Optional | string | Merchant location responsible for this fulfillment. minLength: `1`. |
 | `metadata` | Optional | [MetadataRequestInput](../models/MetadataRequestInput.md#metadatarequestinput) | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: `50`. Map values: minLength: `1`. maxLength: `4096`. |
-| `order_id` | Required | string | Paid order whose quantities this fulfillment delivers. minLength: `1`. |
+| `order_id` | Required | string | Order whose quantities this fulfillment delivers. minLength: `1`. |
 | `pickup_details` | Optional | [CreatePickupFulfillmentDetailsInput](../models/CreatePickupFulfillmentDetails.md#createpickupfulfillmentdetails) | Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment: the pickup address, location, window, instructions, and curbside details. |
 | `recipient` | Optional | [FulfillmentRecipientRequestInput](../models/FulfillmentRecipientRequest.md#fulfillmentrecipientrequest) | Who receives the fulfillment. Recipient details you supply when creating or updating a fulfillment: name, email, phone, address, and handling instructions. |
 | `service_details` | Optional | [CreateServiceFulfillmentDetailsInput](../models/CreateServiceFulfillmentDetails.md#createservicefulfillmentdetails) | Details of a `service` fulfillment. Service details you supply when creating a fulfillment: the scheduled start and end, timezone, and notes. |
@@ -413,9 +413,9 @@ Body model: [FailFulfillmentRequestInput](../models/FailFulfillmentRequest.md#fa
 | --- | --- | --- | --- |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
-| `release_quantity` | Required | boolean | Whether the failed fulfillment releases its quantities for another fulfillment. false preserves the allocation. |
+| `release_quantity` | Required | boolean | Whether the failed fulfillment releases its quantities for another fulfillment. false keeps the quantities assigned and writes off any stock still committed to them. |
 
 #### Response
 
@@ -538,7 +538,7 @@ Body model: [HoldFulfillmentRequestInput](../models/HoldFulfillmentRequest.md#ho
 | --- | --- | --- | --- |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason` | Required | string | Why fulfillment work is paused or the service appointment was missed. Values: `"inventory_issue"`, `"address_issue"`, `"customer_request"`, `"provider_issue"`, `"scheduling_issue"`, `"fraud_review"`, `"other"`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
@@ -713,7 +713,7 @@ Body model: [MarkFulfillmentNoShowRequestInput](../models/MarkFulfillmentNoShowR
 | --- | --- | --- | --- |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason` | Required | string | Why fulfillment work is paused or the service appointment was missed. Values: `"customer_no_show"`, `"provider_no_show"`, `"location_unavailable"`, `"scheduling_error"`, `"other"`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
@@ -1048,7 +1048,7 @@ Body model: [ReleaseFulfillmentHoldRequestInput](../models/ReleaseFulfillmentHol
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
@@ -1119,11 +1119,11 @@ Body model: [ScheduleFulfillmentRequestInput](../models/ScheduleFulfillmentReque
 | --- | --- | --- | --- |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 | `scheduled_end_at` | Required | string | End of the service appointment window, after scheduled_start_at, as an RFC 3339 timestamp. Format: `date-time`. minLength: `1`. |
 | `scheduled_start_at` | Required | string | Start of the service appointment window, as an RFC 3339 timestamp. Format: `date-time`. minLength: `1`. |
-| `timezone` | Optional | string | IANA timezone of the service appointment. minLength: `1`. |
+| `timezone` | Optional | string | IANA timezone of the service appointment. Required if the fulfillment has no stored timezone. minLength: `1`. |
 
 #### Response
 

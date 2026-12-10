@@ -28,7 +28,7 @@ Field definitions: [OrderResponse.data.line_items[].categories[]](../models/Orde
 
 ### ProductUpdatedMerchantEventData.object fields 1.default_variant
 
-Field definitions: [ProductResponse.data.default_variant](../models/ProductResponse.md#productresponsedatadefault_variant).
+Field definitions: [ProductArchivedMerchantEventDataObject.default_variant](../models/ProductArchivedMerchantEventDataObject.md#productarchivedmerchanteventdataobjectdefault_variant).
 
 ### ProductUpdatedMerchantEventData.object fields 1.images[]
 

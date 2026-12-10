@@ -28,7 +28,7 @@ final class ResolvePaymentLinkRequestInput extends Model {
      */
     public function getClientReference(): string { return $this->get('client_reference'); }
     public function hasClientReference(): bool { return $this->has('client_reference'); }
-    /** Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as strings, and a required checkbox must be true. Text and textarea answers containing card numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. * (Value): string. minLength: 1.
+    /** Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as strings, and a required checkbox must be true. Text answers must be one line without line breaks or control characters. Text and textarea answers cannot contain Unicode bidirectional embedding, override, or isolate characters. Text and textarea answers containing card numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. * (Value): string. minLength: 1.
      * @return array<array-key, string>|\stdClass
      * @throws SdkError When custom_field_values is omitted; use hasCustomFieldValues() or valueOrDefault().
      */

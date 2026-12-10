@@ -124,7 +124,7 @@ final class FulfillmentEventCreatedMerchantEventDataObject extends Model {
      */
     public function getReason(): ?string { return $this->get('reason'); }
     public function hasReason(): bool { return $this->has('reason'); }
-    /** The note supplied when this action was requested.
+    /** The caller's note, or Flint's note when Flint made the change.
      * @return ?string
      */
     public function getReasonMessage(): ?string { return $this->get('reason_message'); }

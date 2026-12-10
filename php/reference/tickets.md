@@ -424,7 +424,7 @@ $result = $client->tickets->update('tkt_01ARZ3NDEKTSV4RRFFQ69G5FAV', [
 
 ### tickets.void
 
-Permanently voids an issued or checked-in ticket and releases its seat: the payment link's total_quantity_sold drops by one in the same transaction. Like a refund release, this doesn't change the link's version or send payment_link.updated. Nothing is refunded and the order's ticketed_event doesn't change. A later full refund of the order releases only its remaining valid tickets. A voided ticket returns 409 ACTION_NOT_ALLOWED with reason already_applied.
+Permanently voids an issued or checked-in ticket and releases its seat: the payment link's total_quantity_sold drops by one in the same transaction. Like a refund release, this doesn't change the link's version or send payment_link.updated. Nothing is refunded and the order's ticketed_event doesn't change. The ticket keeps its check-in time and method if it was checked in. A later full refund of the order releases only its remaining valid tickets. A voided ticket returns 409 ACTION_NOT_ALLOWED with reason already_applied.
 
 `POST /v1/tickets/{ticket_id}/void`
 

@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read string|null $description
  * @property-read string|null $expected_ship_date
  * @property-read int $expected_version
+ * @property-read LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass $fulfillment
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $gift_card_face_value_money
  * @property-read array{'email': string, 'message'?: string|null, 'name'?: string|null, 'send_at'?: string|\DateTimeInterface, 'sender_name'?: string}|object|null $gift_card_recipient
  * @property-read array<array-key, string|null>|\stdClass|null $metadata
@@ -17,7 +18,7 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $unit_price_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class UpdateLineItemRequestInput extends Model {
-    /** @param array{'description'?: string|null, 'expected_ship_date'?: string|null, 'expected_version'?: int, 'gift_card_face_value_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_recipient'?: array{'email': string, 'message'?: string|null, 'name'?: string|null, 'send_at'?: string|\DateTimeInterface, 'sender_name'?: string}|object|null, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'modifiers'?: list<OrderLineItemModifierRequestModelInput|array<array-key, mixed>|\stdClass>, 'name'?: string, 'product_type'?: string, 'quantity'?: int, 'subscription'?: array{'billing_interval': string, 'billing_interval_count': int, 'subscription_offer_id': string}|object|null, 'tax'?: OrderCalculatedLineItemTaxRequestInput|array<array-key, mixed>|\stdClass, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'description'?: string|null, 'expected_ship_date'?: string|null, 'expected_version'?: int, 'fulfillment'?: LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass, 'gift_card_face_value_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_recipient'?: array{'email': string, 'message'?: string|null, 'name'?: string|null, 'send_at'?: string|\DateTimeInterface, 'sender_name'?: string}|object|null, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'modifiers'?: list<OrderLineItemModifierRequestModelInput|array<array-key, mixed>|\stdClass>, 'name'?: string, 'product_type'?: string, 'quantity'?: int, 'subscription'?: array{'billing_interval': string, 'billing_interval_count': int, 'subscription_offer_id': string}|object|null, 'tax'?: OrderCalculatedLineItemTaxRequestInput|array<array-key, mixed>|\stdClass, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('UpdateLineItemRequestInput')); }
     /** Send null to clear description. minLength: 1.
      * @return string|null
@@ -31,12 +32,18 @@ final class UpdateLineItemRequestInput extends Model {
      */
     public function getExpectedShipDate(): string|null { return $this->get('expected_ship_date'); }
     public function hasExpectedShipDate(): bool { return $this->has('expected_ship_date'); }
-    /** Order version from the last order read, returned in data.version. Required when any of these fields is present: modifiers, gift_card_recipient, gift_card_face_value_money, subscription. Format: int64. minimum: 1.
+    /** Order version from the last order read, returned in data.version. Required when any of these fields is present: modifiers, gift_card_recipient, gift_card_face_value_money, subscription, fulfillment. Format: int64. minimum: 1.
      * @return int
      * @throws SdkError When expected_version is omitted; use hasExpectedVersion() or valueOrDefault().
      */
     public function getExpectedVersion(): int { return $this->get('expected_version'); }
     public function hasExpectedVersion(): bool { return $this->has('expected_version'); }
+    /** Replaces the fulfillment requirements for a custom line. The order must be open and unpaid, with no active payment attempt, checkout session, invoice, or delivery selection controlling delivery. The line must have no fulfillment quantities. Send expected_version from the order. Omit this field to keep the current requirements. Fulfillment requirements you supply for an order line item, such as allowed fulfillment types, package size and weight, and origin.
+     * @return LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When fulfillment is omitted; use hasFulfillment() or valueOrDefault().
+     */
+    public function getFulfillment(): mixed { return $this->get('fulfillment'); }
+    public function hasFulfillment(): bool { return $this->has('fulfillment'); }
     /** Selects the face value of an unpaid, unfunded gift card line within its frozen offer's custom_amount_bounds and reprices the order. Fixed-denomination offers accept only their current value. Omission preserves the value; null is not allowed. Requires expected_version from the order. Checkout credentials may send this field alone or together with gift_card_recipient. Currency must be USD. Amount must be between 1 and 200000 minor units, inclusive. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When gift_card_face_value_money is omitted; use hasGiftCardFaceValueMoney() or valueOrDefault().

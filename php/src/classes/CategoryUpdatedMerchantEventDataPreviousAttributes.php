@@ -75,7 +75,7 @@ final class CategoryUpdatedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getStatus(): string|null { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Number of promotions, return reasons and return policy versions that reference this category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above zero. anyOf[1] (Value): integer. Number of promotions, return reasons and return policy versions that reference this category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64. anyOf[2] (Value): null.
+    /** Number of promotions, return reasons, return policies, earning rules on unarchived loyalty programs, and unarchived loyalty rewards that reference this category. A return policy counts once if any of its versions references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above zero. anyOf[1] (Value): integer. Number of promotions, return reasons, return policies, earning rules on unarchived loyalty programs, and unarchived loyalty rewards that reference this category. A return policy counts once if any of its versions references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64. anyOf[2] (Value): null.
      * @return int|null
      */
     public function getTargetingReferenceCount(): int|null { return $this->get('targeting_reference_count'); }

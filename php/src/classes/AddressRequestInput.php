@@ -12,7 +12,7 @@ namespace Flint;
 final class AddressRequestInput extends Model {
     /** @param array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('AddressRequestInput')); }
-    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. minLength: 1. maxLength: 100. pattern: \S.
+    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Use one line without line breaks, control characters, or Unicode bidirectional embedding, override, or isolate characters. minLength: 1. maxLength: 100. pattern: \S.
      * @return string
      * @throws SdkError When city is omitted; use hasCity() or valueOrDefault().
      */
@@ -24,25 +24,25 @@ final class AddressRequestInput extends Model {
      */
     public function getCountry(): string { return $this->get('country'); }
     public function hasCountry(): bool { return $this->has('country'); }
-    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. minLength: 1. maxLength: 255. pattern: \S.
+    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Use one line without line breaks, control characters, or Unicode bidirectional embedding, override, or isolate characters. minLength: 1. maxLength: 255. pattern: \S.
      * @return string
      * @throws SdkError When line1 is omitted; use hasLine1() or valueOrDefault().
      */
     public function getLine1(): string { return $this->get('line1'); }
     public function hasLine1(): bool { return $this->has('line1'); }
-    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Send null or omit it when the address has none. minLength: 1. maxLength: 255. pattern: \S.
+    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Use one line without line breaks, control characters, or Unicode bidirectional embedding, override, or isolate characters. Send null or omit it when the address has none. minLength: 1. maxLength: 255. pattern: \S.
      * @return string|null
      * @throws SdkError When line2 is omitted; use hasLine2() or valueOrDefault().
      */
     public function getLine2(): string|null { return $this->get('line2'); }
     public function hasLine2(): bool { return $this->has('line2'); }
-    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Send null or omit it when the address has none. Required for US addresses. minLength: 1. maxLength: 20. pattern: \S.
+    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Use one line without line breaks, control characters, or Unicode bidirectional embedding, override, or isolate characters. Send null or omit it when the address has none. Required for US addresses. minLength: 1. maxLength: 20. pattern: \S.
      * @return string|null
      * @throws SdkError When postal_code is omitted; use hasPostalCode() or valueOrDefault().
      */
     public function getPostalCode(): string|null { return $this->get('postal_code'); }
     public function hasPostalCode(): bool { return $this->has('postal_code'); }
-    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Send null or omit it when the address has none. Required for US addresses. minLength: 1. maxLength: 100. pattern: \S.
+    /** Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after trimming. Use one line without line breaks, control characters, or Unicode bidirectional embedding, override, or isolate characters. Send null or omit it when the address has none. Required for US addresses. minLength: 1. maxLength: 100. pattern: \S.
      * @return string|null
      * @throws SdkError When state is omitted; use hasState() or valueOrDefault().
      */

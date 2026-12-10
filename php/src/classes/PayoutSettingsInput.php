@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read PayoutSettingsAutomaticIntervalChangeInput|array<array-key, mixed>|\stdClass $automatic_interval_change
  * @property-read list<MoneyMovementBlockedReasonInput|array<array-key, mixed>|\stdClass> $blocked_reasons
  * @property-read string|\DateTimeInterface|null $created_at
  * @property-read array<array-key, string>|\stdClass $default_payout_destinations
@@ -20,8 +21,14 @@ namespace Flint;
  * @property-read list<string> $weekly_payout_days
  * Presence-aware input; omitted fields throw when accessed. */
 final class PayoutSettingsInput extends Model {
-    /** @param array{'blocked_reasons': list<MoneyMovementBlockedReasonInput|array<array-key, mixed>|\stdClass>, 'created_at': string|\DateTimeInterface|null, 'default_payout_destinations': array<array-key, string>|\stdClass, 'delay_days': int, 'delay_days_override'?: int, 'interval': string, 'merchant_id': string, 'minimum_balance_currency_options'?: array<array-key, MoneyValueInput|array<array-key, mixed>|\stdClass>|\stdClass, 'monthly_payout_days': list<int>, 'next_actions': list<NextActionInput|array<array-key, mixed>|\stdClass>, 'payout_settings_id': string, 'statement_descriptor'?: string, 'status': string, 'updated_at': string|\DateTimeInterface|null, 'version': int, 'weekly_payout_days': list<string>, ...}|object $values */
+    /** @param array{'automatic_interval_change'?: PayoutSettingsAutomaticIntervalChangeInput|array<array-key, mixed>|\stdClass, 'blocked_reasons': list<MoneyMovementBlockedReasonInput|array<array-key, mixed>|\stdClass>, 'created_at': string|\DateTimeInterface|null, 'default_payout_destinations': array<array-key, string>|\stdClass, 'delay_days': int, 'delay_days_override'?: int, 'interval': string, 'merchant_id': string, 'minimum_balance_currency_options'?: array<array-key, MoneyValueInput|array<array-key, mixed>|\stdClass>|\stdClass, 'monthly_payout_days': list<int>, 'next_actions': list<NextActionInput|array<array-key, mixed>|\stdClass>, 'payout_settings_id': string, 'statement_descriptor'?: string, 'status': string, 'updated_at': string|\DateTimeInterface|null, 'version': int, 'weekly_payout_days': list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PayoutSettingsInput')); }
+    /** Present while Flint will change your payout schedule on its own. New live accounts start on weekly payouts every Monday. Once live payments captured in USD reach volume_threshold_money within volume_window_days, Flint switches the schedule to interval. Changing interval, weekly_payout_days, or monthly_payout_days yourself keeps your schedule and removes this field. Other changes don't. Absent when Flint won't change your schedule. Webhooks omit this field. Read it with GET /v1/payout-settings. The payout interval Flint will switch to automatically and the payment volume required for the switch.
+     * @return PayoutSettingsAutomaticIntervalChangeInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When automatic_interval_change is omitted; use hasAutomaticIntervalChange() or valueOrDefault().
+     */
+    public function getAutomaticIntervalChange(): mixed { return $this->get('automatic_interval_change'); }
+    public function hasAutomaticIntervalChange(): bool { return $this->has('automatic_interval_change'); }
     /** Why payouts can't run. Empty when nothing blocks them. [] (Value): {@see MoneyMovementBlockedReasonInput}. Why a money movement action is blocked, with an error code, a message, next steps, and who can resolve it.
      * @return list<MoneyMovementBlockedReasonInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When blocked_reasons is omitted; use hasBlockedReasons() or valueOrDefault().

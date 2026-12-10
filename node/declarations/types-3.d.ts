@@ -1,76 +1,401 @@
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-48.js';
 import type {
-    BuyerLicenseKeyActivation,
-    BuyerLicenseKey,
+    BuyerInvoice,
     BuyerFulfillment,
     BuyerErrorRemediation,
     BuyerExpandedPaymentIntentSummary,
     BuyerExpandedPaymentIntentSummaryPreviousAttributes,
     BuyerExpandedOrderSummary
 } from './types-2.js';
-import type { ResponseMeta, ReturnEligibilitySelection } from './types-65.js';
-import type { BuyerAction, BundleComponent } from './types-1.js';
+import type { ResponseMeta } from './types-68.js';
+import type { Address } from './types-0.js';
+import type { InvoiceDiscount } from './types-37.js';
+import type { InvoiceLineItem } from './types-38.js';
+import type { InvoiceTip } from './types-40.js';
 import type {
-    BuyerSetupCollection,
-    BuyerTip,
-    BuyerSelectableOrderPaymentIntent,
-    BuyerReturnRefundEstimate,
-    BuyerReturnResolutionPreview
-} from './types-4.js';
-import type { CheckoutBuyerContact } from './types-6.js';
-import type { DeferredPromotion, CustomerTaxExemptionCoverage } from './types-18.js';
-import type {
-    OrderAuthorizationAmounts,
+    OrderCharge,
     OrderDeliveryDestination,
     OrderDeliverySummary,
     OrderDiscount,
-    OrderCalculatedChargeTax,
     OrderCalculatedLineItemTax
-} from './types-47.js';
+} from './types-50.js';
+import type { TaxBreakdown } from './types-79.js';
+import type { TaxCurrencyConversion, TaxIdentity, TaxReverseCharge } from './types-80.js';
+import type { BuyerAction, BundleComponent } from './types-1.js';
+import type { LoyaltyEnrollmentEarningRule, LoyaltyPointsName } from './types-43.js';
+import type { PromotionRuleGroup, PromotionSchedule, PurchasedGiftCard } from './types-64.js';
+import type { LoyaltyRewardDiscount } from './types-44.js';
+import type { LoyaltyTransactionEarning } from './types-45.js';
+import type { BuyerSetupCollection, BuyerSelectableOrderPaymentIntent } from './types-4.js';
+import type { BuyerTip, CardDetails } from './types-5.js';
+import type { CheckoutBuyerContact, CategoryReference } from './types-6.js';
+import type { DeferredPromotion } from './types-19.js';
+import type { OrderAuthorizationAmounts, OrderCalculatedChargeTax } from './types-49.js';
 import type {
     OrderGiftCardEstimate,
     OrderGiftCardSelection,
     OrderGiftCardSettlement,
+    OrderLoyalty,
     OrderLineItemFulfillmentQuantities,
     OrderLineItemFulfillmentRequirements,
-    OrderLineItemRefundable
-} from './types-48.js';
-import type {
-    OrderReturnCreditSettlement,
-    OrderSettlementAmounts,
-    OrderLineSubscriptionOfferSummary,
-    OrderPaymentAttemptPaymentMethodSave
-} from './types-49.js';
-import type { PricingAmounts, PricePreviewSchedule } from './types-59.js';
-import type { TicketedEvent, TextModifierRequest } from './types-78.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
-import type { CategoryReference, CardDetails } from './types-5.js';
-import type { Dimensions } from './types-26.js';
-import type { GiftCardPurchaseSnapshot } from './types-31.js';
-import type { Image } from './types-32.js';
+    OrderLineItemRefundable,
+    OrderLineSubscriptionOfferSummary
+} from './types-51.js';
+import type { OrderReturnCreditSettlement, OrderSettlementAmounts, OrderPaymentAttemptPaymentMethodSave } from './types-52.js';
+import type { PricingAmounts, PricePreviewSchedule } from './types-61.js';
+import type { TicketedEvent, TextModifierRequest } from './types-81.js';
+import type { Dimensions } from './types-27.js';
+import type { GiftCardPurchaseSnapshot, Image } from './types-32.js';
 import type { LineItemInventorySnapshot } from './types-42.js';
-import type { PurchasedGiftCard } from './types-62.js';
-import type { SelectedProductOption } from './types-70.js';
-import type { SubscribedLine, StripeClientSetup } from './types-72.js';
-import type { Weight } from './types-83.js';
-import type { PaymentAttemptGiftCardRedemption, PaymentErrorSummary, PaymentFulfillmentHold } from './types-53.js';
-import type { PendingPaymentAction } from './types-57.js';
-import type { DeliveryChargeTaxCalculationRequest } from './types-19.js';
-import type { TaxBreakdown } from './types-76.js';
-import type { TaxReverseCharge } from './types-77.js';
-import type { Address } from './types-0.js';
-import type {
-    ReturnHandoffRequirementLineItem,
-    ReturnFinancialSummary,
-    ReturnExchangeVariant,
-    ReturnLineItemValue,
-    ReturnLineItemDecisionProposal,
-    ReturnPolicyAdjustmentProposal
-} from './types-66.js';
-import type { PaymentSourceSummary } from './types-56.js';
-import type { PaymentMethodConsent } from './types-55.js';
-import type { ExpandedCustomerSummary } from './types-27.js';
-import type { RefundLineItemAllocation, RefundTaxBreakdownRefund, RefundTenderAllocation } from './types-63.js';
-import type { ReturnReasonSummary } from './types-67.js';
+import type { SelectedProductOption } from './types-73.js';
+import type { SubscribedLine, StripeClientSetup } from './types-75.js';
+import type { Weight } from './types-86.js';
+import type { PaymentAttemptGiftCardRedemption } from './types-55.js';
+import type { PendingPaymentAction } from './types-60.js';
+import type { DeliveryChargeTaxCalculationRequest } from './types-20.js';
+import type { CustomerTaxExemptionCoverage } from './types-18.js';
+import type { ReturnHandoffRequirementLineItem } from './types-69.js';
+import type { PaymentErrorSummary, PaymentFulfillmentHold } from './types-56.js';
+import type { PaymentSourceSummary } from './types-59.js';
+import type { PaymentMethodConsent } from './types-58.js';
+import type { ExpandedCustomerSummary } from './types-28.js';
+import type { RefundLineItemAllocation, RefundTaxBreakdownRefund, RefundTenderAllocation } from './types-66.js';
+/** An attempt to collect payment for an invoice. */
+export type BuyerInvoicePaymentAttempt = {
+    /**
+     * When the attempt was canceled. An attempt canceled with its checkout session before payment
+     * started may not have it. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "canceled_at"?: string;
+    /**
+     * When cancellation of this attempt was last requested. It stays set when the payment
+     * processor refuses the cancellation or the payment settles first, so read status and
+     * canceled_at for the outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "cancellation_requested_at"?: string;
+    /**
+     * The hosted or headless checkout session the buyer pays through. Absent for automatic
+     * charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_id"?: string;
+    /**
+     * The amount this attempt collects: the outstanding balance, or the targeted schedule entry's
+     * outstanding amount. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "expected_amount_money": MoneyValue;
+    /**
+     * When a checkout attempt expires, matching its checkout session. Absent for automatic
+     * charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+    /** The invoice this attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
+    "invoice_id": string;
+    /** Flint invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". */
+    "invoice_payment_attempt_id": string;
+    /**
+     * The schedule entry this attempt collects. Absent when the attempt collects the invoice
+     * balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Why the payment failed. Present only when status is failed. Why a payment attempt failed: a
+     * normalized `code`, a message, when it failed, and recovery guidance.
+     */
+    "last_payment_error"?: BuyerPaymentErrorSummary;
+    /**
+     * The payment intent behind this attempt. Absent until payment starts, such as a hosted
+     * attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
+     * Value enum: "card", "ach_debit", "gift_card".
+     */
+    "rail": "card" | "ach_debit" | "gift_card" | (string & {});
+    /**
+     * When this attempt first settled successfully. Duplicate payment notifications preserve this
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "settled_at"?: string;
+    /** When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at"?: string;
+    /**
+     * Current payment attempt status. succeeded means this attempt completed successfully, even if
+     * the invoice still has an outstanding balance. invoice_payment_attempt.succeeded reports that
+     * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
+     */
+    "status": "open" | "succeeded" | "failed" | "canceled" | "expired" | "processing" | (string & {});
+    /**
+     * When this attempt last changed. Duplicate payment notifications preserve this timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+};
+/** A response containing `BuyerInvoice` data. */
+export type BuyerInvoiceResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A bill issued to a
+     * customer.
+     */
+    "data": BuyerInvoice;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Invoice details captured at issue. Buyer views omit merchant exemption evidence references. */
+export type BuyerInvoiceSnapshot = {
+    /**
+     * Billing address captured on the invoice. Kept after the customer is deleted, because an
+     * issued invoice must keep it. A postal address. Every address has country. Addresses Flint
+     * checked as complete (customer and saved addresses, merchant, location, invoice, order
+     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
+     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
+     * buyer locations and postal-code tax locations hold only what was provided, such as
+     * postal_code and country.
+     */
+    "billing_address"?: Address;
+    /** The backing order's buyer note, captured on the invoice. */
+    "buyer_note"?: string;
+    /**
+     * Buyer tax identity captured on the invoice. Null when none was recorded. anyOf[1] (Value):
+     * {@link TaxIdentity}. Merchant-provided legal identity displayed on invoices and credit
+     * notes. Flint does not verify IDs. On a customer, automatic tax sends the tax ID for an EU,
+     * GB, AU or NZ destination to its tax provider, which can apply a reverse charge; other IDs do
+     * not change tax treatment. Tax IDs are an owned collection in display order; replacing the
+     * array requires the parent's expected_version. Existing entries retain their document_tax_id;
+     * omit an entry to remove it, or omit its ID to add one. anyOf[2] (Value): null.
+     */
+    "buyer_tax_identity": ((TaxIdentity) | (null));
+    /**
+     * The backing order's service charges, frozen at issue. [] (Value): {@link OrderCharge}. An
+     * additional charge applied to an order.
+     */
+    "charges"?: Array<OrderCharge>;
+    /**
+     * Buyer name captured on the invoice. Kept after the customer is deleted, because an issued
+     * invoice must keep it.
+     */
+    "customer_display_name"?: string;
+    /** Buyer email captured on the invoice. */
+    "customer_email"?: string;
+    /**
+     * The discounts applied to the backing order, frozen at issue. [] (Value): {@link
+     * InvoiceDiscount}. A discount applied to an invoice, with its source, the discount amount,
+     * the amount actually applied, and any promotion.
+     */
+    "discounts"?: Array<InvoiceDiscount>;
+    /**
+     * The backing order's internal note, captured on the invoice. Merchant reads only; buyer reads
+     * leave it out.
+     */
+    "internal_note"?: string;
+    /**
+     * The billed line items, frozen at issue. A draft previews the backing order's lines. []
+     * (Value): {@link InvoiceLineItem}. A line item on an invoice.
+     */
+    "line_items"?: Array<InvoiceLineItem>;
+    /**
+     * Your business name as shown on the invoice. A draft shows your current name; issue freezes
+     * it.
+     */
+    "merchant_display_name"?: string;
+    /**
+     * The tip requested on the backing order, frozen at issue. Absent when none was requested. A
+     * tip requested on an invoice, set as a fixed amount or a percentage, with an optional name
+     * and description.
+     */
+    "requested_tip"?: InvoiceTip;
+    /**
+     * Seller tax identity captured on the invoice. Null when none was recorded. anyOf[1] (Value):
+     * {@link TaxIdentity}. Merchant-provided legal identity displayed on invoices and credit
+     * notes. Flint does not verify IDs. On a customer, automatic tax sends the tax ID for an EU,
+     * GB, AU or NZ destination to its tax provider, which can apply a reverse charge; other IDs do
+     * not change tax treatment. Tax IDs are an owned collection in display order; replacing the
+     * array requires the parent's expected_version. Existing entries retain their document_tax_id;
+     * omit an entry to remove it, or omit its ID to add one. anyOf[2] (Value): null.
+     */
+    "seller_tax_identity": ((TaxIdentity) | (null));
+    /**
+     * Tax jurisdiction rows for this invoice. A draft previews the backing order's current rows;
+     * issue freezes them, and the API, hosted invoice, and PDF share the frozen rows. External tax
+     * produces these rows, and so does automatic tax outside the US, one per national or
+     * provincial tax. US automatic tax doesn't, so a US automatic-tax invoice reports its tax in
+     * pricing_amounts and each line's tax_money. On a newly issued external-tax invoice, rows sum
+     * to Invoice.pricing_amounts.tax_money, and rows with price_mode inclusive sum to
+     * Invoice.pricing_amounts.inclusive_tax_money. A row's order_line_item_id matches the same
+     * field on InvoiceLineItem; order_charge_id names a charge in charges. Always [] when no tax
+     * rows apply. Some older external-tax invoices have no frozen rows. [] (Value): {@link
+     * TaxBreakdown}. The tax calculated for one jurisdiction on an order, line item, or charge,
+     * with the taxable amount, rate or flat amount, and tax.
+     */
+    "tax_breakdowns": Array<TaxBreakdown>;
+    /**
+     * VAT stated in the currency of the country that charges it, one entry per currency, frozen at
+     * issue. EU member states require their national currency and the UK requires sterling. Each
+     * entry gives the converted VAT, the converted taxable amount, and the rate with its source
+     * and date. Present for VAT above zero charged by an EU member state or the UK; always []
+     * otherwise, including reverse charge, invoices in that currency already, and invoices issued
+     * before conversions were recorded. The invoice PDF prints the same figures. [] (Value):
+     * {@link TaxCurrencyConversion}. VAT on an issued document converted into the currency of the
+     * country whose VAT is charged.
+     */
+    "tax_currency_conversions": Array<TaxCurrencyConversion>;
+    /**
+     * Exemption assessment captured on this invoice, without the merchant's evidence reference.
+     * Omitted when no assessment was recorded, including on older invoices. An exemption and a
+     * reverse charge never apply to the same invoice: when an exemption applies, Flint calculates
+     * no tax, so tax_reverse_charge is null. The recorded exemption assessment, without merchant
+     * evidence references.
+     */
+    "tax_exemption"?: BuyerOrderTaxExemption;
+    /**
+     * The order's reverse charge, frozen when the invoice is issued: the buyer accounts for the
+     * tax, and documents print "Reverse charge" with the buyer's tax ID. `null` when no reverse
+     * charge applies, including when an exemption applies: Flint calculates no tax for an exempt
+     * sale, so the two never appear on the same invoice. Drafts preview the order's current value.
+     * anyOf[1] (Value): {@link TaxReverseCharge}. The buyer accounts for the tax under the reverse
+     * charge. Rows that carry it have `taxability_reason` `reverse_charge` and no tax. anyOf[2]
+     * (Value): null.
+     */
+    "tax_reverse_charge"?: ((TaxReverseCharge) | (null));
+};
+/** A license key issued to the current buyer. */
+export type BuyerLicenseKey = {
+    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+    "activation_limit": number | null;
+    /** Number of currently active installations. Format: int32. */
+    "active_activation_count": number;
+    /**
+     * ID of the component in the order line's bundle_components that this key was issued for. Null
+     * when the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     */
+    "bundle_component_id": string | null;
+    /**
+     * Whether the buyer can resend the license key email. The resend request checks cooldown and
+     * deliverability. [] (Value): {@link BuyerAction}. One thing a buyer can do with an order,
+     * subscription, invoice or return they read through /v1/me. Show the actions with is_required
+     * as what needs the buyer's attention, and the first available action as the primary action on
+     * the resource's page in your account.
+     */
+    "buyer_actions": Array<BuyerAction>;
+    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string | null;
+    /**
+     * When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string | null;
+    /**
+     * The full assigned key. Present only on list responses where Flint verified access to the
+     * key.
+     */
+    "key"?: string;
+    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
+    "key_last4": string | null;
+    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+    "license_key_id": string;
+    /**
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string | null;
+    /**
+     * The owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string | null;
+    /**
+     * The product ID. For a bundle key, this identifies the component's product. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /** How the key was supplied. Value enum: "generated", "pool". */
+    "source": "generated" | "pool" | (string & {});
+    /**
+     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+     * "active", "disabled", "expired".
+     */
+    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+    /**
+     * The owning subscription. Null when the key belongs to an order line. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string | null;
+    /**
+     * The owning subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     */
+    "subscription_line_item_id": string | null;
+    /**
+     * The key's position on the owning line, starting at 1. For a bundle line, keys are numbered
+     * in bundle_components order. Use bundle_component_id to identify the component. Format:
+     * int32.
+     */
+    "unit_ordinal": number;
+    /**
+     * When the license key version last changed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+    /**
+     * The product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** A top-level child of a license key representing one of the buyer's installations. */
+export type BuyerLicenseKeyActivation = {
+    /**
+     * Whether the buyer can release this activation. [] (Value): {@link BuyerAction}. One thing a
+     * buyer can do with an order, subscription, invoice or return they read through /v1/me. Show
+     * the actions with is_required as what needs the buyer's attention, and the first available
+     * action as the primary action on the resource's page in your account.
+     */
+    "buyer_actions": Array<BuyerAction>;
+    /** When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * When the activation was last checked, updated at most once an hour. Null when the activation
+     * has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "last_validated_at": string | null;
+    /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
+    "license_key_activation_id": string;
+    /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+    "license_key_id": string;
+    /** The name supplied by the app. Null when erased. */
+    "name": string | null;
+    /** The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id": string;
+    /**
+     * When the activation was released. Null when it is active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "released_at": string | null;
+    /** The activation state. Value enum: "active", "released". */
+    "status": "active" | "released" | (string & {});
+    /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
 /** A page of `BuyerLicenseKeyActivation` objects. */
 export type BuyerLicenseKeyActivationListResponse = {
     /**
@@ -154,6 +479,423 @@ export type BuyerLicenseKeyResponse = {
      */
     "request_id": string;
 };
+/** A customer's membership and points in a loyalty program. */
+export type BuyerLoyaltyAccount = {
+    /**
+     * Why the account was archived. Null when the account is still open. Value enum: "merchant",
+     * "customer_request", "customer_deleted", null.
+     */
+    "archived_reason": "merchant" | "customer_request" | "customer_deleted" | null | (string & {}) | null;
+    /**
+     * Spendable points. Subtract reserved_points from points_balance and use zero if the result is
+     * negative. Format: int64. minimum: 0.
+     */
+    "available_points": number;
+    /** When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The Flint ID of the customer. pattern: ^cus_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /** When this account joined the program. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "enrolled_at": string;
+    /**
+     * When the latest earn or redemption posted. Null when neither has posted. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "last_activity_at": string | null;
+    /**
+     * The sum of earns and earn reversals, or zero if the sum is negative. Format: int64. minimum:
+     * 0.
+     */
+    "lifetime_points": number;
+    /**
+     * The Flint ID of the account. pattern: ^lya_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lya_01KEZF7C00RBTT7GJAWBT2GDH2".
+     */
+    "loyalty_account_id": string;
+    /**
+     * The Flint ID of the program. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * The total points in the account, including reserved points. An earn reversal can leave a
+     * negative balance. Format: int64.
+     */
+    "points_balance": number;
+    /** Points held for payment in progress. Format: int64. minimum: 0. */
+    "reserved_points": number;
+    /** The account's enrollment status. Value enum: "active", "inactive", "archived". */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /** When the account last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** A page of `BuyerLoyaltyAccount` objects. */
+export type BuyerLoyaltyAccountListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerLoyaltyAccount}. A customer's membership and points in a loyalty program.
+     */
+    "data": Array<BuyerLoyaltyAccount>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `BuyerLoyaltyAccount` data. */
+export type BuyerLoyaltyAccountResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A customer's membership
+     * and points in a loyalty program.
+     */
+    "data": BuyerLoyaltyAccount;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The earning rule details visible to buyers. */
+export type BuyerLoyaltyEarningRule = ((BuyerLoyaltySpendEarningRule)
+    | (BuyerLoyaltyOrderEarningRule)
+    | (BuyerLoyaltyItemEarningRule)
+    | (LoyaltyEnrollmentEarningRule)
+    | (Record<string, unknown>));
+/** The `item` variant of `BuyerLoyaltyEarningRule`. */
+export type BuyerLoyaltyItemEarningRule = {
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups.
+     */
+    "item_rules": PromotionRuleGroup;
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id": string;
+    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
+    "name": string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
+     * null.
+     */
+    "schedule": ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "item". */
+    "type": "item" | (string & {});
+};
+/** The `order` variant of `BuyerLoyaltyEarningRule`. */
+export type BuyerLoyaltyOrderEarningRule = {
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id": string;
+    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
+    "name": string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
+     * null.
+     */
+    "schedule": ((PromotionSchedule) | (null));
+    /** Selects how the rule earns points. Value enum: "order". */
+    "type": "order" | (string & {});
+};
+/** The merchant environment's rules and settings for earning and redeeming points. */
+export type BuyerLoyaltyProgram = {
+    /** When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Owned members of the program. The rules add together and are returned in ID order. The order
+     * you send them in has no effect. maxItems: 20. [] (Value): {@link BuyerLoyaltyEarningRule}.
+     * The earning rule details visible to buyers.
+     */
+    "earning_rules": Array<BuyerLoyaltyEarningRule>;
+    /**
+     * The program's Flint ID. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /** Name of the program shown to buyers. minLength: 1. maxLength: 255. */
+    "name": string;
+    /**
+     * The singular and plural names of the program's points. The singular and plural names buyers
+     * see for program points.
+     */
+    "points_name": LoyaltyPointsName;
+    /**
+     * Whether the program is active or paused. Paused programs have status inactive. Value enum:
+     * "active", "inactive".
+     */
+    "status": "active" | "inactive" | (string & {});
+    /** When the resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+};
+/** A page of `BuyerLoyaltyProgram` objects. */
+export type BuyerLoyaltyProgramListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerLoyaltyProgram}. The merchant environment's rules and settings for earning and
+     * redeeming points.
+     */
+    "data": Array<BuyerLoyaltyProgram>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A discount available in a program's catalog at a fixed points cost. */
+export type BuyerLoyaltyReward = {
+    /** When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Description shown to buyers. Null when no description is set. minLength: 1. maxLength: 500.
+     */
+    "description": string | null;
+    /**
+     * The deal. An order keeps a copy when it applies this reward. The discount buyers receive
+     * when they redeem a reward.
+     */
+    "discount": LoyaltyRewardDiscount;
+    /**
+     * The program's Flint ID. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * The reward's Flint ID. pattern: ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
+     */
+    "loyalty_reward_id": string;
+    /** Name shown in the catalog and on an order's discount line. minLength: 1. maxLength: 255. */
+    "name": string;
+    /** Number of points required for this reward. Format: int64. minimum: 1. maximum: 10000000. */
+    "points_cost": number;
+    /**
+     * Whether the reward is active, paused, or archived. Value enum: "active", "inactive",
+     * "archived".
+     */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /** The reward's kind. Set on create. Value enum: "discount". */
+    "type": "discount" | (string & {});
+    /** When the resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** A page of `BuyerLoyaltyReward` objects. */
+export type BuyerLoyaltyRewardListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerLoyaltyReward}. A discount available in a program's catalog at a fixed points cost.
+     */
+    "data": Array<BuyerLoyaltyReward>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The `spend` variant of `BuyerLoyaltyEarningRule`. */
+export type BuyerLoyaltySpendEarningRule = {
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. Null when the rule has no additional conditions. anyOf[1] (Value):
+     * {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups. anyOf[2] (Value): null.
+     */
+    "item_rules": ((PromotionRuleGroup) | (null) | (unknown));
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id": string;
+    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
+    "name": string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
+     * null.
+     */
+    "schedule": ((PromotionSchedule) | (null));
+    /**
+     * Replaced as a whole: send the amount and currency. Each full unit of this spend earns the
+     * rule's points. amount (Required): integer string. Amount in cents required to earn one
+     * increment of points. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 1. currency (Required): string. Uses ISO 4217 currency codes. Value
+     * enum: "USD".
+     */
+    "spend_money": {
+        /**
+         * Amount in cents required to earn one increment of points. Use an integer string (decimal
+         * digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /** Uses ISO 4217 currency codes. Value enum: "USD". */
+        "currency": "USD" | (string & {});
+    };
+    /** Selects how the rule earns points. Value enum: "spend". */
+    "type": "spend" | (string & {});
+};
+/** An immutable signed change to a loyalty account's points balance. */
+export type BuyerLoyaltyTransaction = {
+    /** When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The Flint ID of the customer. pattern: ^cus_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /** Description shown to the buyer. Null when no description is recorded. maxLength: 255. */
+    "description": string | null;
+    /**
+     * Points per earning rule for program earns and earn reversals. Null when no program earning
+     * rules contributed to the posting. [] (Value): {@link LoyaltyTransactionEarning}. The points
+     * contributed by one earning rule.
+     */
+    "earnings": Array<LoyaltyTransactionEarning> | null;
+    /**
+     * The Flint ID of the account. pattern: ^lya_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lya_01KEZF7C00RBTT7GJAWBT2GDH2".
+     */
+    "loyalty_account_id": string;
+    /**
+     * The Flint ID of the program. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * The related reward ID for a redemption or redemption reversal. Null when the posting has no
+     * associated reward. The reward must belong to the account's program. pattern:
+     * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
+     */
+    "loyalty_reward_id": string | null;
+    /**
+     * The Flint ID of the transaction. pattern: ^lyt_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyt_01KEZF7C00T5DD31YDX4MD4FSK".
+     */
+    "loyalty_transaction_id": string;
+    /**
+     * The related order ID. Null when the posting has no associated order. On an API posting this
+     * labels the transaction without affecting order earning. pattern:
+     * ^ord_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string | null;
+    /** Whether Flint or an API caller posted this entry. Value enum: "program", "api". */
+    "origin": "program" | "api" | (string & {});
+    /** The signed change to the account's balance. Always nonzero. Format: int64. */
+    "points": number;
+    /**
+     * Why points were added or removed. Value enum: "earn", "earn_reversal", "redeem",
+     * "redeem_reversal", "adjustment", "forfeiture".
+     */
+    "transaction_type": "earn"
+        | "earn_reversal"
+        | "redeem"
+        | "redeem_reversal"
+        | "adjustment"
+        | "forfeiture"
+        | (string & {});
+};
+/** A page of `BuyerLoyaltyTransaction` objects. */
+export type BuyerLoyaltyTransactionListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerLoyaltyTransaction}. An immutable signed change to a loyalty account's points balance.
+     */
+    "data": Array<BuyerLoyaltyTransaction>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /** A customer's purchase and its payment and fulfillment progress. */
 export type BuyerOrder = {
     /**
@@ -167,10 +909,11 @@ export type BuyerOrder = {
      */
     "authorization_amounts"?: OrderAuthorizationAmounts;
     /**
-     * Spendable cards directly linked to the buyer whose email this checkout credential confirmed.
-     * Omitted when no credit is available. [] (Value): {@link OrderGiftCardSelection}. A gift card
-     * available to pay an order, with its available balance and the last four characters of its
-     * code.
+     * Spendable cards linked to the customer authorized to use store credit in this checkout.
+     * Available with the headless checkout token for a merchant-named customer or a credential
+     * issued by checkout email confirmation. Omitted when no credit is available. [] (Value):
+     * {@link OrderGiftCardSelection}. A gift card available to pay an order, with its available
+     * balance and the last four characters of its code.
      */
     "available_store_credit"?: Array<OrderGiftCardSelection>;
     /**
@@ -186,9 +929,10 @@ export type BuyerOrder = {
      */
     "buyer_actions": Array<BuyerAction>;
     /**
-     * Email and phone saved when payment started, from the pay request's buyer_contact or the
-     * paying checkout session's saved contact. It does not change the linked customer. Buyer
-     * contact supplied with payment or saved during checkout.
+     * Email and phone saved when payment started, from the pay request or checkout session. After
+     * payment, Flint can fill an empty phone field on the linked customer and can also fill an
+     * empty email field for checkout sessions. Buyer contact supplied with payment or saved during
+     * checkout.
      */
     "buyer_contact"?: CheckoutBuyerContact;
     /** A note to the buyer. */
@@ -309,6 +1053,16 @@ export type BuyerOrder = {
      */
     "governing_delivery_selection_id": string | null;
     /**
+     * Whether any quantity is still waiting for handoff. True when fulfillment_status is
+     * not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment,
+     * pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked,
+     * packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups,
+     * dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show
+     * fulfillments count only through quantity they release. This field is computed at read time
+     * and is independent of payment status.
+     */
+    "has_unshipped_quantity": boolean;
+    /**
      * The invoice associated with this order. Null when the order has no linked invoice. A
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
@@ -317,9 +1071,10 @@ export type BuyerOrder = {
     "invoice_id": string | null;
     /**
      * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
-     * after the day it was issued. It follows the invoice, so it changes without advancing the
-     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
-     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     * after the day it was issued. Fulfillment does not wait for payment while this is true. It
+     * follows the invoice, so it changes without advancing the order's `version`. `false` for an
+     * order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
+     * that is paid, credited or written off.
      */
     "is_on_payment_terms": boolean;
     /**
@@ -327,6 +1082,17 @@ export type BuyerOrder = {
      * {@link BuyerOrderLineItem}. An item purchased in an order.
      */
     "line_items": Array<BuyerOrderLineItem>;
+    /**
+     * Loyalty for an active program or a recorded earning decision. Null when there is neither an
+     * active program nor a recorded decision, or when loyalty data is temporarily unavailable.
+     * Points can change without advancing the order version. Order webhooks omit this field. Read
+     * the order for current points, or use loyalty_transaction.created and loyalty_account.updated
+     * to follow postings. anyOf[1] (Value): {@link OrderLoyalty}. Loyalty points earned or
+     * estimated for this order. Example:
+     * {"can_apply_reward":true,"earned_points":null,"estimated_points":42,"loyalty_program_id":"lyp_01KEZF7C0083JRQXG1X4BTTXX3","points_name":{"plural":"beans","singular":"bean"}}.
+     * anyOf[2] (Value): null.
+     */
+    "loyalty": ((OrderLoyalty) | (null));
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
     "merchant_id": string;
     /**
@@ -379,6 +1145,11 @@ export type BuyerOrder = {
      * written-off amount. Value enum: "unpaid", "partially_paid", "paid".
      */
     "payment_status": "unpaid" | "partially_paid" | "paid" | (string & {});
+    /**
+     * When the buyer placed this order on account at checkout. Null when it was not placed on
+     * account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "placed_on_account_at": string | null;
     /**
      * Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order.
      * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
@@ -618,6 +1389,14 @@ export type BuyerOrderLineItem = ({
     "categories": Array<CategoryReference>;
     /** Description of the item as sold. */
     "description"?: string;
+    /**
+     * The variant's digital delivery link when this line was created. Merchant credentials always
+     * receive it. Checkout and Account order reads receive it once the order is paid in full. It
+     * is null before then, after the line or order is fully refunded, or if a lost dispute leaves
+     * the order underpaid. Buyer mutation replays return null. Null when the line was sold without
+     * a link. Format: uri. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
+     */
+    "digital_delivery_url": string | null;
     /**
      * Discount value allocated to this line item. Monetary amount represented as integer minor
      * units plus an ISO 4217 currency code.
@@ -972,6 +1751,16 @@ export type BuyerOrderPaymentAttempt = {
      */
     "payment_method_save"?: OrderPaymentAttemptPaymentMethodSave;
     /**
+     * Current return outcome from Get order payment attempt. Absent when no return is known. Value
+     * enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged".
+     */
+    "payment_return_status"?: "pending"
+        | "refunded"
+        | "authorization_released"
+        | "needs_attention"
+        | "not_charged"
+        | (string & {});
+    /**
      * Steps the buyer must finish in your client before the attempt can continue, such as
      * authentication. Empty when none is pending. Complete them, then resume the attempt. []
      * (Value): {@link PendingPaymentAction}. Client-side action required before continuing a
@@ -1140,14 +1929,10 @@ export type BuyerOrderTax = {
      */
     "status": "not_required" | "requires_location" | "calculated" | "exempt" | "incomplete" | (string & {});
     /**
-     * Read-only, sorted ISO 3166-1 alpha-2 destination countries where automatic tax can calculate
-     * every taxable line. Present only when tax is enabled in automatic mode. US destinations are
-     * covered for categories supported by automatic tax. In Canada, EU member states, GB, AU and
-     * NZ, only digital_goods, software and saas are covered. Services, professional services,
-     * physical goods and taxable charges are unsupported outside the US. The list is empty when an
-     * unsettled taxable item has an unsupported category or the checkout needs an active tax
-     * connection. Read tax-connection.coverage for category scopes. Intersect with delivery
-     * supported_countries when collecting a shipping address. [] (Value): string.
+     * Read-only. Present only when automatic tax limits the countries this order can be taxed in.
+     * Lists the sorted ISO 3166-1 alpha-2 countries it accepts. Empty when automatic tax can't
+     * calculate the order anywhere until its setup is fixed. Omitted when automatic tax accepts
+     * every country. [] (Value): string.
      */
     "supported_countries"?: Array<string>;
     /**
@@ -1652,7 +2437,8 @@ export type BuyerPaymentErrorSummary = {
      * "payment_blocked", "expired_card", "incorrect_cvc", "processing_error",
      * "payment_method_unavailable", "payment_method_declined", "payment_not_completed",
      * "payment_action_expired", "payment_method_temporarily_unavailable", "incorrect_pin",
-     * "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch", "payment_failed".
+     * "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch",
+     * "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed".
      */
     "code": "card_declined"
         | "card_details_outdated"
@@ -1676,6 +2462,8 @@ export type BuyerPaymentErrorSummary = {
         | "pin_try_exceeded"
         | "pin_required"
         | "confirmation_token_account_mismatch"
+        | "confirmation_token_options_mismatch"
+        | "merchant_not_accepting_payments"
         | "payment_failed"
         | (string & {});
     /**
@@ -2119,17 +2907,16 @@ export type BuyerPaymentRefund = {
      */
     "amount_money": MoneyValue;
     /**
-     * Why a refund failed or a payment refund was canceled. Failed and canceled amounts become
-     * refundable again, except a refund with reason payment_returned that failed with
-     * payment_disputed: the buyer won a dispute on the charge, so nothing is left to refund. A
-     * payment_returned refund that failed with refund_abandoned can't be retried through Flint
-     * either: the money is in your balance. Flint hasn't repaid the buyer. Repay them another way
-     * if you haven't already. Fix the cause, then create a new refund with a new idempotency key.
-     * Unknown provider values are returned as refund_failed. Value enum:
-     * "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
-     * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
-     * "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted",
-     * "refund_failed".
+     * Why a refund failed or a payment refund was canceled. Check the remaining refundable amount
+     * before retrying a failed or canceled refund. An active dispute blocks refunds on its
+     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
+     * that failed with refund_abandoned can't be retried through Flint: the money is in your
+     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
+     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
+     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
+     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
+     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed".
      */
     "failure_reason"?: "expired_or_canceled_card"
         | "lost_or_stolen_card"
@@ -2138,6 +2925,8 @@ export type BuyerPaymentRefund = {
         | "declined"
         | "merchant_request"
         | "payment_disputed"
+        | "already_refunded"
+        | "amount_exceeds_refundable"
         | "refund_abandoned"
         | "payment_refund_failed"
         | "payment_refund_not_attempted"
@@ -2192,27 +2981,27 @@ export type BuyerPaymentRefundPreviousAttributes = {
      */
     "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
     /**
-     * Why a refund failed or a payment refund was canceled. Failed and canceled amounts become
-     * refundable again, except a refund with reason payment_returned that failed with
-     * payment_disputed: the buyer won a dispute on the charge, so nothing is left to refund. A
-     * payment_returned refund that failed with refund_abandoned can't be retried through Flint
-     * either: the money is in your balance. Flint hasn't repaid the buyer. Repay them another way
-     * if you haven't already. Fix the cause, then create a new refund with a new idempotency key.
-     * Unknown provider values are returned as refund_failed. Value enum:
-     * "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
-     * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
-     * "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted",
-     * "refund_failed". anyOf[1] (Value): string. Why a refund failed or a payment refund was
-     * canceled. Failed and canceled amounts become refundable again, except a refund with reason
-     * payment_returned that failed with payment_disputed: the buyer won a dispute on the charge,
-     * so nothing is left to refund. A payment_returned refund that failed with refund_abandoned
-     * can't be retried through Flint either: the money is in your balance. Flint hasn't repaid the
-     * buyer. Repay them another way if you haven't already. Fix the cause, then create a new
-     * refund with a new idempotency key. Unknown provider values are returned as refund_failed.
-     * Value enum: "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
-     * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
-     * "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted",
-     * "refund_failed". anyOf[2] (Value): null.
+     * Why a refund failed or a payment refund was canceled. Check the remaining refundable amount
+     * before retrying a failed or canceled refund. An active dispute blocks refunds on its
+     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
+     * that failed with refund_abandoned can't be retried through Flint: the money is in your
+     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
+     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
+     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
+     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
+     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed". anyOf[1] (Value):
+     * string. Why a refund failed or a payment refund was canceled. Check the remaining refundable
+     * amount before retrying a failed or canceled refund. An active dispute blocks refunds on its
+     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
+     * that failed with refund_abandoned can't be retried through Flint: the money is in your
+     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
+     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
+     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
+     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
+     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed". anyOf[2] (Value):
+     * null.
      */
     "failure_reason"?: (("expired_or_canceled_card"
         | "lost_or_stolen_card"
@@ -2221,6 +3010,8 @@ export type BuyerPaymentRefundPreviousAttributes = {
         | "declined"
         | "merchant_request"
         | "payment_disputed"
+        | "already_refunded"
+        | "amount_exceeds_refundable"
         | "refund_abandoned"
         | "payment_refund_failed"
         | "payment_refund_not_attempted"
@@ -2635,1033 +3426,4 @@ export type BuyerRetentionOffer = {
      * maximum: 12.
      */
     "pause_cycles"?: number;
-};
-/** The offer a buyer sees before canceling. Send at least one field. minProperties: 1. */
-export type BuyerRetentionOfferRequestInput = {
-    /**
-     * none: no offer. pause_instead: offer to pause for pause_cycles billing periods instead of
-     * canceling. pause_instead needs pausing turned on. Default: "none". Value enum: "none",
-     * "pause_instead".
-     */
-    "kind"?: "none" | "pause_instead";
-    /**
-     * Billing periods the offered pause lasts. Required when kind is pause_instead, and at most
-     * pause.max_cycles when that is set. Not allowed with kind none. Format: int32. minimum: 1.
-     * maximum: 12.
-     */
-    "pause_cycles"?: number;
-};
-/**
- * How many payment retries the buyer has left this billing period, and the retry that is running.
- */
-export type BuyerRetryPaymentActionOptions = {
-    /**
-     * The retry that is pending or processing. Read it with GET
-     * /v1/me/subscriptions/{subscription_id}/payment-retries/{subscription_payment_retry_id} until
-     * its status is succeeded or failed. Example: "spr_01KEZF7C00YXMSBXGYEMYDD0AA".
-     */
-    "active_subscription_payment_retry_id"?: string;
-    /** The buyer limit per billing period. Currently 3. Format: int32. minimum: 1. */
-    "max_retries": number;
-    /**
-     * Retries left this billing period. Retries the store starts count too. The count starts again
-     * when a later billing period becomes past due. Format: int32. minimum: 0. maximum: 3.
-     */
-    "remaining_retries": number;
-};
-/** A request to send purchased items back. */
-export type BuyerReturn = {
-    /**
-     * What the buyer can do with the return, in this order: withdraw, ship_items, then
-     * pay_balance. A buyer's read or change through a customer session on /v1/me, or in Flint's
-     * buyer account, lists all three every time. Merchant responses and webhooks omit this field.
-     * ship_items is required while handoff_requirements is not empty, due by the earliest
-     * expires_at there. pay_balance is required while a resolution waits for the buyer's payment.
-     * Example: []. [] (Value): {@link BuyerAction}. One thing a buyer can do with an order,
-     * subscription, invoice or return they read through /v1/me. Show the actions with is_required
-     * as what needs the buyer's attention, and the first available action as the primary action on
-     * the resource's page in your account.
-     */
-    "buyer_actions": Array<BuyerAction>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "canceled_at"?: string;
-    /**
-     * Why the Return was canceled. Value enum: "buyer_request", "merchant_request", "duplicate",
-     * "expired", "created_in_error", "other".
-     */
-    "cancellation_reason"?: "buyer_request"
-        | "merchant_request"
-        | "duplicate"
-        | "expired"
-        | "created_in_error"
-        | "other"
-        | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "completed_at"?: string;
-    /**
-     * What is still owed before the Return can complete. Empty when nothing is. [] (Value): {@link
-     * BuyerReturnCompletionBlocker}. A condition the buyer can resolve before the Return can
-     * complete.
-     */
-    "completion_blockers": Array<BuyerReturnCompletionBlocker>;
-    /**
-     * automatic completes the Return when the last completion blocker clears; manual waits for
-     * POST /v1/returns/{return_id}/complete. Reopening a Return sets it to manual. Value enum:
-     * "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "decision_at"?: string;
-    /**
-     * Whether the requested units were approved. `pending` until one decision covers every line.
-     * Value enum: "pending", "approved", "partially_approved", "declined".
-     */
-    "decision_status": "pending" | "approved" | "partially_approved" | "declined" | (string & {});
-    /**
-     * The Return's money in one place: the value of the returned lines, deductions and credits,
-     * and what has been refunded or collected. The money for a return: returned value, deductions,
-     * credits, replacement total, and amounts due to or from the buyer.
-     */
-    "financial_summary": ReturnFinancialSummary;
-    /**
-     * What the buyer still has to send back and where. Each entry leaves the list once it is
-     * satisfied, so an empty list means nothing is waiting on the buyer. [] (Value): {@link
-     * BuyerReturnHandoffRequirement}. The merchandise quantities the buyer must hand off, with
-     * their destination, instructions, and handoff status.
-     */
-    "handoff_requirements": Array<BuyerReturnHandoffRequirement>;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource. Buyer routes return only keys
-     * from your buyer namespace.
-     */
-    "idempotency_key": string | null;
-    /**
-     * Who created the Return: buyer for a customer session on /v1/me or Flint's hosted account,
-     * merchant for a Dashboard user, integration for an API key or partner app, or system for
-     * Flint automation. It cannot be sent. Value enum: "buyer", "merchant", "integration",
-     * "system".
-     */
-    "initiated_by": "buyer" | "merchant" | "integration" | "system" | (string & {});
-    /**
-     * The lines being returned. [] (Value): {@link BuyerReturnLineItem}. An item included in a
-     * return request.
-     */
-    "line_items": Array<BuyerReturnLineItem>;
-    /**
-     * On the Return, the least-finished line's value. Value enum: "not_required",
-     * "awaiting_handoff", "in_transit", "partially_received", "inspection_required",
-     * "partially_inspected", "inspection_review_required", "disposition_required", "resolved",
-     * "exception".
-     */
-    "merchandise_status": "not_required"
-        | "awaiting_handoff"
-        | "in_transit"
-        | "partially_received"
-        | "inspection_required"
-        | "partially_inspected"
-        | "inspection_review_required"
-        | "disposition_required"
-        | "resolved"
-        | "exception"
-        | (string & {});
-    /** Always empty for buyer credentials. maxProperties: 0. */
-    "metadata": {
-        [key: string]: unknown;
-    };
-    /** ID of the Order the Return is against. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /**
-     * Whether the buyer has received the value they are owed. Combines the Return's resolutions
-     * and its unsettled corrections. Value enum: "not_selected", "pending", "partially_completed",
-     * "requires_action", "completed", "failed".
-     */
-    "resolution_status": "not_selected"
-        | "pending"
-        | "partially_completed"
-        | "requires_action"
-        | "completed"
-        | "failed"
-        | (string & {});
-    /**
-     * Unique identifier for this return, prefixed `ret_`. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id": string;
-    /** Human-readable number for the Return. */
-    "return_number": string;
-    /**
-     * IDs of every resolution created for this Return, oldest first, including failed and canceled
-     * resolutions. Expand `return_resolutions` on `GET /v1/returns/{return_id}` to read them
-     * inline. [] (Value): string. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_ids": Array<string>;
-    /**
-     * Where the whole Return stands. Read `decision_status`, `merchandise_status`, and
-     * `resolution_status` for the part you need. Value enum: "requested", "open", "completed",
-     * "declined", "canceled".
-     */
-    "status": "requested" | "open" | "completed" | "declined" | "canceled" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Goes up with every change to the Return. Each activity's `return_version` is the version
-     * that activity produced. A write that takes `expected_version` or `expected_return_version`
-     * for this Return compares it with this value. Format: int64. minimum: 0.
-     */
-    "version": number;
-};
-/** A condition the buyer can resolve before the Return can complete. */
-export type BuyerReturnCompletionBlocker = {
-    /**
-     * A blocker the buyer can resolve. resolution_pending is included only for a payable
-     * resolution. Value enum: "resolution_pending", "handoff_pending", "resolution_not_selected",
-     * "resolution_requires_action", "resolution_failed".
-     */
-    "code": "resolution_pending"
-        | "handoff_pending"
-        | "resolution_not_selected"
-        | "resolution_requires_action"
-        | "resolution_failed"
-        | (string & {});
-    /** Explanation of what is still owed. */
-    "message": string;
-    /**
-     * Return that owns return_line_item_id. `null` when return_line_item_id is null. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id": string | null;
-    /** ID of the Return line the entry is about. Example: "retli_01KEZF7C00R813VR7ECXS062QG". */
-    "return_line_item_id"?: string;
-    /**
-     * ID of the resolution holding this blocker up. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-};
-/**
- * The buyer's Return eligibility preview for an order, including eligible items and policy
- * evaluation results.
- */
-export type BuyerReturnEligibilityPreview = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "evaluated_at": string;
-    /**
-     * Eligibility of each line asked about. [] (Value): {@link
-     * BuyerReturnEligibilityPreviewLineItem}. An order line item's Return eligibility, catalog
-     * details, and suggested return reasons shown to the buyer.
-     */
-    "line_items": Array<BuyerReturnEligibilityPreviewLineItem>;
-    /** ID of the Order the units come from. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /**
-     * How the active return policies judged the lines. Return policy evaluation results shown to
-     * the buyer, including eligibility and results for individual order lines.
-     */
-    "policy_evaluation": BuyerReturnPolicyEvaluation;
-    /**
-     * Estimate for selected eligible quantities requested as refund, or with no requested
-     * resolution when refund is allowed. Also includes explicitly requested eligible store credit.
-     * Null when no selected line qualifies for refund or store credit. The store's inspection and
-     * its final decision can change the refund. Nothing is reserved. anyOf[1] (Value): {@link
-     * BuyerReturnRefundEstimate}. Estimated refund for the selected eligible quantities. The
-     * store's inspection and its final decision can change the refund. Nothing is reserved.
-     * anyOf[2] (Value): null.
-     */
-    "refund_estimate": ((BuyerReturnRefundEstimate) | (null));
-    /**
-     * The selection the preview was run for. Which order lines to check for return eligibility:
-     * all remaining fulfilled lines, or a specific list of lines.
-     */
-    "selection": ReturnEligibilitySelection;
-    /**
-     * Overall result for the selection. `review_required` when the lines differ. Value enum:
-     * "eligible", "ineligible", "review_required".
-     */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
-};
-/**
- * An order line item's Return eligibility, catalog details, and suggested return reasons shown to
- * the buyer.
- */
-export type BuyerReturnEligibilityPreviewLineItem = {
-    /**
-     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
-     * item included in a bundle.
-     */
-    "bundle_components": Array<BundleComponent>;
-    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /**
-     * Whether the buyer can request this line themselves, through a customer session, right now.
-     * False when no policy covers the item, when it is not eligible, or when the store offers no
-     * reason for it. Read eligibility.reason and ineligibility_reason to say why.
-     */
-    "can_buyer_request": boolean;
-    /** Description of the item as sold. */
-    "description"?: string;
-    /**
-     * How the policy judged this line. An item's Return eligibility, eligible quantity, allowed
-     * resolution types, and eligibility reasons shown to the buyer.
-     */
-    "eligibility": BuyerReturnLineItemEligibility;
-    /**
-     * Available alternatives for an exchange of this product. Empty when alternatives were omitted
-     * from the request or none are available. [] (Value): {@link ReturnExchangeVariant}. One
-     * in-stock or untracked alternative variant of the returned product. Price and stock can
-     * change before resolution.
-     */
-    "exchange_variants": Array<ReturnExchangeVariant>;
-    /**
-     * ID of the fulfillment the units were delivered in. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id": string;
-    /** Image of the item as sold. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /**
-     * Modifiers selected on the order line, with their prices. [] (Value): {@link
-     * BuyerReturnLineItemModifier}. A selected modifier recorded on an item in the buyer's Return,
-     * including its modifier group name and price.
-     */
-    "modifiers": Array<BuyerReturnLineItemModifier>;
-    /** Name of the item as sold. */
-    "name": string;
-    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /**
-     * ID of the catalog product the item was sold from. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "requested_quantity"?: number;
-    /**
-     * Variant options selected for the item, such as size and color. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** SKU of the item as sold. */
-    "sku"?: string;
-    /**
-     * Active reasons that apply to this item, up to 20. Category-scoped reasons come first, then
-     * reasons that apply to every item. Each group sorts by handle ascending, with
-     * return_reason_id ascending as the tiebreak. maxItems: 20. [] (Value): {@link
-     * ReturnReasonSummary}. A return reason a buyer can pick for a line, with its `handle` and
-     * whether a note is required.
-     */
-    "suggested_return_reasons": Array<ReturnReasonSummary>;
-    /**
-     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-};
-/** The destination name, address, and type shown to the buyer for returning merchandise. */
-export type BuyerReturnHandoffDestination = {
-    /**
-     * Postal address the buyer sends the merchandise to. A postal address. Every address has
-     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
-     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
-     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
-     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
-     * was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /**
-     * What kind of place the destination is. Value enum: "buyer_address", "location",
-     * "external_location".
-     */
-    "destination_type": "buyer_address" | "location" | "external_location" | (string & {});
-    /** Name of the destination. */
-    "name"?: string;
-};
-/**
- * The merchandise quantities the buyer must hand off, with their destination, instructions, and
- * handoff status.
- */
-export type BuyerReturnHandoffRequirement = {
-    /**
-     * Where the buyer sends the merchandise. The destination name, address, and type shown to the
-     * buyer for returning merchandise.
-     */
-    "destination": BuyerReturnHandoffDestination;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /** Instructions for the buyer on sending the merchandise. */
-    "instructions"?: string;
-    /**
-     * Return lines and the quantities still expected. [] (Value): {@link
-     * ReturnHandoffRequirementLineItem}. A return line and the quantity the buyer must hand back.
-     */
-    "line_items": Array<ReturnHandoffRequirementLineItem>;
-    /** Reserved. Flint doesn't set it today, so it's always omitted. Format: int64. */
-    "shipment_count"?: number;
-    /**
-     * Whether the buyer has started sending merchandise back. A requirement leaves
-     * handoff_requirements entirely once it is satisfied, so there is no terminal status and an
-     * empty array means nothing is waiting on the buyer. Value enum: "pending", "in_progress".
-     */
-    "status": "pending" | "in_progress" | (string & {});
-};
-/** An item included in a return request. */
-export type BuyerReturnLineItem = {
-    /**
-     * Inspected units that were accepted. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "accepted_quantity": number;
-    /**
-     * Resolution types that can settle this line's approved quantity. [] enum: "refund",
-     * "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value
-     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Units the decision approved. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "approved_quantity": number;
-    /**
-     * The refund, store_credit, or no_monetary_action resolution Flint creates and confirms
-     * automatically. Absent when the merchant resolves manually. Example: "refund". Value enum:
-     * "refund", "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Approved quantity that can still be assigned to a new resolution. Every non-canceled
-     * resolution reserves its line quantity, including proposed, pending, action-required, failed,
-     * and completed resolutions. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "available_resolution_quantity": number;
-    /**
-     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
-     * item included in a bundle.
-     */
-    "bundle_components": Array<BundleComponent>;
-    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /** Note the buyer gave about this line. Some return reasons require one. */
-    "buyer_note"?: string;
-    /**
-     * Approved units canceled later. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "canceled_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "decision_at"?: string;
-    /**
-     * Why the line's declined quantity was declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-    /** Detail sent with the decline. */
-    "decline_reason_message"?: string;
-    /**
-     * Units the decision declined. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "declined_quantity": number;
-    /** Description of the item as sold. */
-    "description"?: string;
-    /**
-     * Units with a successful disposition. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "dispositioned_quantity": number;
-    /**
-     * How the pinned return policy judged this line when the Return was created, with the policy
-     * revision it used. An item's Return eligibility, eligible quantity, allowed resolution types,
-     * and eligibility reasons shown to the buyer.
-     */
-    "eligibility": BuyerReturnLineItemEligibility;
-    /**
-     * ID of the fulfillment the units were delivered in. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id": string;
-    /**
-     * Units the buyer handed off for the trip back. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "handed_off_quantity": number;
-    /** Image of the item as sold. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /**
-     * Units that have been inspected. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "inspected_quantity": number;
-    /** Whether returned units of this line must be inspected. */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the decision overrode the pinned return policy's proposal. `override_reason` says
-     * why.
-     */
-    "is_policy_overridden": boolean;
-    /**
-     * Where this line's merchandise stands, from handoff through disposition. Value enum:
-     * "not_required", "awaiting_handoff", "in_transit", "partially_received",
-     * "inspection_required", "partially_inspected", "inspection_review_required",
-     * "disposition_required", "resolved".
-     */
-    "merchandise_status": "not_required"
-        | "awaiting_handoff"
-        | "in_transit"
-        | "partially_received"
-        | "inspection_required"
-        | "partially_inspected"
-        | "inspection_review_required"
-        | "disposition_required"
-        | "resolved"
-        | (string & {});
-    /**
-     * Modifiers selected on the order line, with their prices. [] (Value): {@link
-     * BuyerReturnLineItemModifier}. A selected modifier recorded on an item in the buyer's Return,
-     * including its modifier group name and price.
-     */
-    "modifiers": Array<BuyerReturnLineItemModifier>;
-    /** Name of the item as sold. */
-    "name": string;
-    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /**
-     * ID of the catalog product the item was sold from. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Units that arrived. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64.
-     */
-    "received_quantity": number;
-    /**
-     * Inspected units that were rejected. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "rejected_quantity": number;
-    /**
-     * Committed resolution execution gate, filled for every approved line: after_inspection when
-     * merchandise and inspection are required, after_receipt when merchandise is required without
-     * inspection, or after_approval when merchandise is not required, unless the policy or
-     * decision sets a timing explicitly. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Units the request asked to return. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "requested_quantity": number;
-    /**
-     * Outcome requested for this line when it was created. Absent when none was requested. Value
-     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "requested_resolution_type"?: "refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {});
-    /**
-     * ID of the variant requested for this exchange. The merchant chooses the replacement and
-     * confirms its price during resolution.
-     */
-    "requested_variant"?: string;
-    /**
-     * Catalog name of the variant requested for this exchange, when available on a return detail
-     * read.
-     */
-    "requested_variant_name"?: string;
-    /**
-     * Whether the value for this line's approved quantity has been delivered. Value enum:
-     * "not_selected", "pending", "requires_action", "completed", "failed".
-     */
-    "resolution_status": "not_selected" | "pending" | "requires_action" | "completed" | "failed" | (string & {});
-    /**
-     * Units whose resolution has finished. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "resolved_quantity": number;
-    /** ID of the Return this line belongs to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-    "return_id": string;
-    /**
-     * Unique identifier for this return line item, prefixed `retli_`. Example:
-     * "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-    /**
-     * Handle of the chosen reason, captured when the line is created or its reason changes. Later
-     * renames, deactivation or archiving don't change it.
-     */
-    "return_reason_handle": string;
-    /** ID of the reason chosen for this line. Example: "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E". */
-    "return_reason_id": string;
-    /**
-     * Name of the chosen reason, captured when the line is created or its reason changes. Later
-     * renames, deactivation or archiving don't change it.
-     */
-    "return_reason_name": string;
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64.
-     */
-    "return_required_quantity": number;
-    /**
-     * IDs of the resolutions that include this line, oldest first, including failed and canceled
-     * resolutions. [] (Value): string. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_ids": Array<string>;
-    /**
-     * Value of the line's units, fixed when the line was created: what the buyer paid for them,
-     * less what was already refunded or returned. The value of a return line: unit price,
-     * subtotal, discount, tax, and total.
-     */
-    "return_value": ReturnLineItemValue;
-    /**
-     * Inspected units still waiting for an acceptance decision. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "review_required_quantity": number;
-    /**
-     * Variant options selected for the item, such as size and color. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** SKU of the item as sold. */
-    "sku"?: string;
-    /**
-     * Where this line stands. Same values and meanings as the Return's `status`, applied to the
-     * line. Value enum: "requested", "open", "completed", "declined", "canceled".
-     */
-    "status": "requested" | "open" | "completed" | "declined" | "canceled" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-};
-/**
- * An item's Return eligibility, eligible quantity, allowed resolution types, and eligibility
- * reasons shown to the buyer.
- */
-export type BuyerReturnLineItemEligibility = {
-    /**
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Terms the policy proposes if the line is approved. Absent when the policy can't propose any.
-     * The pinned policy decision recomputed for based_on_quantity. A decide with only
-     * approved_quantity commits these values. Policy automatic resolution selects the policy
-     * automatic_resolution_type for policy_default or the line's requested_resolution_type for
-     * buyer_requested. When buyer_requested has no requested_resolution_type, the proposal still
-     * exists without automatic_resolution_type, so resolution is manual. Manual policy resolution
-     * also has no automatic_resolution_type. An unset release_timing is filled with
-     * after_inspection when merchandise and inspection are required, after_receipt when
-     * merchandise is required without inspection, or after_approval when no merchandise is
-     * required.
-     */
-    "decision_proposal"?: ReturnLineItemDecisionProposal;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "eligible_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "evaluated_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * The matched policy's declared exclusion reason. Present exactly when reason is
-     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /**
-     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments. []
-     * (Value): {@link ReturnPolicyAdjustmentProposal}. A fee or credit a return policy proposes
-     * for a line, calculated as a flat amount or a percent.
-     */
-    "policy_adjustment_proposals": Array<ReturnPolicyAdjustmentProposal>;
-    /**
-     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
-     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
-     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
-     */
-    "reason": "eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {});
-    /** Explanation of `reason`. */
-    "reason_message": string;
-    /**
-     * Who pays return shipping under the policy. Null when the line is not eligible, requires no
-     * merchandise return, or the policy does not specify a payer. This field does not promise a
-     * prepaid label. Value enum: "merchant", "buyer", null.
-     */
-    "return_shipping_payer": "merchant" | "buyer" | null | (string & {}) | null;
-    /**
-     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
-     * Value enum: "eligible", "ineligible", "review_required".
-     */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
-};
-/**
- * A selected modifier recorded on an item in the buyer's Return, including its modifier group name
- * and price.
- */
-export type BuyerReturnLineItemModifier = {
-    /** Always empty for buyer credentials. maxProperties: 0. */
-    "metadata": {};
-    /** Name of the modifier group recorded when this selection was added to the order line item. */
-    "modifier_group_name": string;
-    /** Name of the selected modifier recorded on the order line item. */
-    "name": string;
-    /**
-     * Whether this selection's price applies to each unit of the line item or once to the whole
-     * line. Value enum: "per_item", "per_line".
-     */
-    "pricing_scope": "per_item" | "per_line" | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /** Whether this selection appears in fulfillment details, recorded when selected. */
-    "show_on_fulfillment": boolean;
-    /** Whether this selection appears on buyer receipts, recorded when selected. */
-    "show_on_receipt": boolean;
-    /** Buyer-entered text recorded for a text modifier selection. */
-    "text_value"?: string;
-    /**
-     * Total price this selection adds to the line. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "total_money": MoneyValue;
-    /**
-     * Amount added to the item's unit price for each unit of this selection, recorded when
-     * selected. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_delta_money": MoneyValue;
-};
-/** A page of `BuyerReturn` objects. */
-export type BuyerReturnListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * BuyerReturn}. A request to send purchased items back.
-     */
-    "data": Array<BuyerReturn>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Return policy evaluation results shown to the buyer, including eligibility and results for
- * individual order lines.
- */
-export type BuyerReturnPolicyEvaluation = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "evaluated_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * Eligibility of each line asked about. [] (Value): {@link
-     * BuyerReturnPolicyEvaluationLineItem}. An order line's eligibility, allowed resolutions,
-     * return requirements, and catalog details from the buyer's Return policy evaluation.
-     */
-    "line_items": Array<BuyerReturnPolicyEvaluationLineItem>;
-    /**
-     * Why the selection got this result. Value enum: "eligible_under_policy",
-     * "manual_review_required", "return_window_expired", "quantity_unavailable",
-     * "policy_ineligible", "resolution_not_allowed", "reason_not_allowed", "policy_conflict",
-     * "no_matching_policy".
-     */
-    "reason": "eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {});
-    /** Explanation of `reason`. */
-    "reason_message": string;
-    /**
-     * ID of the policy that judged the lines. Absent when none matched. Example:
-     * "rpol_01KEZF7C00H8C042BEK6HBRANX".
-     */
-    "return_policy_id"?: string;
-    /**
-     * ID of the policy revision that judged the lines. Absent when none matched. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id"?: string;
-    /**
-     * Overall result for the selection. `review_required` when the lines differ. Value enum:
-     * "eligible", "ineligible", "review_required".
-     */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
-};
-/**
- * An order line's eligibility, allowed resolutions, return requirements, and catalog details from
- * the buyer's Return policy evaluation.
- */
-export type BuyerReturnPolicyEvaluationLineItem = {
-    /**
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
-     * item included in a bundle.
-     */
-    "bundle_components": Array<BundleComponent>;
-    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /** Description of the item as sold. */
-    "description"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "eligible_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * ID of the fulfillment the units were delivered in. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id": string;
-    /** Image of the item as sold. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /**
-     * The matched policy's declared exclusion reason. Present exactly when reason is
-     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /** Whether the policy requires inspection of the returned units. */
-    "is_inspection_required": boolean;
-    /** Whether the policy requires the buyer to send the merchandise back. */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Modifiers selected on the order line, with their prices. [] (Value): {@link
-     * BuyerReturnLineItemModifier}. A selected modifier recorded on an item in the buyer's Return,
-     * including its modifier group name and price.
-     */
-    "modifiers": Array<BuyerReturnLineItemModifier>;
-    /** Name of the item as sold. */
-    "name": string;
-    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /**
-     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments. []
-     * (Value): {@link ReturnPolicyAdjustmentProposal}. A fee or credit a return policy proposes
-     * for a line, calculated as a flat amount or a percent.
-     */
-    "policy_adjustment_proposals": Array<ReturnPolicyAdjustmentProposal>;
-    /**
-     * ID of the catalog product the item was sold from. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
-     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
-     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
-     */
-    "reason": "eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {});
-    /**
-     * ID of the Location the policy sends returned merchandise to. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Release gate for every resolution type, including exchanges and replacements. Released after
-     * the Return is approved. Released after the buyer hands back the required merchandise.
-     * Released after the required merchandise is received. Released after the required merchandise
-     * passes inspection. Held until a merchant calls POST /v1/return-resolutions/{id}/release. The
-     * policy evaluation did not assign a release gate to this line. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual", "unspecified".
-     */
-    "release_timing": "after_approval"
-        | "after_handoff"
-        | "after_receipt"
-        | "after_inspection"
-        | "manual"
-        | "unspecified"
-        | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "requested_quantity": number;
-    /**
-     * Variant options selected for the item, such as size and color. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** SKU of the item as sold. */
-    "sku"?: string;
-    /**
-     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
-     * Value enum: "eligible", "ineligible", "review_required".
-     */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
-    /**
-     * IDs of up to 20 active reasons that apply to this line: category-matched reasons first, then
-     * reasons with no categories, each group sorted by handle. [] (Value): string. Example:
-     * "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E".
-     */
-    "suggested_return_reason_ids": Array<string>;
-    /**
-     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-};
-/** A Return eligibility or resolution preview shown to the buyer, selected by mode. */
-export type BuyerReturnPreview = ({
-    /**
-     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
-     * preview for an order, including eligible items and policy evaluation results.
-     */
-    "eligibility"?: BuyerReturnEligibilityPreview;
-    /** Which preview to run. Value enum: "eligibility", "resolution". */
-    "mode": "eligibility" | "resolution" | (string & {});
-    /**
-     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
-     * resolution, including returned items, replacements, adjustments, and the amounts to refund
-     * or collect.
-     */
-    "resolution"?: BuyerReturnResolutionPreview;
-})
-    & ((Exclude<BuyerReturnPreviewEligibility & object, readonly unknown[]>)
-    | (Exclude<BuyerReturnPreviewResolution & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `eligibility` variant of `BuyerReturnPreview`. */
-export type BuyerReturnPreviewEligibility = ({
-    /**
-     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
-     * preview for an order, including eligible items and policy evaluation results.
-     */
-    "eligibility": BuyerReturnEligibilityPreview;
-    /** Which preview to run. Value enum: "eligibility". */
-    "mode": "eligibility" | (string & {});
-    /**
-     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
-     * resolution, including returned items, replacements, adjustments, and the amounts to refund
-     * or collect.
-     */
-    "resolution"?: BuyerReturnResolutionPreview;
-})
-    & (({
-    /** Which preview to run. Value enum: "eligibility". */
-    "mode": unknown;
-    /**
-     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
-     * preview for an order, including eligible items and policy evaluation results.
-     */
-    "eligibility": BuyerReturnEligibilityPreview;
-}));
-/** The `resolution` variant of `BuyerReturnPreview`. */
-export type BuyerReturnPreviewResolution = ({
-    /**
-     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
-     * preview for an order, including eligible items and policy evaluation results.
-     */
-    "eligibility"?: BuyerReturnEligibilityPreview;
-    /** Which preview to run. Value enum: "resolution". */
-    "mode": "resolution" | (string & {});
-    /**
-     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
-     * resolution, including returned items, replacements, adjustments, and the amounts to refund
-     * or collect.
-     */
-    "resolution": BuyerReturnResolutionPreview;
-})
-    & (({
-    /** Which preview to run. Value enum: "resolution". */
-    "mode": unknown;
-    /**
-     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
-     * resolution, including returned items, replacements, adjustments, and the amounts to refund
-     * or collect.
-     */
-    "resolution": BuyerReturnResolutionPreview;
-}));
-/** A response containing `BuyerReturnPreview` data. */
-export type BuyerReturnPreviewResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A Return eligibility or
-     * resolution preview shown to the buyer, selected by mode.
-     */
-    "data": BuyerReturnPreview;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
 };

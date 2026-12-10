@@ -13,9 +13,9 @@ Readiness for one area of a merchant account, with its `status`, the reason for 
 | `blocked_since` | Optional | string or null | Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief unblock that it didn't publish as part of the same blocked period. Omitted when the status is not blocked or the start is unknown. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `next_actions` | Required | Array of [ReadinessAction](../models/ReadinessAction.md#readinessaction) | Steps that move this area toward `ready`. Empty when there is nothing to do. |
 | `status` | Required | string | Whether this area works now. `status_reason` says why when the status is neither `ready` nor `not_requested`. Values: `"ready"`, `"pending"`, `"blocked"`, `"not_requested"`, `"not_available"`. |
-| `status_reason` | Optional | string | Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Values: [22 declared values](CapabilityReadiness.md#capabilityreadiness-status_reason-values). |
+| `status_reason` | Optional | string | Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Values: [23 declared values](CapabilityReadiness.md#capabilityreadiness-status_reason-values). |
 | `upcoming_block_at` | Optional | string or null | When the next scheduled block takes effect, as an RFC 3339 UTC timestamp. Omitted when this area is already blocked or no block is expected. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `upcoming_block_reason` | Optional | string or null | The readiness reason expected when a scheduled block takes effect. Omitted when this area is already blocked or no block is expected. Values: [23 declared values](#readinessaxis-upcoming_block_reason-values). |
+| `upcoming_block_reason` | Optional | string or null | The readiness reason expected when a scheduled block takes effect. Omitted when this area is already blocked or no block is expected. Values: [24 declared values](#readinessaxis-upcoming_block_reason-values). |
 
 #### ReadinessAxis upcoming_block_reason values
 
@@ -36,6 +36,7 @@ Readiness for one area of a merchant account, with its `status`, the reason for 
 - `"payment_option_activation_pending"`
 - `"payment_option_not_in_plan"`
 - `"payment_option_not_available"`
+- `"payment_option_declined_by_processor"`
 - `"capability_not_active"`
 - `"payment_account_disconnected"`
 - `"managed_externally"`

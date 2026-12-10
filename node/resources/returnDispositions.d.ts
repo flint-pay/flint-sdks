@@ -1,10 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { CancelReturnDispositionResponse } from '../declarations/types-5.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { CreateReturnDispositionResponse } from '../declarations/types-13.js';
-import type { GetReturnDispositionResponse } from '../declarations/types-29.js';
+import type { CreateReturnDispositionResponse } from '../declarations/types-14.js';
+import type { GetReturnDispositionResponse } from '../declarations/types-30.js';
 import type { ListReturnDispositionsResponse } from '../declarations/types-42.js';
-import type { RequestOptions } from '../declarations/types-64.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     RetryReturnDispositionResponse,
     ReturnDisposition,
@@ -13,8 +13,8 @@ import type {
     ReturnDispositionsGetParams,
     ReturnDispositionsListParams,
     ReturnDispositionsRetryParams
-} from '../declarations/types-65.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-68.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -41,33 +41,33 @@ export type {
     ResponseMeta,
     ResponseWarning,
     RetryReturnDispositionRequestInput
-} from '../declarations/types-65.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+} from '../declarations/types-68.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type { CancelReturnDispositionResponse, CancelReturnDispositionRequestInput } from '../declarations/types-5.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type {
     CreateReturnDispositionResponse,
     CreateReturnDispositionRequestInput,
     CreateReturnDispositionRequestReceiptLineInput,
     CreateReturnDispositionRequestInspectionLineInput
-} from '../declarations/types-13.js';
-export type { GetReturnDispositionResponse } from '../declarations/types-29.js';
+} from '../declarations/types-14.js';
+export type { GetReturnDispositionResponse } from '../declarations/types-30.js';
 export type { ListReturnDispositionsResponse } from '../declarations/types-42.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { MetadataMap, MetadataRequestInput } from '../declarations/types-45.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { MetadataMap, MetadataRequestInput, MoneyValue } from '../declarations/types-48.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCancelReturnDispositionRequest } from '../declarations/types-84.js';
+export { makeCancelReturnDispositionRequest } from '../declarations/types-87.js';
 export {
     makeCreateReturnDispositionRequest,
     makeCreateReturnDispositionRequestInspectionLine,
     makeCreateReturnDispositionRequestReceiptLine
-} from '../declarations/types-87.js';
-export { makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeRetryReturnDispositionRequest } from '../declarations/types-95.js';
+} from '../declarations/types-91.js';
+export { makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeRetryReturnDispositionRequest } from '../declarations/types-99.js';
 export interface ReturnDispositionsResource {
     /**
  * Cancel a disposition that has not started its inventory effect. Cancellation is refused once the

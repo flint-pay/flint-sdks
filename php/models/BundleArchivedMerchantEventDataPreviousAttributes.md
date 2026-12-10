@@ -16,7 +16,7 @@ Response model.
 | `created_at` | Optional | string or null | When this resource was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescreated_at). |
 | `delivery_configuration_status` | Optional | string or null | Delivery readiness aggregated across the bundle's components. A bundle with no components reports `not_applicable`. Values: `"configured"`, `"action_required"`, `"not_applicable"`. `delivery_configuration_status`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesdelivery_configuration_status). |
 | `description` | Optional | string or null | Description of the bundle shown to buyers. `description`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesdescription). |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `images` | Optional | Array of [ImageAttachmentPreviousAttributes](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributes) or null | Images attached to this resource, in display order. The first image is primary. `images`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesimages). |
 | `is_available_for_sale` | Optional | boolean or null | Whether the bundle can be sold now: it is `active`, has at least one component, every component's variant and product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't considered. `is_available_for_sale`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesis_available_for_sale). |
 | `merchant_id` | Optional | string or null | Identifier of the merchant that owns this resource. `merchant_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesmerchant_id). |
@@ -73,28 +73,7 @@ anyOf variant 2.
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.categories variant 1.[] fields 1
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `category_id` | Optional | string or null | Stable identifier of the category. `category_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescategories-variant-1-fields-1category_id). |
-| `handle` | Optional | string or null | Immutable handle of the referenced category. Read the category resource for its current name. `handle`: [declared alternatives](../models/CategoryReferencePreviousAttributes.md#categoryreferencepreviousattributeshandle). |
-
-### BundleArchivedMerchantEventDataPreviousAttributes.categories variant 1.[] fields 1.category_id
-
-### BundleArchivedMerchantEventDataPreviousAttributes.categories variant 1.[] fields 1.category_id variant 1
-
-anyOf variant 1: Stable identifier of the category..
-
-- Value shape: string. Stable identifier of the category. Stable identifier of the category. Example: `"ctg_01KEZF7C001T4WWBPVGWRZD88Q"`. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.categories variant 1.[] fields 1.category_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Stable identifier of the category. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.categories variant 1.[] fields 1.handle
-
-Declared alternatives: [CategoryReferencePreviousAttributes.handle](../models/CategoryReferencePreviousAttributes.md#categoryreferencepreviousattributeshandle).
+Field definitions: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.refunds variant 1.[] fields 1.line_item_allocations variant 1.[] fields 1.categories variant 1.[] fields 1](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesrefunds-variant-1-fields-1line_item_allocations-variant-1-fields-1categories-variant-1-fields-1).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.component_count
 
@@ -126,93 +105,7 @@ anyOf variant 2.
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `bundle_component_id` | Optional | string or null | Stable identifier of this component within its bundle. `bundle_component_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescomponents-variant-1-fields-1bundle_component_id). |
-| `delivery_configuration_reason` | Optional | string or null | Reason the component's delivery configuration needs attention. Values: `"delivery_profile_missing"`, `"delivery_profile_inactive"`. `delivery_configuration_reason`: [declared alternatives](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesdelivery_configuration_reason). |
-| `delivery_configuration_status` | Optional | string or null | Whether the component's delivery configuration is ready, needs attention, or does not apply. Values: `"configured"`, `"action_required"`, `"not_applicable"`. `delivery_configuration_status`: [declared alternatives](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesdelivery_configuration_status). |
-| `delivery_profile_id` | Optional | string or null | Delivery profile used for this component, including any component override. `delivery_profile_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescomponents-variant-1-fields-1delivery_profile_id). |
-| `position` | Optional | integer or null | Display order among the bundle's components, starting at zero. `position`: [declared alternatives](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesposition). |
-| `product_id` | Optional | string or null | Identifier of the product the component's variant belongs to. `product_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescomponents-variant-1-fields-1product_id). |
-| `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesquantity). |
-| `variant` | Optional | [BundleComponentVariantSummaryPreviousAttributes](../models/BundleComponentVariantSummaryPreviousAttributes.md#bundlecomponentvariantsummarypreviousattributes) or null | Summary of the component's variant and its selected options. `variant`: [declared alternatives](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesvariant). |
-| `variant_id` | Optional | string or null | Identifier of the product variant included in the bundle. `variant_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributescomponents-variant-1-fields-1variant_id). |
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.bundle_component_id
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.bundle_component_id variant 1
-
-anyOf variant 1: Stable identifier of this component within its bundle..
-
-- Value shape: string. Stable identifier of this component within its bundle. Stable identifier of this component within its bundle. Example: `"bunc_01KEZF7C00CQASEZGAPEANTGD1"`. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.bundle_component_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Stable identifier of this component within its bundle. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.delivery_configuration_reason
-
-Declared alternatives: [BundleComponentPreviousAttributes.delivery_configuration_reason](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesdelivery_configuration_reason).
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.delivery_configuration_status
-
-Declared alternatives: [BundleComponentPreviousAttributes.delivery_configuration_status](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesdelivery_configuration_status).
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.delivery_profile_id
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.delivery_profile_id variant 1
-
-anyOf variant 1: Delivery profile used for this component, including any component override..
-
-- Value shape: string. Delivery profile used for this component, including any component override. Delivery profile used for this component, including any component override. Example: `"dprof_01KEZF7C0020J13FQYNY9854R0"`. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.delivery_profile_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Delivery profile used for this component, including any component override. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.position
-
-Declared alternatives: [BundleComponentPreviousAttributes.position](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesposition).
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.product_id
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.product_id variant 1
-
-anyOf variant 1: Identifier of the product the component's variant belongs to..
-
-- Value shape: string. Identifier of the product the component's variant belongs to. Identifier of the product the component's variant belongs to. Example: `"prod_01KEZF7C00BVSHCNWVH528HB66"`. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.product_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Identifier of the product the component's variant belongs to. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.quantity
-
-Declared alternatives: [BundleComponentPreviousAttributes.quantity](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesquantity).
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.variant
-
-Declared alternatives: [BundleComponentPreviousAttributes.variant](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesvariant).
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.variant_id
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.variant_id variant 1
-
-anyOf variant 1: Identifier of the product variant included in the bundle..
-
-- Value shape: string. Identifier of the product variant included in the bundle. Identifier of the product variant included in the bundle. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. 
-
-### BundleArchivedMerchantEventDataPreviousAttributes.components variant 1.[] fields 1.variant_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Identifier of the product variant included in the bundle. 
+Field definitions: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.bundle_components variant 1.[] fields 1](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesline_items-variant-1-fields-1bundle_components-variant-1-fields-1).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.created_at
 
@@ -258,7 +151,7 @@ anyOf variant 2.
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images
 
@@ -278,16 +171,16 @@ anyOf variant 2.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `alt` | Optional | string or null | Alternative text describing the image for accessibility. `alt`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt). |
+| `alt` | Optional | string or null | Alternative text describing the image for accessibility. `alt`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesalt). |
 | `file_id` | Optional | string or null | Identifier of the file attached as this image. `file_id`: [declared alternatives](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributesimages-variant-1-fields-1file_id). |
-| `height` | Optional | integer or null | Image height in pixels, when known. `height`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight). |
+| `height` | Optional | integer or null | Image height in pixels, when known. `height`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesheight). |
 | `source_reference` | Optional | string or null | Caller-owned reference identifying this attachment within its gallery. `source_reference`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributessource_reference). |
-| `url` | Optional | string or null | URL of the image. `url`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl). |
-| `width` | Optional | integer or null | Image width in pixels, when known. `width`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth). |
+| `url` | Optional | string or null | URL of the image. `url`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesurl). |
+| `width` | Optional | integer or null | Image width in pixels, when known. `width`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth). |
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images variant 1.[] fields 1.alt
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.alt](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt).
+Declared alternatives: [ImagePreviousAttributes.alt](../models/ImagePreviousAttributes.md#imagepreviousattributesalt).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images variant 1.[] fields 1.file_id
 
@@ -305,7 +198,7 @@ anyOf variant 2.
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images variant 1.[] fields 1.height
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.height](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight).
+Declared alternatives: [ImagePreviousAttributes.height](../models/ImagePreviousAttributes.md#imagepreviousattributesheight).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images variant 1.[] fields 1.source_reference
 
@@ -313,11 +206,11 @@ Declared alternatives: [ImageAttachmentPreviousAttributes.source_reference](../m
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images variant 1.[] fields 1.url
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.url](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl).
+Declared alternatives: [ImagePreviousAttributes.url](../models/ImagePreviousAttributes.md#imagepreviousattributesurl).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.images variant 1.[] fields 1.width
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.width](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth).
+Declared alternatives: [ImagePreviousAttributes.width](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth).
 
 ### BundleArchivedMerchantEventDataPreviousAttributes.is_available_for_sale
 

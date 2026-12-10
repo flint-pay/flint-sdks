@@ -1,1 +1,1 @@
-{"shared":"BuyerExpandedOrderSummary","dependencies":["BuyerExpandedOrderSummary","DeferredPromotion","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1819","SignedMoney"]}
+{"shared":"BuyerExpandedOrderSummary","dependencies":["BuyerExpandedOrderSummary","DeferredPromotion","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1849","SignedMoney"]}

@@ -26,7 +26,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `created_at` | Required | string | When the report was requested. Format: `date-time`. |
 | `currency` | Required | string | Currency the report covers. A report never combines currencies. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. |
 | `download` | Conditional | object | Link to download the generated report. Present only when status is succeeded. A temporary link for downloading a generated report. `download`: [field definitions](../models/ReportResponse.md#reportresponsedatadownload). |
-| `failure_reason` | Conditional | string | Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, and generation_failed for other errors. Treat an unknown value like generation_failed. Values: `"generation_failed"`, `"data_unavailable"`, `"limit_exceeded"`. |
+| `failure_reason` | Conditional | string | Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, unsupported_activity when the report type can't represent activity in the interval, and generation_failed for other errors. Treat an unknown value like generation_failed. Values: `"generation_failed"`, `"data_unavailable"`, `"limit_exceeded"`, `"unsupported_activity"`. |
 | `interval_end_at` | Required | string | Exclusive interval end instant. Each report type matches its own occurrence time. Format: `date-time`. |
 | `interval_start_at` | Required | string | Inclusive interval start instant. Each report type matches its own occurrence time. Format: `date-time`. |
 | `report_id` | Required | string | Stable identifier of the report. pattern: `^rep_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -74,7 +74,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `created_at` | Optional | (string or null) | When the report was requested. `created_at`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributescreated_at). |
 | `currency` | Optional | (string or null) | Currency the report covers. A report never combines currencies. Uses ISO 4217 currency codes. `currency`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributescurrency). |
 | `download` | Optional | Alternative shapes (see declared variants) | Link to download the generated report. Present only when status is succeeded. `download`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributesdownload). |
-| `failure_reason` | Optional | string or null | Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, and generation_failed for other errors. Treat an unknown value like generation_failed. Values: `"generation_failed"`, `"data_unavailable"`, `"limit_exceeded"`. `failure_reason`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributesfailure_reason). |
+| `failure_reason` | Optional | string or null | Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, unsupported_activity when the report type can't represent activity in the interval, and generation_failed for other errors. Treat an unknown value like generation_failed. Values: `"generation_failed"`, `"data_unavailable"`, `"limit_exceeded"`, `"unsupported_activity"`. `failure_reason`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributesfailure_reason). |
 | `interval_end_at` | Optional | (string or null) | Exclusive interval end instant. Each report type matches its own occurrence time. `interval_end_at`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributesinterval_end_at). |
 | `interval_start_at` | Optional | (string or null) | Inclusive interval start instant. Each report type matches its own occurrence time. `interval_start_at`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributesinterval_start_at). |
 | `report_id` | Optional | (string or null) | Stable identifier of the report. `report_id`: [declared alternatives](../models/ReportFailedEventData.md#reportfailedeventdataprevious_attributesreport_id). |
@@ -229,15 +229,15 @@ anyOf variant 2.
 
 ### ReportFailedEventData.previous_attributes.failure_reason variant 1
 
-anyOf variant 1: Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, and generation_failed for other errors. Treat an unknown value like generation_failed..
+anyOf variant 1: Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, unsupported_activity when the report type can't represent activity in the interval, and generation_failed for other errors. Treat an unknown value like generation_failed..
 
-- Value shape: string. Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, and generation_failed for other errors. Treat an unknown value like generation_failed. Values: `"generation_failed"`, `"data_unavailable"`, `"limit_exceeded"`.
+- Value shape: string. Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, unsupported_activity when the report type can't represent activity in the interval, and generation_failed for other errors. Treat an unknown value like generation_failed. Values: `"generation_failed"`, `"data_unavailable"`, `"limit_exceeded"`, `"unsupported_activity"`.
 
 ### ReportFailedEventData.previous_attributes.failure_reason variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, and generation_failed for other errors. Treat an unknown value like generation_failed. 
+- Value shape: null. Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, unsupported_activity when the report type can't represent activity in the interval, and generation_failed for other errors. Treat an unknown value like generation_failed. 
 
 ### ReportFailedEventData.previous_attributes.interval_end_at
 

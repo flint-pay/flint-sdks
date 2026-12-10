@@ -48,13 +48,13 @@ anyOf variant 2.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `gift_card_id` | Optional | string or null | ID of the gift card that received the value. `gift_card_id`: [declared alternatives](../models/RefundTenderAllocationPreviousAttributes.md#refundtenderallocationpreviousattributesdestination_cards-variant-1-fields-1gift_card_id). |
+| `gift_card_id` | Optional | string or null | ID of the gift card that received the value. `gift_card_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesrefunds-variant-1-fields-1tender_allocations-variant-1-fields-1destination_cards-variant-1-fields-1gift_card_id). |
 | `gift_card_load_id` | Optional | string or null | ID of the load that holds the value. `gift_card_load_id`: [declared alternatives](../models/GiftCardPurchaseRefundRecoveryPreviousAttributes.md#giftcardpurchaserefundrecoverypreviousattributesdestinations-variant-1-fields-1gift_card_load_id). |
 | `value_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The value restored to the card. |
 
 ### GiftCardPurchaseRefundRecoveryPreviousAttributes.destinations variant 1.[] fields 1.gift_card_id
 
-Declared alternatives: [RefundTenderAllocationPreviousAttributes.destination_cards variant 1.[] fields 1.gift_card_id](../models/RefundTenderAllocationPreviousAttributes.md#refundtenderallocationpreviousattributesdestination_cards-variant-1-fields-1gift_card_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.refunds variant 1.[] fields 1.tender_allocations variant 1.[] fields 1.destination_cards variant 1.[] fields 1.gift_card_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesrefunds-variant-1-fields-1tender_allocations-variant-1-fields-1destination_cards-variant-1-fields-1gift_card_id).
 
 ### GiftCardPurchaseRefundRecoveryPreviousAttributes.destinations variant 1.[] fields 1.gift_card_load_id
 

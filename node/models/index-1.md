@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# AcceptFulfillmentRequestInput to BuyerCheckoutProblemResource
+# AcceptFulfillmentRequestInput to BuyerCancelReturnRequest
 
 - [AcceptFulfillmentRequestInput](AcceptFulfillmentRequestInput.md)
 - [AcceptPartnerAppPlatformTermsRequest](AcceptPartnerAppPlatformTermsRequest.md)
@@ -45,6 +45,8 @@
 - [APIRequestLogReproduction](APIRequestLogReproduction.md)
 - [ApplyDiscountRequest](ApplyDiscountRequest.md)
 - [ApplyDiscountRequestInput](ApplyDiscountRequestInput.md)
+- [ApplyDiscountRequestLoyaltyReward](ApplyDiscountRequestLoyaltyReward.md)
+- [ApplyDiscountRequestLoyaltyRewardInput](ApplyDiscountRequestLoyaltyRewardInput.md)
 - [ApplyDiscountRequestManual](ApplyDiscountRequestManual.md)
 - [ApplyDiscountRequestManualInput](ApplyDiscountRequestManualInput.md)
 - [ApplyDiscountRequestPromotion](ApplyDiscountRequestPromotion.md)
@@ -60,6 +62,8 @@
 - [AssistantConnectionAuthContext](AssistantConnectionAuthContext.md)
 - [AuthContext](AuthContext.md)
 - [AuthContextResponse](AuthContextResponse.md)
+- [AutomaticShipmentCompletionSettings](AutomaticShipmentCompletionSettings.md)
+- [AutomaticShipmentCompletionSettingsRequestInput](AutomaticShipmentCompletionSettingsRequestInput.md)
 - [BackorderPolicy](BackorderPolicy.md)
 - [BackorderPolicyPreviousAttributes](BackorderPolicyPreviousAttributes.md)
 - [Balance](Balance.md)
@@ -98,8 +102,4 @@
 - [BuyerCancelActionOptions](BuyerCancelActionOptions.md)
 - [BuyerCancelRetentionOffer](BuyerCancelRetentionOffer.md)
 - [BuyerCancelReturnRequest](BuyerCancelReturnRequest.md)
-- [BuyerCancelReturnRequestInput](BuyerCancelReturnRequestInput.md)
-- [BuyerCapabilities](BuyerCapabilities.md)
-- [BuyerCapabilitiesRequestInput](BuyerCapabilitiesRequestInput.md)
-- [BuyerCheckoutProblemResource](BuyerCheckoutProblemResource.md)
 

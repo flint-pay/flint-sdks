@@ -21,7 +21,7 @@ namespace Flint;
  * @property-read list<DeferredPromotionInput|array<array-key, mixed>|\stdClass> $deferred_promotions
  * @property-read OrderDeliverySummaryInput|array<array-key, mixed>|\stdClass $delivery
  * @property-read OrderDeliveryDestinationInput|array<array-key, mixed>|\stdClass $delivery_destination
- * @property-read list<OrderDiscountInput|array<array-key, mixed>|\stdClass> $discounts
+ * @property-read list<WebhookSnapshotOrderDiscountInput|array<array-key, mixed>|\stdClass> $discounts
  * @property-read string $dispute_status
  * @property-read string $external_reference_id
  * @property-read string $fulfillment_status
@@ -31,7 +31,8 @@ namespace Flint;
  * @property-read bool $gift_card_tender_enabled
  * @property-read list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
- * @property-read OrderHandoverInput|array<array-key, mixed>|\stdClass $handover
+ * @property-read array{'location_id': string, 'type': string}|object|array{'location_id': string, 'timezone'?: string, 'type': string, 'window_end_at'?: string|\DateTimeInterface, 'window_start_at'?: string|\DateTimeInterface}|object|array{'location_id': string}|object $handover
+ * @property-read bool $has_unshipped_quantity
  * @property-read string $internal_note
  * @property-read string $inventory_exception_reason
  * @property-read string $inventory_exception_resolution_message
@@ -40,7 +41,7 @@ namespace Flint;
  * @property-read InventoryRoutingSourceInput|array<array-key, mixed>|\stdClass $inventory_routing_source
  * @property-read string|null $invoice_id
  * @property-read bool $is_on_payment_terms
- * @property-read list<OrderLineItemInput|array<array-key, mixed>|\stdClass> $line_items
+ * @property-read list<WebhookSnapshotOrderLineItemInput|array<array-key, mixed>|\stdClass> $line_items
  * @property-read string $merchant_id
  * @property-read MetadataMapInput|array<array-key, mixed>|\stdClass $metadata
  * @property-read string $order_id
@@ -52,6 +53,7 @@ namespace Flint;
  * @property-read string $payment_link_id
  * @property-read string $payment_status
  * @property-read string|null $pending_order_edit_id
+ * @property-read string|\DateTimeInterface|null $placed_on_account_at
  * @property-read string|null $prepayment_order_id
  * @property-read PricingAmountsInput|array<array-key, mixed>|\stdClass $pricing_amounts
  * @property-read list<string> $refund_ids
@@ -76,7 +78,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class WebhookOrderInput extends Model {
-    /** @param array{'active_payment_review_id'?: string|null, 'authorization_amounts'?: OrderAuthorizationAmountsInput|array<array-key, mixed>|\stdClass, 'available_store_credit'?: list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'buyer_note'?: string, 'charges': list<OrderChargeInput|array<array-key, mixed>|\stdClass>, 'checkout_billing_contact'?: CheckoutBillingContactInput|array<array-key, mixed>|\stdClass, 'checkout_session_ids': list<string>, 'client_reference'?: string|null, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'closed_reason_message'?: string, 'created_at': string|\DateTimeInterface, 'custom_field_answers'?: list<CustomFieldAnswerInput|array<array-key, mixed>|\stdClass>, 'customer'?: array{'created_at'?: string|\DateTimeInterface, 'customer_id': string, 'email': string|null, 'name': string|null, 'phone': string|null, 'status': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'delivery'?: OrderDeliverySummaryInput|array<array-key, mixed>|\stdClass, 'delivery_destination'?: OrderDeliveryDestinationInput|array<array-key, mixed>|\stdClass, 'discounts': list<OrderDiscountInput|array<array-key, mixed>|\stdClass>, 'dispute_status'?: string, 'external_reference_id'?: string, 'fulfillment_status'?: string, 'fulfillments': list<WebhookSnapshotFulfillmentInput|array<array-key, mixed>|\stdClass>, 'gift_card_estimate'?: OrderGiftCardEstimateInput|array<array-key, mixed>|\stdClass, 'gift_card_settlements': list<OrderGiftCardSettlementInput|array<array-key, mixed>|\stdClass>, 'gift_card_tender_enabled': bool, 'gift_cards': list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'governing_delivery_selection_id': string|null, 'handover'?: OrderHandoverInput|array<array-key, mixed>|\stdClass, 'internal_note'?: string, 'inventory_exception_reason'?: string, 'inventory_exception_resolution_message'?: string, 'inventory_exception_status'?: string, 'inventory_reservation_id'?: string, 'inventory_routing_source'?: InventoryRoutingSourceInput|array<array-key, mixed>|\stdClass, 'invoice_id': string|null, 'is_on_payment_terms'?: bool, 'line_items': list<OrderLineItemInput|array<array-key, mixed>|\stdClass>, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_intent_ids': list<string>, 'payment_intents'?: list<ExpandedPaymentIntentSummaryInput|array<array-key, mixed>|\stdClass>, 'payment_link_id'?: string, 'payment_status': string, 'pending_order_edit_id'?: string|null, 'prepayment_order_id': string|null, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<OrderReturnCreditSettlementInput|array<array-key, mixed>|\stdClass>, 'return_resolution_id'?: string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'shop_id'?: string, 'status': string, 'subscription'?: array{'billing_anchor_day': int, 'cancel_at_period_end': bool, 'created_at'?: string|\DateTimeInterface, 'current_period_end_at'?: string|\DateTimeInterface, 'current_period_start_at'?: string|\DateTimeInterface, 'customer_id': string, 'next_billing_at'?: string|\DateTimeInterface, 'status': string, 'subscription_id': string, 'subscription_plan_id': string, 'supported_actions'?: list<string>, 'terms_type': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string|\DateTimeInterface, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan'?: array{'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<SubscriptionIntervalOptionInput|array<array-key, mixed>|\stdClass>, 'created_at'?: string|\DateTimeInterface, 'currency': string, 'description'?: string, 'line_items'?: list<SubscriptionPlanLineItemInput|array<array-key, mixed>|\stdClass>, 'name': string, 'setup_fee_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'status': string, 'subscription_plan_id': string, 'trial_period_days'?: int, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax': OrderTaxInput|array<array-key, mixed>|\stdClass, 'ticketed_event'?: TicketedEventInput|array<array-key, mixed>|\stdClass, 'tips': list<TipInput|array<array-key, mixed>|\stdClass>, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'active_payment_review_id'?: string|null, 'authorization_amounts'?: OrderAuthorizationAmountsInput|array<array-key, mixed>|\stdClass, 'available_store_credit'?: list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'buyer_note'?: string, 'charges': list<OrderChargeInput|array<array-key, mixed>|\stdClass>, 'checkout_billing_contact'?: CheckoutBillingContactInput|array<array-key, mixed>|\stdClass, 'checkout_session_ids': list<string>, 'client_reference'?: string|null, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'closed_reason_message'?: string, 'created_at': string|\DateTimeInterface, 'custom_field_answers'?: list<CustomFieldAnswerInput|array<array-key, mixed>|\stdClass>, 'customer'?: array{'created_at'?: string|\DateTimeInterface, 'customer_id': string, 'email': string|null, 'name': string|null, 'phone': string|null, 'status': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'delivery'?: OrderDeliverySummaryInput|array<array-key, mixed>|\stdClass, 'delivery_destination'?: OrderDeliveryDestinationInput|array<array-key, mixed>|\stdClass, 'discounts': list<WebhookSnapshotOrderDiscountInput|array<array-key, mixed>|\stdClass>, 'dispute_status'?: string, 'external_reference_id'?: string, 'fulfillment_status'?: string, 'fulfillments': list<WebhookSnapshotFulfillmentInput|array<array-key, mixed>|\stdClass>, 'gift_card_estimate'?: OrderGiftCardEstimateInput|array<array-key, mixed>|\stdClass, 'gift_card_settlements': list<OrderGiftCardSettlementInput|array<array-key, mixed>|\stdClass>, 'gift_card_tender_enabled': bool, 'gift_cards': list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>, 'governing_delivery_selection_id': string|null, 'handover'?: array{'location_id': string, 'type': string}|object|array{'location_id': string, 'timezone'?: string, 'type': string, 'window_end_at'?: string|\DateTimeInterface, 'window_start_at'?: string|\DateTimeInterface}|object|array{'location_id': string}|object, 'has_unshipped_quantity'?: bool, 'internal_note'?: string, 'inventory_exception_reason'?: string, 'inventory_exception_resolution_message'?: string, 'inventory_exception_status'?: string, 'inventory_reservation_id'?: string, 'inventory_routing_source'?: InventoryRoutingSourceInput|array<array-key, mixed>|\stdClass, 'invoice_id': string|null, 'is_on_payment_terms'?: bool, 'line_items': list<WebhookSnapshotOrderLineItemInput|array<array-key, mixed>|\stdClass>, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_intent_ids': list<string>, 'payment_intents'?: list<ExpandedPaymentIntentSummaryInput|array<array-key, mixed>|\stdClass>, 'payment_link_id'?: string, 'payment_status': string, 'pending_order_edit_id'?: string|null, 'placed_on_account_at'?: string|\DateTimeInterface|null, 'prepayment_order_id': string|null, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<OrderReturnCreditSettlementInput|array<array-key, mixed>|\stdClass>, 'return_resolution_id'?: string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'shop_id'?: string, 'status': string, 'subscription'?: array{'billing_anchor_day': int, 'cancel_at_period_end': bool, 'created_at'?: string|\DateTimeInterface, 'current_period_end_at'?: string|\DateTimeInterface, 'current_period_start_at'?: string|\DateTimeInterface, 'customer_id': string, 'next_billing_at'?: string|\DateTimeInterface, 'status': string, 'subscription_id': string, 'subscription_plan_id': string, 'supported_actions'?: list<string>, 'terms_type': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string|\DateTimeInterface, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan'?: array{'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<SubscriptionIntervalOptionInput|array<array-key, mixed>|\stdClass>, 'created_at'?: string|\DateTimeInterface, 'currency': string, 'description'?: string, 'line_items'?: list<SubscriptionPlanLineItemInput|array<array-key, mixed>|\stdClass>, 'name': string, 'setup_fee_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'status': string, 'subscription_plan_id': string, 'trial_period_days'?: int, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax': OrderTaxInput|array<array-key, mixed>|\stdClass, 'ticketed_event'?: TicketedEventInput|array<array-key, mixed>|\stdClass, 'tips': list<TipInput|array<array-key, mixed>|\stdClass>, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookOrderInput')); }
     /** The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
      * @return string|null
@@ -90,13 +92,13 @@ final class WebhookOrderInput extends Model {
      */
     public function getAuthorizationAmounts(): mixed { return $this->get('authorization_amounts'); }
     public function hasAuthorizationAmounts(): bool { return $this->has('authorization_amounts'); }
-    /** Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. [] (Value): {@see OrderGiftCardSelectionInput}. A gift card available to pay an order, with its available balance and the last four characters of its code.
+    /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. [] (Value): {@see OrderGiftCardSelectionInput}. A gift card available to pay an order, with its available balance and the last four characters of its code.
      * @return list<OrderGiftCardSelectionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When available_store_credit is omitted; use hasAvailableStoreCredit() or valueOrDefault().
      */
     public function getAvailableStoreCredit(): array { return $this->get('available_store_credit'); }
     public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
-    /** Email and phone saved when payment started, from the pay request's buyer_contact or the paying checkout session's saved contact. It does not change the linked customer. Buyer contact supplied with payment or saved during checkout.
+    /** Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. Buyer contact supplied with payment or saved during checkout.
      * @return CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When buyer_contact is omitted; use hasBuyerContact() or valueOrDefault().
      */
@@ -114,7 +116,7 @@ final class WebhookOrderInput extends Model {
      */
     public function getCharges(): array { return $this->get('charges'); }
     public function hasCharges(): bool { return $this->has('charges'); }
-    /** Billing name and address collected in Checkout for a successful payment. Omitted for buyer credentials and when Checkout did not collect the details. Billing details collected in Checkout for a successful payment.
+    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment.
      * @return CheckoutBillingContactInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When checkout_billing_contact is omitted; use hasCheckoutBillingContact() or valueOrDefault().
      */
@@ -192,8 +194,8 @@ final class WebhookOrderInput extends Model {
      */
     public function getDeliveryDestination(): mixed { return $this->get('delivery_destination'); }
     public function hasDeliveryDestination(): bool { return $this->has('delivery_destination'); }
-    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. [] (Value): {@see OrderDiscountInput}. A discount applied to an order, with its amount, status, and the line items and charges it covers. It comes from a manual discount or a promotion.
-     * @return list<OrderDiscountInput|array<array-key, mixed>|\stdClass>
+    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. [] (Value): {@see WebhookSnapshotOrderDiscountInput}. A discount applied to an order, with its amount, status, and the line items and charges it covers. It comes from a manual discount or a promotion.
+     * @return list<WebhookSnapshotOrderDiscountInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When discounts is omitted; use hasDiscounts() or valueOrDefault().
      */
     public function getDiscounts(): array { return $this->get('discounts'); }
@@ -252,12 +254,18 @@ final class WebhookOrderInput extends Model {
      */
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
-    /** Carry-out handover: every physical item is handed to the buyer at this location when the order is paid, in place of a delivery selection. Payment then creates one completed `handover` fulfillment. Absent without a handover. Every physical item is handed to the buyer at this location when the order is paid. Replaces a delivery selection.
-     * @return OrderHandoverInput|array<array-key, mixed>|\stdClass
+    /** How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. anyOf[1] (Value): {@see OrderHandoverInput}. How the buyer receives goods at a location in place of a delivery selection. anyOf[2] (Value): object. anyOf[2].location_id (Required): string. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * @return array{'location_id': string, 'type': string}|object|array{'location_id': string, 'timezone'?: string, 'type': string, 'window_end_at'?: string|\DateTimeInterface, 'window_start_at'?: string|\DateTimeInterface}|object|array{'location_id': string}|object
      * @throws SdkError When handover is omitted; use hasHandover() or valueOrDefault().
      */
     public function getHandover(): mixed { return $this->get('handover'); }
     public function hasHandover(): bool { return $this->has('handover'); }
+    /** Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status.
+     * @return bool
+     * @throws SdkError When has_unshipped_quantity is omitted; use hasHasUnshippedQuantity() or valueOrDefault().
+     */
+    public function getHasUnshippedQuantity(): bool { return $this->get('has_unshipped_quantity'); }
+    public function hasHasUnshippedQuantity(): bool { return $this->has('has_unshipped_quantity'); }
     /** A note for your team. Buyer reads leave it out.
      * @return string
      * @throws SdkError When internal_note is omitted; use hasInternalNote() or valueOrDefault().
@@ -300,14 +308,14 @@ final class WebhookOrderInput extends Model {
      */
     public function getInvoiceId(): string|null { return $this->get('invoice_id'); }
     public function hasInvoiceId(): bool { return $this->has('invoice_id'); }
-    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off.
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off.
      * @return bool
      * @throws SdkError When is_on_payment_terms is omitted; use hasIsOnPaymentTerms() or valueOrDefault().
      */
     public function getIsOnPaymentTerms(): bool { return $this->get('is_on_payment_terms'); }
     public function hasIsOnPaymentTerms(): bool { return $this->has('is_on_payment_terms'); }
-    /** Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value): {@see OrderLineItemInput}. An item purchased in an order.
-     * @return list<OrderLineItemInput|array<array-key, mixed>|\stdClass>
+    /** Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value): {@see WebhookSnapshotOrderLineItemInput}. An item purchased in an order.
+     * @return list<WebhookSnapshotOrderLineItemInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When line_items is omitted; use hasLineItems() or valueOrDefault().
      */
     public function getLineItems(): array { return $this->get('line_items'); }
@@ -378,6 +386,12 @@ final class WebhookOrderInput extends Model {
      */
     public function getPendingOrderEditId(): string|null { return $this->get('pending_order_edit_id'); }
     public function hasPendingOrderEditId(): bool { return $this->has('pending_order_edit_id'); }
+    /** When the buyer placed this order on account at checkout. Null when it was not placed on account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When placed_on_account_at is omitted; use hasPlacedOnAccountAt() or valueOrDefault().
+     */
+    public function getPlacedOnAccountAt(): string|\DateTimeInterface|null { return $this->get('placed_on_account_at'); }
+    public function hasPlacedOnAccountAt(): bool { return $this->has('placed_on_account_at'); }
     /** Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * @return string|null
      * @throws SdkError When prepayment_order_id is omitted; use hasPrepaymentOrderId() or valueOrDefault().

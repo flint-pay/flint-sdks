@@ -1,1 +1,1 @@
-{"shared":"OrderHandoverPreviousAttributes","dependencies":["OrderHandoverPreviousAttributes","SharedCodec0"]}
+{"shared":"OrderHandoverPreviousAttributes","dependencies":["OrderHandoverCarryOutPreviousAttributes","OrderHandoverPickupPreviousAttributes","OrderHandoverPreviousAttributes","SharedCodec0","SharedCodec121","SharedCodec20","SharedCodec2168","SharedCodec2169","SharedCodec2170","SharedCodec2171"]}

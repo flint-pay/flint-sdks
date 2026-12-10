@@ -36,7 +36,7 @@ Field definitions: [shared fields](PromotionCombinesWithPatch.md#promotioncombin
 
 Replaces the promotion's eligibility conditions. Send null to remove all eligibility conditions.
 
-Field definitions: [shared fields](PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules).
+Field definitions: [shared fields](LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules).
 
 ### UpdatePromotionRequest.eligibility_rules variant 1
 
@@ -61,9 +61,9 @@ anyOf variant 2.
 
 ### UpdatePromotionRequest.eligibility_rules variant 1.all[]
 
-Declared alternatives: [PromotionApplicationMethodPatch.discounted_item_rules variant 1.all[]](../models/PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules-variant-1all).
+Declared alternatives: [LoyaltyEarningRuleCreateRequest variant 1.eligibility_rules variant 1.all[]](../models/LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules-variant-1all).
 
 ### UpdatePromotionRequest.eligibility_rules variant 2.any[]
 
-Declared alternatives: [PromotionApplicationMethodPatch.discounted_item_rules variant 1.all[]](../models/PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules-variant-1all).
+Declared alternatives: [LoyaltyEarningRuleCreateRequest variant 1.eligibility_rules variant 1.all[]](../models/LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules-variant-1all).
 

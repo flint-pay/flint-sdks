@@ -8,11 +8,12 @@ namespace Flint;
  * @property-read string|null $outcome
  * @property-read string|null $outcome_reason
  * @property-read string|null $payment_review_id
+ * @property-read string|null $processor_dashboard_url
  * @property-read int|null $score
  * @property-read string|null $statement
  * Presence-aware response; omitted optional fields return null. */
 final class PaymentRiskPreviousAttributes extends Model {
-    /** @param array{'evaluated_at'?: mixed, 'level'?: mixed, 'matched_risk_rule_id'?: mixed, 'outcome'?: mixed, 'outcome_reason'?: mixed, 'payment_review_id'?: mixed, 'score'?: mixed, 'statement'?: mixed, ...}|object $values */
+    /** @param array{'evaluated_at'?: mixed, 'level'?: mixed, 'matched_risk_rule_id'?: mixed, 'outcome'?: mixed, 'outcome_reason'?: mixed, 'payment_review_id'?: mixed, 'processor_dashboard_url'?: mixed, 'score'?: mixed, 'statement'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentRiskPreviousAttributes')); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -44,6 +45,11 @@ final class PaymentRiskPreviousAttributes extends Model {
      */
     public function getPaymentReviewId(): string|null { return $this->get('payment_review_id'); }
     public function hasPaymentReviewId(): bool { return $this->has('payment_review_id'); }
+    /** Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. anyOf[1] (Value): string. Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getProcessorDashboardUrl(): string|null { return $this->get('processor_dashboard_url'); }
+    public function hasProcessorDashboardUrl(): bool { return $this->has('processor_dashboard_url'); }
     /** Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. anyOf[1] (Value): integer. Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. Format: int32. minimum: 0. maximum: 99. anyOf[2] (Value): null.
      * @return int|null
      */

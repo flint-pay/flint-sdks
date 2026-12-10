@@ -1,1 +1,1 @@
-{"shared":"WebhookSnapshotInventoryReservation","dependencies":["InventoryActionRequired","InventoryReservationLine","InventoryReservationOwner","InventoryRoutingSource","SharedCodec1554","SharedCodec1555","WebhookSnapshotInventoryReservation"]}
+{"shared":"WebhookSnapshotInventoryReservation","dependencies":["InventoryActionRequired","InventoryReservationLine","InventoryReservationOwner","InventoryRoutingSource","SharedCodec1583","SharedCodec1584","WebhookSnapshotInventoryReservation"]}

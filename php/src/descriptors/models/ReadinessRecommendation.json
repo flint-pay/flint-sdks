@@ -1,0 +1,1 @@
+{"shared":"ReadinessRecommendation","phpRepresentation":{"kind":"record","fields":{"next_actions":{"kind":"list","value":{"kind":"entity","name":"ReadinessAction"}},"requirement":{"kind":"value","type":"string"}}},"dependencies":["ReadinessAction","ReadinessMerchantAccountSession","ReadinessRecommendation","SharedCodec2011","SharedCodec2748"]}

@@ -67,7 +67,7 @@ final class GiftCardRefundProvenancePreviousAttributes extends Model {
      */
     public function getSourcePurchaseRefundAllocationId(): string|null { return $this->get('source_purchase_refund_allocation_id'); }
     public function hasSourcePurchaseRefundAllocationId(): bool { return $this->has('source_purchase_refund_allocation_id'); }
-    /** ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. anyOf[1] (Value): string. ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. anyOf[2] (Value): null.
+    /** ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. anyOf[1] (Value): string. ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getSourceRefundId(): string|null { return $this->get('source_refund_id'); }

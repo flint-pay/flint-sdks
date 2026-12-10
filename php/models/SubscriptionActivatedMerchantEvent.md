@@ -175,7 +175,7 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.customer
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.customer](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributescustomer).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.customer](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributescustomer).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.customer_id
 
@@ -183,7 +183,7 @@ Declared alternatives: [ExpandedSubscriptionSummaryPreviousAttributes.customer_i
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.deliveries_per_period
 
-Declared alternatives: [CheckoutSubscriptionTermsPreviousAttributes.deliveries_per_period](../models/CheckoutSubscriptionTermsPreviousAttributes.md#checkoutsubscriptiontermspreviousattributesdeliveries_per_period).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.subscription_terms variant 1.deliveries_per_period](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributessubscription_terms-variant-1deliveries_per_period).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.delivery
 
@@ -195,11 +195,11 @@ Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.delivery_interval
 
-Declared alternatives: [CheckoutSubscriptionTermsPreviousAttributes.delivery_interval](../models/CheckoutSubscriptionTermsPreviousAttributes.md#checkoutsubscriptiontermspreviousattributesdelivery_interval).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.subscription_terms variant 1.delivery_interval](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributessubscription_terms-variant-1delivery_interval).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.delivery_interval_count
 
-Declared alternatives: [CheckoutSubscriptionTermsPreviousAttributes.delivery_interval_count](../models/CheckoutSubscriptionTermsPreviousAttributes.md#checkoutsubscriptiontermspreviousattributesdelivery_interval_count).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.subscription_terms variant 1.delivery_interval_count](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributessubscription_terms-variant-1delivery_interval_count).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.end_after
 
@@ -211,7 +211,7 @@ Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.gift_recipient
 
@@ -219,7 +219,7 @@ Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.idempotency_key
 
-Declared alternatives: [WebhookSnapshotOrderPaymentAttemptPreviousAttributes.idempotency_key](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributes.md#webhooksnapshotorderpaymentattemptpreviousattributesidempotency_key).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.idempotency_key](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.inventory_wait
 
@@ -243,7 +243,7 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.mer
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.missed_billing_at
 
@@ -339,7 +339,7 @@ Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.status
 
-Declared alternatives: [ExpandedSubscriptionSummaryPreviousAttributes.status](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesstatus).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.status](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1status).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.subscription_id
 
@@ -359,7 +359,7 @@ Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.terms_type
 
-Declared alternatives: [ExpandedSubscriptionSummaryPreviousAttributes.terms_type](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesterms_type).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.terms_type](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1terms_type).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.test_clock_id
 

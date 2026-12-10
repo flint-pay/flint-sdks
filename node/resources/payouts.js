@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/payouts.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import r0 from '../descriptors/resources/payouts.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import settings from '../descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["cancelPayout"]:r0,["createPayout"]:r0,["getPayout"]:r0,["listPayouts"]:r0});
 export class Client {
@@ -48,6 +48,8 @@ this.payouts = Object.freeze({
   "payout_destination_id",
   "external_reference_id",
   "query",
+  "min_amount",
+  "max_amount",
   "status",
   "created_after",
   "created_before",
@@ -72,6 +74,8 @@ this.payouts = Object.freeze({
   "payout_destination_id",
   "external_reference_id",
   "query",
+  "min_amount",
+  "max_amount",
   "status",
   "created_after",
   "created_before",
@@ -96,6 +100,8 @@ this.payouts = Object.freeze({
   "payout_destination_id",
   "external_reference_id",
   "query",
+  "min_amount",
+  "max_amount",
   "status",
   "created_after",
   "created_before",

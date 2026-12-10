@@ -128,7 +128,7 @@ final class MerchantInput extends Model {
      */
     public function getPhone(): string { return $this->get('phone'); }
     public function hasPhone(): bool { return $this->has('phone'); }
-    /** Whether the merchant can accept payments and receive payouts, and what is still needed. A merchant's readiness to accept payments and receive payouts, with per-capability status and outstanding requirements.
+    /** Whether the merchant can accept payments and receive payouts, and what is still needed. A merchant's readiness to accept payments and receive payouts, with per-capability status, outstanding requirements, and optional recommendations.
      * @return MerchantReadinessInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When readiness is omitted; use hasReadiness() or valueOrDefault().
      */

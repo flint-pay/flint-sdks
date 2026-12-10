@@ -21,7 +21,7 @@ Location where the buyer collects the items.
 | `instructions` | Conditional | string or null | Buyer-visible pickup instructions for the Location. `instructions`: [declared alternatives](../models/DeliveryLocationSummaryResourcePreviousAttributes.md#deliverylocationsummaryresourcepreviousattributesinstructions). |
 | `location_id` | Conditional | string or null | ID of the Location buyers can collect from. `location_id`: [declared alternatives](../models/DeliveryPickupDetailsPreviousAttributes.md#deliverypickupdetailspreviousattributeslocation-variant-1location_id). |
 | `name` | Conditional | string or null | Name of the Location, as buyers see it when choosing pickup. `name`: [declared alternatives](../models/DeliveryLocationSummaryResourcePreviousAttributes.md#deliverylocationsummaryresourcepreviousattributesname). |
-| `timezone` | Conditional | string or null | Uses an IANA time zone name. `timezone`: [declared alternatives](../models/DeliveryArrivalEstimatePreviousAttributes.md#deliveryarrivalestimatepreviousattributestimezone). |
+| `timezone` | Conditional | string or null | Uses an IANA time zone name. `timezone`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1candidate_outcomes-variant-1-fields-1option-variant-1arrival_estimate-variant-1timezone). |
 
 ### DeliveryPickupDetailsPreviousAttributes.location variant 1
 
@@ -64,7 +64,7 @@ Declared alternatives: [DeliveryLocationSummaryResourcePreviousAttributes.name](
 
 ### DeliveryPickupDetailsPreviousAttributes.location variant 1.timezone
 
-Declared alternatives: [DeliveryArrivalEstimatePreviousAttributes.timezone](../models/DeliveryArrivalEstimatePreviousAttributes.md#deliveryarrivalestimatepreviousattributestimezone).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.candidate_outcomes variant 1.{} fields 1.option variant 1.arrival_estimate variant 1.timezone](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1candidate_outcomes-variant-1-fields-1option-variant-1arrival_estimate-variant-1timezone).
 
 ### DeliveryPickupDetailsPreviousAttributes.pickup_mode
 

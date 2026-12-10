@@ -22,9 +22,22 @@
 | `price_mode` | Optional | string or null | Whether the price this row taxes already includes the tax. Values: `"additive"`, `"inclusive"`. `price_mode`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributesprice_mode). |
 | `tax_breakdown_id` | Optional | string or null | ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax. `tax_breakdown_id`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestax_breakdown_id). |
 | `tax_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The tax this row adds up to. Zero when the amount isn't taxable or the customer is tax-exempt. `tax_money`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestax_money). |
-| `tax_type` | Optional | string or null | The kind of tax this row collects. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`. `tax_type`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestax_type). |
-| `taxability_reason` | Optional | string or null | Why the row's tax is what it is. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`. `taxability_reason`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestaxability_reason). |
+| `tax_type` | Optional | string or null | The kind of tax this row collects. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`, `"none"`. `tax_type`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestax_type). |
+| `taxability_reason` | Optional | string or null | Why the row's tax is what it is. Values: [10 declared values](#taxbreakdownpreviousattributes-taxability_reason-values). `taxability_reason`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestaxability_reason). |
 | `taxable_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The amount this row's tax is based on. On an additive percentage row it is the price, on an inclusive row it is the price minus the tax in it, and on a flat row it is the order's taxable amount. Zero when the amount isn't taxable. `taxable_money`: [declared alternatives](../models/TaxBreakdownFlatAmountPreviousAttributes.md#taxbreakdownflatamountpreviousattributestaxable_money). |
+
+#### TaxBreakdownPreviousAttributes taxability_reason values
+
+- `"standard_rated"`
+- `"not_taxable"`
+- `"customer_exempt"`
+- `"tax_disabled"`
+- `"location_required"`
+- `"calculation_incomplete"`
+- `"reverse_charge"`
+- `"not_collecting"`
+- `"not_supported"`
+- `"not_subject_to_tax"`
 
 ### TaxBreakdownPreviousAttributes variant 1: `calculation_type` = `"percentage"`
 

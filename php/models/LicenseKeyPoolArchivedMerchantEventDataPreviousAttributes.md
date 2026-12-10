@@ -21,7 +21,7 @@ Response model.
 | `removed_quantity` | Optional | integer or null | Count of keys withdrawn from stock, expressed as a whole number because fractional quantities are not supported. `removed_quantity`: [declared alternatives](../models/LicenseKeyPoolArchivedMerchantEventDataPreviousAttributes.md#licensekeypoolarchivedmerchanteventdatapreviousattributesremoved_quantity). |
 | `status` | Optional | string or null | Whether the pool is active or archived. Values: `"active"`, `"archived"`. `status`: [declared alternatives](../models/LicenseKeyPoolArchivedMerchantEventDataPreviousAttributes.md#licensekeypoolarchivedmerchanteventdatapreviousattributesstatus). |
 | `updated_at` | Optional | string or null | When the pool's version last changed. `updated_at`: [declared alternatives](../models/LicenseKeyPoolArchivedMerchantEventDataPreviousAttributes.md#licensekeypoolarchivedmerchanteventdatapreviousattributesupdated_at). |
-| `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion). |
+| `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version). |
 
 ### LicenseKeyPoolArchivedMerchantEventDataPreviousAttributes.available_quantity
 
@@ -197,5 +197,5 @@ anyOf variant 2.
 
 ### LicenseKeyPoolArchivedMerchantEventDataPreviousAttributes.version
 
-Declared alternatives: [PaymentSplitCanceledEvent.data fields 1.previous_attributes.version](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 

@@ -5,9 +5,10 @@ namespace Flint;
  * @property-read ?ReturnActor $actor
  * @property-read InvoiceLateFeeDueMerchantEventDataObject $object
  * @property-read ?array<array-key, mixed> $previous_attributes
+ * @property-read ?string $invoice_schedule_entry_id
  * Presence-aware response; omitted optional fields return null. */
 final class InvoiceLateFeeDueMerchantEventData extends Model {
-    /** @param array{'actor'?: mixed, 'object': \stdClass, 'previous_attributes'?: \stdClass, ...}|object $values */
+    /** @param array{'actor'?: mixed, 'object': \stdClass, 'previous_attributes'?: \stdClass, 'invoice_schedule_entry_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceLateFeeDueMerchantEventData')); }
     /** Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID.
      * @return ?ReturnActor
@@ -24,4 +25,9 @@ final class InvoiceLateFeeDueMerchantEventData extends Model {
      */
     public function getPreviousAttributes(): ?array { return $this->get('previous_attributes'); }
     public function hasPreviousAttributes(): bool { return $this->has('previous_attributes'); }
+    /** The payment schedule entry this notice concerns. Omitted for invoices without a payment schedule.
+     * @return ?string
+     */
+    public function getInvoiceScheduleEntryId(): ?string { return $this->get('invoice_schedule_entry_id'); }
+    public function hasInvoiceScheduleEntryId(): bool { return $this->has('invoice_schedule_entry_id'); }
 }

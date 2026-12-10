@@ -1,32 +1,94 @@
-import type { AssessInvoiceLateFeeRequest, APIKeyAuthContext } from './types-0.js';
-import type { CLILoginAuthContext, BuyerSkipCapability, BuyerSkipCapabilityInput } from './types-4.js';
-import type { OnboardingSessionAuthContext, MoneyValue, MoneyMovementListMeta, MoneyValuePreviousAttributes } from './types-46.js';
-import type { PartnerAppAuthContext } from './types-51.js';
-import type { WorkloadIdentityAuthContext } from './types-83.js';
+import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
+import type { APIKeyAuthContext } from './types-0.js';
+import type { CLILoginAuthContext } from './types-5.js';
+import type { OnboardingSessionAuthContext } from './types-49.js';
+import type { PartnerAppAuthContext } from './types-54.js';
+import type { WorkloadIdentityAuthContext } from './types-86.js';
 import type { InputValue } from '../runtime.js';
-import type { DisputesAcceptParams, ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-27.js';
-import type { ResponseMeta, ReturnActor } from './types-65.js';
-import type { Credentials } from './types-15.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-64.js';
-import type { MerchantWebhookEnvelope, MetadataMap, ModifierSet } from './types-45.js';
-import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-5.js';
-import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
-import type { InventoryAvailability } from './types-33.js';
-import type { WebhookBundle } from './types-82.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
-import type { CreateBundleRequestInput } from './types-8.js';
-import type { UpdateBundleRequestInput } from './types-79.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { ResponseMeta, ReturnActor } from './types-68.js';
+import type { Credentials } from './types-16.js';
 import type {
-    BuyerPauseActionOptions,
-    BuyerPayBalanceActionOptions,
-    BuyerRetryPaymentActionOptions,
-    BuyerPauseCapability,
-    BuyerRetentionOffer,
-    BuyerPauseCapabilityInput,
-    BuyerRetentionOfferRequestInput
-} from './types-3.js';
-import type { BuyerErrorRemediation } from './types-2.js';
+    MoneyValue,
+    MoneyMovementListMeta,
+    MerchantWebhookEnvelope,
+    MoneyValuePreviousAttributes,
+    MetadataMap,
+    ModifierSet
+} from './types-48.js';
+import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-67.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-6.js';
+import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
+import type { InventoryAvailability } from './types-34.js';
+import type { WebhookBundle } from './types-85.js';
+import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
+import type { CreateBundleRequestInput } from './types-9.js';
+import type { UpdateBundleRequestInput } from './types-81.js';
+import type { BuyerPauseActionOptions, BuyerPayBalanceActionOptions } from './types-3.js';
+import type { BuyerRetryPaymentActionOptions } from './types-4.js';
+/** The request body for: Apply subscription promotion. */
+export type ApplySubscriptionPromotionRequest = {
+    /**
+     * Apply only if this matches the subscription's current version. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
+     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
+     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
+     * price. Format: uint64. minimum: 1.
+     */
+    "first_cycle"?: number;
+    /**
+     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
+     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
+     */
+    "promotion": PromotionRefRequest;
+    /**
+     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
+     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
+     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "replace_promotion_id"?: string;
+};
+/** The request body for: Apply subscription promotion. */
+export type ApplySubscriptionPromotionRequestInput = {
+    /**
+     * Apply only if this matches the subscription's current version. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
+     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
+     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
+     * price. Format: uint64. minimum: 1.
+     */
+    "first_cycle"?: number;
+    /**
+     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
+     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
+     */
+    "promotion": PromotionRefRequestInput;
+    /**
+     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
+     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
+     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "replace_promotion_id"?: string;
+};
+/** The request body for: Assess an invoice late fee. */
+export type AssessInvoiceLateFeeRequest = {
+    /**
+     * Required on an invoice with a payment schedule, where it names the entry whose outstanding
+     * balance and due date the fee is based on. Omit it on an invoice without a schedule.
+     * minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+};
 /** The request body for: Assess an invoice late fee. */
 export type AssessInvoiceLateFeeRequestInput = AssessInvoiceLateFeeRequest;
 /** The request body for: Assign unconfigured catalog entries. */
@@ -200,6 +262,28 @@ export type AuthContextResponse = {
     "request_id": string;
 };
 export type AuthMode = keyof Credentials;
+/**
+ * Patch object: fields you send are applied, fields you omit are unchanged. Controls when Flint
+ * marks a dispatched shipment delivered automatically. minProperties: 1.
+ */
+export type AutomaticShipmentCompletionSettings = {
+    /**
+     * Whether Flint completes dispatched shipment fulfillments automatically. Flint skips
+     * shipments with a carrier exception, delivery attempt, or return to sender. Default: true.
+     */
+    "enabled"?: boolean;
+    /**
+     * Number of 24-hour days to wait after the delivery estimate. Set to 0 to make the shipment
+     * due at the estimate. Changes apply to shipments already dispatched. Format: int32. minimum:
+     * 0. maximum: 90. Default: 7.
+     */
+    "grace_period_days"?: number;
+};
+/**
+ * Patch object: fields you send are applied, fields you omit are unchanged. Controls when Flint
+ * marks a dispatched shipment delivered automatically. minProperties: 1.
+ */
+export type AutomaticShipmentCompletionSettingsRequestInput = AutomaticShipmentCompletionSettings;
 /** Backorder settings shared by every variant using an inventory item. */
 export type BackorderPolicy = {
     /** Whether this inventory item allows backorders. */
@@ -3025,9 +3109,12 @@ export type BalanceTransactionsListParams = {
      * Lists the balance transactions this payout carried, newest first. Their `net_money` sums to
      * the payout's `amount_money`. Works in any payout status once the payout's contents are
      * prepared, usually minutes after it is created. Returns `503 SERVICE_UNAVAILABLE` with
-     * `Retry-After` while they are prepared, and `409 ACTION_NOT_ALLOWED` with `reason:
-     * not_itemized` for a payout that doesn't list its contents, such as a manual payout. pattern:
-     * ^po_[0-9A-HJKMNP-TV-Z]{26}$. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * `Retry-After` while Flint prepares the contents. Returns `409 ACTION_NOT_ALLOWED` with
+     * `reason: payout_contents_need_review` if a paid or reconciled payout is still missing its
+     * contents one day after expected arrival, or one day after creation if the arrival date is
+     * unknown. For a payout that doesn't list its contents, such as a manual payout, the reason is
+     * `not_itemized`. pattern: ^po_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV".
      */
     "payout_id"?: InputValue<string>;
     /**
@@ -3178,7 +3265,7 @@ export type BalanceTransactionsListParams = {
         | "payment_split")[]>;
     /**
      * Filter by related_resource.resource_id. pattern:
-     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcia|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|imp|impe|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
+     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defa|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcia|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|imp|impe|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|lya|lyer|lyp|lyr|lyt|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcl|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|msus|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rae|rag|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
      * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "related_resource_id"?: InputValue<string>;
@@ -6584,7 +6671,8 @@ export type BuyerAction = {
      * Why the action can't be taken now. Present exactly when is_available is false. New reasons
      * may be added; show a general message for a reason you don't recognize. Value enum:
      * "sign_in_required", "store_policy", "not_in_state", "window_closed", "nothing_to_return",
-     * "collection_unavailable", "limit_reached", "delivery_hold", "in_progress".
+     * "collection_unavailable", "limit_reached", "delivery_hold", "in_progress",
+     * "store_unavailable", "bank_payments_unavailable".
      */
     "unavailable_reason"?: "sign_in_required"
         | "store_policy"
@@ -6595,6 +6683,8 @@ export type BuyerAction = {
         | "limit_reached"
         | "delivery_hold"
         | "in_progress"
+        | "store_unavailable"
+        | "bank_payments_unavailable"
         | (string & {});
 };
 /** The cancellation choices this subscription accepts from its buyer. */
@@ -6635,173 +6725,4 @@ export type BuyerCancelRetentionOffer = {
      * Send this pause_duration_cycles to accept the offer. Format: int32. minimum: 1. maximum: 12.
      */
     "pause_duration_cycles": number;
-};
-/**
- * Withdraw a requested Return belonging to the current buyer. An omitted reason defaults to
- * buyer_request.
- */
-export type BuyerCancelReturnRequest = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The buyer withdrew the Return request. Defaults to buyer_request when omitted. Default:
-     * "buyer_request". Value enum: "buyer_request".
-     */
-    "reason"?: "buyer_request" | (string & {});
-    /** Optional detail about why the buyer withdrew the Return. minLength: 1. */
-    "reason_message"?: string;
-};
-/**
- * Withdraw a requested Return belonging to the current buyer. An omitted reason defaults to
- * buyer_request.
- */
-export type BuyerCancelReturnRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The buyer withdrew the Return request. Defaults to buyer_request when omitted. Default:
-     * "buyer_request". Value enum: "buyer_request".
-     */
-    "reason"?: "buyer_request";
-    /** Optional detail about why the buyer withdrew the Return. minLength: 1. */
-    "reason_message"?: string;
-};
-/** What a store lets buyers do to their own subscriptions. minProperties: 1. */
-export type BuyerCapabilities = {
-    /**
-     * Whether buyers may change the shipping address and delivery method of their physical
-     * subscriptions. Default: true.
-     */
-    "can_update_delivery"?: boolean;
-    /**
-     * Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer
-     * is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of
-     * them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive",
-     * "missing_features", "switched_service", "unused", "customer_service", "too_complex",
-     * "low_quality", "other". [] (Value): string. Value enum: "too_expensive", "missing_features",
-     * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
-     */
-    "cancellation_reasons"?: Array<"too_expensive"
-        | "missing_features"
-        | "switched_service"
-        | "unused"
-        | "customer_service"
-        | "too_complex"
-        | "low_quality"
-        | "other"
-        | (string & {})>;
-    /**
-     * When a subscription a buyer cancels ends. end_of_period: at trial_end_at while trialing,
-     * current_period_end_at while active, or next_retry_at while past_due. buyer_chooses: the
-     * buyer picks the scheduled time or right away. When no scheduled cancellation time is
-     * available, including scheduled, incomplete, paused, and past_due without next_retry_at, the
-     * buyer may send cancel_immediately: true under either policy. Default: "end_of_period". Value
-     * enum: "end_of_period", "buyer_chooses".
-     */
-    "cancellation_timing"?: "end_of_period" | "buyer_chooses" | (string & {});
-    /**
-     * Replaced as a whole: send every field you want to keep. Whether buyers may pause, and for
-     * how long. Omit it to let buyers pause with no limit. Whether buyers may pause their own
-     * subscriptions. Send at least one field. minProperties: 1.
-     */
-    "pause"?: BuyerPauseCapability;
-    /**
-     * Replaced as a whole: send every field you want to keep. The offer a buyer sees before
-     * canceling. The buyer can always decline it and cancel. Omit it for no offer. The offer a
-     * buyer sees before canceling. Send at least one field. minProperties: 1.
-     */
-    "retention_offer"?: BuyerRetentionOffer;
-    /**
-     * Replaced as a whole: send every field you want to keep. Whether buyers may skip renewals.
-     * Omit it to allow skipping with no consecutive limit. Whether buyers may skip renewals. Send
-     * at least one field. minProperties: 1.
-     */
-    "skip"?: BuyerSkipCapability;
-};
-/** What a store lets buyers do to their own subscriptions. minProperties: 1. */
-export type BuyerCapabilitiesRequestInput = {
-    /**
-     * Whether buyers may change the shipping address and delivery method of their physical
-     * subscriptions. Default: true.
-     */
-    "can_update_delivery"?: boolean;
-    /**
-     * Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer
-     * is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of
-     * them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive",
-     * "missing_features", "switched_service", "unused", "customer_service", "too_complex",
-     * "low_quality", "other". [] (Value): string. Value enum: "too_expensive", "missing_features",
-     * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
-     */
-    "cancellation_reasons"?: Array<"too_expensive"
-        | "missing_features"
-        | "switched_service"
-        | "unused"
-        | "customer_service"
-        | "too_complex"
-        | "low_quality"
-        | "other">;
-    /**
-     * When a subscription a buyer cancels ends. end_of_period: at trial_end_at while trialing,
-     * current_period_end_at while active, or next_retry_at while past_due. buyer_chooses: the
-     * buyer picks the scheduled time or right away. When no scheduled cancellation time is
-     * available, including scheduled, incomplete, paused, and past_due without next_retry_at, the
-     * buyer may send cancel_immediately: true under either policy. Default: "end_of_period". Value
-     * enum: "end_of_period", "buyer_chooses".
-     */
-    "cancellation_timing"?: "end_of_period" | "buyer_chooses";
-    /**
-     * Replaced as a whole: send every field you want to keep. Whether buyers may pause, and for
-     * how long. Omit it to let buyers pause with no limit. Whether buyers may pause their own
-     * subscriptions. Send at least one field. minProperties: 1.
-     */
-    "pause"?: BuyerPauseCapabilityInput;
-    /**
-     * Replaced as a whole: send every field you want to keep. The offer a buyer sees before
-     * canceling. The buyer can always decline it and cancel. Omit it for no offer. The offer a
-     * buyer sees before canceling. Send at least one field. minProperties: 1.
-     */
-    "retention_offer"?: BuyerRetentionOfferRequestInput;
-    /**
-     * Replaced as a whole: send every field you want to keep. Whether buyers may skip renewals.
-     * Omit it to allow skipping with no consecutive limit. Whether buyers may skip renewals. Send
-     * at least one field. minProperties: 1.
-     */
-    "skip"?: BuyerSkipCapabilityInput;
-};
-/**
- * A checkout problem shown to the buyer, including whether it blocks completion and how to resolve
- * it.
- */
-export type BuyerCheckoutProblemResource = {
-    /** Whether the checkout cannot complete until the problem is resolved. */
-    "blocks_completion": boolean;
-    /**
-     * Which condition affects the checkout. Value enum: "delivery_selection_stale",
-     * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
-     * "processor_payments_paused", "payment_account_disconnected".
-     */
-    "code": "delivery_selection_stale"
-        | "delivery_selection_invalid"
-        | "delivery_unreadable"
-        | "payment_in_progress"
-        | "processor_payments_paused"
-        | "payment_account_disconnected"
-        | (string & {});
-    /**
-     * What the caller can do about the problem, and whether retrying the same request can help.
-     * Guidance for recovering from a payment error: whether and how to retry (`retry`), and
-     * optional next steps.
-     */
-    "remediation"?: BuyerErrorRemediation;
-    /** How serious the problem is. Value enum: "error". */
-    "severity": "error" | (string & {});
 };

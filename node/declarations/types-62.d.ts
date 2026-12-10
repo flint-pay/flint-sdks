@@ -1,43 +1,302 @@
-import type { PublicShopListing, PublicShop, PublicShopCategory } from './types-61.js';
-import type { ResponseMeta } from './types-65.js';
-import type { CatalogSalePrice } from './types-5.js';
-import type { Image } from './types-32.js';
-import type { InventoryAvailability } from './types-33.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type { ProductPriceRange } from './types-59.js';
-import type { CheckoutMerchantSupport } from './types-6.js';
-import type { CheckoutTheme } from './types-7.js';
-import type { LegalSettings } from './types-40.js';
-import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-66.js';
-import type { GetReturnPolicyResponse } from './types-29.js';
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
-import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { WebhookReader } from './types-82.js';
+import type {
+    MoneyValuePreviousAttributes,
+    MetadataMap,
+    ModifierSet,
+    MerchantWebhookEnvelope,
+    MoneyValue,
+    MetadataRequestInput,
+    MoneyValueInput
+} from './types-48.js';
+import type {
+    ReturnProcessDecision,
+    ReturnProcessDispositionRequest,
+    ReturnProcessInspectionRequest,
+    ReturnProcessResolutionRequest,
+    ReturnProcessDecisionInput,
+    ReturnProcessDispositionRequestInput,
+    ReturnProcessInspectionRequestInput,
+    ReturnProcessResolutionRequestInput,
+    ReturnProcessReceiptRequest,
+    ReturnProcessReceiptRequestInput,
+    ReturnProcessResult
+} from './types-70.js';
+import type { ResponseMeta } from './types-68.js';
+import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-6.js';
+import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { WebhookProduct, WebhookProductVariant } from './types-85.js';
+import type {
+    WebhookSnapshotProductVariantPreviousAttributes,
+    Weight,
+    WeightPreviousAttributes,
+    WeightRequestInput
+} from './types-86.js';
+import type {
+    ImportEntryRejection,
+    ImportProductRequest,
+    ImportEntryRejectionInput,
+    ImportProductRequestInput,
+    ImageRequest,
+    ImageRequestInput
+} from './types-33.js';
+import type { Dimensions, DimensionsPreviousAttributes, DimensionsRequestInput, DisputesAcceptParams } from './types-27.js';
+import type {
+    GiftCardProductConfiguration,
+    GiftCardProductConfigurationPreviousAttributes,
+    GiftCardProductConfigurationRequestInput
+} from './types-31.js';
+import type { InventoryAvailability, InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-34.js';
+import type {
+    LicenseKeyConfiguration,
+    LicenseKeyConfigurationPreviousAttributes,
+    LicenseKeyConfigurationRequest,
+    LicenseKeyConfigurationRequestInput
+} from './types-41.js';
+import type { QuantityPriceBreak, QuantityPriceBreakPreviousAttributes, QuantityPriceBreakRequestInput } from './types-65.js';
+import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
 import type { InputValue } from '../runtime.js';
+import type { CreateProductRequestInput } from './types-14.js';
+import type { BundlesGetParams } from './types-1.js';
+import type { LoyaltyProgramsListParams } from './types-44.js';
+import type { UpdateProductRequestInput, UpdateProductVariantRequestInput } from './types-83.js';
 import type {
-    DisputesAcceptParams,
-    ExpandedCustomerSummary,
-    ExpandedOrderSummary,
-    ExpandedPaymentIntentSummary
-} from './types-27.js';
-import type { CreateReaderRequestInput } from './types-13.js';
-import type { SimulateReaderRequestInput } from './types-71.js';
-import type { UpdateReaderRequestInput } from './types-80.js';
-import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-34.js';
-import type { PaymentRefund } from './types-55.js';
-import type {
-    RefundChargeAllocation,
-    RefundLineItemAllocation,
-    RefundTaxBreakdownRefund,
-    RefundTenderAllocation,
-    RefundUnissuedGiftCardRecovery
+    PromotionApplicationMethod,
+    PromotionCode,
+    PromotionCodesSummary,
+    PromotionCombinesWith,
+    PromotionExclusivity,
+    PromotionRecurrence,
+    PromotionRecurrencePreviousAttributes
 } from './types-63.js';
-/** A response containing `PublicShopListing` data. */
-export type PublicShopListingResponse = {
+import type {
+    PromotionRuleGroup,
+    PromotionSchedule,
+    PromotionRuleGroupPreviousAttributes,
+    PromotionRuleGroupRequest,
+    PromotionRecurrenceRequestInput,
+    PromotionRuleGroupRequestInput
+} from './types-64.js';
+export type PricingAmountsPreviousAttributes = {
     /**
-     * Resource, collection, or operation result returned by this request. Public listing details.
+     * Tax added on top of prices, included in total_money. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      */
-    "data": PublicShopListing;
+    "additive_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Total of the order's service charges after service-charge discounts. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "charge_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Total of order and line-item discounts. Service-charge discounts, such as free shipping, are
+     * not included; they reduce charge_money. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Tax already included in subtotal_money and charge_money. Informational; it is not added
+     * again to total_money. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "inclusive_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder
+     * responses, and order webhook snapshots. Omitted when there is no fee. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "invoice_late_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Tip money included in the price. After payment, it includes the original settled tip. Each
+     * tip reports any refund in its refunded_money field. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "requested_tip_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Sum of the line items' subtotal_money: prices with modifiers, before discounts. Lines with
+     * tax-inclusive prices include their tax here. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Total tax, equal to additive_tax_money + inclusive_tax_money. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money,
+     * floored at zero, plus any invoice_late_fee_money. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/**
+ * How to process one line of an existing return: the received quantity, inspection, decision,
+ * disposition, and resolution.
+ */
+export type ProcessExistingReturnLineItemRequest = {
+    /**
+     * The decision for this line, as an assertion about the committed terms. Example:
+     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}. Start from
+     * the pinned policy proposal recomputed for approved_quantity when the line has a policy
+     * evaluation and the proposal can be built. Otherwise start with return_required_quantity
+     * equal to approved_quantity, allowed_resolution_types containing refund, exchange,
+     * replacement, no_monetary_action, and store_credit in that order regardless of whether the
+     * original payment is refundable, no automatic_resolution_type, is_inspection_required false,
+     * and no receiving_location_id. Each supplied field replaces its starting value;
+     * allowed_resolution_types replaces the whole list. Omit automatic_resolution_type to keep its
+     * starting value, or send null to resolve manually. Then fill an omitted release_timing with
+     * after_inspection when merchandise is required and inspection is required, after_receipt when
+     * merchandise is required without inspection, or after_approval when no merchandise is
+     * required. Validate the merged decision for quantity bounds, allowed resolution types, and
+     * reachable timing and inspection requirements. A pinned policy always requires
+     * override_reason when approved_quantity exceeds evaluated eligible_quantity, even when no
+     * proposal can be built. With a pinned policy but no proposal, other decision fields use these
+     * defaults and override_reason is otherwise optional. Example:
+     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
+     */
+    "decision"?: ReturnProcessDecision;
+    /**
+     * A disposition to record for this line's units. What was done with a returned item, such as
+     * restocked as sellable or sent for repair, supplied when processing an existing return.
+     */
+    "disposition"?: ReturnProcessDispositionRequest;
+    /**
+     * An inspection to record for this line's units. An inspection result for a returned item,
+     * supplied when processing an existing return.
+     */
+    "inspection"?: ReturnProcessInspectionRequest;
+    /**
+     * Whole number of units received. It must equal the line's committed return_required_quantity;
+     * fractional quantities are not supported. Format: int64.
+     */
+    "received_quantity"?: number;
+    /**
+     * A resolution to create and confirm for this line. The resolution to apply to a returned
+     * item, such as refund or exchange, with the quantity and any replacement items.
+     */
+    "resolution"?: ReturnProcessResolutionRequest;
+    /**
+     * ID of the Return line to act on. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
+     */
+    "return_line_item_id": string;
+};
+/**
+ * How to process one line of an existing return: the received quantity, inspection, decision,
+ * disposition, and resolution.
+ */
+export type ProcessExistingReturnLineItemRequestInput = {
+    /**
+     * The decision for this line, as an assertion about the committed terms. Example:
+     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}. Start from
+     * the pinned policy proposal recomputed for approved_quantity when the line has a policy
+     * evaluation and the proposal can be built. Otherwise start with return_required_quantity
+     * equal to approved_quantity, allowed_resolution_types containing refund, exchange,
+     * replacement, no_monetary_action, and store_credit in that order regardless of whether the
+     * original payment is refundable, no automatic_resolution_type, is_inspection_required false,
+     * and no receiving_location_id. Each supplied field replaces its starting value;
+     * allowed_resolution_types replaces the whole list. Omit automatic_resolution_type to keep its
+     * starting value, or send null to resolve manually. Then fill an omitted release_timing with
+     * after_inspection when merchandise is required and inspection is required, after_receipt when
+     * merchandise is required without inspection, or after_approval when no merchandise is
+     * required. Validate the merged decision for quantity bounds, allowed resolution types, and
+     * reachable timing and inspection requirements. A pinned policy always requires
+     * override_reason when approved_quantity exceeds evaluated eligible_quantity, even when no
+     * proposal can be built. With a pinned policy but no proposal, other decision fields use these
+     * defaults and override_reason is otherwise optional. Example:
+     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
+     */
+    "decision"?: ReturnProcessDecisionInput;
+    /**
+     * A disposition to record for this line's units. What was done with a returned item, such as
+     * restocked as sellable or sent for repair, supplied when processing an existing return.
+     */
+    "disposition"?: ReturnProcessDispositionRequestInput;
+    /**
+     * An inspection to record for this line's units. An inspection result for a returned item,
+     * supplied when processing an existing return.
+     */
+    "inspection"?: ReturnProcessInspectionRequestInput;
+    /**
+     * Whole number of units received. It must equal the line's committed return_required_quantity;
+     * fractional quantities are not supported. Format: int64.
+     */
+    "received_quantity"?: number;
+    /**
+     * A resolution to create and confirm for this line. The resolution to apply to a returned
+     * item, such as refund or exchange, with the quantity and any replacement items.
+     */
+    "resolution"?: ReturnProcessResolutionRequestInput;
+    /**
+     * ID of the Return line to act on. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
+     */
+    "return_line_item_id": string;
+};
+/** The request body for: Process existing return. */
+export type ProcessExistingReturnRequest = {
+    /**
+     * Omit to use the mode shared by all pinned policies that set completion_mode, or automatic
+     * when no pinned policy sets one. Conflicting pinned policy modes return 400 naming
+     * completion_mode only when completion_mode is omitted. An explicit manual or automatic value
+     * is used as sent. On an open Return, omit to keep its committed mode. Sending that mode is
+     * accepted; a different mode returns 409 ACTION_NOT_ALLOWED with reason field_locked and param
+     * completion_mode. Value enum: "manual", "automatic".
+     */
+    "completion_mode"?: "manual" | "automatic" | (string & {});
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * One decision for each line. minItems: 1. [] (Value): {@link
+     * ProcessExistingReturnLineItemRequest}. How to process one line of an existing return: the
+     * received quantity, inspection, decision, disposition, and resolution.
+     */
+    "line_items": Array<ProcessExistingReturnLineItemRequest>;
+    /**
+     * A receipt to record for the Return. The receipt of returned merchandise, with when and where
+     * it was received, supplied when processing an existing return.
+     */
+    "receipt"?: ReturnProcessReceiptRequest;
+};
+/** The request body for: Process existing return. */
+export type ProcessExistingReturnRequestInput = {
+    /**
+     * Omit to use the mode shared by all pinned policies that set completion_mode, or automatic
+     * when no pinned policy sets one. Conflicting pinned policy modes return 400 naming
+     * completion_mode only when completion_mode is omitted. An explicit manual or automatic value
+     * is used as sent. On an open Return, omit to keep its committed mode. Sending that mode is
+     * accepted; a different mode returns 409 ACTION_NOT_ALLOWED with reason field_locked and param
+     * completion_mode. Value enum: "manual", "automatic".
+     */
+    "completion_mode"?: "manual" | "automatic";
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * One decision for each line. minItems: 1. [] (Value): {@link
+     * ProcessExistingReturnLineItemRequestInput}. How to process one line of an existing return:
+     * the received quantity, inspection, decision, disposition, and resolution.
+     */
+    "line_items": Array<ProcessExistingReturnLineItemRequestInput>;
+    /**
+     * A receipt to record for the Return. The receipt of returned merchandise, with when and where
+     * it was received, supplied when processing an existing return.
+     */
+    "receipt"?: ReturnProcessReceiptRequestInput;
+};
+/** A response containing `ReturnProcessResult` data. */
+export type ProcessExistingReturnResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The return is the
+     * primary resource and expected_version target; the other resources report the processing
+     * effects.
+     */
+    "data": ReturnProcessResult;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -49,404 +308,204 @@ export type PublicShopListingResponse = {
      */
     "request_id": string;
 };
-/** Summary of a public listing. */
-export type PublicShopListingSummary = {
-    /** Listed bundle ID. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /** Active category handles for this listing. [] (Value): string. */
-    "category_handles": Array<string>;
+/** An item offered in the merchant's catalog. */
+export type Product = {
+    /** Number of active variants belonging to the product. Format: int32. */
+    "active_variant_count"?: number;
     /**
-     * Compare-at price for a single variant. Null when the listing has no single variant
-     * compare-at price. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     * Always present. Empty collections are returned as []. [] (Value): {@link CategoryReference}.
+     * A reference to a product category by ID, handle, and name.
      */
-    "compare_at_price_money": ((MoneyValue) | (null));
-    /** First listed item image. An image with its URL, size, and alt text. */
-    "image"?: Image;
+    "categories": Array<CategoryReference>;
     /**
-     * Current stock in whole bundles for a bundle listing. A product listing reports backorder
-     * here when all sellable variants are on backorder. See listing details for each variant's
-     * stock. Routed inventory and license key stock for one order line, computed at read time.
-     * Reads hold no stock.
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "inventory_availability"?: InventoryAvailability;
-    /** Whether all sellable choices are sold out. */
-    "is_sold_out": boolean;
-    /** Listed item name. */
+    "created_at"?: string;
+    /**
+     * The product's default variant, when one is set. A specific purchasable version of a product.
+     */
+    "default_variant"?: ProductVariant;
+    /**
+     * Identifier of the variant chosen as this product's default, when one is set. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "default_variant_id"?: string;
+    /**
+     * Delivery readiness aggregated across the product's non-archived variants. Value enum:
+     * "configured", "action_required", "not_applicable".
+     */
+    "delivery_configuration_status": "configured" | "action_required" | "not_applicable" | (string & {});
+    /** Description of the product shown to buyers. */
+    "description"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Images attached to this resource, in display order. The first image is primary. [] (Value):
+     * {@link ImageAttachment}. An image attached to a resource, with its display properties and
+     * attachment metadata.
+     */
+    "images": Array<ImageAttachment>;
+    /** Whether the product is active and has at least one active variant. */
+    "is_available_for_sale"?: boolean;
+    /**
+     * On product list rows, the first non-archived variant by position, then variant_id, that
+     * matches all exact variant filters. Without exact variant filters, identifies a variant whose
+     * full ID matches query, or the first variant whose SKU or barcode matches query. Omitted when
+     * no variant matches; a product name or description match alone does not set it. Page the
+     * product's variants to find all matches. A single variant witness on product list rows only.
+     * With exact variant filters, the first variant by position, then variant_id, satisfying every
+     * exact predicate. Otherwise, the first variant in that order whose SKU matches query. Use the
+     * paginated nested variant list to enumerate every match.
+     */
+    "matched_variant"?: ProductVariantMatch;
+    /**
+     * Identifier of the merchant that owns this resource. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id"?: string;
+    /**
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Attached modifier set, included when expand=modifier_set is requested. Requires
+     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
+     * includes `modifier_set`; `null` when expanded and there is no related modifier set. anyOf[1]
+     * (Value): {@link ModifierSet}. A reusable collection of customization groups. anyOf[2]
+     * (Value): null.
+     */
+    "modifier_set"?: ((ModifierSet) | (null));
+    /**
+     * ID of the modifier set attached to the product. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     */
+    "modifier_set_id": string | null;
+    /** Product name shown to buyers. */
     "name": string;
+    /** Number of active options belonging to the product. Format: int32. */
+    "option_count"?: number;
     /**
-     * Current price range in the shop currency. The lowest and highest unit prices across a
-     * product's variants.
+     * Product options and their non-archived values. Empty when the product has no options. []
+     * (Value): {@link ProductOption}. A choice that defines a product's variants.
      */
-    "price_range": ProductPriceRange;
-    /** Listed product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
-    "product_id"?: string;
-    /** Whether a variant or required modifier must be selected. */
-    "requires_selection": boolean;
+    "options": Array<ProductOption>;
     /**
-     * Unit price range after eligible automatic line promotions. Omitted when no choice is on
-     * sale. The lowest and highest unit prices across a product's variants.
+     * Lowest and highest base unit prices among active variants, before any quantity price breaks.
+     * Omitted when there are no active variants or their currencies differ. The lowest and highest
+     * unit prices across a product's variants.
      */
-    "sale_price_range"?: ProductPriceRange;
+    "price_range"?: ProductPriceRange;
+    /** Stable identifier of the product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id": string;
     /**
-     * Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout
-     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
-     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
-     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
-     * evaluates eligibility and totals for the full order.
+     * Kind of goods or service this product represents. New variants of digital products store
+     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
+     * Value enum: "physical", "service", "fee", "digital", "gift_card".
      */
-    "sale_prices"?: Array<CatalogSalePrice>;
-    /** Shop listing ID. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
-    "shop_listing_id": string;
-    /** Listing type. Value enum: "product", "bundle". */
-    "type": "product" | "bundle" | (string & {});
-};
-/** A response containing `PublicShopResult` data. */
-export type PublicShopResponse = {
+    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
     /**
-     * Resource, collection, or operation result returned by this request. Public shop and
-     * resolution context.
+     * Product lifecycle status. Archived products remain readable and cannot be edited. Value
+     * enum: "active", "inactive", "archived".
      */
-    "data": PublicShopResult;
+    "status": "active" | "inactive" | "archived" | (string & {});
     /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "meta"?: ResponseMeta;
+    "updated_at"?: string;
+    /** Number of non-archived variants belonging to the product. Format: int32. */
+    "variant_count"?: number;
     /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     * The product's complete non-archived variants, ordered by `position` and then `variant_id`.
+     * Present when `expand=variants` is requested, and on the `POST /v1/products` response. An
+     * archived product returns an empty array. [] (Value): {@link ProductVariant}. A specific
+     * purchasable version of a product.
      */
-    "request_id": string;
-};
-/** Public shop and resolution context. */
-export type PublicShopResult = {
+    "variants"?: Array<ProductVariant>;
     /**
-     * Active categories of the returned listings, sorted by name. [] (Value): {@link
-     * PublicShopCategory}. Category shown on the shop.
-     */
-    "categories": Array<PublicShopCategory>;
-    /** Deadline for starting checkout. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "checkout_start_due_at": string;
-    /**
-     * Merchant checkout theme. Colors, corner radius, font family, and title that style a
-     * checkout, taken from the session or link theme or the merchant's branding settings.
-     */
-    "checkout_theme"?: CheckoutTheme;
-    /**
-     * Checkout policy links and terms acceptance settings. Legal settings for a checkout: whether
-     * buyers must accept terms, and links to the terms, refund policy, shipping policy, and
-     * contract.
-     */
-    "legal"?: LegalSettings;
-    /**
-     * Sellable listings in display order. [] (Value): {@link PublicShopListingSummary}. Summary of
-     * a public listing.
-     */
-    "listings": Array<PublicShopListingSummary>;
-    /** Merchant icon. An image with its URL, size, and alt text. */
-    "merchant_icon"?: Image;
-    /** Merchant logo. An image with its URL, size, and alt text. */
-    "merchant_logo"?: Image;
-    /** Merchant display name. */
-    "merchant_name"?: string;
-    /**
-     * Merchant support contact information. The merchant's support contact. Each field is omitted
-     * when the merchant has not set it.
-     */
-    "merchant_support"?: CheckoutMerchantSupport;
-    /** Private context for starting checkout from this shop. */
-    "resolution_context": string;
-    /** Resolution context expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "resolution_context_expires_at": string;
-    /**
-     * When to reread this page for the next scheduled automatic line promotion start or end.
-     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sale_prices_refresh_at"?: string;
-    /** Shop details. Buyer-facing shop. */
-    "shop": PublicShop;
-    /** Whether the hosted shop shows the Flint mark. */
-    "show_flint_mark": boolean;
-};
-/** The request body for: Publish return policy revision. */
-export type PublishReturnPolicyRevisionRequest = {
-    /**
-     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
-     * Publishing increments the policy version. Format: int64. minimum: 1.
-     */
-    "expected_return_policy_version": number;
-    /**
-     * The revision with the complete rules. A field you leave out doesn't carry over from the
-     * previous revision. The rules for a return policy revision: scope, eligibility, return
-     * window, approval and resolution modes, shipping, and restocking fee.
-     */
-    "revision": ReturnPolicyRevisionRequest;
-};
-/** The request body for: Publish return policy revision. */
-export type PublishReturnPolicyRevisionRequestInput = {
-    /**
-     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
-     * Publishing increments the policy version. Format: int64. minimum: 1.
-     */
-    "expected_return_policy_version": number;
-    /**
-     * The revision with the complete rules. A field you leave out doesn't carry over from the
-     * previous revision. The rules for a return policy revision: scope, eligibility, return
-     * window, approval and resolution modes, shipping, and restocking fee.
-     */
-    "revision": ReturnPolicyRevisionRequestInput;
-};
-export type PublishReturnPolicyRevisionResponse = GetReturnPolicyResponse;
-/**
- * A gift card issued for one unit of a purchased order line item, with its last four code
- * characters and any card it replaced.
- */
-export type PurchasedGiftCard = {
-    /**
-     * ID of the gift card issued for the purchased unit. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id": string;
-    /** Last four characters of the card's current code. */
-    "last4": string;
-    /**
-     * ID of the card that this card replaces. Set when restoring reversed value needed a
-     * replacement card. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "original_gift_card_id"?: string;
-    /**
-     * What restored the reversed value onto a replacement card. Value enum: "manual_recollection",
-     * "processor_recollection".
-     */
-    "restoration_reason"?: "manual_recollection" | "processor_recollection" | (string & {});
-    /**
-     * Which unit of the line item's quantity this card was issued for, starting at 1. Format:
-     * int64. minimum: 1.
-     */
-    "unit_ordinal": number;
-};
-export type PurchasedGiftCardPreviousAttributes = {
-    /**
-     * ID of the gift card issued for the purchased unit. anyOf[1] (Value): string. ID of the gift
-     * card issued for the purchased unit. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2]
-     * (Value): null.
-     */
-    "gift_card_id"?: ((string) | (null));
-    /**
-     * Last four characters of the card's current code. anyOf[1] (Value): string. Last four
-     * characters of the card's current code. anyOf[2] (Value): null.
-     */
-    "last4"?: ((string) | (null));
-    /**
-     * ID of the card that this card replaces. Set when restoring reversed value needed a
-     * replacement card. anyOf[1] (Value): string. ID of the card that this card replaces. Set when
-     * restoring reversed value needed a replacement card. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
-     */
-    "original_gift_card_id"?: ((string) | (null));
-    /**
-     * What restored the reversed value onto a replacement card. Value enum: "manual_recollection",
-     * "processor_recollection". anyOf[1] (Value): string. What restored the reversed value onto a
-     * replacement card. Value enum: "manual_recollection", "processor_recollection". anyOf[2]
-     * (Value): null.
-     */
-    "restoration_reason"?: (("manual_recollection" | "processor_recollection" | (string & {})) | (null));
-    /**
-     * Which unit of the line item's quantity this card was issued for, starting at 1. anyOf[1]
-     * (Value): integer. Which unit of the line item's quantity this card was issued for, starting
-     * at 1. Format: int64. minimum: 1. anyOf[2] (Value): null.
-     */
-    "unit_ordinal"?: ((number) | (null));
-};
-/** A net unit price that applies when one catalog line reaches minimum_quantity. */
-export type QuantityPriceBreak = {
-    /**
-     * Minimum whole-number quantity on one line for this price to apply; fractional quantities are
-     * not supported. Must strictly increase between entries. Format: int64. minimum: 2.
-     */
-    "minimum_quantity": number;
-    /**
-     * Net unit price in the base unit price's currency. Must be below the preceding price,
-     * starting with the base unit price. Variant schedules require a positive price. Customer
-     * price list schedules can use zero. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-};
-export type QuantityPriceBreakPreviousAttributes = {
-    /**
-     * Minimum whole-number quantity on one line for this price to apply; fractional quantities are
-     * not supported. Must strictly increase between entries. anyOf[1] (Value): integer. Minimum
-     * whole-number quantity on one line for this price to apply; fractional quantities are not
-     * supported. Must strictly increase between entries. Format: int64. minimum: 2. anyOf[2]
-     * (Value): null.
-     */
-    "minimum_quantity"?: ((number) | (null));
-    /**
-     * Net unit price in the base unit price's currency. Must be below the preceding price,
-     * starting with the base unit price. Variant schedules require a positive price. Customer
-     * price list schedules can use zero. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/** A net unit price that applies when one catalog line reaches minimum_quantity. */
-export type QuantityPriceBreakRequestInput = {
-    /**
-     * Minimum whole-number quantity on one line for this price to apply; fractional quantities are
-     * not supported. Must strictly increase between entries. Format: int64. minimum: 2.
-     */
-    "minimum_quantity": number;
-    /**
-     * Net unit price in the base unit price's currency. Must be below the preceding price,
-     * starting with the base unit price. Variant schedules require a positive price. Customer
-     * price list schedules can use zero. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValueInput;
-};
-/**
- * Storage usage and limits for a resource, returned in the error details when an image quota is
- * exhausted.
- */
-export type QuotaDetails = {
-    /** Maximum bytes available for the resource in the authenticated scope. Format: int64. */
-    "limit_bytes": number;
-    /**
-     * RFC 3339 time when the next ready unattached image becomes eligible for cleanup, when known.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "next_expiration_at"?: string;
-    /** Stored bytes held by completed images that are not attached to a resource. Format: int64. */
-    "ready_unattached_bytes": number;
-    /** Bytes reserved by in-progress resource mutations. Format: int64. */
-    "reserved_bytes": number;
-    /** Stable resource name whose quota was exhausted. */
-    "resource": string;
-    /** Bytes currently stored for the resource in the authenticated scope. Format: int64. */
-    "used_bytes": number;
-};
-/** A card reader or Tap to Pay phone that takes in-person payments at a location. */
-export type Reader = {
-    /**
-     * The payment intent presented on the reader now. Omitted while the reader is idle. It follows
-     * the payment, so it doesn't advance the reader's `version` or send a reader event. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "active_payment_intent_id"?: string;
-    /**
-     * Smart readers only, and omitted once the reader is archived. Observed reader state: it
-     * changes without a write, doesn't advance `version`, and sends no event. Don't gate a sale on
-     * it: Flint checks the reader itself before it sends a payment. Observed connectivity of a
-     * smart reader. Flint refreshes it when it sends or cancels a payment or simulates one, and
-     * every five minutes for active live smart readers.
-     */
-    "connectivity"?: ReaderConnectivity;
-    /** When the reader was registered. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The register, kiosk or phone the reader takes payments for; on a Tap to Pay reader, the
-     * phone it runs on. Omitted when none is set. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * `true` for a sandbox simulated reader, registered with `registration_code: simulated-s700`.
-     */
-    "is_simulated": boolean;
-    /**
-     * The location the reader is at. Set at registration and never changed: to move a reader,
-     * archive it and register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Your key-value pairs for the reader. Caller-owned key-value data stored on a resource. Keys
-     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
-     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-     * them.
-     */
-    "metadata": MetadataMap;
-    /**
-     * The smart reader's model, read from the reader at registration. Smart readers only. Value
-     * enum: "stripe_reader_s700", "stripe_reader_s710", "other".
-     */
-    "model"?: "stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {});
-    /** Your label for the reader. minLength: 1. maxLength: 255. */
-    "name": string;
-    /** Unique identifier for the reader. Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". */
-    "reader_id": string;
-    /**
-     * The smart reader's serial number, read from the reader at registration. Smart readers only.
-     */
-    "serial_number"?: string;
-    /** Whether the reader can take payments. Value enum: "active", "archived". */
-    "status": "active" | "archived" | (string & {});
-    /**
-     * What kind of reader it is. A smart reader is driven from your server; a Tap to Pay reader is
-     * a phone driven by the Stripe Terminal SDK in your app. Value enum: "smart_reader",
-     * "tap_to_pay".
-     */
-    "type": "smart_reader" | "tap_to_pay" | (string & {});
-    /** When the reader last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
+     * Current resource version. Send it as expected_version to reject a write if the resource has
+     * changed. Format: uint64. minimum: 0.
      */
     "version": number;
 };
-export type ReaderArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+export type ProductArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
-        "object": WebhookReader;
+        "object": WebhookProduct;
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
             "created_at"?: ((string) | (null));
-            "device_id"?: ((string) | (null));
-            "is_simulated"?: ((boolean) | (null));
-            "location_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
+            "default_variant_id"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             "name"?: ((string) | (null));
-            "reader_id"?: ((string) | (null));
-            "serial_number"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "option_count"?: ((number) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
+            "product_id"?: ((string) | (null));
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
             "updated_at"?: ((string) | (null));
+            "variant_count"?: ((number) | (null));
             "version"?: ((number) | (null));
         });
     };
     "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "reader.archived";
+    "event_type"?: "product.archived";
 }))
     | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
-        "object": WebhookReader;
+        "object": WebhookProduct;
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
             "created_at"?: ((string) | (null));
-            "device_id"?: ((string) | (null));
-            "is_simulated"?: ((boolean) | (null));
-            "location_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
+            "default_variant_id"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             "name"?: ((string) | (null));
-            "reader_id"?: ((string) | (null));
-            "serial_number"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "option_count"?: ((number) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
+            "product_id"?: ((string) | (null));
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
             "updated_at"?: ((string) | (null));
+            "variant_count"?: ((number) | (null));
             "version"?: ((number) | (null));
         });
     };
     "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "reader.archived";
+    "event_type"?: "product.archived";
     "source"?: ({
         "environment_grant_id": string;
         "merchant_id": string;
@@ -456,250 +515,383 @@ export type ReaderArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
     });
 })))
     & {
-    "event_type": "reader.archived";
+    "event_type": "product.archived";
 });
 /**
- * The `reader.archived` webhook payload for the `installed_merchants` event source. Fields shared
+ * The `product.archived` webhook payload for the `installed_merchants` event source. Fields shared
  * by partner webhook payloads.
  */
-export type ReaderArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+export type ProductArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookReader}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `active_payment_intent_id`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.connectivity (Optional): {@link
-     * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-     * reader is archived. Observed reader state: it changes without a write, doesn't advance
-     * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-     * before it sends a payment. previous_attributes.connectivity.anyOf[1] (Value): {@link
-     * ReaderConnectivityPreviousAttributes}. previous_attributes.connectivity.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When the reader was
-     * registered. previous_attributes.created_at.anyOf[1] (Value): string. When the reader was
-     * registered. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.device_id
-     * (Optional): string or null. The register, kiosk or phone the reader takes payments for; on a
-     * Tap to Pay reader, the phone it runs on. Omitted when none is set.
-     * previous_attributes.device_id.anyOf[1] (Value): string. The register, kiosk or phone the
-     * reader takes payments for; on a Tap to Pay reader, the phone it runs on. Omitted when none
-     * is set. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6". previous_attributes.device_id.anyOf[2]
-     * (Value): null. previous_attributes.is_simulated (Optional): boolean or null. `true` for a
-     * sandbox simulated reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[1] (Value): boolean. `true` for a sandbox simulated
-     * reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[2] (Value): null. previous_attributes.location_id
-     * (Optional): string or null. The location the reader is at. Set at registration and never
-     * changed: to move a reader, archive it and register it again.
-     * previous_attributes.location_id.anyOf[1] (Value): string. The location the reader is at. Set
-     * at registration and never changed: to move a reader, archive it and register it again.
-     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". previous_attributes.location_id.anyOf[2] (Value):
-     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Your key-value
-     * pairs for the reader. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.model (Optional):
-     * string or null. The smart reader's model, read from the reader at registration. Smart
-     * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
-     * previous_attributes.model.anyOf[1] (Value): string. The smart reader's model, read from the
-     * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-     * "stripe_reader_s710", "other". previous_attributes.model.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Your label for the reader.
-     * previous_attributes.name.anyOf[1] (Value): string. Your label for the reader. minLength: 1.
-     * maxLength: 255. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.reader_id (Optional): string or null. Unique identifier for the reader.
-     * previous_attributes.reader_id.anyOf[1] (Value): string. Unique identifier for the reader.
-     * Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". previous_attributes.reader_id.anyOf[2] (Value):
-     * null. previous_attributes.serial_number (Optional): string or null. The smart reader's
-     * serial number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[1] (Value): string. The smart reader's serial
-     * number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Whether the reader can take payments. Value enum: "active",
-     * "archived". previous_attributes.status.anyOf[1] (Value): string. Whether the reader can take
-     * payments. Value enum: "active", "archived". previous_attributes.status.anyOf[2] (Value):
-     * null. previous_attributes.type (Optional): string or null. What kind of reader it is. A
-     * smart reader is driven from your server; a Tap to Pay reader is a phone driven by the Stripe
-     * Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-     * previous_attributes.type.anyOf[1] (Value): string. What kind of reader it is. A smart reader
-     * is driven from your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK
-     * in your app. Value enum: "smart_reader", "tap_to_pay". previous_attributes.type.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. When the reader
-     * last changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the reader last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
-     * resources and external observations can change independently.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
-     * owned state. Expanded resources and external observations can change independently. Format:
-     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
+     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
+     * (Value): integer. Number of active variants belonging to the product. Format: int32.
+     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
+     * previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.default_variant (Optional): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default variant,
+     * when one is set. previous_attributes.default_variant.anyOf[1] (Value): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes}.
+     * previous_attributes.default_variant.anyOf[2] (Value): null.
+     * previous_attributes.default_variant_id (Optional): string or null. Identifier of the variant
+     * chosen as this product's default, when one is set.
+     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
+     * chosen as this product's default, when one is set. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the product shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
+     * is active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
+     * active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the product. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
+     * (Optional): integer or null. Number of active options belonging to the product.
+     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
+     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
+     * null. previous_attributes.options (Optional): Array of {@link
+     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
+     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
+     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
+     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
+     * null. Lowest and highest base unit prices among active variants, before any quantity price
+     * breaks. Omitted when there are no active variants or their currencies differ.
+     * previous_attributes.price_range.anyOf[1] (Value): {@link
+     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
+     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
+     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
+     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
+     * service this product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
+     * product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
+     * cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
+     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
+     * (Optional): integer or null. Number of non-archived variants belonging to the product.
+     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
+     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Current resource version.
+     * Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `active_payment_intent_id`.
+         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
+         * `matched_variant`, `modifier_set`.
          */
-        "object": WebhookReader;
+        "object": WebhookProduct;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
          * version. Nested changes include the whole previous top-level value. A value is null when
          * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. connectivity (Optional): {@link
-         * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-         * reader is archived. Observed reader state: it changes without a write, doesn't advance
-         * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-         * before it sends a payment. connectivity.anyOf[1] (Value): {@link
-         * ReaderConnectivityPreviousAttributes}. connectivity.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. When the reader was registered. created_at.anyOf[1] (Value):
-         * string. When the reader was registered. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. device_id (Optional): string
-         * or null. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. device_id.anyOf[1] (Value):
-         * string. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. Example:
-         * "dev_01KEZF7C0051ZP8MZSGHP989F6". device_id.anyOf[2] (Value): null. is_simulated
-         * (Optional): boolean or null. `true` for a sandbox simulated reader, registered with
-         * `registration_code: simulated-s700`. is_simulated.anyOf[1] (Value): boolean. `true` for
-         * a sandbox simulated reader, registered with `registration_code: simulated-s700`.
-         * is_simulated.anyOf[2] (Value): null. location_id (Optional): string or null. The
-         * location the reader is at. Set at registration and never changed: to move a reader,
-         * archive it and register it again. location_id.anyOf[1] (Value): string. The location the
-         * reader is at. Set at registration and never changed: to move a reader, archive it and
-         * register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". location_id.anyOf[2]
-         * (Value): null. metadata (Optional): {@link MetadataMap} or null. Your key-value pairs
-         * for the reader. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. model (Optional): string or null. The smart reader's model, read from the
-         * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-         * "stripe_reader_s710", "other". model.anyOf[1] (Value): string. The smart reader's model,
-         * read from the reader at registration. Smart readers only. Value enum:
-         * "stripe_reader_s700", "stripe_reader_s710", "other". model.anyOf[2] (Value): null. name
-         * (Optional): string or null. Your label for the reader. name.anyOf[1] (Value): string.
-         * Your label for the reader. minLength: 1. maxLength: 255. name.anyOf[2] (Value): null.
-         * reader_id (Optional): string or null. Unique identifier for the reader.
-         * reader_id.anyOf[1] (Value): string. Unique identifier for the reader. Example:
-         * "rdr_01KEZF7C007JA0G24M7SD6P46C". reader_id.anyOf[2] (Value): null. serial_number
-         * (Optional): string or null. The smart reader's serial number, read from the reader at
-         * registration. Smart readers only. serial_number.anyOf[1] (Value): string. The smart
-         * reader's serial number, read from the reader at registration. Smart readers only.
-         * serial_number.anyOf[2] (Value): null. status (Optional): string or null. Whether the
-         * reader can take payments. Value enum: "active", "archived". status.anyOf[1] (Value):
-         * string. Whether the reader can take payments. Value enum: "active", "archived".
-         * status.anyOf[2] (Value): null. type (Optional): string or null. What kind of reader it
-         * is. A smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-         * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-         * type.anyOf[1] (Value): string. What kind of reader it is. A smart reader is driven from
-         * your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK in your
-         * app. Value enum: "smart_reader", "tap_to_pay". type.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the reader last changed. updated_at.anyOf[1] (Value):
-         * string. When the reader last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. version.anyOf[1] (Value): integer.
-         * Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. Format: uint64. minimum: 1. version.anyOf[2]
-         * (Value): null.
+         * state, including synthetic test events. active_variant_count (Optional): integer or
+         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
+         * (Value): integer. Number of active variants belonging to the product. Format: int32.
+         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
+         * {@link WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default
+         * variant, when one is set. default_variant.anyOf[1] (Value): {@link
+         * WebhookSnapshotProductVariantPreviousAttributes}. default_variant.anyOf[2] (Value):
+         * null. default_variant_id (Optional): string or null. Identifier of the variant chosen as
+         * this product's default, when one is set. default_variant_id.anyOf[1] (Value): string.
+         * Identifier of the variant chosen as this product's default, when one is set. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX". default_variant_id.anyOf[2] (Value): null.
+         * delivery_configuration_status (Optional): string or null. Delivery readiness aggregated
+         * across the product's non-archived variants. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Delivery
+         * readiness aggregated across the product's non-archived variants. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the product shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the product shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the product is active and has at least one active
+         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
+         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
+         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
+         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
+         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
+         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
+         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
+         * attached to the product. `null` when no modifier set is attached.
+         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
+         * product. `null` when no modifier set is attached. Example:
+         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
+         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
+         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
+         * integer or null. Number of active options belonging to the product.
+         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
+         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
+         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
+         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
+         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
+         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
+         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
+         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
+         * unit prices among active variants, before any quantity price breaks. Omitted when there
+         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
+         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
+         * (Value): string. Stable identifier of the product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
+         * (Optional): string or null. Kind of goods or service this product represents. New
+         * variants of digital products store digital_goods when line_item_tax_category is omitted;
+         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
+         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
+         * product represents. New variants of digital products store digital_goods when
+         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
+         * null. status (Optional): string or null. Product lifecycle status. Archived products
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
+         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
+         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
+         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
+         * integer or null. Number of non-archived variants belonging to the product.
+         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
+         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Smart readers only, and omitted once the reader is archived. Observed reader state:
-             * it changes without a write, doesn't advance `version`, and sends no event. Don't
-             * gate a sale on it: Flint checks the reader itself before it sends a payment.
-             * anyOf[1] (Value): {@link ReaderConnectivityPreviousAttributes}. anyOf[2] (Value):
+             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
              * null.
              */
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
             /**
-             * When the reader was registered. anyOf[1] (Value): string. When the reader was
-             * registered. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
             /**
-             * The register, kiosk or phone the reader takes payments for; on a Tap to Pay reader,
-             * the phone it runs on. Omitted when none is set. anyOf[1] (Value): string. The
-             * register, kiosk or phone the reader takes payments for; on a Tap to Pay reader, the
-             * phone it runs on. Omitted when none is set. Example:
-             * "dev_01KEZF7C0051ZP8MZSGHP989F6". anyOf[2] (Value): null.
+             * The product's default variant, when one is set. anyOf[1] (Value): {@link
+             * WebhookSnapshotProductVariantPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "device_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
             /**
-             * `true` for a sandbox simulated reader, registered with `registration_code:
-             * simulated-s700`. anyOf[1] (Value): boolean. `true` for a sandbox simulated reader,
-             * registered with `registration_code: simulated-s700`. anyOf[2] (Value): null.
-             */
-            "is_simulated"?: ((boolean) | (null));
-            /**
-             * The location the reader is at. Set at registration and never changed: to move a
-             * reader, archive it and register it again. anyOf[1] (Value): string. The location the
-             * reader is at. Set at registration and never changed: to move a reader, archive it
-             * and register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
-             * null.
-             */
-            "location_id"?: ((string) | (null));
-            /**
-             * Your key-value pairs for the reader. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * Identifier of the variant chosen as this product's default, when one is set.
+             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
+             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
              * (Value): null.
+             */
+            "default_variant_id"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
+             * the product shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
+             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
+             * (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
              */
             "metadata"?: ((MetadataMap) | (null));
             /**
-             * The smart reader's model, read from the reader at registration. Smart readers only.
-             * Value enum: "stripe_reader_s700", "stripe_reader_s710", "other". anyOf[1] (Value):
-             * string. The smart reader's model, read from the reader at registration. Smart
-             * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
+             * ID of the modifier set attached to the product. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
              * anyOf[2] (Value): null.
              */
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             /**
-             * Your label for the reader. anyOf[1] (Value): string. Your label for the reader.
-             * minLength: 1. maxLength: 255. anyOf[2] (Value): null.
+             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
+             * buyers. anyOf[2] (Value): null.
              */
             "name"?: ((string) | (null));
             /**
-             * Unique identifier for the reader. anyOf[1] (Value): string. Unique identifier for
-             * the reader. Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
+             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
+             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
              */
-            "reader_id"?: ((string) | (null));
+            "option_count"?: ((number) | (null));
             /**
-             * The smart reader's serial number, read from the reader at registration. Smart
-             * readers only. anyOf[1] (Value): string. The smart reader's serial number, read from
-             * the reader at registration. Smart readers only. anyOf[2] (Value): null.
+             * Product options and their non-archived values. Empty when the product has no
+             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
+             * options and their non-archived values. Empty when the product has no options.
+             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "serial_number"?: ((string) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
             /**
-             * Whether the reader can take payments. Value enum: "active", "archived". anyOf[1]
-             * (Value): string. Whether the reader can take payments. Value enum: "active",
-             * "archived". anyOf[2] (Value): null.
+             * Lowest and highest base unit prices among active variants, before any quantity price
+             * breaks. Omitted when there are no active variants or their currencies differ.
+             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
             /**
-             * What kind of reader it is. A smart reader is driven from your server; a Tap to Pay
-             * reader is a phone driven by the Stripe Terminal SDK in your app. Value enum:
-             * "smart_reader", "tap_to_pay". anyOf[1] (Value): string. What kind of reader it is. A
-             * smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-             * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-             * anyOf[2] (Value): null.
+             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
              */
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "product_id"?: ((string) | (null));
             /**
-             * When the reader last changed. anyOf[1] (Value): string. When the reader last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             * Kind of goods or service this product represents. New variants of digital products
+             * store digital_goods when line_item_tax_category is omitted; explicit categories are
+             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
+             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
+             * variants of digital products store digital_goods when line_item_tax_category is
+             * omitted; explicit categories are preserved. Value enum: "physical", "service",
+             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
+             */
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            /**
+             * Product lifecycle status. Archived products remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
+             * lifecycle status. Archived products remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "updated_at"?: ((string) | (null));
             /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
+             * (Value): null.
+             */
+            "variant_count"?: ((number) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
              */
             "version"?: ((number) | (null));
         });
     };
     /** Value enum: "installed_merchants". */
     "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "reader.archived". */
-    "event_type"?: "reader.archived";
+    /** Value enum: "product.archived". */
+    "event_type"?: "product.archived";
     /**
      *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
      * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
@@ -736,455 +928,881 @@ export type ReaderArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
     });
 });
 /**
- * The `reader.archived` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
+ * The `product.archived` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
  */
-export type ReaderArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+export type ProductArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookReader}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `active_payment_intent_id`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.connectivity (Optional): {@link
-     * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-     * reader is archived. Observed reader state: it changes without a write, doesn't advance
-     * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-     * before it sends a payment. previous_attributes.connectivity.anyOf[1] (Value): {@link
-     * ReaderConnectivityPreviousAttributes}. previous_attributes.connectivity.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When the reader was
-     * registered. previous_attributes.created_at.anyOf[1] (Value): string. When the reader was
-     * registered. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.device_id
-     * (Optional): string or null. The register, kiosk or phone the reader takes payments for; on a
-     * Tap to Pay reader, the phone it runs on. Omitted when none is set.
-     * previous_attributes.device_id.anyOf[1] (Value): string. The register, kiosk or phone the
-     * reader takes payments for; on a Tap to Pay reader, the phone it runs on. Omitted when none
-     * is set. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6". previous_attributes.device_id.anyOf[2]
-     * (Value): null. previous_attributes.is_simulated (Optional): boolean or null. `true` for a
-     * sandbox simulated reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[1] (Value): boolean. `true` for a sandbox simulated
-     * reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[2] (Value): null. previous_attributes.location_id
-     * (Optional): string or null. The location the reader is at. Set at registration and never
-     * changed: to move a reader, archive it and register it again.
-     * previous_attributes.location_id.anyOf[1] (Value): string. The location the reader is at. Set
-     * at registration and never changed: to move a reader, archive it and register it again.
-     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". previous_attributes.location_id.anyOf[2] (Value):
-     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Your key-value
-     * pairs for the reader. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.model (Optional):
-     * string or null. The smart reader's model, read from the reader at registration. Smart
-     * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
-     * previous_attributes.model.anyOf[1] (Value): string. The smart reader's model, read from the
-     * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-     * "stripe_reader_s710", "other". previous_attributes.model.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Your label for the reader.
-     * previous_attributes.name.anyOf[1] (Value): string. Your label for the reader. minLength: 1.
-     * maxLength: 255. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.reader_id (Optional): string or null. Unique identifier for the reader.
-     * previous_attributes.reader_id.anyOf[1] (Value): string. Unique identifier for the reader.
-     * Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". previous_attributes.reader_id.anyOf[2] (Value):
-     * null. previous_attributes.serial_number (Optional): string or null. The smart reader's
-     * serial number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[1] (Value): string. The smart reader's serial
-     * number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Whether the reader can take payments. Value enum: "active",
-     * "archived". previous_attributes.status.anyOf[1] (Value): string. Whether the reader can take
-     * payments. Value enum: "active", "archived". previous_attributes.status.anyOf[2] (Value):
-     * null. previous_attributes.type (Optional): string or null. What kind of reader it is. A
-     * smart reader is driven from your server; a Tap to Pay reader is a phone driven by the Stripe
-     * Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-     * previous_attributes.type.anyOf[1] (Value): string. What kind of reader it is. A smart reader
-     * is driven from your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK
-     * in your app. Value enum: "smart_reader", "tap_to_pay". previous_attributes.type.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. When the reader
-     * last changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the reader last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
-     * resources and external observations can change independently.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
-     * owned state. Expanded resources and external observations can change independently. Format:
-     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
+     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
+     * (Value): integer. Number of active variants belonging to the product. Format: int32.
+     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
+     * previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.default_variant (Optional): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default variant,
+     * when one is set. previous_attributes.default_variant.anyOf[1] (Value): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes}.
+     * previous_attributes.default_variant.anyOf[2] (Value): null.
+     * previous_attributes.default_variant_id (Optional): string or null. Identifier of the variant
+     * chosen as this product's default, when one is set.
+     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
+     * chosen as this product's default, when one is set. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the product shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
+     * is active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
+     * active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the product. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
+     * (Optional): integer or null. Number of active options belonging to the product.
+     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
+     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
+     * null. previous_attributes.options (Optional): Array of {@link
+     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
+     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
+     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
+     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
+     * null. Lowest and highest base unit prices among active variants, before any quantity price
+     * breaks. Omitted when there are no active variants or their currencies differ.
+     * previous_attributes.price_range.anyOf[1] (Value): {@link
+     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
+     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
+     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
+     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
+     * service this product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
+     * product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
+     * cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
+     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
+     * (Optional): integer or null. Number of non-archived variants belonging to the product.
+     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
+     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Current resource version.
+     * Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `active_payment_intent_id`.
+         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
+         * `matched_variant`, `modifier_set`.
          */
-        "object": WebhookReader;
+        "object": WebhookProduct;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
          * version. Nested changes include the whole previous top-level value. A value is null when
          * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. connectivity (Optional): {@link
-         * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-         * reader is archived. Observed reader state: it changes without a write, doesn't advance
-         * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-         * before it sends a payment. connectivity.anyOf[1] (Value): {@link
-         * ReaderConnectivityPreviousAttributes}. connectivity.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. When the reader was registered. created_at.anyOf[1] (Value):
-         * string. When the reader was registered. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. device_id (Optional): string
-         * or null. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. device_id.anyOf[1] (Value):
-         * string. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. Example:
-         * "dev_01KEZF7C0051ZP8MZSGHP989F6". device_id.anyOf[2] (Value): null. is_simulated
-         * (Optional): boolean or null. `true` for a sandbox simulated reader, registered with
-         * `registration_code: simulated-s700`. is_simulated.anyOf[1] (Value): boolean. `true` for
-         * a sandbox simulated reader, registered with `registration_code: simulated-s700`.
-         * is_simulated.anyOf[2] (Value): null. location_id (Optional): string or null. The
-         * location the reader is at. Set at registration and never changed: to move a reader,
-         * archive it and register it again. location_id.anyOf[1] (Value): string. The location the
-         * reader is at. Set at registration and never changed: to move a reader, archive it and
-         * register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". location_id.anyOf[2]
-         * (Value): null. metadata (Optional): {@link MetadataMap} or null. Your key-value pairs
-         * for the reader. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. model (Optional): string or null. The smart reader's model, read from the
-         * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-         * "stripe_reader_s710", "other". model.anyOf[1] (Value): string. The smart reader's model,
-         * read from the reader at registration. Smart readers only. Value enum:
-         * "stripe_reader_s700", "stripe_reader_s710", "other". model.anyOf[2] (Value): null. name
-         * (Optional): string or null. Your label for the reader. name.anyOf[1] (Value): string.
-         * Your label for the reader. minLength: 1. maxLength: 255. name.anyOf[2] (Value): null.
-         * reader_id (Optional): string or null. Unique identifier for the reader.
-         * reader_id.anyOf[1] (Value): string. Unique identifier for the reader. Example:
-         * "rdr_01KEZF7C007JA0G24M7SD6P46C". reader_id.anyOf[2] (Value): null. serial_number
-         * (Optional): string or null. The smart reader's serial number, read from the reader at
-         * registration. Smart readers only. serial_number.anyOf[1] (Value): string. The smart
-         * reader's serial number, read from the reader at registration. Smart readers only.
-         * serial_number.anyOf[2] (Value): null. status (Optional): string or null. Whether the
-         * reader can take payments. Value enum: "active", "archived". status.anyOf[1] (Value):
-         * string. Whether the reader can take payments. Value enum: "active", "archived".
-         * status.anyOf[2] (Value): null. type (Optional): string or null. What kind of reader it
-         * is. A smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-         * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-         * type.anyOf[1] (Value): string. What kind of reader it is. A smart reader is driven from
-         * your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK in your
-         * app. Value enum: "smart_reader", "tap_to_pay". type.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the reader last changed. updated_at.anyOf[1] (Value):
-         * string. When the reader last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. version.anyOf[1] (Value): integer.
-         * Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. Format: uint64. minimum: 1. version.anyOf[2]
-         * (Value): null.
+         * state, including synthetic test events. active_variant_count (Optional): integer or
+         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
+         * (Value): integer. Number of active variants belonging to the product. Format: int32.
+         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
+         * {@link WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default
+         * variant, when one is set. default_variant.anyOf[1] (Value): {@link
+         * WebhookSnapshotProductVariantPreviousAttributes}. default_variant.anyOf[2] (Value):
+         * null. default_variant_id (Optional): string or null. Identifier of the variant chosen as
+         * this product's default, when one is set. default_variant_id.anyOf[1] (Value): string.
+         * Identifier of the variant chosen as this product's default, when one is set. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX". default_variant_id.anyOf[2] (Value): null.
+         * delivery_configuration_status (Optional): string or null. Delivery readiness aggregated
+         * across the product's non-archived variants. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Delivery
+         * readiness aggregated across the product's non-archived variants. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the product shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the product shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the product is active and has at least one active
+         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
+         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
+         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
+         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
+         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
+         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
+         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
+         * attached to the product. `null` when no modifier set is attached.
+         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
+         * product. `null` when no modifier set is attached. Example:
+         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
+         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
+         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
+         * integer or null. Number of active options belonging to the product.
+         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
+         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
+         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
+         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
+         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
+         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
+         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
+         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
+         * unit prices among active variants, before any quantity price breaks. Omitted when there
+         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
+         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
+         * (Value): string. Stable identifier of the product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
+         * (Optional): string or null. Kind of goods or service this product represents. New
+         * variants of digital products store digital_goods when line_item_tax_category is omitted;
+         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
+         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
+         * product represents. New variants of digital products store digital_goods when
+         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
+         * null. status (Optional): string or null. Product lifecycle status. Archived products
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
+         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
+         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
+         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
+         * integer or null. Number of non-archived variants belonging to the product.
+         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
+         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Smart readers only, and omitted once the reader is archived. Observed reader state:
-             * it changes without a write, doesn't advance `version`, and sends no event. Don't
-             * gate a sale on it: Flint checks the reader itself before it sends a payment.
-             * anyOf[1] (Value): {@link ReaderConnectivityPreviousAttributes}. anyOf[2] (Value):
+             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
              * null.
              */
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
             /**
-             * When the reader was registered. anyOf[1] (Value): string. When the reader was
-             * registered. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
             /**
-             * The register, kiosk or phone the reader takes payments for; on a Tap to Pay reader,
-             * the phone it runs on. Omitted when none is set. anyOf[1] (Value): string. The
-             * register, kiosk or phone the reader takes payments for; on a Tap to Pay reader, the
-             * phone it runs on. Omitted when none is set. Example:
-             * "dev_01KEZF7C0051ZP8MZSGHP989F6". anyOf[2] (Value): null.
+             * The product's default variant, when one is set. anyOf[1] (Value): {@link
+             * WebhookSnapshotProductVariantPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "device_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
             /**
-             * `true` for a sandbox simulated reader, registered with `registration_code:
-             * simulated-s700`. anyOf[1] (Value): boolean. `true` for a sandbox simulated reader,
-             * registered with `registration_code: simulated-s700`. anyOf[2] (Value): null.
-             */
-            "is_simulated"?: ((boolean) | (null));
-            /**
-             * The location the reader is at. Set at registration and never changed: to move a
-             * reader, archive it and register it again. anyOf[1] (Value): string. The location the
-             * reader is at. Set at registration and never changed: to move a reader, archive it
-             * and register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
-             * null.
-             */
-            "location_id"?: ((string) | (null));
-            /**
-             * Your key-value pairs for the reader. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * Identifier of the variant chosen as this product's default, when one is set.
+             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
+             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
              * (Value): null.
+             */
+            "default_variant_id"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
+             * the product shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
+             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
+             * (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
              */
             "metadata"?: ((MetadataMap) | (null));
             /**
-             * The smart reader's model, read from the reader at registration. Smart readers only.
-             * Value enum: "stripe_reader_s700", "stripe_reader_s710", "other". anyOf[1] (Value):
-             * string. The smart reader's model, read from the reader at registration. Smart
-             * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
+             * ID of the modifier set attached to the product. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
              * anyOf[2] (Value): null.
              */
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             /**
-             * Your label for the reader. anyOf[1] (Value): string. Your label for the reader.
-             * minLength: 1. maxLength: 255. anyOf[2] (Value): null.
+             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
+             * buyers. anyOf[2] (Value): null.
              */
             "name"?: ((string) | (null));
             /**
-             * Unique identifier for the reader. anyOf[1] (Value): string. Unique identifier for
-             * the reader. Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
+             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
+             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
              */
-            "reader_id"?: ((string) | (null));
+            "option_count"?: ((number) | (null));
             /**
-             * The smart reader's serial number, read from the reader at registration. Smart
-             * readers only. anyOf[1] (Value): string. The smart reader's serial number, read from
-             * the reader at registration. Smart readers only. anyOf[2] (Value): null.
+             * Product options and their non-archived values. Empty when the product has no
+             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
+             * options and their non-archived values. Empty when the product has no options.
+             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "serial_number"?: ((string) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
             /**
-             * Whether the reader can take payments. Value enum: "active", "archived". anyOf[1]
-             * (Value): string. Whether the reader can take payments. Value enum: "active",
-             * "archived". anyOf[2] (Value): null.
+             * Lowest and highest base unit prices among active variants, before any quantity price
+             * breaks. Omitted when there are no active variants or their currencies differ.
+             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
             /**
-             * What kind of reader it is. A smart reader is driven from your server; a Tap to Pay
-             * reader is a phone driven by the Stripe Terminal SDK in your app. Value enum:
-             * "smart_reader", "tap_to_pay". anyOf[1] (Value): string. What kind of reader it is. A
-             * smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-             * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-             * anyOf[2] (Value): null.
+             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
              */
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "product_id"?: ((string) | (null));
             /**
-             * When the reader last changed. anyOf[1] (Value): string. When the reader last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             * Kind of goods or service this product represents. New variants of digital products
+             * store digital_goods when line_item_tax_category is omitted; explicit categories are
+             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
+             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
+             * variants of digital products store digital_goods when line_item_tax_category is
+             * omitted; explicit categories are preserved. Value enum: "physical", "service",
+             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
+             */
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            /**
+             * Product lifecycle status. Archived products remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
+             * lifecycle status. Archived products remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "updated_at"?: ((string) | (null));
             /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
+             * (Value): null.
+             */
+            "variant_count"?: ((number) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
              */
             "version"?: ((number) | (null));
         });
     };
     /** Value enum: "merchant". */
     "event_source"?: "merchant" | (string & {});
-    /** Value enum: "reader.archived". */
-    "event_type"?: "reader.archived";
+    /** Value enum: "product.archived". */
+    "event_type"?: "product.archived";
+});
+export type ProductCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProduct;
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "product.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProduct;
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "product.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "product.created";
 });
 /**
- * A Tap to Pay connection session: a fresh single-use Stripe Terminal connection token for the
- * reader's location, returned only in the response that creates it.
+ * The `product.created` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
  */
-export type ReaderConnectionSession = {
+export type ProductCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
     /**
-     * What the Stripe Terminal SDK takes. Appears only in this response, never on the reader, in
-     * lists or in webhooks. Stripe Terminal SDK inputs for one connection.
+     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
      */
-    "client_session": ReaderConnectionSessionClientSession;
-    /** The reader's Flint location. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id": string;
-    /** The Tap to Pay reader the session is for. Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". */
-    "reader_id": string;
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
+         * `matched_variant`, `modifier_set`.
+         */
+        "object": WebhookProduct;
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "product.created". */
+    "event_type"?: "product.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `product.created` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type ProductCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
+         * `matched_variant`, `modifier_set`.
+         */
+        "object": WebhookProduct;
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "product.created". */
+    "event_type"?: "product.created";
+});
+/** A product to import or a row the caller rejected. */
+export type ProductImportEntryRequest = ({
+    /**
+     * The source product key. Matching is byte for byte. Keep personal data out of this field.
+     * minLength: 1. maxLength: 255.
+     */
+    "key": string;
+    /** The product to create with its variants. A product to create during an import. */
+    "product"?: ImportProductRequest;
+    /**
+     * Why the caller rejected the row before importing it. Why the caller rejected a row before
+     * importing it.
+     */
+    "rejection"?: ImportEntryRejection;
+    /** Where the entry came from, such as a range of file lines. minLength: 1. maxLength: 255. */
+    "source_reference"?: string;
+})
+    & ((({
+    /** The product to create with its variants. A product to create during an import. */
+    "product": ImportProductRequest;
+}))
+    | (({
+    /**
+     * Why the caller rejected the row before importing it. Why the caller rejected a row before
+     * importing it.
+     */
+    "rejection": ImportEntryRejection;
+}))
+    | (Record<string, unknown>));
+/** A product to import or a row the caller rejected. */
+export type ProductImportEntryRequestInput = ({
+    /**
+     * The source product key. Matching is byte for byte. Keep personal data out of this field.
+     * minLength: 1. maxLength: 255.
+     */
+    "key": string;
+    /** The product to create with its variants. A product to create during an import. */
+    "product"?: ImportProductRequestInput;
+    /**
+     * Why the caller rejected the row before importing it. Why the caller rejected a row before
+     * importing it.
+     */
+    "rejection"?: ImportEntryRejectionInput;
+    /** Where the entry came from, such as a range of file lines. minLength: 1. maxLength: 255. */
+    "source_reference"?: string;
+})
+    & ((({
+    /** The product to create with its variants. A product to create during an import. */
+    "product": ImportProductRequestInput;
+})
+    & ({
+    "rejection"?: never;
+}))
+    | (({
+    /**
+     * Why the caller rejected the row before importing it. Why the caller rejected a row before
+     * importing it.
+     */
+    "rejection": ImportEntryRejectionInput;
+})
+    & ({
+    "product"?: never;
+})));
+/** A page of `Product` objects. */
+export type ProductListResponse = {
+    /**
+     * The requested product data. [] (Value): {@link Product}. An item offered in the merchant's
+     * catalog.
+     */
+    "data": Array<Product>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /** Token for the next page. Omitted when there are no more results. */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
 };
-/** Stripe Terminal SDK inputs for one connection. */
-export type ReaderConnectionSessionClientSession = {
+/** A choice that defines a product's variants. */
+export type ProductOption = {
     /**
-     * Inputs for the Stripe Terminal SDK. Return `connection_token` from the SDK's
-     * `fetchConnectionToken` callback, and pass `location_id` to
-     * `TapToPayConnectionConfiguration`.
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "stripe": ReaderConnectionSessionStripe;
+    "created_at"?: string;
+    /**
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /** Option name, such as Size or Color. */
+    "name": string;
+    /** Stable identifier of the product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". */
+    "option_id": string;
+    /** Display order among the product's options, starting at zero. Format: int32. */
+    "position": number;
+    /**
+     * Identifier of the product this option belongs to. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /**
+     * Option lifecycle status. Every active variant must select an active value for each active
+     * option. Value enum: "active", "inactive", "archived".
+     */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at"?: string;
+    /**
+     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
+     * {@link ProductOptionValue}. One value of a product option, such as a size or color.
+     */
+    "values"?: Array<ProductOptionValue>;
 };
-/** A response containing `ReaderConnectionSession` data. */
-export type ReaderConnectionSessionResponse = {
+/** A page of `ProductOption` objects. */
+export type ProductOptionListResponse = {
     /**
-     * Resource, collection, or operation result returned by this request. A Tap to Pay connection
-     * session: a fresh single-use Stripe Terminal connection token for the reader's location,
-     * returned only in the response that creates it.
+     * The requested product option data. [] (Value): {@link ProductOption}. A choice that defines
+     * a product's variants.
      */
-    "data": ReaderConnectionSession;
+    "data": Array<ProductOption>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /** Token for the next page. Omitted when there are no more results. */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type ProductOptionPreviousAttributes = {
+    /**
+     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
+     * anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataMap) | (null));
+    /**
+     * Option name, such as Size or Color. anyOf[1] (Value): string. Option name, such as Size or
+     * Color. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Stable identifier of the product option. anyOf[1] (Value): string. Stable identifier of the
+     * product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". anyOf[2] (Value): null.
+     */
+    "option_id"?: ((string) | (null));
+    /**
+     * Display order among the product's options, starting at zero. anyOf[1] (Value): integer.
+     * Display order among the product's options, starting at zero. Format: int32. anyOf[2]
+     * (Value): null.
+     */
+    "position"?: ((number) | (null));
+    /**
+     * Identifier of the product this option belongs to. anyOf[1] (Value): string. Identifier of
+     * the product this option belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
+     * (Value): null.
+     */
+    "product_id"?: ((string) | (null));
+    /**
+     * Option lifecycle status. Every active variant must select an active value for each active
+     * option. Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Option
+     * lifecycle status. Every active variant must select an active value for each active option.
+     * Value enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+     */
+    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
+     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Values offered for this option, such as Small, Medium, and Large for Size. anyOf[1] (Value):
+     * Array of {@link ProductOptionValuePreviousAttributes}. Values offered for this option, such
+     * as Small, Medium, and Large for Size. anyOf[1][] (Value): {@link
+     * ProductOptionValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "values"?: ((Array<ProductOptionValuePreviousAttributes>) | (null));
+};
+/** A response containing `ProductOption` data. */
+export type ProductOptionResponse = {
+    /** The requested product option data. A choice that defines a product's variants. */
+    "data": ProductOption;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
     "meta"?: ResponseMeta;
     /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** One value of a product option, such as a size or color. */
+export type ProductOptionValue = {
+    /**
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at"?: string;
+    /**
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /** Stable identifier of the option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". */
+    "option_value_id": string;
+    /** Display order among the option's values, starting at zero. Format: int32. */
+    "position": number;
+    /**
+     * Option value lifecycle status. Only active values can be newly selected by active variants.
+     * Value enum: "active", "inactive", "archived".
+     */
+    "status"?: "active" | "inactive" | "archived" | (string & {});
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at"?: string;
+    /** Option value shown to buyers, such as Medium. */
+    "value": string;
+};
+export type ProductOptionValuePreviousAttributes = {
+    /**
+     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
+     * anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataMap) | (null));
+    /**
+     * Stable identifier of the option value. anyOf[1] (Value): string. Stable identifier of the
+     * option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". anyOf[2] (Value): null.
+     */
+    "option_value_id"?: ((string) | (null));
+    /**
+     * Display order among the option's values, starting at zero. anyOf[1] (Value): integer.
+     * Display order among the option's values, starting at zero. Format: int32. anyOf[2] (Value):
+     * null.
+     */
+    "position"?: ((number) | (null));
+    /**
+     * Option value lifecycle status. Only active values can be newly selected by active variants.
+     * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Option value
+     * lifecycle status. Only active values can be newly selected by active variants. Value enum:
+     * "active", "inactive", "archived". anyOf[2] (Value): null.
+     */
+    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
+     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Option value shown to buyers, such as Medium. anyOf[1] (Value): string. Option value shown
+     * to buyers, such as Medium. anyOf[2] (Value): null.
+     */
+    "value"?: ((string) | (null));
+};
+/** The lowest and highest unit prices across a product's variants. */
+export type ProductPriceRange = {
+    /**
+     * Highest unit price among the product's active variants. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "max_unit_price_money": MoneyValue;
+    /**
+     * Lowest unit price among the product's active variants. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "min_unit_price_money": MoneyValue;
+};
+export type ProductPriceRangePreviousAttributes = {
+    /**
+     * Highest unit price among the product's active variants. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "max_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Lowest unit price among the product's active variants. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "min_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/** A response containing `Product` data. */
+export type ProductResponse = {
+    /** The requested product data. An item offered in the merchant's catalog. */
+    "data": Product;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
 };
 /**
- * Return `connection_token` from the SDK's `fetchConnectionToken` callback, and pass `location_id`
- * to `TapToPayConnectionConfiguration`.
+ * Sales of one product, bundle, or custom item on orders completed in the period, in one currency.
+ * The orders are the ones the Orders report lists for the same interval and currency. Gift card
+ * purchases aren't included.
  */
-export type ReaderConnectionSessionStripe = {
+export type ProductSales = ({
     /**
-     * Single-use Stripe Terminal connection token, scoped to the reader's Stripe location. Create
-     * another session when the SDK asks for a new token. minLength: 1.
+     * The bundle ID, present when product_sales_type is bundle. pattern:
+     * ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
      */
-    "connection_token": string;
+    "bundle_id"?: string;
     /**
-     * The Stripe Terminal location ID the SDK's Tap to Pay connection requires. This is a Stripe
-     * ID, not a Flint location ID. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * The current product or bundle name, or the most recent line name if the catalog entry is
+     * gone. Custom sales use the exact line name.
      */
-    "location_id": string;
-};
-/**
- * Observed connectivity of a smart reader. Flint refreshes it when it sends or cancels a payment
- * or simulates one, and every five minutes for active live smart readers.
- */
-export type ReaderConnectivity = {
+    "name": string;
     /**
-     * When the reader last reached Stripe. Omitted when it never has. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
+     * Quantity minus refunded_quantity. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64. minimum: 0.
      */
-    "last_seen_at"?: string | null;
-    /** When Flint observed this. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "observed_at": string;
+    "net_quantity": number;
     /**
-     * Whether the reader was reaching Stripe when Flint last observed it. Value enum: "online",
-     * "offline".
+     * Sales_money minus refunded_money in the selected currency. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
      */
-    "status": "online" | "offline" | (string & {});
-};
-export type ReaderConnectivityPreviousAttributes = {
+    "net_sales_money": MoneyValue;
+    /** Distinct completed orders that include a line in this group. Format: int64. minimum: 1. */
+    "orders_count": number;
     /**
-     * When the reader last reached Stripe. Omitted when it never has. anyOf[1] (Value): string.
-     * When the reader last reached Stripe. Omitted when it never has. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * The product ID, present when product_sales_type is product. pattern:
+     * ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
      */
-    "last_seen_at"?: ((string) | (null));
+    "product_id"?: string;
     /**
-     * When Flint observed this. anyOf[1] (Value): string. When Flint observed this. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Whether the sales are for one product, one bundle, or custom lines with the same name. Value
+     * enum: "product", "bundle", "custom".
      */
-    "observed_at"?: ((string) | (null));
+    "product_sales_type": "product" | "bundle" | "custom" | (string & {});
     /**
-     * Whether the reader was reaching Stripe when Flint last observed it. Value enum: "online",
-     * "offline". anyOf[1] (Value): string. Whether the reader was reaching Stripe when Flint last
-     * observed it. Value enum: "online", "offline". anyOf[2] (Value): null.
+     * Total units on the original order lines, including units later refunded. Whole-number
+     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
      */
-    "status"?: (("online" | "offline" | (string & {})) | (null));
-};
-export type ReaderCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookReader;
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "reader.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookReader;
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "reader.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "reader.created";
+    "quantity": number;
+    /**
+     * Sum of line refunded_money in the selected currency, whenever the refund happened. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "refunded_money": MoneyValue;
+    /**
+     * Units refunded from those lines, whenever the refund happened. Whole-number quantity;
+     * fractional quantities are not supported. Format: int64. minimum: 0.
+     */
+    "refunded_quantity": number;
+    /**
+     * Sum of line total_money in the selected currency, after discounts and including tax charged
+     * on each line. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "sales_money": MoneyValue;
 });
-/**
- * The `reader.created` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type ReaderCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookReader}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `active_payment_intent_id`.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `active_payment_intent_id`.
-         */
-        "object": WebhookReader;
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "reader.created". */
-    "event_type"?: "reader.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `reader.created` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type ReaderCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookReader}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `active_payment_intent_id`.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `active_payment_intent_id`.
-         */
-        "object": WebhookReader;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "reader.created". */
-    "event_type"?: "reader.created";
-});
-/** A page of `Reader` objects. */
-export type ReaderListResponse = {
+/** A page of `ProductSales` objects. */
+export type ProductSalesListResponse = {
     /**
      * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Reader}. A card reader or Tap to Pay phone that takes in-person payments at a location.
+     * ProductSales}. Sales of one product, bundle, or custom item on orders completed in the
+     * period, in one currency. The orders are the ones the Orders report lists for the same
+     * interval and currency. Gift card purchases aren't included.
      */
-    "data": Array<Reader>;
+    "data": Array<ProductSales>;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -1201,87 +1819,77 @@ export type ReaderListResponse = {
      */
     "request_id": string;
 };
-/** Tip collection settings for a payment presented on a smart reader. */
-export type ReaderPaymentSourceTip = {
-    /**
-     * Show the smart reader's tip screen before the card. Not accepted on Tap to Pay readers, on
-     * an order with a requested tip, or on a payment that already carries a tip. Default: false.
-     */
-    "enabled": boolean;
-};
-/** Tip collection settings for a payment presented on a smart reader. */
-export type ReaderPaymentSourceTipInput = ReaderPaymentSourceTip;
-/** A response containing `Reader` data. */
-export type ReaderResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A card reader or Tap to
-     * Pay phone that takes in-person payments at a location.
-     */
-    "data": Reader;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type ReaderUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+export type ProductUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
-        "object": WebhookReader;
+        "object": WebhookProduct;
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
             "created_at"?: ((string) | (null));
-            "device_id"?: ((string) | (null));
-            "is_simulated"?: ((boolean) | (null));
-            "location_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
+            "default_variant_id"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             "name"?: ((string) | (null));
-            "reader_id"?: ((string) | (null));
-            "serial_number"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "option_count"?: ((number) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
+            "product_id"?: ((string) | (null));
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
             "updated_at"?: ((string) | (null));
+            "variant_count"?: ((number) | (null));
             "version"?: ((number) | (null));
         });
     };
     "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "reader.updated";
+    "event_type"?: "product.updated";
 }))
     | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
-        "object": WebhookReader;
+        "object": WebhookProduct;
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
             "created_at"?: ((string) | (null));
-            "device_id"?: ((string) | (null));
-            "is_simulated"?: ((boolean) | (null));
-            "location_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
+            "default_variant_id"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             "name"?: ((string) | (null));
-            "reader_id"?: ((string) | (null));
-            "serial_number"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "option_count"?: ((number) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
+            "product_id"?: ((string) | (null));
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
             "updated_at"?: ((string) | (null));
+            "variant_count"?: ((number) | (null));
             "version"?: ((number) | (null));
         });
     };
     "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "reader.updated";
+    "event_type"?: "product.updated";
     "source"?: ({
         "environment_grant_id": string;
         "merchant_id": string;
@@ -1291,250 +1899,383 @@ export type ReaderUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
     });
 })))
     & {
-    "event_type": "reader.updated";
+    "event_type": "product.updated";
 });
 /**
- * The `reader.updated` webhook payload for the `installed_merchants` event source. Fields shared
+ * The `product.updated` webhook payload for the `installed_merchants` event source. Fields shared
  * by partner webhook payloads.
  */
-export type ReaderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+export type ProductUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookReader}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `active_payment_intent_id`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.connectivity (Optional): {@link
-     * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-     * reader is archived. Observed reader state: it changes without a write, doesn't advance
-     * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-     * before it sends a payment. previous_attributes.connectivity.anyOf[1] (Value): {@link
-     * ReaderConnectivityPreviousAttributes}. previous_attributes.connectivity.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When the reader was
-     * registered. previous_attributes.created_at.anyOf[1] (Value): string. When the reader was
-     * registered. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.device_id
-     * (Optional): string or null. The register, kiosk or phone the reader takes payments for; on a
-     * Tap to Pay reader, the phone it runs on. Omitted when none is set.
-     * previous_attributes.device_id.anyOf[1] (Value): string. The register, kiosk or phone the
-     * reader takes payments for; on a Tap to Pay reader, the phone it runs on. Omitted when none
-     * is set. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6". previous_attributes.device_id.anyOf[2]
-     * (Value): null. previous_attributes.is_simulated (Optional): boolean or null. `true` for a
-     * sandbox simulated reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[1] (Value): boolean. `true` for a sandbox simulated
-     * reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[2] (Value): null. previous_attributes.location_id
-     * (Optional): string or null. The location the reader is at. Set at registration and never
-     * changed: to move a reader, archive it and register it again.
-     * previous_attributes.location_id.anyOf[1] (Value): string. The location the reader is at. Set
-     * at registration and never changed: to move a reader, archive it and register it again.
-     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". previous_attributes.location_id.anyOf[2] (Value):
-     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Your key-value
-     * pairs for the reader. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.model (Optional):
-     * string or null. The smart reader's model, read from the reader at registration. Smart
-     * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
-     * previous_attributes.model.anyOf[1] (Value): string. The smart reader's model, read from the
-     * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-     * "stripe_reader_s710", "other". previous_attributes.model.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Your label for the reader.
-     * previous_attributes.name.anyOf[1] (Value): string. Your label for the reader. minLength: 1.
-     * maxLength: 255. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.reader_id (Optional): string or null. Unique identifier for the reader.
-     * previous_attributes.reader_id.anyOf[1] (Value): string. Unique identifier for the reader.
-     * Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". previous_attributes.reader_id.anyOf[2] (Value):
-     * null. previous_attributes.serial_number (Optional): string or null. The smart reader's
-     * serial number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[1] (Value): string. The smart reader's serial
-     * number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Whether the reader can take payments. Value enum: "active",
-     * "archived". previous_attributes.status.anyOf[1] (Value): string. Whether the reader can take
-     * payments. Value enum: "active", "archived". previous_attributes.status.anyOf[2] (Value):
-     * null. previous_attributes.type (Optional): string or null. What kind of reader it is. A
-     * smart reader is driven from your server; a Tap to Pay reader is a phone driven by the Stripe
-     * Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-     * previous_attributes.type.anyOf[1] (Value): string. What kind of reader it is. A smart reader
-     * is driven from your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK
-     * in your app. Value enum: "smart_reader", "tap_to_pay". previous_attributes.type.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. When the reader
-     * last changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the reader last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
-     * resources and external observations can change independently.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
-     * owned state. Expanded resources and external observations can change independently. Format:
-     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
+     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
+     * (Value): integer. Number of active variants belonging to the product. Format: int32.
+     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
+     * previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.default_variant (Optional): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default variant,
+     * when one is set. previous_attributes.default_variant.anyOf[1] (Value): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes}.
+     * previous_attributes.default_variant.anyOf[2] (Value): null.
+     * previous_attributes.default_variant_id (Optional): string or null. Identifier of the variant
+     * chosen as this product's default, when one is set.
+     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
+     * chosen as this product's default, when one is set. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the product shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
+     * is active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
+     * active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the product. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
+     * (Optional): integer or null. Number of active options belonging to the product.
+     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
+     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
+     * null. previous_attributes.options (Optional): Array of {@link
+     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
+     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
+     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
+     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
+     * null. Lowest and highest base unit prices among active variants, before any quantity price
+     * breaks. Omitted when there are no active variants or their currencies differ.
+     * previous_attributes.price_range.anyOf[1] (Value): {@link
+     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
+     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
+     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
+     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
+     * service this product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
+     * product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
+     * cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
+     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
+     * (Optional): integer or null. Number of non-archived variants belonging to the product.
+     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
+     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Current resource version.
+     * Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `active_payment_intent_id`.
+         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
+         * `matched_variant`, `modifier_set`.
          */
-        "object": WebhookReader;
+        "object": WebhookProduct;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
          * version. Nested changes include the whole previous top-level value. A value is null when
          * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. connectivity (Optional): {@link
-         * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-         * reader is archived. Observed reader state: it changes without a write, doesn't advance
-         * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-         * before it sends a payment. connectivity.anyOf[1] (Value): {@link
-         * ReaderConnectivityPreviousAttributes}. connectivity.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. When the reader was registered. created_at.anyOf[1] (Value):
-         * string. When the reader was registered. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. device_id (Optional): string
-         * or null. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. device_id.anyOf[1] (Value):
-         * string. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. Example:
-         * "dev_01KEZF7C0051ZP8MZSGHP989F6". device_id.anyOf[2] (Value): null. is_simulated
-         * (Optional): boolean or null. `true` for a sandbox simulated reader, registered with
-         * `registration_code: simulated-s700`. is_simulated.anyOf[1] (Value): boolean. `true` for
-         * a sandbox simulated reader, registered with `registration_code: simulated-s700`.
-         * is_simulated.anyOf[2] (Value): null. location_id (Optional): string or null. The
-         * location the reader is at. Set at registration and never changed: to move a reader,
-         * archive it and register it again. location_id.anyOf[1] (Value): string. The location the
-         * reader is at. Set at registration and never changed: to move a reader, archive it and
-         * register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". location_id.anyOf[2]
-         * (Value): null. metadata (Optional): {@link MetadataMap} or null. Your key-value pairs
-         * for the reader. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. model (Optional): string or null. The smart reader's model, read from the
-         * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-         * "stripe_reader_s710", "other". model.anyOf[1] (Value): string. The smart reader's model,
-         * read from the reader at registration. Smart readers only. Value enum:
-         * "stripe_reader_s700", "stripe_reader_s710", "other". model.anyOf[2] (Value): null. name
-         * (Optional): string or null. Your label for the reader. name.anyOf[1] (Value): string.
-         * Your label for the reader. minLength: 1. maxLength: 255. name.anyOf[2] (Value): null.
-         * reader_id (Optional): string or null. Unique identifier for the reader.
-         * reader_id.anyOf[1] (Value): string. Unique identifier for the reader. Example:
-         * "rdr_01KEZF7C007JA0G24M7SD6P46C". reader_id.anyOf[2] (Value): null. serial_number
-         * (Optional): string or null. The smart reader's serial number, read from the reader at
-         * registration. Smart readers only. serial_number.anyOf[1] (Value): string. The smart
-         * reader's serial number, read from the reader at registration. Smart readers only.
-         * serial_number.anyOf[2] (Value): null. status (Optional): string or null. Whether the
-         * reader can take payments. Value enum: "active", "archived". status.anyOf[1] (Value):
-         * string. Whether the reader can take payments. Value enum: "active", "archived".
-         * status.anyOf[2] (Value): null. type (Optional): string or null. What kind of reader it
-         * is. A smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-         * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-         * type.anyOf[1] (Value): string. What kind of reader it is. A smart reader is driven from
-         * your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK in your
-         * app. Value enum: "smart_reader", "tap_to_pay". type.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the reader last changed. updated_at.anyOf[1] (Value):
-         * string. When the reader last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. version.anyOf[1] (Value): integer.
-         * Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. Format: uint64. minimum: 1. version.anyOf[2]
-         * (Value): null.
+         * state, including synthetic test events. active_variant_count (Optional): integer or
+         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
+         * (Value): integer. Number of active variants belonging to the product. Format: int32.
+         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
+         * {@link WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default
+         * variant, when one is set. default_variant.anyOf[1] (Value): {@link
+         * WebhookSnapshotProductVariantPreviousAttributes}. default_variant.anyOf[2] (Value):
+         * null. default_variant_id (Optional): string or null. Identifier of the variant chosen as
+         * this product's default, when one is set. default_variant_id.anyOf[1] (Value): string.
+         * Identifier of the variant chosen as this product's default, when one is set. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX". default_variant_id.anyOf[2] (Value): null.
+         * delivery_configuration_status (Optional): string or null. Delivery readiness aggregated
+         * across the product's non-archived variants. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Delivery
+         * readiness aggregated across the product's non-archived variants. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the product shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the product shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the product is active and has at least one active
+         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
+         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
+         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
+         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
+         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
+         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
+         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
+         * attached to the product. `null` when no modifier set is attached.
+         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
+         * product. `null` when no modifier set is attached. Example:
+         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
+         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
+         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
+         * integer or null. Number of active options belonging to the product.
+         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
+         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
+         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
+         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
+         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
+         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
+         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
+         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
+         * unit prices among active variants, before any quantity price breaks. Omitted when there
+         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
+         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
+         * (Value): string. Stable identifier of the product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
+         * (Optional): string or null. Kind of goods or service this product represents. New
+         * variants of digital products store digital_goods when line_item_tax_category is omitted;
+         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
+         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
+         * product represents. New variants of digital products store digital_goods when
+         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
+         * null. status (Optional): string or null. Product lifecycle status. Archived products
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
+         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
+         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
+         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
+         * integer or null. Number of non-archived variants belonging to the product.
+         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
+         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Smart readers only, and omitted once the reader is archived. Observed reader state:
-             * it changes without a write, doesn't advance `version`, and sends no event. Don't
-             * gate a sale on it: Flint checks the reader itself before it sends a payment.
-             * anyOf[1] (Value): {@link ReaderConnectivityPreviousAttributes}. anyOf[2] (Value):
+             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
              * null.
              */
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
             /**
-             * When the reader was registered. anyOf[1] (Value): string. When the reader was
-             * registered. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
             /**
-             * The register, kiosk or phone the reader takes payments for; on a Tap to Pay reader,
-             * the phone it runs on. Omitted when none is set. anyOf[1] (Value): string. The
-             * register, kiosk or phone the reader takes payments for; on a Tap to Pay reader, the
-             * phone it runs on. Omitted when none is set. Example:
-             * "dev_01KEZF7C0051ZP8MZSGHP989F6". anyOf[2] (Value): null.
+             * The product's default variant, when one is set. anyOf[1] (Value): {@link
+             * WebhookSnapshotProductVariantPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "device_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
             /**
-             * `true` for a sandbox simulated reader, registered with `registration_code:
-             * simulated-s700`. anyOf[1] (Value): boolean. `true` for a sandbox simulated reader,
-             * registered with `registration_code: simulated-s700`. anyOf[2] (Value): null.
-             */
-            "is_simulated"?: ((boolean) | (null));
-            /**
-             * The location the reader is at. Set at registration and never changed: to move a
-             * reader, archive it and register it again. anyOf[1] (Value): string. The location the
-             * reader is at. Set at registration and never changed: to move a reader, archive it
-             * and register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
-             * null.
-             */
-            "location_id"?: ((string) | (null));
-            /**
-             * Your key-value pairs for the reader. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * Identifier of the variant chosen as this product's default, when one is set.
+             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
+             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
              * (Value): null.
+             */
+            "default_variant_id"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
+             * the product shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
+             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
+             * (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
              */
             "metadata"?: ((MetadataMap) | (null));
             /**
-             * The smart reader's model, read from the reader at registration. Smart readers only.
-             * Value enum: "stripe_reader_s700", "stripe_reader_s710", "other". anyOf[1] (Value):
-             * string. The smart reader's model, read from the reader at registration. Smart
-             * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
+             * ID of the modifier set attached to the product. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
              * anyOf[2] (Value): null.
              */
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             /**
-             * Your label for the reader. anyOf[1] (Value): string. Your label for the reader.
-             * minLength: 1. maxLength: 255. anyOf[2] (Value): null.
+             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
+             * buyers. anyOf[2] (Value): null.
              */
             "name"?: ((string) | (null));
             /**
-             * Unique identifier for the reader. anyOf[1] (Value): string. Unique identifier for
-             * the reader. Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
+             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
+             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
              */
-            "reader_id"?: ((string) | (null));
+            "option_count"?: ((number) | (null));
             /**
-             * The smart reader's serial number, read from the reader at registration. Smart
-             * readers only. anyOf[1] (Value): string. The smart reader's serial number, read from
-             * the reader at registration. Smart readers only. anyOf[2] (Value): null.
+             * Product options and their non-archived values. Empty when the product has no
+             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
+             * options and their non-archived values. Empty when the product has no options.
+             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "serial_number"?: ((string) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
             /**
-             * Whether the reader can take payments. Value enum: "active", "archived". anyOf[1]
-             * (Value): string. Whether the reader can take payments. Value enum: "active",
-             * "archived". anyOf[2] (Value): null.
+             * Lowest and highest base unit prices among active variants, before any quantity price
+             * breaks. Omitted when there are no active variants or their currencies differ.
+             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
             /**
-             * What kind of reader it is. A smart reader is driven from your server; a Tap to Pay
-             * reader is a phone driven by the Stripe Terminal SDK in your app. Value enum:
-             * "smart_reader", "tap_to_pay". anyOf[1] (Value): string. What kind of reader it is. A
-             * smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-             * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-             * anyOf[2] (Value): null.
+             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
              */
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "product_id"?: ((string) | (null));
             /**
-             * When the reader last changed. anyOf[1] (Value): string. When the reader last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             * Kind of goods or service this product represents. New variants of digital products
+             * store digital_goods when line_item_tax_category is omitted; explicit categories are
+             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
+             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
+             * variants of digital products store digital_goods when line_item_tax_category is
+             * omitted; explicit categories are preserved. Value enum: "physical", "service",
+             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
+             */
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            /**
+             * Product lifecycle status. Archived products remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
+             * lifecycle status. Archived products remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "updated_at"?: ((string) | (null));
             /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
+             * (Value): null.
+             */
+            "variant_count"?: ((number) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
              */
             "version"?: ((number) | (null));
         });
     };
     /** Value enum: "installed_merchants". */
     "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "reader.updated". */
-    "event_type"?: "reader.updated";
+    /** Value enum: "product.updated". */
+    "event_type"?: "product.updated";
     /**
      *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
      * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
@@ -1571,250 +2312,4211 @@ export type ReaderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
     });
 });
 /**
- * The `reader.updated` webhook payload for the `merchant` event source. Fields shared by merchant
+ * The `product.updated` webhook payload for the `merchant` event source. Fields shared by merchant
  * webhook payloads.
  */
-export type ReaderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+export type ProductUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookReader}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `active_payment_intent_id`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.connectivity (Optional): {@link
-     * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-     * reader is archived. Observed reader state: it changes without a write, doesn't advance
-     * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-     * before it sends a payment. previous_attributes.connectivity.anyOf[1] (Value): {@link
-     * ReaderConnectivityPreviousAttributes}. previous_attributes.connectivity.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When the reader was
-     * registered. previous_attributes.created_at.anyOf[1] (Value): string. When the reader was
-     * registered. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.device_id
-     * (Optional): string or null. The register, kiosk or phone the reader takes payments for; on a
-     * Tap to Pay reader, the phone it runs on. Omitted when none is set.
-     * previous_attributes.device_id.anyOf[1] (Value): string. The register, kiosk or phone the
-     * reader takes payments for; on a Tap to Pay reader, the phone it runs on. Omitted when none
-     * is set. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6". previous_attributes.device_id.anyOf[2]
-     * (Value): null. previous_attributes.is_simulated (Optional): boolean or null. `true` for a
-     * sandbox simulated reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[1] (Value): boolean. `true` for a sandbox simulated
-     * reader, registered with `registration_code: simulated-s700`.
-     * previous_attributes.is_simulated.anyOf[2] (Value): null. previous_attributes.location_id
-     * (Optional): string or null. The location the reader is at. Set at registration and never
-     * changed: to move a reader, archive it and register it again.
-     * previous_attributes.location_id.anyOf[1] (Value): string. The location the reader is at. Set
-     * at registration and never changed: to move a reader, archive it and register it again.
-     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". previous_attributes.location_id.anyOf[2] (Value):
-     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Your key-value
-     * pairs for the reader. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.model (Optional):
-     * string or null. The smart reader's model, read from the reader at registration. Smart
-     * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
-     * previous_attributes.model.anyOf[1] (Value): string. The smart reader's model, read from the
-     * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-     * "stripe_reader_s710", "other". previous_attributes.model.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Your label for the reader.
-     * previous_attributes.name.anyOf[1] (Value): string. Your label for the reader. minLength: 1.
-     * maxLength: 255. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.reader_id (Optional): string or null. Unique identifier for the reader.
-     * previous_attributes.reader_id.anyOf[1] (Value): string. Unique identifier for the reader.
-     * Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". previous_attributes.reader_id.anyOf[2] (Value):
-     * null. previous_attributes.serial_number (Optional): string or null. The smart reader's
-     * serial number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[1] (Value): string. The smart reader's serial
-     * number, read from the reader at registration. Smart readers only.
-     * previous_attributes.serial_number.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Whether the reader can take payments. Value enum: "active",
-     * "archived". previous_attributes.status.anyOf[1] (Value): string. Whether the reader can take
-     * payments. Value enum: "active", "archived". previous_attributes.status.anyOf[2] (Value):
-     * null. previous_attributes.type (Optional): string or null. What kind of reader it is. A
-     * smart reader is driven from your server; a Tap to Pay reader is a phone driven by the Stripe
-     * Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-     * previous_attributes.type.anyOf[1] (Value): string. What kind of reader it is. A smart reader
-     * is driven from your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK
-     * in your app. Value enum: "smart_reader", "tap_to_pay". previous_attributes.type.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. When the reader
-     * last changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the reader last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
-     * resources and external observations can change independently.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
-     * owned state. Expanded resources and external observations can change independently. Format:
-     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
+     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
+     * (Value): integer. Number of active variants belonging to the product. Format: int32.
+     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
+     * previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.default_variant (Optional): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default variant,
+     * when one is set. previous_attributes.default_variant.anyOf[1] (Value): {@link
+     * WebhookSnapshotProductVariantPreviousAttributes}.
+     * previous_attributes.default_variant.anyOf[2] (Value): null.
+     * previous_attributes.default_variant_id (Optional): string or null. Identifier of the variant
+     * chosen as this product's default, when one is set.
+     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
+     * chosen as this product's default, when one is set. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
+     * "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the product shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
+     * is active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
+     * active and has at least one active variant.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the product. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
+     * (Optional): integer or null. Number of active options belonging to the product.
+     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
+     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
+     * null. previous_attributes.options (Optional): Array of {@link
+     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
+     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
+     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
+     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
+     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
+     * null. Lowest and highest base unit prices among active variants, before any quantity price
+     * breaks. Omitted when there are no active variants or their currencies differ.
+     * previous_attributes.price_range.anyOf[1] (Value): {@link
+     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
+     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
+     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
+     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
+     * service this product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
+     * product represents. New variants of digital products store digital_goods when
+     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+     * "physical", "service", "fee", "digital", "gift_card".
+     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
+     * cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
+     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
+     * (Optional): integer or null. Number of non-archived variants belonging to the product.
+     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
+     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
+     * null. previous_attributes.version (Optional): integer or null. Current resource version.
+     * Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `active_payment_intent_id`.
+         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
+         * `matched_variant`, `modifier_set`.
          */
-        "object": WebhookReader;
+        "object": WebhookProduct;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
          * version. Nested changes include the whole previous top-level value. A value is null when
          * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. connectivity (Optional): {@link
-         * ReaderConnectivityPreviousAttributes} or null. Smart readers only, and omitted once the
-         * reader is archived. Observed reader state: it changes without a write, doesn't advance
-         * `version`, and sends no event. Don't gate a sale on it: Flint checks the reader itself
-         * before it sends a payment. connectivity.anyOf[1] (Value): {@link
-         * ReaderConnectivityPreviousAttributes}. connectivity.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. When the reader was registered. created_at.anyOf[1] (Value):
-         * string. When the reader was registered. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. device_id (Optional): string
-         * or null. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. device_id.anyOf[1] (Value):
-         * string. The register, kiosk or phone the reader takes payments for; on a Tap to Pay
-         * reader, the phone it runs on. Omitted when none is set. Example:
-         * "dev_01KEZF7C0051ZP8MZSGHP989F6". device_id.anyOf[2] (Value): null. is_simulated
-         * (Optional): boolean or null. `true` for a sandbox simulated reader, registered with
-         * `registration_code: simulated-s700`. is_simulated.anyOf[1] (Value): boolean. `true` for
-         * a sandbox simulated reader, registered with `registration_code: simulated-s700`.
-         * is_simulated.anyOf[2] (Value): null. location_id (Optional): string or null. The
-         * location the reader is at. Set at registration and never changed: to move a reader,
-         * archive it and register it again. location_id.anyOf[1] (Value): string. The location the
-         * reader is at. Set at registration and never changed: to move a reader, archive it and
-         * register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". location_id.anyOf[2]
-         * (Value): null. metadata (Optional): {@link MetadataMap} or null. Your key-value pairs
-         * for the reader. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. model (Optional): string or null. The smart reader's model, read from the
-         * reader at registration. Smart readers only. Value enum: "stripe_reader_s700",
-         * "stripe_reader_s710", "other". model.anyOf[1] (Value): string. The smart reader's model,
-         * read from the reader at registration. Smart readers only. Value enum:
-         * "stripe_reader_s700", "stripe_reader_s710", "other". model.anyOf[2] (Value): null. name
-         * (Optional): string or null. Your label for the reader. name.anyOf[1] (Value): string.
-         * Your label for the reader. minLength: 1. maxLength: 255. name.anyOf[2] (Value): null.
-         * reader_id (Optional): string or null. Unique identifier for the reader.
-         * reader_id.anyOf[1] (Value): string. Unique identifier for the reader. Example:
-         * "rdr_01KEZF7C007JA0G24M7SD6P46C". reader_id.anyOf[2] (Value): null. serial_number
-         * (Optional): string or null. The smart reader's serial number, read from the reader at
-         * registration. Smart readers only. serial_number.anyOf[1] (Value): string. The smart
-         * reader's serial number, read from the reader at registration. Smart readers only.
-         * serial_number.anyOf[2] (Value): null. status (Optional): string or null. Whether the
-         * reader can take payments. Value enum: "active", "archived". status.anyOf[1] (Value):
-         * string. Whether the reader can take payments. Value enum: "active", "archived".
-         * status.anyOf[2] (Value): null. type (Optional): string or null. What kind of reader it
-         * is. A smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-         * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-         * type.anyOf[1] (Value): string. What kind of reader it is. A smart reader is driven from
-         * your server; a Tap to Pay reader is a phone driven by the Stripe Terminal SDK in your
-         * app. Value enum: "smart_reader", "tap_to_pay". type.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the reader last changed. updated_at.anyOf[1] (Value):
-         * string. When the reader last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. version.anyOf[1] (Value): integer.
-         * Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. Format: uint64. minimum: 1. version.anyOf[2]
-         * (Value): null.
+         * state, including synthetic test events. active_variant_count (Optional): integer or
+         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
+         * (Value): integer. Number of active variants belonging to the product. Format: int32.
+         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
+         * {@link WebhookSnapshotProductVariantPreviousAttributes} or null. The product's default
+         * variant, when one is set. default_variant.anyOf[1] (Value): {@link
+         * WebhookSnapshotProductVariantPreviousAttributes}. default_variant.anyOf[2] (Value):
+         * null. default_variant_id (Optional): string or null. Identifier of the variant chosen as
+         * this product's default, when one is set. default_variant_id.anyOf[1] (Value): string.
+         * Identifier of the variant chosen as this product's default, when one is set. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX". default_variant_id.anyOf[2] (Value): null.
+         * delivery_configuration_status (Optional): string or null. Delivery readiness aggregated
+         * across the product's non-archived variants. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Delivery
+         * readiness aggregated across the product's non-archived variants. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the product shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the product shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the product is active and has at least one active
+         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
+         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
+         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
+         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
+         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
+         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
+         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
+         * attached to the product. `null` when no modifier set is attached.
+         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
+         * product. `null` when no modifier set is attached. Example:
+         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
+         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
+         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
+         * integer or null. Number of active options belonging to the product.
+         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
+         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
+         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
+         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
+         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
+         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
+         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
+         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
+         * unit prices among active variants, before any quantity price breaks. Omitted when there
+         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
+         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
+         * (Value): string. Stable identifier of the product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
+         * (Optional): string or null. Kind of goods or service this product represents. New
+         * variants of digital products store digital_goods when line_item_tax_category is omitted;
+         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
+         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
+         * product represents. New variants of digital products store digital_goods when
+         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
+         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
+         * null. status (Optional): string or null. Product lifecycle status. Archived products
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
+         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
+         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
+         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
+         * integer or null. Number of non-archived variants belonging to the product.
+         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
+         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Smart readers only, and omitted once the reader is archived. Observed reader state:
-             * it changes without a write, doesn't advance `version`, and sends no event. Don't
-             * gate a sale on it: Flint checks the reader itself before it sends a payment.
-             * anyOf[1] (Value): {@link ReaderConnectivityPreviousAttributes}. anyOf[2] (Value):
+             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
              * null.
              */
-            "connectivity"?: ((ReaderConnectivityPreviousAttributes) | (null));
+            "active_variant_count"?: ((number) | (null));
             /**
-             * When the reader was registered. anyOf[1] (Value): string. When the reader was
-             * registered. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
             /**
-             * The register, kiosk or phone the reader takes payments for; on a Tap to Pay reader,
-             * the phone it runs on. Omitted when none is set. anyOf[1] (Value): string. The
-             * register, kiosk or phone the reader takes payments for; on a Tap to Pay reader, the
-             * phone it runs on. Omitted when none is set. Example:
-             * "dev_01KEZF7C0051ZP8MZSGHP989F6". anyOf[2] (Value): null.
+             * The product's default variant, when one is set. anyOf[1] (Value): {@link
+             * WebhookSnapshotProductVariantPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "device_id"?: ((string) | (null));
+            "default_variant"?: ((WebhookSnapshotProductVariantPreviousAttributes) | (null));
             /**
-             * `true` for a sandbox simulated reader, registered with `registration_code:
-             * simulated-s700`. anyOf[1] (Value): boolean. `true` for a sandbox simulated reader,
-             * registered with `registration_code: simulated-s700`. anyOf[2] (Value): null.
-             */
-            "is_simulated"?: ((boolean) | (null));
-            /**
-             * The location the reader is at. Set at registration and never changed: to move a
-             * reader, archive it and register it again. anyOf[1] (Value): string. The location the
-             * reader is at. Set at registration and never changed: to move a reader, archive it
-             * and register it again. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
-             * null.
-             */
-            "location_id"?: ((string) | (null));
-            /**
-             * Your key-value pairs for the reader. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * Identifier of the variant chosen as this product's default, when one is set.
+             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
+             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
              * (Value): null.
+             */
+            "default_variant_id"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
+             * Delivery readiness aggregated across the product's non-archived variants. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
+             * the product shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
+             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
+             * (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
              */
             "metadata"?: ((MetadataMap) | (null));
             /**
-             * The smart reader's model, read from the reader at registration. Smart readers only.
-             * Value enum: "stripe_reader_s700", "stripe_reader_s710", "other". anyOf[1] (Value):
-             * string. The smart reader's model, read from the reader at registration. Smart
-             * readers only. Value enum: "stripe_reader_s700", "stripe_reader_s710", "other".
+             * ID of the modifier set attached to the product. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
              * anyOf[2] (Value): null.
              */
-            "model"?: (("stripe_reader_s700" | "stripe_reader_s710" | "other" | (string & {})) | (null));
+            "modifier_set_id"?: ((string) | (null));
             /**
-             * Your label for the reader. anyOf[1] (Value): string. Your label for the reader.
-             * minLength: 1. maxLength: 255. anyOf[2] (Value): null.
+             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
+             * buyers. anyOf[2] (Value): null.
              */
             "name"?: ((string) | (null));
             /**
-             * Unique identifier for the reader. anyOf[1] (Value): string. Unique identifier for
-             * the reader. Example: "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
+             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
+             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
              */
-            "reader_id"?: ((string) | (null));
+            "option_count"?: ((number) | (null));
             /**
-             * The smart reader's serial number, read from the reader at registration. Smart
-             * readers only. anyOf[1] (Value): string. The smart reader's serial number, read from
-             * the reader at registration. Smart readers only. anyOf[2] (Value): null.
+             * Product options and their non-archived values. Empty when the product has no
+             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
+             * options and their non-archived values. Empty when the product has no options.
+             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "serial_number"?: ((string) | (null));
+            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
             /**
-             * Whether the reader can take payments. Value enum: "active", "archived". anyOf[1]
-             * (Value): string. Whether the reader can take payments. Value enum: "active",
-             * "archived". anyOf[2] (Value): null.
+             * Lowest and highest base unit prices among active variants, before any quantity price
+             * breaks. Omitted when there are no active variants or their currencies differ.
+             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
             /**
-             * What kind of reader it is. A smart reader is driven from your server; a Tap to Pay
-             * reader is a phone driven by the Stripe Terminal SDK in your app. Value enum:
-             * "smart_reader", "tap_to_pay". anyOf[1] (Value): string. What kind of reader it is. A
-             * smart reader is driven from your server; a Tap to Pay reader is a phone driven by
-             * the Stripe Terminal SDK in your app. Value enum: "smart_reader", "tap_to_pay".
-             * anyOf[2] (Value): null.
+             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
              */
-            "type"?: (("smart_reader" | "tap_to_pay" | (string & {})) | (null));
+            "product_id"?: ((string) | (null));
             /**
-             * When the reader last changed. anyOf[1] (Value): string. When the reader last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             * Kind of goods or service this product represents. New variants of digital products
+             * store digital_goods when line_item_tax_category is omitted; explicit categories are
+             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
+             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
+             * variants of digital products store digital_goods when line_item_tax_category is
+             * omitted; explicit categories are preserved. Value enum: "physical", "service",
+             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
+             */
+            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
+            /**
+             * Product lifecycle status. Archived products remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
+             * lifecycle status. Archived products remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "updated_at"?: ((string) | (null));
             /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
+             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
+             * (Value): null.
+             */
+            "variant_count"?: ((number) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
              */
             "version"?: ((number) | (null));
         });
     };
     /** Value enum: "merchant". */
     "event_source"?: "merchant" | (string & {});
-    /** Value enum: "reader.updated". */
-    "event_type"?: "reader.updated";
+    /** Value enum: "product.updated". */
+    "event_type"?: "product.updated";
 });
-export type ReadersCreateConnectionSessionParams = DisputesAcceptParams;
-export type ReadersCreateParams = (CreateReaderRequestInput)
+/** A specific purchasable version of a product. */
+export type ProductVariant = {
+    /** Barcode assigned to this sellable item. */
+    "barcode"?: string;
+    /**
+     * Reference unit price for sale display, in the same currency and strictly greater than
+     * unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity
+     * price breaks. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     */
+    "compare_at_price_money": ((MoneyValue) | (null));
+    /**
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at"?: string;
+    /**
+     * Reason the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive".
+     */
+    "delivery_configuration_reason"?: "delivery_profile_missing" | "delivery_profile_inactive" | (string & {});
+    /**
+     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
+     * Value enum: "configured", "action_required", "not_applicable".
+     */
+    "delivery_configuration_status": "configured" | "action_required" | "not_applicable" | (string & {});
+    /**
+     * Identifier of the assigned delivery profile. Digital and service variants opt in to manual
+     * delivery with a required manual profile whose allowed_types is exactly [digital] or
+     * [service], matching the product type. Without a profile, delivery does not apply. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: string;
+    /**
+     * Link buyers receive once their order is paid, for example to a file on Google Drive,
+     * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt
+     * email, and on the buyer’s order page. Flint does not host or check the file. Flint copies
+     * the link when it creates each order line. Changes affect new lines only. Null when no link
+     * is set. Format: uri. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
+     */
+    "digital_delivery_url": string | null;
+    /**
+     * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+     * gallery. [] (Value): {@link ImageAttachment}. An image attached to a resource, with its
+     * display properties and attachment metadata.
+     */
+    "effective_images": Array<ImageAttachment>;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Gift card issuance terms. face_value_money is the reference denomination; unit_price_money
+     * is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with
+     * ties up. Gift card settings on a product variant: its `face_value_money`, price mode (face
+     * value or discounted), and bounds for custom amounts.
+     */
+    "gift_card_configuration"?: GiftCardProductConfiguration;
+    /**
+     * The variant's own images in display order. An empty gallery inherits the product's images.
+     * [] (Value): {@link ImageAttachment}. An image attached to a resource, with its display
+     * properties and attachment metadata.
+     */
+    "images": Array<ImageAttachment>;
+    /**
+     * Whether one order line can buy this variant now. Imported license keys draw from the pool's
+     * available keys. Generated keys have no stock limit of their own. For tracked inventory,
+     * Flint uses `settings.inventory.default_routing_source` when set or the active Location in
+     * the current environment that has had inventory allocation enabled the longest. Returned by
+     * `GET /v1/products/{product_id}/variants/{variant_id}`, `GET
+     * /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product
+     * reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find
+     * the stock gone. Variants that share an inventory item or pool are each evaluated alone.
+     * Check `is_available_for_sale` for the variant's sale status. Availability has no effect on
+     * `version`. Routed inventory and license key stock for one order line, computed at read time.
+     * Reads hold no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /**
+     * The inventory item this variant consumes. Present exactly when inventory_tracking is
+     * tracked. Several variants may share one inventory item. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: string;
+    /**
+     * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+     * "tracked".
+     */
+    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
+    /**
+     * Whether the variant and its product are both active. Stock isn't considered;
+     * `inventory_availability` reports it on reads.
+     */
+    "is_available_for_sale": boolean;
+    /**
+     * Whether effective_images comes from the product's gallery because this variant's gallery is
+     * empty.
+     */
+    "is_inheriting_product_images": boolean;
+    /**
+     * License key terms. Null when the variant has no license key setting. Replaced as a whole.
+     * Send every field you want to keep. Supported on physical, digital, and service products.
+     * Payment triggers issuance for one-time orders, independent of delivery. Subscription plans
+     * accept generated keys. A pool variant can also track an inventory item. Both sources must
+     * have stock for checkout. Send null to clear the setting. Omission preserves it on update.
+     * anyOf[1] (Value): {@link LicenseKeyConfiguration}. License key terms. Null limits mean
+     * unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2]
+     * (Value): null.
+     */
+    "license_key_configuration": ((LicenseKeyConfiguration) | (null) | (unknown));
+    /**
+     * Stored Flint line-item tax category. New digital-product variants default to digital_goods
+     * when omitted. The stored value remains editable. Unset uses the merchant default. Value
+     * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
+     * "professional_services", "food", "prepared_food", "clothing", "medical_goods", "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {});
+    /**
+     * Identifier of the merchant that owns this resource. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id"?: string;
+    /**
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Attached modifier set, included when expand=modifier_set is requested. Requires
+     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
+     * includes `modifier_set`; `null` when expanded and there is no related modifier set. Also
+     * included when `expand` includes `variants.modifier_set`. anyOf[1] (Value): {@link
+     * ModifierSet}. A reusable collection of customization groups. anyOf[2] (Value): null.
+     */
+    "modifier_set"?: ((ModifierSet) | (null));
+    /**
+     * ID of the modifier set attached to the variant. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     */
+    "modifier_set_id": string | null;
+    /** Variant name that distinguishes it from the product's other variants. */
+    "name"?: string;
+    /** Display order among the product's variants, starting at zero. Format: int32. */
+    "position": number;
+    /**
+     * Identifier of the product this variant belongs to. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /**
+     * Net unit prices in ascending minimum_quantity order. The largest minimum not above the line
+     * quantity applies; otherwise the base unit price applies. Empty when no breaks are
+     * configured. Gift card variants have no breaks. maxItems: 10. [] (Value): {@link
+     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks": Array<QuantityPriceBreak>;
+    /**
+     * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created
+     * while this date is after today in the merchant timezone are pre-orders. Existing order lines
+     * keep their release date. Format: date. Example: "2026-08-02".
+     */
+    "release_date": string | null;
+    /**
+     * Always present. Empty collections are returned as []. [] (Value): {@link
+     * SelectedProductOption}. An option and value chosen for a product variant, such as size
+     * Large.
+     */
+    "selected_options": Array<SelectedProductOption>;
+    /** Stock keeping unit assigned to this sellable item. */
+    "sku"?: string;
+    /**
+     * Variant lifecycle status. Archived variants remain readable and cannot be edited. Value
+     * enum: "active", "inactive", "archived".
+     */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /** Whether this item is subject to tax. */
+    "taxable"?: boolean;
+    /**
+     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
+     * and `height` in the given `unit`.
+     */
+    "unit_dimensions"?: Dimensions;
+    /**
+     * Base unit price before quantity price breaks, in the currency's smallest unit. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /**
+     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
+     * pounds, used in delivery profile configuration.
+     */
+    "unit_weight"?: Weight;
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at"?: string;
+    /** Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+    /**
+     * Current resource version. Send it as expected_version to reject a write if the resource has
+     * changed. Format: uint64. minimum: 0.
+     */
+    "version": number;
+};
+export type ProductVariantArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProductVariant;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "delivery_profile_id"?: ((string) | (null));
+            "digital_delivery_url"?: ((string) | (null));
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "inventory_item_id"?: ((string) | (null));
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "position"?: ((number) | (null));
+            "product_id"?: ((string) | (null));
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            "release_date"?: ((string) | (null));
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "taxable"?: ((boolean) | (null));
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "product_variant.archived";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProductVariant;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "delivery_profile_id"?: ((string) | (null));
+            "digital_delivery_url"?: ((string) | (null));
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "inventory_item_id"?: ((string) | (null));
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "position"?: ((number) | (null));
+            "product_id"?: ((string) | (null));
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            "release_date"?: ((string) | (null));
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "taxable"?: ((boolean) | (null));
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "product_variant.archived";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "product_variant.archived";
+});
+/**
+ * The `product_variant.archived` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type ProductVariantArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
+     * or null. Reference unit price for sale display, in the same currency and strictly greater
+     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
+     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. When this resource was
+     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
+     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
+     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
+     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive".
+     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
+     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
+     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
+     * product type. Without a profile, delivery does not apply.
+     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+     * delivery profile. Digital and service variants opt in to manual delivery with a required
+     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
+     * type. Without a profile, delivery does not apply. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
+     * (Value): null. previous_attributes.digital_delivery_url (Optional): string or null. Link
+     * buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or
+     * your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+     * the buyer’s order page. Flint does not host or check the file. Flint copies the link when it
+     * creates each order line. Changes affect new lines only. Null when no link is set.
+     * previous_attributes.digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once
+     * their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint
+     * shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order
+     * page. Flint does not host or check the file. Flint copies the link when it creates each
+     * order line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+     * 2048. Example: "https://downloads.example.com/guide.pdf".
+     * previous_attributes.digital_delivery_url.anyOf[2] (Value): null.
+     * previous_attributes.effective_images (Optional): Array of {@link
+     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
+     * when nonempty, otherwise the product's gallery.
+     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
+     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
+     * (Value): {@link ImageAttachmentPreviousAttributes}.
+     * previous_attributes.effective_images.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_card_configuration (Optional): {@link
+     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+     * face_value_money is the reference denomination; unit_price_money is its price. Custom
+     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
+     * GiftCardProductConfigurationPreviousAttributes}.
+     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
+     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+     * null. The variant's own images in display order. An empty gallery inherits the product's
+     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
+     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
+     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
+     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
+     * The inventory item this variant consumes. Present exactly when inventory_tracking is
+     * tracked. Several variants may share one inventory item. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
+     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
+     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
+     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
+     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
+     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
+     * variant and its product are both active. Stock isn't considered; `inventory_availability`
+     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration (Optional): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
+     * the variant has no license key setting. Replaced as a whole. Send every field you want to
+     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
+     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
+     * variant can also track an inventory item. Both sources must have stock for checkout. Send
+     * null to clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
+     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
+     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
+     * can also track an inventory item. Both sources must have stock for checkout. Send null to
+     * clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+     * LicenseKeyConfigurationPreviousAttributes}.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
+     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
+     * line-item tax category. New digital-product variants default to digital_goods when omitted.
+     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
+     * tax category. New digital-product variants default to digital_goods when omitted. The stored
+     * value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the variant. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
+     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
+     * (Value): string. Variant name that distinguishes it from the product's other variants.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
+     * integer or null. Display order among the product's variants, starting at zero.
+     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
+     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
+     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
+     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * previous_attributes.product_id.anyOf[2] (Value): null.
+     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
+     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
+     * order. The largest minimum not above the line quantity applies; otherwise the base unit
+     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
+     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
+     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
+     * The largest minimum not above the line quantity applies; otherwise the base unit price
+     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
+     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
+     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
+     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
+     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
+     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
+     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
+     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
+     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
+     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
+     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
+     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
+     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
+     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
+     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
+     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
+     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
+     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
+     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
+     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. Stable identifier of the product variant.
+     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
+     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
+     * version. Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookProductVariant;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
+         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
+         * the same currency and strictly greater than unit_price_money. Null when no compare-at
+         * price is set. Does not affect charges or quantity price breaks.
+         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
+         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
+         * configuration needs attention. Value enum: "delivery_profile_missing",
+         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
+         * Reason the variant's delivery configuration needs attention. Value enum:
+         * "delivery_profile_missing", "delivery_profile_inactive".
+         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
+         * attention, or does not apply. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
+         * variant's delivery configuration is ready, needs attention, or does not apply. Value
+         * enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
+         * string or null. Identifier of the assigned delivery profile. Digital and service
+         * variants opt in to manual delivery with a required manual profile whose allowed_types is
+         * exactly [digital] or [service], matching the product type. Without a profile, delivery
+         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+         * delivery profile. Digital and service variants opt in to manual delivery with a required
+         * manual profile whose allowed_types is exactly [digital] or [service], matching the
+         * product type. Without a profile, delivery does not apply. Example:
+         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
+         * digital_delivery_url (Optional): string or null. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set.
+         * digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+         * 2048. Example: "https://downloads.example.com/guide.pdf". digital_delivery_url.anyOf[2]
+         * (Value): null. effective_images (Optional): Array of {@link
+         * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own
+         * gallery when nonempty, otherwise the product's gallery. effective_images.anyOf[1]
+         * (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown for the
+         * variant: its own gallery when nonempty, otherwise the product's gallery.
+         * effective_images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}.
+         * effective_images.anyOf[2] (Value): null. external_reference_id (Optional): string or
+         * null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_card_configuration (Optional): {@link
+         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+         * face_value_money is the reference denomination; unit_price_money is its price. Custom
+         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+         * gift_card_configuration.anyOf[1] (Value): {@link
+         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
+         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+         * null. The variant's own images in display order. An empty gallery inherits the product's
+         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+         * variant's own images in display order. An empty gallery inherits the product's images.
+         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
+         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
+         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
+         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
+         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
+         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
+         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
+         * consume an inventory item. Value enum: "not_tracked", "tracked".
+         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
+         * null. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
+         * boolean. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
+         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
+         * comes from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
+         * from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
+         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
+         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
+         * every field you want to keep. Supported on physical, digital, and service products.
+         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
+         * plans accept generated keys. A pool variant can also track an inventory item. Both
+         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
+         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
+         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+         * variant has no license key setting. Replaced as a whole. Send every field you want to
+         * keep. Supported on physical, digital, and service products. Payment triggers issuance
+         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
+         * A pool variant can also track an inventory item. Both sources must have stock for
+         * checkout. Send null to clear the setting. Omission preserves it on update.
+         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
+         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
+         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
+         * variants default to digital_goods when omitted. The stored value remains editable. Unset
+         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
+         * "software", "saas", "services", "professional_services", "food", "prepared_food",
+         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
+         * string. Stored Flint line-item tax category. New digital-product variants default to
+         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
+         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
+         * "services", "professional_services", "food", "prepared_food", "clothing",
+         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
+         * (Optional): string or null. Identifier of the merchant that owns this resource.
+         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
+         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
+         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Variant name that distinguishes it from the
+         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
+         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
+         * integer or null. Display order among the product's variants, starting at zero.
+         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
+         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
+         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
+         * string. Identifier of the product this variant belongs to. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
+         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
+         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
+         * above the line quantity applies; otherwise the base unit price applies. Empty when no
+         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
+         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
+         * ascending minimum_quantity order. The largest minimum not above the line quantity
+         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
+         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
+         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
+         * (Value): null. release_date (Optional): string or null. Calendar release date in
+         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
+         * after today in the merchant timezone are pre-orders. Existing order lines keep their
+         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
+         * format. Null when no release date is set. Lines created while this date is after today
+         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
+         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
+         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
+         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
+         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
+         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
+         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
+         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
+         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
+         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
+         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
+         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
+         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
+         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
+         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
+         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Reference unit price for sale display, in the same currency and strictly greater
+             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
+             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            /**
+             * Whether the variant's delivery configuration is ready, needs attention, or does not
+             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
+             * (Value): string. Whether the variant's delivery configuration is ready, needs
+             * attention, or does not apply. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Identifier of the assigned delivery profile. Digital and service variants opt in to
+             * manual delivery with a required manual profile whose allowed_types is exactly
+             * [digital] or [service], matching the product type. Without a profile, delivery does
+             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
+             * Digital and service variants opt in to manual delivery with a required manual
+             * profile whose allowed_types is exactly [digital] or [service], matching the product
+             * type. Without a profile, delivery does not apply. Example:
+             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+             */
+            "delivery_profile_id"?: ((string) | (null));
+            /**
+             * Link buyers receive once their order is paid, for example to a file on Google Drive,
+             * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the
+             * receipt email, and on the buyer’s order page. Flint does not host or check the file.
+             * Flint copies the link when it creates each order line. Changes affect new lines
+             * only. Null when no link is set. anyOf[1] (Value): string. Link buyers receive once
+             * their order is paid, for example to a file on Google Drive, Dropbox, or your own
+             * site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+             * the buyer’s order page. Flint does not host or check the file. Flint copies the link
+             * when it creates each order line. Changes affect new lines only. Null when no link is
+             * set. Format: uri. maxLength: 2048. Example:
+             * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
+             */
+            "digital_delivery_url"?: ((string) | (null));
+            /**
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Gift card issuance terms. face_value_money is the reference denomination;
+             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
+             * to the nearest cent with ties up. anyOf[1] (Value): {@link
+             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            /**
+             * The variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+             * variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. Example:
+             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+             */
+            "inventory_item_id"?: ((string) | (null));
+            /**
+             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
+             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
+             */
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            /**
+             * Whether the variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
+             * variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Whether effective_images comes from the product's gallery because this variant's
+             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
+             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
+             */
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            /**
+             * License key terms. Null when the variant has no license key setting. Replaced as a
+             * whole. Send every field you want to keep. Supported on physical, digital, and
+             * service products. Payment triggers issuance for one-time orders, independent of
+             * delivery. Subscription plans accept generated keys. A pool variant can also track an
+             * inventory item. Both sources must have stock for checkout. Send null to clear the
+             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
+             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
+             * the variant has no license key setting. Replaced as a whole. Send every field you
+             * want to keep. Supported on physical, digital, and service products. Payment triggers
+             * issuance for one-time orders, independent of delivery. Subscription plans accept
+             * generated keys. A pool variant can also track an inventory item. Both sources must
+             * have stock for checkout. Send null to clear the setting. Omission preserves it on
+             * update. anyOf[1].anyOf[1] (Value): {@link
+             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
+             * anyOf[2] (Value): null.
+             */
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            /**
+             * Stored Flint line-item tax category. New digital-product variants default to
+             * digital_goods when omitted. The stored value remains editable. Unset uses the
+             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
+             * "software", "saas", "services", "professional_services", "food", "prepared_food",
+             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
+             * line-item tax category. New digital-product variants default to digital_goods when
+             * omitted. The stored value remains editable. Unset uses the merchant default. Value
+             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
+             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
+             * "admission". anyOf[2] (Value): null.
+             */
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the variant. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Variant name that distinguishes it from the product's other variants. anyOf[1]
+             * (Value): string. Variant name that distinguishes it from the product's other
+             * variants. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
+             * integer. Display order among the product's variants, starting at zero. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "position"?: ((number) | (null));
+            /**
+             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
+             * Identifier of the product this variant belongs to. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
+             * the line quantity applies; otherwise the base unit price applies. Empty when no
+             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
+             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
+             * minimum_quantity order. The largest minimum not above the line quantity applies;
+             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
+             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
+             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            /**
+             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
+             * created while this date is after today in the merchant timezone are pre-orders.
+             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
+             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
+             * while this date is after today in the merchant timezone are pre-orders. Existing
+             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
+             * (Value): null.
+             */
+            "release_date"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
+             * are returned as []. anyOf[1][] (Value): {@link
+             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
+             * lifecycle status. Archived variants remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
+             * subject to tax. anyOf[2] (Value): null.
+             */
+            "taxable"?: ((boolean) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            /**
+             * Base unit price before quantity price breaks, in the currency's smallest unit.
+             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * WeightPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
+             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             * anyOf[2] (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "product_variant.archived". */
+    "event_type"?: "product_variant.archived";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `product_variant.archived` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type ProductVariantArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
+     * or null. Reference unit price for sale display, in the same currency and strictly greater
+     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
+     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. When this resource was
+     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
+     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
+     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
+     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive".
+     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
+     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
+     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
+     * product type. Without a profile, delivery does not apply.
+     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+     * delivery profile. Digital and service variants opt in to manual delivery with a required
+     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
+     * type. Without a profile, delivery does not apply. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
+     * (Value): null. previous_attributes.digital_delivery_url (Optional): string or null. Link
+     * buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or
+     * your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+     * the buyer’s order page. Flint does not host or check the file. Flint copies the link when it
+     * creates each order line. Changes affect new lines only. Null when no link is set.
+     * previous_attributes.digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once
+     * their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint
+     * shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order
+     * page. Flint does not host or check the file. Flint copies the link when it creates each
+     * order line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+     * 2048. Example: "https://downloads.example.com/guide.pdf".
+     * previous_attributes.digital_delivery_url.anyOf[2] (Value): null.
+     * previous_attributes.effective_images (Optional): Array of {@link
+     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
+     * when nonempty, otherwise the product's gallery.
+     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
+     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
+     * (Value): {@link ImageAttachmentPreviousAttributes}.
+     * previous_attributes.effective_images.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_card_configuration (Optional): {@link
+     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+     * face_value_money is the reference denomination; unit_price_money is its price. Custom
+     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
+     * GiftCardProductConfigurationPreviousAttributes}.
+     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
+     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+     * null. The variant's own images in display order. An empty gallery inherits the product's
+     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
+     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
+     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
+     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
+     * The inventory item this variant consumes. Present exactly when inventory_tracking is
+     * tracked. Several variants may share one inventory item. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
+     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
+     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
+     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
+     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
+     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
+     * variant and its product are both active. Stock isn't considered; `inventory_availability`
+     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration (Optional): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
+     * the variant has no license key setting. Replaced as a whole. Send every field you want to
+     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
+     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
+     * variant can also track an inventory item. Both sources must have stock for checkout. Send
+     * null to clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
+     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
+     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
+     * can also track an inventory item. Both sources must have stock for checkout. Send null to
+     * clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+     * LicenseKeyConfigurationPreviousAttributes}.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
+     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
+     * line-item tax category. New digital-product variants default to digital_goods when omitted.
+     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
+     * tax category. New digital-product variants default to digital_goods when omitted. The stored
+     * value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the variant. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
+     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
+     * (Value): string. Variant name that distinguishes it from the product's other variants.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
+     * integer or null. Display order among the product's variants, starting at zero.
+     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
+     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
+     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
+     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * previous_attributes.product_id.anyOf[2] (Value): null.
+     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
+     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
+     * order. The largest minimum not above the line quantity applies; otherwise the base unit
+     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
+     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
+     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
+     * The largest minimum not above the line quantity applies; otherwise the base unit price
+     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
+     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
+     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
+     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
+     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
+     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
+     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
+     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
+     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
+     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
+     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
+     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
+     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
+     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
+     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
+     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
+     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
+     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
+     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
+     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. Stable identifier of the product variant.
+     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
+     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
+     * version. Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookProductVariant;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
+         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
+         * the same currency and strictly greater than unit_price_money. Null when no compare-at
+         * price is set. Does not affect charges or quantity price breaks.
+         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
+         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
+         * configuration needs attention. Value enum: "delivery_profile_missing",
+         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
+         * Reason the variant's delivery configuration needs attention. Value enum:
+         * "delivery_profile_missing", "delivery_profile_inactive".
+         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
+         * attention, or does not apply. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
+         * variant's delivery configuration is ready, needs attention, or does not apply. Value
+         * enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
+         * string or null. Identifier of the assigned delivery profile. Digital and service
+         * variants opt in to manual delivery with a required manual profile whose allowed_types is
+         * exactly [digital] or [service], matching the product type. Without a profile, delivery
+         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+         * delivery profile. Digital and service variants opt in to manual delivery with a required
+         * manual profile whose allowed_types is exactly [digital] or [service], matching the
+         * product type. Without a profile, delivery does not apply. Example:
+         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
+         * digital_delivery_url (Optional): string or null. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set.
+         * digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+         * 2048. Example: "https://downloads.example.com/guide.pdf". digital_delivery_url.anyOf[2]
+         * (Value): null. effective_images (Optional): Array of {@link
+         * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own
+         * gallery when nonempty, otherwise the product's gallery. effective_images.anyOf[1]
+         * (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown for the
+         * variant: its own gallery when nonempty, otherwise the product's gallery.
+         * effective_images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}.
+         * effective_images.anyOf[2] (Value): null. external_reference_id (Optional): string or
+         * null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_card_configuration (Optional): {@link
+         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+         * face_value_money is the reference denomination; unit_price_money is its price. Custom
+         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+         * gift_card_configuration.anyOf[1] (Value): {@link
+         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
+         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+         * null. The variant's own images in display order. An empty gallery inherits the product's
+         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+         * variant's own images in display order. An empty gallery inherits the product's images.
+         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
+         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
+         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
+         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
+         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
+         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
+         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
+         * consume an inventory item. Value enum: "not_tracked", "tracked".
+         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
+         * null. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
+         * boolean. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
+         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
+         * comes from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
+         * from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
+         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
+         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
+         * every field you want to keep. Supported on physical, digital, and service products.
+         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
+         * plans accept generated keys. A pool variant can also track an inventory item. Both
+         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
+         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
+         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+         * variant has no license key setting. Replaced as a whole. Send every field you want to
+         * keep. Supported on physical, digital, and service products. Payment triggers issuance
+         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
+         * A pool variant can also track an inventory item. Both sources must have stock for
+         * checkout. Send null to clear the setting. Omission preserves it on update.
+         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
+         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
+         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
+         * variants default to digital_goods when omitted. The stored value remains editable. Unset
+         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
+         * "software", "saas", "services", "professional_services", "food", "prepared_food",
+         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
+         * string. Stored Flint line-item tax category. New digital-product variants default to
+         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
+         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
+         * "services", "professional_services", "food", "prepared_food", "clothing",
+         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
+         * (Optional): string or null. Identifier of the merchant that owns this resource.
+         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
+         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
+         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Variant name that distinguishes it from the
+         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
+         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
+         * integer or null. Display order among the product's variants, starting at zero.
+         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
+         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
+         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
+         * string. Identifier of the product this variant belongs to. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
+         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
+         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
+         * above the line quantity applies; otherwise the base unit price applies. Empty when no
+         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
+         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
+         * ascending minimum_quantity order. The largest minimum not above the line quantity
+         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
+         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
+         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
+         * (Value): null. release_date (Optional): string or null. Calendar release date in
+         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
+         * after today in the merchant timezone are pre-orders. Existing order lines keep their
+         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
+         * format. Null when no release date is set. Lines created while this date is after today
+         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
+         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
+         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
+         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
+         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
+         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
+         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
+         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
+         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
+         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
+         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
+         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
+         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
+         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
+         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
+         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Reference unit price for sale display, in the same currency and strictly greater
+             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
+             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            /**
+             * Whether the variant's delivery configuration is ready, needs attention, or does not
+             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
+             * (Value): string. Whether the variant's delivery configuration is ready, needs
+             * attention, or does not apply. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Identifier of the assigned delivery profile. Digital and service variants opt in to
+             * manual delivery with a required manual profile whose allowed_types is exactly
+             * [digital] or [service], matching the product type. Without a profile, delivery does
+             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
+             * Digital and service variants opt in to manual delivery with a required manual
+             * profile whose allowed_types is exactly [digital] or [service], matching the product
+             * type. Without a profile, delivery does not apply. Example:
+             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+             */
+            "delivery_profile_id"?: ((string) | (null));
+            /**
+             * Link buyers receive once their order is paid, for example to a file on Google Drive,
+             * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the
+             * receipt email, and on the buyer’s order page. Flint does not host or check the file.
+             * Flint copies the link when it creates each order line. Changes affect new lines
+             * only. Null when no link is set. anyOf[1] (Value): string. Link buyers receive once
+             * their order is paid, for example to a file on Google Drive, Dropbox, or your own
+             * site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+             * the buyer’s order page. Flint does not host or check the file. Flint copies the link
+             * when it creates each order line. Changes affect new lines only. Null when no link is
+             * set. Format: uri. maxLength: 2048. Example:
+             * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
+             */
+            "digital_delivery_url"?: ((string) | (null));
+            /**
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Gift card issuance terms. face_value_money is the reference denomination;
+             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
+             * to the nearest cent with ties up. anyOf[1] (Value): {@link
+             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            /**
+             * The variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+             * variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. Example:
+             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+             */
+            "inventory_item_id"?: ((string) | (null));
+            /**
+             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
+             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
+             */
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            /**
+             * Whether the variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
+             * variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Whether effective_images comes from the product's gallery because this variant's
+             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
+             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
+             */
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            /**
+             * License key terms. Null when the variant has no license key setting. Replaced as a
+             * whole. Send every field you want to keep. Supported on physical, digital, and
+             * service products. Payment triggers issuance for one-time orders, independent of
+             * delivery. Subscription plans accept generated keys. A pool variant can also track an
+             * inventory item. Both sources must have stock for checkout. Send null to clear the
+             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
+             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
+             * the variant has no license key setting. Replaced as a whole. Send every field you
+             * want to keep. Supported on physical, digital, and service products. Payment triggers
+             * issuance for one-time orders, independent of delivery. Subscription plans accept
+             * generated keys. A pool variant can also track an inventory item. Both sources must
+             * have stock for checkout. Send null to clear the setting. Omission preserves it on
+             * update. anyOf[1].anyOf[1] (Value): {@link
+             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
+             * anyOf[2] (Value): null.
+             */
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            /**
+             * Stored Flint line-item tax category. New digital-product variants default to
+             * digital_goods when omitted. The stored value remains editable. Unset uses the
+             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
+             * "software", "saas", "services", "professional_services", "food", "prepared_food",
+             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
+             * line-item tax category. New digital-product variants default to digital_goods when
+             * omitted. The stored value remains editable. Unset uses the merchant default. Value
+             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
+             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
+             * "admission". anyOf[2] (Value): null.
+             */
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the variant. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Variant name that distinguishes it from the product's other variants. anyOf[1]
+             * (Value): string. Variant name that distinguishes it from the product's other
+             * variants. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
+             * integer. Display order among the product's variants, starting at zero. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "position"?: ((number) | (null));
+            /**
+             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
+             * Identifier of the product this variant belongs to. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
+             * the line quantity applies; otherwise the base unit price applies. Empty when no
+             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
+             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
+             * minimum_quantity order. The largest minimum not above the line quantity applies;
+             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
+             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
+             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            /**
+             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
+             * created while this date is after today in the merchant timezone are pre-orders.
+             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
+             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
+             * while this date is after today in the merchant timezone are pre-orders. Existing
+             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
+             * (Value): null.
+             */
+            "release_date"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
+             * are returned as []. anyOf[1][] (Value): {@link
+             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
+             * lifecycle status. Archived variants remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
+             * subject to tax. anyOf[2] (Value): null.
+             */
+            "taxable"?: ((boolean) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            /**
+             * Base unit price before quantity price breaks, in the currency's smallest unit.
+             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * WeightPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
+             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             * anyOf[2] (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "product_variant.archived". */
+    "event_type"?: "product_variant.archived";
+});
+export type ProductVariantCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProductVariant;
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "product_variant.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProductVariant;
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "product_variant.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "product_variant.created";
+});
+/**
+ * The `product_variant.created` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type ProductVariantCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookProductVariant;
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "product_variant.created". */
+    "event_type"?: "product_variant.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `product_variant.created` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type ProductVariantCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookProductVariant;
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "product_variant.created". */
+    "event_type"?: "product_variant.created";
+});
+/** A page of `ProductVariant` objects. */
+export type ProductVariantListResponse = {
+    /**
+     * The requested product variant data. [] (Value): {@link ProductVariant}. A specific
+     * purchasable version of a product.
+     */
+    "data": Array<ProductVariant>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /** Token for the next page. Omitted when there are no more results. */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A single variant witness on product list rows only. With exact variant filters, the first
+ * variant by position, then variant_id, satisfying every exact predicate. Otherwise, the first
+ * variant in that order whose SKU matches query. Use the paginated nested variant list to
+ * enumerate every match.
+ */
+export type ProductVariantMatch = {
+    /** Name of the matching variant, when set. */
+    "name"?: string;
+    /**
+     * Identifier of the product the matching variant belongs to. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /** Stock keeping unit of the matching variant, when set. */
+    "sku"?: string;
+    /**
+     * Identifier of the variant that matched the product list's variant filters or query. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+};
+/** The request body for: Create product variant. */
+export type ProductVariantRequest = ({
+    /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
+    "barcode"?: string;
+    /**
+     * Optional reference unit price for sale display. Must use the same currency and be strictly
+     * greater than unit_price_money. Omit or send null for none. anyOf[1] (Value): {@link
+     * MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code. anyOf[2] (Value): null.
+     */
+    "compare_at_price_money"?: ((MoneyValue) | (null));
+    /**
+     * Delivery profile to assign. Digital and service products require requirement required,
+     * resolution_mode manual, and allowed_types exactly [digital] or [service], matching the
+     * product type. Omit it to leave delivery not_applicable with no delivery requirement; digital
+     * and service products never use a default. Physical products retain their default profile
+     * behavior. Fees and gift cards reject profiles. minLength: 1. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: string;
+    /**
+     * HTTPS link buyers receive once their order is paid. Omit or send null for no link. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
+     */
+    "digital_delivery_url"?: string | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Only valid for product_type gift_card. Omission creates a fixed denomination at
+     * unit_price_money. Discounted pricing requires an explicit face_value_money and price_mode
+     * discounted. Gift card settings on a product variant: its `face_value_money`, price mode
+     * (face value or discounted), and bounds for custom amounts.
+     */
+    "gift_card_configuration"?: GiftCardProductConfiguration;
+    /**
+     * The complete desired gallery in display order. The first image is primary. Send [] to clear
+     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
+     * by `source_url`, with optional `alt` text and external reference.
+     */
+    "images"?: Array<ImageRequest>;
+    /**
+     * New inventory item to create and track for this variant. Send either inventory_item or
+     * inventory_item_id. Inventory item details you supply when creating an inventory item for a
+     * product variant: `name`, `sku`, `barcode`, and metadata.
+     */
+    "inventory_item"?: InventoryItemCreateRequest;
+    /**
+     * Identifier of an existing inventory item to track for this variant. Send either
+     * inventory_item_id or inventory_item. minLength: 1. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: string;
+    /**
+     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
+     * service products. Payment triggers issuance for one-time orders, independent of delivery.
+     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
+     * Both sources must have stock for checkout. Send null to clear the setting. Omission
+     * preserves it on update. anyOf[1] (Value): {@link LicenseKeyConfigurationRequest}. Replaced
+     * as a whole. Send every field you want to keep. Supported on physical, digital, and service
+     * products. Payment triggers issuance for one-time orders, independent of delivery.
+     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
+     * Both sources must have stock for checkout. Send null to clear the setting. Omission
+     * preserves it on update. anyOf[2] (Value): null.
+     */
+    "license_key_configuration"?: ((LicenseKeyConfigurationRequest) | (null) | (unknown));
+    /**
+     * Flint line-item tax category to store. Omit for a digital product to store digital_goods;
+     * explicit categories are preserved. For other product types, omission uses the merchant
+     * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
+     * "services", "professional_services", "food", "prepared_food", "clothing", "medical_goods",
+     * "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {});
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
+     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     */
+    "modifier_set_id"?: string | null;
+    /**
+     * Variant name that distinguishes it from the product's other variants. Surrounding whitespace
+     * is trimmed before length validation. A supplied value cannot be blank; use null where
+     * clearing is supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Display order among the product's variants, starting at zero. When omitted in the variants
+     * array on product create, defaults to the variant's array index. For default_variant,
+     * defaults to zero. When creating a variant separately, defaults to the highest position among
+     * the product's variants plus one, or zero for the first variant. Format: int32.
+     */
+    "position"?: number;
+    /**
+     * Up to 10 quantity price breaks. Omit the field or send [] for none. Each minimum_quantity is
+     * at least 2 and strictly increases. Each unit price is positive, strictly decreases from the
+     * previous price starting with the base unit price, and uses the base price's currency. Gift
+     * card variants reject a nonempty array. null is invalid. maxItems: 10. [] (Value): {@link
+     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks"?: Array<QuantityPriceBreak>;
+    /**
+     * Calendar release date in YYYY-MM-DD format. Omit or send null for no release date. Lines
+     * created before this date in the merchant timezone are pre-orders. Format: date. minLength:
+     * 1. Example: "2026-08-02".
+     */
+    "release_date"?: string | null;
+    /**
+     * Option name and value selections for this variant. When present on an update, replaces the
+     * entire selection. Omit to leave unchanged. Select one active value for every active option.
+     * null is invalid. [] (Value): {@link ProductVariantSelectedOptionRequest}. An option name and
+     * value you choose to identify a product variant, such as Size and Large.
+     */
+    "selected_options"?: Array<ProductVariantSelectedOptionRequest>;
+    /** Stock keeping unit assigned to this sellable item. minLength: 1. maxLength: 100. */
+    "sku"?: string;
+    /**
+     * Whether the variant is active or inactive. An inactive variant cannot be sold. Default:
+     * "active". Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /** Whether this item is subject to tax. */
+    "taxable"?: boolean;
+    /**
+     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
+     * and `height` in the given `unit`.
+     */
+    "unit_dimensions"?: Dimensions;
+    /**
+     * Base unit price in the currency's smallest unit. It applies below the first quantity price
+     * break. amount (Required): integer string. Positive amount in the currency's minor unit, such
+     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217
+     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD".
+     */
+    "unit_price_money": {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
+     * pounds, used in delivery profile configuration.
+     */
+    "unit_weight"?: Weight;
+});
+/** The request body for: Create product variant. */
+export type ProductVariantRequestInput = ({
+    /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
+    "barcode"?: string;
+    /**
+     * Optional reference unit price for sale display. Must use the same currency and be strictly
+     * greater than unit_price_money. Omit or send null for none. anyOf[1] (Value): {@link
+     * MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. anyOf[2] (Value): null.
+     */
+    "compare_at_price_money"?: ((MoneyValueInput) | (null));
+    /**
+     * Delivery profile to assign. Digital and service products require requirement required,
+     * resolution_mode manual, and allowed_types exactly [digital] or [service], matching the
+     * product type. Omit it to leave delivery not_applicable with no delivery requirement; digital
+     * and service products never use a default. Physical products retain their default profile
+     * behavior. Fees and gift cards reject profiles. minLength: 1. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: string;
+    /**
+     * HTTPS link buyers receive once their order is paid. Omit or send null for no link. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
+     */
+    "digital_delivery_url"?: string | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Only valid for product_type gift_card. Omission creates a fixed denomination at
+     * unit_price_money. Discounted pricing requires an explicit face_value_money and price_mode
+     * discounted. Gift card settings on a product variant: its `face_value_money`, price mode
+     * (face value or discounted), and bounds for custom amounts.
+     */
+    "gift_card_configuration"?: GiftCardProductConfigurationRequestInput;
+    /**
+     * The complete desired gallery in display order. The first image is primary. Send [] to clear
+     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
+     * supply by `source_url`, with optional `alt` text and external reference.
+     */
+    "images"?: Array<ImageRequestInput>;
+    /**
+     * New inventory item to create and track for this variant. Send either inventory_item or
+     * inventory_item_id. Inventory item details you supply when creating an inventory item for a
+     * product variant: `name`, `sku`, `barcode`, and metadata.
+     */
+    "inventory_item"?: InventoryItemCreateRequestInput;
+    /**
+     * Identifier of an existing inventory item to track for this variant. Send either
+     * inventory_item_id or inventory_item. minLength: 1. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: string;
+    /**
+     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
+     * service products. Payment triggers issuance for one-time orders, independent of delivery.
+     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
+     * Both sources must have stock for checkout. Send null to clear the setting. Omission
+     * preserves it on update. anyOf[1] (Value): {@link LicenseKeyConfigurationRequestInput}.
+     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
+     * service products. Payment triggers issuance for one-time orders, independent of delivery.
+     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
+     * Both sources must have stock for checkout. Send null to clear the setting. Omission
+     * preserves it on update. anyOf[2] (Value): null.
+     */
+    "license_key_configuration"?: ((LicenseKeyConfigurationRequestInput) | (null));
+    /**
+     * Flint line-item tax category to store. Omit for a digital product to store digital_goods;
+     * explicit categories are preserved. For other product types, omission uses the merchant
+     * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
+     * "services", "professional_services", "food", "prepared_food", "clothing", "medical_goods",
+     * "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission";
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
+     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     */
+    "modifier_set_id"?: string | null;
+    /**
+     * Variant name that distinguishes it from the product's other variants. Surrounding whitespace
+     * is trimmed before length validation. A supplied value cannot be blank; use null where
+     * clearing is supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Display order among the product's variants, starting at zero. When omitted in the variants
+     * array on product create, defaults to the variant's array index. For default_variant,
+     * defaults to zero. When creating a variant separately, defaults to the highest position among
+     * the product's variants plus one, or zero for the first variant. Format: int32.
+     */
+    "position"?: number;
+    /**
+     * Up to 10 quantity price breaks. Omit the field or send [] for none. Each minimum_quantity is
+     * at least 2 and strictly increases. Each unit price is positive, strictly decreases from the
+     * previous price starting with the base unit price, and uses the base price's currency. Gift
+     * card variants reject a nonempty array. null is invalid. maxItems: 10. [] (Value): {@link
+     * QuantityPriceBreakRequestInput}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
+     */
+    "quantity_price_breaks"?: Array<QuantityPriceBreakRequestInput>;
+    /**
+     * Calendar release date in YYYY-MM-DD format. Omit or send null for no release date. Lines
+     * created before this date in the merchant timezone are pre-orders. Format: date. minLength:
+     * 1. Example: "2026-08-02".
+     */
+    "release_date"?: string | null;
+    /**
+     * Option name and value selections for this variant. When present on an update, replaces the
+     * entire selection. Omit to leave unchanged. Select one active value for every active option.
+     * null is invalid. [] (Value): {@link ProductVariantSelectedOptionRequestInput}. An option
+     * name and value you choose to identify a product variant, such as Size and Large.
+     */
+    "selected_options"?: Array<ProductVariantSelectedOptionRequestInput>;
+    /** Stock keeping unit assigned to this sellable item. minLength: 1. maxLength: 100. */
+    "sku"?: string;
+    /**
+     * Whether the variant is active or inactive. An inactive variant cannot be sold. Default:
+     * "active". Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /** Whether this item is subject to tax. */
+    "taxable"?: boolean;
+    /**
+     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
+     * and `height` in the given `unit`.
+     */
+    "unit_dimensions"?: DimensionsRequestInput;
+    /**
+     * Base unit price in the currency's smallest unit. It applies below the first quantity price
+     * break. amount (Required): integer string. Positive amount in the currency's minor unit, such
+     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217
+     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD".
+     */
+    "unit_price_money": {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
+     * pounds, used in delivery profile configuration.
+     */
+    "unit_weight"?: WeightRequestInput;
+})
+    & ({
+    "inventory_item"?: never;
+} | {
+    "inventory_item_id"?: never;
+});
+/** A response containing `ProductVariant` data. */
+export type ProductVariantResponse = {
+    /** The requested product variant data. A specific purchasable version of a product. */
+    "data": ProductVariant;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** An option name and value you choose to identify a product variant, such as Size and Large. */
+export type ProductVariantSelectedOptionRequest = {
+    /**
+     * Name of one of the product's options. Limited to 255 characters (Unicode code points) before
+     * trimming surrounding whitespace. Matches case-insensitively after trimming surrounding
+     * whitespace. On a variant update, an option that is no longer active is accepted only when
+     * the entry matches the variant's current selection for that option; omit it to keep that
+     * selection. minLength: 1. maxLength: 255.
+     */
+    "option_name": string;
+    /**
+     * Value of the named option. Limited to 255 characters (Unicode code points) before trimming
+     * surrounding whitespace. Matches the option's values case-insensitively after trimming
+     * surrounding whitespace. A value that is no longer active is accepted only on a variant
+     * update, when it matches the variant's current selection for that option. minLength: 1.
+     * maxLength: 255.
+     */
+    "value": string;
+};
+/** An option name and value you choose to identify a product variant, such as Size and Large. */
+export type ProductVariantSelectedOptionRequestInput = ProductVariantSelectedOptionRequest;
+export type ProductVariantUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProductVariant;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "delivery_profile_id"?: ((string) | (null));
+            "digital_delivery_url"?: ((string) | (null));
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "inventory_item_id"?: ((string) | (null));
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "position"?: ((number) | (null));
+            "product_id"?: ((string) | (null));
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            "release_date"?: ((string) | (null));
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "taxable"?: ((boolean) | (null));
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "product_variant.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookProductVariant;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "delivery_profile_id"?: ((string) | (null));
+            "digital_delivery_url"?: ((string) | (null));
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "inventory_item_id"?: ((string) | (null));
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "position"?: ((number) | (null));
+            "product_id"?: ((string) | (null));
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            "release_date"?: ((string) | (null));
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "taxable"?: ((boolean) | (null));
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "product_variant.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "product_variant.updated";
+});
+/**
+ * The `product_variant.updated` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type ProductVariantUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
+     * or null. Reference unit price for sale display, in the same currency and strictly greater
+     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
+     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. When this resource was
+     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
+     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
+     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
+     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive".
+     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
+     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
+     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
+     * product type. Without a profile, delivery does not apply.
+     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+     * delivery profile. Digital and service variants opt in to manual delivery with a required
+     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
+     * type. Without a profile, delivery does not apply. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
+     * (Value): null. previous_attributes.digital_delivery_url (Optional): string or null. Link
+     * buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or
+     * your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+     * the buyer’s order page. Flint does not host or check the file. Flint copies the link when it
+     * creates each order line. Changes affect new lines only. Null when no link is set.
+     * previous_attributes.digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once
+     * their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint
+     * shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order
+     * page. Flint does not host or check the file. Flint copies the link when it creates each
+     * order line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+     * 2048. Example: "https://downloads.example.com/guide.pdf".
+     * previous_attributes.digital_delivery_url.anyOf[2] (Value): null.
+     * previous_attributes.effective_images (Optional): Array of {@link
+     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
+     * when nonempty, otherwise the product's gallery.
+     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
+     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
+     * (Value): {@link ImageAttachmentPreviousAttributes}.
+     * previous_attributes.effective_images.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_card_configuration (Optional): {@link
+     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+     * face_value_money is the reference denomination; unit_price_money is its price. Custom
+     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
+     * GiftCardProductConfigurationPreviousAttributes}.
+     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
+     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+     * null. The variant's own images in display order. An empty gallery inherits the product's
+     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
+     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
+     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
+     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
+     * The inventory item this variant consumes. Present exactly when inventory_tracking is
+     * tracked. Several variants may share one inventory item. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
+     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
+     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
+     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
+     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
+     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
+     * variant and its product are both active. Stock isn't considered; `inventory_availability`
+     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration (Optional): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
+     * the variant has no license key setting. Replaced as a whole. Send every field you want to
+     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
+     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
+     * variant can also track an inventory item. Both sources must have stock for checkout. Send
+     * null to clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
+     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
+     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
+     * can also track an inventory item. Both sources must have stock for checkout. Send null to
+     * clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+     * LicenseKeyConfigurationPreviousAttributes}.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
+     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
+     * line-item tax category. New digital-product variants default to digital_goods when omitted.
+     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
+     * tax category. New digital-product variants default to digital_goods when omitted. The stored
+     * value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the variant. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
+     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
+     * (Value): string. Variant name that distinguishes it from the product's other variants.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
+     * integer or null. Display order among the product's variants, starting at zero.
+     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
+     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
+     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
+     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * previous_attributes.product_id.anyOf[2] (Value): null.
+     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
+     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
+     * order. The largest minimum not above the line quantity applies; otherwise the base unit
+     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
+     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
+     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
+     * The largest minimum not above the line quantity applies; otherwise the base unit price
+     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
+     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
+     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
+     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
+     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
+     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
+     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
+     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
+     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
+     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
+     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
+     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
+     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
+     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
+     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
+     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
+     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
+     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
+     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
+     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. Stable identifier of the product variant.
+     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
+     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
+     * version. Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookProductVariant;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
+         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
+         * the same currency and strictly greater than unit_price_money. Null when no compare-at
+         * price is set. Does not affect charges or quantity price breaks.
+         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
+         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
+         * configuration needs attention. Value enum: "delivery_profile_missing",
+         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
+         * Reason the variant's delivery configuration needs attention. Value enum:
+         * "delivery_profile_missing", "delivery_profile_inactive".
+         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
+         * attention, or does not apply. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
+         * variant's delivery configuration is ready, needs attention, or does not apply. Value
+         * enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
+         * string or null. Identifier of the assigned delivery profile. Digital and service
+         * variants opt in to manual delivery with a required manual profile whose allowed_types is
+         * exactly [digital] or [service], matching the product type. Without a profile, delivery
+         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+         * delivery profile. Digital and service variants opt in to manual delivery with a required
+         * manual profile whose allowed_types is exactly [digital] or [service], matching the
+         * product type. Without a profile, delivery does not apply. Example:
+         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
+         * digital_delivery_url (Optional): string or null. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set.
+         * digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+         * 2048. Example: "https://downloads.example.com/guide.pdf". digital_delivery_url.anyOf[2]
+         * (Value): null. effective_images (Optional): Array of {@link
+         * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own
+         * gallery when nonempty, otherwise the product's gallery. effective_images.anyOf[1]
+         * (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown for the
+         * variant: its own gallery when nonempty, otherwise the product's gallery.
+         * effective_images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}.
+         * effective_images.anyOf[2] (Value): null. external_reference_id (Optional): string or
+         * null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_card_configuration (Optional): {@link
+         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+         * face_value_money is the reference denomination; unit_price_money is its price. Custom
+         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+         * gift_card_configuration.anyOf[1] (Value): {@link
+         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
+         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+         * null. The variant's own images in display order. An empty gallery inherits the product's
+         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+         * variant's own images in display order. An empty gallery inherits the product's images.
+         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
+         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
+         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
+         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
+         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
+         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
+         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
+         * consume an inventory item. Value enum: "not_tracked", "tracked".
+         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
+         * null. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
+         * boolean. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
+         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
+         * comes from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
+         * from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
+         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
+         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
+         * every field you want to keep. Supported on physical, digital, and service products.
+         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
+         * plans accept generated keys. A pool variant can also track an inventory item. Both
+         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
+         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
+         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+         * variant has no license key setting. Replaced as a whole. Send every field you want to
+         * keep. Supported on physical, digital, and service products. Payment triggers issuance
+         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
+         * A pool variant can also track an inventory item. Both sources must have stock for
+         * checkout. Send null to clear the setting. Omission preserves it on update.
+         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
+         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
+         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
+         * variants default to digital_goods when omitted. The stored value remains editable. Unset
+         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
+         * "software", "saas", "services", "professional_services", "food", "prepared_food",
+         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
+         * string. Stored Flint line-item tax category. New digital-product variants default to
+         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
+         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
+         * "services", "professional_services", "food", "prepared_food", "clothing",
+         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
+         * (Optional): string or null. Identifier of the merchant that owns this resource.
+         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
+         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
+         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Variant name that distinguishes it from the
+         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
+         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
+         * integer or null. Display order among the product's variants, starting at zero.
+         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
+         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
+         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
+         * string. Identifier of the product this variant belongs to. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
+         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
+         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
+         * above the line quantity applies; otherwise the base unit price applies. Empty when no
+         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
+         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
+         * ascending minimum_quantity order. The largest minimum not above the line quantity
+         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
+         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
+         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
+         * (Value): null. release_date (Optional): string or null. Calendar release date in
+         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
+         * after today in the merchant timezone are pre-orders. Existing order lines keep their
+         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
+         * format. Null when no release date is set. Lines created while this date is after today
+         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
+         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
+         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
+         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
+         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
+         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
+         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
+         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
+         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
+         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
+         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
+         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
+         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
+         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
+         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
+         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Reference unit price for sale display, in the same currency and strictly greater
+             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
+             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            /**
+             * Whether the variant's delivery configuration is ready, needs attention, or does not
+             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
+             * (Value): string. Whether the variant's delivery configuration is ready, needs
+             * attention, or does not apply. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Identifier of the assigned delivery profile. Digital and service variants opt in to
+             * manual delivery with a required manual profile whose allowed_types is exactly
+             * [digital] or [service], matching the product type. Without a profile, delivery does
+             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
+             * Digital and service variants opt in to manual delivery with a required manual
+             * profile whose allowed_types is exactly [digital] or [service], matching the product
+             * type. Without a profile, delivery does not apply. Example:
+             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+             */
+            "delivery_profile_id"?: ((string) | (null));
+            /**
+             * Link buyers receive once their order is paid, for example to a file on Google Drive,
+             * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the
+             * receipt email, and on the buyer’s order page. Flint does not host or check the file.
+             * Flint copies the link when it creates each order line. Changes affect new lines
+             * only. Null when no link is set. anyOf[1] (Value): string. Link buyers receive once
+             * their order is paid, for example to a file on Google Drive, Dropbox, or your own
+             * site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+             * the buyer’s order page. Flint does not host or check the file. Flint copies the link
+             * when it creates each order line. Changes affect new lines only. Null when no link is
+             * set. Format: uri. maxLength: 2048. Example:
+             * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
+             */
+            "digital_delivery_url"?: ((string) | (null));
+            /**
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Gift card issuance terms. face_value_money is the reference denomination;
+             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
+             * to the nearest cent with ties up. anyOf[1] (Value): {@link
+             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            /**
+             * The variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+             * variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. Example:
+             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+             */
+            "inventory_item_id"?: ((string) | (null));
+            /**
+             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
+             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
+             */
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            /**
+             * Whether the variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
+             * variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Whether effective_images comes from the product's gallery because this variant's
+             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
+             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
+             */
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            /**
+             * License key terms. Null when the variant has no license key setting. Replaced as a
+             * whole. Send every field you want to keep. Supported on physical, digital, and
+             * service products. Payment triggers issuance for one-time orders, independent of
+             * delivery. Subscription plans accept generated keys. A pool variant can also track an
+             * inventory item. Both sources must have stock for checkout. Send null to clear the
+             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
+             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
+             * the variant has no license key setting. Replaced as a whole. Send every field you
+             * want to keep. Supported on physical, digital, and service products. Payment triggers
+             * issuance for one-time orders, independent of delivery. Subscription plans accept
+             * generated keys. A pool variant can also track an inventory item. Both sources must
+             * have stock for checkout. Send null to clear the setting. Omission preserves it on
+             * update. anyOf[1].anyOf[1] (Value): {@link
+             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
+             * anyOf[2] (Value): null.
+             */
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            /**
+             * Stored Flint line-item tax category. New digital-product variants default to
+             * digital_goods when omitted. The stored value remains editable. Unset uses the
+             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
+             * "software", "saas", "services", "professional_services", "food", "prepared_food",
+             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
+             * line-item tax category. New digital-product variants default to digital_goods when
+             * omitted. The stored value remains editable. Unset uses the merchant default. Value
+             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
+             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
+             * "admission". anyOf[2] (Value): null.
+             */
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the variant. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Variant name that distinguishes it from the product's other variants. anyOf[1]
+             * (Value): string. Variant name that distinguishes it from the product's other
+             * variants. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
+             * integer. Display order among the product's variants, starting at zero. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "position"?: ((number) | (null));
+            /**
+             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
+             * Identifier of the product this variant belongs to. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
+             * the line quantity applies; otherwise the base unit price applies. Empty when no
+             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
+             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
+             * minimum_quantity order. The largest minimum not above the line quantity applies;
+             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
+             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
+             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            /**
+             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
+             * created while this date is after today in the merchant timezone are pre-orders.
+             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
+             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
+             * while this date is after today in the merchant timezone are pre-orders. Existing
+             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
+             * (Value): null.
+             */
+            "release_date"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
+             * are returned as []. anyOf[1][] (Value): {@link
+             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
+             * lifecycle status. Archived variants remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
+             * subject to tax. anyOf[2] (Value): null.
+             */
+            "taxable"?: ((boolean) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            /**
+             * Base unit price before quantity price breaks, in the currency's smallest unit.
+             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * WeightPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
+             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             * anyOf[2] (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "product_variant.updated". */
+    "event_type"?: "product_variant.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `product_variant.updated` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type ProductVariantUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
+     * or null. Reference unit price for sale display, in the same currency and strictly greater
+     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
+     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
+     * null. previous_attributes.created_at (Optional): string or null. When this resource was
+     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
+     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
+     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
+     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
+     * "delivery_profile_missing", "delivery_profile_inactive".
+     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
+     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
+     * "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
+     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
+     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
+     * product type. Without a profile, delivery does not apply.
+     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+     * delivery profile. Digital and service variants opt in to manual delivery with a required
+     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
+     * type. Without a profile, delivery does not apply. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
+     * (Value): null. previous_attributes.digital_delivery_url (Optional): string or null. Link
+     * buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or
+     * your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+     * the buyer’s order page. Flint does not host or check the file. Flint copies the link when it
+     * creates each order line. Changes affect new lines only. Null when no link is set.
+     * previous_attributes.digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once
+     * their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint
+     * shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order
+     * page. Flint does not host or check the file. Flint copies the link when it creates each
+     * order line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+     * 2048. Example: "https://downloads.example.com/guide.pdf".
+     * previous_attributes.digital_delivery_url.anyOf[2] (Value): null.
+     * previous_attributes.effective_images (Optional): Array of {@link
+     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
+     * when nonempty, otherwise the product's gallery.
+     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
+     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
+     * (Value): {@link ImageAttachmentPreviousAttributes}.
+     * previous_attributes.effective_images.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_card_configuration (Optional): {@link
+     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+     * face_value_money is the reference denomination; unit_price_money is its price. Custom
+     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
+     * GiftCardProductConfigurationPreviousAttributes}.
+     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
+     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+     * null. The variant's own images in display order. An empty gallery inherits the product's
+     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
+     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
+     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
+     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
+     * The inventory item this variant consumes. Present exactly when inventory_tracking is
+     * tracked. Several variants may share one inventory item. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
+     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
+     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
+     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
+     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
+     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
+     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
+     * variant and its product are both active. Stock isn't considered; `inventory_availability`
+     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
+     * effective_images comes from the product's gallery because this variant's gallery is empty.
+     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration (Optional): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
+     * the variant has no license key setting. Replaced as a whole. Send every field you want to
+     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
+     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
+     * variant can also track an inventory item. Both sources must have stock for checkout. Send
+     * null to clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
+     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
+     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
+     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
+     * can also track an inventory item. Both sources must have stock for checkout. Send null to
+     * clear the setting. Omission preserves it on update.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+     * LicenseKeyConfigurationPreviousAttributes}.
+     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
+     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
+     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
+     * line-item tax category. New digital-product variants default to digital_goods when omitted.
+     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
+     * tax category. New digital-product variants default to digital_goods when omitted. The stored
+     * value remains editable. Unset uses the merchant default. Value enum: "general",
+     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
+     * "food", "prepared_food", "clothing", "medical_goods", "admission".
+     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the variant. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
+     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
+     * (Value): string. Variant name that distinguishes it from the product's other variants.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
+     * integer or null. Display order among the product's variants, starting at zero.
+     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
+     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
+     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
+     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * previous_attributes.product_id.anyOf[2] (Value): null.
+     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
+     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
+     * order. The largest minimum not above the line quantity applies; otherwise the base unit
+     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
+     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
+     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
+     * The largest minimum not above the line quantity applies; otherwise the base unit price
+     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
+     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
+     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
+     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
+     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
+     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
+     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
+     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
+     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
+     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
+     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
+     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
+     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
+     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
+     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
+     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
+     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
+     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
+     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
+     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
+     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
+     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
+     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
+     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
+     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. Stable identifier of the product variant.
+     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
+     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
+     * version. Send it as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookProductVariant;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
+         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
+         * the same currency and strictly greater than unit_price_money. Null when no compare-at
+         * price is set. Does not affect charges or quantity price breaks.
+         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
+         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
+         * configuration needs attention. Value enum: "delivery_profile_missing",
+         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
+         * Reason the variant's delivery configuration needs attention. Value enum:
+         * "delivery_profile_missing", "delivery_profile_inactive".
+         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
+         * attention, or does not apply. Value enum: "configured", "action_required",
+         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
+         * variant's delivery configuration is ready, needs attention, or does not apply. Value
+         * enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
+         * string or null. Identifier of the assigned delivery profile. Digital and service
+         * variants opt in to manual delivery with a required manual profile whose allowed_types is
+         * exactly [digital] or [service], matching the product type. Without a profile, delivery
+         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
+         * delivery profile. Digital and service variants opt in to manual delivery with a required
+         * manual profile whose allowed_types is exactly [digital] or [service], matching the
+         * product type. Without a profile, delivery does not apply. Example:
+         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
+         * digital_delivery_url (Optional): string or null. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set.
+         * digital_delivery_url.anyOf[1] (Value): string. Link buyers receive once their order is
+         * paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it
+         * on the hosted confirmation page, in the receipt email, and on the buyer’s order page.
+         * Flint does not host or check the file. Flint copies the link when it creates each order
+         * line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength:
+         * 2048. Example: "https://downloads.example.com/guide.pdf". digital_delivery_url.anyOf[2]
+         * (Value): null. effective_images (Optional): Array of {@link
+         * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own
+         * gallery when nonempty, otherwise the product's gallery. effective_images.anyOf[1]
+         * (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown for the
+         * variant: its own gallery when nonempty, otherwise the product's gallery.
+         * effective_images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}.
+         * effective_images.anyOf[2] (Value): null. external_reference_id (Optional): string or
+         * null. Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_card_configuration (Optional): {@link
+         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
+         * face_value_money is the reference denomination; unit_price_money is its price. Custom
+         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
+         * gift_card_configuration.anyOf[1] (Value): {@link
+         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
+         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
+         * null. The variant's own images in display order. An empty gallery inherits the product's
+         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+         * variant's own images in display order. An empty gallery inherits the product's images.
+         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
+         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
+         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
+         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
+         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
+         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
+         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
+         * consume an inventory item. Value enum: "not_tracked", "tracked".
+         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
+         * null. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
+         * boolean. Whether the variant and its product are both active. Stock isn't considered;
+         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
+         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
+         * comes from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
+         * from the product's gallery because this variant's gallery is empty.
+         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
+         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
+         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
+         * every field you want to keep. Supported on physical, digital, and service products.
+         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
+         * plans accept generated keys. A pool variant can also track an inventory item. Both
+         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
+         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
+         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
+         * variant has no license key setting. Replaced as a whole. Send every field you want to
+         * keep. Supported on physical, digital, and service products. Payment triggers issuance
+         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
+         * A pool variant can also track an inventory item. Both sources must have stock for
+         * checkout. Send null to clear the setting. Omission preserves it on update.
+         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
+         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
+         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
+         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
+         * variants default to digital_goods when omitted. The stored value remains editable. Unset
+         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
+         * "software", "saas", "services", "professional_services", "food", "prepared_food",
+         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
+         * string. Stored Flint line-item tax category. New digital-product variants default to
+         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
+         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
+         * "services", "professional_services", "food", "prepared_food", "clothing",
+         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
+         * (Optional): string or null. Identifier of the merchant that owns this resource.
+         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
+         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
+         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Variant name that distinguishes it from the
+         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
+         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
+         * integer or null. Display order among the product's variants, starting at zero.
+         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
+         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
+         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
+         * string. Identifier of the product this variant belongs to. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
+         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
+         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
+         * above the line quantity applies; otherwise the base unit price applies. Empty when no
+         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
+         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
+         * ascending minimum_quantity order. The largest minimum not above the line quantity
+         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
+         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
+         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
+         * (Value): null. release_date (Optional): string or null. Calendar release date in
+         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
+         * after today in the merchant timezone are pre-orders. Existing order lines keep their
+         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
+         * format. Null when no release date is set. Lines created while this date is after today
+         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
+         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
+         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
+         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
+         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
+         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
+         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
+         * Archived variants remain readable and cannot be edited. Value enum: "active",
+         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
+         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
+         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
+         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
+         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
+         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
+         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
+         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
+         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
+         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
+         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
+         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
+         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Reference unit price for sale display, in the same currency and strictly greater
+             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
+             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
+             * Reason the variant's delivery configuration needs attention. Value enum:
+             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
+            /**
+             * Whether the variant's delivery configuration is ready, needs attention, or does not
+             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
+             * (Value): string. Whether the variant's delivery configuration is ready, needs
+             * attention, or does not apply. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Identifier of the assigned delivery profile. Digital and service variants opt in to
+             * manual delivery with a required manual profile whose allowed_types is exactly
+             * [digital] or [service], matching the product type. Without a profile, delivery does
+             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
+             * Digital and service variants opt in to manual delivery with a required manual
+             * profile whose allowed_types is exactly [digital] or [service], matching the product
+             * type. Without a profile, delivery does not apply. Example:
+             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+             */
+            "delivery_profile_id"?: ((string) | (null));
+            /**
+             * Link buyers receive once their order is paid, for example to a file on Google Drive,
+             * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the
+             * receipt email, and on the buyer’s order page. Flint does not host or check the file.
+             * Flint copies the link when it creates each order line. Changes affect new lines
+             * only. Null when no link is set. anyOf[1] (Value): string. Link buyers receive once
+             * their order is paid, for example to a file on Google Drive, Dropbox, or your own
+             * site. Flint shows it on the hosted confirmation page, in the receipt email, and on
+             * the buyer’s order page. Flint does not host or check the file. Flint copies the link
+             * when it creates each order line. Changes affect new lines only. Null when no link is
+             * set. Format: uri. maxLength: 2048. Example:
+             * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
+             */
+            "digital_delivery_url"?: ((string) | (null));
+            /**
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
+             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
+             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Gift card issuance terms. face_value_money is the reference denomination;
+             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
+             * to the nearest cent with ties up. anyOf[1] (Value): {@link
+             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+            /**
+             * The variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
+             * variant's own images in display order. An empty gallery inherits the product's
+             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
+             * The inventory item this variant consumes. Present exactly when inventory_tracking is
+             * tracked. Several variants may share one inventory item. Example:
+             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+             */
+            "inventory_item_id"?: ((string) | (null));
+            /**
+             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
+             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
+             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
+             */
+            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
+            /**
+             * Whether the variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
+             * variant and its product are both active. Stock isn't considered;
+             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Whether effective_images comes from the product's gallery because this variant's
+             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
+             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
+             */
+            "is_inheriting_product_images"?: ((boolean) | (null));
+            /**
+             * License key terms. Null when the variant has no license key setting. Replaced as a
+             * whole. Send every field you want to keep. Supported on physical, digital, and
+             * service products. Payment triggers issuance for one-time orders, independent of
+             * delivery. Subscription plans accept generated keys. A pool variant can also track an
+             * inventory item. Both sources must have stock for checkout. Send null to clear the
+             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
+             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
+             * the variant has no license key setting. Replaced as a whole. Send every field you
+             * want to keep. Supported on physical, digital, and service products. Payment triggers
+             * issuance for one-time orders, independent of delivery. Subscription plans accept
+             * generated keys. A pool variant can also track an inventory item. Both sources must
+             * have stock for checkout. Send null to clear the setting. Omission preserves it on
+             * update. anyOf[1].anyOf[1] (Value): {@link
+             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
+             * anyOf[2] (Value): null.
+             */
+            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
+            /**
+             * Stored Flint line-item tax category. New digital-product variants default to
+             * digital_goods when omitted. The stored value remains editable. Unset uses the
+             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
+             * "software", "saas", "services", "professional_services", "food", "prepared_food",
+             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
+             * line-item tax category. New digital-product variants default to digital_goods when
+             * omitted. The stored value remains editable. Unset uses the merchant default. Value
+             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
+             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
+             * "admission". anyOf[2] (Value): null.
+             */
+            "line_item_tax_category"?: (("general"
+                | "physical_goods"
+                | "digital_goods"
+                | "software"
+                | "saas"
+                | "services"
+                | "professional_services"
+                | "food"
+                | "prepared_food"
+                | "clothing"
+                | "medical_goods"
+                | "admission"
+                | (string & {}))
+                | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the variant. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Variant name that distinguishes it from the product's other variants. anyOf[1]
+             * (Value): string. Variant name that distinguishes it from the product's other
+             * variants. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
+             * integer. Display order among the product's variants, starting at zero. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "position"?: ((number) | (null));
+            /**
+             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
+             * Identifier of the product this variant belongs to. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
+             * the line quantity applies; otherwise the base unit price applies. Empty when no
+             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
+             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
+             * minimum_quantity order. The largest minimum not above the line quantity applies;
+             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
+             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
+             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
+            /**
+             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
+             * created while this date is after today in the merchant timezone are pre-orders.
+             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
+             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
+             * while this date is after today in the merchant timezone are pre-orders. Existing
+             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
+             * (Value): null.
+             */
+            "release_date"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
+             * are returned as []. anyOf[1][] (Value): {@link
+             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
+             * lifecycle status. Archived variants remain readable and cannot be edited. Value
+             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
+             * subject to tax. anyOf[2] (Value): null.
+             */
+            "taxable"?: ((boolean) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
+            /**
+             * Base unit price before quantity price breaks, in the currency's smallest unit.
+             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
+             * WeightPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_weight"?: ((WeightPreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
+             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             * anyOf[2] (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "product_variant.updated". */
+    "event_type"?: "product_variant.updated";
+});
+export type ProductsCreateParams = (CreateProductRequestInput)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
@@ -1835,10 +6537,31 @@ export type ReadersCreateParams = (CreateReaderRequestInput)
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ReadersDeleteParams = {
+export type ProductsCreateVariantParams = (InputValue<ProductVariantRequestInput>)
+    & {
     /**
-     * Optional version most recently read. A stale value fails with `VERSION_CONFLICT` and the
-     * current version. Format: uint64. minimum: 1. maximum: 9007199254740991.
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type ProductsDeleteParams = {
+    /**
+     * Optional product version last read by the caller. Format: uint64. minimum: 1. maximum:
+     * 9007199254740991.
      */
     "expected_version"?: InputValue<number>;
     /**
@@ -1860,8 +6583,212 @@ export type ReadersDeleteParams = {
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ReadersGetParams = DisputesAcceptParams;
-export type ReadersListParams = {
+export type ProductsDeleteVariantParams = {
+    /**
+     * Optional product variant version last read by the caller. Format: uint64. minimum: 1.
+     * maximum: 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type ProductsGetOptionParams = DisputesAcceptParams;
+export type ProductsGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: modifier_set, variants,
+     * variants.modifier_set. Expand the attached modifier set. Limits: at most 10 unique expand
+     * paths per request. To-many expansions are capped at 250 related objects per path. Products
+     * have at most 250 non-archived variants. [] enum: "modifier_set", "variants",
+     * "variants.modifier_set". Value enum: "modifier_set", "variants", "variants.modifier_set".
+     * anyOf[1] (Value): Array of string. [] enum: "modifier_set", "variants",
+     * "variants.modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set", "variants",
+     * "variants.modifier_set". anyOf[2] (Value): string. Value enum: "modifier_set", "variants",
+     * "variants.modifier_set".
+     */
+    "expand"?: InputValue<("modifier_set" | "variants" | "variants.modifier_set")
+        | readonly ("modifier_set" | "variants" | "variants.modifier_set")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type ProductsGetVariantParams = BundlesGetParams;
+export type ProductsListOptionsParams = LoyaltyProgramsListParams;
+export type ProductsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by product type. Values are trimmed and deduplicated in first-seen order; empty or
+     * unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "physical", "service", "fee", "digital", "gift_card". Value enum:
+     * "physical", "service", "fee", "digital", "gift_card". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "physical", "service", "fee", "digital", "gift_card". anyOf[1][]
+     * (Value): string. Value enum: "physical", "service", "fee", "digital", "gift_card". anyOf[2]
+     * (Value): string. Value enum: "physical", "service", "fee", "digital", "gift_card".
+     */
+    "product_type"?: InputValue<("physical" | "service" | "fee" | "digital" | "gift_card")
+        | readonly ("physical" | "service" | "fee" | "digital" | "gift_card")[]>;
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+    /** Filter by category handle. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$. */
+    "category_handle"?: InputValue<string>;
+    /**
+     * Exact match on the product's own `external_reference_id`. To find a product by a variant's
+     * reference, use `variant_external_reference_id`. minLength: 1. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Full-value match on ProductVariant.sku, ignoring surrounding whitespace, case, and accents.
+     * All exact variant filters must match the same non-archived variant, including inactive
+     * variants. matched_variant is the first matching variant by position, then variant_id; exact
+     * predicates take precedence over query for this witness. minLength: 1. maxLength: 100.
+     */
+    "sku"?: InputValue<string>;
+    /**
+     * Byte-sensitive whole-value match on ProductVariant.external_reference_id, preserving
+     * whitespace, casing, and Unicode. All exact variant filters must match the same non-archived
+     * variant. matched_variant is one deterministic witness; page the nested variant list to
+     * enumerate all matches. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "variant_external_reference_id"?: InputValue<string>;
+    /**
+     * Full-value match on ProductVariant.barcode, ignoring surrounding whitespace, case, and
+     * accents. All exact variant filters must match the same non-archived variant. Does not search
+     * the inventory item barcode. minLength: 1. maxLength: 100.
+     */
+    "barcode"?: InputValue<string>;
+    /**
+     * Exact match on ProductVariant.inventory_item_id. Multiple variants may share one inventory
+     * item; this does not match or synchronize the inventory item's SKU. On products, all exact
+     * variant filters must match the same non-archived variant. pattern:
+     * ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: InputValue<string>;
+    /**
+     * Search across product ID, external reference ID, name, description, SKU, and barcode. Text
+     * fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards.
+     * IDs match from the start and need the type prefix, such as prod_01. Use a full variant ID to
+     * find its product.
+     */
+    "query"?: InputValue<string>;
+    /**
+     * Filter products with at least one non-deleted variant assigned to this delivery profile.
+     * pattern: ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: InputValue<string>;
+    /**
+     * Filter by aggregated delivery readiness across non-deleted variants. Values are trimmed and
+     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
+     * filter are ORed; separate filters are ANDed. [] enum: "configured", "action_required",
+     * "not_applicable". Value enum: "configured", "action_required", "not_applicable". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "configured", "action_required",
+     * "not_applicable". anyOf[1][] (Value): string. Value enum: "configured", "action_required",
+     * "not_applicable". anyOf[2] (Value): string. Value enum: "configured", "action_required",
+     * "not_applicable".
+     */
+    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
+        | readonly ("configured" | "action_required" | "not_applicable")[]>;
+    /**
+     * Field to sort by. Defaults to created_at; ties are broken by product_id. Default:
+     * "created_at". Value enum: "name", "created_at", "updated_at".
+     */
+    "sort_by"?: InputValue<"name" | "created_at" | "updated_at">;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Include related objects in the response. Supported expansions: modifier_set, variants,
+     * variants.modifier_set. Include the requested related resources using scoped batch reads for
+     * this page. Each relationship requires its existing target read scopes. Expansion changes the
+     * representation without changing pagination tokens. Limits: at most 10 unique expand paths
+     * per request. To-many expansions are capped at 250 related objects per path. Products have at
+     * most 250 non-archived variants. A page includes at most 500 expanded variants and ends
+     * before the first product that would exceed this budget, always returning at least one
+     * product. Follow next_page_token; a product's variants are never split across pages. [] enum:
+     * "modifier_set", "variants", "variants.modifier_set". Value enum: "modifier_set", "variants",
+     * "variants.modifier_set". anyOf[1] (Value): Array of string. [] enum: "modifier_set",
+     * "variants", "variants.modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set",
+     * "variants", "variants.modifier_set". anyOf[2] (Value): string. Value enum: "modifier_set",
+     * "variants", "variants.modifier_set".
+     */
+    "expand"?: InputValue<("modifier_set" | "variants" | "variants.modifier_set")
+        | readonly ("modifier_set" | "variants" | "variants.modifier_set")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type ProductsListVariantsParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
      * 100. Default: 20.
@@ -1878,30 +6805,85 @@ export type ReadersListParams = {
      * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
      * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
      * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "archived". Value enum: "active", "archived". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "active", "archived". anyOf[1][] (Value): string. Value enum: "active",
-     * "archived". anyOf[2] (Value): string. Value enum: "active", "archived".
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
      */
-    "status"?: InputValue<("active" | "archived") | readonly ("active" | "archived")[]>;
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
     /**
-     * Exact match on the reader's Flint location ID. minLength: 1. pattern:
-     * ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * Byte-sensitive whole-value match on ProductVariant.external_reference_id, preserving
+     * whitespace, casing, and Unicode. minLength: 1. maxLength: 255. Example: "warehouse-1842".
      */
-    "location_id"?: InputValue<string>;
+    "external_reference_id"?: InputValue<string>;
     /**
-     * Exact match on the reader's Flint device ID. minLength: 1. pattern:
-     * ^dev_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6".
+     * Full-value match on ProductVariant.sku, ignoring surrounding whitespace, case, and accents.
+     * Does not search the inventory item's SKU. minLength: 1. maxLength: 100.
      */
-    "device_id"?: InputValue<string>;
+    "sku"?: InputValue<string>;
     /**
-     * Exact match on the reader's type. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "smart_reader", "tap_to_pay". Value enum: "smart_reader", "tap_to_pay".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "smart_reader", "tap_to_pay".
-     * anyOf[1][] (Value): string. Value enum: "smart_reader", "tap_to_pay". anyOf[2] (Value):
-     * string. Value enum: "smart_reader", "tap_to_pay".
+     * Full-value match on ProductVariant.barcode, ignoring surrounding whitespace, case, and
+     * accents. All exact variant filters must match the same non-archived variant. Does not search
+     * the inventory item barcode. minLength: 1. maxLength: 100.
      */
-    "type"?: InputValue<("smart_reader" | "tap_to_pay") | readonly ("smart_reader" | "tap_to_pay")[]>;
+    "barcode"?: InputValue<string>;
+    /**
+     * Exact match on ProductVariant.inventory_item_id. Multiple variants may share one inventory
+     * item; this does not match or synchronize the inventory item's SKU. On products, all exact
+     * variant filters must match the same non-archived variant. pattern:
+     * ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: InputValue<string>;
+    /**
+     * Search across variant ID, external reference ID, name, SKU, and barcode. Text fields match
+     * any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from
+     * the start and need the type prefix, such as var_01.
+     */
+    "query"?: InputValue<string>;
+    /**
+     * Field to sort by. Defaults to position; ties are broken by variant_id. Default: "position".
+     * Value enum: "position", "created_at", "updated_at", "unit_price_money".
+     */
+    "sort_by"?: InputValue<"position" | "created_at" | "updated_at" | "unit_price_money">;
+    /**
+     * Sort direction. Defaults to asc for position and desc for other sort fields. Default: "asc".
+     * Value enum: "asc", "desc".
+     */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /**
+     * Filter by assigned delivery profile ID. pattern: ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: InputValue<string>;
+    /**
+     * Filter by delivery readiness. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "configured", "action_required", "not_applicable". Value enum: "configured",
+     * "action_required", "not_applicable". anyOf[1] (Value): Array of string. minItems: 1. []
+     * enum: "configured", "action_required", "not_applicable". anyOf[1][] (Value): string. Value
+     * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): string. Value
+     * enum: "configured", "action_required", "not_applicable".
+     */
+    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
+        | readonly ("configured" | "action_required" | "not_applicable")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Include related objects in the response. Supported expansions: modifier_set. Include the
+     * requested related resources using scoped batch reads for this page. Each relationship
+     * requires its existing target read scopes. Expansion changes the representation without
+     * changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum:
+     * "modifier_set". Value enum: "modifier_set". anyOf[1] (Value): Array of string. [] enum:
+     * "modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set". anyOf[2] (Value):
+     * string. Value enum: "modifier_set".
+     */
+    "expand"?: InputValue<("modifier_set") | readonly ("modifier_set")[]>;
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
      * a merchant-bound one, which it must match. Other credentials may send it only with their own
@@ -1921,7 +6903,7 @@ export type ReadersListParams = {
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ReadersSimulateParams = (InputValue<SimulateReaderRequestInput>)
+export type ProductsUpdateParams = (InputValue<UpdateProductRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
@@ -1942,7 +6924,7 @@ export type ReadersSimulateParams = (InputValue<SimulateReaderRequestInput>)
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ReadersUpdateParams = (InputValue<UpdateReaderRequestInput>)
+export type ProductsUpdateVariantParams = (InputValue<UpdateProductVariantRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
@@ -1964,1991 +6946,460 @@ export type ReadersUpdateParams = (InputValue<UpdateReaderRequestInput>)
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 /**
- * A step that moves a merchant capability or readiness axis forward, with the party that must do
- * it (`owner`) and any required fields.
+ * Promotion evaluation order: manual discounts stay, do not count toward the cap, and are ignored
+ * by combines_with. Frozen subscription-term promotions are admitted first and are exempt from
+ * exclusivity, combines_with, and the cap. Candidates include codes being applied, existing
+ * promotion discounts, and qualifying automatic promotions. Each exclusivity group keeps its
+ * highest-priority member, then the larger standalone discount, earlier created_at, and lower
+ * promotion_id. Remaining candidates rank by standalone discount, then earlier created_at and
+ * lower promotion_id; each is admitted unless max_promotions_per_order is reached or both
+ * promotions do not allow each other's discount class. Admitted promotions price line item first,
+ * then order, then service charge. A zero-value promotion is dropped and selection runs again.
  */
-export type ReadinessAction = {
+export type Promotion = {
     /**
-     * The kind of step to take. Each value says what the step is and who carries it out. Value
-     * enum: "advance_onboarding", "create_merchant_account_session", "wait_for_review",
-     * "settle_flint_balance", "set_tax_category", "update_payment_settings",
-     * "replace_default_payout_destination", "open_dashboard_verification",
-     * "open_provider_dashboard", "reconnect_payments_account", "update_business_profile",
-     * "contact_support", "other".
+     * Discount effect and how it applies to eligible items or charges. A flat application method
+     * whose type selects its effect fields.
      */
-    "action_type": "advance_onboarding"
-        | "create_merchant_account_session"
-        | "wait_for_review"
-        | "settle_flint_balance"
-        | "set_tax_category"
-        | "update_payment_settings"
-        | "replace_default_payout_destination"
-        | "open_dashboard_verification"
-        | "open_provider_dashboard"
-        | "reconnect_payments_account"
-        | "update_business_profile"
-        | "contact_support"
-        | "other"
-        | (string & {});
+    "application_method": PromotionApplicationMethod;
     /**
-     * Request body for `POST /v1/merchant-account-sessions`, on a
-     * `create_merchant_account_session` action. Send it unchanged. Shared request body for
-     * `create_merchant_account_session` next actions in readiness, onboarding, errors, and
-     * warnings. Send unchanged to POST /v1/merchant-account-sessions; components and collection
-     * policy describe which requirements to collect.
+     * Whether the promotion can apply right now: it is active, inside its schedule, under its
+     * max_uses, and, when code-gated, has at least one redeemable code.
      */
-    "merchant_account_session"?: ReadinessMerchantAccountSession;
-    /** Who has to act on this step. Value enum: "integrator", "merchant", "flint". */
-    "owner": "integrator" | "merchant" | "flint" | (string & {});
+    "available": boolean;
     /**
-     * Paths in the action's target request body, using dotted JSON paths from the request root.
-     * For advance_onboarding, profile fields use profile.website_url, profile.support_email,
-     * profile.support_phone and profile.support_url. Top-level inputs such as country,
-     * requested_capabilities and name stay bare. [] (Value): string.
+     * The codes this request created, in request order. Present only on the `POST /v1/promotions`
+     * response, where it is `[]` for a promotion created without codes. Read codes later with `GET
+     * /v1/promotion-codes?promotion_id=`. [] (Value): {@link PromotionCode}. A code a buyer enters
+     * to claim a promotion.
      */
-    "required_fields"?: Array<string>;
-    /** The API endpoint for this step, when one applies. */
-    "url"?: string;
-};
-export type ReadinessActionPreviousAttributes = {
+    "codes"?: Array<PromotionCode>;
     /**
-     * The kind of step to take. Each value says what the step is and who carries it out. Value
-     * enum: "advance_onboarding", "create_merchant_account_session", "wait_for_review",
-     * "settle_flint_balance", "set_tax_category", "update_payment_settings",
-     * "replace_default_payout_destination", "open_dashboard_verification",
-     * "open_provider_dashboard", "reconnect_payments_account", "update_business_profile",
-     * "contact_support", "other". anyOf[1] (Value): string. The kind of step to take. Each value
-     * says what the step is and who carries it out. Value enum: "advance_onboarding",
-     * "create_merchant_account_session", "wait_for_review", "settle_flint_balance",
-     * "set_tax_category", "update_payment_settings", "replace_default_payout_destination",
-     * "open_dashboard_verification", "open_provider_dashboard", "reconnect_payments_account",
-     * "update_business_profile", "contact_support", "other". anyOf[2] (Value): null.
+     * Read-only rollup of this promotion's codes. Present only on code-gated promotions; automatic
+     * promotions omit it. A count of a promotion's codes, including how many are redeemable now
+     * and the newest redeemable code.
      */
-    "action_type"?: (("advance_onboarding"
-        | "create_merchant_account_session"
-        | "wait_for_review"
-        | "settle_flint_balance"
-        | "set_tax_category"
-        | "update_payment_settings"
-        | "replace_default_payout_destination"
-        | "open_dashboard_verification"
-        | "open_provider_dashboard"
-        | "reconnect_payments_account"
-        | "update_business_profile"
-        | "contact_support"
-        | "other"
-        | (string & {}))
-        | (null));
+    "codes_summary"?: PromotionCodesSummary;
     /**
-     * Request body for `POST /v1/merchant-account-sessions`, on a
-     * `create_merchant_account_session` action. Send it unchanged. anyOf[1] (Value): {@link
-     * ReadinessMerchantAccountSessionPreviousAttributes}. anyOf[2] (Value): null.
+     * Which promotion discount classes this promotion may share an order with. Both promotions
+     * must allow each other's class. Manual discounts are ignored. See Promotion for the
+     * evaluation order. Which kinds of discounts a promotion can combine with: line item, order,
+     * and service charge discounts.
      */
-    "merchant_account_session"?: ((ReadinessMerchantAccountSessionPreviousAttributes) | (null));
+    "combines_with": PromotionCombinesWith;
     /**
-     * Who has to act on this step. Value enum: "integrator", "merchant", "flint". anyOf[1]
-     * (Value): string. Who has to act on this step. Value enum: "integrator", "merchant", "flint".
-     * anyOf[2] (Value): null.
-     */
-    "owner"?: (("integrator" | "merchant" | "flint" | (string & {})) | (null));
-    /**
-     * Paths in the action's target request body, using dotted JSON paths from the request root.
-     * For advance_onboarding, profile fields use profile.website_url, profile.support_email,
-     * profile.support_phone and profile.support_url. Top-level inputs such as country,
-     * requested_capabilities and name stay bare. anyOf[1] (Value): Array of string. Paths in the
-     * action's target request body, using dotted JSON paths from the request root. For
-     * advance_onboarding, profile fields use profile.website_url, profile.support_email,
-     * profile.support_phone and profile.support_url. Top-level inputs such as country,
-     * requested_capabilities and name stay bare. anyOf[1][] (Value): string. anyOf[2] (Value):
-     * null.
-     */
-    "required_fields"?: ((Array<string>) | (null));
-    /**
-     * The API endpoint for this step, when one applies. anyOf[1] (Value): string. The API endpoint
-     * for this step, when one applies. anyOf[2] (Value): null.
-     */
-    "url"?: ((string) | (null));
-};
-/**
- * Readiness for one area of a merchant account, with its `status`, the reason for it, and the
- * actions that would advance it.
- */
-export type ReadinessAxis = {
-    /**
-     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
-     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
-     * part of the same blocked period. Omitted when the status is not blocked or the start is
-     * unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "blocked_since"?: string | null;
-    /**
-     * Steps that move this area toward `ready`. Empty when there is nothing to do. [] (Value):
-     * {@link ReadinessAction}. A step that moves a merchant capability or readiness axis forward,
-     * with the party that must do it (`owner`) and any required fields.
-     */
-    "next_actions": Array<ReadinessAction>;
-    /**
-     * Whether this area works now. `status_reason` says why when the status is neither `ready` nor
-     * `not_requested`. Value enum: "ready", "pending", "blocked", "not_requested",
-     * "not_available".
-     */
-    "status": "ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {});
-    /**
-     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "capability_not_active", "payment_account_disconnected",
-     * "managed_externally", "business_website_required", "other".
-     */
-    "status_reason"?: "provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | (string & {});
-    /**
-     * When the next scheduled block takes effect, as an RFC 3339 UTC timestamp. Omitted when this
-     * area is already blocked or no block is expected. Format: date-time. Example:
+     * When the promotion was created, as an RFC3339 timestamp. Format: date-time. Example:
      * "2026-08-02T16:00:00Z".
      */
-    "upcoming_block_at"?: string | null;
+    "created_at"?: string;
+    /** Optional description of the promotion for your own records. */
+    "description"?: string;
     /**
-     * The readiness reason expected when a scheduled block takes effect. Omitted when this area is
-     * already blocked or no block is expected. Value enum: "provisioning",
-     * "onboarding_not_started", "requirements_due", "requirements_past_due",
-     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
-     * "billing_suspended", "platform_review", "processing_not_enabled",
-     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
-     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
-     * "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active",
-     * "payment_account_disconnected", "managed_externally", "business_website_required", "other",
-     * null.
+     * Whether the promotion discounts the order, individual line items, or service charges. Value
+     * enum: "order", "line_item", "service_charge".
      */
-    "upcoming_block_reason"?: "provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | null
-        | (string & {})
-        | null;
-};
-export type ReadinessAxisPreviousAttributes = {
+    "discount_class": "order" | "line_item" | "service_charge" | (string & {});
+    /** Buyer-facing promotion name shown in checkout and order discount surfaces. */
+    "display_name": string;
     /**
-     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
-     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
-     * part of the same blocked period. Omitted when the status is not blocked or the start is
-     * unknown. anyOf[1] (Value): string. Start of the current continuous blocked period, as an RFC
-     * 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief
-     * unblock that it didn't publish as part of the same blocked period. Omitted when the status
-     * is not blocked or the start is unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
+     * Conditions an order must satisfy for the promotion to apply. Omitted when the promotion has
+     * no eligibility conditions. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups.
      */
-    "blocked_since"?: ((string) | (null));
+    "eligibility_rules"?: PromotionRuleGroup;
     /**
-     * Steps that move this area toward `ready`. Empty when there is nothing to do. anyOf[1]
-     * (Value): Array of {@link ReadinessActionPreviousAttributes}. Steps that move this area
-     * toward `ready`. Empty when there is nothing to do. anyOf[1][] (Value): {@link
-     * ReadinessActionPreviousAttributes}. anyOf[2] (Value): null.
+     * Optional group and priority used to choose one promotion from competing promotions in the
+     * same group. See Promotion for the evaluation order. Only one promotion in an exclusivity
+     * group continues. See Promotion for the evaluation order.
      */
-    "next_actions"?: ((Array<ReadinessActionPreviousAttributes>) | (null));
-    /**
-     * Whether this area works now. `status_reason` says why when the status is neither `ready` nor
-     * `not_requested`. Value enum: "ready", "pending", "blocked", "not_requested",
-     * "not_available". anyOf[1] (Value): string. Whether this area works now. `status_reason` says
-     * why when the status is neither `ready` nor `not_requested`. Value enum: "ready", "pending",
-     * "blocked", "not_requested", "not_available". anyOf[2] (Value): null.
-     */
-    "status"?: (("ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {})) | (null));
-    /**
-     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "capability_not_active", "payment_account_disconnected",
-     * "managed_externally", "business_website_required", "other". anyOf[1] (Value): string. Why
-     * readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "capability_not_active", "payment_account_disconnected",
-     * "managed_externally", "business_website_required", "other". anyOf[2] (Value): null.
-     */
-    "status_reason"?: (("provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | (string & {}))
-        | (null));
-    /**
-     * When the next scheduled block takes effect, as an RFC 3339 UTC timestamp. Omitted when this
-     * area is already blocked or no block is expected. anyOf[1] (Value): string. When the next
-     * scheduled block takes effect, as an RFC 3339 UTC timestamp. Omitted when this area is
-     * already blocked or no block is expected. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "upcoming_block_at"?: ((string) | (null));
-    /**
-     * The readiness reason expected when a scheduled block takes effect. Omitted when this area is
-     * already blocked or no block is expected. Value enum: "provisioning",
-     * "onboarding_not_started", "requirements_due", "requirements_past_due",
-     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
-     * "billing_suspended", "platform_review", "processing_not_enabled",
-     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
-     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
-     * "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active",
-     * "payment_account_disconnected", "managed_externally", "business_website_required", "other",
-     * null. anyOf[1] (Value): string. The readiness reason expected when a scheduled block takes
-     * effect. Omitted when this area is already blocked or no block is expected. Value enum:
-     * "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due",
-     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
-     * "billing_suspended", "platform_review", "processing_not_enabled",
-     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
-     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
-     * "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active",
-     * "payment_account_disconnected", "managed_externally", "business_website_required", "other",
-     * null. anyOf[2] (Value): null.
-     */
-    "upcoming_block_reason"?: (("provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | null
-        | (string & {}))
-        | (null));
-};
-/**
- * Shared request body for `create_merchant_account_session` next actions in readiness, onboarding,
- * errors, and warnings. Send unchanged to POST /v1/merchant-account-sessions; components and
- * collection policy describe which requirements to collect.
- */
-export type ReadinessMerchantAccountSession = {
-    /**
-     * How onboarding collects requirements. upfront asks for everything the account will
-     * eventually need; incremental asks only for what is currently due. Value enum: "upfront",
-     * "incremental".
-     */
-    "collection_strategy": "upfront" | "incremental" | (string & {});
-    /**
-     * Flint components to request. Send this list as components in POST
-     * /v1/merchant-account-sessions. [] enum: "account_onboarding", "account_management",
-     * "payouts", "balances", "tax_documents", "notification_banner", "payments". [] (Value):
-     * string. Value enum: "account_onboarding", "account_management", "payouts", "balances",
-     * "tax_documents", "notification_banner", "payments".
-     */
-    "components": Array<"account_onboarding"
-        | "account_management"
-        | "payouts"
-        | "balances"
-        | "tax_documents"
-        | "notification_banner"
-        | "payments"
-        | (string & {})>;
-    /**
-     * Whether onboarding also collects requirements the processor has scheduled for a future date.
-     * include collects them now; omit leaves them until they are due. Value enum: "omit",
-     * "include".
-     */
-    "future_requirements": "omit" | "include" | (string & {});
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
-     * string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
-     */
-    "targeted_requirements"?: Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>;
-};
-export type ReadinessMerchantAccountSessionPreviousAttributes = {
-    /**
-     * How onboarding collects requirements. upfront asks for everything the account will
-     * eventually need; incremental asks only for what is currently due. Value enum: "upfront",
-     * "incremental". anyOf[1] (Value): string. How onboarding collects requirements. upfront asks
-     * for everything the account will eventually need; incremental asks only for what is currently
-     * due. Value enum: "upfront", "incremental". anyOf[2] (Value): null.
-     */
-    "collection_strategy"?: (("upfront" | "incremental" | (string & {})) | (null));
-    /**
-     * Flint components to request. Send this list as components in POST
-     * /v1/merchant-account-sessions. [] enum: "account_onboarding", "account_management",
-     * "payouts", "balances", "tax_documents", "notification_banner", "payments". anyOf[1] (Value):
-     * Array of string. Flint components to request. Send this list as components in POST
-     * /v1/merchant-account-sessions. [] enum: "account_onboarding", "account_management",
-     * "payouts", "balances", "tax_documents", "notification_banner", "payments". anyOf[1][]
-     * (Value): string. Value enum: "account_onboarding", "account_management", "payouts",
-     * "balances", "tax_documents", "notification_banner", "payments". anyOf[2] (Value): null.
-     */
-    "components"?: ((Array<"account_onboarding"
-        | "account_management"
-        | "payouts"
-        | "balances"
-        | "tax_documents"
-        | "notification_banner"
-        | "payments"
-        | (string & {})>)
-        | (null));
-    /**
-     * Whether onboarding also collects requirements the processor has scheduled for a future date.
-     * include collects them now; omit leaves them until they are due. Value enum: "omit",
-     * "include". anyOf[1] (Value): string. Whether onboarding also collects requirements the
-     * processor has scheduled for a future date. include collects them now; omit leaves them until
-     * they are due. Value enum: "omit", "include". anyOf[2] (Value): null.
-     */
-    "future_requirements"?: (("omit" | "include" | (string & {})) | (null));
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
-     * (Value): Array of string. Flint requirement codes. New codes can appear; treat an unknown
-     * code as additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1][]
-     * (Value): string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
-     * (Value): null.
-     */
-    "targeted_requirements"?: ((Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>)
-        | (null));
-};
-/** A verification failure with a suggested correction. */
-export type ReadinessRequirementError = {
-    /**
-     * Flint verification failure code. New codes may be added; use message and resolution for
-     * unknown codes. Value enum: "statement_descriptor_mismatch", "statement_descriptor_rejected",
-     * "tax_id_mismatch", "identity_mismatch", "document_unreadable", "document_expired",
-     * "document_mismatch", "document_rejected", "invalid_value", "terms_reacceptance_required",
-     * "profile_field_rejected", "verification_failed".
-     */
-    "code": "statement_descriptor_mismatch"
-        | "statement_descriptor_rejected"
-        | "tax_id_mismatch"
-        | "identity_mismatch"
-        | "document_unreadable"
-        | "document_expired"
-        | "document_mismatch"
-        | "document_rejected"
-        | "invalid_value"
-        | "terms_reacceptance_required"
-        | "profile_field_rejected"
-        | "verification_failed"
-        | (string & {});
-    /** What could not be verified. */
-    "message": string;
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. Value enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
-     */
-    "requirement": "additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {});
-    /** What the merchant should do to resolve the requirement. */
-    "resolution": string;
-};
-export type ReadinessRequirementErrorPreviousAttributes = {
-    /**
-     * Flint verification failure code. New codes may be added; use message and resolution for
-     * unknown codes. Value enum: "statement_descriptor_mismatch", "statement_descriptor_rejected",
-     * "tax_id_mismatch", "identity_mismatch", "document_unreadable", "document_expired",
-     * "document_mismatch", "document_rejected", "invalid_value", "terms_reacceptance_required",
-     * "profile_field_rejected", "verification_failed". anyOf[1] (Value): string. Flint
-     * verification failure code. New codes may be added; use message and resolution for unknown
-     * codes. Value enum: "statement_descriptor_mismatch", "statement_descriptor_rejected",
-     * "tax_id_mismatch", "identity_mismatch", "document_unreadable", "document_expired",
-     * "document_mismatch", "document_rejected", "invalid_value", "terms_reacceptance_required",
-     * "profile_field_rejected", "verification_failed". anyOf[2] (Value): null.
-     */
-    "code"?: (("statement_descriptor_mismatch"
-        | "statement_descriptor_rejected"
-        | "tax_id_mismatch"
-        | "identity_mismatch"
-        | "document_unreadable"
-        | "document_expired"
-        | "document_mismatch"
-        | "document_rejected"
-        | "invalid_value"
-        | "terms_reacceptance_required"
-        | "profile_field_rejected"
-        | "verification_failed"
-        | (string & {}))
-        | (null));
-    /**
-     * What could not be verified. anyOf[1] (Value): string. What could not be verified. anyOf[2]
-     * (Value): null.
-     */
-    "message"?: ((string) | (null));
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. Value enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
-     * (Value): string. Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. Value enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
-     * (Value): null.
-     */
-    "requirement"?: (("additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {}))
-        | (null));
-    /**
-     * What the merchant should do to resolve the requirement. anyOf[1] (Value): string. What the
-     * merchant should do to resolve the requirement. anyOf[2] (Value): null.
-     */
-    "resolution"?: ((string) | (null));
-};
-/**
- * Account information requirements for a merchant, grouped as currently due, eventually due, past
- * due, and pending verification.
- */
-export type ReadinessRequirements = {
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
-     * string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
-     */
-    "currently_due": Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>;
-    /**
-     * Why the account is disabled. Omitted when it isn't. Value enum:
-     * "account_attention_required", "account_paused", "account_rejected",
-     * "account_requirements_due", "account_under_review", "requirements_past_due",
-     * "requirements_pending_verification".
-     */
-    "disabled_reason"?: "account_attention_required"
-        | "account_paused"
-        | "account_rejected"
-        | "account_requirements_due"
-        | "account_under_review"
-        | "requirements_past_due"
-        | "requirements_pending_verification"
-        | (string & {});
-    /**
-     * Time by which the merchant must submit currently due onboarding requirements, as an RFC 3339
-     * UTC timestamp. Omitted when no submission deadline is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "due_at"?: string;
-    /**
-     * Verification failures and how to resolve them. Empty when no failures are reported. Ordered
-     * by past-due requirements, then currently due, then other requirements; unique by requirement
-     * and code. A failure can name a requirement outside the due lists. [] (Value): {@link
-     * ReadinessRequirementError}. A verification failure with a suggested correction.
-     */
-    "errors": Array<ReadinessRequirementError>;
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
-     * string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
-     */
-    "eventually_due": Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>;
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
-     * string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
-     */
-    "past_due": Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>;
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". [] (Value):
-     * string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor".
-     */
-    "pending_verification": Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>;
-    /**
-     * Who rejected the account. Present only when `disabled_reason` is `account_rejected`. Value
-     * enum: "flint", "payment_processor".
-     */
-    "rejected_by"?: "flint" | "payment_processor" | (string & {});
-    /**
-     * Flint requirement codes the payment processor will start requiring on `upcoming_due_at`.
-     * Submit them before then; after that they move to `currently_due` or `past_due`. Empty when
-     * nothing is scheduled. New codes can appear; treat an unknown code as
-     * additional_account_information. [] (Value): string.
-     */
-    "upcoming_due": Array<string>;
-    /**
-     * Time at which the `upcoming_due` requirements start to apply, as an RFC 3339 UTC timestamp.
-     * Omitted when none are scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "upcoming_due_at"?: string;
-};
-export type ReadinessRequirementsPreviousAttributes = {
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
-     * (Value): Array of string. Flint requirement codes. New codes can appear; treat an unknown
-     * code as additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1][]
-     * (Value): string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
-     * (Value): null.
-     */
-    "currently_due"?: ((Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>)
-        | (null));
-    /**
-     * Why the account is disabled. Omitted when it isn't. Value enum:
-     * "account_attention_required", "account_paused", "account_rejected",
-     * "account_requirements_due", "account_under_review", "requirements_past_due",
-     * "requirements_pending_verification". anyOf[1] (Value): string. Why the account is disabled.
-     * Omitted when it isn't. Value enum: "account_attention_required", "account_paused",
-     * "account_rejected", "account_requirements_due", "account_under_review",
-     * "requirements_past_due", "requirements_pending_verification". anyOf[2] (Value): null.
-     */
-    "disabled_reason"?: (("account_attention_required"
-        | "account_paused"
-        | "account_rejected"
-        | "account_requirements_due"
-        | "account_under_review"
-        | "requirements_past_due"
-        | "requirements_pending_verification"
-        | (string & {}))
-        | (null));
-    /**
-     * Time by which the merchant must submit currently due onboarding requirements, as an RFC 3339
-     * UTC timestamp. Omitted when no submission deadline is set. anyOf[1] (Value): string. Time by
-     * which the merchant must submit currently due onboarding requirements, as an RFC 3339 UTC
-     * timestamp. Omitted when no submission deadline is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "due_at"?: ((string) | (null));
-    /**
-     * Verification failures and how to resolve them. Empty when no failures are reported. Ordered
-     * by past-due requirements, then currently due, then other requirements; unique by requirement
-     * and code. A failure can name a requirement outside the due lists. anyOf[1] (Value): Array of
-     * {@link ReadinessRequirementErrorPreviousAttributes}. Verification failures and how to
-     * resolve them. Empty when no failures are reported. Ordered by past-due requirements, then
-     * currently due, then other requirements; unique by requirement and code. A failure can name a
-     * requirement outside the due lists. anyOf[1][] (Value): {@link
-     * ReadinessRequirementErrorPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "errors"?: ((Array<ReadinessRequirementErrorPreviousAttributes>) | (null));
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
-     * (Value): Array of string. Flint requirement codes. New codes can appear; treat an unknown
-     * code as additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1][]
-     * (Value): string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
-     * (Value): null.
-     */
-    "eventually_due"?: ((Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>)
-        | (null));
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
-     * (Value): Array of string. Flint requirement codes. New codes can appear; treat an unknown
-     * code as additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1][]
-     * (Value): string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
-     * (Value): null.
-     */
-    "past_due"?: ((Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>)
-        | (null));
-    /**
-     * Flint requirement codes. New codes can appear; treat an unknown code as
-     * additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1]
-     * (Value): Array of string. Flint requirement codes. New codes can appear; treat an unknown
-     * code as additional_account_information. [] enum: "additional_account_information",
-     * "business_address", "business_description", "business_directors", "business_executives",
-     * "business_name", "business_owners", "business_phone", "business_support_email",
-     * "business_support_phone", "business_support_url", "business_tax_id",
-     * "business_verification_document", "business_website", "merchant_category_code",
-     * "owner_address", "owner_additional_identity_document", "owner_date_of_birth",
-     * "owner_first_name", "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[1][]
-     * (Value): string. Value enum: "additional_account_information", "business_address",
-     * "business_description", "business_directors", "business_executives", "business_name",
-     * "business_owners", "business_phone", "business_support_email", "business_support_phone",
-     * "business_support_url", "business_tax_id", "business_verification_document",
-     * "business_website", "merchant_category_code", "owner_address",
-     * "owner_additional_identity_document", "owner_date_of_birth", "owner_first_name",
-     * "owner_identity_document", "owner_last_name", "owner_tax_id_last_four",
-     * "payout_destination", "payout_destination_ownership_document", "representative_address",
-     * "representative_additional_identity_document", "representative_date_of_birth",
-     * "representative_email", "representative_first_name", "representative_identity_document",
-     * "representative_last_name", "representative_phone", "representative_tax_id",
-     * "representative_tax_id_last_four", "terms_acceptance", "statement_descriptor". anyOf[2]
-     * (Value): null.
-     */
-    "pending_verification"?: ((Array<"additional_account_information"
-        | "business_address"
-        | "business_description"
-        | "business_directors"
-        | "business_executives"
-        | "business_name"
-        | "business_owners"
-        | "business_phone"
-        | "business_support_email"
-        | "business_support_phone"
-        | "business_support_url"
-        | "business_tax_id"
-        | "business_verification_document"
-        | "business_website"
-        | "merchant_category_code"
-        | "owner_address"
-        | "owner_additional_identity_document"
-        | "owner_date_of_birth"
-        | "owner_first_name"
-        | "owner_identity_document"
-        | "owner_last_name"
-        | "owner_tax_id_last_four"
-        | "payout_destination"
-        | "payout_destination_ownership_document"
-        | "representative_address"
-        | "representative_additional_identity_document"
-        | "representative_date_of_birth"
-        | "representative_email"
-        | "representative_first_name"
-        | "representative_identity_document"
-        | "representative_last_name"
-        | "representative_phone"
-        | "representative_tax_id"
-        | "representative_tax_id_last_four"
-        | "terms_acceptance"
-        | "statement_descriptor"
-        | (string & {})>)
-        | (null));
-    /**
-     * Who rejected the account. Present only when `disabled_reason` is `account_rejected`. Value
-     * enum: "flint", "payment_processor". anyOf[1] (Value): string. Who rejected the account.
-     * Present only when `disabled_reason` is `account_rejected`. Value enum: "flint",
-     * "payment_processor". anyOf[2] (Value): null.
-     */
-    "rejected_by"?: (("flint" | "payment_processor" | (string & {})) | (null));
-    /**
-     * Flint requirement codes the payment processor will start requiring on `upcoming_due_at`.
-     * Submit them before then; after that they move to `currently_due` or `past_due`. Empty when
-     * nothing is scheduled. New codes can appear; treat an unknown code as
-     * additional_account_information. anyOf[1] (Value): Array of string. Flint requirement codes
-     * the payment processor will start requiring on `upcoming_due_at`. Submit them before then;
-     * after that they move to `currently_due` or `past_due`. Empty when nothing is scheduled. New
-     * codes can appear; treat an unknown code as additional_account_information. anyOf[1][]
-     * (Value): string. anyOf[2] (Value): null.
-     */
-    "upcoming_due"?: ((Array<string>) | (null));
-    /**
-     * Time at which the `upcoming_due` requirements start to apply, as an RFC 3339 UTC timestamp.
-     * Omitted when none are scheduled. anyOf[1] (Value): string. Time at which the `upcoming_due`
-     * requirements start to apply, as an RFC 3339 UTC timestamp. Omitted when none are scheduled.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "upcoming_due_at"?: ((string) | (null));
-};
-/** Merchant-provided text on payment receipt emails and PDFs. */
-export type ReceiptSettings = {
-    /**
-     * Merchant-provided plain text on payment receipt emails and PDFs. Null when no text is set.
-     * maxLength: 500.
-     */
-    "footer_text": string | null;
-};
-/**
- * Changes to the merchant-provided text on payment receipt emails and PDFs. Send null for
- * footer_text to remove it. minProperties: 1.
- */
-export type ReceiptSettingsPatch = {
-    /**
-     * Optional merchant-provided plain text shown on payment receipt emails and PDFs, including
-     * manual resends and downloads. Up to 500 Unicode code points. Send null to remove the text.
-     * Omit to keep it. Flint does not verify the statement or assert nonprofit status. minLength:
-     * 1. maxLength: 500.
-     */
-    "footer_text"?: string | null;
-};
-/**
- * Changes to the merchant-provided text on payment receipt emails and PDFs. Send null for
- * footer_text to remove it. minProperties: 1.
- */
-export type ReceiptSettingsPatchInput = ReceiptSettingsPatch;
-/**
- * Adds in-transit stock to the destination location. Optional condition targets split the received
- * quantity by condition.
- */
-export type ReceiveInventoryTransferRequest = {
-    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
-     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
-     * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_received_damaged_quantity (Optional):
-     * integer. Cumulative received quantity classified as damaged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     * [].target_received_quality_control_quantity (Optional): integer. Cumulative received
-     * quantity classified for quality control. Whole-number quantity; fractional quantities are
-     * not supported. Format: int64. minimum: 0. [].target_received_quantity (Required): integer.
-     * Cumulative quantity that should have been received at the destination. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     * [].target_received_quarantined_quantity (Optional): integer. Cumulative received quantity
-     * classified as quarantined. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64. minimum: 0. [].target_received_sellable_quantity (Optional): integer.
-     * Cumulative received quantity classified as sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. minimum: 0.
-     */
-    "lines": Array<({
-        /**
-         * Transfer line this action changes. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id": string;
-        /**
-         * Cumulative received quantity classified as damaged. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_damaged_quantity"?: number;
-        /**
-         * Cumulative received quantity classified for quality control. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_quality_control_quantity"?: number;
-        /**
-         * Cumulative quantity that should have been received at the destination. Whole-number
-         * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_quantity": number;
-        /**
-         * Cumulative received quantity classified as quarantined. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_quarantined_quantity"?: number;
-        /**
-         * Cumulative received quantity classified as sellable. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_sellable_quantity"?: number;
-    })>;
-    /**
-     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
-     * received the command as occurred_at and a null source_system. Where and when an inventory
-     * event happened: the source system, external actor, and time.
-     */
-    "provenance"?: InventoryProvenanceRequest;
-};
-/**
- * Adds in-transit stock to the destination location. Optional condition targets split the received
- * quantity by condition.
- */
-export type ReceiveInventoryTransferRequestInput = {
-    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
-     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
-     * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_received_damaged_quantity (Optional):
-     * integer. Cumulative received quantity classified as damaged. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     * [].target_received_quality_control_quantity (Optional): integer. Cumulative received
-     * quantity classified for quality control. Whole-number quantity; fractional quantities are
-     * not supported. Format: int64. minimum: 0. [].target_received_quantity (Required): integer.
-     * Cumulative quantity that should have been received at the destination. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     * [].target_received_quarantined_quantity (Optional): integer. Cumulative received quantity
-     * classified as quarantined. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64. minimum: 0. [].target_received_sellable_quantity (Optional): integer.
-     * Cumulative received quantity classified as sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. minimum: 0.
-     */
-    "lines": Array<({
-        /**
-         * Transfer line this action changes. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id": string;
-        /**
-         * Cumulative received quantity classified as damaged. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_damaged_quantity"?: number;
-        /**
-         * Cumulative received quantity classified for quality control. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_quality_control_quantity"?: number;
-        /**
-         * Cumulative quantity that should have been received at the destination. Whole-number
-         * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_quantity": number;
-        /**
-         * Cumulative received quantity classified as quarantined. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_quarantined_quantity"?: number;
-        /**
-         * Cumulative received quantity classified as sellable. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_received_sellable_quantity"?: number;
-    })>;
-    /**
-     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
-     * received the command as occurred_at and a null source_system. Where and when an inventory
-     * event happened: the source system, external actor, and time.
-     */
-    "provenance"?: InventoryProvenanceRequestInput;
-};
-/** The request body for: Refresh a customer session. */
-export type RefreshCustomerSessionRequest = {
-    /**
-     * The `refresh_token` returned when the session was created or last refreshed. It works once;
-     * the response carries the next one. minLength: 1.
-     */
-    "refresh_token": string;
-};
-/** The request body for: Refresh a customer session. */
-export type RefreshCustomerSessionRequestInput = RefreshCustomerSessionRequest;
-/** Money returned against a collected payment. */
-export type Refund = {
-    /**
-     * Total refunded across all tenders, including `refunded_tip_money`. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Money returned for each order charge, including subtotal, discount, and tax, combined across
-     * payment refunds. [] (Value): {@link RefundChargeAllocation}. Money returned for one order
-     * charge, including subtotal, discount, and tax.
-     */
-    "charge_allocations"?: Array<RefundChargeAllocation>;
-    /**
-     * Credit notes whose balances the direct refund claimed. Omitted when the refund was issued
-     * through a credit note. [] (Value): string. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
-     */
-    "claimed_credit_note_ids"?: Array<string>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Money paid for Return resolution credits, included in amount_money. It carries no
-     * merchandise, shipping, tax, or tip allocation. Zero for refunds without credits. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "credit_adjustment_money": MoneyValue;
-    /**
-     * The credit note that requested the refund or whose balance the direct refund claimed.
-     * Omitted if a direct refund claimed more than one note. Example:
-     * "cn_01KEZF7C00N1TRRCVDNY8S471H".
-     */
-    "credit_note_id"?: string;
-    /**
-     * Present only when `expand` includes `customer`; `null` when expanded and there is no related
-     * customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary fields,
-     * returned in place of a customer ID when the customer is expanded. anyOf[2] (Value): null.
-     */
-    "customer"?: ((ExpandedCustomerSummary) | (null));
-    /**
-     * ID of the customer on the refunded order or payment. Absent when neither has one. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
+    "exclusivity"?: PromotionExclusivity;
     /**
      * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
      * "warehouse-1842".
      */
     "external_reference_id"?: string;
     /**
-     * Why a refund failed or a payment refund was canceled. Failed and canceled amounts become
-     * refundable again, except a refund with reason payment_returned that failed with
-     * payment_disputed: the buyer won a dispute on the charge, so nothing is left to refund. A
-     * payment_returned refund that failed with refund_abandoned can't be retried through Flint
-     * either: the money is in your balance. Flint hasn't repaid the buyer. Repay them another way
-     * if you haven't already. Fix the cause, then create a new refund with a new idempotency key.
-     * Unknown provider values are returned as refund_failed. Value enum:
-     * "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
-     * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
-     * "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted",
-     * "refund_failed".
+     * Maximum number of redemptions across all codes and automatic applications. Omitted when
+     * there is no redemption limit. Format: int64.
      */
-    "failure_reason"?: "expired_or_canceled_card"
-        | "lost_or_stolen_card"
-        | "insufficient_funds"
-        | "insufficient_available_balance"
-        | "declined"
-        | "merchant_request"
-        | "payment_disputed"
-        | "refund_abandoned"
-        | "payment_refund_failed"
-        | "payment_refund_not_attempted"
-        | "refund_failed"
-        | (string & {});
+    "max_uses"?: number;
     /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
+     * Maximum reserved and redeemed uses per identified customer across every code and automatic
+     * or ID-based application. Checked atomically when payment starts. Failed, canceled, or
+     * expired attempts release their reservation; refunds do not restore uses. Counts only within
+     * the same merchant and environment; live and test mode are separate. Without an identified
+     * customer, returns 409 PROMOTION_DECLINED with reason customer_required. Null when there is
+     * no per-customer limit. Format: int64. minimum: 1.
      */
-    "idempotency_key": string | null;
+    "max_uses_per_customer": number | null;
     /**
-     * Who decided to make this refund: `merchant` for you or your integration, `flint` for a
-     * refund Flint made on its own to return a payment it couldn't accept. Unlike a Return's
-     * `initiated_by`, it doesn't say which credential asked. Read-only. Value enum: "merchant",
-     * "flint".
+     * Identifier of the merchant that owns the promotion. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      */
-    "initiated_by": "merchant" | "flint" | (string & {});
+    "merchant_id"?: string;
     /**
-     * The invoice for a refund issued through a credit note or a direct refund that claimed credit
-     * from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * How the refund applied to each order line item it covered, with quantity, tax, and
-     * adjustments. [] (Value): {@link RefundLineItemAllocation}. How a refund applied to one order
-     * line item: quantity, refunded amount, tax, adjustments, and modifier allocations.
-     */
-    "line_item_allocations"?: Array<RefundLineItemAllocation>;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     * Key-value data you attach to the promotion. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
      */
     "metadata"?: MetadataMap;
+    /** Internal promotion name for dashboards, searching, and reporting. */
+    "name": string;
+    /** Unique identifier for the promotion. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V". */
+    "promotion_id": string;
     /**
-     * Present only when `expand` includes `order`; `null` when expanded and there is no related
-     * order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields, including
-     * status, payment and refund status, and pricing and settlement amounts, returned when the
-     * order is expanded. anyOf[2] (Value): null.
+     * Whether the promotion applies automatically when its rules match or requires a promotion
+     * code. Value enum: "automatic", "code".
      */
-    "order"?: ((ExpandedOrderSummary) | (null));
+    "redemption_type": "automatic" | "code" | (string & {});
     /**
-     * ID of the paid-order edit that created this refund. Present only on refunds issued through
-     * an order edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
+     * Optional start and end times that limit when the promotion can apply. When a promotion is
+     * active, with a start time, an end time, and the time zone it was entered in.
      */
-    "order_edit_id"?: string;
+    "schedule"?: PromotionSchedule;
     /**
-     * ID of the order the refund was issued against. For a refund with `reason`
-     * `payment_returned`, the order the returned payment was for; the order never received this
-     * money. Absent for a refund of a payment that has no order, and for a standalone gift card
-     * refund. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * Lifecycle status. Set active or inactive with PATCH; DELETE sets archived. An active
+     * promotion can still be unavailable: read available. Value enum: "active", "inactive",
+     * "archived".
      */
-    "order_id"?: string;
+    "status": "active" | "inactive" | "archived" | (string & {});
     /**
-     * `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside
-     * Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported".
+     * Why available is false. Present only when available is false. Value enum: "inactive",
+     * "archived", "not_yet_started", "expired", "exhausted", "no_active_codes".
      */
-    "origin": "flint" | "provider_dashboard" | "imported" | (string & {});
+    "unavailable_reason"?: "inactive"
+        | "archived"
+        | "not_yet_started"
+        | "expired"
+        | "exhausted"
+        | "no_active_codes"
+        | (string & {});
     /**
-     * Present only when `expand` includes `payment_intent`; `null` when expanded and there is no
-     * related payment intent. anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-     * intent's summary fields, including amount, status, and capture method, returned when the
-     * payment intent is expanded. anyOf[2] (Value): null.
+     * When the promotion was last updated, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+    "updated_at"?: string;
+    /** Number of times the promotion has been redeemed. Format: int64. */
+    "uses_count": number;
     /**
-     * ID of the payment the refund was issued against, when it targeted one payment.
-     * `payment_refunds` lists every payment it returned money through. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * The part of the refund returned through each payment, with its own status. Absent when the
-     * refund was all gift card credit or store credit. [] (Value): {@link PaymentRefund}. The part
-     * of a refund returned through one payment, with the amount, tip, status, and any failure
-     * reason.
-     */
-    "payment_refunds"?: Array<PaymentRefund>;
-    /**
-     * ID of the payment review whose decline created this refund. Present only on refunds issued
-     * for a declined review. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-     */
-    "payment_review_id"?: string;
-    /**
-     * Why a pending refund is waiting. `null` when the refund has no reported hold or its status
-     * is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
-     */
-    "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
-    /**
-     * Who moved or is moving the money for this refund. Flint processes refunds through a
-     * processor or a gift card; merchant means the merchant returned the money outside Flint and
-     * recorded it here. Existing refunds are processed by Flint. Value enum: "flint", "merchant".
-     */
-    "processed_by": "flint" | "merchant" | (string & {});
-    /**
-     * Why the refund was issued. It never changes how the money moves. The buyer's refund receipt
-     * shows it only for `requested_by_customer`, `duplicate`, `defective_product`,
-     * `wrong_item_shipped`, `never_received`, `not_as_described`, `arrived_too_late`,
-     * `accidental_order`, and `out_of_stock`. Only Flint sets `payment_returned`, and it can't be
-     * sent in requests. `null` when no reason was recorded. Value enum: "duplicate", "fraudulent",
-     * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-     * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-     * "accidental_order", "other", "out_of_stock", "payment_returned", null.
-     */
-    "reason": "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock"
-        | "payment_returned"
-        | null
-        | (string & {})
-        | null;
-    /** Note explaining the refund, up to 1,024 characters. */
-    "reason_message"?: string;
-    /**
-     * Unique identifier for this refund, prefixed `ref_`. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_id": string;
-    /**
-     * Whether the request asked to return the platform fee on the payments this refund refunds
-     * (refund_platform_fee). Each payment refund's refunded_platform_fee_money is what it returns.
-     */
-    "refund_platform_fee": boolean;
-    /**
-     * The merchant's opaque check, wire, or other reference for money returned outside Flint,
-     * preserved exactly. Present only when processed_by is merchant and a reference was supplied.
-     * external_reference_id is the merchant's own refund ID. minLength: 1. maxLength: 255.
-     */
-    "refund_reference"?: string;
-    /**
-     * When the merchant reports that the money was returned outside Flint. Present only when
-     * processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "refunded_at"?: string;
-    /**
-     * Share of `amount_money` that refunds tips. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "refunded_tip_money": MoneyValue;
-    /**
-     * ID of the return this refund paid out. Present only on refunds issued by a return. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id"?: string;
-    /**
-     * ID of the return resolution that issued this refund. Present only on refunds issued by a
-     * return. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-    /**
-     * Summary of payment_refunds and tender_allocations. Only failed is final: succeeded and
-     * partially_succeeded can still change when a bank rejects a refund after accepting it. A
-     * refund Flint made to return a payment it couldn't accept goes from succeeded back to
-     * pending, with pending_reason manual_review, when a bank reverses it. Follow refund.created
-     * when it is accepted, refund.succeeded, refund.partially_succeeded, or refund.failed when its
-     * outcome changes, and refund.updated for other changes. Value enum: "pending", "succeeded",
-     * "partially_succeeded", "failed".
-     */
-    "status": "pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {});
-    /**
-     * When `status` first became `succeeded`. For a refund with `payment_refunds` or
-     * `tender_allocations`, it's when the last of them first succeeded, so it equals the latest
-     * `succeeded_at` among them. For a refund Flint processes, it's when Flint recorded the
-     * outcome; with `processed_by` `merchant`, it equals `refunded_at`. Present only while
-     * `status` is `succeeded`; absent for every other status, including `partially_succeeded` and
-     * a refund that failed after it succeeded. A refund that succeeds again shows its first
-     * success time. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "succeeded_at"?: string;
-    /**
-     * Tax reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
-     * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`. [] (Value):
-     * {@link RefundTaxBreakdownRefund}. The tax refunded for one tax breakdown on an order.
-     */
-    "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefund>;
-    /**
-     * Every tender the refund drew from, payment or gift card, with its amount, tip share, status,
-     * and destination. [] (Value): {@link RefundTenderAllocation}. One tender's share of a refund,
-     * listed in the refund's tender allocations.
-     */
-    "tender_allocations"?: Array<RefundTenderAllocation>;
-    /**
-     * Cash returned after an unissued gift card purchase refund failed. Return it through a new
-     * refund against payment_intent_id and order_line_item_id. It does not issue another card.
-     * Source remaining and pending amounts describe the entire original settlement allocation;
-     * repeated entries for that source are not additive. [] (Value): {@link
-     * RefundUnissuedGiftCardRecovery}. Details of a gift card purchase refunded before the card
-     * was issued, including the amounts recovered.
-     */
-    "unissued_gift_card_recoveries"?: Array<RefundUnissuedGiftCardRecovery>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
+     * Persisted owned-state version. Clock-based availability and expanded resources do not
+     * advance this counter. Format: uint64. minimum: 1.
      */
     "version": number;
 };
-/**
- * Who made a manual tax adjustment on a refund line item and where it came from, for audit
- * purposes.
- */
-export type RefundAdjustmentAudit = {
+/** The `amount_off` variant of `PromotionApplicationMethod`. */
+export type PromotionAmountOffMethod = {
     /**
-     * ID you use for whoever made the adjustment, up to 255 characters. minLength: 1. Example:
-     * "usr_01KEZF7C00YC8757ZYP9727JM0".
+     * How the effect is applied across the matched items or charges. each applies the effect to
+     * every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items
+     * discounts 30 USD, each capped at the item price), and a percent_off is taken from each item.
+     * across applies the effect once to the matched set as a whole: a fixed amount_off is the
+     * whole amount one time (10 USD off the group total, not prorated per item), and a percent_off
+     * is taken from the combined subtotal. For percent_off the two produce the same total and
+     * differ only in how the discount is attributed to individual line items; for amount_off they
+     * differ by the number of matched items, so set it deliberately. Defaults to each for
+     * line_item and service_charge promotions and across for order promotions.
+     * max_discounted_quantity requires each. Value enum: "each", "across".
      */
-    "actor_id": string;
+    "allocation"?: "each" | "across" | (string & {});
     /**
-     * What kind of actor made the adjustment. Example: "user". Value enum: "user", "system",
-     * "admin".
+     * Positive fixed discount in the primary currency. allocation determines whether it applies to
+     * each matched item or once across the matched set. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
      */
-    "actor_type": "user" | "system" | "admin" | (string & {});
+    "amount_off_money": MoneyValue;
     /**
-     * Where the adjustment came from, such as the name of your support tool. 1 to 255 characters.
-     * minLength: 1.
+     * What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used
+     * by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Value enum:
+     * "subtotal_pre_tax", "subtotal_post_tax".
      */
-    "source": string;
+    "calculation_basis"?: "subtotal_pre_tax" | "subtotal_post_tax" | (string & {});
+    /**
+     * Alternative positive fixed discounts, keyed by currency code. Each Money currency must match
+     * its key. * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
+     */
+    "currency_options"?: Record<string, MoneyValue>;
+    /**
+     * Which line items receive the discount. Required for service_charge promotions, and for
+     * line_item promotions whose eligibility_rules include any non-line-item condition (for
+     * example order.subtotal or a customer condition). It is optional only when eligibility_rules
+     * consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the
+     * matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST`
+     * with `param` naming this field. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups.
+     */
+    "discounted_item_rules"?: PromotionRuleGroup;
+    /**
+     * Optional recurrence for subscription payments: once applies to the first charged payment,
+     * repeating applies for period_count charged payments, and forever applies to every payment.
+     * One-time orders apply the promotion once. How often a promotion's discount repeats on a
+     * subscription: once, for a number of charged payments, or forever.
+     */
+    "recurrence"?: PromotionRecurrence;
+    /** Selects the amount_off discount effect and its allowed fields. Value enum: "amount_off". */
+    "type": "amount_off" | (string & {});
 };
-/**
- * Who made a manual tax adjustment on a refund line item and where it came from, for audit
- * purposes.
- */
-export type RefundAdjustmentAuditInput = {
+export type PromotionAmountOffMethodPreviousAttributes = {
     /**
-     * ID you use for whoever made the adjustment, up to 255 characters. minLength: 1. Example:
-     * "usr_01KEZF7C00YC8757ZYP9727JM0".
+     * How the effect is applied across the matched items or charges. each applies the effect to
+     * every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items
+     * discounts 30 USD, each capped at the item price), and a percent_off is taken from each item.
+     * across applies the effect once to the matched set as a whole: a fixed amount_off is the
+     * whole amount one time (10 USD off the group total, not prorated per item), and a percent_off
+     * is taken from the combined subtotal. For percent_off the two produce the same total and
+     * differ only in how the discount is attributed to individual line items; for amount_off they
+     * differ by the number of matched items, so set it deliberately. Defaults to each for
+     * line_item and service_charge promotions and across for order promotions.
+     * max_discounted_quantity requires each. Value enum: "each", "across". anyOf[1] (Value):
+     * string. How the effect is applied across the matched items or charges. each applies the
+     * effect to every matched item independently: a fixed amount_off is charged per item (10 USD
+     * off 3 items discounts 30 USD, each capped at the item price), and a percent_off is taken
+     * from each item. across applies the effect once to the matched set as a whole: a fixed
+     * amount_off is the whole amount one time (10 USD off the group total, not prorated per item),
+     * and a percent_off is taken from the combined subtotal. For percent_off the two produce the
+     * same total and differ only in how the discount is attributed to individual line items; for
+     * amount_off they differ by the number of matched items, so set it deliberately. Defaults to
+     * each for line_item and service_charge promotions and across for order promotions.
+     * max_discounted_quantity requires each. Value enum: "each", "across". anyOf[2] (Value): null.
      */
-    "actor_id": string;
+    "allocation"?: (("each" | "across" | (string & {})) | (null));
     /**
-     * What kind of actor made the adjustment. Example: "user". Value enum: "user", "system",
-     * "admin".
+     * Positive fixed discount in the primary currency. allocation determines whether it applies to
+     * each matched item or once across the matched set. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      */
-    "actor_type": "user" | "system" | "admin";
+    "amount_off_money"?: ((MoneyValuePreviousAttributes) | (null));
     /**
-     * Where the adjustment came from, such as the name of your support tool. 1 to 255 characters.
-     * minLength: 1.
+     * What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used
+     * by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Value enum:
+     * "subtotal_pre_tax", "subtotal_post_tax". anyOf[1] (Value): string. What a merchandise
+     * discount is calculated from. Omitted means `subtotal_pre_tax`. Not used by service_charge
+     * promotions; sending it there returns `400 INVALID_REQUEST`. Value enum: "subtotal_pre_tax",
+     * "subtotal_post_tax". anyOf[2] (Value): null.
      */
-    "source": string;
+    "calculation_basis"?: (("subtotal_pre_tax" | "subtotal_post_tax" | (string & {})) | (null));
+    /**
+     * Alternative positive fixed discounts, keyed by currency code. Each Money currency must match
+     * its key. anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
+    /**
+     * Which line items receive the discount. Required for service_charge promotions, and for
+     * line_item promotions whose eligibility_rules include any non-line-item condition (for
+     * example order.subtotal or a customer condition). It is optional only when eligibility_rules
+     * consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the
+     * matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST`
+     * with `param` naming this field. anyOf[1] (Value): {@link
+     * PromotionRuleGroupPreviousAttributes}. A rule group is an object with exactly one nonempty
+     * all (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key
+     * are invalid. Omit the field for no rules, or send null where the field is clearable.
+     * Responses list rules before nested groups. Under any, a nested group containing only one
+     * rule reads back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups. anyOf[2] (Value): null.
+     */
+    "discounted_item_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
+    /**
+     * Optional recurrence for subscription payments: once applies to the first charged payment,
+     * repeating applies for period_count charged payments, and forever applies to every payment.
+     * One-time orders apply the promotion once. anyOf[1] (Value): {@link
+     * PromotionRecurrencePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "recurrence"?: ((PromotionRecurrencePreviousAttributes) | (null));
+    /**
+     * Selects the amount_off discount effect and its allowed fields. Value enum: "amount_off".
+     * anyOf[1] (Value): string. Selects the amount_off discount effect and its allowed fields.
+     * Value enum: "amount_off". anyOf[2] (Value): null.
+     */
+    "type"?: (("amount_off" | (string & {})) | (null));
 };
-/**
- * The reason recorded for a refund line item adjustment, as a `code` with an optional description.
- */
-export type RefundAdjustmentReason = {
+/** The `amount_off` variant of `PromotionApplicationMethodInput`. */
+export type PromotionAmountOffMethodRequest = {
     /**
-     * Why the adjustment was made. Value enum: "customer_agreement", "jurisdiction_specific_rule",
-     * "merchant_policy", "customer_request", "restocking_policy", "manual_tax_correction",
-     * "other".
+     * How the effect is applied across the matched items or charges. each applies the effect to
+     * every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items
+     * discounts 30 USD, each capped at the item price), and a percent_off is taken from each item.
+     * across applies the effect once to the matched set as a whole: a fixed amount_off is the
+     * whole amount one time (10 USD off the group total, not prorated per item), and a percent_off
+     * is taken from the combined subtotal. For percent_off the two produce the same total and
+     * differ only in how the discount is attributed to individual line items; for amount_off they
+     * differ by the number of matched items, so set it deliberately. Defaults to each for
+     * line_item and service_charge promotions and across for order promotions.
+     * max_discounted_quantity requires each. Value enum: "each", "across".
      */
-    "code": "customer_agreement"
-        | "jurisdiction_specific_rule"
-        | "merchant_policy"
-        | "customer_request"
-        | "restocking_policy"
-        | "manual_tax_correction"
-        | "other"
-        | (string & {});
-    /** Note explaining the reason, up to 1,024 characters. Required when `code` is `other`. */
-    "description"?: string;
+    "allocation"?: "each" | "across" | (string & {});
+    /**
+     * Positive fixed discount in the primary currency. allocation determines whether it applies to
+     * each matched item or once across the matched set. amount (Required): integer string.
+     * Positive amount in the currency's minor unit, such as cents for USD. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. currency
+     * (Required): string. Three-letter uppercase ISO 4217 currency code for this amount, such as
+     * USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "amount_off_money": {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used
+     * by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Value enum:
+     * "subtotal_pre_tax", "subtotal_post_tax".
+     */
+    "calculation_basis"?: "subtotal_pre_tax" | "subtotal_post_tax" | (string & {});
+    /**
+     * Alternative positive fixed discounts, keyed by currency code. Each Money currency must match
+     * its key. * (Value): object. *.amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. *.currency (Required): string.
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency_options"?: Record<string, {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    }>;
+    /**
+     * Which line items receive the discount. Required for service_charge promotions, and for
+     * line_item promotions whose eligibility_rules include any non-line-item condition (for
+     * example order.subtotal or a customer condition). It is optional only when eligibility_rules
+     * consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the
+     * matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST`
+     * with `param` naming this field. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups.
+     */
+    "discounted_item_rules"?: PromotionRuleGroupRequest;
+    /**
+     * Optional recurrence for subscription payments: once applies to the first charged payment,
+     * repeating applies for period_count charged payments, and forever applies to every payment.
+     * One-time orders apply the promotion once. How often a promotion's discount repeats on a
+     * subscription: once, for a number of charged payments, or forever.
+     */
+    "recurrence"?: PromotionRecurrence;
+    /** Selects the amount_off discount effect and its allowed fields. Value enum: "amount_off". */
+    "type": "amount_off" | (string & {});
 };
-export type RefundAdjustmentReasonPreviousAttributes = {
+/** The `amount_off` variant of `PromotionApplicationMethodInput`. */
+export type PromotionAmountOffMethodRequestInput = {
     /**
-     * Why the adjustment was made. Value enum: "customer_agreement", "jurisdiction_specific_rule",
-     * "merchant_policy", "customer_request", "restocking_policy", "manual_tax_correction",
-     * "other". anyOf[1] (Value): string. Why the adjustment was made. Value enum:
-     * "customer_agreement", "jurisdiction_specific_rule", "merchant_policy", "customer_request",
-     * "restocking_policy", "manual_tax_correction", "other". anyOf[2] (Value): null.
+     * How the effect is applied across the matched items or charges. each applies the effect to
+     * every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items
+     * discounts 30 USD, each capped at the item price), and a percent_off is taken from each item.
+     * across applies the effect once to the matched set as a whole: a fixed amount_off is the
+     * whole amount one time (10 USD off the group total, not prorated per item), and a percent_off
+     * is taken from the combined subtotal. For percent_off the two produce the same total and
+     * differ only in how the discount is attributed to individual line items; for amount_off they
+     * differ by the number of matched items, so set it deliberately. Defaults to each for
+     * line_item and service_charge promotions and across for order promotions.
+     * max_discounted_quantity requires each. Value enum: "each", "across".
      */
-    "code"?: (("customer_agreement"
-        | "jurisdiction_specific_rule"
-        | "merchant_policy"
-        | "customer_request"
-        | "restocking_policy"
-        | "manual_tax_correction"
-        | "other"
-        | (string & {}))
-        | (null));
+    "allocation"?: "each" | "across";
     /**
-     * Note explaining the reason, up to 1,024 characters. Required when `code` is `other`.
-     * anyOf[1] (Value): string. Note explaining the reason, up to 1,024 characters. Required when
-     * `code` is `other`. anyOf[2] (Value): null.
+     * Positive fixed discount in the primary currency. allocation determines whether it applies to
+     * each matched item or once across the matched set. amount (Required): integer string.
+     * Positive amount in the currency's minor unit, such as cents for USD. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. currency
+     * (Required): string. Three-letter uppercase ISO 4217 currency code for this amount, such as
+     * USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
      */
-    "description"?: ((string) | (null));
-};
-/** The reason to record for a refund adjustment, as a `code` with an optional description. */
-export type RefundAdjustmentReasonRequestInput = {
+    "amount_off_money": {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
     /**
-     * Why the adjustment was made. Value enum: "customer_agreement", "jurisdiction_specific_rule",
-     * "merchant_policy", "customer_request", "restocking_policy", "manual_tax_correction",
-     * "other".
+     * What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used
+     * by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Value enum:
+     * "subtotal_pre_tax", "subtotal_post_tax".
      */
-    "code": "customer_agreement"
-        | "jurisdiction_specific_rule"
-        | "merchant_policy"
-        | "customer_request"
-        | "restocking_policy"
-        | "manual_tax_correction"
-        | "other";
+    "calculation_basis"?: "subtotal_pre_tax" | "subtotal_post_tax";
     /**
-     * Note explaining the reason, up to 1,024 characters. Required when `code` is `other`.
-     * minLength: 1.
+     * Alternative positive fixed discounts, keyed by currency code. Each Money currency must match
+     * its key. * (Value): object. *.amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. *.currency (Required): string.
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
      */
-    "description"?: string;
-};
-/** An order charge to refund when creating a refund, with an optional amount to refund. */
-export type RefundCharge = {
+    "currency_options"?: Record<string, {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    }>;
     /**
-     * Amount to refund from this charge. Omit it to refund the charge's full remaining amount.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * Which line items receive the discount. Required for service_charge promotions, and for
+     * line_item promotions whose eligibility_rules include any non-line-item condition (for
+     * example order.subtotal or a customer condition). It is optional only when eligibility_rules
+     * consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the
+     * matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST`
+     * with `param` naming this field. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups.
      */
-    "amount_money"?: MoneyValue;
+    "discounted_item_rules"?: PromotionRuleGroupRequestInput;
     /**
-     * ID of the order charge to refund. minLength: 1. Example: "och_01KEZF7C00XX8AKACP0GHKFWWT".
+     * Optional recurrence for subscription payments: once applies to the first charged payment,
+     * repeating applies for period_count charged payments, and forever applies to every payment.
+     * One-time orders apply the promotion once. How often a promotion's discount repeats on a
+     * subscription: once, for a number of charged payments, or forever.
      */
-    "order_charge_id": string;
+    "recurrence"?: PromotionRecurrenceRequestInput;
+    /** Selects the amount_off discount effect and its allowed fields. Value enum: "amount_off". */
+    "type": "amount_off";
 };

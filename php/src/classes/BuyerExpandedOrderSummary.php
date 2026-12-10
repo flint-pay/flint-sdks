@@ -15,6 +15,7 @@ namespace Flint;
  * @property-read string|null $paid_at
  * @property-read ?list<string> $payment_intent_ids
  * @property-read string $payment_status
+ * @property-read string|null $placed_on_account_at
  * @property-read PricingAmounts $pricing_amounts
  * @property-read string $refund_status
  * @property-read OrderSettlementAmounts $settlement_amounts
@@ -22,7 +23,7 @@ namespace Flint;
  * @property-read ?string $updated_at
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerExpandedOrderSummary extends Model {
-    /** @param array{'closed_at'?: string, 'closed_reason'?: string, 'created_at'?: string, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'fulfillment_status'?: string, 'governing_delivery_selection_id': string|null, 'is_on_payment_terms'?: bool, 'order_id': string, 'order_number'?: string, 'paid_at': string|null, 'payment_intent_ids'?: list<string>, 'payment_status': string, 'pricing_amounts': mixed, 'refund_status': string, 'settlement_amounts': mixed, 'status': string, 'updated_at'?: string, ...}|object $values */
+    /** @param array{'closed_at'?: string, 'closed_reason'?: string, 'created_at'?: string, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'fulfillment_status'?: string, 'governing_delivery_selection_id': string|null, 'is_on_payment_terms'?: bool, 'order_id': string, 'order_number'?: string, 'paid_at': string|null, 'payment_intent_ids'?: list<string>, 'payment_status': string, 'placed_on_account_at': string|null, 'pricing_amounts': mixed, 'refund_status': string, 'settlement_amounts': mixed, 'status': string, 'updated_at'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerExpandedOrderSummary')); }
     /** When the order last closed. Present exactly when status is closed. Format: date-time.
      * @return ?string
@@ -59,7 +60,7 @@ final class BuyerExpandedOrderSummary extends Model {
      */
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
-    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off.
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off.
      * @return ?bool
      */
     public function getIsOnPaymentTerms(): ?bool { return $this->get('is_on_payment_terms'); }
@@ -89,6 +90,11 @@ final class BuyerExpandedOrderSummary extends Model {
      */
     public function getPaymentStatus(): string { return $this->get('payment_status'); }
     public function hasPaymentStatus(): bool { return $this->has('payment_status'); }
+    /** When the buyer placed this order on account at checkout. Null when it was not placed on account. Format: date-time.
+     * @return string|null
+     */
+    public function getPlacedOnAccountAt(): string|null { return $this->get('placed_on_account_at'); }
+    public function hasPlacedOnAccountAt(): bool { return $this->has('placed_on_account_at'); }
     /** Order totals before accounting for collected payments and refunds. The money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and total.
      * @return PricingAmounts
      */

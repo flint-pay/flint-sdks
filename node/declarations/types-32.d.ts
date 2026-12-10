@@ -1,37 +1,4861 @@
+import type { MoneyValuePreviousAttributes, MoneyValue, MerchantWebhookEnvelope } from './types-48.js';
+import type {
+    GiftCardPurchaseRecipient,
+    GiftCardProductConfiguration,
+    GiftCardProductConfigurationPreviousAttributes,
+    GiftCardPurchaseRecipientPreviousAttributes,
+    GiftCardFundingSourcePreviousAttributes
+} from './types-31.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { ResponseMeta } from './types-68.js';
+import type { GiftCard, GiftCardFundingSource } from './types-30.js';
 import type { InputValue } from '../runtime.js';
+import type { CreateGiftCardRedemptionRequestInput, CreateGiftCardRequestInput } from './types-11.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { ResourceReference } from './types-67.js';
 import type { AdjustGiftCardBalanceRequestInput } from './types-0.js';
 import type { CashOutGiftCardRequestInput } from './types-5.js';
 import type { CloseGiftCardRequestInput } from './types-8.js';
-import type { CreateGiftCardRequestInput, CreateImportEntriesRequestInput, CreateImportRequestInput } from './types-10.js';
-import type { FreezeGiftCardRequestInput } from './types-28.js';
-import type { DisputesAcceptParams, ErrorDetail } from './types-27.js';
-import type { LookupGiftCardRequestInput } from './types-42.js';
-import type { RotateGiftCardCodeRequestInput } from './types-70.js';
-import type { UnfreezeGiftCardRequestInput, TextModifierConfigRequest, TextModifierConfigRequestInput } from './types-78.js';
-import type { UpdateGiftCardRequestInput } from './types-79.js';
-import type { ResponseMeta } from './types-65.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type {
-    MerchantWebhookEnvelope,
-    MetadataMap,
-    MetadataRequestInput,
-    ModifierRequest,
-    ModifierRequestInput
-} from './types-45.js';
-import type { ResourceReference } from './types-64.js';
-import type { GiftCardFundingSource, GiftCardFundingSourceRequestInput, GiftCardNotificationRecipient } from './types-30.js';
-import type {
-    GiftCardNotificationRecipientInput,
-    GiftCardProductConfiguration,
-    GiftCardProductConfigurationRequestInput
-} from './types-31.js';
-import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-13.js';
-import type { Dimensions, DimensionsRequestInput } from './types-26.js';
-import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-33.js';
-import type { LicenseKeyConfigurationRequest, LicenseKeyConfigurationRequestInput } from './types-40.js';
-import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-59.js';
-import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-62.js';
-import type { Weight, WeightRequestInput } from './types-83.js';
+import type { FreezeGiftCardRequestInput } from './types-29.js';
+import type { LookupGiftCardRequestInput } from './types-43.js';
+import type { RotateGiftCardCodeRequestInput } from './types-72.js';
+import type { UnfreezeGiftCardRequestInput } from './types-81.js';
+import type { UpdateGiftCardRequestInput } from './types-82.js';
+export type GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes = {
+    /**
+     * ID of the gift card that received the value. anyOf[1] (Value): string. ID of the gift card
+     * that received the value. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+     */
+    "gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the load that holds the value. anyOf[1] (Value): string. ID of the load that holds the
+     * value. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC". anyOf[2] (Value): null.
+     */
+    "gift_card_load_id"?: ((string) | (null));
+    /**
+     * The value restored to the card. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "value_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+export type GiftCardPurchaseRefundRecoveryPreviousAttributes = {
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Where the restored value went. Value enum: "original", "replacement". anyOf[1] (Value):
+     * string. Where the restored value went. Value enum: "original", "replacement". anyOf[2]
+     * (Value): null.
+     */
+    "destination"?: (("original" | "replacement" | (string & {})) | (null));
+    /**
+     * The cards and loads that received the restored value. anyOf[1] (Value): Array of {@link
+     * GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes}. The cards and loads that
+     * received the restored value. anyOf[1][] (Value): {@link
+     * GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "destinations"?: ((Array<GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes>) | (null));
+};
+/** A gift card load and amount reserved or reversed for a gift card purchase refund. */
+export type GiftCardPurchaseRefundValueAllocation = {
+    /**
+     * The value allocated to the card. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** ID of the gift card that received the value. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
+    "gift_card_id": string;
+    /** ID of the load that holds the value. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC". */
+    "gift_card_load_id": string;
+};
+export type GiftCardPurchaseRefundValueAllocationPreviousAttributes = {
+    /**
+     * The value allocated to the card. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the gift card that received the value. anyOf[1] (Value): string. ID of the gift card
+     * that received the value. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+     */
+    "gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the load that holds the value. anyOf[1] (Value): string. ID of the load that holds the
+     * value. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC". anyOf[2] (Value): null.
+     */
+    "gift_card_load_id"?: ((string) | (null));
+};
+/**
+ * Gift card value held back by a purchase refund, with the refund, the root gift card and load,
+ * and the amount held.
+ */
+export type GiftCardPurchaseRefundValueHold = {
+    /**
+     * ID of the pending purchase refund entry that holds the value. Example:
+     * "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA".
+     */
+    "purchase_refund_allocation_id": string;
+    /** ID of the pending refund that holds the value. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". */
+    "refund_id": string;
+    /**
+     * ID of the original card whose purchase is being refunded. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "root_gift_card_id": string;
+    /**
+     * ID of the original funding load that is being refunded. Example:
+     * "gcl_01KEZF7C00YJED2857SE0J6KWC".
+     */
+    "root_gift_card_load_id": string;
+    /**
+     * The unspent value held. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "value_money": MoneyValue;
+};
+export type GiftCardPurchaseRefundValueHoldPreviousAttributes = {
+    /**
+     * ID of the pending purchase refund entry that holds the value. anyOf[1] (Value): string. ID
+     * of the pending purchase refund entry that holds the value. Example:
+     * "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA". anyOf[2] (Value): null.
+     */
+    "purchase_refund_allocation_id"?: ((string) | (null));
+    /**
+     * ID of the pending refund that holds the value. anyOf[1] (Value): string. ID of the pending
+     * refund that holds the value. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value):
+     * null.
+     */
+    "refund_id"?: ((string) | (null));
+    /**
+     * ID of the original card whose purchase is being refunded. anyOf[1] (Value): string. ID of
+     * the original card whose purchase is being refunded. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+     */
+    "root_gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the original funding load that is being refunded. anyOf[1] (Value): string. ID of the
+     * original funding load that is being refunded. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC".
+     * anyOf[2] (Value): null.
+     */
+    "root_gift_card_load_id"?: ((string) | (null));
+    /**
+     * The unspent value held. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "value_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/**
+ * Gift card details for an order line item: the `face_value_money` and the `recipient` who
+ * receives the card.
+ */
+export type GiftCardPurchaseRequest = {
+    /**
+     * Buyer-selected face value within the gift card offer's limits. Currency must be USD. Amount
+     * must be between 1 and 200000 minor units, inclusive. The amount and every computed order
+     * amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
+     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
+     * responsible input field. Lower payment option limits can apply. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code.
+     */
+    "face_value_money"?: MoneyValue;
+    /**
+     * Who receives the gift card. `null` when no recipient was set. The recipient of a purchased
+     * gift card: `email`, optional `name` and `message`, and an optional `send_at` time.
+     */
+    "recipient"?: GiftCardPurchaseRecipient;
+};
+/**
+ * Links a gift card load to the original card and load it restores value to after a purchase
+ * refund, for one unit of an order line item.
+ */
+export type GiftCardPurchaseRestoration = {
+    /**
+     * ID of the original purchase order whose line item sold the gift card. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * ID of the order line item that sold the gift card. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+    /**
+     * ID of the gift card the purchase first issued, whose value a purchase refund or reversal
+     * removed. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "original_gift_card_id": string;
+    /**
+     * ID of the load on the original card that the refund or reversal removed value from. Example:
+     * "gcl_01KEZF7C00YJED2857SE0J6KWC".
+     */
+    "original_gift_card_load_id": string;
+    /**
+     * ID of the purchase refund entry on the original load whose removed value this load restores.
+     * Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA".
+     */
+    "purchase_refund_allocation_id": string;
+    /**
+     * Which unit of the line item's quantity the card was issued for, starting at 1. Format:
+     * int64.
+     */
+    "unit_ordinal": number;
+};
+export type GiftCardPurchaseRestorationPreviousAttributes = {
+    /**
+     * ID of the original purchase order whose line item sold the gift card. anyOf[1] (Value):
+     * string. ID of the original purchase order whose line item sold the gift card. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the order line item that sold the gift card. anyOf[1] (Value): string. ID of the order
+     * line item that sold the gift card. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2]
+     * (Value): null.
+     */
+    "order_line_item_id"?: ((string) | (null));
+    /**
+     * ID of the gift card the purchase first issued, whose value a purchase refund or reversal
+     * removed. anyOf[1] (Value): string. ID of the gift card the purchase first issued, whose
+     * value a purchase refund or reversal removed. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * anyOf[2] (Value): null.
+     */
+    "original_gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the load on the original card that the refund or reversal removed value from. anyOf[1]
+     * (Value): string. ID of the load on the original card that the refund or reversal removed
+     * value from. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC". anyOf[2] (Value): null.
+     */
+    "original_gift_card_load_id"?: ((string) | (null));
+    /**
+     * ID of the purchase refund entry on the original load whose removed value this load restores.
+     * anyOf[1] (Value): string. ID of the purchase refund entry on the original load whose removed
+     * value this load restores. Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA". anyOf[2] (Value):
+     * null.
+     */
+    "purchase_refund_allocation_id"?: ((string) | (null));
+    /**
+     * Which unit of the line item's quantity the card was issued for, starting at 1. anyOf[1]
+     * (Value): integer. Which unit of the line item's quantity the card was issued for, starting
+     * at 1. Format: int64. anyOf[2] (Value): null.
+     */
+    "unit_ordinal"?: ((number) | (null));
+};
+/**
+ * The gift card purchase details saved on an order line item: configuration, face value, price
+ * paid, and recipient.
+ */
+export type GiftCardPurchaseSnapshot = {
+    /**
+     * The gift card offer's terms as they were when the line was added: price mode, face value,
+     * and any custom amount bounds. Gift card settings on a product variant: its
+     * `face_value_money`, price mode (face value or discounted), and bounds for custom amounts.
+     */
+    "configuration": GiftCardProductConfiguration;
+    /**
+     * Price paid per unit for this gift card purchase. Currency must be USD. Amount must be
+     * between 1 and 200000 minor units, inclusive. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "consideration_money": MoneyValue;
+    /**
+     * Gift card value issued per unit for this purchase. Currency must be USD. Amount must be
+     * between 1 and 200000 minor units, inclusive. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "face_value_money": MoneyValue;
+    /**
+     * Who receives the gift card. `null` when no recipient was set. The recipient of a purchased
+     * gift card: `email`, optional `name` and `message`, and an optional `send_at` time.
+     */
+    "recipient"?: GiftCardPurchaseRecipient;
+    /**
+     * Reference price per unit from the frozen gift card offer. Currency must be USD. Amount must
+     * be between 1 and 200000 minor units, inclusive. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "reference_price_money": MoneyValue;
+};
+export type GiftCardPurchaseSnapshotPreviousAttributes = {
+    /**
+     * The gift card offer's terms as they were when the line was added: price mode, face value,
+     * and any custom amount bounds. anyOf[1] (Value): {@link
+     * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+    /**
+     * Price paid per unit for this gift card purchase. Currency must be USD. Amount must be
+     * between 1 and 200000 minor units, inclusive. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "consideration_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Gift card value issued per unit for this purchase. Currency must be USD. Amount must be
+     * between 1 and 200000 minor units, inclusive. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "face_value_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Who receives the gift card. `null` when no recipient was set. anyOf[1] (Value): {@link
+     * GiftCardPurchaseRecipientPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "recipient"?: ((GiftCardPurchaseRecipientPreviousAttributes) | (null));
+    /**
+     * Reference price per unit from the frozen gift card offer. Currency must be USD. Amount must
+     * be between 1 and 200000 minor units, inclusive. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "reference_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/**
+ * Independent redemption resource. Operational reservations are separate from immutable posted
+ * transactions. Refund captured value with `POST /v1/refunds`, using a `tender_allocations` entry
+ * with `tender_type` `gift_card_redemption` and this redemption's ID. Refunds keep the redemption
+ * `succeeded` and increase `refunded_money`.
+ */
+export type GiftCardRedemption = {
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic", "manual".
+     */
+    "capture_mode": "automatic" | "manual" | (string & {});
+    /**
+     * The value captured from the card so far. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
+     */
+    "captured_money": MoneyValue;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * When an uncaptured manual reservation expires. `null` when `capture_mode` is `automatic`,
+     * which posts immediately. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string | null;
+    /** ID of the gift card the value is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
+    "gift_card_id": string;
+    /**
+     * Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT".
+     */
+    "gift_card_redemption_id": string;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown.
+     */
+    "idempotency_key": string | null;
+    /**
+     * ID of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string | null;
+    /**
+     * The order payment attempt the redemption belongs to. Set for source_type flint_order. `null`
+     * when `source_type` is `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+     */
+    "order_payment_attempt_id": string | null;
+    /**
+     * Total refunded against this redemption across all refunds. Each refund lists its share in
+     * `tender_allocations`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "refunded_money": MoneyValue;
+    /**
+     * Captured value available to refund to this redemption. Order redemption reads account for
+     * refunds and value reserved by exchanges or order edits. Zero while the redemption is
+     * reserved, canceled, or expired. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "remaining_refundable_money": MoneyValue;
+    /**
+     * The amount requested when the redemption was created. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "requested_money": MoneyValue;
+    /**
+     * The value held on the card for this redemption while it is reserved. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "reserved_money": MoneyValue;
+    /**
+     * Your reference for the sale the redemption pays for. Set for source_type external. `null`
+     * when `source_type` is `flint_order`. maxLength: 255.
+     */
+    "sale_reference": string | null;
+    /**
+     * What the redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+     * "external", "flint_order".
+     */
+    "source_type": "external" | "flint_order" | (string & {});
+    /**
+     * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded", "canceled",
+     * "expired".
+     */
+    "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+    /**
+     * Lifecycle actions accepted for the stored redemption, independent of the caller's
+     * credentials. capture is available only before expires_at; cancel remains available until the
+     * reservation is resolved. Reservations for Flint orders are resolved through their payment
+     * attempt and list no actions. [] enum: "capture", "cancel". [] (Value): string. Value enum:
+     * "capture", "cancel".
+     */
+    "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: int64.
+     */
+    "version": number;
+};
+export type GiftCardRedemptionCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "capture_mode": "automatic" | "manual" | (string & {});
+            "captured_money": MoneyValue;
+            "created_at": string;
+            "expires_at": string | null;
+            "gift_card_id": string;
+            "gift_card_redemption_id": string;
+            "idempotency_key": string | null;
+            "order_id": string | null;
+            "order_payment_attempt_id": string | null;
+            "refunded_money": MoneyValue;
+            "remaining_refundable_money": MoneyValue;
+            "requested_money": MoneyValue;
+            "reserved_money": MoneyValue;
+            "sale_reference": string | null;
+            "source_type": "external" | "flint_order" | (string & {});
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "gift_card_redemption.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "capture_mode": "automatic" | "manual" | (string & {});
+            "captured_money": MoneyValue;
+            "created_at": string;
+            "expires_at": string | null;
+            "gift_card_id": string;
+            "gift_card_redemption_id": string;
+            "idempotency_key": string | null;
+            "order_id": string | null;
+            "order_payment_attempt_id": string | null;
+            "refunded_money": MoneyValue;
+            "remaining_refundable_money": MoneyValue;
+            "requested_money": MoneyValue;
+            "reserved_money": MoneyValue;
+            "sale_reference": string | null;
+            "source_type": "external" | "flint_order" | (string & {});
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "gift_card_redemption.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "gift_card_redemption.created";
+});
+/**
+ * The `gift_card_redemption.created` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type GiftCardRedemptionCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.capture_mode (Required): string. Whether the redemption spends the
+     * value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * object.captured_money (Required): {@link MoneyValue}. The value captured from the card so
+     * far. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.expires_at (Required): string or null. When an uncaptured
+     * manual reservation expires. `null` when `capture_mode` is `automatic`, which posts
+     * immediately. Format: date-time. Example: "2026-08-02T16:00:00Z". object.gift_card_id
+     * (Required): string. ID of the gift card the value is spent from. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". object.gift_card_redemption_id (Required): string. Unique
+     * identifier for this gift card redemption, prefixed `gcr_`. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT". object.idempotency_key (Required): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown. object.order_id (Required): string or null.
+     * ID of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.order_payment_attempt_id (Required):
+     * string or null. The order payment attempt the redemption belongs to. Set for source_type
+     * flint_order. `null` when `source_type` is `external`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D". object.refunded_money (Required): {@link MoneyValue}.
+     * Total refunded against this redemption across all refunds. Each refund lists its share in
+     * `tender_allocations`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.remaining_refundable_money (Required): {@link MoneyValue}. Captured
+     * value available to refund to this redemption. Order redemption reads account for refunds and
+     * value reserved by exchanges or order edits. Zero while the redemption is reserved, canceled,
+     * or expired. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code. object.requested_money (Required): {@link MoneyValue}. The amount requested when the
+     * redemption was created. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.reserved_money (Required): {@link MoneyValue}. The value held on the
+     * card for this redemption while it is reserved. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. object.sale_reference (Required): string or null. Your
+     * reference for the sale the redemption pays for. Set for source_type external. `null` when
+     * `source_type` is `flint_order`. maxLength: 255. object.source_type (Required): string. What
+     * the redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+     * "external", "flint_order". object.status (Required): string. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * object.supported_actions (Required): Array of string. Lifecycle actions accepted for the
+     * stored redemption, independent of the caller's credentials. capture is available only before
+     * expires_at; cancel remains available until the reservation is resolved. Reservations for
+     * Flint orders are resolved through their payment attempt and list no actions. [] enum:
+     * "capture", "cancel". object.supported_actions[] (Value): string. Value enum: "capture",
+     * "cancel". object.updated_at (Required): string. RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Current version of this
+     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
+     * stale write. Format: int64.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * capture_mode (Required): string. Whether the redemption spends the value now or reserves
+         * it to capture later. Value enum: "automatic", "manual". captured_money (Required):
+         * {@link MoneyValue}. The value captured from the card so far. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. created_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at
+         * (Required): string or null. When an uncaptured manual reservation expires. `null` when
+         * `capture_mode` is `automatic`, which posts immediately. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". gift_card_id (Required): string. ID of the gift card the value
+         * is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_redemption_id
+         * (Required): string. Unique identifier for this gift card redemption, prefixed `gcr_`.
+         * Example: "gcr_01KEZF7C002YD2G2J734RRZTWT". idempotency_key (Required): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. Older records can return their key when the creating caller is unknown.
+         * order_id (Required): string or null. ID of the Flint order the redemption pays for.
+         * `null` when `source_type` is `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_payment_attempt_id (Required): string or null. The order payment attempt the
+         * redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D". refunded_money (Required):
+         * {@link MoneyValue}. Total refunded against this redemption across all refunds. Each
+         * refund lists its share in `tender_allocations`. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. remaining_refundable_money (Required):
+         * {@link MoneyValue}. Captured value available to refund to this redemption. Order
+         * redemption reads account for refunds and value reserved by exchanges or order edits.
+         * Zero while the redemption is reserved, canceled, or expired. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. requested_money (Required):
+         * {@link MoneyValue}. The amount requested when the redemption was created. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. reserved_money
+         * (Required): {@link MoneyValue}. The value held on the card for this redemption while it
+         * is reserved. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. sale_reference (Required): string or null. Your reference for the sale
+         * the redemption pays for. Set for source_type external. `null` when `source_type` is
+         * `flint_order`. maxLength: 255. source_type (Required): string. What the redemption pays
+         * for: a sale you record, or a Flint order's payment. Value enum: "external",
+         * "flint_order". status (Required): string. Where the redemption is in its lifecycle.
+         * Value enum: "reserved", "succeeded", "canceled", "expired". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted for the stored redemption,
+         * independent of the caller's credentials. capture is available only before expires_at;
+         * cancel remains available until the reservation is resolved. Reservations for Flint
+         * orders are resolved through their payment attempt and list no actions. [] enum:
+         * "capture", "cancel". supported_actions[] (Value): string. Value enum: "capture",
+         * "cancel". updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: int64.
+         */
+        "object": {
+            /**
+             * Whether the redemption spends the value now or reserves it to capture later. Value
+             * enum: "automatic", "manual".
+             */
+            "capture_mode": "automatic" | "manual" | (string & {});
+            /**
+             * The value captured from the card so far. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "captured_money": MoneyValue;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * When an uncaptured manual reservation expires. `null` when `capture_mode` is
+             * `automatic`, which posts immediately. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * ID of the gift card the value is spent from. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /**
+             * Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+             * "gcr_01KEZF7C002YD2G2J734RRZTWT".
+             */
+            "gift_card_redemption_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown.
+             */
+            "idempotency_key": string | null;
+            /**
+             * ID of the Flint order the redemption pays for. `null` when `source_type` is
+             * `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The order payment attempt the redemption belongs to. Set for source_type
+             * flint_order. `null` when `source_type` is `external`. Example:
+             * "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+             */
+            "order_payment_attempt_id": string | null;
+            /**
+             * Total refunded against this redemption across all refunds. Each refund lists its
+             * share in `tender_allocations`. Monetary amount represented as integer minor units
+             * plus an ISO 4217 currency code.
+             */
+            "refunded_money": MoneyValue;
+            /**
+             * Captured value available to refund to this redemption. Order redemption reads
+             * account for refunds and value reserved by exchanges or order edits. Zero while the
+             * redemption is reserved, canceled, or expired. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "remaining_refundable_money": MoneyValue;
+            /**
+             * The amount requested when the redemption was created. Monetary amount represented as
+             * integer minor units plus an ISO 4217 currency code.
+             */
+            "requested_money": MoneyValue;
+            /**
+             * The value held on the card for this redemption while it is reserved. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "reserved_money": MoneyValue;
+            /**
+             * Your reference for the sale the redemption pays for. Set for source_type external.
+             * `null` when `source_type` is `flint_order`. maxLength: 255.
+             */
+            "sale_reference": string | null;
+            /**
+             * What the redemption pays for: a sale you record, or a Flint order's payment. Value
+             * enum: "external", "flint_order".
+             */
+            "source_type": "external" | "flint_order" | (string & {});
+            /**
+             * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+             * "canceled", "expired".
+             */
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            /**
+             * Lifecycle actions accepted for the stored redemption, independent of the caller's
+             * credentials. capture is available only before expires_at; cancel remains available
+             * until the reservation is resolved. Reservations for Flint orders are resolved
+             * through their payment attempt and list no actions. [] enum: "capture", "cancel". []
+             * (Value): string. Value enum: "capture", "cancel".
+             */
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: int64.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "gift_card_redemption.created". */
+    "event_type"?: "gift_card_redemption.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `gift_card_redemption.created` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type GiftCardRedemptionCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.capture_mode (Required): string. Whether the redemption spends the
+     * value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * object.captured_money (Required): {@link MoneyValue}. The value captured from the card so
+     * far. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.expires_at (Required): string or null. When an uncaptured
+     * manual reservation expires. `null` when `capture_mode` is `automatic`, which posts
+     * immediately. Format: date-time. Example: "2026-08-02T16:00:00Z". object.gift_card_id
+     * (Required): string. ID of the gift card the value is spent from. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". object.gift_card_redemption_id (Required): string. Unique
+     * identifier for this gift card redemption, prefixed `gcr_`. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT". object.idempotency_key (Required): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown. object.order_id (Required): string or null.
+     * ID of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.order_payment_attempt_id (Required):
+     * string or null. The order payment attempt the redemption belongs to. Set for source_type
+     * flint_order. `null` when `source_type` is `external`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D". object.refunded_money (Required): {@link MoneyValue}.
+     * Total refunded against this redemption across all refunds. Each refund lists its share in
+     * `tender_allocations`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.remaining_refundable_money (Required): {@link MoneyValue}. Captured
+     * value available to refund to this redemption. Order redemption reads account for refunds and
+     * value reserved by exchanges or order edits. Zero while the redemption is reserved, canceled,
+     * or expired. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code. object.requested_money (Required): {@link MoneyValue}. The amount requested when the
+     * redemption was created. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.reserved_money (Required): {@link MoneyValue}. The value held on the
+     * card for this redemption while it is reserved. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. object.sale_reference (Required): string or null. Your
+     * reference for the sale the redemption pays for. Set for source_type external. `null` when
+     * `source_type` is `flint_order`. maxLength: 255. object.source_type (Required): string. What
+     * the redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+     * "external", "flint_order". object.status (Required): string. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * object.supported_actions (Required): Array of string. Lifecycle actions accepted for the
+     * stored redemption, independent of the caller's credentials. capture is available only before
+     * expires_at; cancel remains available until the reservation is resolved. Reservations for
+     * Flint orders are resolved through their payment attempt and list no actions. [] enum:
+     * "capture", "cancel". object.supported_actions[] (Value): string. Value enum: "capture",
+     * "cancel". object.updated_at (Required): string. RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Current version of this
+     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
+     * stale write. Format: int64.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * capture_mode (Required): string. Whether the redemption spends the value now or reserves
+         * it to capture later. Value enum: "automatic", "manual". captured_money (Required):
+         * {@link MoneyValue}. The value captured from the card so far. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. created_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at
+         * (Required): string or null. When an uncaptured manual reservation expires. `null` when
+         * `capture_mode` is `automatic`, which posts immediately. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". gift_card_id (Required): string. ID of the gift card the value
+         * is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_redemption_id
+         * (Required): string. Unique identifier for this gift card redemption, prefixed `gcr_`.
+         * Example: "gcr_01KEZF7C002YD2G2J734RRZTWT". idempotency_key (Required): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. Older records can return their key when the creating caller is unknown.
+         * order_id (Required): string or null. ID of the Flint order the redemption pays for.
+         * `null` when `source_type` is `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_payment_attempt_id (Required): string or null. The order payment attempt the
+         * redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D". refunded_money (Required):
+         * {@link MoneyValue}. Total refunded against this redemption across all refunds. Each
+         * refund lists its share in `tender_allocations`. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. remaining_refundable_money (Required):
+         * {@link MoneyValue}. Captured value available to refund to this redemption. Order
+         * redemption reads account for refunds and value reserved by exchanges or order edits.
+         * Zero while the redemption is reserved, canceled, or expired. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. requested_money (Required):
+         * {@link MoneyValue}. The amount requested when the redemption was created. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. reserved_money
+         * (Required): {@link MoneyValue}. The value held on the card for this redemption while it
+         * is reserved. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. sale_reference (Required): string or null. Your reference for the sale
+         * the redemption pays for. Set for source_type external. `null` when `source_type` is
+         * `flint_order`. maxLength: 255. source_type (Required): string. What the redemption pays
+         * for: a sale you record, or a Flint order's payment. Value enum: "external",
+         * "flint_order". status (Required): string. Where the redemption is in its lifecycle.
+         * Value enum: "reserved", "succeeded", "canceled", "expired". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted for the stored redemption,
+         * independent of the caller's credentials. capture is available only before expires_at;
+         * cancel remains available until the reservation is resolved. Reservations for Flint
+         * orders are resolved through their payment attempt and list no actions. [] enum:
+         * "capture", "cancel". supported_actions[] (Value): string. Value enum: "capture",
+         * "cancel". updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: int64.
+         */
+        "object": {
+            /**
+             * Whether the redemption spends the value now or reserves it to capture later. Value
+             * enum: "automatic", "manual".
+             */
+            "capture_mode": "automatic" | "manual" | (string & {});
+            /**
+             * The value captured from the card so far. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "captured_money": MoneyValue;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * When an uncaptured manual reservation expires. `null` when `capture_mode` is
+             * `automatic`, which posts immediately. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * ID of the gift card the value is spent from. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /**
+             * Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+             * "gcr_01KEZF7C002YD2G2J734RRZTWT".
+             */
+            "gift_card_redemption_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown.
+             */
+            "idempotency_key": string | null;
+            /**
+             * ID of the Flint order the redemption pays for. `null` when `source_type` is
+             * `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The order payment attempt the redemption belongs to. Set for source_type
+             * flint_order. `null` when `source_type` is `external`. Example:
+             * "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+             */
+            "order_payment_attempt_id": string | null;
+            /**
+             * Total refunded against this redemption across all refunds. Each refund lists its
+             * share in `tender_allocations`. Monetary amount represented as integer minor units
+             * plus an ISO 4217 currency code.
+             */
+            "refunded_money": MoneyValue;
+            /**
+             * Captured value available to refund to this redemption. Order redemption reads
+             * account for refunds and value reserved by exchanges or order edits. Zero while the
+             * redemption is reserved, canceled, or expired. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "remaining_refundable_money": MoneyValue;
+            /**
+             * The amount requested when the redemption was created. Monetary amount represented as
+             * integer minor units plus an ISO 4217 currency code.
+             */
+            "requested_money": MoneyValue;
+            /**
+             * The value held on the card for this redemption while it is reserved. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "reserved_money": MoneyValue;
+            /**
+             * Your reference for the sale the redemption pays for. Set for source_type external.
+             * `null` when `source_type` is `flint_order`. maxLength: 255.
+             */
+            "sale_reference": string | null;
+            /**
+             * What the redemption pays for: a sale you record, or a Flint order's payment. Value
+             * enum: "external", "flint_order".
+             */
+            "source_type": "external" | "flint_order" | (string & {});
+            /**
+             * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+             * "canceled", "expired".
+             */
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            /**
+             * Lifecycle actions accepted for the stored redemption, independent of the caller's
+             * credentials. capture is available only before expires_at; cancel remains available
+             * until the reservation is resolved. Reservations for Flint orders are resolved
+             * through their payment attempt and list no actions. [] enum: "capture", "cancel". []
+             * (Value): string. Value enum: "capture", "cancel".
+             */
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: int64.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "gift_card_redemption.created". */
+    "event_type"?: "gift_card_redemption.created";
+});
+/** A page of `GiftCardRedemption` objects. */
+export type GiftCardRedemptionListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * GiftCardRedemption}. Independent redemption resource. Operational reservations are separate
+     * from immutable posted transactions. Refund captured value with `POST /v1/refunds`, using a
+     * `tender_allocations` entry with `tender_type` `gift_card_redemption` and this redemption's
+     * ID. Refunds keep the redemption `succeeded` and increase `refunded_money`.
+     */
+    "data": Array<GiftCardRedemption>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `GiftCardRedemption` data. */
+export type GiftCardRedemptionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Independent redemption
+     * resource. Operational reservations are separate from immutable posted transactions. Refund
+     * captured value with `POST /v1/refunds`, using a `tender_allocations` entry with
+     * `tender_type` `gift_card_redemption` and this redemption's ID. Refunds keep the redemption
+     * `succeeded` and increase `refunded_money`.
+     */
+    "data": GiftCardRedemption;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Result of redeeming a gift card: the updated gift card, the redemption, and the resulting
+ * transactions.
+ */
+export type GiftCardRedemptionResult = {
+    /**
+     * The gift card after the command. Merchant-issued purchased gift card. Posted balance
+     * includes reserved value; available value is balance minus reservations. Frozen value remains
+     * part of outstanding liability. Gift cards are independent resources and cannot be
+     * transferred across merchants or currencies.
+     */
+    "gift_card": GiftCard;
+    /**
+     * The redemption the command created or changed. Independent redemption resource. Operational
+     * reservations are separate from immutable posted transactions. Refund captured value with
+     * `POST /v1/refunds`, using a `tender_allocations` entry with `tender_type`
+     * `gift_card_redemption` and this redemption's ID. Refunds keep the redemption `succeeded` and
+     * increase `refunded_money`.
+     */
+    "gift_card_redemption": GiftCardRedemption;
+    /**
+     * The transactions the command posted to the card. [] (Value): {@link GiftCardTransaction}.
+     * Immutable posted financial movement with signed amount, per-card sequence, merchant sequence
+     * and balance snapshots. Corrections create new transactions.
+     */
+    "gift_card_transactions": Array<GiftCardTransaction>;
+};
+/** A response containing `GiftCardRedemptionResult` data. */
+export type GiftCardRedemptionResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of redeeming a
+     * gift card: the updated gift card, the redemption, and the resulting transactions.
+     */
+    "data": GiftCardRedemptionResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type GiftCardRedemptionUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "capture_mode": "automatic" | "manual" | (string & {});
+            "captured_money": MoneyValue;
+            "created_at": string;
+            "expires_at": string | null;
+            "gift_card_id": string;
+            "gift_card_redemption_id": string;
+            "idempotency_key": string | null;
+            "order_id": string | null;
+            "order_payment_attempt_id": string | null;
+            "refunded_money": MoneyValue;
+            "remaining_refundable_money": MoneyValue;
+            "requested_money": MoneyValue;
+            "reserved_money": MoneyValue;
+            "sale_reference": string | null;
+            "source_type": "external" | "flint_order" | (string & {});
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "capture_mode"?: (("automatic" | "manual" | (string & {})) | (null));
+            "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "gift_card_id"?: ((string) | (null));
+            "gift_card_redemption_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "order_id"?: ((string) | (null));
+            "order_payment_attempt_id"?: ((string) | (null));
+            "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_refundable_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "requested_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "sale_reference"?: ((string) | (null));
+            "source_type"?: (("external" | "flint_order" | (string & {})) | (null));
+            "status"?: (("reserved" | "succeeded" | "canceled" | "expired" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"capture" | "cancel" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "gift_card_redemption.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "capture_mode": "automatic" | "manual" | (string & {});
+            "captured_money": MoneyValue;
+            "created_at": string;
+            "expires_at": string | null;
+            "gift_card_id": string;
+            "gift_card_redemption_id": string;
+            "idempotency_key": string | null;
+            "order_id": string | null;
+            "order_payment_attempt_id": string | null;
+            "refunded_money": MoneyValue;
+            "remaining_refundable_money": MoneyValue;
+            "requested_money": MoneyValue;
+            "reserved_money": MoneyValue;
+            "sale_reference": string | null;
+            "source_type": "external" | "flint_order" | (string & {});
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "capture_mode"?: (("automatic" | "manual" | (string & {})) | (null));
+            "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "gift_card_id"?: ((string) | (null));
+            "gift_card_redemption_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "order_id"?: ((string) | (null));
+            "order_payment_attempt_id"?: ((string) | (null));
+            "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "remaining_refundable_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "requested_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "sale_reference"?: ((string) | (null));
+            "source_type"?: (("external" | "flint_order" | (string & {})) | (null));
+            "status"?: (("reserved" | "succeeded" | "canceled" | "expired" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"capture" | "cancel" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "gift_card_redemption.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "gift_card_redemption.updated";
+});
+/**
+ * The `gift_card_redemption.updated` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type GiftCardRedemptionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.capture_mode (Required): string. Whether the redemption spends the
+     * value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * object.captured_money (Required): {@link MoneyValue}. The value captured from the card so
+     * far. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.expires_at (Required): string or null. When an uncaptured
+     * manual reservation expires. `null` when `capture_mode` is `automatic`, which posts
+     * immediately. Format: date-time. Example: "2026-08-02T16:00:00Z". object.gift_card_id
+     * (Required): string. ID of the gift card the value is spent from. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". object.gift_card_redemption_id (Required): string. Unique
+     * identifier for this gift card redemption, prefixed `gcr_`. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT". object.idempotency_key (Required): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown. object.order_id (Required): string or null.
+     * ID of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.order_payment_attempt_id (Required):
+     * string or null. The order payment attempt the redemption belongs to. Set for source_type
+     * flint_order. `null` when `source_type` is `external`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D". object.refunded_money (Required): {@link MoneyValue}.
+     * Total refunded against this redemption across all refunds. Each refund lists its share in
+     * `tender_allocations`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.remaining_refundable_money (Required): {@link MoneyValue}. Captured
+     * value available to refund to this redemption. Order redemption reads account for refunds and
+     * value reserved by exchanges or order edits. Zero while the redemption is reserved, canceled,
+     * or expired. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code. object.requested_money (Required): {@link MoneyValue}. The amount requested when the
+     * redemption was created. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.reserved_money (Required): {@link MoneyValue}. The value held on the
+     * card for this redemption while it is reserved. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. object.sale_reference (Required): string or null. Your
+     * reference for the sale the redemption pays for. Set for source_type external. `null` when
+     * `source_type` is `flint_order`. maxLength: 255. object.source_type (Required): string. What
+     * the redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+     * "external", "flint_order". object.status (Required): string. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * object.supported_actions (Required): Array of string. Lifecycle actions accepted for the
+     * stored redemption, independent of the caller's credentials. capture is available only before
+     * expires_at; cancel remains available until the reservation is resolved. Reservations for
+     * Flint orders are resolved through their payment attempt and list no actions. [] enum:
+     * "capture", "cancel". object.supported_actions[] (Value): string. Value enum: "capture",
+     * "cancel". object.updated_at (Required): string. RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Current version of this
+     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
+     * stale write. Format: int64. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.capture_mode (Optional): string or null. Whether the redemption
+     * spends the value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * previous_attributes.capture_mode.anyOf[1] (Value): string. Whether the redemption spends the
+     * value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * previous_attributes.capture_mode.anyOf[2] (Value): null. previous_attributes.captured_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. The value captured from the card
+     * so far. previous_attributes.captured_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.captured_money.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.expires_at (Optional): string or null. When an uncaptured manual
+     * reservation expires. `null` when `capture_mode` is `automatic`, which posts immediately.
+     * previous_attributes.expires_at.anyOf[1] (Value): string. When an uncaptured manual
+     * reservation expires. `null` when `capture_mode` is `automatic`, which posts immediately.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2]
+     * (Value): null. previous_attributes.gift_card_id (Optional): string or null. ID of the gift
+     * card the value is spent from. previous_attributes.gift_card_id.anyOf[1] (Value): string. ID
+     * of the gift card the value is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * previous_attributes.gift_card_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_card_redemption_id (Optional): string or null. Unique identifier
+     * for this gift card redemption, prefixed `gcr_`.
+     * previous_attributes.gift_card_redemption_id.anyOf[1] (Value): string. Unique identifier for
+     * this gift card redemption, prefixed `gcr_`. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
+     * previous_attributes.gift_card_redemption_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Older records can return their key when the creating
+     * caller is unknown. previous_attributes.idempotency_key.anyOf[1] (Value): string. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown. previous_attributes.idempotency_key.anyOf[2]
+     * (Value): null. previous_attributes.order_id (Optional): string or null. ID of the Flint
+     * order the redemption pays for. `null` when `source_type` is `external`.
+     * previous_attributes.order_id.anyOf[1] (Value): string. ID of the Flint order the redemption
+     * pays for. `null` when `source_type` is `external`. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.order_payment_attempt_id (Optional): string or null. The order payment
+     * attempt the redemption belongs to. Set for source_type flint_order. `null` when
+     * `source_type` is `external`. previous_attributes.order_payment_attempt_id.anyOf[1] (Value):
+     * string. The order payment attempt the redemption belongs to. Set for source_type
+     * flint_order. `null` when `source_type` is `external`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D". previous_attributes.order_payment_attempt_id.anyOf[2]
+     * (Value): null. previous_attributes.refunded_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Total refunded against this redemption across all
+     * refunds. Each refund lists its share in `tender_allocations`.
+     * previous_attributes.refunded_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.refunded_money.anyOf[2] (Value): null.
+     * previous_attributes.remaining_refundable_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Captured value available to refund to this
+     * redemption. Order redemption reads account for refunds and value reserved by exchanges or
+     * order edits. Zero while the redemption is reserved, canceled, or expired.
+     * previous_attributes.remaining_refundable_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.remaining_refundable_money.anyOf[2]
+     * (Value): null. previous_attributes.requested_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. The amount requested when the redemption was created.
+     * previous_attributes.requested_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.requested_money.anyOf[2] (Value): null.
+     * previous_attributes.reserved_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+     * The value held on the card for this redemption while it is reserved.
+     * previous_attributes.reserved_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.reserved_money.anyOf[2] (Value): null.
+     * previous_attributes.sale_reference (Optional): string or null. Your reference for the sale
+     * the redemption pays for. Set for source_type external. `null` when `source_type` is
+     * `flint_order`. previous_attributes.sale_reference.anyOf[1] (Value): string. Your reference
+     * for the sale the redemption pays for. Set for source_type external. `null` when
+     * `source_type` is `flint_order`. maxLength: 255. previous_attributes.sale_reference.anyOf[2]
+     * (Value): null. previous_attributes.source_type (Optional): string or null. What the
+     * redemption pays for: a sale you record, or a Flint order's payment. Value enum: "external",
+     * "flint_order". previous_attributes.source_type.anyOf[1] (Value): string. What the redemption
+     * pays for: a sale you record, or a Flint order's payment. Value enum: "external",
+     * "flint_order". previous_attributes.source_type.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
+     * (Optional): Array of string or null. Lifecycle actions accepted for the stored redemption,
+     * independent of the caller's credentials. capture is available only before expires_at; cancel
+     * remains available until the reservation is resolved. Reservations for Flint orders are
+     * resolved through their payment attempt and list no actions. [] enum: "capture", "cancel".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * accepted for the stored redemption, independent of the caller's credentials. capture is
+     * available only before expires_at; cancel remains available until the reservation is
+     * resolved. Reservations for Flint orders are resolved through their payment attempt and list
+     * no actions. [] enum: "capture", "cancel". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "capture", "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: int64. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * capture_mode (Required): string. Whether the redemption spends the value now or reserves
+         * it to capture later. Value enum: "automatic", "manual". captured_money (Required):
+         * {@link MoneyValue}. The value captured from the card so far. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. created_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at
+         * (Required): string or null. When an uncaptured manual reservation expires. `null` when
+         * `capture_mode` is `automatic`, which posts immediately. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". gift_card_id (Required): string. ID of the gift card the value
+         * is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_redemption_id
+         * (Required): string. Unique identifier for this gift card redemption, prefixed `gcr_`.
+         * Example: "gcr_01KEZF7C002YD2G2J734RRZTWT". idempotency_key (Required): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. Older records can return their key when the creating caller is unknown.
+         * order_id (Required): string or null. ID of the Flint order the redemption pays for.
+         * `null` when `source_type` is `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_payment_attempt_id (Required): string or null. The order payment attempt the
+         * redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D". refunded_money (Required):
+         * {@link MoneyValue}. Total refunded against this redemption across all refunds. Each
+         * refund lists its share in `tender_allocations`. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. remaining_refundable_money (Required):
+         * {@link MoneyValue}. Captured value available to refund to this redemption. Order
+         * redemption reads account for refunds and value reserved by exchanges or order edits.
+         * Zero while the redemption is reserved, canceled, or expired. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. requested_money (Required):
+         * {@link MoneyValue}. The amount requested when the redemption was created. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. reserved_money
+         * (Required): {@link MoneyValue}. The value held on the card for this redemption while it
+         * is reserved. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. sale_reference (Required): string or null. Your reference for the sale
+         * the redemption pays for. Set for source_type external. `null` when `source_type` is
+         * `flint_order`. maxLength: 255. source_type (Required): string. What the redemption pays
+         * for: a sale you record, or a Flint order's payment. Value enum: "external",
+         * "flint_order". status (Required): string. Where the redemption is in its lifecycle.
+         * Value enum: "reserved", "succeeded", "canceled", "expired". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted for the stored redemption,
+         * independent of the caller's credentials. capture is available only before expires_at;
+         * cancel remains available until the reservation is resolved. Reservations for Flint
+         * orders are resolved through their payment attempt and list no actions. [] enum:
+         * "capture", "cancel". supported_actions[] (Value): string. Value enum: "capture",
+         * "cancel". updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: int64.
+         */
+        "object": {
+            /**
+             * Whether the redemption spends the value now or reserves it to capture later. Value
+             * enum: "automatic", "manual".
+             */
+            "capture_mode": "automatic" | "manual" | (string & {});
+            /**
+             * The value captured from the card so far. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "captured_money": MoneyValue;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * When an uncaptured manual reservation expires. `null` when `capture_mode` is
+             * `automatic`, which posts immediately. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * ID of the gift card the value is spent from. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /**
+             * Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+             * "gcr_01KEZF7C002YD2G2J734RRZTWT".
+             */
+            "gift_card_redemption_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown.
+             */
+            "idempotency_key": string | null;
+            /**
+             * ID of the Flint order the redemption pays for. `null` when `source_type` is
+             * `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The order payment attempt the redemption belongs to. Set for source_type
+             * flint_order. `null` when `source_type` is `external`. Example:
+             * "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+             */
+            "order_payment_attempt_id": string | null;
+            /**
+             * Total refunded against this redemption across all refunds. Each refund lists its
+             * share in `tender_allocations`. Monetary amount represented as integer minor units
+             * plus an ISO 4217 currency code.
+             */
+            "refunded_money": MoneyValue;
+            /**
+             * Captured value available to refund to this redemption. Order redemption reads
+             * account for refunds and value reserved by exchanges or order edits. Zero while the
+             * redemption is reserved, canceled, or expired. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "remaining_refundable_money": MoneyValue;
+            /**
+             * The amount requested when the redemption was created. Monetary amount represented as
+             * integer minor units plus an ISO 4217 currency code.
+             */
+            "requested_money": MoneyValue;
+            /**
+             * The value held on the card for this redemption while it is reserved. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "reserved_money": MoneyValue;
+            /**
+             * Your reference for the sale the redemption pays for. Set for source_type external.
+             * `null` when `source_type` is `flint_order`. maxLength: 255.
+             */
+            "sale_reference": string | null;
+            /**
+             * What the redemption pays for: a sale you record, or a Flint order's payment. Value
+             * enum: "external", "flint_order".
+             */
+            "source_type": "external" | "flint_order" | (string & {});
+            /**
+             * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+             * "canceled", "expired".
+             */
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            /**
+             * Lifecycle actions accepted for the stored redemption, independent of the caller's
+             * credentials. capture is available only before expires_at; cancel remains available
+             * until the reservation is resolved. Reservations for Flint orders are resolved
+             * through their payment attempt and list no actions. [] enum: "capture", "cancel". []
+             * (Value): string. Value enum: "capture", "cancel".
+             */
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: int64.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. capture_mode (Optional): string or null. Whether
+         * the redemption spends the value now or reserves it to capture later. Value enum:
+         * "automatic", "manual". capture_mode.anyOf[1] (Value): string. Whether the redemption
+         * spends the value now or reserves it to capture later. Value enum: "automatic", "manual".
+         * capture_mode.anyOf[2] (Value): null. captured_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. The value captured from the card so far.
+         * captured_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * captured_money.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. When an uncaptured manual reservation expires. `null` when
+         * `capture_mode` is `automatic`, which posts immediately. expires_at.anyOf[1] (Value):
+         * string. When an uncaptured manual reservation expires. `null` when `capture_mode` is
+         * `automatic`, which posts immediately. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null. gift_card_id (Optional):
+         * string or null. ID of the gift card the value is spent from. gift_card_id.anyOf[1]
+         * (Value): string. ID of the gift card the value is spent from. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_id.anyOf[2] (Value): null.
+         * gift_card_redemption_id (Optional): string or null. Unique identifier for this gift card
+         * redemption, prefixed `gcr_`. gift_card_redemption_id.anyOf[1] (Value): string. Unique
+         * identifier for this gift card redemption, prefixed `gcr_`. Example:
+         * "gcr_01KEZF7C002YD2G2J734RRZTWT". gift_card_redemption_id.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Older records can return their key when the
+         * creating caller is unknown. idempotency_key.anyOf[1] (Value): string. The
+         * Idempotency-Key of the request that created this resource. `null` when that request sent
+         * no key, Flint created the resource, the reader isn't the caller that created it (another
+         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+         * that created an older record is unknown. Filter its list with `idempotency_key` to find
+         * it. Recorded payloads, including replayed responses and webhook events, can return
+         * `null`. To find a key that a replay returns as `null`, read the resource. Older records
+         * can return their key when the creating caller is unknown. idempotency_key.anyOf[2]
+         * (Value): null. order_id (Optional): string or null. ID of the Flint order the redemption
+         * pays for. `null` when `source_type` is `external`. order_id.anyOf[1] (Value): string. ID
+         * of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
+         * order_payment_attempt_id (Optional): string or null. The order payment attempt the
+         * redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. order_payment_attempt_id.anyOf[1] (Value): string. The order payment attempt
+         * the redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+         * order_payment_attempt_id.anyOf[2] (Value): null. refunded_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Total refunded against this redemption across all
+         * refunds. Each refund lists its share in `tender_allocations`. refunded_money.anyOf[1]
+         * (Value): {@link MoneyValuePreviousAttributes}. refunded_money.anyOf[2] (Value): null.
+         * remaining_refundable_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * Captured value available to refund to this redemption. Order redemption reads account
+         * for refunds and value reserved by exchanges or order edits. Zero while the redemption is
+         * reserved, canceled, or expired. remaining_refundable_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. remaining_refundable_money.anyOf[2] (Value): null.
+         * requested_money (Optional): {@link MoneyValuePreviousAttributes} or null. The amount
+         * requested when the redemption was created. requested_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. requested_money.anyOf[2] (Value): null. reserved_money
+         * (Optional): {@link MoneyValuePreviousAttributes} or null. The value held on the card for
+         * this redemption while it is reserved. reserved_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. reserved_money.anyOf[2] (Value): null. sale_reference
+         * (Optional): string or null. Your reference for the sale the redemption pays for. Set for
+         * source_type external. `null` when `source_type` is `flint_order`.
+         * sale_reference.anyOf[1] (Value): string. Your reference for the sale the redemption pays
+         * for. Set for source_type external. `null` when `source_type` is `flint_order`.
+         * maxLength: 255. sale_reference.anyOf[2] (Value): null. source_type (Optional): string or
+         * null. What the redemption pays for: a sale you record, or a Flint order's payment. Value
+         * enum: "external", "flint_order". source_type.anyOf[1] (Value): string. What the
+         * redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+         * "external", "flint_order". source_type.anyOf[2] (Value): null. status (Optional): string
+         * or null. Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+         * "canceled", "expired". status.anyOf[1] (Value): string. Where the redemption is in its
+         * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired". status.anyOf[2]
+         * (Value): null. supported_actions (Optional): Array of string or null. Lifecycle actions
+         * accepted for the stored redemption, independent of the caller's credentials. capture is
+         * available only before expires_at; cancel remains available until the reservation is
+         * resolved. Reservations for Flint orders are resolved through their payment attempt and
+         * list no actions. [] enum: "capture", "cancel". supported_actions.anyOf[1] (Value): Array
+         * of string. Lifecycle actions accepted for the stored redemption, independent of the
+         * caller's credentials. capture is available only before expires_at; cancel remains
+         * available until the reservation is resolved. Reservations for Flint orders are resolved
+         * through their payment attempt and list no actions. [] enum: "capture", "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "capture", "cancel".
+         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current version of this resource's owned state. Send it as
+         * `expected_version` when changing the resource to reject a stale write. version.anyOf[1]
+         * (Value): integer. Current version of this resource's owned state. Send it as
+         * `expected_version` when changing the resource to reject a stale write. Format: int64.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Whether the redemption spends the value now or reserves it to capture later. Value
+             * enum: "automatic", "manual". anyOf[1] (Value): string. Whether the redemption spends
+             * the value now or reserves it to capture later. Value enum: "automatic", "manual".
+             * anyOf[2] (Value): null.
+             */
+            "capture_mode"?: (("automatic" | "manual" | (string & {})) | (null));
+            /**
+             * The value captured from the card so far. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * When an uncaptured manual reservation expires. `null` when `capture_mode` is
+             * `automatic`, which posts immediately. anyOf[1] (Value): string. When an uncaptured
+             * manual reservation expires. `null` when `capture_mode` is `automatic`, which posts
+             * immediately. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * ID of the gift card the value is spent from. anyOf[1] (Value): string. ID of the
+             * gift card the value is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             * anyOf[2] (Value): null.
+             */
+            "gift_card_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this gift card redemption, prefixed `gcr_`. anyOf[1] (Value):
+             * string. Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+             * "gcr_01KEZF7C002YD2G2J734RRZTWT". anyOf[2] (Value): null.
+             */
+            "gift_card_redemption_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown. anyOf[1] (Value): string. The Idempotency-Key of the request that
+             * created this resource. `null` when that request sent no key, Flint created the
+             * resource, the reader isn't the caller that created it (another app install, a buyer,
+             * or the merchant reading an app's or buyer's record), or the caller that created an
+             * older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+             * payloads, including replayed responses and webhook events, can return `null`. To
+             * find a key that a replay returns as `null`, read the resource. Older records can
+             * return their key when the creating caller is unknown. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * ID of the Flint order the redemption pays for. `null` when `source_type` is
+             * `external`. anyOf[1] (Value): string. ID of the Flint order the redemption pays for.
+             * `null` when `source_type` is `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             * anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * The order payment attempt the redemption belongs to. Set for source_type
+             * flint_order. `null` when `source_type` is `external`. anyOf[1] (Value): string. The
+             * order payment attempt the redemption belongs to. Set for source_type flint_order.
+             * `null` when `source_type` is `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+             * anyOf[2] (Value): null.
+             */
+            "order_payment_attempt_id"?: ((string) | (null));
+            /**
+             * Total refunded against this redemption across all refunds. Each refund lists its
+             * share in `tender_allocations`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Captured value available to refund to this redemption. Order redemption reads
+             * account for refunds and value reserved by exchanges or order edits. Zero while the
+             * redemption is reserved, canceled, or expired. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "remaining_refundable_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The amount requested when the redemption was created. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "requested_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The value held on the card for this redemption while it is reserved. anyOf[1]
+             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Your reference for the sale the redemption pays for. Set for source_type external.
+             * `null` when `source_type` is `flint_order`. anyOf[1] (Value): string. Your reference
+             * for the sale the redemption pays for. Set for source_type external. `null` when
+             * `source_type` is `flint_order`. maxLength: 255. anyOf[2] (Value): null.
+             */
+            "sale_reference"?: ((string) | (null));
+            /**
+             * What the redemption pays for: a sale you record, or a Flint order's payment. Value
+             * enum: "external", "flint_order". anyOf[1] (Value): string. What the redemption pays
+             * for: a sale you record, or a Flint order's payment. Value enum: "external",
+             * "flint_order". anyOf[2] (Value): null.
+             */
+            "source_type"?: (("external" | "flint_order" | (string & {})) | (null));
+            /**
+             * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+             * "canceled", "expired". anyOf[1] (Value): string. Where the redemption is in its
+             * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired". anyOf[2]
+             * (Value): null.
+             */
+            "status"?: (("reserved" | "succeeded" | "canceled" | "expired" | (string & {})) | (null));
+            /**
+             * Lifecycle actions accepted for the stored redemption, independent of the caller's
+             * credentials. capture is available only before expires_at; cancel remains available
+             * until the reservation is resolved. Reservations for Flint orders are resolved
+             * through their payment attempt and list no actions. [] enum: "capture", "cancel".
+             * anyOf[1] (Value): Array of string. Lifecycle actions accepted for the stored
+             * redemption, independent of the caller's credentials. capture is available only
+             * before expires_at; cancel remains available until the reservation is resolved.
+             * Reservations for Flint orders are resolved through their payment attempt and list no
+             * actions. [] enum: "capture", "cancel". anyOf[1][] (Value): string. Value enum:
+             * "capture", "cancel". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"capture" | "cancel" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: int64. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "gift_card_redemption.updated". */
+    "event_type"?: "gift_card_redemption.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `gift_card_redemption.updated` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type GiftCardRedemptionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.capture_mode (Required): string. Whether the redemption spends the
+     * value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * object.captured_money (Required): {@link MoneyValue}. The value captured from the card so
+     * far. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.expires_at (Required): string or null. When an uncaptured
+     * manual reservation expires. `null` when `capture_mode` is `automatic`, which posts
+     * immediately. Format: date-time. Example: "2026-08-02T16:00:00Z". object.gift_card_id
+     * (Required): string. ID of the gift card the value is spent from. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". object.gift_card_redemption_id (Required): string. Unique
+     * identifier for this gift card redemption, prefixed `gcr_`. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT". object.idempotency_key (Required): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown. object.order_id (Required): string or null.
+     * ID of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.order_payment_attempt_id (Required):
+     * string or null. The order payment attempt the redemption belongs to. Set for source_type
+     * flint_order. `null` when `source_type` is `external`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D". object.refunded_money (Required): {@link MoneyValue}.
+     * Total refunded against this redemption across all refunds. Each refund lists its share in
+     * `tender_allocations`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.remaining_refundable_money (Required): {@link MoneyValue}. Captured
+     * value available to refund to this redemption. Order redemption reads account for refunds and
+     * value reserved by exchanges or order edits. Zero while the redemption is reserved, canceled,
+     * or expired. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code. object.requested_money (Required): {@link MoneyValue}. The amount requested when the
+     * redemption was created. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code. object.reserved_money (Required): {@link MoneyValue}. The value held on the
+     * card for this redemption while it is reserved. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. object.sale_reference (Required): string or null. Your
+     * reference for the sale the redemption pays for. Set for source_type external. `null` when
+     * `source_type` is `flint_order`. maxLength: 255. object.source_type (Required): string. What
+     * the redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+     * "external", "flint_order". object.status (Required): string. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * object.supported_actions (Required): Array of string. Lifecycle actions accepted for the
+     * stored redemption, independent of the caller's credentials. capture is available only before
+     * expires_at; cancel remains available until the reservation is resolved. Reservations for
+     * Flint orders are resolved through their payment attempt and list no actions. [] enum:
+     * "capture", "cancel". object.supported_actions[] (Value): string. Value enum: "capture",
+     * "cancel". object.updated_at (Required): string. RFC3339 timestamp. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Current version of this
+     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
+     * stale write. Format: int64. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.capture_mode (Optional): string or null. Whether the redemption
+     * spends the value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * previous_attributes.capture_mode.anyOf[1] (Value): string. Whether the redemption spends the
+     * value now or reserves it to capture later. Value enum: "automatic", "manual".
+     * previous_attributes.capture_mode.anyOf[2] (Value): null. previous_attributes.captured_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. The value captured from the card
+     * so far. previous_attributes.captured_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.captured_money.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.expires_at (Optional): string or null. When an uncaptured manual
+     * reservation expires. `null` when `capture_mode` is `automatic`, which posts immediately.
+     * previous_attributes.expires_at.anyOf[1] (Value): string. When an uncaptured manual
+     * reservation expires. `null` when `capture_mode` is `automatic`, which posts immediately.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2]
+     * (Value): null. previous_attributes.gift_card_id (Optional): string or null. ID of the gift
+     * card the value is spent from. previous_attributes.gift_card_id.anyOf[1] (Value): string. ID
+     * of the gift card the value is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * previous_attributes.gift_card_id.anyOf[2] (Value): null.
+     * previous_attributes.gift_card_redemption_id (Optional): string or null. Unique identifier
+     * for this gift card redemption, prefixed `gcr_`.
+     * previous_attributes.gift_card_redemption_id.anyOf[1] (Value): string. Unique identifier for
+     * this gift card redemption, prefixed `gcr_`. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
+     * previous_attributes.gift_card_redemption_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Older records can return their key when the creating
+     * caller is unknown. previous_attributes.idempotency_key.anyOf[1] (Value): string. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown. previous_attributes.idempotency_key.anyOf[2]
+     * (Value): null. previous_attributes.order_id (Optional): string or null. ID of the Flint
+     * order the redemption pays for. `null` when `source_type` is `external`.
+     * previous_attributes.order_id.anyOf[1] (Value): string. ID of the Flint order the redemption
+     * pays for. `null` when `source_type` is `external`. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.order_payment_attempt_id (Optional): string or null. The order payment
+     * attempt the redemption belongs to. Set for source_type flint_order. `null` when
+     * `source_type` is `external`. previous_attributes.order_payment_attempt_id.anyOf[1] (Value):
+     * string. The order payment attempt the redemption belongs to. Set for source_type
+     * flint_order. `null` when `source_type` is `external`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D". previous_attributes.order_payment_attempt_id.anyOf[2]
+     * (Value): null. previous_attributes.refunded_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Total refunded against this redemption across all
+     * refunds. Each refund lists its share in `tender_allocations`.
+     * previous_attributes.refunded_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.refunded_money.anyOf[2] (Value): null.
+     * previous_attributes.remaining_refundable_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Captured value available to refund to this
+     * redemption. Order redemption reads account for refunds and value reserved by exchanges or
+     * order edits. Zero while the redemption is reserved, canceled, or expired.
+     * previous_attributes.remaining_refundable_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.remaining_refundable_money.anyOf[2]
+     * (Value): null. previous_attributes.requested_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. The amount requested when the redemption was created.
+     * previous_attributes.requested_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.requested_money.anyOf[2] (Value): null.
+     * previous_attributes.reserved_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+     * The value held on the card for this redemption while it is reserved.
+     * previous_attributes.reserved_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.reserved_money.anyOf[2] (Value): null.
+     * previous_attributes.sale_reference (Optional): string or null. Your reference for the sale
+     * the redemption pays for. Set for source_type external. `null` when `source_type` is
+     * `flint_order`. previous_attributes.sale_reference.anyOf[1] (Value): string. Your reference
+     * for the sale the redemption pays for. Set for source_type external. `null` when
+     * `source_type` is `flint_order`. maxLength: 255. previous_attributes.sale_reference.anyOf[2]
+     * (Value): null. previous_attributes.source_type (Optional): string or null. What the
+     * redemption pays for: a sale you record, or a Flint order's payment. Value enum: "external",
+     * "flint_order". previous_attributes.source_type.anyOf[1] (Value): string. What the redemption
+     * pays for: a sale you record, or a Flint order's payment. Value enum: "external",
+     * "flint_order". previous_attributes.source_type.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the redemption is in its
+     * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
+     * (Optional): Array of string or null. Lifecycle actions accepted for the stored redemption,
+     * independent of the caller's credentials. capture is available only before expires_at; cancel
+     * remains available until the reservation is resolved. Reservations for Flint orders are
+     * resolved through their payment attempt and list no actions. [] enum: "capture", "cancel".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * accepted for the stored redemption, independent of the caller's credentials. capture is
+     * available only before expires_at; cancel remains available until the reservation is
+     * resolved. Reservations for Flint orders are resolved through their payment attempt and list
+     * no actions. [] enum: "capture", "cancel". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "capture", "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: int64. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * capture_mode (Required): string. Whether the redemption spends the value now or reserves
+         * it to capture later. Value enum: "automatic", "manual". captured_money (Required):
+         * {@link MoneyValue}. The value captured from the card so far. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. created_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at
+         * (Required): string or null. When an uncaptured manual reservation expires. `null` when
+         * `capture_mode` is `automatic`, which posts immediately. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". gift_card_id (Required): string. ID of the gift card the value
+         * is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_redemption_id
+         * (Required): string. Unique identifier for this gift card redemption, prefixed `gcr_`.
+         * Example: "gcr_01KEZF7C002YD2G2J734RRZTWT". idempotency_key (Required): string or null.
+         * The Idempotency-Key of the request that created this resource. `null` when that request
+         * sent no key, Flint created the resource, the reader isn't the caller that created it
+         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
+         * the caller that created an older record is unknown. Filter its list with
+         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
+         * the resource. Older records can return their key when the creating caller is unknown.
+         * order_id (Required): string or null. ID of the Flint order the redemption pays for.
+         * `null` when `source_type` is `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_payment_attempt_id (Required): string or null. The order payment attempt the
+         * redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D". refunded_money (Required):
+         * {@link MoneyValue}. Total refunded against this redemption across all refunds. Each
+         * refund lists its share in `tender_allocations`. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. remaining_refundable_money (Required):
+         * {@link MoneyValue}. Captured value available to refund to this redemption. Order
+         * redemption reads account for refunds and value reserved by exchanges or order edits.
+         * Zero while the redemption is reserved, canceled, or expired. Monetary amount represented
+         * as integer minor units plus an ISO 4217 currency code. requested_money (Required):
+         * {@link MoneyValue}. The amount requested when the redemption was created. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code. reserved_money
+         * (Required): {@link MoneyValue}. The value held on the card for this redemption while it
+         * is reserved. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. sale_reference (Required): string or null. Your reference for the sale
+         * the redemption pays for. Set for source_type external. `null` when `source_type` is
+         * `flint_order`. maxLength: 255. source_type (Required): string. What the redemption pays
+         * for: a sale you record, or a Flint order's payment. Value enum: "external",
+         * "flint_order". status (Required): string. Where the redemption is in its lifecycle.
+         * Value enum: "reserved", "succeeded", "canceled", "expired". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted for the stored redemption,
+         * independent of the caller's credentials. capture is available only before expires_at;
+         * cancel remains available until the reservation is resolved. Reservations for Flint
+         * orders are resolved through their payment attempt and list no actions. [] enum:
+         * "capture", "cancel". supported_actions[] (Value): string. Value enum: "capture",
+         * "cancel". updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
+         * owned state. Send it as `expected_version` when changing the resource to reject a stale
+         * write. Format: int64.
+         */
+        "object": {
+            /**
+             * Whether the redemption spends the value now or reserves it to capture later. Value
+             * enum: "automatic", "manual".
+             */
+            "capture_mode": "automatic" | "manual" | (string & {});
+            /**
+             * The value captured from the card so far. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "captured_money": MoneyValue;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * When an uncaptured manual reservation expires. `null` when `capture_mode` is
+             * `automatic`, which posts immediately. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * ID of the gift card the value is spent from. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /**
+             * Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+             * "gcr_01KEZF7C002YD2G2J734RRZTWT".
+             */
+            "gift_card_redemption_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown.
+             */
+            "idempotency_key": string | null;
+            /**
+             * ID of the Flint order the redemption pays for. `null` when `source_type` is
+             * `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The order payment attempt the redemption belongs to. Set for source_type
+             * flint_order. `null` when `source_type` is `external`. Example:
+             * "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+             */
+            "order_payment_attempt_id": string | null;
+            /**
+             * Total refunded against this redemption across all refunds. Each refund lists its
+             * share in `tender_allocations`. Monetary amount represented as integer minor units
+             * plus an ISO 4217 currency code.
+             */
+            "refunded_money": MoneyValue;
+            /**
+             * Captured value available to refund to this redemption. Order redemption reads
+             * account for refunds and value reserved by exchanges or order edits. Zero while the
+             * redemption is reserved, canceled, or expired. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "remaining_refundable_money": MoneyValue;
+            /**
+             * The amount requested when the redemption was created. Monetary amount represented as
+             * integer minor units plus an ISO 4217 currency code.
+             */
+            "requested_money": MoneyValue;
+            /**
+             * The value held on the card for this redemption while it is reserved. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "reserved_money": MoneyValue;
+            /**
+             * Your reference for the sale the redemption pays for. Set for source_type external.
+             * `null` when `source_type` is `flint_order`. maxLength: 255.
+             */
+            "sale_reference": string | null;
+            /**
+             * What the redemption pays for: a sale you record, or a Flint order's payment. Value
+             * enum: "external", "flint_order".
+             */
+            "source_type": "external" | "flint_order" | (string & {});
+            /**
+             * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+             * "canceled", "expired".
+             */
+            "status": "reserved" | "succeeded" | "canceled" | "expired" | (string & {});
+            /**
+             * Lifecycle actions accepted for the stored redemption, independent of the caller's
+             * credentials. capture is available only before expires_at; cancel remains available
+             * until the reservation is resolved. Reservations for Flint orders are resolved
+             * through their payment attempt and list no actions. [] enum: "capture", "cancel". []
+             * (Value): string. Value enum: "capture", "cancel".
+             */
+            "supported_actions": Array<"capture" | "cancel" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: int64.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. capture_mode (Optional): string or null. Whether
+         * the redemption spends the value now or reserves it to capture later. Value enum:
+         * "automatic", "manual". capture_mode.anyOf[1] (Value): string. Whether the redemption
+         * spends the value now or reserves it to capture later. Value enum: "automatic", "manual".
+         * capture_mode.anyOf[2] (Value): null. captured_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. The value captured from the card so far.
+         * captured_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * captured_money.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. When an uncaptured manual reservation expires. `null` when
+         * `capture_mode` is `automatic`, which posts immediately. expires_at.anyOf[1] (Value):
+         * string. When an uncaptured manual reservation expires. `null` when `capture_mode` is
+         * `automatic`, which posts immediately. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null. gift_card_id (Optional):
+         * string or null. ID of the gift card the value is spent from. gift_card_id.anyOf[1]
+         * (Value): string. ID of the gift card the value is spent from. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_id.anyOf[2] (Value): null.
+         * gift_card_redemption_id (Optional): string or null. Unique identifier for this gift card
+         * redemption, prefixed `gcr_`. gift_card_redemption_id.anyOf[1] (Value): string. Unique
+         * identifier for this gift card redemption, prefixed `gcr_`. Example:
+         * "gcr_01KEZF7C002YD2G2J734RRZTWT". gift_card_redemption_id.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Older records can return their key when the
+         * creating caller is unknown. idempotency_key.anyOf[1] (Value): string. The
+         * Idempotency-Key of the request that created this resource. `null` when that request sent
+         * no key, Flint created the resource, the reader isn't the caller that created it (another
+         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+         * that created an older record is unknown. Filter its list with `idempotency_key` to find
+         * it. Recorded payloads, including replayed responses and webhook events, can return
+         * `null`. To find a key that a replay returns as `null`, read the resource. Older records
+         * can return their key when the creating caller is unknown. idempotency_key.anyOf[2]
+         * (Value): null. order_id (Optional): string or null. ID of the Flint order the redemption
+         * pays for. `null` when `source_type` is `external`. order_id.anyOf[1] (Value): string. ID
+         * of the Flint order the redemption pays for. `null` when `source_type` is `external`.
+         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
+         * order_payment_attempt_id (Optional): string or null. The order payment attempt the
+         * redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. order_payment_attempt_id.anyOf[1] (Value): string. The order payment attempt
+         * the redemption belongs to. Set for source_type flint_order. `null` when `source_type` is
+         * `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+         * order_payment_attempt_id.anyOf[2] (Value): null. refunded_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Total refunded against this redemption across all
+         * refunds. Each refund lists its share in `tender_allocations`. refunded_money.anyOf[1]
+         * (Value): {@link MoneyValuePreviousAttributes}. refunded_money.anyOf[2] (Value): null.
+         * remaining_refundable_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * Captured value available to refund to this redemption. Order redemption reads account
+         * for refunds and value reserved by exchanges or order edits. Zero while the redemption is
+         * reserved, canceled, or expired. remaining_refundable_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. remaining_refundable_money.anyOf[2] (Value): null.
+         * requested_money (Optional): {@link MoneyValuePreviousAttributes} or null. The amount
+         * requested when the redemption was created. requested_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. requested_money.anyOf[2] (Value): null. reserved_money
+         * (Optional): {@link MoneyValuePreviousAttributes} or null. The value held on the card for
+         * this redemption while it is reserved. reserved_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. reserved_money.anyOf[2] (Value): null. sale_reference
+         * (Optional): string or null. Your reference for the sale the redemption pays for. Set for
+         * source_type external. `null` when `source_type` is `flint_order`.
+         * sale_reference.anyOf[1] (Value): string. Your reference for the sale the redemption pays
+         * for. Set for source_type external. `null` when `source_type` is `flint_order`.
+         * maxLength: 255. sale_reference.anyOf[2] (Value): null. source_type (Optional): string or
+         * null. What the redemption pays for: a sale you record, or a Flint order's payment. Value
+         * enum: "external", "flint_order". source_type.anyOf[1] (Value): string. What the
+         * redemption pays for: a sale you record, or a Flint order's payment. Value enum:
+         * "external", "flint_order". source_type.anyOf[2] (Value): null. status (Optional): string
+         * or null. Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+         * "canceled", "expired". status.anyOf[1] (Value): string. Where the redemption is in its
+         * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired". status.anyOf[2]
+         * (Value): null. supported_actions (Optional): Array of string or null. Lifecycle actions
+         * accepted for the stored redemption, independent of the caller's credentials. capture is
+         * available only before expires_at; cancel remains available until the reservation is
+         * resolved. Reservations for Flint orders are resolved through their payment attempt and
+         * list no actions. [] enum: "capture", "cancel". supported_actions.anyOf[1] (Value): Array
+         * of string. Lifecycle actions accepted for the stored redemption, independent of the
+         * caller's credentials. capture is available only before expires_at; cancel remains
+         * available until the reservation is resolved. Reservations for Flint orders are resolved
+         * through their payment attempt and list no actions. [] enum: "capture", "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "capture", "cancel".
+         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current version of this resource's owned state. Send it as
+         * `expected_version` when changing the resource to reject a stale write. version.anyOf[1]
+         * (Value): integer. Current version of this resource's owned state. Send it as
+         * `expected_version` when changing the resource to reject a stale write. Format: int64.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Whether the redemption spends the value now or reserves it to capture later. Value
+             * enum: "automatic", "manual". anyOf[1] (Value): string. Whether the redemption spends
+             * the value now or reserves it to capture later. Value enum: "automatic", "manual".
+             * anyOf[2] (Value): null.
+             */
+            "capture_mode"?: (("automatic" | "manual" | (string & {})) | (null));
+            /**
+             * The value captured from the card so far. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * When an uncaptured manual reservation expires. `null` when `capture_mode` is
+             * `automatic`, which posts immediately. anyOf[1] (Value): string. When an uncaptured
+             * manual reservation expires. `null` when `capture_mode` is `automatic`, which posts
+             * immediately. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * ID of the gift card the value is spent from. anyOf[1] (Value): string. ID of the
+             * gift card the value is spent from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             * anyOf[2] (Value): null.
+             */
+            "gift_card_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this gift card redemption, prefixed `gcr_`. anyOf[1] (Value):
+             * string. Unique identifier for this gift card redemption, prefixed `gcr_`. Example:
+             * "gcr_01KEZF7C002YD2G2J734RRZTWT". anyOf[2] (Value): null.
+             */
+            "gift_card_redemption_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown. anyOf[1] (Value): string. The Idempotency-Key of the request that
+             * created this resource. `null` when that request sent no key, Flint created the
+             * resource, the reader isn't the caller that created it (another app install, a buyer,
+             * or the merchant reading an app's or buyer's record), or the caller that created an
+             * older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+             * payloads, including replayed responses and webhook events, can return `null`. To
+             * find a key that a replay returns as `null`, read the resource. Older records can
+             * return their key when the creating caller is unknown. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * ID of the Flint order the redemption pays for. `null` when `source_type` is
+             * `external`. anyOf[1] (Value): string. ID of the Flint order the redemption pays for.
+             * `null` when `source_type` is `external`. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             * anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * The order payment attempt the redemption belongs to. Set for source_type
+             * flint_order. `null` when `source_type` is `external`. anyOf[1] (Value): string. The
+             * order payment attempt the redemption belongs to. Set for source_type flint_order.
+             * `null` when `source_type` is `external`. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+             * anyOf[2] (Value): null.
+             */
+            "order_payment_attempt_id"?: ((string) | (null));
+            /**
+             * Total refunded against this redemption across all refunds. Each refund lists its
+             * share in `tender_allocations`. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Captured value available to refund to this redemption. Order redemption reads
+             * account for refunds and value reserved by exchanges or order edits. Zero while the
+             * redemption is reserved, canceled, or expired. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "remaining_refundable_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The amount requested when the redemption was created. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "requested_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The value held on the card for this redemption while it is reserved. anyOf[1]
+             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Your reference for the sale the redemption pays for. Set for source_type external.
+             * `null` when `source_type` is `flint_order`. anyOf[1] (Value): string. Your reference
+             * for the sale the redemption pays for. Set for source_type external. `null` when
+             * `source_type` is `flint_order`. maxLength: 255. anyOf[2] (Value): null.
+             */
+            "sale_reference"?: ((string) | (null));
+            /**
+             * What the redemption pays for: a sale you record, or a Flint order's payment. Value
+             * enum: "external", "flint_order". anyOf[1] (Value): string. What the redemption pays
+             * for: a sale you record, or a Flint order's payment. Value enum: "external",
+             * "flint_order". anyOf[2] (Value): null.
+             */
+            "source_type"?: (("external" | "flint_order" | (string & {})) | (null));
+            /**
+             * Where the redemption is in its lifecycle. Value enum: "reserved", "succeeded",
+             * "canceled", "expired". anyOf[1] (Value): string. Where the redemption is in its
+             * lifecycle. Value enum: "reserved", "succeeded", "canceled", "expired". anyOf[2]
+             * (Value): null.
+             */
+            "status"?: (("reserved" | "succeeded" | "canceled" | "expired" | (string & {})) | (null));
+            /**
+             * Lifecycle actions accepted for the stored redemption, independent of the caller's
+             * credentials. capture is available only before expires_at; cancel remains available
+             * until the reservation is resolved. Reservations for Flint orders are resolved
+             * through their payment attempt and list no actions. [] enum: "capture", "cancel".
+             * anyOf[1] (Value): Array of string. Lifecycle actions accepted for the stored
+             * redemption, independent of the caller's credentials. capture is available only
+             * before expires_at; cancel remains available until the reservation is resolved.
+             * Reservations for Flint orders are resolved through their payment attempt and list no
+             * actions. [] enum: "capture", "cancel". anyOf[1][] (Value): string. Value enum:
+             * "capture", "cancel". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"capture" | "cancel" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: int64. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "gift_card_redemption.updated". */
+    "event_type"?: "gift_card_redemption.updated";
+});
+export type GiftCardRedemptionsCancelParams = (InputValue<GiftCardVersionRequestInput> | {
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardRedemptionsCaptureParams = GiftCardRedemptionsCancelParams;
+export type GiftCardRedemptionsCreateParams = (CreateGiftCardRedemptionRequestInput)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardRedemptionsGetParams = DisputesAcceptParams;
+export type GiftCardRedemptionsListParams = {
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Exact, case-sensitive filter. maxLength: 255. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id"?: InputValue<string>;
+    /**
+     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
+     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
+     * resources created before caller scoping under the original key. Returns current authorized
+     * resources, not the recorded response. A pending resource does not prove that the operation
+     * succeeded, and an empty list does not prove that it had no effect. A match can show
+     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
+     */
+    "idempotency_key"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter. maxLength: 255. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter on your reference for the sale. Matches only external
+     * redemptions. minLength: 1. maxLength: 255.
+     */
+    "sale_reference"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "external", "flint_order". Value enum: "external", "flint_order". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "external", "flint_order". anyOf[1][]
+     * (Value): string. maxLength: 255. Value enum: "external", "flint_order". anyOf[2] (Value):
+     * string. maxLength: 255. Value enum: "external", "flint_order".
+     */
+    "source_type"?: InputValue<("external" | "flint_order") | readonly ("external" | "flint_order")[]>;
+    /**
+     * Exact, case-sensitive filter. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "canceled", "expired", "reserved", "succeeded". Value enum: "canceled",
+     * "expired", "reserved", "succeeded". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "canceled", "expired", "reserved", "succeeded". anyOf[1][] (Value): string. maxLength: 255.
+     * Value enum: "canceled", "expired", "reserved", "succeeded". anyOf[2] (Value): string.
+     * maxLength: 255. Value enum: "canceled", "expired", "reserved", "succeeded".
+     */
+    "status"?: InputValue<("canceled" | "expired" | "reserved" | "succeeded")
+        | readonly ("canceled" | "expired" | "reserved" | "succeeded")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * Traces a gift card load made by a refund back to its original funding source, root gift card and
+ * load, and source refund.
+ */
+export type GiftCardRefundProvenance = {
+    /**
+     * What the buyer paid for the original funding load. It describes that load, never a new
+     * payment. `null` when no payment amount was recorded. anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2]
+     * (Value): null.
+     */
+    "original_consideration_money": ((MoneyValue) | (null));
+    /**
+     * When the original funding load was created. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "original_created_at": string;
+    /**
+     * Where the original funding value came from. Where the value of a gift card load came from,
+     * such as an external payment, a Flint payment, an import, or an adjustment, with your
+     * reference for it. funding_source_type (Required): string. Where the value came from. Value
+     * enum: "external_payment", "flint_payment", "flint_manual_payment", "import", "adjustment",
+     * "store_credit". customer_id (Optional): string. ID of the customer the funding is attributed
+     * to. Required for `external_payment` and `flint_manual_payment`; optional for `import`.
+     * minLength: 1. maxLength: 255. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * external_reference_id (Required): string. Your reference for the payment or import record
+     * that funded this value, such as a POS sale ID. Required; 1 to 255 characters. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842". order_id (Optional): string. ID of the order that
+     * funded the value. Required for `flint_manual_payment` and `store_credit`; not accepted for
+     * `external_payment` or `import`. minLength: 1. maxLength: 255. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". order_manual_payment_id (Optional): string. ID of the
+     * manual payment on the order that funded the value. Required for `flint_manual_payment`.
+     * minLength: 1. maxLength: 255. Example: "omp_01KEZF7C007J18203RBJKB9TYE". payment_intent_id
+     * (Optional): string. The original payment for flint_payment or store_credit value. For
+     * standalone paid funding, use a captured payment intent without an order_id. Order-linked
+     * payments fund purchased cards or store credit through their order. minLength: 1. maxLength:
+     * 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". refund_id (Optional): string. Refund that
+     * issued this value. Present only when funding_source_type is store_credit. minLength: 1.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". oneOf[1] (Value): {@link
+     * GiftCardFundingSourceExternalPayment}. The `external_payment` variant of
+     * `GiftCardFundingSource`. oneOf[2] (Value): {@link GiftCardFundingSourceFlintPayment}. The
+     * `flint_payment` variant of `GiftCardFundingSource`. oneOf[3] (Value): {@link
+     * GiftCardFundingSourceFlintManualPayment}. The `flint_manual_payment` variant of
+     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImport}. The `import`
+     * variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
+     * GiftCardFundingSourceAdjustment}. The `adjustment` variant of `GiftCardFundingSource`.
+     * oneOf[6] (Value): {@link GiftCardFundingSourceGiftCardRefund}. The `gift_card_refund`
+     * variant of `GiftCardFundingSource`. oneOf[7] (Value): {@link
+     * GiftCardFundingSourceGiftCardPurchaseRefundRecovery}. The
+     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
+     * {@link GiftCardFundingSourceStoreCredit}. The `store_credit` variant of
+     * `GiftCardFundingSource`.
+     */
+    "original_source": ({
+        /**
+         * Value enum: "external_payment", "flint_payment", "flint_manual_payment", "import",
+         * "adjustment", "store_credit".
+         */
+        "funding_source_type"?: unknown;
+    })
+        & (Exclude<GiftCardFundingSource & object, readonly unknown[]>);
+    /**
+     * When the original funding value was received, as recorded on that load. `null` when no
+     * source time was recorded. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "original_source_created_at": string | null;
+    /**
+     * ID of the refund tender allocation that created this load. Empty when a failed gift card
+     * purchase refund created it. Example: "rta_01KEZF7C00KQJTFKK6C47RSMB8".
+     */
+    "refund_allocation_id": string;
+    /**
+     * ID of the gift card that holds the original funding load. It stays the same through any
+     * number of replacement refunds. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "root_gift_card_id": string;
+    /**
+     * ID of the original funding load. It stays the same through any number of replacement
+     * refunds. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC".
+     */
+    "root_gift_card_load_id": string;
+    /**
+     * ID of the gift card the refunded value came from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "source_gift_card_id": string;
+    /**
+     * ID of the redemption whose refund created this load. Empty when a failed gift card purchase
+     * refund created it. Example: "gcr_01KEZF7C002YD2G2J734RRZTWT".
+     */
+    "source_gift_card_redemption_id": string;
+    /**
+     * ID of the gift card purchase refund allocation whose failure created this load. Present only
+     * then. Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA".
+     */
+    "source_purchase_refund_allocation_id"?: string;
+    /**
+     * ID of the refund that includes the failed refund to a payment. Present when that failure
+     * caused Flint to restore value onto this load. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "source_refund_id"?: string;
+};
+export type GiftCardRefundProvenancePreviousAttributes = {
+    /**
+     * What the buyer paid for the original funding load. It describes that load, never a new
+     * payment. `null` when no payment amount was recorded. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "original_consideration_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * When the original funding load was created. RFC3339 timestamp. anyOf[1] (Value): string.
+     * When the original funding load was created. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "original_created_at"?: ((string) | (null));
+    /**
+     * Where the original funding value came from. anyOf[1] (Value): object and {@link
+     * GiftCardFundingSourcePreviousAttributes} and ({@link
+     * GiftCardFundingSourceExternalPaymentPreviousAttributes} or {@link
+     * GiftCardFundingSourceFlintPaymentPreviousAttributes} or {@link
+     * GiftCardFundingSourceFlintManualPaymentPreviousAttributes} or {@link
+     * GiftCardFundingSourceImportPreviousAttributes} or {@link
+     * GiftCardFundingSourceAdjustmentPreviousAttributes} or {@link
+     * GiftCardFundingSourceGiftCardRefundPreviousAttributes} or {@link
+     * GiftCardFundingSourceGiftCardPurchaseRefundRecoveryPreviousAttributes} or {@link
+     * GiftCardFundingSourceStoreCreditPreviousAttributes}). anyOf[1].funding_source_type
+     * (Optional): Alternative shapes (see declared variants) and (string or null). Where the value
+     * came from. Value enum: "external_payment", "flint_payment", "flint_manual_payment",
+     * "import", "adjustment", "store_credit". anyOf[1].funding_source_type.anyOf[1] (Value): any.
+     * Value enum: "external_payment", "flint_payment", "flint_manual_payment", "import",
+     * "adjustment", "store_credit". anyOf[1].funding_source_type.anyOf[2] (Value): null.
+     * anyOf[1].funding_source_type.anyOf[1] (Value): string. Where the value came from. Value
+     * enum: "external_payment", "flint_payment", "flint_manual_payment", "import", "adjustment",
+     * "gift_card_refund", "gift_card_purchase_refund_recovery", "store_credit".
+     * anyOf[1].customer_id (Optional): string or null. ID of the customer the funding is
+     * attributed to. Required for `external_payment` and `flint_manual_payment`; optional for
+     * `import`. anyOf[1].customer_id.anyOf[1] (Value): string. ID of the customer the funding is
+     * attributed to. Required for `external_payment` and `flint_manual_payment`; optional for
+     * `import`. minLength: 1. maxLength: 255. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * anyOf[1].customer_id.anyOf[2] (Value): null. anyOf[1].external_reference_id (Optional):
+     * string or null. Your reference for the payment or import record that funded this value, such
+     * as a POS sale ID. Required; 1 to 255 characters. anyOf[1].external_reference_id.anyOf[1]
+     * (Value): string. Your reference for the payment or import record that funded this value,
+     * such as a POS sale ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example:
+     * "warehouse-1842". anyOf[1].external_reference_id.anyOf[2] (Value): null. anyOf[1].order_id
+     * (Optional): string or null. ID of the order that funded the value. Required for
+     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
+     * anyOf[1].order_id.anyOf[1] (Value): string. ID of the order that funded the value. Required
+     * for `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or
+     * `import`. minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * anyOf[1].order_id.anyOf[2] (Value): null. anyOf[1].order_manual_payment_id (Optional):
+     * string or null. ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. anyOf[1].order_manual_payment_id.anyOf[1] (Value): string. ID of the
+     * manual payment on the order that funded the value. Required for `flint_manual_payment`.
+     * minLength: 1. maxLength: 255. Example: "omp_01KEZF7C007J18203RBJKB9TYE".
+     * anyOf[1].order_manual_payment_id.anyOf[2] (Value): null. anyOf[1].payment_intent_id
+     * (Optional): string or null. The original payment for flint_payment or store_credit value.
+     * For standalone paid funding, use a captured payment intent without an order_id. Order-linked
+     * payments fund purchased cards or store credit through their order.
+     * anyOf[1].payment_intent_id.anyOf[1] (Value): string. The original payment for flint_payment
+     * or store_credit value. For standalone paid funding, use a captured payment intent without an
+     * order_id. Order-linked payments fund purchased cards or store credit through their order.
+     * minLength: 1. maxLength: 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * anyOf[1].payment_intent_id.anyOf[2] (Value): null. anyOf[1].refund_id (Optional): string or
+     * null. Refund that issued this value. Present only when funding_source_type is store_credit.
+     * anyOf[1].refund_id.anyOf[1] (Value): string. Refund that issued this value. Present only
+     * when funding_source_type is store_credit. minLength: 1. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[1].refund_id.anyOf[2] (Value): null.
+     * anyOf[1].anyOf[1] (Value): {@link GiftCardFundingSourceExternalPaymentPreviousAttributes}.
+     * anyOf[1].anyOf[2] (Value): {@link GiftCardFundingSourceFlintPaymentPreviousAttributes}.
+     * anyOf[1].anyOf[3] (Value): {@link
+     * GiftCardFundingSourceFlintManualPaymentPreviousAttributes}. anyOf[1].anyOf[4] (Value):
+     * {@link GiftCardFundingSourceImportPreviousAttributes}. anyOf[1].anyOf[5] (Value): {@link
+     * GiftCardFundingSourceAdjustmentPreviousAttributes}. anyOf[1].anyOf[6] (Value): {@link
+     * GiftCardFundingSourceGiftCardRefundPreviousAttributes}. anyOf[1].anyOf[7] (Value): {@link
+     * GiftCardFundingSourceGiftCardPurchaseRefundRecoveryPreviousAttributes}. anyOf[1].anyOf[8]
+     * (Value): {@link GiftCardFundingSourceStoreCreditPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "original_source"?: ((({
+        /**
+         * Value enum: "external_payment", "flint_payment", "flint_manual_payment", "import",
+         * "adjustment", "store_credit". anyOf[1] (Value): any. Value enum: "external_payment",
+         * "flint_payment", "flint_manual_payment", "import", "adjustment", "store_credit".
+         * anyOf[2] (Value): null.
+         */
+        "funding_source_type"?: ((unknown) | (null) | (unknown));
+    })
+        & (Exclude<GiftCardFundingSourcePreviousAttributes & object, readonly unknown[]>))
+        | (null));
+    /**
+     * When the original funding value was received, as recorded on that load. `null` when no
+     * source time was recorded. anyOf[1] (Value): string. When the original funding value was
+     * received, as recorded on that load. `null` when no source time was recorded. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "original_source_created_at"?: ((string) | (null));
+    /**
+     * ID of the refund tender allocation that created this load. Empty when a failed gift card
+     * purchase refund created it. anyOf[1] (Value): string. ID of the refund tender allocation
+     * that created this load. Empty when a failed gift card purchase refund created it. Example:
+     * "rta_01KEZF7C00KQJTFKK6C47RSMB8". anyOf[2] (Value): null.
+     */
+    "refund_allocation_id"?: ((string) | (null));
+    /**
+     * ID of the gift card that holds the original funding load. It stays the same through any
+     * number of replacement refunds. anyOf[1] (Value): string. ID of the gift card that holds the
+     * original funding load. It stays the same through any number of replacement refunds. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+     */
+    "root_gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the original funding load. It stays the same through any number of replacement
+     * refunds. anyOf[1] (Value): string. ID of the original funding load. It stays the same
+     * through any number of replacement refunds. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC".
+     * anyOf[2] (Value): null.
+     */
+    "root_gift_card_load_id"?: ((string) | (null));
+    /**
+     * ID of the gift card the refunded value came from. anyOf[1] (Value): string. ID of the gift
+     * card the refunded value came from. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2]
+     * (Value): null.
+     */
+    "source_gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the redemption whose refund created this load. Empty when a failed gift card purchase
+     * refund created it. anyOf[1] (Value): string. ID of the redemption whose refund created this
+     * load. Empty when a failed gift card purchase refund created it. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT". anyOf[2] (Value): null.
+     */
+    "source_gift_card_redemption_id"?: ((string) | (null));
+    /**
+     * ID of the gift card purchase refund allocation whose failure created this load. Present only
+     * then. anyOf[1] (Value): string. ID of the gift card purchase refund allocation whose failure
+     * created this load. Present only then. Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA". anyOf[2]
+     * (Value): null.
+     */
+    "source_purchase_refund_allocation_id"?: ((string) | (null));
+    /**
+     * ID of the refund that includes the failed refund to a payment. Present when that failure
+     * caused Flint to restore value onto this load. anyOf[1] (Value): string. ID of the refund
+     * that includes the failed refund to a payment. Present when that failure caused Flint to
+     * restore value onto this load. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value):
+     * null.
+     */
+    "source_refund_id"?: ((string) | (null));
+};
+/** A response containing `GiftCard` data. */
+export type GiftCardResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Merchant-issued
+     * purchased gift card. Posted balance includes reserved value; available value is balance
+     * minus reservations. Frozen value remains part of outstanding liability. Gift cards are
+     * independent resources and cannot be transferred across merchants or currencies.
+     */
+    "data": GiftCard;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A restriction on a gift card, either a merchant freeze or a funding dispute, with its reason or
+ * dispute details.
+ */
+export type GiftCardRestriction = {
+    /**
+     * Present only for type funding_dispute. The dispute on the payment that funded value on this
+     * card. pattern: ^du_[0-9A-HJKMNP-TV-Z]{26}$. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     */
+    "dispute_id"?: string;
+    /**
+     * Present only for type funding_dispute. A copy of the funding dispute's current state. lost
+     * means the loss must be honored with a gift card funding disposition before the card can be
+     * spent. Value enum: "open", "lost".
+     */
+    "dispute_status"?: "open" | "lost" | (string & {});
+    /**
+     * Present only for type merchant_freeze. The merchant's freeze reason. Value enum:
+     * "suspicious_activity", "customer_request", "support_issue".
+     */
+    "reason"?: "suspicious_activity" | "customer_request" | "support_issue" | (string & {});
+    /**
+     * The kind of restriction. merchant_freeze is a freeze requested by the merchant.
+     * funding_dispute is a dispute on the payment that funded value on this card. Value enum:
+     * "merchant_freeze", "funding_dispute".
+     */
+    "type": "merchant_freeze" | "funding_dispute" | (string & {});
+};
+export type GiftCardRestrictionPreviousAttributes = {
+    /**
+     * Present only for type funding_dispute. The dispute on the payment that funded value on this
+     * card. anyOf[1] (Value): string. Present only for type funding_dispute. The dispute on the
+     * payment that funded value on this card. pattern: ^du_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+     */
+    "dispute_id"?: ((string) | (null));
+    /**
+     * Present only for type funding_dispute. A copy of the funding dispute's current state. lost
+     * means the loss must be honored with a gift card funding disposition before the card can be
+     * spent. Value enum: "open", "lost". anyOf[1] (Value): string. Present only for type
+     * funding_dispute. A copy of the funding dispute's current state. lost means the loss must be
+     * honored with a gift card funding disposition before the card can be spent. Value enum:
+     * "open", "lost". anyOf[2] (Value): null.
+     */
+    "dispute_status"?: (("open" | "lost" | (string & {})) | (null));
+    /**
+     * Present only for type merchant_freeze. The merchant's freeze reason. Value enum:
+     * "suspicious_activity", "customer_request", "support_issue". anyOf[1] (Value): string.
+     * Present only for type merchant_freeze. The merchant's freeze reason. Value enum:
+     * "suspicious_activity", "customer_request", "support_issue". anyOf[2] (Value): null.
+     */
+    "reason"?: (("suspicious_activity" | "customer_request" | "support_issue" | (string & {})) | (null));
+    /**
+     * The kind of restriction. merchant_freeze is a freeze requested by the merchant.
+     * funding_dispute is a dispute on the payment that funded value on this card. Value enum:
+     * "merchant_freeze", "funding_dispute". anyOf[1] (Value): string. The kind of restriction.
+     * merchant_freeze is a freeze requested by the merchant. funding_dispute is a dispute on the
+     * payment that funded value on this card. Value enum: "merchant_freeze", "funding_dispute".
+     * anyOf[2] (Value): null.
+     */
+    "type"?: (("merchant_freeze" | "funding_dispute" | (string & {})) | (null));
+};
+/**
+ * Immutable posted financial movement with signed amount, per-card sequence, merchant sequence and
+ * balance snapshots. Corrections create new transactions.
+ */
+export type GiftCardTransaction = {
+    /**
+     * Signed change to the card's balance: positive amounts add value and negative amounts remove
+     * it. balance_after_money is balance_before_money plus this amount; funding_loss_accepted
+     * records a decision and moves 0. Signed monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * The card's balance immediately after this transaction. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "balance_after_money": MoneyValue;
+    /**
+     * The card's balance immediately before this transaction. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "balance_before_money": MoneyValue;
+    /**
+     * Your reference for the cash you paid the buyer outside Flint. `null` when the transaction is
+     * not a cash_out. maxLength: 255.
+     */
+    "cash_out_reference": string | null;
+    /**
+     * Gift card whose balance this transaction changed. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /** Stable identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936". */
+    "gift_card_transaction_id": string;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Older records can return
+     * their key when the creating caller is unknown.
+     */
+    "idempotency_key": string | null;
+    /**
+     * Position of this transaction among all of your gift card transactions in this environment.
+     * It increases by one with each posted transaction, and the transaction list is ordered by it.
+     * Format: int64.
+     */
+    "merchant_sequence": number;
+    /**
+     * Order this transaction belongs to, when there is one. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * When the transaction was posted to the card. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "posted_at": string;
+    /**
+     * Your adjustment reason on adjustment transactions, and customer_request on cash_out. `null`
+     * when the transaction is any other type. Value enum: "complimentary",
+     * "balance_accidentally_decreased", "support_issue", "suspicious_activity",
+     * "balance_accidentally_increased", "customer_request", null.
+     */
+    "reason": "complimentary"
+        | "balance_accidentally_decreased"
+        | "support_issue"
+        | "suspicious_activity"
+        | "balance_accidentally_increased"
+        | "customer_request"
+        | null
+        | (string & {})
+        | null;
+    /**
+     * Position of this transaction in the card's history. It increases by one with each
+     * transaction posted to the card. Format: int64.
+     */
+    "sequence": number;
+    /**
+     * The resource that caused this transaction, such as a gift_card_load, gift_card_redemption,
+     * refund, or gift_card_funding_disposition. `null` when the cause has no public resource.
+     * anyOf[1] (Value): {@link ResourceReference}. A reference to another resource by
+     * `resource_type` and `resource_id`. anyOf[2] (Value): null.
+     */
+    "source": ((ResourceReference) | (null));
+    /**
+     * Kind of movement, such as load, redeem, refund, adjustment, or cash_out. Value enum: "load",
+     * "import", "redeem", "refund", "refund_transfer", "adjustment", "cash_out",
+     * "purchase_reversal", "funding_loss_accepted", "purchase_refund_recovery",
+     * "purchase_refund_recovery_transfer".
+     */
+    "transaction_type": "load"
+        | "import"
+        | "redeem"
+        | "refund"
+        | "refund_transfer"
+        | "adjustment"
+        | "cash_out"
+        | "purchase_reversal"
+        | "funding_loss_accepted"
+        | "purchase_refund_recovery"
+        | "purchase_refund_recovery_transfer"
+        | (string & {});
+};
+export type GiftCardTransactionCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "balance_after_money": MoneyValue;
+            "balance_before_money": MoneyValue;
+            "cash_out_reference": string | null;
+            "gift_card_id": string;
+            "gift_card_transaction_id": string;
+            "idempotency_key": string | null;
+            "merchant_sequence": number;
+            "order_id"?: string;
+            "posted_at": string;
+            "reason": "complimentary"
+                | "balance_accidentally_decreased"
+                | "support_issue"
+                | "suspicious_activity"
+                | "balance_accidentally_increased"
+                | "customer_request"
+                | null
+                | (string & {})
+                | null;
+            "sequence": number;
+            "source": ((ResourceReference) | (null));
+            "transaction_type": "load"
+                | "import"
+                | "redeem"
+                | "refund"
+                | "refund_transfer"
+                | "adjustment"
+                | "cash_out"
+                | "purchase_reversal"
+                | "funding_loss_accepted"
+                | "purchase_refund_recovery"
+                | "purchase_refund_recovery_transfer"
+                | (string & {});
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "gift_card_transaction.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "balance_after_money": MoneyValue;
+            "balance_before_money": MoneyValue;
+            "cash_out_reference": string | null;
+            "gift_card_id": string;
+            "gift_card_transaction_id": string;
+            "idempotency_key": string | null;
+            "merchant_sequence": number;
+            "order_id"?: string;
+            "posted_at": string;
+            "reason": "complimentary"
+                | "balance_accidentally_decreased"
+                | "support_issue"
+                | "suspicious_activity"
+                | "balance_accidentally_increased"
+                | "customer_request"
+                | null
+                | (string & {})
+                | null;
+            "sequence": number;
+            "source": ((ResourceReference) | (null));
+            "transaction_type": "load"
+                | "import"
+                | "redeem"
+                | "refund"
+                | "refund_transfer"
+                | "adjustment"
+                | "cash_out"
+                | "purchase_reversal"
+                | "funding_loss_accepted"
+                | "purchase_refund_recovery"
+                | "purchase_refund_recovery_transfer"
+                | (string & {});
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "gift_card_transaction.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "gift_card_transaction.created";
+});
+/**
+ * The `gift_card_transaction.created` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type GiftCardTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Signed change to the
+     * card's balance: positive amounts add value and negative amounts remove it.
+     * balance_after_money is balance_before_money plus this amount; funding_loss_accepted records
+     * a decision and moves 0. Signed monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code. object.balance_after_money (Required): {@link MoneyValue}. The
+     * card's balance immediately after this transaction. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. object.balance_before_money (Required): {@link
+     * MoneyValue}. The card's balance immediately before this transaction. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.cash_out_reference
+     * (Required): string or null. Your reference for the cash you paid the buyer outside Flint.
+     * `null` when the transaction is not a cash_out. maxLength: 255. object.gift_card_id
+     * (Required): string. Gift card whose balance this transaction changed. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". object.gift_card_transaction_id (Required): string. Stable
+     * identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936".
+     * object.idempotency_key (Required): string or null. The Idempotency-Key of the request that
+     * created this resource. `null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+     * responses and webhook events, can return `null`. To find a key that a replay returns as
+     * `null`, read the resource. Older records can return their key when the creating caller is
+     * unknown. object.merchant_sequence (Required): integer. Position of this transaction among
+     * all of your gift card transactions in this environment. It increases by one with each posted
+     * transaction, and the transaction list is ordered by it. Format: int64. object.order_id
+     * (Optional): string. Order this transaction belongs to, when there is one. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". object.posted_at (Required): string. When the transaction
+     * was posted to the card. Format: date-time. Example: "2026-08-02T16:00:00Z". object.reason
+     * (Required): string or null. Your adjustment reason on adjustment transactions, and
+     * customer_request on cash_out. `null` when the transaction is any other type. Value enum:
+     * "complimentary", "balance_accidentally_decreased", "support_issue", "suspicious_activity",
+     * "balance_accidentally_increased", "customer_request", null. object.sequence (Required):
+     * integer. Position of this transaction in the card's history. It increases by one with each
+     * transaction posted to the card. Format: int64. object.source (Required): {@link
+     * ResourceReference} or null. The resource that caused this transaction, such as a
+     * gift_card_load, gift_card_redemption, refund, or gift_card_funding_disposition. `null` when
+     * the cause has no public resource. object.source.anyOf[1] (Value): {@link ResourceReference}.
+     * A reference to another resource by `resource_type` and `resource_id`. object.source.anyOf[2]
+     * (Value): null. object.transaction_type (Required): string. Kind of movement, such as load,
+     * redeem, refund, adjustment, or cash_out. Value enum: "load", "import", "redeem", "refund",
+     * "refund_transfer", "adjustment", "cash_out", "purchase_reversal", "funding_loss_accepted",
+     * "purchase_refund_recovery", "purchase_refund_recovery_transfer".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Signed change to the card's balance:
+         * positive amounts add value and negative amounts remove it. balance_after_money is
+         * balance_before_money plus this amount; funding_loss_accepted records a decision and
+         * moves 0. Signed monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. balance_after_money (Required): {@link MoneyValue}. The card's balance
+         * immediately after this transaction. Monetary amount represented as integer minor units
+         * plus an ISO 4217 currency code. balance_before_money (Required): {@link MoneyValue}. The
+         * card's balance immediately before this transaction. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. cash_out_reference (Required):
+         * string or null. Your reference for the cash you paid the buyer outside Flint. `null`
+         * when the transaction is not a cash_out. maxLength: 255. gift_card_id (Required): string.
+         * Gift card whose balance this transaction changed. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_transaction_id (Required): string. Stable
+         * identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936".
+         * idempotency_key (Required): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Older records can return their key when the
+         * creating caller is unknown. merchant_sequence (Required): integer. Position of this
+         * transaction among all of your gift card transactions in this environment. It increases
+         * by one with each posted transaction, and the transaction list is ordered by it. Format:
+         * int64. order_id (Optional): string. Order this transaction belongs to, when there is
+         * one. Example: "ord_01KEZF7C0054GQKJ142A8X367A". posted_at (Required): string. When the
+         * transaction was posted to the card. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * reason (Required): string or null. Your adjustment reason on adjustment transactions,
+         * and customer_request on cash_out. `null` when the transaction is any other type. Value
+         * enum: "complimentary", "balance_accidentally_decreased", "support_issue",
+         * "suspicious_activity", "balance_accidentally_increased", "customer_request", null.
+         * sequence (Required): integer. Position of this transaction in the card's history. It
+         * increases by one with each transaction posted to the card. Format: int64. source
+         * (Required): {@link ResourceReference} or null. The resource that caused this
+         * transaction, such as a gift_card_load, gift_card_redemption, refund, or
+         * gift_card_funding_disposition. `null` when the cause has no public resource.
+         * source.anyOf[1] (Value): {@link ResourceReference}. A reference to another resource by
+         * `resource_type` and `resource_id`. source.anyOf[2] (Value): null. transaction_type
+         * (Required): string. Kind of movement, such as load, redeem, refund, adjustment, or
+         * cash_out. Value enum: "load", "import", "redeem", "refund", "refund_transfer",
+         * "adjustment", "cash_out", "purchase_reversal", "funding_loss_accepted",
+         * "purchase_refund_recovery", "purchase_refund_recovery_transfer".
+         */
+        "object": {
+            /**
+             * Signed change to the card's balance: positive amounts add value and negative amounts
+             * remove it. balance_after_money is balance_before_money plus this amount;
+             * funding_loss_accepted records a decision and moves 0. Signed monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * The card's balance immediately after this transaction. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
+             */
+            "balance_after_money": MoneyValue;
+            /**
+             * The card's balance immediately before this transaction. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
+             */
+            "balance_before_money": MoneyValue;
+            /**
+             * Your reference for the cash you paid the buyer outside Flint. `null` when the
+             * transaction is not a cash_out. maxLength: 255.
+             */
+            "cash_out_reference": string | null;
+            /**
+             * Gift card whose balance this transaction changed. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /** Stable identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936". */
+            "gift_card_transaction_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown.
+             */
+            "idempotency_key": string | null;
+            /**
+             * Position of this transaction among all of your gift card transactions in this
+             * environment. It increases by one with each posted transaction, and the transaction
+             * list is ordered by it. Format: int64.
+             */
+            "merchant_sequence": number;
+            /**
+             * Order this transaction belongs to, when there is one. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * When the transaction was posted to the card. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "posted_at": string;
+            /**
+             * Your adjustment reason on adjustment transactions, and customer_request on cash_out.
+             * `null` when the transaction is any other type. Value enum: "complimentary",
+             * "balance_accidentally_decreased", "support_issue", "suspicious_activity",
+             * "balance_accidentally_increased", "customer_request", null.
+             */
+            "reason": "complimentary"
+                | "balance_accidentally_decreased"
+                | "support_issue"
+                | "suspicious_activity"
+                | "balance_accidentally_increased"
+                | "customer_request"
+                | null
+                | (string & {})
+                | null;
+            /**
+             * Position of this transaction in the card's history. It increases by one with each
+             * transaction posted to the card. Format: int64.
+             */
+            "sequence": number;
+            /**
+             * The resource that caused this transaction, such as a gift_card_load,
+             * gift_card_redemption, refund, or gift_card_funding_disposition. `null` when the
+             * cause has no public resource. anyOf[1] (Value): {@link ResourceReference}. A
+             * reference to another resource by `resource_type` and `resource_id`. anyOf[2]
+             * (Value): null.
+             */
+            "source": ((ResourceReference) | (null));
+            /**
+             * Kind of movement, such as load, redeem, refund, adjustment, or cash_out. Value enum:
+             * "load", "import", "redeem", "refund", "refund_transfer", "adjustment", "cash_out",
+             * "purchase_reversal", "funding_loss_accepted", "purchase_refund_recovery",
+             * "purchase_refund_recovery_transfer".
+             */
+            "transaction_type": "load"
+                | "import"
+                | "redeem"
+                | "refund"
+                | "refund_transfer"
+                | "adjustment"
+                | "cash_out"
+                | "purchase_reversal"
+                | "funding_loss_accepted"
+                | "purchase_refund_recovery"
+                | "purchase_refund_recovery_transfer"
+                | (string & {});
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "gift_card_transaction.created". */
+    "event_type"?: "gift_card_transaction.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `gift_card_transaction.created` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type GiftCardTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Signed change to the
+     * card's balance: positive amounts add value and negative amounts remove it.
+     * balance_after_money is balance_before_money plus this amount; funding_loss_accepted records
+     * a decision and moves 0. Signed monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code. object.balance_after_money (Required): {@link MoneyValue}. The
+     * card's balance immediately after this transaction. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. object.balance_before_money (Required): {@link
+     * MoneyValue}. The card's balance immediately before this transaction. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.cash_out_reference
+     * (Required): string or null. Your reference for the cash you paid the buyer outside Flint.
+     * `null` when the transaction is not a cash_out. maxLength: 255. object.gift_card_id
+     * (Required): string. Gift card whose balance this transaction changed. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". object.gift_card_transaction_id (Required): string. Stable
+     * identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936".
+     * object.idempotency_key (Required): string or null. The Idempotency-Key of the request that
+     * created this resource. `null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+     * responses and webhook events, can return `null`. To find a key that a replay returns as
+     * `null`, read the resource. Older records can return their key when the creating caller is
+     * unknown. object.merchant_sequence (Required): integer. Position of this transaction among
+     * all of your gift card transactions in this environment. It increases by one with each posted
+     * transaction, and the transaction list is ordered by it. Format: int64. object.order_id
+     * (Optional): string. Order this transaction belongs to, when there is one. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". object.posted_at (Required): string. When the transaction
+     * was posted to the card. Format: date-time. Example: "2026-08-02T16:00:00Z". object.reason
+     * (Required): string or null. Your adjustment reason on adjustment transactions, and
+     * customer_request on cash_out. `null` when the transaction is any other type. Value enum:
+     * "complimentary", "balance_accidentally_decreased", "support_issue", "suspicious_activity",
+     * "balance_accidentally_increased", "customer_request", null. object.sequence (Required):
+     * integer. Position of this transaction in the card's history. It increases by one with each
+     * transaction posted to the card. Format: int64. object.source (Required): {@link
+     * ResourceReference} or null. The resource that caused this transaction, such as a
+     * gift_card_load, gift_card_redemption, refund, or gift_card_funding_disposition. `null` when
+     * the cause has no public resource. object.source.anyOf[1] (Value): {@link ResourceReference}.
+     * A reference to another resource by `resource_type` and `resource_id`. object.source.anyOf[2]
+     * (Value): null. object.transaction_type (Required): string. Kind of movement, such as load,
+     * redeem, refund, adjustment, or cash_out. Value enum: "load", "import", "redeem", "refund",
+     * "refund_transfer", "adjustment", "cash_out", "purchase_reversal", "funding_loss_accepted",
+     * "purchase_refund_recovery", "purchase_refund_recovery_transfer".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Signed change to the card's balance:
+         * positive amounts add value and negative amounts remove it. balance_after_money is
+         * balance_before_money plus this amount; funding_loss_accepted records a decision and
+         * moves 0. Signed monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. balance_after_money (Required): {@link MoneyValue}. The card's balance
+         * immediately after this transaction. Monetary amount represented as integer minor units
+         * plus an ISO 4217 currency code. balance_before_money (Required): {@link MoneyValue}. The
+         * card's balance immediately before this transaction. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. cash_out_reference (Required):
+         * string or null. Your reference for the cash you paid the buyer outside Flint. `null`
+         * when the transaction is not a cash_out. maxLength: 255. gift_card_id (Required): string.
+         * Gift card whose balance this transaction changed. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_transaction_id (Required): string. Stable
+         * identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936".
+         * idempotency_key (Required): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Older records can return their key when the
+         * creating caller is unknown. merchant_sequence (Required): integer. Position of this
+         * transaction among all of your gift card transactions in this environment. It increases
+         * by one with each posted transaction, and the transaction list is ordered by it. Format:
+         * int64. order_id (Optional): string. Order this transaction belongs to, when there is
+         * one. Example: "ord_01KEZF7C0054GQKJ142A8X367A". posted_at (Required): string. When the
+         * transaction was posted to the card. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * reason (Required): string or null. Your adjustment reason on adjustment transactions,
+         * and customer_request on cash_out. `null` when the transaction is any other type. Value
+         * enum: "complimentary", "balance_accidentally_decreased", "support_issue",
+         * "suspicious_activity", "balance_accidentally_increased", "customer_request", null.
+         * sequence (Required): integer. Position of this transaction in the card's history. It
+         * increases by one with each transaction posted to the card. Format: int64. source
+         * (Required): {@link ResourceReference} or null. The resource that caused this
+         * transaction, such as a gift_card_load, gift_card_redemption, refund, or
+         * gift_card_funding_disposition. `null` when the cause has no public resource.
+         * source.anyOf[1] (Value): {@link ResourceReference}. A reference to another resource by
+         * `resource_type` and `resource_id`. source.anyOf[2] (Value): null. transaction_type
+         * (Required): string. Kind of movement, such as load, redeem, refund, adjustment, or
+         * cash_out. Value enum: "load", "import", "redeem", "refund", "refund_transfer",
+         * "adjustment", "cash_out", "purchase_reversal", "funding_loss_accepted",
+         * "purchase_refund_recovery", "purchase_refund_recovery_transfer".
+         */
+        "object": {
+            /**
+             * Signed change to the card's balance: positive amounts add value and negative amounts
+             * remove it. balance_after_money is balance_before_money plus this amount;
+             * funding_loss_accepted records a decision and moves 0. Signed monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * The card's balance immediately after this transaction. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
+             */
+            "balance_after_money": MoneyValue;
+            /**
+             * The card's balance immediately before this transaction. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
+             */
+            "balance_before_money": MoneyValue;
+            /**
+             * Your reference for the cash you paid the buyer outside Flint. `null` when the
+             * transaction is not a cash_out. maxLength: 255.
+             */
+            "cash_out_reference": string | null;
+            /**
+             * Gift card whose balance this transaction changed. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /** Stable identifier of the transaction. Example: "gct_01KEZF7C006Q1VC3M2DXJ6T936". */
+            "gift_card_transaction_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Older records can return their key when the creating
+             * caller is unknown.
+             */
+            "idempotency_key": string | null;
+            /**
+             * Position of this transaction among all of your gift card transactions in this
+             * environment. It increases by one with each posted transaction, and the transaction
+             * list is ordered by it. Format: int64.
+             */
+            "merchant_sequence": number;
+            /**
+             * Order this transaction belongs to, when there is one. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * When the transaction was posted to the card. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "posted_at": string;
+            /**
+             * Your adjustment reason on adjustment transactions, and customer_request on cash_out.
+             * `null` when the transaction is any other type. Value enum: "complimentary",
+             * "balance_accidentally_decreased", "support_issue", "suspicious_activity",
+             * "balance_accidentally_increased", "customer_request", null.
+             */
+            "reason": "complimentary"
+                | "balance_accidentally_decreased"
+                | "support_issue"
+                | "suspicious_activity"
+                | "balance_accidentally_increased"
+                | "customer_request"
+                | null
+                | (string & {})
+                | null;
+            /**
+             * Position of this transaction in the card's history. It increases by one with each
+             * transaction posted to the card. Format: int64.
+             */
+            "sequence": number;
+            /**
+             * The resource that caused this transaction, such as a gift_card_load,
+             * gift_card_redemption, refund, or gift_card_funding_disposition. `null` when the
+             * cause has no public resource. anyOf[1] (Value): {@link ResourceReference}. A
+             * reference to another resource by `resource_type` and `resource_id`. anyOf[2]
+             * (Value): null.
+             */
+            "source": ((ResourceReference) | (null));
+            /**
+             * Kind of movement, such as load, redeem, refund, adjustment, or cash_out. Value enum:
+             * "load", "import", "redeem", "refund", "refund_transfer", "adjustment", "cash_out",
+             * "purchase_reversal", "funding_loss_accepted", "purchase_refund_recovery",
+             * "purchase_refund_recovery_transfer".
+             */
+            "transaction_type": "load"
+                | "import"
+                | "redeem"
+                | "refund"
+                | "refund_transfer"
+                | "adjustment"
+                | "cash_out"
+                | "purchase_reversal"
+                | "funding_loss_accepted"
+                | "purchase_refund_recovery"
+                | "purchase_refund_recovery_transfer"
+                | (string & {});
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "gift_card_transaction.created". */
+    "event_type"?: "gift_card_transaction.created";
+});
+/** A page of `GiftCardTransaction` objects. */
+export type GiftCardTransactionListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * GiftCardTransaction}. Immutable posted financial movement with signed amount, per-card
+     * sequence, merchant sequence and balance snapshots. Corrections create new transactions.
+     */
+    "data": Array<GiftCardTransaction>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type GiftCardTransactionsListParams = {
+    /**
+     * Exact, case-sensitive filter on your reference for the cash paid to the buyer outside Flint.
+     * Matches only cash_out transactions. minLength: 1. maxLength: 255.
+     */
+    "cash_out_reference"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter. maxLength: 255. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id"?: InputValue<string>;
+    /**
+     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
+     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
+     * resources created before caller scoping under the original key. Returns current authorized
+     * resources, not the recorded response. A pending resource does not prove that the operation
+     * succeeded, and an empty list does not prove that it had no effect. A match can show
+     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
+     */
+    "idempotency_key"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter. maxLength: 255. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /** Inclusive lower bound on posted_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "posted_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on posted_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "posted_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Exact, case-sensitive filter. maxLength: 255. pattern:
+     * ^(gcl|gcpra|gcr|gct|gfd|ref|rta)_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gcl_01KEZF7C00YJED2857SE0J6KWC".
+     */
+    "source_id"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "gift_card_funding_disposition", "gift_card_load", "gift_card_redemption",
+     * "purchase_refund_allocation", "refund", "refund_allocation". Value enum:
+     * "gift_card_funding_disposition", "gift_card_load", "gift_card_redemption",
+     * "purchase_refund_allocation", "refund", "refund_allocation". anyOf[1] (Value): Array of
+     * string. minItems: 1. [] enum: "gift_card_funding_disposition", "gift_card_load",
+     * "gift_card_redemption", "purchase_refund_allocation", "refund", "refund_allocation".
+     * anyOf[1][] (Value): string. maxLength: 255. Value enum: "gift_card_funding_disposition",
+     * "gift_card_load", "gift_card_redemption", "purchase_refund_allocation", "refund",
+     * "refund_allocation". anyOf[2] (Value): string. maxLength: 255. Value enum:
+     * "gift_card_funding_disposition", "gift_card_load", "gift_card_redemption",
+     * "purchase_refund_allocation", "refund", "refund_allocation".
+     */
+    "source_type"?: InputValue<("gift_card_funding_disposition"
+        | "gift_card_load"
+        | "gift_card_redemption"
+        | "purchase_refund_allocation"
+        | "refund"
+        | "refund_allocation")
+        | readonly ("gift_card_funding_disposition"
+        | "gift_card_load"
+        | "gift_card_redemption"
+        | "purchase_refund_allocation"
+        | "refund"
+        | "refund_allocation")[]>;
+    /**
+     * Filter by transaction_type. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "load", "import", "redeem", "refund", "refund_transfer", "adjustment",
+     * "cash_out", "purchase_reversal", "funding_loss_accepted", "purchase_refund_recovery",
+     * "purchase_refund_recovery_transfer". Value enum: "load", "import", "redeem", "refund",
+     * "refund_transfer", "adjustment", "cash_out", "purchase_reversal", "funding_loss_accepted",
+     * "purchase_refund_recovery", "purchase_refund_recovery_transfer". anyOf[1] (Value): Array of
+     * string. minItems: 1. [] enum: "load", "import", "redeem", "refund", "refund_transfer",
+     * "adjustment", "cash_out", "purchase_reversal", "funding_loss_accepted",
+     * "purchase_refund_recovery", "purchase_refund_recovery_transfer". anyOf[1][] (Value): string.
+     * Value enum: "load", "import", "redeem", "refund", "refund_transfer", "adjustment",
+     * "cash_out", "purchase_reversal", "funding_loss_accepted", "purchase_refund_recovery",
+     * "purchase_refund_recovery_transfer". anyOf[2] (Value): string. Value enum: "load", "import",
+     * "redeem", "refund", "refund_transfer", "adjustment", "cash_out", "purchase_reversal",
+     * "funding_loss_accepted", "purchase_refund_recovery", "purchase_refund_recovery_transfer".
+     */
+    "transaction_type"?: InputValue<("load"
+        | "import"
+        | "redeem"
+        | "refund"
+        | "refund_transfer"
+        | "adjustment"
+        | "cash_out"
+        | "purchase_reversal"
+        | "funding_loss_accepted"
+        | "purchase_refund_recovery"
+        | "purchase_refund_recovery_transfer")
+        | readonly ("load"
+        | "import"
+        | "redeem"
+        | "refund"
+        | "refund_transfer"
+        | "adjustment"
+        | "cash_out"
+        | "purchase_reversal"
+        | "funding_loss_accepted"
+        | "purchase_refund_recovery"
+        | "purchase_refund_recovery_transfer")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "available_money": MoneyValue;
+            "balance_money": MoneyValue;
+            "code_source": "generated" | "imported" | (string & {});
+            "created_at": string;
+            "currency": "USD" | (string & {});
+            "customer_id": string | null;
+            "external_reference_id": string | null;
+            "gift_card_id": string;
+            "idempotency_key"?: string | null;
+            "last_loaded_at": string | null;
+            "last_redeemed_at": string | null;
+            "last4": string;
+            "merchant_id": string;
+            "reserved_money": MoneyValue;
+            "restrictions": Array<GiftCardRestriction>;
+            "status": "pending" | "active" | "frozen" | "closed" | (string & {});
+            "supported_actions": Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "available_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "balance_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "code_source"?: (("generated" | "imported" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: (("USD" | (string & {})) | (null));
+            "customer_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_card_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "last_loaded_at"?: ((string) | (null));
+            "last_redeemed_at"?: ((string) | (null));
+            "last4"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "restrictions"?: ((Array<GiftCardRestrictionPreviousAttributes>) | (null));
+            "status"?: (("pending" | "active" | "frozen" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "gift_card.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "available_money": MoneyValue;
+            "balance_money": MoneyValue;
+            "code_source": "generated" | "imported" | (string & {});
+            "created_at": string;
+            "currency": "USD" | (string & {});
+            "customer_id": string | null;
+            "external_reference_id": string | null;
+            "gift_card_id": string;
+            "idempotency_key"?: string | null;
+            "last_loaded_at": string | null;
+            "last_redeemed_at": string | null;
+            "last4": string;
+            "merchant_id": string;
+            "reserved_money": MoneyValue;
+            "restrictions": Array<GiftCardRestriction>;
+            "status": "pending" | "active" | "frozen" | "closed" | (string & {});
+            "supported_actions": Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "available_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "balance_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "code_source"?: (("generated" | "imported" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: (("USD" | (string & {})) | (null));
+            "customer_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "gift_card_id"?: ((string) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "last_loaded_at"?: ((string) | (null));
+            "last_redeemed_at"?: ((string) | (null));
+            "last4"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "restrictions"?: ((Array<GiftCardRestrictionPreviousAttributes>) | (null));
+            "status"?: (("pending" | "active" | "frozen" | "closed" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "gift_card.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "gift_card.updated";
+});
+/**
+ * The `gift_card.updated` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type GiftCardUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.available_money (Required): {@link MoneyValue}. The balance minus
+     * reserved value: what can be spent now. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.balance_money (Required): {@link MoneyValue}. The
+     * posted balance, including value reserved for redemptions in progress. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.code_source
+     * (Required): string. Origin of the current code: generated means Flint issued a random code;
+     * imported means the merchant supplied an existing code during import. Rotating the code
+     * resets this to generated. Value enum: "generated", "imported". object.created_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". Value enum: "USD". object.customer_id (Required):
+     * string or null. ID of the customer associated with the card. `null` when no customer is
+     * associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.external_reference_id
+     * (Required): string or null. Caller-owned identifier for this resource in an external system.
+     * `null` when none is set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * object.gift_card_id (Required): string. Unique identifier for this gift card, prefixed
+     * `gc_`. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". object.idempotency_key (Optional): string
+     * or null. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * object.last_loaded_at (Required): string or null. RFC3339 timestamp. `null` when no value
+     * has been loaded onto the card. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.last_redeemed_at (Required): string or null. RFC3339 timestamp. `null` when the card
+     * has never been redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.last4
+     * (Required): string. Last four characters of the card's current code. Letters are uppercase.
+     * minLength: 4. maxLength: 4. object.merchant_id (Required): string. ID of the merchant this
+     * resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.reserved_money
+     * (Required): {@link MoneyValue}. Value held for redemptions in progress. It isn't available
+     * to other payments until the redemption succeeds or is released. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code. object.restrictions (Required): Array
+     * of {@link GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is
+     * supported only when every restriction is merchant_freeze. A funding_dispute with
+     * dispute_status lost needs a gift card funding disposition. object.restrictions[] (Value):
+     * {@link GiftCardRestriction}. A restriction on a gift card, either a merchant freeze or a
+     * funding dispute, with its reason or dispute details. object.status (Required): string. Where
+     * the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
+     * "active", "frozen", "closed". object.supported_actions (Required): Array of string.
+     * Lifecycle actions accepted for the stored card state, independent of the caller's
+     * credentials. Empty when no action is available. [] enum: "adjust_balance", "cash_out",
+     * "close", "freeze", "unfreeze". object.supported_actions[] (Value): string. Value enum:
+     * "adjust_balance", "cash_out", "close", "freeze", "unfreeze". object.updated_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.available_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. The balance minus reserved value: what can be spent now.
+     * previous_attributes.available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.available_money.anyOf[2] (Value): null.
+     * previous_attributes.balance_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+     * The posted balance, including value reserved for redemptions in progress.
+     * previous_attributes.balance_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.balance_money.anyOf[2] (Value): null. previous_attributes.code_source
+     * (Optional): string or null. Origin of the current code: generated means Flint issued a
+     * random code; imported means the merchant supplied an existing code during import. Rotating
+     * the code resets this to generated. Value enum: "generated", "imported".
+     * previous_attributes.code_source.anyOf[1] (Value): string. Origin of the current code:
+     * generated means Flint issued a random code; imported means the merchant supplied an existing
+     * code during import. Rotating the code resets this to generated. Value enum: "generated",
+     * "imported". previous_attributes.code_source.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.currency (Optional): string or null. ISO 4217 currency code. Value
+     * enum: "USD". previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". Value enum: "USD".
+     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.customer_id
+     * (Optional): string or null. ID of the customer associated with the card. `null` when no
+     * customer is associated. previous_attributes.customer_id.anyOf[1] (Value): string. ID of the
+     * customer associated with the card. `null` when no customer is associated. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system. `null` when none is set.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. `null` when none is set. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value):
+     * null. previous_attributes.gift_card_id (Optional): string or null. Unique identifier for
+     * this gift card, prefixed `gc_`. previous_attributes.gift_card_id.anyOf[1] (Value): string.
+     * Unique identifier for this gift card, prefixed `gc_`. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". previous_attributes.gift_card_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[1] (Value):
+     * string. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.last_loaded_at (Optional): string or null. RFC3339 timestamp. `null`
+     * when no value has been loaded onto the card. previous_attributes.last_loaded_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. `null` when no value has been loaded onto the card.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.last_loaded_at.anyOf[2] (Value): null.
+     * previous_attributes.last_redeemed_at (Optional): string or null. RFC3339 timestamp. `null`
+     * when the card has never been redeemed. previous_attributes.last_redeemed_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. `null` when the card has never been redeemed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.last_redeemed_at.anyOf[2]
+     * (Value): null. previous_attributes.last4 (Optional): string or null. Last four characters of
+     * the card's current code. Letters are uppercase. previous_attributes.last4.anyOf[1] (Value):
+     * string. Last four characters of the card's current code. Letters are uppercase. minLength:
+     * 4. maxLength: 4. previous_attributes.last4.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.reserved_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Value held for redemptions in
+     * progress. It isn't available to other payments until the redemption succeeds or is released.
+     * previous_attributes.reserved_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.reserved_money.anyOf[2] (Value): null. previous_attributes.restrictions
+     * (Optional): Array of {@link GiftCardRestrictionPreviousAttributes} or null. The restrictions
+     * that keep the card frozen. unfreeze is supported only when every restriction is
+     * merchant_freeze. A funding_dispute with dispute_status lost needs a gift card funding
+     * disposition. previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * GiftCardRestrictionPreviousAttributes}. The restrictions that keep the card frozen. unfreeze
+     * is supported only when every restriction is merchant_freeze. A funding_dispute with
+     * dispute_status lost needs a gift card funding disposition.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * GiftCardRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Where the card is in its
+     * lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen",
+     * "closed". previous_attributes.status.anyOf[1] (Value): string. Where the card is in its
+     * lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen",
+     * "closed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * accepted for the stored card state, independent of the caller's credentials. Empty when no
+     * action is available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * accepted for the stored card state, independent of the caller's credentials. Empty when no
+     * action is available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
+     * "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: int64. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_money (Required): {@link MoneyValue}. The balance minus reserved value: what
+         * can be spent now. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. balance_money (Required): {@link MoneyValue}. The posted balance,
+         * including value reserved for redemptions in progress. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. code_source (Required): string.
+         * Origin of the current code: generated means Flint issued a random code; imported means
+         * the merchant supplied an existing code during import. Rotating the code resets this to
+         * generated. Value enum: "generated", "imported". created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". Value enum: "USD". customer_id (Required): string or null. ID of the
+         * customer associated with the card. `null` when no customer is associated. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string or null.
+         * Caller-owned identifier for this resource in an external system. `null` when none is
+         * set. minLength: 1. maxLength: 255. Example: "warehouse-1842". gift_card_id (Required):
+         * string. Unique identifier for this gift card, prefixed `gc_`. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". idempotency_key (Optional): string or null. The
+         * Idempotency-Key of the request that created this resource. `null` when that request sent
+         * no key, Flint created the resource, the reader isn't the caller that created it (another
+         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+         * that created an older record is unknown. Filter its list with `idempotency_key` to find
+         * it. Recorded payloads, including replayed responses and webhook events, can return
+         * `null`. To find a key that a replay returns as `null`, read the resource. last_loaded_at
+         * (Required): string or null. RFC3339 timestamp. `null` when no value has been loaded onto
+         * the card. Format: date-time. Example: "2026-08-02T16:00:00Z". last_redeemed_at
+         * (Required): string or null. RFC3339 timestamp. `null` when the card has never been
+         * redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z". last4 (Required): string.
+         * Last four characters of the card's current code. Letters are uppercase. minLength: 4.
+         * maxLength: 4. merchant_id (Required): string. ID of the merchant this resource belongs
+         * to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". reserved_money (Required): {@link
+         * MoneyValue}. Value held for redemptions in progress. It isn't available to other
+         * payments until the redemption succeeds or is released. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. restrictions (Required): Array of
+         * {@link GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is
+         * supported only when every restriction is merchant_freeze. A funding_dispute with
+         * dispute_status lost needs a gift card funding disposition. restrictions[] (Value):
+         * {@link GiftCardRestriction}. A restriction on a gift card, either a merchant freeze or a
+         * funding dispute, with its reason or dispute details. status (Required): string. Where
+         * the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
+         * "active", "frozen", "closed". supported_actions (Required): Array of string. Lifecycle
+         * actions accepted for the stored card state, independent of the caller's credentials.
+         * Empty when no action is available. [] enum: "adjust_balance", "cash_out", "close",
+         * "freeze", "unfreeze". supported_actions[] (Value): string. Value enum: "adjust_balance",
+         * "cash_out", "close", "freeze", "unfreeze". updated_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Current version of this resource's owned state. Send it as `expected_version`
+         * when changing the resource to reject a stale write. Format: int64.
+         */
+        "object": {
+            /**
+             * The balance minus reserved value: what can be spent now. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
+             */
+            "available_money": MoneyValue;
+            /**
+             * The posted balance, including value reserved for redemptions in progress. Monetary
+             * amount represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "balance_money": MoneyValue;
+            /**
+             * Origin of the current code: generated means Flint issued a random code; imported
+             * means the merchant supplied an existing code during import. Rotating the code resets
+             * this to generated. Value enum: "generated", "imported".
+             */
+            "code_source": "generated" | "imported" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD". Value enum: "USD".
+             */
+            "currency": "USD" | (string & {});
+            /**
+             * ID of the customer associated with the card. `null` when no customer is associated.
+             * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when none is
+             * set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+             */
+            "external_reference_id": string | null;
+            /**
+             * Unique identifier for this gift card, prefixed `gc_`. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * RFC3339 timestamp. `null` when no value has been loaded onto the card. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "last_loaded_at": string | null;
+            /**
+             * RFC3339 timestamp. `null` when the card has never been redeemed. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "last_redeemed_at": string | null;
+            /**
+             * Last four characters of the card's current code. Letters are uppercase. minLength:
+             * 4. maxLength: 4.
+             */
+            "last4": string;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Value held for redemptions in progress. It isn't available to other payments until
+             * the redemption succeeds or is released. Monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
+             */
+            "reserved_money": MoneyValue;
+            /**
+             * The restrictions that keep the card frozen. unfreeze is supported only when every
+             * restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a
+             * gift card funding disposition. [] (Value): {@link GiftCardRestriction}. A
+             * restriction on a gift card, either a merchant freeze or a funding dispute, with its
+             * reason or dispute details.
+             */
+            "restrictions": Array<GiftCardRestriction>;
+            /**
+             * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
+             * "pending", "active", "frozen", "closed".
+             */
+            "status": "pending" | "active" | "frozen" | "closed" | (string & {});
+            /**
+             * Lifecycle actions accepted for the stored card state, independent of the caller's
+             * credentials. Empty when no action is available. [] enum: "adjust_balance",
+             * "cash_out", "close", "freeze", "unfreeze". [] (Value): string. Value enum:
+             * "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+             */
+            "supported_actions": Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: int64.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. available_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. The balance minus reserved value: what can be
+         * spent now. available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * available_money.anyOf[2] (Value): null. balance_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. The posted balance, including value reserved for
+         * redemptions in progress. balance_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. balance_money.anyOf[2] (Value): null. code_source
+         * (Optional): string or null. Origin of the current code: generated means Flint issued a
+         * random code; imported means the merchant supplied an existing code during import.
+         * Rotating the code resets this to generated. Value enum: "generated", "imported".
+         * code_source.anyOf[1] (Value): string. Origin of the current code: generated means Flint
+         * issued a random code; imported means the merchant supplied an existing code during
+         * import. Rotating the code resets this to generated. Value enum: "generated", "imported".
+         * code_source.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. currency (Optional):
+         * string or null. ISO 4217 currency code. Value enum: "USD". currency.anyOf[1] (Value):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". Value enum: "USD". currency.anyOf[2] (Value): null. customer_id
+         * (Optional): string or null. ID of the customer associated with the card. `null` when no
+         * customer is associated. customer_id.anyOf[1] (Value): string. ID of the customer
+         * associated with the card. `null` when no customer is associated. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. `null` when none is set. external_reference_id.anyOf[1]
+         * (Value): string. Caller-owned identifier for this resource in an external system. `null`
+         * when none is set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_card_id (Optional): string or null.
+         * Unique identifier for this gift card, prefixed `gc_`. gift_card_id.anyOf[1] (Value):
+         * string. Unique identifier for this gift card, prefixed `gc_`. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_id.anyOf[2] (Value): null. idempotency_key
+         * (Optional): string or null. The Idempotency-Key of the request that created this
+         * resource. `null` when that request sent no key, Flint created the resource, the reader
+         * isn't the caller that created it (another app install, a buyer, or the merchant reading
+         * an app's or buyer's record), or the caller that created an older record is unknown.
+         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+         * responses and webhook events, can return `null`. To find a key that a replay returns as
+         * `null`, read the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key
+         * of the request that created this resource. `null` when that request sent no key, Flint
+         * created the resource, the reader isn't the caller that created it (another app install,
+         * a buyer, or the merchant reading an app's or buyer's record), or the caller that created
+         * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+         * payloads, including replayed responses and webhook events, can return `null`. To find a
+         * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
+         * (Value): null. last_loaded_at (Optional): string or null. RFC3339 timestamp. `null` when
+         * no value has been loaded onto the card. last_loaded_at.anyOf[1] (Value): string. RFC3339
+         * timestamp. `null` when no value has been loaded onto the card. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". last_loaded_at.anyOf[2] (Value): null. last_redeemed_at
+         * (Optional): string or null. RFC3339 timestamp. `null` when the card has never been
+         * redeemed. last_redeemed_at.anyOf[1] (Value): string. RFC3339 timestamp. `null` when the
+         * card has never been redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * last_redeemed_at.anyOf[2] (Value): null. last4 (Optional): string or null. Last four
+         * characters of the card's current code. Letters are uppercase. last4.anyOf[1] (Value):
+         * string. Last four characters of the card's current code. Letters are uppercase.
+         * minLength: 4. maxLength: 4. last4.anyOf[2] (Value): null. merchant_id (Optional): string
+         * or null. ID of the merchant this resource belongs to. merchant_id.anyOf[1] (Value):
+         * string. ID of the merchant this resource belongs to. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. reserved_money
+         * (Optional): {@link MoneyValuePreviousAttributes} or null. Value held for redemptions in
+         * progress. It isn't available to other payments until the redemption succeeds or is
+         * released. reserved_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * reserved_money.anyOf[2] (Value): null. restrictions (Optional): Array of {@link
+         * GiftCardRestrictionPreviousAttributes} or null. The restrictions that keep the card
+         * frozen. unfreeze is supported only when every restriction is merchant_freeze. A
+         * funding_dispute with dispute_status lost needs a gift card funding disposition.
+         * restrictions.anyOf[1] (Value): Array of {@link GiftCardRestrictionPreviousAttributes}.
+         * The restrictions that keep the card frozen. unfreeze is supported only when every
+         * restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a gift
+         * card funding disposition. restrictions.anyOf[1][] (Value): {@link
+         * GiftCardRestrictionPreviousAttributes}. restrictions.anyOf[2] (Value): null. status
+         * (Optional): string or null. Where the card is in its lifecycle. Only an `active` card
+         * can be spent. Value enum: "pending", "active", "frozen", "closed". status.anyOf[1]
+         * (Value): string. Where the card is in its lifecycle. Only an `active` card can be spent.
+         * Value enum: "pending", "active", "frozen", "closed". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Lifecycle actions accepted for
+         * the stored card state, independent of the caller's credentials. Empty when no action is
+         * available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+         * supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions accepted for the
+         * stored card state, independent of the caller's credentials. Empty when no action is
+         * available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "adjust_balance", "cash_out",
+         * "close", "freeze", "unfreeze". supported_actions.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
+         * of this resource's owned state. Send it as `expected_version` when changing the resource
+         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
+         * resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: int64. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * The balance minus reserved value: what can be spent now. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "available_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The posted balance, including value reserved for redemptions in progress. anyOf[1]
+             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "balance_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Origin of the current code: generated means Flint issued a random code; imported
+             * means the merchant supplied an existing code during import. Rotating the code resets
+             * this to generated. Value enum: "generated", "imported". anyOf[1] (Value): string.
+             * Origin of the current code: generated means Flint issued a random code; imported
+             * means the merchant supplied an existing code during import. Rotating the code resets
+             * this to generated. Value enum: "generated", "imported". anyOf[2] (Value): null.
+             */
+            "code_source"?: (("generated" | "imported" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ISO 4217 currency code. Value enum: "USD". anyOf[1] (Value): string. ISO 4217
+             * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+             * Value enum: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: (("USD" | (string & {})) | (null));
+            /**
+             * ID of the customer associated with the card. `null` when no customer is associated.
+             * anyOf[1] (Value): string. ID of the customer associated with the card. `null` when
+             * no customer is associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2]
+             * (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when none is
+             * set. anyOf[1] (Value): string. Caller-owned identifier for this resource in an
+             * external system. `null` when none is set. minLength: 1. maxLength: 255. Example:
+             * "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this gift card, prefixed `gc_`. anyOf[1] (Value): string.
+             * Unique identifier for this gift card, prefixed `gc_`. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+             */
+            "gift_card_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. `null` when no value has been loaded onto the card. anyOf[1]
+             * (Value): string. RFC3339 timestamp. `null` when no value has been loaded onto the
+             * card. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "last_loaded_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. `null` when the card has never been redeemed. anyOf[1] (Value):
+             * string. RFC3339 timestamp. `null` when the card has never been redeemed. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "last_redeemed_at"?: ((string) | (null));
+            /**
+             * Last four characters of the card's current code. Letters are uppercase. anyOf[1]
+             * (Value): string. Last four characters of the card's current code. Letters are
+             * uppercase. minLength: 4. maxLength: 4. anyOf[2] (Value): null.
+             */
+            "last4"?: ((string) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Value held for redemptions in progress. It isn't available to other payments until
+             * the redemption succeeds or is released. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The restrictions that keep the card frozen. unfreeze is supported only when every
+             * restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a
+             * gift card funding disposition. anyOf[1] (Value): Array of {@link
+             * GiftCardRestrictionPreviousAttributes}. The restrictions that keep the card frozen.
+             * unfreeze is supported only when every restriction is merchant_freeze. A
+             * funding_dispute with dispute_status lost needs a gift card funding disposition.
+             * anyOf[1][] (Value): {@link GiftCardRestrictionPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "restrictions"?: ((Array<GiftCardRestrictionPreviousAttributes>) | (null));
+            /**
+             * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
+             * "pending", "active", "frozen", "closed". anyOf[1] (Value): string. Where the card is
+             * in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
+             * "active", "frozen", "closed". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "frozen" | "closed" | (string & {})) | (null));
+            /**
+             * Lifecycle actions accepted for the stored card state, independent of the caller's
+             * credentials. Empty when no action is available. [] enum: "adjust_balance",
+             * "cash_out", "close", "freeze", "unfreeze". anyOf[1] (Value): Array of string.
+             * Lifecycle actions accepted for the stored card state, independent of the caller's
+             * credentials. Empty when no action is available. [] enum: "adjust_balance",
+             * "cash_out", "close", "freeze", "unfreeze". anyOf[1][] (Value): string. Value enum:
+             * "adjust_balance", "cash_out", "close", "freeze", "unfreeze". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: int64. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "gift_card.updated". */
+    "event_type"?: "gift_card.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `gift_card.updated` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type GiftCardUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.available_money (Required): {@link MoneyValue}. The balance minus
+     * reserved value: what can be spent now. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.balance_money (Required): {@link MoneyValue}. The
+     * posted balance, including value reserved for redemptions in progress. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code. object.code_source
+     * (Required): string. Origin of the current code: generated means Flint issued a random code;
+     * imported means the merchant supplied an existing code during import. Rotating the code
+     * resets this to generated. Value enum: "generated", "imported". object.created_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". Value enum: "USD". object.customer_id (Required):
+     * string or null. ID of the customer associated with the card. `null` when no customer is
+     * associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.external_reference_id
+     * (Required): string or null. Caller-owned identifier for this resource in an external system.
+     * `null` when none is set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * object.gift_card_id (Required): string. Unique identifier for this gift card, prefixed
+     * `gc_`. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". object.idempotency_key (Optional): string
+     * or null. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * object.last_loaded_at (Required): string or null. RFC3339 timestamp. `null` when no value
+     * has been loaded onto the card. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.last_redeemed_at (Required): string or null. RFC3339 timestamp. `null` when the card
+     * has never been redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.last4
+     * (Required): string. Last four characters of the card's current code. Letters are uppercase.
+     * minLength: 4. maxLength: 4. object.merchant_id (Required): string. ID of the merchant this
+     * resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.reserved_money
+     * (Required): {@link MoneyValue}. Value held for redemptions in progress. It isn't available
+     * to other payments until the redemption succeeds or is released. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code. object.restrictions (Required): Array
+     * of {@link GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is
+     * supported only when every restriction is merchant_freeze. A funding_dispute with
+     * dispute_status lost needs a gift card funding disposition. object.restrictions[] (Value):
+     * {@link GiftCardRestriction}. A restriction on a gift card, either a merchant freeze or a
+     * funding dispute, with its reason or dispute details. object.status (Required): string. Where
+     * the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
+     * "active", "frozen", "closed". object.supported_actions (Required): Array of string.
+     * Lifecycle actions accepted for the stored card state, independent of the caller's
+     * credentials. Empty when no action is available. [] enum: "adjust_balance", "cash_out",
+     * "close", "freeze", "unfreeze". object.supported_actions[] (Value): string. Value enum:
+     * "adjust_balance", "cash_out", "close", "freeze", "unfreeze". object.updated_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.version (Required): integer. Current version of this resource's owned state. Send it
+     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.available_money (Optional): {@link MoneyValuePreviousAttributes} or
+     * null. The balance minus reserved value: what can be spent now.
+     * previous_attributes.available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.available_money.anyOf[2] (Value): null.
+     * previous_attributes.balance_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+     * The posted balance, including value reserved for redemptions in progress.
+     * previous_attributes.balance_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.balance_money.anyOf[2] (Value): null. previous_attributes.code_source
+     * (Optional): string or null. Origin of the current code: generated means Flint issued a
+     * random code; imported means the merchant supplied an existing code during import. Rotating
+     * the code resets this to generated. Value enum: "generated", "imported".
+     * previous_attributes.code_source.anyOf[1] (Value): string. Origin of the current code:
+     * generated means Flint issued a random code; imported means the merchant supplied an existing
+     * code during import. Rotating the code resets this to generated. Value enum: "generated",
+     * "imported". previous_attributes.code_source.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.currency (Optional): string or null. ISO 4217 currency code. Value
+     * enum: "USD". previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". Value enum: "USD".
+     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.customer_id
+     * (Optional): string or null. ID of the customer associated with the card. `null` when no
+     * customer is associated. previous_attributes.customer_id.anyOf[1] (Value): string. ID of the
+     * customer associated with the card. `null` when no customer is associated. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system. `null` when none is set.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. `null` when none is set. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value):
+     * null. previous_attributes.gift_card_id (Optional): string or null. Unique identifier for
+     * this gift card, prefixed `gc_`. previous_attributes.gift_card_id.anyOf[1] (Value): string.
+     * Unique identifier for this gift card, prefixed `gc_`. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG". previous_attributes.gift_card_id.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[1] (Value):
+     * string. The Idempotency-Key of the request that created this resource. `null` when that
+     * request sent no key, Flint created the resource, the reader isn't the caller that created it
+     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
+     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
+     * find it. Recorded payloads, including replayed responses and webhook events, can return
+     * `null`. To find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null.
+     * previous_attributes.last_loaded_at (Optional): string or null. RFC3339 timestamp. `null`
+     * when no value has been loaded onto the card. previous_attributes.last_loaded_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. `null` when no value has been loaded onto the card.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.last_loaded_at.anyOf[2] (Value): null.
+     * previous_attributes.last_redeemed_at (Optional): string or null. RFC3339 timestamp. `null`
+     * when the card has never been redeemed. previous_attributes.last_redeemed_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. `null` when the card has never been redeemed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.last_redeemed_at.anyOf[2]
+     * (Value): null. previous_attributes.last4 (Optional): string or null. Last four characters of
+     * the card's current code. Letters are uppercase. previous_attributes.last4.anyOf[1] (Value):
+     * string. Last four characters of the card's current code. Letters are uppercase. minLength:
+     * 4. maxLength: 4. previous_attributes.last4.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.reserved_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Value held for redemptions in
+     * progress. It isn't available to other payments until the redemption succeeds or is released.
+     * previous_attributes.reserved_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.reserved_money.anyOf[2] (Value): null. previous_attributes.restrictions
+     * (Optional): Array of {@link GiftCardRestrictionPreviousAttributes} or null. The restrictions
+     * that keep the card frozen. unfreeze is supported only when every restriction is
+     * merchant_freeze. A funding_dispute with dispute_status lost needs a gift card funding
+     * disposition. previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * GiftCardRestrictionPreviousAttributes}. The restrictions that keep the card frozen. unfreeze
+     * is supported only when every restriction is merchant_freeze. A funding_dispute with
+     * dispute_status lost needs a gift card funding disposition.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * GiftCardRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Where the card is in its
+     * lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen",
+     * "closed". previous_attributes.status.anyOf[1] (Value): string. Where the card is in its
+     * lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen",
+     * "closed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * accepted for the stored card state, independent of the caller's credentials. Empty when no
+     * action is available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * accepted for the stored card state, independent of the caller's credentials. Empty when no
+     * action is available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
+     * "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
+     * (Optional): integer or null. Current version of this resource's owned state. Send it as
+     * `expected_version` when changing the resource to reject a stale write.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
+     * owned state. Send it as `expected_version` when changing the resource to reject a stale
+     * write. Format: int64. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_money (Required): {@link MoneyValue}. The balance minus reserved value: what
+         * can be spent now. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. balance_money (Required): {@link MoneyValue}. The posted balance,
+         * including value reserved for redemptions in progress. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. code_source (Required): string.
+         * Origin of the current code: generated means Flint issued a random code; imported means
+         * the merchant supplied an existing code during import. Rotating the code resets this to
+         * generated. Value enum: "generated", "imported". created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". Value enum: "USD". customer_id (Required): string or null. ID of the
+         * customer associated with the card. `null` when no customer is associated. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string or null.
+         * Caller-owned identifier for this resource in an external system. `null` when none is
+         * set. minLength: 1. maxLength: 255. Example: "warehouse-1842". gift_card_id (Required):
+         * string. Unique identifier for this gift card, prefixed `gc_`. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". idempotency_key (Optional): string or null. The
+         * Idempotency-Key of the request that created this resource. `null` when that request sent
+         * no key, Flint created the resource, the reader isn't the caller that created it (another
+         * app install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+         * that created an older record is unknown. Filter its list with `idempotency_key` to find
+         * it. Recorded payloads, including replayed responses and webhook events, can return
+         * `null`. To find a key that a replay returns as `null`, read the resource. last_loaded_at
+         * (Required): string or null. RFC3339 timestamp. `null` when no value has been loaded onto
+         * the card. Format: date-time. Example: "2026-08-02T16:00:00Z". last_redeemed_at
+         * (Required): string or null. RFC3339 timestamp. `null` when the card has never been
+         * redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z". last4 (Required): string.
+         * Last four characters of the card's current code. Letters are uppercase. minLength: 4.
+         * maxLength: 4. merchant_id (Required): string. ID of the merchant this resource belongs
+         * to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". reserved_money (Required): {@link
+         * MoneyValue}. Value held for redemptions in progress. It isn't available to other
+         * payments until the redemption succeeds or is released. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. restrictions (Required): Array of
+         * {@link GiftCardRestriction}. The restrictions that keep the card frozen. unfreeze is
+         * supported only when every restriction is merchant_freeze. A funding_dispute with
+         * dispute_status lost needs a gift card funding disposition. restrictions[] (Value):
+         * {@link GiftCardRestriction}. A restriction on a gift card, either a merchant freeze or a
+         * funding dispute, with its reason or dispute details. status (Required): string. Where
+         * the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
+         * "active", "frozen", "closed". supported_actions (Required): Array of string. Lifecycle
+         * actions accepted for the stored card state, independent of the caller's credentials.
+         * Empty when no action is available. [] enum: "adjust_balance", "cash_out", "close",
+         * "freeze", "unfreeze". supported_actions[] (Value): string. Value enum: "adjust_balance",
+         * "cash_out", "close", "freeze", "unfreeze". updated_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Current version of this resource's owned state. Send it as `expected_version`
+         * when changing the resource to reject a stale write. Format: int64.
+         */
+        "object": {
+            /**
+             * The balance minus reserved value: what can be spent now. Monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code.
+             */
+            "available_money": MoneyValue;
+            /**
+             * The posted balance, including value reserved for redemptions in progress. Monetary
+             * amount represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "balance_money": MoneyValue;
+            /**
+             * Origin of the current code: generated means Flint issued a random code; imported
+             * means the merchant supplied an existing code during import. Rotating the code resets
+             * this to generated. Value enum: "generated", "imported".
+             */
+            "code_source": "generated" | "imported" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD". Value enum: "USD".
+             */
+            "currency": "USD" | (string & {});
+            /**
+             * ID of the customer associated with the card. `null` when no customer is associated.
+             * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when none is
+             * set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+             */
+            "external_reference_id": string | null;
+            /**
+             * Unique identifier for this gift card, prefixed `gc_`. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+             */
+            "gift_card_id": string;
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * RFC3339 timestamp. `null` when no value has been loaded onto the card. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "last_loaded_at": string | null;
+            /**
+             * RFC3339 timestamp. `null` when the card has never been redeemed. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "last_redeemed_at": string | null;
+            /**
+             * Last four characters of the card's current code. Letters are uppercase. minLength:
+             * 4. maxLength: 4.
+             */
+            "last4": string;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Value held for redemptions in progress. It isn't available to other payments until
+             * the redemption succeeds or is released. Monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
+             */
+            "reserved_money": MoneyValue;
+            /**
+             * The restrictions that keep the card frozen. unfreeze is supported only when every
+             * restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a
+             * gift card funding disposition. [] (Value): {@link GiftCardRestriction}. A
+             * restriction on a gift card, either a merchant freeze or a funding dispute, with its
+             * reason or dispute details.
+             */
+            "restrictions": Array<GiftCardRestriction>;
+            /**
+             * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
+             * "pending", "active", "frozen", "closed".
+             */
+            "status": "pending" | "active" | "frozen" | "closed" | (string & {});
+            /**
+             * Lifecycle actions accepted for the stored card state, independent of the caller's
+             * credentials. Empty when no action is available. [] enum: "adjust_balance",
+             * "cash_out", "close", "freeze", "unfreeze". [] (Value): string. Value enum:
+             * "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+             */
+            "supported_actions": Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. Format: int64.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. available_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. The balance minus reserved value: what can be
+         * spent now. available_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * available_money.anyOf[2] (Value): null. balance_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. The posted balance, including value reserved for
+         * redemptions in progress. balance_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. balance_money.anyOf[2] (Value): null. code_source
+         * (Optional): string or null. Origin of the current code: generated means Flint issued a
+         * random code; imported means the merchant supplied an existing code during import.
+         * Rotating the code resets this to generated. Value enum: "generated", "imported".
+         * code_source.anyOf[1] (Value): string. Origin of the current code: generated means Flint
+         * issued a random code; imported means the merchant supplied an existing code during
+         * import. Rotating the code resets this to generated. Value enum: "generated", "imported".
+         * code_source.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. currency (Optional):
+         * string or null. ISO 4217 currency code. Value enum: "USD". currency.anyOf[1] (Value):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". Value enum: "USD". currency.anyOf[2] (Value): null. customer_id
+         * (Optional): string or null. ID of the customer associated with the card. `null` when no
+         * customer is associated. customer_id.anyOf[1] (Value): string. ID of the customer
+         * associated with the card. `null` when no customer is associated. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. `null` when none is set. external_reference_id.anyOf[1]
+         * (Value): string. Caller-owned identifier for this resource in an external system. `null`
+         * when none is set. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. gift_card_id (Optional): string or null.
+         * Unique identifier for this gift card, prefixed `gc_`. gift_card_id.anyOf[1] (Value):
+         * string. Unique identifier for this gift card, prefixed `gc_`. Example:
+         * "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_id.anyOf[2] (Value): null. idempotency_key
+         * (Optional): string or null. The Idempotency-Key of the request that created this
+         * resource. `null` when that request sent no key, Flint created the resource, the reader
+         * isn't the caller that created it (another app install, a buyer, or the merchant reading
+         * an app's or buyer's record), or the caller that created an older record is unknown.
+         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+         * responses and webhook events, can return `null`. To find a key that a replay returns as
+         * `null`, read the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key
+         * of the request that created this resource. `null` when that request sent no key, Flint
+         * created the resource, the reader isn't the caller that created it (another app install,
+         * a buyer, or the merchant reading an app's or buyer's record), or the caller that created
+         * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+         * payloads, including replayed responses and webhook events, can return `null`. To find a
+         * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
+         * (Value): null. last_loaded_at (Optional): string or null. RFC3339 timestamp. `null` when
+         * no value has been loaded onto the card. last_loaded_at.anyOf[1] (Value): string. RFC3339
+         * timestamp. `null` when no value has been loaded onto the card. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". last_loaded_at.anyOf[2] (Value): null. last_redeemed_at
+         * (Optional): string or null. RFC3339 timestamp. `null` when the card has never been
+         * redeemed. last_redeemed_at.anyOf[1] (Value): string. RFC3339 timestamp. `null` when the
+         * card has never been redeemed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * last_redeemed_at.anyOf[2] (Value): null. last4 (Optional): string or null. Last four
+         * characters of the card's current code. Letters are uppercase. last4.anyOf[1] (Value):
+         * string. Last four characters of the card's current code. Letters are uppercase.
+         * minLength: 4. maxLength: 4. last4.anyOf[2] (Value): null. merchant_id (Optional): string
+         * or null. ID of the merchant this resource belongs to. merchant_id.anyOf[1] (Value):
+         * string. ID of the merchant this resource belongs to. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. reserved_money
+         * (Optional): {@link MoneyValuePreviousAttributes} or null. Value held for redemptions in
+         * progress. It isn't available to other payments until the redemption succeeds or is
+         * released. reserved_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * reserved_money.anyOf[2] (Value): null. restrictions (Optional): Array of {@link
+         * GiftCardRestrictionPreviousAttributes} or null. The restrictions that keep the card
+         * frozen. unfreeze is supported only when every restriction is merchant_freeze. A
+         * funding_dispute with dispute_status lost needs a gift card funding disposition.
+         * restrictions.anyOf[1] (Value): Array of {@link GiftCardRestrictionPreviousAttributes}.
+         * The restrictions that keep the card frozen. unfreeze is supported only when every
+         * restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a gift
+         * card funding disposition. restrictions.anyOf[1][] (Value): {@link
+         * GiftCardRestrictionPreviousAttributes}. restrictions.anyOf[2] (Value): null. status
+         * (Optional): string or null. Where the card is in its lifecycle. Only an `active` card
+         * can be spent. Value enum: "pending", "active", "frozen", "closed". status.anyOf[1]
+         * (Value): string. Where the card is in its lifecycle. Only an `active` card can be spent.
+         * Value enum: "pending", "active", "frozen", "closed". status.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Lifecycle actions accepted for
+         * the stored card state, independent of the caller's credentials. Empty when no action is
+         * available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+         * supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions accepted for the
+         * stored card state, independent of the caller's credentials. Empty when no action is
+         * available. [] enum: "adjust_balance", "cash_out", "close", "freeze", "unfreeze".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "adjust_balance", "cash_out",
+         * "close", "freeze", "unfreeze". supported_actions.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
+         * of this resource's owned state. Send it as `expected_version` when changing the resource
+         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
+         * resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: int64. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * The balance minus reserved value: what can be spent now. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "available_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The posted balance, including value reserved for redemptions in progress. anyOf[1]
+             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "balance_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Origin of the current code: generated means Flint issued a random code; imported
+             * means the merchant supplied an existing code during import. Rotating the code resets
+             * this to generated. Value enum: "generated", "imported". anyOf[1] (Value): string.
+             * Origin of the current code: generated means Flint issued a random code; imported
+             * means the merchant supplied an existing code during import. Rotating the code resets
+             * this to generated. Value enum: "generated", "imported". anyOf[2] (Value): null.
+             */
+            "code_source"?: (("generated" | "imported" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ISO 4217 currency code. Value enum: "USD". anyOf[1] (Value): string. ISO 4217
+             * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+             * Value enum: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: (("USD" | (string & {})) | (null));
+            /**
+             * ID of the customer associated with the card. `null` when no customer is associated.
+             * anyOf[1] (Value): string. ID of the customer associated with the card. `null` when
+             * no customer is associated. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2]
+             * (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. `null` when none is
+             * set. anyOf[1] (Value): string. Caller-owned identifier for this resource in an
+             * external system. `null` when none is set. minLength: 1. maxLength: 255. Example:
+             * "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Unique identifier for this gift card, prefixed `gc_`. anyOf[1] (Value): string.
+             * Unique identifier for this gift card, prefixed `gc_`. Example:
+             * "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+             */
+            "gift_card_id"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. `null` when no value has been loaded onto the card. anyOf[1]
+             * (Value): string. RFC3339 timestamp. `null` when no value has been loaded onto the
+             * card. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "last_loaded_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. `null` when the card has never been redeemed. anyOf[1] (Value):
+             * string. RFC3339 timestamp. `null` when the card has never been redeemed. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "last_redeemed_at"?: ((string) | (null));
+            /**
+             * Last four characters of the card's current code. Letters are uppercase. anyOf[1]
+             * (Value): string. Last four characters of the card's current code. Letters are
+             * uppercase. minLength: 4. maxLength: 4. anyOf[2] (Value): null.
+             */
+            "last4"?: ((string) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Value held for redemptions in progress. It isn't available to other payments until
+             * the redemption succeeds or is released. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The restrictions that keep the card frozen. unfreeze is supported only when every
+             * restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a
+             * gift card funding disposition. anyOf[1] (Value): Array of {@link
+             * GiftCardRestrictionPreviousAttributes}. The restrictions that keep the card frozen.
+             * unfreeze is supported only when every restriction is merchant_freeze. A
+             * funding_dispute with dispute_status lost needs a gift card funding disposition.
+             * anyOf[1][] (Value): {@link GiftCardRestrictionPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "restrictions"?: ((Array<GiftCardRestrictionPreviousAttributes>) | (null));
+            /**
+             * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
+             * "pending", "active", "frozen", "closed". anyOf[1] (Value): string. Where the card is
+             * in its lifecycle. Only an `active` card can be spent. Value enum: "pending",
+             * "active", "frozen", "closed". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "frozen" | "closed" | (string & {})) | (null));
+            /**
+             * Lifecycle actions accepted for the stored card state, independent of the caller's
+             * credentials. Empty when no action is available. [] enum: "adjust_balance",
+             * "cash_out", "close", "freeze", "unfreeze". anyOf[1] (Value): Array of string.
+             * Lifecycle actions accepted for the stored card state, independent of the caller's
+             * credentials. Empty when no action is available. [] enum: "adjust_balance",
+             * "cash_out", "close", "freeze", "unfreeze". anyOf[1][] (Value): string. Value enum:
+             * "adjust_balance", "cash_out", "close", "freeze", "unfreeze". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"adjust_balance" | "cash_out" | "close" | "freeze" | "unfreeze" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current version of this resource's owned state. Send it as `expected_version` when
+             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
+             * version of this resource's owned state. Send it as `expected_version` when changing
+             * the resource to reject a stale write. Format: int64. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "gift_card.updated". */
+    "event_type"?: "gift_card.updated";
+});
 /** Optional version fence for the redemption being captured or canceled. */
 export type GiftCardVersionRequestInput = {
     /**
@@ -173,6 +4997,13 @@ export type GiftCardsListParams = {
      * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
      */
     "idempotency_key"?: InputValue<string>;
+    /**
+     * Filter by the last four characters of the gift card code. Supply exactly four ASCII letters
+     * or digits. Matching ignores case. Flint returns all cards that match the literal suffix or
+     * the suffix with O mapped to 0 and I and L mapped to 1. minLength: 4. maxLength: 4. pattern:
+     * ^[A-Za-z0-9]{4}$.
+     */
+    "last4"?: InputValue<string>;
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
      * 100. Default: 20.
@@ -352,7 +5183,8 @@ export type HoldFulfillmentRequest = {
     "expected_version"?: number;
     /**
      * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
      */
     "occurred_at"?: string;
     /**
@@ -385,7 +5217,8 @@ export type HoldFulfillmentRequestInput = {
     "expected_version"?: number;
     /**
      * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
      */
     "occurred_at"?: string | globalThis.Date;
     /**
@@ -566,2134 +5399,3 @@ export type ImageInputSourceURLInput = ({
     & (({
     "file_id"?: never;
 }));
-export type ImagePreviousAttributes = {
-    /**
-     * Alternative text describing the image for accessibility. anyOf[1] (Value): string.
-     * Alternative text describing the image for accessibility. anyOf[2] (Value): null.
-     */
-    "alt"?: ((string) | (null));
-    /**
-     * Image height in pixels, when known. anyOf[1] (Value): integer. Image height in pixels, when
-     * known. Format: int32. anyOf[2] (Value): null.
-     */
-    "height"?: ((number) | (null));
-    /** URL of the image. anyOf[1] (Value): string. URL of the image. anyOf[2] (Value): null. */
-    "url"?: ((string) | (null));
-    /**
-     * Image width in pixels, when known. anyOf[1] (Value): integer. Image width in pixels, when
-     * known. Format: int32. anyOf[2] (Value): null.
-     */
-    "width"?: ((number) | (null));
-};
-/** A reference to an image by `url`, with optional `alt` text, used on an order line item. */
-export type ImageReferenceRequest = {
-    /** Alternative text describing the image for accessibility. minLength: 1. */
-    "alt"?: string;
-    /** URL of the image. minLength: 1. */
-    "url": string;
-};
-/** A reference to an image by `url`, with optional `alt` text, used on an order line item. */
-export type ImageReferenceRequestInput = ImageReferenceRequest;
-/** An image you supply by `source_url`, with optional `alt` text and external reference. */
-export type ImageRequest = ({
-    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
-    "alt"?: string;
-    /**
-     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
-     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id"?: string;
-    /**
-     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
-     * preserved. minLength: 1. maxLength: 255.
-     */
-    "source_reference"?: string;
-    /**
-     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
-     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
-     * another fetch. Flint doesn't download a source_url again while the image it produced is
-     * still in this field. minLength: 1. maxLength: 8192.
-     */
-    "source_url"?: string;
-})
-    & ((Exclude<ImageInputSourceURL & object, readonly unknown[]>)
-    | (Exclude<ImageInputFile & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** An image you supply by `source_url`, with optional `alt` text and external reference. */
-export type ImageRequestInput = ({
-    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
-    "alt"?: string;
-    /**
-     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
-     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id"?: string;
-    /**
-     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
-     * preserved. minLength: 1. maxLength: 255.
-     */
-    "source_reference"?: string;
-    /**
-     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
-     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
-     * another fetch. Flint doesn't download a source_url again while the image it produced is
-     * still in this field. minLength: 1. maxLength: 8192.
-     */
-    "source_url"?: string;
-})
-    & ((Exclude<ImageInputSourceURLInput & object, readonly unknown[]>)
-    | (Exclude<ImageInputFileInput & object, readonly unknown[]>));
-/** A job that creates records from staged entries. */
-export type Import = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "canceled_at"?: string;
-    /**
-     * The number of entries left unprocessed when the import was canceled or expired. Format:
-     * int32.
-     */
-    "canceled_count": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "completed_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** The number of entries that created a record. Format: int32. */
-    "created_count": number;
-    /** The number of entries that matched an existing record. Format: int32. */
-    "existing_count": number;
-    /**
-     * When the draft or approval wait expires. Present while draft or pending with
-     * approval_required. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /**
-     * The number of entries the caller rejected or Flint could not validate or process. Format:
-     * int32.
-     */
-    "failed_count": number;
-    /**
-     * Unique identifier for this import, prefixed `imp_`. Example:
-     * "imp_01KEZF7C001SNC628JC5FXZ3KT".
-     */
-    "import_id": string;
-    /**
-     * The type of records this import creates. Value enum: "customers", "products", "gift_cards".
-     */
-    "import_type": "customers" | "products" | "gift_cards" | (string & {});
-    /** The label supplied when this import was created. Null when the caller omitted the label. */
-    "name": string | null;
-    /** The number of entries waiting to be processed. Format: int32. */
-    "pending_count": number;
-    /**
-     * Why this import is waiting. Present only while pending. Value enum: "queued",
-     * "approval_required".
-     */
-    "pending_reason"?: "queued" | "approval_required" | (string & {});
-    /**
-     * The value of entries still pending. Present on gift card imports. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "pending_value_money"?: MoneyValue;
-    /** Whether to send ordinary events for records created by this import. */
-    "send_webhook_events": boolean;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "started_at"?: string;
-    /**
-     * The current state of the import. Value enum: "draft", "pending", "processing", "completed",
-     * "canceled", "expired".
-     */
-    "status": "draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {});
-    /**
-     * Actions the current import can take. [] enum: "cancel", "start". [] (Value): string. Value
-     * enum: "cancel", "start".
-     */
-    "supported_actions": Array<"cancel" | "start" | (string & {})>;
-    /** The number of entries added to this import. Format: int32. */
-    "total_count": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-};
-export type ImportCanceledEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "canceled_at"?: string;
-            "canceled_count": number;
-            "completed_at"?: string;
-            "created_at": string;
-            "created_count": number;
-            "existing_count": number;
-            "expires_at"?: string;
-            "failed_count": number;
-            "import_id": string;
-            "import_type": "customers" | "products" | "gift_cards" | (string & {});
-            "name": string | null;
-            "pending_count": number;
-            "pending_reason"?: "queued" | "approval_required" | (string & {});
-            "pending_value_money"?: MoneyValue;
-            "send_webhook_events": boolean;
-            "started_at"?: string;
-            "status": "draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {});
-            "supported_actions": Array<"cancel" | "start" | (string & {})>;
-            "total_count": number;
-            "updated_at": string;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "canceled_at"?: ((string) | (null));
-            "canceled_count"?: ((number) | (null));
-            "completed_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "created_count"?: ((number) | (null));
-            "existing_count"?: ((number) | (null));
-            "expires_at"?: ((string) | (null));
-            "failed_count"?: ((number) | (null));
-            "import_id"?: ((string) | (null));
-            "import_type"?: (("customers" | "products" | "gift_cards" | (string & {})) | (null));
-            "name"?: ((string) | (null));
-            "pending_count"?: ((number) | (null));
-            "pending_reason"?: (("queued" | "approval_required" | (string & {})) | (null));
-            "pending_value_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "send_webhook_events"?: ((boolean) | (null));
-            "started_at"?: ((string) | (null));
-            "status"?: (("draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"cancel" | "start" | (string & {})>) | (null));
-            "total_count"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "import.canceled";
-})
-    & {
-    "event_type": "import.canceled";
-});
-export type ImportCompletedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "canceled_at"?: string;
-            "canceled_count": number;
-            "completed_at"?: string;
-            "created_at": string;
-            "created_count": number;
-            "existing_count": number;
-            "expires_at"?: string;
-            "failed_count": number;
-            "import_id": string;
-            "import_type": "customers" | "products" | "gift_cards" | (string & {});
-            "name": string | null;
-            "pending_count": number;
-            "pending_reason"?: "queued" | "approval_required" | (string & {});
-            "pending_value_money"?: MoneyValue;
-            "send_webhook_events": boolean;
-            "started_at"?: string;
-            "status": "draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {});
-            "supported_actions": Array<"cancel" | "start" | (string & {})>;
-            "total_count": number;
-            "updated_at": string;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "canceled_at"?: ((string) | (null));
-            "canceled_count"?: ((number) | (null));
-            "completed_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "created_count"?: ((number) | (null));
-            "existing_count"?: ((number) | (null));
-            "expires_at"?: ((string) | (null));
-            "failed_count"?: ((number) | (null));
-            "import_id"?: ((string) | (null));
-            "import_type"?: (("customers" | "products" | "gift_cards" | (string & {})) | (null));
-            "name"?: ((string) | (null));
-            "pending_count"?: ((number) | (null));
-            "pending_reason"?: (("queued" | "approval_required" | (string & {})) | (null));
-            "pending_value_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "send_webhook_events"?: ((boolean) | (null));
-            "started_at"?: ((string) | (null));
-            "status"?: (("draft" | "pending" | "processing" | "completed" | "canceled" | "expired" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"cancel" | "start" | (string & {})>) | (null));
-            "total_count"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "import.completed";
-})
-    & {
-    "event_type": "import.completed";
-});
-/** The current result for one record submitted to an import. */
-export type ImportEntry = {
-    /**
-     * The error that prevented this entry from succeeding. The public error for one failed import
-     * entry.
-     */
-    "error"?: ImportEntryError;
-    /**
-     * Unique identifier for this import entry, prefixed `impe_`. Example:
-     * "impe_01KEZF7C00RQTJJBZWQ3XH0FAP".
-     */
-    "import_entry_id": string;
-    /** The import this entry belongs to. Example: "imp_01KEZF7C001SNC628JC5FXZ3KT". */
-    "import_id": string;
-    /** The source key for this entry. */
-    "key": string;
-    /**
-     * Whether this entry created or matched a record. Present on a successful entry. Value enum:
-     * "created", "existing".
-     */
-    "outcome"?: "created" | "existing" | (string & {});
-    /** The zero-based submission order within the import. Format: int32. */
-    "position": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "processed_at"?: string;
-    /**
-     * The record this entry created or matched. Can also be present when a product was created but
-     * its opening stock failed. A reference to the record associated with an import entry.
-     */
-    "resource"?: ResourceReference;
-    /** The supplied reference to the source row. Null when the caller omitted the reference. */
-    "source_reference": string | null;
-    /** The current state of the entry. Value enum: "pending", "succeeded", "failed", "canceled". */
-    "status": "pending" | "succeeded" | "failed" | "canceled" | (string & {});
-};
-/** The public error for one failed import entry. */
-export type ImportEntryError = {
-    /**
-     * The code for a failed import entry, including rows rejected by the caller before importing.
-     * Value enum: "ACTION_NOT_ALLOWED", "ALREADY_EXISTS", "API_VERSION_RETIRED",
-     * "AUTHENTICATION_REQUIRED", "CONCURRENT_MODIFICATION", "CUSTOMER_EMAIL_REQUIRED",
-     * "DELIVERY_REQUOTE_REQUIRED", "ENTRY_REJECTED", "EXTERNAL_SERVICE_ERROR", "FORBIDDEN",
-     * "GIFT_CARD_CHALLENGE_REQUIRED", "IDEMPOTENCY_KEY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED",
-     * "IDEMPOTENCY_OUTCOME_UNCONFIRMED", "IDEMPOTENCY_RECOVERY_REQUIRED",
-     * "IDENTITY_VERIFICATION_REQUIRED", "INSUFFICIENT_SCOPE", "INTERNAL_ERROR",
-     * "INVALID_CREDENTIAL", "INVALID_REQUEST", "INVENTORY_INSUFFICIENT", "LIMIT_EXCEEDED",
-     * "LIMIT_REACHED", "MERCHANT_NOT_READY", "METHOD_NOT_ALLOWED", "OPERATION_IN_PROGRESS",
-     * "PAYMENT_ATTEMPT_ACTIVE", "PAYMENT_OPTION_UNAVAILABLE", "PAYMENT_PROCESSING_UNAVAILABLE",
-     * "PAYMENT_PROCESSOR_REJECTED", "PAYMENT_REVIEW_OPEN", "PROMOTION_DECLINED",
-     * "RATE_LIMIT_EXCEEDED", "REQUEST_BODY_TOO_LARGE", "REQUEST_CANCELED", "REQUEST_TIMEOUT",
-     * "RESOURCE_IN_USE", "RESOURCE_NOT_FOUND", "ROUTE_NOT_FOUND", "SERVICE_UNAVAILABLE",
-     * "UNSUPPORTED_CONTENT_TYPE", "VERSION_CONFLICT".
-     */
-    "code": "ACTION_NOT_ALLOWED"
-        | "ALREADY_EXISTS"
-        | "API_VERSION_RETIRED"
-        | "AUTHENTICATION_REQUIRED"
-        | "CONCURRENT_MODIFICATION"
-        | "CUSTOMER_EMAIL_REQUIRED"
-        | "DELIVERY_REQUOTE_REQUIRED"
-        | "ENTRY_REJECTED"
-        | "EXTERNAL_SERVICE_ERROR"
-        | "FORBIDDEN"
-        | "GIFT_CARD_CHALLENGE_REQUIRED"
-        | "IDEMPOTENCY_KEY_IN_PROGRESS"
-        | "IDEMPOTENCY_KEY_REUSED"
-        | "IDEMPOTENCY_OUTCOME_UNCONFIRMED"
-        | "IDEMPOTENCY_RECOVERY_REQUIRED"
-        | "IDENTITY_VERIFICATION_REQUIRED"
-        | "INSUFFICIENT_SCOPE"
-        | "INTERNAL_ERROR"
-        | "INVALID_CREDENTIAL"
-        | "INVALID_REQUEST"
-        | "INVENTORY_INSUFFICIENT"
-        | "LIMIT_EXCEEDED"
-        | "LIMIT_REACHED"
-        | "MERCHANT_NOT_READY"
-        | "METHOD_NOT_ALLOWED"
-        | "OPERATION_IN_PROGRESS"
-        | "PAYMENT_ATTEMPT_ACTIVE"
-        | "PAYMENT_OPTION_UNAVAILABLE"
-        | "PAYMENT_PROCESSING_UNAVAILABLE"
-        | "PAYMENT_PROCESSOR_REJECTED"
-        | "PAYMENT_REVIEW_OPEN"
-        | "PROMOTION_DECLINED"
-        | "RATE_LIMIT_EXCEEDED"
-        | "REQUEST_BODY_TOO_LARGE"
-        | "REQUEST_CANCELED"
-        | "REQUEST_TIMEOUT"
-        | "RESOURCE_IN_USE"
-        | "RESOURCE_NOT_FOUND"
-        | "ROUTE_NOT_FOUND"
-        | "SERVICE_UNAVAILABLE"
-        | "UNSUPPORTED_CONTENT_TYPE"
-        | "VERSION_CONFLICT"
-        | (string & {});
-    /**
-     * Structured details about the failure. [] (Value): {@link ErrorDetail} or {@link
-     * ImportEntryRejectionDetail}. [].anyOf[1] (Value): {@link ErrorDetail}. One specific failure
-     * within an error, with a `code` and `message` plus fields that depend on the code, such as
-     * the `param`, resource, quantity, or amount involved. [].anyOf[2] (Value): {@link
-     * ImportEntryRejectionDetail}. The reason the caller gave for rejecting the row.
-     */
-    "details": Array<((ErrorDetail) | (ImportEntryRejectionDetail) | (Record<string, unknown>))>;
-    /** A human-readable explanation of the failure. */
-    "message": string;
-    /** The field that caused the error, relative to the entry. */
-    "param"?: string;
-};
-/** A page of `ImportEntry` objects. */
-export type ImportEntryListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ImportEntry}. The current result for one record submitted to an import.
-     */
-    "data": Array<ImportEntry>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Why the caller rejected a row before importing it. */
-export type ImportEntryRejection = {
-    /** A plain-text explanation for the person importing the row. minLength: 1. maxLength: 500. */
-    "message": string;
-    /**
-     * The caller's lowercase snake_case reason for rejecting the row. minLength: 1. maxLength: 64.
-     * pattern: ^[a-z][a-z0-9]*(_[a-z0-9]+)*$.
-     */
-    "reason": string;
-};
-/** The reason the caller gave for rejecting the row. */
-export type ImportEntryRejectionDetail = {
-    /** Identifies a row the caller rejected before importing it. Value enum: "ENTRY_REJECTED". */
-    "code": "ENTRY_REJECTED" | (string & {});
-    /**
-     * The caller's reason from rejection.reason. minLength: 1. maxLength: 64. pattern:
-     * ^[a-z][a-z0-9]*(_[a-z0-9]+)*$.
-     */
-    "reason": string;
-};
-/** Why the caller rejected a row before importing it. */
-export type ImportEntryRejectionInput = ImportEntryRejection;
-/** The value and source of the imported gift card. */
-export type ImportGiftCardFunding = {
-    /**
-     * The amount originally paid, if known. anyOf[1] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code. anyOf[1].amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 0. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. anyOf[1].currency (Required): string. Three-letter uppercase ISO 4217 currency
-     * code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2]
-     * (Value): null.
-     */
-    "consideration_money"?: ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 0.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>))
-        | (null)
-        | (unknown));
-    /**
-     * The import funding source and its reference in your old system. Where the value of a gift
-     * card load came from, such as an external payment, a Flint payment, an import, or an
-     * adjustment, with your reference for it. funding_source_type (Required): string. Where the
-     * value came from. Value enum: "import". customer_id (Optional): string. ID of the customer
-     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
-     * optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string. Your reference
-     * for the payment or import record that funded this value, such as a POS sale ID. Required; 1
-     * to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". order_id
-     * (Optional): string. ID of the order that funded the value. Required for
-     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
-     * minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * order_manual_payment_id (Optional): string. ID of the manual payment on the order that
-     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
-     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". payment_intent_id (Optional): string. The
-     * original payment for flint_payment or store_credit value. For standalone paid funding, use a
-     * captured payment intent without an order_id. Order-linked payments fund purchased cards or
-     * store credit through their order. minLength: 1. maxLength: 255. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R". refund_id (Optional): string. Refund that issued this
-     * value. Present only when funding_source_type is store_credit. minLength: 1. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". oneOf[1] (Value): {@link
-     * GiftCardFundingSourceExternalPayment}. The `external_payment` variant of
-     * `GiftCardFundingSource`. oneOf[2] (Value): {@link GiftCardFundingSourceFlintPayment}. The
-     * `flint_payment` variant of `GiftCardFundingSource`. oneOf[3] (Value): {@link
-     * GiftCardFundingSourceFlintManualPayment}. The `flint_manual_payment` variant of
-     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImport}. The `import`
-     * variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
-     * GiftCardFundingSourceAdjustment}. The `adjustment` variant of `GiftCardFundingSource`.
-     * oneOf[6] (Value): {@link GiftCardFundingSourceGiftCardRefund}. The `gift_card_refund`
-     * variant of `GiftCardFundingSource`. oneOf[7] (Value): {@link
-     * GiftCardFundingSourceGiftCardPurchaseRefundRecovery}. The
-     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
-     * {@link GiftCardFundingSourceStoreCredit}. The `store_credit` variant of
-     * `GiftCardFundingSource`.
-     */
-    "source": ({
-        /** Value enum: "import". */
-        "funding_source_type"?: unknown;
-    })
-        & (Exclude<GiftCardFundingSource & object, readonly unknown[]>);
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "source_created_at"?: string;
-    /**
-     * The positive USD balance to import. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
-     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Uses ISO 4217
-     * currency codes. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Value enum: "USD".
-     */
-    "value_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-        /** Uses ISO 4217 currency codes. Value enum: "USD". */
-        "currency"?: unknown;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-};
-/** The value and source of the imported gift card. */
-export type ImportGiftCardFundingInput = {
-    /**
-     * The amount originally paid, if known. anyOf[1] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code. anyOf[1].amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 0. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. anyOf[1].currency (Required): string. Three-letter uppercase ISO 4217 currency
-     * code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2]
-     * (Value): null.
-     */
-    "consideration_money"?: ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 0.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>))
-        | (null));
-    /**
-     * The import funding source and its reference in your old system. Where the value of a gift
-     * card load came from, such as an external payment, a Flint payment, an import, or an
-     * adjustment, with your reference for it. funding_source_type (Required): string. Where the
-     * value came from. Value enum: "import". customer_id (Optional): string. ID of the customer
-     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
-     * optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string. Your reference
-     * for the payment or import record that funded this value, such as a POS sale ID. Required; 1
-     * to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". order_id
-     * (Optional): string. ID of the order that funded the value. Required for
-     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
-     * minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payment_intent_id
-     * (Optional): string. The original payment for flint_payment or store_credit value. For
-     * standalone paid funding, use a captured payment intent without an order_id. Order-linked
-     * payments fund purchased cards or store credit through their order. minLength: 1. maxLength:
-     * 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". oneOf[1] (Value): {@link
-     * GiftCardFundingSourceExternalPaymentRequestInput}. The `external_payment` variant of
-     * `GiftCardFundingSource`. oneOf[2] (Value): {@link
-     * GiftCardFundingSourceFlintPaymentRequestInput}. The `flint_payment` variant of
-     * `GiftCardFundingSource`. oneOf[3] (Value): {@link
-     * GiftCardFundingSourceFlintManualPaymentRequestInput}. The `flint_manual_payment` variant of
-     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImportRequestInput}.
-     * The `import` variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
-     * GiftCardFundingSourceAdjustmentRequestInput}. The `adjustment` variant of
-     * `GiftCardFundingSource`. oneOf[6] (Value): {@link
-     * GiftCardFundingSourceGiftCardRefundRequestInput}. The `gift_card_refund` variant of
-     * `GiftCardFundingSource`. oneOf[7] (Value): {@link
-     * GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput}. The
-     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
-     * {@link GiftCardFundingSourceStoreCreditRequestInput}. The `store_credit` variant of
-     * `GiftCardFundingSource`.
-     */
-    "source": ({
-        /** Value enum: "import". */
-        "funding_source_type"?: ("import") & ("import");
-    })
-        & (Exclude<GiftCardFundingSourceRequestInput & object, readonly unknown[]>)
-        & ({
-        "order_manual_payment_id"?: never;
-    });
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "source_created_at"?: string | globalThis.Date;
-    /**
-     * The positive USD balance to import. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
-     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Uses ISO 4217
-     * currency codes. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Value enum: "USD".
-     */
-    "value_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-        /** Uses ISO 4217 currency codes. Value enum: "USD". */
-        "currency"?: ("USD") & ("USD");
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-};
-/**
- * A gift card with imported value. Send its existing code, a notification to email a new code, or
- * both.
- */
-export type ImportGiftCardRequest = ({
-    /**
-     * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * Value enum: "USD".
-     */
-    "currency": "USD" | (string & {});
-    /**
-     * The customer associated with this gift card. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The existing gift card value to add and its source. The value and source of the imported
-     * gift card.
-     */
-    "funding": ImportGiftCardFunding;
-    /**
-     * Optional recipient notification recorded with issuance. Requires
-     * commerce.gift_cards.secrets.write in addition to issuance authority. Who receives a gift
-     * card notification: their `email`, optional `name` and `message`, and an optional `send_at`
-     * time.
-     */
-    "notification"?: GiftCardNotificationRecipient;
-})
-    & ((unknown)
-    | ({
-    /**
-     * Optional recipient notification recorded with issuance. Requires
-     * commerce.gift_cards.secrets.write in addition to issuance authority. Who receives a gift
-     * card notification: their `email`, optional `name` and `message`, and an optional `send_at`
-     * time.
-     */
-    "notification": GiftCardNotificationRecipient;
-})
-    | (Record<string, unknown>));
-/**
- * A gift card with imported value. Send its existing code, a notification to email a new code, or
- * both.
- */
-export type ImportGiftCardRequestInput = ({
-    /**
-     * Existing gift card code, accepted only with funding.source.funding_source_type import. Must
-     * contain 8 to 32 letters and digits after removing spaces and hyphens, and at least 12 when
-     * it has only digits. Matching ignores case. A 16-character code in Flint's own alphabet also
-     * reads O as 0 and I or L as 1. The supplied code is never returned. minLength: 1. maxLength:
-     * 64.
-     */
-    "code"?: string;
-    /**
-     * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * Value enum: "USD".
-     */
-    "currency": "USD";
-    /**
-     * The customer associated with this gift card. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The existing gift card value to add and its source. The value and source of the imported
-     * gift card.
-     */
-    "funding": ImportGiftCardFundingInput;
-    /**
-     * Optional recipient notification recorded with issuance. Requires
-     * commerce.gift_cards.secrets.write in addition to issuance authority. Who receives a gift
-     * card notification: their `email`, optional `name` and `message`, and an optional `send_at`
-     * time.
-     */
-    "notification"?: GiftCardNotificationRecipientInput;
-})
-    & (({
-    /**
-     * Existing gift card code, accepted only with funding.source.funding_source_type import. Must
-     * contain 8 to 32 letters and digits after removing spaces and hyphens, and at least 12 when
-     * it has only digits. Matching ignores case. A 16-character code in Flint's own alphabet also
-     * reads O as 0 and I or L as 1. The supplied code is never returned. minLength: 1. maxLength:
-     * 64.
-     */
-    "code": string;
-})
-    | ({
-    /**
-     * Optional recipient notification recorded with issuance. Requires
-     * commerce.gift_cards.secrets.write in addition to issuance authority. Who receives a gift
-     * card notification: their `email`, optional `name` and `message`, and an optional `send_at`
-     * time.
-     */
-    "notification": GiftCardNotificationRecipientInput;
-}));
-/** A page of `Import` objects. */
-export type ImportListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Import}. A job that creates records from staged entries.
-     */
-    "data": Array<Import>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The opening quantity for a variant at one Location. */
-export type ImportOpeningStockRequest = {
-    /**
-     * The Location where the opening quantity is counted. minLength: 1. pattern:
-     * ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * The quantity on hand at the Location. Send a whole number because fractional quantities are
-     * not supported. Format: int64. minimum: 0. maximum: 1000000000.
-     */
-    "on_hand_quantity": number;
-};
-/** The opening quantity for a variant at one Location. */
-export type ImportOpeningStockRequestInput = ImportOpeningStockRequest;
-/** An optioned product with variants formed from its option values. */
-export type ImportProductInputOptioned = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /** Description of the product shown to buyers. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Options and values that distinguish this product's variants. Send with variants instead of
-     * default_variant. minItems: 1. [] (Value): {@link CreateProductOptionRequest}. A product
-     * option to create with a product, such as size, with its values, position, and status.
-     */
-    "options": Array<CreateProductOptionRequest>;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Selects the variant mode branch. Value enum: "optioned". */
-    "variant_mode": "optioned" | (string & {});
-    /**
-     * The variants of an optioned product. Each variant selects one active value for every option.
-     * Send up to 250 variants. minItems: 1. maxItems: 250. [] (Value): {@link
-     * ImportProductVariantRequest}. A variant to create during a product import, with optional
-     * opening stock.
-     */
-    "variants": Array<ImportProductVariantRequest>;
-})
-    & (({
-    /** Value enum: "optioned". */
-    "variant_mode": "optioned" | (string & {});
-    /**
-     * Options and values that distinguish this product's variants. Send with variants instead of
-     * default_variant. minItems: 1. [] (Value): {@link CreateProductOptionRequest}. A product
-     * option to create with a product, such as size, with its values, position, and status.
-     */
-    "options": Array<CreateProductOptionRequest>;
-    /**
-     * The variants of an optioned product. Each variant selects one active value for every option.
-     * Send up to 250 variants. minItems: 1. maxItems: 250. [] (Value): {@link
-     * ImportProductVariantRequest}. A variant to create during a product import, with optional
-     * opening stock.
-     */
-    "variants": Array<ImportProductVariantRequest>;
-}));
-/** An optioned product with variants formed from its option values. */
-export type ImportProductInputOptionedInput = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /** Description of the product shown to buyers. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Options and values that distinguish this product's variants. Send with variants instead of
-     * default_variant. minItems: 1. [] (Value): {@link CreateProductOptionRequestInput}. A product
-     * option to create with a product, such as size, with its values, position, and status.
-     */
-    "options": Array<CreateProductOptionRequestInput>;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card";
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Selects the variant mode branch. Value enum: "optioned". */
-    "variant_mode": "optioned";
-    /**
-     * The variants of an optioned product. Each variant selects one active value for every option.
-     * Send up to 250 variants. minItems: 1. maxItems: 250. [] (Value): {@link
-     * ImportProductVariantRequestInput}. A variant to create during a product import, with
-     * optional opening stock.
-     */
-    "variants": Array<ImportProductVariantRequestInput>;
-})
-    & (({
-    /** Value enum: "optioned". */
-    "variant_mode": ("optioned") & ("optioned");
-    /**
-     * Options and values that distinguish this product's variants. Send with variants instead of
-     * default_variant. minItems: 1. [] (Value): {@link CreateProductOptionRequestInput}. A product
-     * option to create with a product, such as size, with its values, position, and status.
-     */
-    "options": Array<CreateProductOptionRequestInput>;
-    /**
-     * The variants of an optioned product. Each variant selects one active value for every option.
-     * Send up to 250 variants. minItems: 1. maxItems: 250. [] (Value): {@link
-     * ImportProductVariantRequestInput}. A variant to create during a product import, with
-     * optional opening stock.
-     */
-    "variants": Array<ImportProductVariantRequestInput>;
-})
-    & (({
-    "default_variant"?: never;
-})));
-/** A simple product with one default variant. */
-export type ImportProductInputSimple = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * The single variant to create as the product's default. Send either default_variant or both
-     * options and variants. A variant to create during a product import, with optional opening
-     * stock.
-     */
-    "default_variant": ImportProductVariantRequest;
-    /** Description of the product shown to buyers. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Selects the variant mode branch. Value enum: "simple". */
-    "variant_mode": "simple" | (string & {});
-})
-    & (({
-    /** Value enum: "simple". */
-    "variant_mode": "simple" | (string & {});
-    /**
-     * The single variant to create as the product's default. Send either default_variant or both
-     * options and variants. A variant to create during a product import, with optional opening
-     * stock.
-     */
-    "default_variant": ImportProductVariantRequest;
-}));
-/** A simple product with one default variant. */
-export type ImportProductInputSimpleInput = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * The single variant to create as the product's default. Send either default_variant or both
-     * options and variants. A variant to create during a product import, with optional opening
-     * stock.
-     */
-    "default_variant": ImportProductVariantRequestInput;
-    /** Description of the product shown to buyers. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card";
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Selects the variant mode branch. Value enum: "simple". */
-    "variant_mode": "simple";
-})
-    & (({
-    /** Value enum: "simple". */
-    "variant_mode": ("simple") & ("simple");
-    /**
-     * The single variant to create as the product's default. Send either default_variant or both
-     * options and variants. A variant to create during a product import, with optional opening
-     * stock.
-     */
-    "default_variant": ImportProductVariantRequestInput;
-})
-    & (({
-    "options"?: never;
-}) & ({
-    "variants"?: never;
-})));
-/** A product to create during an import. */
-export type ImportProductRequest = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * The single variant to create as the product's default. Send either default_variant or both
-     * options and variants. A variant to create during a product import, with optional opening
-     * stock.
-     */
-    "default_variant"?: ImportProductVariantRequest;
-    /** Description of the product shown to buyers. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Options and values that distinguish this product's variants. Send with variants instead of
-     * default_variant. minItems: 1. [] (Value): {@link CreateProductOptionRequest}. A product
-     * option to create with a product, such as size, with its values, position, and status.
-     */
-    "options"?: Array<CreateProductOptionRequest>;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Selects the variant mode branch. Value enum: "simple", "optioned". */
-    "variant_mode": "simple" | "optioned" | (string & {});
-    /**
-     * The variants of an optioned product. Each variant selects one active value for every option.
-     * Send up to 250 variants. minItems: 1. maxItems: 250. [] (Value): {@link
-     * ImportProductVariantRequest}. A variant to create during a product import, with optional
-     * opening stock.
-     */
-    "variants"?: Array<ImportProductVariantRequest>;
-})
-    & ((Exclude<ImportProductInputSimple & object, readonly unknown[]>)
-    | (Exclude<ImportProductInputOptioned & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** A product to create during an import. */
-export type ImportProductRequestInput = ({
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * The single variant to create as the product's default. Send either default_variant or both
-     * options and variants. A variant to create during a product import, with optional opening
-     * stock.
-     */
-    "default_variant"?: ImportProductVariantRequestInput;
-    /** Description of the product shown to buyers. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Product name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Options and values that distinguish this product's variants. Send with variants instead of
-     * default_variant. minItems: 1. [] (Value): {@link CreateProductOptionRequestInput}. A product
-     * option to create with a product, such as size, with its values, position, and status.
-     */
-    "options"?: Array<CreateProductOptionRequestInput>;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card";
-    /**
-     * Whether the product is active or inactive. An inactive product's variants cannot be sold.
-     * Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Selects the variant mode branch. Value enum: "simple", "optioned". */
-    "variant_mode": "simple" | "optioned";
-    /**
-     * The variants of an optioned product. Each variant selects one active value for every option.
-     * Send up to 250 variants. minItems: 1. maxItems: 250. [] (Value): {@link
-     * ImportProductVariantRequestInput}. A variant to create during a product import, with
-     * optional opening stock.
-     */
-    "variants"?: Array<ImportProductVariantRequestInput>;
-})
-    & ((Exclude<ImportProductInputSimpleInput & object, readonly unknown[]>)
-    | (Exclude<ImportProductInputOptionedInput & object, readonly unknown[]>));
-/** A variant to create during a product import, with optional opening stock. */
-export type ImportProductVariantRequest = ({
-    /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "barcode"?: string;
-    /**
-     * Optional reference unit price for sale display. Must use the same currency and be strictly
-     * greater than unit_price_money. Omit or send null for none. anyOf[1] (Value): {@link
-     * MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code. anyOf[2] (Value): null.
-     */
-    "compare_at_price_money"?: ((MoneyValue) | (null));
-    /**
-     * Delivery profile to assign. Digital and service products require requirement required,
-     * resolution_mode manual, and allowed_types exactly [digital] or [service], matching the
-     * product type. Omit it to leave delivery not_applicable with no delivery requirement; digital
-     * and service products never use a default. Physical products retain their default profile
-     * behavior. Fees and gift cards reject profiles. minLength: 1. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Only valid for product_type gift_card. Omission creates a fixed denomination at
-     * unit_price_money. Discounted pricing requires an explicit face_value_money and price_mode
-     * discounted. Gift card settings on a product variant: its `face_value_money`, price mode
-     * (face value or discounted), and bounds for custom amounts.
-     */
-    "gift_card_configuration"?: GiftCardProductConfiguration;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * New inventory item to create and track for this variant. Send either inventory_item or
-     * inventory_item_id. Inventory item details you supply when creating an inventory item for a
-     * product variant: `name`, `sku`, `barcode`, and metadata.
-     */
-    "inventory_item"?: InventoryItemCreateRequest;
-    /**
-     * Identifier of an existing inventory item to track for this variant. Send either
-     * inventory_item_id or inventory_item. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: string;
-    /**
-     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
-     * service products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[1] (Value): {@link LicenseKeyConfigurationRequest}. Replaced
-     * as a whole. Send every field you want to keep. Supported on physical, digital, and service
-     * products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[2] (Value): null.
-     */
-    "license_key_configuration"?: ((LicenseKeyConfigurationRequest) | (null) | (unknown));
-    /**
-     * Flint line-item tax category to store. Omit for a digital product to store digital_goods;
-     * explicit categories are preserved. For other product types, omission uses the merchant
-     * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-     * "services", "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-     * "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {});
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Variant name that distinguishes it from the product's other variants. Surrounding whitespace
-     * is trimmed before length validation. A supplied value cannot be blank; use null where
-     * clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Opening quantities at up to 20 distinct Locations. Requires inline inventory_item and
-     * inventory write access. maxItems: 20. [] (Value): {@link ImportOpeningStockRequest}. The
-     * opening quantity for a variant at one Location.
-     */
-    "opening_stock"?: Array<ImportOpeningStockRequest>;
-    /**
-     * Display order among the product's variants, starting at zero. When omitted in the variants
-     * array on product create, defaults to the variant's array index. For default_variant,
-     * defaults to zero. When creating a variant separately, defaults to the highest position among
-     * the product's variants plus one, or zero for the first variant. Format: int32.
-     */
-    "position"?: number;
-    /**
-     * Up to 10 quantity price breaks. Omit the field or send [] for none. Each minimum_quantity is
-     * at least 2 and strictly increases. Each unit price is positive, strictly decreases from the
-     * previous price starting with the base unit price, and uses the base price's currency. Gift
-     * card variants reject a nonempty array. null is invalid. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks"?: Array<QuantityPriceBreak>;
-    /**
-     * Calendar release date in YYYY-MM-DD format. Omit or send null for no release date. Lines
-     * created before this date in the merchant timezone are pre-orders. Format: date. minLength:
-     * 1. Example: "2026-08-02".
-     */
-    "release_date"?: string | null;
-    /**
-     * Option name and value selections for this variant. When present on an update, replaces the
-     * entire selection. Omit to leave unchanged. Select one active value for every active option.
-     * null is invalid. [] (Value): {@link ProductVariantSelectedOptionRequest}. An option name and
-     * value you choose to identify a product variant, such as Size and Large.
-     */
-    "selected_options"?: Array<ProductVariantSelectedOptionRequest>;
-    /** Stock keeping unit assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "sku"?: string;
-    /**
-     * Whether the variant is active or inactive. An inactive variant cannot be sold. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Whether this item is subject to tax. */
-    "taxable"?: boolean;
-    /**
-     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
-     * and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Base unit price in the currency's smallest unit. It applies below the first quantity price
-     * break. amount (Required): integer string. Positive amount in the currency's minor unit, such
-     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
-     * pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-});
-/** A variant to create during a product import, with optional opening stock. */
-export type ImportProductVariantRequestInput = ({
-    /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "barcode"?: string;
-    /**
-     * Optional reference unit price for sale display. Must use the same currency and be strictly
-     * greater than unit_price_money. Omit or send null for none. anyOf[1] (Value): {@link
-     * MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. anyOf[2] (Value): null.
-     */
-    "compare_at_price_money"?: ((MoneyValueInput) | (null));
-    /**
-     * Delivery profile to assign. Digital and service products require requirement required,
-     * resolution_mode manual, and allowed_types exactly [digital] or [service], matching the
-     * product type. Omit it to leave delivery not_applicable with no delivery requirement; digital
-     * and service products never use a default. Physical products retain their default profile
-     * behavior. Fees and gift cards reject profiles. minLength: 1. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Only valid for product_type gift_card. Omission creates a fixed denomination at
-     * unit_price_money. Discounted pricing requires an explicit face_value_money and price_mode
-     * discounted. Gift card settings on a product variant: its `face_value_money`, price mode
-     * (face value or discounted), and bounds for custom amounts.
-     */
-    "gift_card_configuration"?: GiftCardProductConfigurationRequestInput;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * New inventory item to create and track for this variant. Send either inventory_item or
-     * inventory_item_id. Inventory item details you supply when creating an inventory item for a
-     * product variant: `name`, `sku`, `barcode`, and metadata.
-     */
-    "inventory_item"?: InventoryItemCreateRequestInput;
-    /**
-     * Identifier of an existing inventory item to track for this variant. Send either
-     * inventory_item_id or inventory_item. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: string;
-    /**
-     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
-     * service products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[1] (Value): {@link LicenseKeyConfigurationRequestInput}.
-     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
-     * service products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[2] (Value): null.
-     */
-    "license_key_configuration"?: ((LicenseKeyConfigurationRequestInput) | (null));
-    /**
-     * Flint line-item tax category to store. Omit for a digital product to store digital_goods;
-     * explicit categories are preserved. For other product types, omission uses the merchant
-     * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-     * "services", "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-     * "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission";
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Variant name that distinguishes it from the product's other variants. Surrounding whitespace
-     * is trimmed before length validation. A supplied value cannot be blank; use null where
-     * clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Opening quantities at up to 20 distinct Locations. Requires inline inventory_item and
-     * inventory write access. maxItems: 20. [] (Value): {@link ImportOpeningStockRequestInput}.
-     * The opening quantity for a variant at one Location.
-     */
-    "opening_stock"?: Array<ImportOpeningStockRequestInput>;
-    /**
-     * Display order among the product's variants, starting at zero. When omitted in the variants
-     * array on product create, defaults to the variant's array index. For default_variant,
-     * defaults to zero. When creating a variant separately, defaults to the highest position among
-     * the product's variants plus one, or zero for the first variant. Format: int32.
-     */
-    "position"?: number;
-    /**
-     * Up to 10 quantity price breaks. Omit the field or send [] for none. Each minimum_quantity is
-     * at least 2 and strictly increases. Each unit price is positive, strictly decreases from the
-     * previous price starting with the base unit price, and uses the base price's currency. Gift
-     * card variants reject a nonempty array. null is invalid. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreakRequestInput}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks"?: Array<QuantityPriceBreakRequestInput>;
-    /**
-     * Calendar release date in YYYY-MM-DD format. Omit or send null for no release date. Lines
-     * created before this date in the merchant timezone are pre-orders. Format: date. minLength:
-     * 1. Example: "2026-08-02".
-     */
-    "release_date"?: string | null;
-    /**
-     * Option name and value selections for this variant. When present on an update, replaces the
-     * entire selection. Omit to leave unchanged. Select one active value for every active option.
-     * null is invalid. [] (Value): {@link ProductVariantSelectedOptionRequestInput}. An option
-     * name and value you choose to identify a product variant, such as Size and Large.
-     */
-    "selected_options"?: Array<ProductVariantSelectedOptionRequestInput>;
-    /** Stock keeping unit assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "sku"?: string;
-    /**
-     * Whether the variant is active or inactive. An inactive variant cannot be sold. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Whether this item is subject to tax. */
-    "taxable"?: boolean;
-    /**
-     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
-     * and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: DimensionsRequestInput;
-    /**
-     * Base unit price in the currency's smallest unit. It applies below the first quantity price
-     * break. amount (Required): integer string. Positive amount in the currency's minor unit, such
-     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
-     * pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: WeightRequestInput;
-})
-    & ({
-    "inventory_item"?: never;
-} | {
-    "inventory_item_id"?: never;
-});
-/** A response containing `Import` data. */
-export type ImportResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A job that creates
-     * records from staged entries.
-     */
-    "data": Import;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type ImportsCancelParams = (InputValue<{}> | {})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ImportsCreateEntriesParams = (CreateImportEntriesRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ImportsCreateParams = (InputValue<CreateImportRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ImportsGetParams = DisputesAcceptParams;
-export type ImportsListEntriesParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Return entries in any of these statuses. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "pending", "succeeded", "failed", "canceled". Value enum:
-     * "pending", "succeeded", "failed", "canceled". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "pending", "succeeded", "failed", "canceled". anyOf[1][] (Value): string. Value
-     * enum: "pending", "succeeded", "failed", "canceled". anyOf[2] (Value): string. Value enum:
-     * "pending", "succeeded", "failed", "canceled".
-     */
-    "status"?: InputValue<("pending" | "succeeded" | "failed" | "canceled")
-        | readonly ("pending" | "succeeded" | "failed" | "canceled")[]>;
-    /**
-     * Return entries with any of these outcomes. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "created", "existing". Value enum: "created", "existing".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "created", "existing". anyOf[1][]
-     * (Value): string. Value enum: "created", "existing". anyOf[2] (Value): string. Value enum:
-     * "created", "existing".
-     */
-    "outcome"?: InputValue<("created" | "existing") | readonly ("created" | "existing")[]>;
-    /** Match the source key byte for byte. minLength: 1. maxLength: 255. */
-    "key"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ImportsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Return any of these import types. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "customers", "products", "gift_cards". Value enum: "customers",
-     * "products", "gift_cards". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
-     * "customers", "products", "gift_cards". anyOf[1][] (Value): string. Value enum: "customers",
-     * "products", "gift_cards". anyOf[2] (Value): string. Value enum: "customers", "products",
-     * "gift_cards".
-     */
-    "import_type"?: InputValue<("customers" | "products" | "gift_cards") | readonly ("customers" | "products" | "gift_cards")[]>;
-    /**
-     * Return any of these import statuses. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "draft", "pending", "processing", "completed", "canceled",
-     * "expired". Value enum: "draft", "pending", "processing", "completed", "canceled", "expired".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "draft", "pending", "processing",
-     * "completed", "canceled", "expired". anyOf[1][] (Value): string. Value enum: "draft",
-     * "pending", "processing", "completed", "canceled", "expired". anyOf[2] (Value): string. Value
-     * enum: "draft", "pending", "processing", "completed", "canceled", "expired".
-     */
-    "status"?: InputValue<("draft" | "pending" | "processing" | "completed" | "canceled" | "expired")
-        | readonly ("draft" | "pending" | "processing" | "completed" | "canceled" | "expired")[]>;
-    /** Exclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Filter by the Idempotency-Key sent when you created the import, after trimming surrounding
-     * whitespace. Matching is exact and case-sensitive within your caller namespace. Returns the
-     * import's current status and counts. minLength: 1. maxLength: 255. pattern:
-     * ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ImportsStartParams = ImportsCancelParams;
-/**
- * The initial funding for a new gift card: the `source` of the value, the `value_money`, and
- * optional consideration and source time.
- */
-export type InitialGiftCardFunding = ({
-    /**
-     * What the buyer paid for the value, separate from `value_money`. `null` when no payment
-     * amount is recorded. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. anyOf[1].amount (Required): integer
-     * string. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. Amount in the currency's minor unit, such as cents for USD. Use an integer
-     * string (decimal digits), not a floating-point number. Format: int64. minimum: 0.
-     * anyOf[1].currency (Required): string. Three-letter uppercase ISO 4217 currency code for this
-     * amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value):
-     * null.
-     */
-    "consideration_money"?: ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 0.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>))
-        | (null)
-        | (unknown));
-    /**
-     * Where the value came from, with your reference for it. Where the value of a gift card load
-     * came from, such as an external payment, a Flint payment, an import, or an adjustment, with
-     * your reference for it. funding_source_type (Required): string. Where the value came from.
-     * Value enum: "external_payment", "flint_payment", "import". customer_id (Optional): string.
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string. Your reference
-     * for the payment or import record that funded this value, such as a POS sale ID. Required; 1
-     * to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". order_id
-     * (Optional): string. ID of the order that funded the value. Required for
-     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
-     * minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * order_manual_payment_id (Optional): string. ID of the manual payment on the order that
-     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
-     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". payment_intent_id (Optional): string. The
-     * original payment for flint_payment or store_credit value. For standalone paid funding, use a
-     * captured payment intent without an order_id. Order-linked payments fund purchased cards or
-     * store credit through their order. minLength: 1. maxLength: 255. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R". refund_id (Optional): string. Refund that issued this
-     * value. Present only when funding_source_type is store_credit. minLength: 1. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". oneOf[1] (Value): {@link
-     * GiftCardFundingSourceExternalPayment}. The `external_payment` variant of
-     * `GiftCardFundingSource`. oneOf[2] (Value): {@link GiftCardFundingSourceFlintPayment}. The
-     * `flint_payment` variant of `GiftCardFundingSource`. oneOf[3] (Value): {@link
-     * GiftCardFundingSourceFlintManualPayment}. The `flint_manual_payment` variant of
-     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImport}. The `import`
-     * variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
-     * GiftCardFundingSourceAdjustment}. The `adjustment` variant of `GiftCardFundingSource`.
-     * oneOf[6] (Value): {@link GiftCardFundingSourceGiftCardRefund}. The `gift_card_refund`
-     * variant of `GiftCardFundingSource`. oneOf[7] (Value): {@link
-     * GiftCardFundingSourceGiftCardPurchaseRefundRecovery}. The
-     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
-     * {@link GiftCardFundingSourceStoreCredit}. The `store_credit` variant of
-     * `GiftCardFundingSource`.
-     */
-    "source": ({
-        /** Value enum: "external_payment", "flint_payment", "import". */
-        "funding_source_type"?: unknown;
-    })
-        & (Exclude<GiftCardFundingSource & object, readonly unknown[]>);
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "source_created_at"?: string;
-    /**
-     * The face value the load adds to the card. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code. amount (Required): integer string. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. Amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
-     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$.
-     */
-    "value_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-});
-/**
- * The initial funding for a new gift card: the `source` of the value, the `value_money`, and
- * optional consideration and source time.
- */
-export type InitialGiftCardFundingInput = ({
-    /**
-     * What the buyer paid for the value, separate from `value_money`. `null` when no payment
-     * amount is recorded. anyOf[1] (Value): {@link MoneyValueInput}. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code. anyOf[1].amount (Required): integer
-     * string. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. Amount in the currency's minor unit, such as cents for USD. Use an integer
-     * string (decimal digits), not a floating-point number. Format: int64. minimum: 0.
-     * anyOf[1].currency (Required): string. Three-letter uppercase ISO 4217 currency code for this
-     * amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value):
-     * null.
-     */
-    "consideration_money"?: ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 0.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>))
-        | (null));
-    /**
-     * Where the value came from, with your reference for it. Where the value of a gift card load
-     * came from, such as an external payment, a Flint payment, an import, or an adjustment, with
-     * your reference for it. funding_source_type (Required): string. Where the value came from.
-     * Value enum: "external_payment", "flint_payment", "import". customer_id (Optional): string.
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string. Your reference
-     * for the payment or import record that funded this value, such as a POS sale ID. Required; 1
-     * to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". order_id
-     * (Optional): string. ID of the order that funded the value. Required for
-     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
-     * minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payment_intent_id
-     * (Optional): string. The original payment for flint_payment or store_credit value. For
-     * standalone paid funding, use a captured payment intent without an order_id. Order-linked
-     * payments fund purchased cards or store credit through their order. minLength: 1. maxLength:
-     * 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". oneOf[1] (Value): {@link
-     * GiftCardFundingSourceExternalPaymentRequestInput}. The `external_payment` variant of
-     * `GiftCardFundingSource`. oneOf[2] (Value): {@link
-     * GiftCardFundingSourceFlintPaymentRequestInput}. The `flint_payment` variant of
-     * `GiftCardFundingSource`. oneOf[3] (Value): {@link
-     * GiftCardFundingSourceFlintManualPaymentRequestInput}. The `flint_manual_payment` variant of
-     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImportRequestInput}.
-     * The `import` variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
-     * GiftCardFundingSourceAdjustmentRequestInput}. The `adjustment` variant of
-     * `GiftCardFundingSource`. oneOf[6] (Value): {@link
-     * GiftCardFundingSourceGiftCardRefundRequestInput}. The `gift_card_refund` variant of
-     * `GiftCardFundingSource`. oneOf[7] (Value): {@link
-     * GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput}. The
-     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
-     * {@link GiftCardFundingSourceStoreCreditRequestInput}. The `store_credit` variant of
-     * `GiftCardFundingSource`.
-     */
-    "source": ({
-        /** Value enum: "external_payment", "flint_payment", "import". */
-        "funding_source_type"?: "external_payment" | "flint_payment" | "import";
-    })
-        & (Exclude<GiftCardFundingSourceRequestInput & object, readonly unknown[]>)
-        & ({
-        "order_manual_payment_id"?: never;
-    });
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
-    "source_created_at"?: string | globalThis.Date;
-    /**
-     * The face value the load adds to the card. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code. amount (Required): integer string. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. Amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
-     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$.
-     */
-    "value_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-});
-/**
- * A modifier group defined inline when setting up a modifier set, with its name, rules for how
- * many options can be selected, and its modifiers.
- */
-export type InlineModifierGroupRequest = {
-    /** Whether buyers can select more than one unit of a list modifier. Default: false. */
-    "allow_quantities"?: boolean;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Maximum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "max_quantity"?: number;
-    /**
-     * Maximum number of distinct modifiers buyers can select from a list group. Omit it for no
-     * limit. A modifier set can override this value. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Maximum combined whole-number quantity across selected list modifiers; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Minimum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "min_quantity"?: number;
-    /**
-     * Minimum number of distinct modifiers buyers must select from a list group. Omit it to
-     * require no selections. A modifier set can override this value. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Stable identifier of the modifier group. For a group a modifier set owns (`source: inline`),
-     * read it through `GET /v1/modifier-sets/{modifier_set_id}`; `/v1/modifier-groups` doesn't
-     * return it. minLength: 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Whether buyers choose from a list of modifiers or enter text. On create, inferred as text
-     * when text configuration is supplied, otherwise list. Value enum: "list", "text".
-     */
-    "modifier_group_type"?: "list" | "text" | (string & {});
-    /**
-     * Choices in a list group. Only active modifiers whose set override's available is not false
-     * are offered to buyers. Text groups do not have choices. [] (Value): {@link ModifierRequest}.
-     * A modifier you supply when creating or updating a modifier group, such as an add-on with a
-     * price change.
-     */
-    "modifiers"?: Array<ModifierRequest>;
-    /**
-     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Whether selections from this group appear in fulfillment details unless overridden for a
-     * modifier set.
-     */
-    "show_on_fulfillment"?: boolean;
-    /**
-     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
-     * set.
-     */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
-     * archived groups remain readable and cannot be edited. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Text entry rules for a text group. Use text.required to require a value; list groups use
-     * min_selected instead. Settings for a text modifier group when creating or updating one:
-     * required, multiline, and length limits.
-     */
-    "text"?: TextModifierConfigRequest;
-};
-/**
- * A modifier group defined inline when setting up a modifier set, with its name, rules for how
- * many options can be selected, and its modifiers.
- */
-export type InlineModifierGroupRequestInput = {
-    /** Whether buyers can select more than one unit of a list modifier. Default: false. */
-    "allow_quantities"?: boolean;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Maximum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "max_quantity"?: number;
-    /**
-     * Maximum number of distinct modifiers buyers can select from a list group. Omit it for no
-     * limit. A modifier set can override this value. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Maximum combined whole-number quantity across selected list modifiers; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Minimum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "min_quantity"?: number;
-    /**
-     * Minimum number of distinct modifiers buyers must select from a list group. Omit it to
-     * require no selections. A modifier set can override this value. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Stable identifier of the modifier group. For a group a modifier set owns (`source: inline`),
-     * read it through `GET /v1/modifier-sets/{modifier_set_id}`; `/v1/modifier-groups` doesn't
-     * return it. minLength: 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Whether buyers choose from a list of modifiers or enter text. On create, inferred as text
-     * when text configuration is supplied, otherwise list. Value enum: "list", "text".
-     */
-    "modifier_group_type"?: "list" | "text";
-    /**
-     * Choices in a list group. Only active modifiers whose set override's available is not false
-     * are offered to buyers. Text groups do not have choices. [] (Value): {@link
-     * ModifierRequestInput}. A modifier you supply when creating or updating a modifier group,
-     * such as an add-on with a price change.
-     */
-    "modifiers"?: Array<ModifierRequestInput>;
-    /**
-     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Whether selections from this group appear in fulfillment details unless overridden for a
-     * modifier set.
-     */
-    "show_on_fulfillment"?: boolean;
-    /**
-     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
-     * set.
-     */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
-     * archived groups remain readable and cannot be edited. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Text entry rules for a text group. Use text.required to require a value; list groups use
-     * min_selected instead. Settings for a text modifier group when creating or updating one:
-     * required, multiline, and length limits.
-     */
-    "text"?: TextModifierConfigRequestInput;
-};

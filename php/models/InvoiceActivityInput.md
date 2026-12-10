@@ -8,16 +8,17 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `activity_type` | Required | string | What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. Values: [30 declared values](#invoiceactivityinput-activity_type-values). |
+| `activity_type` | Required | string | What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. Values: [31 declared values](#invoiceactivityinput-activity_type-values). |
 | `actor_id` | Optional | string | Merchant ID of the actor, when actor_type is merchant. Some system activities also carry the merchant ID. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `actor_type` | Optional | string | Who performed the activity: the merchant (an API key or dashboard user), the buyer, or Flint on a schedule or in response to a payment event. Absent when no actor was recorded. Example: `"merchant"`. Values: `"merchant"`, `"buyer"`, `"system"`. |
-| `amount_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_returned, credit_note_allocated, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `amount_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_returned, credit_note_allocated, credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `channel` | Optional | string | Delivery channel. Present on delivery_sent and reminder_sent. Values: `"email"`. |
 | `checkout_session_id` | Optional | string | Checkout session the buyer paid through. Present on payment_attempt_started for hosted payments. Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. |
 | `collection_block_reason` | Optional | string | Why collection was blocked or unblocked. Present on collection_blocked and collection_block_resolved. Values: `"inventory_unavailable"`, `"inventory_restored"`. |
 | `created_at` | Required | string | When the activity happened. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `credit_note_id` | Optional | string | Credit note that changed the balance. Present on credit_note_allocated and on updated when a credit note refund was requested or changed. Example: `"cn_01KEZF7C00N1TRRCVDNY8S471H"`. |
-| `credit_note_number` | Optional | string | Number printed on the credit note. Present on credit_note_allocated. |
+| `credit_note_allocation_id` | Optional | string | The reversed credit note allocation. Present on credit_note_allocation_reversed. Example: `"cna_01KEZF7C00EH6DMS9BD8F72CMA"`. |
+| `credit_note_id` | Optional | string | Credit note that changed the balance. Present on credit_note_allocated, credit_note_allocation_reversed, and on updated when a credit note refund was requested or changed. Example: `"cn_01KEZF7C00N1TRRCVDNY8S471H"`. |
+| `credit_note_number` | Optional | string | Number printed on the credit note. Present on credit_note_allocated and credit_note_allocation_reversed. |
 | `credited_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Total credit applied to the invoice. Present on credited. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `description` | Required | string | Human-readable Flint description of the activity. |
 | `dispute_id` | Optional | string | Bank return case. Present on payment_returned. Example: `"du_01KEZF7C00DEJSF1KTXRT4BBQD"`. |
@@ -69,5 +70,6 @@ Request input.
 - `"payment_returned"`
 - `"reopened"`
 - `"credit_note_allocated"`
+- `"credit_note_allocation_reversed"`
 - `"other"`
 

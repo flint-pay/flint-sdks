@@ -2,7 +2,7 @@
 
 ## CreateOrderEditRequestInput
 
-Remove unassigned units from a paid order, add items, or do both. Removed value and released charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest. Flint queues any remaining refund atomically.
+Remove units from a paid order, add items, or do both. Removed value and released charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest. Flint queues any remaining refund atomically.
 
 Request input.
 
@@ -16,7 +16,7 @@ Request input.
 | `expected_order_version` | Required | integer | The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch the order, preview again, and reconcile before committing with the new version and a new Idempotency-Key. Format: `int64`. minimum: `1`. |
 | `note` | Optional | string | Internal merchant note. Omitted from buyer and webhook payloads and refund messages. minLength: `1`. maxLength: `500`. |
 | `reason` | Optional | string | Reason for the edit and any refund it creates. Values: [13 declared values](#createordereditrequestinput-reason-values). |
-| `remove_line_items` | Conditional | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequestInput.md#ordereditremovalrequestinput) | Whole unassigned units to remove. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
+| `remove_line_items` | Conditional | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequestInput.md#ordereditremovalrequestinput) | Whole units to remove. Use unassigned units or units in pending fulfillments with no active shipment. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
 
 #### CreateOrderEditRequestInput reason values
 

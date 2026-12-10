@@ -1,24 +1,1027 @@
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
-import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityChangeLineItemRequestInput } from './types-75.js';
-import type { SubscriptionPlanChangeLineItemRequest, SubscriptionPlanChangeLineItemRequestInput } from './types-74.js';
-import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
-import type {
-    DeliveryInputRequirement,
-    DeliveryMerchantDiagnostic,
-    DeliveryInputRequirementPreviousAttributes,
-    DeliveryMerchantDiagnosticPreviousAttributes
-} from './types-20.js';
-import type { DeliveryQuoteChoiceGroupResource, DeliveryQuoteChoiceGroupResourcePreviousAttributes } from './types-23.js';
-import type {
-    ExpandedCustomerSummary,
-    ExpandedOrderSummary,
-    ErrorRemediation,
-    ErrorRemediationPreviousAttributes
-} from './types-27.js';
-import type { LicenseKeyRestriction } from './types-41.js';
-import type { OrderLineItemTax } from './types-48.js';
-import type { OrderLineItemTaxRequestInput } from './types-49.js';
+import type { MoneyValue, MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateCategoryRequestInput } from './types-9.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdateCategoryRequestInput } from './types-81.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { ResponseMeta } from './types-68.js';
+import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityChangeLineItemRequestInput } from './types-78.js';
+import type { SubscriptionPlanChangeLineItemRequest, SubscriptionPlanChangeLineItemRequestInput } from './types-77.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type { DeliveryInputRequirement, DeliveryInputRequirementPreviousAttributes } from './types-20.js';
+import type { DeliveryMerchantDiagnostic, DeliveryMerchantDiagnosticPreviousAttributes } from './types-21.js';
+import type { DeliveryQuoteChoiceGroupResource, DeliveryQuoteChoiceGroupResourcePreviousAttributes } from './types-24.js';
+import type { ExpandedCustomerSummary, ExpandedOrderSummary } from './types-28.js';
+import type { LicenseKeyRestriction } from './types-42.js';
+export type CatalogPricingPreviousAttributes = {
+    /**
+     * Minimum quantity of the applied break. Null when the base price applies. anyOf[1] (Value):
+     * integer. Minimum quantity of the applied break. Null when the base price applies. Format:
+     * int64. anyOf[2] (Value): null.
+     */
+    "minimum_quantity"?: ((number) | (null));
+    /**
+     * Price list providing the selected schedule. Null when the variant's default schedule
+     * applies. anyOf[1] (Value): string. Price list providing the selected schedule. Null when the
+     * variant's default schedule applies. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". anyOf[2]
+     * (Value): null.
+     */
+    "price_list_id"?: ((string) | (null));
+    /**
+     * Source of the selected schedule. New source values may be added. Value enum: "variant",
+     * "price_list". anyOf[1] (Value): string. Source of the selected schedule. New source values
+     * may be added. Value enum: "variant", "price_list". anyOf[2] (Value): null.
+     */
+    "source"?: (("variant" | "price_list" | (string & {})) | (null));
+};
+/**
+ * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+ * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+ * evaluates eligibility and totals for the full order.
+ */
+export type CatalogSalePrice = {
+    /**
+     * Catalog price before automatic promotions for the given quantity. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "original_price_money": MoneyValue;
+    /**
+     * When true, multiply the preview by your line quantity if its current catalog unit price
+     * still matches original_price_money. When false, use it only for the given quantity and
+     * original price.
+     */
+    "per_unit": boolean;
+    /**
+     * Buyer-facing names of the automatic promotions included in the sale price. [] (Value):
+     * string.
+     */
+    "promotion_names": Array<string>;
+    /**
+     * The line quantity this preview prices, or one when per_unit is true. Flint prices whole
+     * units because fractional quantities are not supported. Format: int64.
+     */
+    "quantity": number;
+    /**
+     * Catalog price after eligible automatic line promotions for the given quantity. Equals the
+     * original price when this quantity has no savings. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "sale_price_money": MoneyValue;
+};
+export type CategoriesCreateParams = (InputValue<CreateCategoryRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type CategoriesDeleteParams = {
+    /**
+     * Optional resource version last read by the caller. Format: uint64. minimum: 1. maximum:
+     * 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type CategoriesGetParams = DisputesAcceptParams;
+export type CategoriesListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact handle match. Handles are lowercase, so matching is case-sensitive with no
+     * normalization; a value that isn't a valid handle returns 400 INVALID_REQUEST. maxLength:
+     * 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
+     */
+    "handle"?: InputValue<string>;
+    /**
+     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Search across category ID, external reference ID, handle, name, and description. Text fields
+     * match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs
+     * match from the start and need the type prefix, such as ctg_01.
+     */
+    "query"?: InputValue<string>;
+    /**
+     * Field to sort by. Defaults to handle; ties are broken by category_id. Default: "handle".
+     * Value enum: "handle", "created_at", "updated_at".
+     */
+    "sort_by"?: InputValue<"handle" | "created_at" | "updated_at">;
+    /** Sort direction. Defaults to asc. Default: "asc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type CategoriesUpdateParams = (InputValue<UpdateCategoryRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** A catalog grouping used to organize items. */
+export type Category = {
+    /** Number of bundles currently assigned to the category. Format: int64. */
+    "assigned_bundle_count": number;
+    /** Number of products currently assigned to the category. Format: int64. */
+    "assigned_product_count": number;
+    /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+    "category_id": string;
+    /**
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /** Description of the category. */
+    "description"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /** Immutable handle used to assign this category to products and bundles. */
+    "handle": string;
+    /**
+     * Identifier of the merchant that owns this resource. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id": string;
+    /**
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /** Category name shown to buyers. */
+    "name": string;
+    /**
+     * Category lifecycle status. Active categories can be assigned; deleted is returned only by
+     * DELETE. Value enum: "active", "deleted".
+     */
+    "status": "active" | "deleted" | (string & {});
+    /**
+     * Number of promotions, return reasons, return policies, earning rules on unarchived loyalty
+     * programs, and unarchived loyalty rewards that reference this category. A return policy
+     * counts once if any of its versions references the category. Deleting the category is refused
+     * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count`
+     * is above zero. Format: int64.
+     */
+    "targeting_reference_count": number;
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+    /**
+     * Persisted owned-state version. Clock-based availability and expanded resources do not
+     * advance this counter. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+export type CategoryCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "assigned_bundle_count": number;
+            "assigned_product_count": number;
+            "category_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "handle": string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "name": string;
+            "status": "active" | "deleted" | (string & {});
+            "targeting_reference_count": number;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "category.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "assigned_bundle_count": number;
+            "assigned_product_count": number;
+            "category_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "handle": string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "name": string;
+            "status": "active" | "deleted" | (string & {});
+            "targeting_reference_count": number;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "category.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "category.created";
+});
+/**
+ * The `category.created` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type CategoryCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.assigned_bundle_count (Required): integer. Number of bundles
+     * currently assigned to the category. Format: int64. object.assigned_product_count (Required):
+     * integer. Number of products currently assigned to the category. Format: int64.
+     * object.category_id (Required): string. Stable identifier of the category. Example:
+     * "ctg_01KEZF7C001T4WWBPVGWRZD88Q". object.created_at (Required): string. When this resource
+     * was created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.description (Optional): string. Description of the category.
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.handle (Required):
+     * string. Immutable handle used to assign this category to products and bundles.
+     * object.merchant_id (Required): string. Identifier of the merchant that owns this resource.
+     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. Category name shown to buyers.
+     * object.status (Required): string. Category lifecycle status. Active categories can be
+     * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons,
+     * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+     * rewards that reference this category. A return policy counts once if any of its versions
+     * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while
+     * this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+     * object.updated_at (Required): string. When this resource last changed, as an RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted owned-state version. Clock-based availability and expanded resources do
+     * not advance this counter. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * assigned_bundle_count (Required): integer. Number of bundles currently assigned to the
+         * category. Format: int64. assigned_product_count (Required): integer. Number of products
+         * currently assigned to the category. Format: int64. category_id (Required): string.
+         * Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". created_at
+         * (Required): string. When this resource was created, as an RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". description (Optional): string. Description
+         * of the category. external_reference_id (Optional): string. Caller-owned identifier for
+         * this resource in an external system. maxLength: 255. Example: "warehouse-1842". handle
+         * (Required): string. Immutable handle used to assign this category to products and
+         * bundles. merchant_id (Required): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata stored on this resource. Caller-owned key-value data
+         * stored on a resource. Keys starting with flint_ are reserved for Flint and are not
+         * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+         * before those limits may not satisfy them. name (Required): string. Category name shown
+         * to buyers. status (Required): string. Category lifecycle status. Active categories can
+         * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+         * targeting_reference_count (Required): integer. Number of promotions, return reasons,
+         * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+         * rewards that reference this category. A return policy counts once if any of its versions
+         * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE`
+         * while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format:
+         * int64. updated_at (Required): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted owned-state version. Clock-based availability and expanded resources
+         * do not advance this counter. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Number of bundles currently assigned to the category. Format: int64. */
+            "assigned_bundle_count": number;
+            /** Number of products currently assigned to the category. Format: int64. */
+            "assigned_product_count": number;
+            /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+            "category_id": string;
+            /**
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** Description of the category. */
+            "description"?: string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /** Immutable handle used to assign this category to products and bundles. */
+            "handle": string;
+            /**
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on
+             * a resource. Keys starting with flint_ are reserved for Flint and are not returned.
+             * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+             * before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /** Category name shown to buyers. */
+            "name": string;
+            /**
+             * Category lifecycle status. Active categories can be assigned; deleted is returned
+             * only by DELETE. Value enum: "active", "deleted".
+             */
+            "status": "active" | "deleted" | (string & {});
+            /**
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
+             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+             */
+            "targeting_reference_count": number;
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted owned-state version. Clock-based availability and expanded resources do
+             * not advance this counter. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "category.created". */
+    "event_type"?: "category.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `category.created` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type CategoryCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.assigned_bundle_count (Required): integer. Number of bundles
+     * currently assigned to the category. Format: int64. object.assigned_product_count (Required):
+     * integer. Number of products currently assigned to the category. Format: int64.
+     * object.category_id (Required): string. Stable identifier of the category. Example:
+     * "ctg_01KEZF7C001T4WWBPVGWRZD88Q". object.created_at (Required): string. When this resource
+     * was created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.description (Optional): string. Description of the category.
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.handle (Required):
+     * string. Immutable handle used to assign this category to products and bundles.
+     * object.merchant_id (Required): string. Identifier of the merchant that owns this resource.
+     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. Category name shown to buyers.
+     * object.status (Required): string. Category lifecycle status. Active categories can be
+     * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons,
+     * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+     * rewards that reference this category. A return policy counts once if any of its versions
+     * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while
+     * this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+     * object.updated_at (Required): string. When this resource last changed, as an RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted owned-state version. Clock-based availability and expanded resources do
+     * not advance this counter. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * assigned_bundle_count (Required): integer. Number of bundles currently assigned to the
+         * category. Format: int64. assigned_product_count (Required): integer. Number of products
+         * currently assigned to the category. Format: int64. category_id (Required): string.
+         * Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". created_at
+         * (Required): string. When this resource was created, as an RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". description (Optional): string. Description
+         * of the category. external_reference_id (Optional): string. Caller-owned identifier for
+         * this resource in an external system. maxLength: 255. Example: "warehouse-1842". handle
+         * (Required): string. Immutable handle used to assign this category to products and
+         * bundles. merchant_id (Required): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata stored on this resource. Caller-owned key-value data
+         * stored on a resource. Keys starting with flint_ are reserved for Flint and are not
+         * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+         * before those limits may not satisfy them. name (Required): string. Category name shown
+         * to buyers. status (Required): string. Category lifecycle status. Active categories can
+         * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+         * targeting_reference_count (Required): integer. Number of promotions, return reasons,
+         * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+         * rewards that reference this category. A return policy counts once if any of its versions
+         * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE`
+         * while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format:
+         * int64. updated_at (Required): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted owned-state version. Clock-based availability and expanded resources
+         * do not advance this counter. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Number of bundles currently assigned to the category. Format: int64. */
+            "assigned_bundle_count": number;
+            /** Number of products currently assigned to the category. Format: int64. */
+            "assigned_product_count": number;
+            /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+            "category_id": string;
+            /**
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** Description of the category. */
+            "description"?: string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /** Immutable handle used to assign this category to products and bundles. */
+            "handle": string;
+            /**
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on
+             * a resource. Keys starting with flint_ are reserved for Flint and are not returned.
+             * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+             * before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /** Category name shown to buyers. */
+            "name": string;
+            /**
+             * Category lifecycle status. Active categories can be assigned; deleted is returned
+             * only by DELETE. Value enum: "active", "deleted".
+             */
+            "status": "active" | "deleted" | (string & {});
+            /**
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
+             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+             */
+            "targeting_reference_count": number;
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted owned-state version. Clock-based availability and expanded resources do
+             * not advance this counter. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "category.created". */
+    "event_type"?: "category.created";
+});
+export type CategoryDeletedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "assigned_bundle_count": number;
+            "assigned_product_count": number;
+            "category_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "handle": string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "name": string;
+            "status": "active" | "deleted" | (string & {});
+            "targeting_reference_count": number;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "category.deleted";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "assigned_bundle_count": number;
+            "assigned_product_count": number;
+            "category_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "handle": string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "name": string;
+            "status": "active" | "deleted" | (string & {});
+            "targeting_reference_count": number;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "category.deleted";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "category.deleted";
+});
+/**
+ * The `category.deleted` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type CategoryDeletedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.assigned_bundle_count (Required): integer. Number of bundles
+     * currently assigned to the category. Format: int64. object.assigned_product_count (Required):
+     * integer. Number of products currently assigned to the category. Format: int64.
+     * object.category_id (Required): string. Stable identifier of the category. Example:
+     * "ctg_01KEZF7C001T4WWBPVGWRZD88Q". object.created_at (Required): string. When this resource
+     * was created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.description (Optional): string. Description of the category.
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.handle (Required):
+     * string. Immutable handle used to assign this category to products and bundles.
+     * object.merchant_id (Required): string. Identifier of the merchant that owns this resource.
+     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. Category name shown to buyers.
+     * object.status (Required): string. Category lifecycle status. Active categories can be
+     * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons,
+     * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+     * rewards that reference this category. A return policy counts once if any of its versions
+     * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while
+     * this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+     * object.updated_at (Required): string. When this resource last changed, as an RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted owned-state version. Clock-based availability and expanded resources do
+     * not advance this counter. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * assigned_bundle_count (Required): integer. Number of bundles currently assigned to the
+         * category. Format: int64. assigned_product_count (Required): integer. Number of products
+         * currently assigned to the category. Format: int64. category_id (Required): string.
+         * Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". created_at
+         * (Required): string. When this resource was created, as an RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". description (Optional): string. Description
+         * of the category. external_reference_id (Optional): string. Caller-owned identifier for
+         * this resource in an external system. maxLength: 255. Example: "warehouse-1842". handle
+         * (Required): string. Immutable handle used to assign this category to products and
+         * bundles. merchant_id (Required): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata stored on this resource. Caller-owned key-value data
+         * stored on a resource. Keys starting with flint_ are reserved for Flint and are not
+         * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+         * before those limits may not satisfy them. name (Required): string. Category name shown
+         * to buyers. status (Required): string. Category lifecycle status. Active categories can
+         * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+         * targeting_reference_count (Required): integer. Number of promotions, return reasons,
+         * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+         * rewards that reference this category. A return policy counts once if any of its versions
+         * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE`
+         * while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format:
+         * int64. updated_at (Required): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted owned-state version. Clock-based availability and expanded resources
+         * do not advance this counter. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Number of bundles currently assigned to the category. Format: int64. */
+            "assigned_bundle_count": number;
+            /** Number of products currently assigned to the category. Format: int64. */
+            "assigned_product_count": number;
+            /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+            "category_id": string;
+            /**
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** Description of the category. */
+            "description"?: string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /** Immutable handle used to assign this category to products and bundles. */
+            "handle": string;
+            /**
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on
+             * a resource. Keys starting with flint_ are reserved for Flint and are not returned.
+             * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+             * before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /** Category name shown to buyers. */
+            "name": string;
+            /**
+             * Category lifecycle status. Active categories can be assigned; deleted is returned
+             * only by DELETE. Value enum: "active", "deleted".
+             */
+            "status": "active" | "deleted" | (string & {});
+            /**
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
+             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+             */
+            "targeting_reference_count": number;
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted owned-state version. Clock-based availability and expanded resources do
+             * not advance this counter. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "category.deleted". */
+    "event_type"?: "category.deleted";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `category.deleted` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type CategoryDeletedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.assigned_bundle_count (Required): integer. Number of bundles
+     * currently assigned to the category. Format: int64. object.assigned_product_count (Required):
+     * integer. Number of products currently assigned to the category. Format: int64.
+     * object.category_id (Required): string. Stable identifier of the category. Example:
+     * "ctg_01KEZF7C001T4WWBPVGWRZD88Q". object.created_at (Required): string. When this resource
+     * was created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.description (Optional): string. Description of the category.
+     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
+     * in an external system. maxLength: 255. Example: "warehouse-1842". object.handle (Required):
+     * string. Immutable handle used to assign this category to products and bundles.
+     * object.merchant_id (Required): string. Identifier of the merchant that owns this resource.
+     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. Category name shown to buyers.
+     * object.status (Required): string. Category lifecycle status. Active categories can be
+     * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons,
+     * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+     * rewards that reference this category. A return policy counts once if any of its versions
+     * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while
+     * this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+     * object.updated_at (Required): string. When this resource last changed, as an RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted owned-state version. Clock-based availability and expanded resources do
+     * not advance this counter. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * assigned_bundle_count (Required): integer. Number of bundles currently assigned to the
+         * category. Format: int64. assigned_product_count (Required): integer. Number of products
+         * currently assigned to the category. Format: int64. category_id (Required): string.
+         * Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". created_at
+         * (Required): string. When this resource was created, as an RFC3339 timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". description (Optional): string. Description
+         * of the category. external_reference_id (Optional): string. Caller-owned identifier for
+         * this resource in an external system. maxLength: 255. Example: "warehouse-1842". handle
+         * (Required): string. Immutable handle used to assign this category to products and
+         * bundles. merchant_id (Required): string. Identifier of the merchant that owns this
+         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata stored on this resource. Caller-owned key-value data
+         * stored on a resource. Keys starting with flint_ are reserved for Flint and are not
+         * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+         * before those limits may not satisfy them. name (Required): string. Category name shown
+         * to buyers. status (Required): string. Category lifecycle status. Active categories can
+         * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
+         * targeting_reference_count (Required): integer. Number of promotions, return reasons,
+         * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+         * rewards that reference this category. A return policy counts once if any of its versions
+         * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE`
+         * while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format:
+         * int64. updated_at (Required): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted owned-state version. Clock-based availability and expanded resources
+         * do not advance this counter. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Number of bundles currently assigned to the category. Format: int64. */
+            "assigned_bundle_count": number;
+            /** Number of products currently assigned to the category. Format: int64. */
+            "assigned_product_count": number;
+            /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+            "category_id": string;
+            /**
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** Description of the category. */
+            "description"?: string;
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /** Immutable handle used to assign this category to products and bundles. */
+            "handle": string;
+            /**
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on
+             * a resource. Keys starting with flint_ are reserved for Flint and are not returned.
+             * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
+             * before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /** Category name shown to buyers. */
+            "name": string;
+            /**
+             * Category lifecycle status. Active categories can be assigned; deleted is returned
+             * only by DELETE. Value enum: "active", "deleted".
+             */
+            "status": "active" | "deleted" | (string & {});
+            /**
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
+             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+             */
+            "targeting_reference_count": number;
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted owned-state version. Clock-based availability and expanded resources do
+             * not advance this counter. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "category.deleted". */
+    "event_type"?: "category.deleted";
+});
+/** A page of `Category` objects. */
+export type CategoryListResponse = {
+    /**
+     * The requested category data. [] (Value): {@link Category}. A catalog grouping used to
+     * organize items.
+     */
+    "data": Array<Category>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /** Token for the next page. Omitted when there are no more results. */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A reference to a product category by ID, handle, and name. */
+export type CategoryReference = {
+    /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+    "category_id": string;
+    /**
+     * Immutable handle of the referenced category. Read the category resource for its current
+     * name.
+     */
+    "handle": string;
+};
+export type CategoryReferencePreviousAttributes = {
+    /**
+     * Stable identifier of the category. anyOf[1] (Value): string. Stable identifier of the
+     * category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". anyOf[2] (Value): null.
+     */
+    "category_id"?: ((string) | (null));
+    /**
+     * Immutable handle of the referenced category. Read the category resource for its current
+     * name. anyOf[1] (Value): string. Immutable handle of the referenced category. Read the
+     * category resource for its current name. anyOf[2] (Value): null.
+     */
+    "handle"?: ((string) | (null));
+};
+/** A response containing `Category` data. */
+export type CategoryResponse = {
+    /** The requested category data. A catalog grouping used to organize items. */
+    "data": Category;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 export type CategoryUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -139,20 +1142,22 @@ export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * may not satisfy them. object.name (Required): string. Category name shown to buyers.
      * object.status (Required): string. Category lifecycle status. Active categories can be
      * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons
-     * and return policy versions that reference this category. Deleting the category is refused
-     * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count`
-     * is above zero. Format: int64. object.updated_at (Required): string. When this resource last
-     * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Persisted owned-state version. Clock-based availability
-     * and expanded resources do not advance this counter. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.assigned_bundle_count (Optional): integer or null. Number of bundles
-     * currently assigned to the category. previous_attributes.assigned_bundle_count.anyOf[1]
-     * (Value): integer. Number of bundles currently assigned to the category. Format: int64.
+     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons,
+     * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+     * rewards that reference this category. A return policy counts once if any of its versions
+     * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while
+     * this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+     * object.updated_at (Required): string. When this resource last changed, as an RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted owned-state version. Clock-based availability and expanded resources do
+     * not advance this counter. Format: uint64. minimum: 1. previous_attributes (Optional):
+     * object. Previous values of changed top-level fields in data.object, at this delivery's API
+     * version. Nested changes include the whole previous top-level value. A value is null when the
+     * field was absent before the change. Omitted when Flint did not record the previous state,
+     * including synthetic test events. previous_attributes.assigned_bundle_count (Optional):
+     * integer or null. Number of bundles currently assigned to the category.
+     * previous_attributes.assigned_bundle_count.anyOf[1] (Value): integer. Number of bundles
+     * currently assigned to the category. Format: int64.
      * previous_attributes.assigned_bundle_count.anyOf[2] (Value): null.
      * previous_attributes.assigned_product_count (Optional): integer or null. Number of products
      * currently assigned to the category. previous_attributes.assigned_product_count.anyOf[1]
@@ -192,14 +1197,16 @@ export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * Active categories can be assigned; deleted is returned only by DELETE. Value enum: "active",
      * "deleted". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.targeting_reference_count (Optional): integer or null. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero.
-     * previous_attributes.targeting_reference_count.anyOf[1] (Value): integer. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero. Format: int64.
-     * previous_attributes.targeting_reference_count.anyOf[2] (Value): null.
+     * promotions, return reasons, return policies, earning rules on unarchived loyalty programs,
+     * and unarchived loyalty rewards that reference this category. A return policy counts once if
+     * any of its versions references the category. Deleting the category is refused with `409
+     * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above
+     * zero. previous_attributes.targeting_reference_count.anyOf[1] (Value): integer. Number of
+     * promotions, return reasons, return policies, earning rules on unarchived loyalty programs,
+     * and unarchived loyalty rewards that reference this category. A return policy counts once if
+     * any of its versions references the category. Deleting the category is refused with `409
+     * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above
+     * zero. Format: int64. previous_attributes.targeting_reference_count.anyOf[2] (Value): null.
      * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
      * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
      * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
@@ -230,14 +1237,15 @@ export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * before those limits may not satisfy them. name (Required): string. Category name shown
          * to buyers. status (Required): string. Category lifecycle status. Active categories can
          * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-         * targeting_reference_count (Required): integer. Number of promotions, return reasons and
-         * return policy versions that reference this category. Deleting the category is refused
-         * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. updated_at (Required): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Persisted owned-state version.
-         * Clock-based availability and expanded resources do not advance this counter. Format:
-         * uint64. minimum: 1.
+         * targeting_reference_count (Required): integer. Number of promotions, return reasons,
+         * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+         * rewards that reference this category. A return policy counts once if any of its versions
+         * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE`
+         * while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format:
+         * int64. updated_at (Required): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted owned-state version. Clock-based availability and expanded resources
+         * do not advance this counter. Format: uint64. minimum: 1.
          */
         "object": {
             /** Number of bundles currently assigned to the category. Format: int64. */
@@ -280,8 +1288,10 @@ export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              */
             "status": "active" | "deleted" | (string & {});
             /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
              * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
              */
             "targeting_reference_count": number;
@@ -334,19 +1344,23 @@ export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * enum: "active", "deleted". status.anyOf[1] (Value): string. Category lifecycle status.
          * Active categories can be assigned; deleted is returned only by DELETE. Value enum:
          * "active", "deleted". status.anyOf[2] (Value): null. targeting_reference_count
-         * (Optional): integer or null. Number of promotions, return reasons and return policy
-         * versions that reference this category. Deleting the category is refused with `409
+         * (Optional): integer or null. Number of promotions, return reasons, return policies,
+         * earning rules on unarchived loyalty programs, and unarchived loyalty rewards that
+         * reference this category. A return policy counts once if any of its versions references
+         * the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+         * `assigned_product_count` or `assigned_bundle_count` is above zero.
+         * targeting_reference_count.anyOf[1] (Value): integer. Number of promotions, return
+         * reasons, return policies, earning rules on unarchived loyalty programs, and unarchived
+         * loyalty rewards that reference this category. A return policy counts once if any of its
+         * versions references the category. Deleting the category is refused with `409
          * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is
-         * above zero. targeting_reference_count.anyOf[1] (Value): integer. Number of promotions,
-         * return reasons and return policy versions that reference this category. Deleting the
-         * category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. targeting_reference_count.anyOf[2]
-         * (Value): null. updated_at (Optional): string or null. When this resource last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this resource last
-         * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
-         * owned-state version. Clock-based availability and expanded resources do not advance this
-         * counter. version.anyOf[1] (Value): integer. Persisted owned-state version. Clock-based
+         * above zero. Format: int64. targeting_reference_count.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
+         * (Value): null. version (Optional): integer or null. Persisted owned-state version.
+         * Clock-based availability and expanded resources do not advance this counter.
+         * version.anyOf[1] (Value): integer. Persisted owned-state version. Clock-based
          * availability and expanded resources do not advance this counter. Format: uint64.
          * minimum: 1. version.anyOf[2] (Value): null.
          */
@@ -418,13 +1432,17 @@ export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              */
             "status"?: (("active" | "deleted" | (string & {})) | (null));
             /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
              * `assigned_product_count` or `assigned_bundle_count` is above zero. anyOf[1] (Value):
-             * integer. Number of promotions, return reasons and return policy versions that
-             * reference this category. Deleting the category is refused with `409 RESOURCE_IN_USE`
-             * while this or `assigned_product_count` or `assigned_bundle_count` is above zero.
-             * Format: int64. anyOf[2] (Value): null.
+             * integer. Number of promotions, return reasons, return policies, earning rules on
+             * unarchived loyalty programs, and unarchived loyalty rewards that reference this
+             * category. A return policy counts once if any of its versions references the
+             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+             * anyOf[2] (Value): null.
              */
             "targeting_reference_count"?: ((number) | (null));
             /**
@@ -507,20 +1525,22 @@ export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * may not satisfy them. object.name (Required): string. Category name shown to buyers.
      * object.status (Required): string. Category lifecycle status. Active categories can be
      * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons
-     * and return policy versions that reference this category. Deleting the category is refused
-     * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count`
-     * is above zero. Format: int64. object.updated_at (Required): string. When this resource last
-     * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Persisted owned-state version. Clock-based availability
-     * and expanded resources do not advance this counter. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.assigned_bundle_count (Optional): integer or null. Number of bundles
-     * currently assigned to the category. previous_attributes.assigned_bundle_count.anyOf[1]
-     * (Value): integer. Number of bundles currently assigned to the category. Format: int64.
+     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons,
+     * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+     * rewards that reference this category. A return policy counts once if any of its versions
+     * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while
+     * this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+     * object.updated_at (Required): string. When this resource last changed, as an RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted owned-state version. Clock-based availability and expanded resources do
+     * not advance this counter. Format: uint64. minimum: 1. previous_attributes (Optional):
+     * object. Previous values of changed top-level fields in data.object, at this delivery's API
+     * version. Nested changes include the whole previous top-level value. A value is null when the
+     * field was absent before the change. Omitted when Flint did not record the previous state,
+     * including synthetic test events. previous_attributes.assigned_bundle_count (Optional):
+     * integer or null. Number of bundles currently assigned to the category.
+     * previous_attributes.assigned_bundle_count.anyOf[1] (Value): integer. Number of bundles
+     * currently assigned to the category. Format: int64.
      * previous_attributes.assigned_bundle_count.anyOf[2] (Value): null.
      * previous_attributes.assigned_product_count (Optional): integer or null. Number of products
      * currently assigned to the category. previous_attributes.assigned_product_count.anyOf[1]
@@ -560,14 +1580,16 @@ export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * Active categories can be assigned; deleted is returned only by DELETE. Value enum: "active",
      * "deleted". previous_attributes.status.anyOf[2] (Value): null.
      * previous_attributes.targeting_reference_count (Optional): integer or null. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero.
-     * previous_attributes.targeting_reference_count.anyOf[1] (Value): integer. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero. Format: int64.
-     * previous_attributes.targeting_reference_count.anyOf[2] (Value): null.
+     * promotions, return reasons, return policies, earning rules on unarchived loyalty programs,
+     * and unarchived loyalty rewards that reference this category. A return policy counts once if
+     * any of its versions references the category. Deleting the category is refused with `409
+     * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above
+     * zero. previous_attributes.targeting_reference_count.anyOf[1] (Value): integer. Number of
+     * promotions, return reasons, return policies, earning rules on unarchived loyalty programs,
+     * and unarchived loyalty rewards that reference this category. A return policy counts once if
+     * any of its versions references the category. Deleting the category is refused with `409
+     * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is above
+     * zero. Format: int64. previous_attributes.targeting_reference_count.anyOf[2] (Value): null.
      * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
      * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
      * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
@@ -598,14 +1620,15 @@ export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * before those limits may not satisfy them. name (Required): string. Category name shown
          * to buyers. status (Required): string. Category lifecycle status. Active categories can
          * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-         * targeting_reference_count (Required): integer. Number of promotions, return reasons and
-         * return policy versions that reference this category. Deleting the category is refused
-         * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. updated_at (Required): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Persisted owned-state version.
-         * Clock-based availability and expanded resources do not advance this counter. Format:
-         * uint64. minimum: 1.
+         * targeting_reference_count (Required): integer. Number of promotions, return reasons,
+         * return policies, earning rules on unarchived loyalty programs, and unarchived loyalty
+         * rewards that reference this category. A return policy counts once if any of its versions
+         * references the category. Deleting the category is refused with `409 RESOURCE_IN_USE`
+         * while this or `assigned_product_count` or `assigned_bundle_count` is above zero. Format:
+         * int64. updated_at (Required): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted owned-state version. Clock-based availability and expanded resources
+         * do not advance this counter. Format: uint64. minimum: 1.
          */
         "object": {
             /** Number of bundles currently assigned to the category. Format: int64. */
@@ -648,8 +1671,10 @@ export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              */
             "status": "active" | "deleted" | (string & {});
             /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
              * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
              */
             "targeting_reference_count": number;
@@ -702,19 +1727,23 @@ export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * enum: "active", "deleted". status.anyOf[1] (Value): string. Category lifecycle status.
          * Active categories can be assigned; deleted is returned only by DELETE. Value enum:
          * "active", "deleted". status.anyOf[2] (Value): null. targeting_reference_count
-         * (Optional): integer or null. Number of promotions, return reasons and return policy
-         * versions that reference this category. Deleting the category is refused with `409
+         * (Optional): integer or null. Number of promotions, return reasons, return policies,
+         * earning rules on unarchived loyalty programs, and unarchived loyalty rewards that
+         * reference this category. A return policy counts once if any of its versions references
+         * the category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+         * `assigned_product_count` or `assigned_bundle_count` is above zero.
+         * targeting_reference_count.anyOf[1] (Value): integer. Number of promotions, return
+         * reasons, return policies, earning rules on unarchived loyalty programs, and unarchived
+         * loyalty rewards that reference this category. A return policy counts once if any of its
+         * versions references the category. Deleting the category is refused with `409
          * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is
-         * above zero. targeting_reference_count.anyOf[1] (Value): integer. Number of promotions,
-         * return reasons and return policy versions that reference this category. Deleting the
-         * category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. targeting_reference_count.anyOf[2]
-         * (Value): null. updated_at (Optional): string or null. When this resource last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this resource last
-         * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
-         * owned-state version. Clock-based availability and expanded resources do not advance this
-         * counter. version.anyOf[1] (Value): integer. Persisted owned-state version. Clock-based
+         * above zero. Format: int64. targeting_reference_count.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
+         * updated_at.anyOf[1] (Value): string. When this resource last changed, as an RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
+         * (Value): null. version (Optional): integer or null. Persisted owned-state version.
+         * Clock-based availability and expanded resources do not advance this counter.
+         * version.anyOf[1] (Value): integer. Persisted owned-state version. Clock-based
          * availability and expanded resources do not advance this counter. Format: uint64.
          * minimum: 1. version.anyOf[2] (Value): null.
          */
@@ -786,13 +1815,17 @@ export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              */
             "status"?: (("active" | "deleted" | (string & {})) | (null));
             /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+             * Number of promotions, return reasons, return policies, earning rules on unarchived
+             * loyalty programs, and unarchived loyalty rewards that reference this category. A
+             * return policy counts once if any of its versions references the category. Deleting
+             * the category is refused with `409 RESOURCE_IN_USE` while this or
              * `assigned_product_count` or `assigned_bundle_count` is above zero. anyOf[1] (Value):
-             * integer. Number of promotions, return reasons and return policy versions that
-             * reference this category. Deleting the category is refused with `409 RESOURCE_IN_USE`
-             * while this or `assigned_product_count` or `assigned_bundle_count` is above zero.
-             * Format: int64. anyOf[2] (Value): null.
+             * integer. Number of promotions, return reasons, return policies, earning rules on
+             * unarchived loyalty programs, and unarchived loyalty rewards that reference this
+             * category. A return policy counts once if any of its versions references the
+             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
+             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
+             * anyOf[2] (Value): null.
              */
             "targeting_reference_count"?: ((number) | (null));
             /**
@@ -1033,30 +2066,30 @@ export type CheckInTicketRequest = {
 };
 /** An optional admission code to verify and an optional version fence. */
 export type CheckInTicketRequestInput = CheckInTicketRequest;
-/** Billing details collected in Checkout for a successful payment. */
+/** Billing details from the payment credential in Checkout or an embedded order payment. */
 export type CheckoutBillingContact = {
     /**
-     * Billing address entered by the buyer. Null when no billing address was collected. anyOf[1]
-     * (Value): {@link Address}. A postal address. Every address has country. Addresses Flint
-     * checked as complete (customer and saved addresses, merchant, location, invoice, order
-     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
-     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
-     * buyer locations and postal-code tax locations hold only what was provided, such as
-     * postal_code and country. anyOf[2] (Value): null.
+     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
+     * Address}. A postal address. Every address has country. Addresses Flint checked as complete
+     * (customer and saved addresses, merchant, location, invoice, order delivery destination, tax
+     * identity, fulfillment recipient and pickup addresses) always have line1 and city, and US
+     * ones always have state and postal_code. Delivery quote destinations, buyer locations and
+     * postal-code tax locations hold only what was provided, such as postal_code and country.
+     * anyOf[2] (Value): null.
      */
     "address": ((Address) | (null));
-    /** Billing name entered by the buyer. */
+    /** Billing name from the payment credential. Empty when unavailable. */
     "name": string;
 };
 export type CheckoutBillingContactPreviousAttributes = {
     /**
-     * Billing address entered by the buyer. Null when no billing address was collected. anyOf[1]
-     * (Value): {@link AddressPreviousAttributes}. anyOf[2] (Value): null.
+     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
+     * AddressPreviousAttributes}. anyOf[2] (Value): null.
      */
     "address"?: ((AddressPreviousAttributes) | (null));
     /**
-     * Billing name entered by the buyer. anyOf[1] (Value): string. Billing name entered by the
-     * buyer. anyOf[2] (Value): null.
+     * Billing name from the payment credential. Empty when unavailable. anyOf[1] (Value): string.
+     * Billing name from the payment credential. Empty when unavailable. anyOf[2] (Value): null.
      */
     "name"?: ((string) | (null));
 };
@@ -1384,15 +2417,148 @@ export type CheckoutCustomerPrefill = {
     "shipping_recipient_name"?: string;
 };
 /**
+ * Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it
+ * unchanged.
+ */
+export type CheckoutDefaultDeliveryMethods = ({
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids"?: Array<string>;
+    /** Choose all_active or listed explicitly. Value enum: "all_active", "listed". */
+    "mode": "all_active" | "listed" | (string & {});
+})
+    & ((Exclude<CheckoutDefaultDeliveryMethodsAllActive & object, readonly unknown[]>)
+    | (Exclude<CheckoutDefaultDeliveryMethodsListed & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it
+ * unchanged.
+ */
+export type CheckoutDefaultDeliveryMethodsAllActive = ({
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids"?: Array<string>;
+    /** Choose all_active or listed explicitly. Value enum: "all_active". */
+    "mode": "all_active" | (string & {});
+})
+    & (({
+    /** Value enum: "all_active". */
+    "mode"?: "all_active" | (string & {});
+}));
+/**
+ * Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it
+ * unchanged.
+ */
+export type CheckoutDefaultDeliveryMethodsAllActiveRequestInput = ({
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids"?: Array<string>;
+    /** Choose all_active or listed explicitly. Value enum: "all_active". */
+    "mode": "all_active";
+})
+    & (({
+    /** Value enum: "all_active". */
+    "mode"?: "all_active";
+})
+    & ({
+    "delivery_method_ids"?: never;
+}));
+/**
+ * Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it
+ * unchanged.
+ */
+export type CheckoutDefaultDeliveryMethodsListed = ({
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids": Array<string>;
+    /** Choose all_active or listed explicitly. Value enum: "listed". */
+    "mode": "listed" | (string & {});
+})
+    & ({
+    /** Value enum: "listed". */
+    "mode"?: "listed" | (string & {});
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids": Array<string>;
+});
+/**
+ * Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it
+ * unchanged.
+ */
+export type CheckoutDefaultDeliveryMethodsListedRequestInput = ({
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids": Array<string>;
+    /** Choose all_active or listed explicitly. Value enum: "listed". */
+    "mode": "listed";
+})
+    & ({
+    /** Value enum: "listed". */
+    "mode"?: "listed";
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids": Array<string>;
+});
+/**
+ * Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it
+ * unchanged.
+ */
+export type CheckoutDefaultDeliveryMethodsRequestInput = ({
+    /**
+     * Required in listed mode. Each delivery method and its dependencies must be active when
+     * added. minItems: 1. maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids"?: Array<string>;
+    /** Choose all_active or listed explicitly. Value enum: "all_active", "listed". */
+    "mode": "all_active" | "listed";
+})
+    & ((Exclude<CheckoutDefaultDeliveryMethodsAllActiveRequestInput & object, readonly unknown[]>)
+    | (Exclude<CheckoutDefaultDeliveryMethodsListedRequestInput & object, readonly unknown[]>));
+/**
  * The delivery options Flint derived for a checkout as a buyer sees them: choice groups, input
  * requirements, and evaluation status.
  */
 export type CheckoutDerivedDeliveryResource = {
     /**
      * Buyer-safe reasons a choice group has no available option. Groups with an available option
-     * contribute no reasons. [] (Value): string.
+     * contribute no reasons. Merchant configuration details are never included. [] enum:
+     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
+     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
+     * "temporarily_unavailable". [] (Value): string. Value enum: "address_required",
+     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
+     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable".
      */
-    "buyer_reasons": Array<string>;
+    "buyer_reasons": Array<"address_required"
+        | "address_incomplete"
+        | "address_needs_review"
+        | "country_not_served"
+        | "outside_delivery_area"
+        | "no_pickup_location_nearby"
+        | "unavailable_for_these_items"
+        | "temporarily_unavailable"
+        | (string & {})>;
     /**
      * Groups of order items that each choose their own delivery option. Empty until the checkout
      * has a delivery quote. [] (Value): {@link DeliveryQuoteChoiceGroupResource}. One group of
@@ -1441,11 +2607,29 @@ export type CheckoutDerivedDeliveryResource = {
 export type CheckoutDerivedDeliveryResourcePreviousAttributes = {
     /**
      * Buyer-safe reasons a choice group has no available option. Groups with an available option
-     * contribute no reasons. anyOf[1] (Value): Array of string. Buyer-safe reasons a choice group
-     * has no available option. Groups with an available option contribute no reasons. anyOf[1][]
-     * (Value): string. anyOf[2] (Value): null.
+     * contribute no reasons. Merchant configuration details are never included. [] enum:
+     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
+     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
+     * "temporarily_unavailable". anyOf[1] (Value): Array of string. Buyer-safe reasons a choice
+     * group has no available option. Groups with an available option contribute no reasons.
+     * Merchant configuration details are never included. [] enum: "address_required",
+     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
+     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable".
+     * anyOf[1][] (Value): string. Value enum: "address_required", "address_incomplete",
+     * "address_needs_review", "country_not_served", "outside_delivery_area",
+     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable".
+     * anyOf[2] (Value): null.
      */
-    "buyer_reasons"?: ((Array<string>) | (null));
+    "buyer_reasons"?: ((Array<"address_required"
+        | "address_incomplete"
+        | "address_needs_review"
+        | "country_not_served"
+        | "outside_delivery_area"
+        | "no_pickup_location_nearby"
+        | "unavailable_for_these_items"
+        | "temporarily_unavailable"
+        | (string & {})>)
+        | (null));
     /**
      * Groups of order items that each choose their own delivery option. Empty until the checkout
      * has a delivery quote. anyOf[1] (Value): Array of {@link
@@ -1534,14 +2718,16 @@ export type CheckoutGiftCardChallengePreviousAttributes = {
 };
 export type CheckoutLegalConfigPreviousAttributes = {
     /**
-     * An `https://` URL of the contract the buyer agrees to, linked in checkout. anyOf[1] (Value):
-     * string. An `https://` URL of the contract the buyer agrees to, linked in checkout. anyOf[2]
-     * (Value): null.
+     * An `https://` URL of the contract the buyer agrees to, linked in checkout. The URL must not
+     * include a username or password. anyOf[1] (Value): string. An `https://` URL of the contract
+     * the buyer agrees to, linked in checkout. The URL must not include a username or password.
+     * anyOf[2] (Value): null.
      */
     "contract_url"?: ((string) | (null));
     /**
-     * An `https://` URL of your refund policy, linked in checkout. anyOf[1] (Value): string. An
-     * `https://` URL of your refund policy, linked in checkout. anyOf[2] (Value): null.
+     * An `https://` URL of your refund policy, linked in checkout. The URL must not include a
+     * username or password. anyOf[1] (Value): string. An `https://` URL of your refund policy,
+     * linked in checkout. The URL must not include a username or password. anyOf[2] (Value): null.
      */
     "refund_policy_url"?: ((string) | (null));
     /**
@@ -1550,13 +2736,15 @@ export type CheckoutLegalConfigPreviousAttributes = {
      */
     "require_terms_of_service"?: ((boolean) | (null));
     /**
-     * An `https://` URL of your shipping policy, linked in checkout. anyOf[1] (Value): string. An
-     * `https://` URL of your shipping policy, linked in checkout. anyOf[2] (Value): null.
+     * An `https://` URL of your shipping policy, linked in checkout. The URL must not include a
+     * username or password. anyOf[1] (Value): string. An `https://` URL of your shipping policy,
+     * linked in checkout. The URL must not include a username or password. anyOf[2] (Value): null.
      */
     "shipping_policy_url"?: ((string) | (null));
     /**
-     * An `https://` URL of your terms of service, linked in checkout. anyOf[1] (Value): string. An
-     * `https://` URL of your terms of service, linked in checkout. anyOf[2] (Value): null.
+     * An `https://` URL of your terms of service, linked in checkout. The URL must not include a
+     * username or password. anyOf[1] (Value): string. An `https://` URL of your terms of service,
+     * linked in checkout. The URL must not include a username or password. anyOf[2] (Value): null.
      */
     "terms_of_service_url"?: ((string) | (null));
 };
@@ -1565,15 +2753,27 @@ export type CheckoutLegalConfigPreviousAttributes = {
  * and links to the terms, refund policy, shipping policy, and contract.
  */
 export type CheckoutLegalConfigRequestInput = {
-    /** An `https://` URL of the contract the buyer agrees to, linked in checkout. minLength: 1. */
+    /**
+     * An `https://` URL of the contract the buyer agrees to, linked in checkout. The URL must not
+     * include a username or password. minLength: 1.
+     */
     "contract_url"?: string;
-    /** An `https://` URL of your refund policy, linked in checkout. minLength: 1. */
+    /**
+     * An `https://` URL of your refund policy, linked in checkout. The URL must not include a
+     * username or password. minLength: 1.
+     */
     "refund_policy_url"?: string;
     /** Whether the buyer must accept the terms of service before paying. */
     "require_terms_of_service"?: boolean;
-    /** An `https://` URL of your shipping policy, linked in checkout. minLength: 1. */
+    /**
+     * An `https://` URL of your shipping policy, linked in checkout. The URL must not include a
+     * username or password. minLength: 1.
+     */
     "shipping_policy_url"?: string;
-    /** An `https://` URL of your terms of service, linked in checkout. minLength: 1. */
+    /**
+     * An `https://` URL of your terms of service, linked in checkout. The URL must not include a
+     * username or password. minLength: 1.
+     */
     "terms_of_service_url"?: string;
 };
 /** A listed license key with an optional holder-only key. */
@@ -1753,586 +2953,3 @@ export type CheckoutMarketingOptInPreviousAttributes = {
      */
     "enabled"?: ((boolean) | (null));
 };
-/** The merchant's support contact. Each field is omitted when the merchant has not set it. */
-export type CheckoutMerchantSupport = {
-    /** Support email address. Format: email. Example: "buyer@example.com". */
-    "email"?: string;
-    /** Support phone number. */
-    "phone"?: string;
-    /**
-     * Support page, as an absolute http or https URL. Format: uri. Example:
-     * "https://example.com/receipt".
-     */
-    "url"?: string;
-};
-/** Invoice terms for an eligible on-account order. */
-export type CheckoutOnAccountTerms = {
-    /**
-     * The date an invoice issued now would be due, in the merchant's invoice timezone. Format:
-     * date. Example: "2026-08-02".
-     */
-    "due_date": string;
-    /** The invoice number. Null when the order has yet to be placed. */
-    "invoice_number": string | null;
-    /**
-     * The URL where the buyer can view the invoice. Null when the order has yet to be placed.
-     * Format: uri. Example: "https://example.com/receipt".
-     */
-    "invoice_public_url": string | null;
-    /** Name of the invoice payment term that applies to this order. */
-    "payment_term_name": string;
-    /** Email address where the invoice will go. */
-    "recipient_email": string;
-};
-/** Payment settings for a checkout: the enabled payment options and a note shown with payment. */
-export type CheckoutPaymentConfig = {
-    /**
-     * Payment options to show at checkout. For direct checkout session creation, every option must
-     * be enabled in effective checkout settings. Omit this field to use the settings list. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})>;
-    /**
-     * Whether checkout offers approved customers the option to place an order on account without
-     * paying. Omit to leave the option off.
-     */
-    "on_account_enabled"?: boolean;
-    /**
-     * Whether a buyer who places the order on account must give a PO number. Applies when
-     * on_account_enabled is true. Omit to make the PO number optional. Value enum: "optional",
-     * "required".
-     */
-    "on_account_po_number_collection"?: "optional" | "required" | (string & {});
-    /** A note shown to the buyer with the payment options. */
-    "payment_note"?: string;
-};
-export type CheckoutPaymentConfigPreviousAttributes = {
-    /**
-     * Payment options to show at checkout. For direct checkout session creation, every option must
-     * be enabled in effective checkout settings. Omit this field to use the settings list. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". anyOf[1] (Value): Array of
-     * string. Payment options to show at checkout. For direct checkout session creation, every
-     * option must be enabled in effective checkout settings. Omit this field to use the settings
-     * list. [] enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". anyOf[1][] (Value):
-     * string. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". anyOf[2]
-     * (Value): null.
-     */
-    "enabled_payment_options"?: ((Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})>) | (null));
-    /**
-     * Whether checkout offers approved customers the option to place an order on account without
-     * paying. Omit to leave the option off. anyOf[1] (Value): boolean. Whether checkout offers
-     * approved customers the option to place an order on account without paying. Omit to leave the
-     * option off. anyOf[2] (Value): null.
-     */
-    "on_account_enabled"?: ((boolean) | (null));
-    /**
-     * Whether a buyer who places the order on account must give a PO number. Applies when
-     * on_account_enabled is true. Omit to make the PO number optional. Value enum: "optional",
-     * "required". anyOf[1] (Value): string. Whether a buyer who places the order on account must
-     * give a PO number. Applies when on_account_enabled is true. Omit to make the PO number
-     * optional. Value enum: "optional", "required". anyOf[2] (Value): null.
-     */
-    "on_account_po_number_collection"?: (("optional" | "required" | (string & {})) | (null));
-    /**
-     * A note shown to the buyer with the payment options. anyOf[1] (Value): string. A note shown
-     * to the buyer with the payment options. anyOf[2] (Value): null.
-     */
-    "payment_note"?: ((string) | (null));
-};
-/**
- * Payment settings you supply when creating a checkout session: the enabled payment options and a
- * note shown with payment.
- */
-export type CheckoutPaymentConfigRequestInput = {
-    /**
-     * Payment options to show at checkout. For direct checkout session creation, every option must
-     * be enabled in effective checkout settings. Omit this field to use the settings list. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit">;
-    /**
-     * Whether checkout offers approved customers the option to place an order on account without
-     * paying. Omit to leave the option off.
-     */
-    "on_account_enabled"?: boolean;
-    /**
-     * Whether a buyer who places the order on account must give a PO number. Applies when
-     * on_account_enabled is true. Omit to make the PO number optional. Value enum: "optional",
-     * "required".
-     */
-    "on_account_po_number_collection"?: "optional" | "required";
-    /** A note shown to the buyer with the payment options. minLength: 1. */
-    "payment_note"?: string;
-};
-/**
- * A card the buyer saved with this checkout's payment that waits for a code. It works for nothing
- * until the buyer confirms it with a code: request one with POST
- * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
- * confirm_saved_payment_method.
- */
-export type CheckoutPaymentMethodSave = {
-    /**
-     * True from the moment status is pending when an emailed code is what finishes the save: the
-     * buyer gave no number, or the number alone can't save the card. An emailed code alone saves
-     * the card by email. If the buyer already confirmed the number by text, the emailed code saves
-     * the card with that number.
-     */
-    "email_confirmation_required": boolean;
-    /**
-     * When a pending save stops waiting: 24 hours after the payment succeeded or was approved.
-     * `null` when the save is no longer pending. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | null;
-    /**
-     * Last two digits of the number the buyer gave, which a code is texted to. Set while status is
-     * pending and the buyer gave a number.
-     */
-    "phone_last_digits"?: string;
-    /**
-     * How the buyer confirmed the card: with a code texted to their phone or emailed to them.
-     * Value enum: "sms", "email".
-     */
-    "saved_with"?: "sms" | "email" | (string & {});
-    /**
-     * Whether the card is saved. Until `saved`, the card can't be used. Value enum: "pending",
-     * "saved", "expired".
-     */
-    "status": "pending" | "saved" | "expired" | (string & {});
-};
-/**
- * Contact details and addresses to fill in for the buyer, who can change them. For a customer with
- * saved addresses, Flint fills in any address you leave out, and reads include it. With quick_pay
- * or subscription_plan and automatic tax on, a prefilled address sets the order's tax location.
- * Not changed by what the buyer types; for that, read buyer_contact. customer_prefill is what the
- * checkout credential reads from the customer record.
- */
-export type CheckoutPrefill = {
-    /**
-     * The billing address to fill in. A postal address. Every address has country. Addresses Flint
-     * checked as complete (customer and saved addresses, merchant, location, invoice, order
-     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
-     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
-     * buyer locations and postal-code tax locations hold only what was provided, such as
-     * postal_code and country.
-     */
-    "billing_address"?: Address;
-    /** The buyer's email address to fill in. */
-    "email"?: string;
-    /** The buyer's phone number to fill in. */
-    "phone"?: string;
-    /**
-     * The shipping address to fill in. A postal address. Every address has country. Addresses
-     * Flint checked as complete (customer and saved addresses, merchant, location, invoice, order
-     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
-     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
-     * buyer locations and postal-code tax locations hold only what was provided, such as
-     * postal_code and country.
-     */
-    "shipping_address"?: Address;
-    /**
-     * The name of the person receiving the delivery, to fill in with the shipping address.
-     * minLength: 1. maxLength: 200.
-     */
-    "shipping_recipient_name"?: string;
-};
-export type CheckoutPrefillPreviousAttributes = {
-    /**
-     * The billing address to fill in. anyOf[1] (Value): {@link AddressPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "billing_address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * The buyer's email address to fill in. anyOf[1] (Value): string. The buyer's email address to
-     * fill in. anyOf[2] (Value): null.
-     */
-    "email"?: ((string) | (null));
-    /**
-     * The buyer's phone number to fill in. anyOf[1] (Value): string. The buyer's phone number to
-     * fill in. anyOf[2] (Value): null.
-     */
-    "phone"?: ((string) | (null));
-    /**
-     * The shipping address to fill in. anyOf[1] (Value): {@link AddressPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "shipping_address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * The name of the person receiving the delivery, to fill in with the shipping address.
-     * anyOf[1] (Value): string. The name of the person receiving the delivery, to fill in with the
-     * shipping address. minLength: 1. maxLength: 200. anyOf[2] (Value): null.
-     */
-    "shipping_recipient_name"?: ((string) | (null));
-};
-/**
- * Contact details and addresses to fill in for the buyer, who can change them. For a customer with
- * saved addresses, Flint fills in any address you leave out, and reads include it. With quick_pay
- * or subscription_plan and automatic tax on, a prefilled address sets the order's tax location.
- * Not changed by what the buyer types; for that, read buyer_contact. customer_prefill is what the
- * checkout credential reads from the customer record.
- */
-export type CheckoutPrefillRequest = {
-    /**
-     * The billing address to fill in. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "billing_address"?: AddressRequest;
-    /** The buyer's email address to fill in. minLength: 1. */
-    "email"?: string;
-    /** The buyer's phone number to fill in. minLength: 1. */
-    "phone"?: string;
-    /**
-     * The shipping address to fill in. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "shipping_address"?: AddressRequest;
-    /**
-     * The name of the person receiving the delivery, to fill in with the shipping address.
-     * minLength: 1. maxLength: 200.
-     */
-    "shipping_recipient_name"?: string;
-};
-/**
- * Contact details and addresses to fill in for the buyer, who can change them. For a customer with
- * saved addresses, Flint fills in any address you leave out, and reads include it. With quick_pay
- * or subscription_plan and automatic tax on, a prefilled address sets the order's tax location.
- * Not changed by what the buyer types; for that, read buyer_contact. customer_prefill is what the
- * checkout credential reads from the customer record.
- */
-export type CheckoutPrefillRequestInput = {
-    /**
-     * The billing address to fill in. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "billing_address"?: AddressRequestInput;
-    /** The buyer's email address to fill in. minLength: 1. */
-    "email"?: string;
-    /** The buyer's phone number to fill in. minLength: 1. */
-    "phone"?: string;
-    /**
-     * The shipping address to fill in. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "shipping_address"?: AddressRequestInput;
-    /**
-     * The name of the person receiving the delivery, to fill in with the shipping address.
-     * minLength: 1. maxLength: 200.
-     */
-    "shipping_recipient_name"?: string;
-};
-/**
- * A problem with a checkout session, such as a stale delivery selection, with its `code`, whether
- * it blocks completion, and remediation.
- */
-export type CheckoutProblemResource = {
-    /** Whether the checkout cannot complete until the problem is resolved. */
-    "blocks_completion": boolean;
-    /**
-     * Which condition affects the checkout. Value enum: "delivery_selection_stale",
-     * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
-     * "processor_payments_paused", "payment_account_disconnected".
-     */
-    "code": "delivery_selection_stale"
-        | "delivery_selection_invalid"
-        | "delivery_unreadable"
-        | "payment_in_progress"
-        | "processor_payments_paused"
-        | "payment_account_disconnected"
-        | (string & {});
-    /**
-     * What the caller can do about the problem, and whether retrying the same request can help.
-     * Recovery guidance for an error: whether and how to `retry`, plus next steps and suggested
-     * actions.
-     */
-    "remediation"?: ErrorRemediation;
-    /** How serious the problem is. Value enum: "error". */
-    "severity": "error" | (string & {});
-};
-export type CheckoutProblemResourcePreviousAttributes = {
-    /**
-     * Whether the checkout cannot complete until the problem is resolved. anyOf[1] (Value):
-     * boolean. Whether the checkout cannot complete until the problem is resolved. anyOf[2]
-     * (Value): null.
-     */
-    "blocks_completion"?: ((boolean) | (null));
-    /**
-     * Which condition affects the checkout. Value enum: "delivery_selection_stale",
-     * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
-     * "processor_payments_paused", "payment_account_disconnected". anyOf[1] (Value): string. Which
-     * condition affects the checkout. Value enum: "delivery_selection_stale",
-     * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
-     * "processor_payments_paused", "payment_account_disconnected". anyOf[2] (Value): null.
-     */
-    "code"?: (("delivery_selection_stale"
-        | "delivery_selection_invalid"
-        | "delivery_unreadable"
-        | "payment_in_progress"
-        | "processor_payments_paused"
-        | "payment_account_disconnected"
-        | (string & {}))
-        | (null));
-    /**
-     * What the caller can do about the problem, and whether retrying the same request can help.
-     * anyOf[1] (Value): {@link ErrorRemediationPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "remediation"?: ((ErrorRemediationPreviousAttributes) | (null));
-    /**
-     * How serious the problem is. Value enum: "error". anyOf[1] (Value): string. How serious the
-     * problem is. Value enum: "error". anyOf[2] (Value): null.
-     */
-    "severity"?: (("error" | (string & {})) | (null));
-};
-/**
- * Promotion settings for a checkout: whether automatic promotions apply and whether the buyer can
- * apply promotion codes.
- */
-export type CheckoutPromotionConfig = {
-    /**
-     * Whether automatic promotions apply to this checkout. Send false to stop them here. True
-     * can't turn them back on when your promotion settings have them off.
-     */
-    "automatic_enabled"?: boolean;
-    /**
-     * Object-level override for whether this checkout's buyer can apply promotion codes, hosted or
-     * headless. Omit to inherit the payment link and checkout.promotion_codes_enabled. When all
-     * are unset, hosted checkout offers code entry only while an active code promotion exists in
-     * this environment; read can_apply_promotion_code on the session. True allows codes when the
-     * merchant's promotion settings allow them; false blocks them for this checkout. `null` when
-     * this checkout inherits checkout.promotion_codes_enabled.
-     */
-    "codes_enabled"?: boolean | null;
-};
-export type CheckoutPromotionConfigPreviousAttributes = {
-    /**
-     * Whether automatic promotions apply to this checkout. Send false to stop them here. True
-     * can't turn them back on when your promotion settings have them off. anyOf[1] (Value):
-     * boolean. Whether automatic promotions apply to this checkout. Send false to stop them here.
-     * True can't turn them back on when your promotion settings have them off. anyOf[2] (Value):
-     * null.
-     */
-    "automatic_enabled"?: ((boolean) | (null));
-    /**
-     * Object-level override for whether this checkout's buyer can apply promotion codes, hosted or
-     * headless. Omit to inherit the payment link and checkout.promotion_codes_enabled. When all
-     * are unset, hosted checkout offers code entry only while an active code promotion exists in
-     * this environment; read can_apply_promotion_code on the session. True allows codes when the
-     * merchant's promotion settings allow them; false blocks them for this checkout. `null` when
-     * this checkout inherits checkout.promotion_codes_enabled. anyOf[1] (Value): boolean.
-     * Object-level override for whether this checkout's buyer can apply promotion codes, hosted or
-     * headless. Omit to inherit the payment link and checkout.promotion_codes_enabled. When all
-     * are unset, hosted checkout offers code entry only while an active code promotion exists in
-     * this environment; read can_apply_promotion_code on the session. True allows codes when the
-     * merchant's promotion settings allow them; false blocks them for this checkout. `null` when
-     * this checkout inherits checkout.promotion_codes_enabled. anyOf[2] (Value): null.
-     */
-    "codes_enabled"?: ((boolean) | (null));
-};
-/**
- * Promotion settings for a checkout: whether automatic promotions apply and whether the buyer can
- * apply promotion codes.
- */
-export type CheckoutPromotionConfigRequestInput = CheckoutPromotionConfig;
-/**
- * A single custom item to charge on a checkout session, supplied as `quick_pay_item`: a name, an
- * amount, and optional tax settings.
- */
-export type CheckoutQuickPayItemRequest = {
-    /**
-     * Positive price for the quick-pay item. amount (Required): integer string. Positive amount in
-     * the currency's minor unit, such as cents for USD. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. currency (Required): string.
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "amount_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Name shown for the item. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Classification of the item for ACH debit. Physical and digital items are goods. A service
-     * classifies the payment as services. A fee alone cannot use ACH. Omit to leave the item
-     * unclassified. Value enum: "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /** Tax settings for the item. A line item's tax category and whether it is taxable. */
-    "tax"?: OrderLineItemTax;
-};
-/**
- * A single custom item to charge on a checkout session, supplied as `quick_pay_item`: a name, an
- * amount, and optional tax settings.
- */
-export type CheckoutQuickPayItemRequestInput = {
-    /**
-     * Positive price for the quick-pay item. amount (Required): integer string. Positive amount in
-     * the currency's minor unit, such as cents for USD. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. currency (Required): string.
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "amount_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Name shown for the item. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Classification of the item for ACH debit. Physical and digital items are goods. A service
-     * classifies the payment as services. A fee alone cannot use ACH. Omit to leave the item
-     * unclassified. Value enum: "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /** Tax settings for the item. A line item's tax category and whether it is taxable. */
-    "tax"?: OrderLineItemTaxRequestInput;
-};
-/** Checkout reminder email settings. On update, an omitted field keeps its value. */
-export type CheckoutRecoveryEmailSettings = {
-    /**
-     * Seconds to wait after the buyer last changed their email or phone before sending the
-     * reminder. Must be a multiple of 60. Defaults to 3600. Format: int32. minimum: 900. maximum:
-     * 86400. multipleOf: 60. Default: 3600.
-     */
-    "delay_seconds"?: number;
-    /**
-     * Whether Flint sends checkout reminders. Turning them on requires a business address on the
-     * merchant, which the reminder prints; without one the update returns ACTION_NOT_ALLOWED with
-     * reason configuration_required and the merchant reference.
-     */
-    "enabled"?: boolean;
-};
-/** Checkout reminder email settings. On update, an omitted field keeps its value. */
-export type CheckoutRecoveryEmailSettingsRequestInput = CheckoutRecoveryEmailSettings;
-/**
- * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
- * payment_return_url.
- */
-export type CheckoutRedirects = {
-    /**
-     * Where the buyer goes when they leave checkout without paying. The session stays open until
-     * it expires. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "cancel_url"?: string;
-    /**
-     * Where Flint sends a buyer who opens the session after it expires. Without it, the buyer sees
-     * Flint's expired-checkout page. Absolute HTTPS URL; test mode also accepts HTTP loopback
-     * URLs. Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "expired_url"?: string;
-    /**
-     * Where the buyer goes after paying. Flint adds checkout_session_id and order_id query
-     * parameters, replacing any with those names. The redirect doesn't prove payment: confirm with
-     * the order.paid webhook or by reading the session. Absolute HTTPS URL; test mode also accepts
-     * HTTP loopback URLs. Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "success_url"?: string;
-};
-export type CheckoutRedirectsPreviousAttributes = {
-    /**
-     * Where the buyer goes when they leave checkout without paying. The session stays open until
-     * it expires. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048
-     * characters. anyOf[1] (Value): string. Where the buyer goes when they leave checkout without
-     * paying. The session stays open until it expires. Absolute HTTPS URL; test mode also accepts
-     * HTTP loopback URLs. Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
-     * "https://example.com/receipt". anyOf[2] (Value): null.
-     */
-    "cancel_url"?: ((string) | (null));
-    /**
-     * Where Flint sends a buyer who opens the session after it expires. Without it, the buyer sees
-     * Flint's expired-checkout page. Absolute HTTPS URL; test mode also accepts HTTP loopback
-     * URLs. Up to 2,048 characters. anyOf[1] (Value): string. Where Flint sends a buyer who opens
-     * the session after it expires. Without it, the buyer sees Flint's expired-checkout page.
-     * Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048 characters.
-     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt". anyOf[2] (Value):
-     * null.
-     */
-    "expired_url"?: ((string) | (null));
-    /**
-     * Where the buyer goes after paying. Flint adds checkout_session_id and order_id query
-     * parameters, replacing any with those names. The redirect doesn't prove payment: confirm with
-     * the order.paid webhook or by reading the session. Absolute HTTPS URL; test mode also accepts
-     * HTTP loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string. Where the buyer goes
-     * after paying. Flint adds checkout_session_id and order_id query parameters, replacing any
-     * with those names. The redirect doesn't prove payment: confirm with the order.paid webhook or
-     * by reading the session. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to
-     * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
-     * anyOf[2] (Value): null.
-     */
-    "success_url"?: ((string) | (null));
-};
-/**
- * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
- * payment_return_url.
- */
-export type CheckoutRedirectsRequestInput = {
-    /**
-     * Where the buyer goes when they leave checkout without paying. The session stays open until
-     * it expires. Absolute HTTPS URL; test mode also accepts HTTP loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "cancel_url"?: string;
-    /**
-     * Where Flint sends a buyer who opens the session after it expires. Without it, the buyer sees
-     * Flint's expired-checkout page. Absolute HTTPS URL; test mode also accepts HTTP loopback
-     * URLs. Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "expired_url"?: string;
-    /**
-     * Where the buyer goes after paying. Flint adds checkout_session_id and order_id query
-     * parameters, replacing any with those names. The redirect doesn't prove payment: confirm with
-     * the order.paid webhook or by reading the session. Absolute HTTPS URL; test mode also accepts
-     * HTTP loopback URLs. Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048.
-     * Example: "https://example.com/receipt".
-     */
-    "success_url"?: string;
-};
-/**
- * Saved payment details settings for hosted checkout. On update, an omitted field keeps its value.
- */
-export type CheckoutSavedPaymentDetailsSettings = {
-    /**
-     * Whether hosted checkout shows buyers an unchecked option to save the card they type. A card
-     * is saved only when the buyer checks it and the payment succeeds, with usage on_session:
-     * Flint charges it only in checkouts the buyer completes, never for subscriptions, automatic
-     * invoices, or other charges without the buyer. Checkout never shows the option when customer
-     * accounts are merchant hosted, or for invoice, subscription, and return checkouts.
-     */
-    "enabled"?: boolean;
-};
-/**
- * Saved payment details settings for hosted checkout. On update, an omitted field keeps its value.
- */
-export type CheckoutSavedPaymentDetailsSettingsRequestInput = CheckoutSavedPaymentDetailsSettings;

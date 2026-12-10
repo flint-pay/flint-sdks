@@ -8,7 +8,7 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `activity_type` | Optional | string | The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Values: [33 declared values](#orderactivityinput-activity_type-values). |
+| `activity_type` | Optional | string | The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Values: [34 declared values](#orderactivityinput-activity_type-values). |
 | `actor` | Optional | [PaymentActivityActorInput](../models/PaymentActivityActorInput.md#paymentactivityactorinput) | The merchant identity recorded for this activity. Omitted for activities recorded from a change outside Flint, when no identity is recorded, or when the caller is a buyer. The teammate, API key, or app that initiated the action. |
 | `balance_delta_money` | Required | [SignedMoneyInput](../models/SignedMoneyInput.md#signedmoneyinput) | Signed change this row made to the order balance: running_balance_money minus the balance before the row. Rows that do not change the balance, such as payment_failed, refund_failed, and most refund rows, have amount 0. A payment or refund amount is on the referenced resource. Do not sum activity deltas to compute the order balance. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `checkout_session_id` | Optional | string | Related checkout session when activity_type points at checkout session lifecycle. Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. |
@@ -24,6 +24,7 @@ Request input.
 | `order_tip_id` | Optional | string | Related requested tip for a requested_tip_added, requested_tip_updated, or requested_tip_removed activity. Omitted when the row does not identify one tip. Example: `"tip_01KEZF7C00JRPYP11RTMB97MYH"`. |
 | `origin` | Optional | string | `provider_dashboard` for a capture, cancellation, or refund recorded from a change outside Flint. Omitted for other activities. Values: `"provider_dashboard"`. |
 | `payment_intent_id` | Optional | string | Related payment intent when activity_type points at a payment attempt or payment outcome. Example: `"pi_01KEZF7C00G8H9D509YEV22P7R"`. |
+| `payment_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Money collected by a payment that included an invoice late fee. Omitted for other activity rows. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `payment_review_id` | Optional | string | Payment review recorded by this row. Omitted for activities unrelated to payment reviews. Example: `"rev_01KEZF7C00BVBQ00XDFNKB1EF6"`. |
 | `refund_id` | Optional | string | Related refund when activity_type points at a refund outcome. Read the refund for the authoritative outcome. Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. |
 | `running_balance_money` | Required | [SignedMoneyInput](../models/SignedMoneyInput.md#signedmoneyinput) | Signed order balance just after this row: settlement_amounts.outstanding_money minus settlement_amounts.overpaid_money at that moment, negative when the order is overpaid. This is context for reading the log, not a reconciliation ledger. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. |
@@ -51,6 +52,7 @@ Request input.
 - `"payment_review_closed"`
 - `"order_updated"`
 - `"customer_prices_applied"`
+- `"placed_on_account"`
 - `"adjustment"`
 - `"closed"`
 - `"payment"`

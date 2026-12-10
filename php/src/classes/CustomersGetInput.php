@@ -16,7 +16,7 @@ final class CustomersGetInput extends Model {
      */
     public function getCustomerId(): string { return $this->get('customer_id'); }
     public function hasCustomerId(): bool { return $this->has('customer_id'); }
-    /** Include related objects in the response. Supported expansions: default_payment_method, receivables. Expanding the default payment method requires customers.read plus payments.payment_methods.read. Limits: at most 10 unique expand paths per request. [] enum: "default_payment_method", "receivables". Value enum: "default_payment_method", "receivables". anyOf[1] (Value): Array of string.  [] enum: "default_payment_method", "receivables". anyOf[1][] (Value): string.  Value enum: "default_payment_method", "receivables". anyOf[2] (Value): string.  Value enum: "default_payment_method", "receivables".
+    /** Include related objects in the response. Supported expansions: default_payment_method, purchases, receivables. Expanding the default payment method requires customers.read plus payments.payment_methods.read. Limits: at most 10 unique expand paths per request. [] enum: "default_payment_method", "purchases", "receivables". Value enum: "default_payment_method", "purchases", "receivables". anyOf[1] (Value): Array of string.  [] enum: "default_payment_method", "purchases", "receivables". anyOf[1][] (Value): string.  Value enum: "default_payment_method", "purchases", "receivables". anyOf[2] (Value): string.  Value enum: "default_payment_method", "purchases", "receivables".
      * @return list<string>|string
      * @throws SdkError When expand is omitted; use hasExpand() or valueOrDefault().
      */

@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/orders.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import r0 from '../descriptors/resources/orders.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import settings from '../descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["applyOrderDiscount"]:r0,["applyOrderGiftCard"]:r0,["cancelOrderEdit"]:r0,["cancelOrderPaymentAttempt"]:r0,["closeOrder"]:r0,["createOrder"]:r0,["createOrderAccessLink"]:r0,["createOrderCharge"]:r0,["createOrderEdit"]:r0,["createOrderLineItems"]:r0,["deleteOrderCharge"]:r0,["deleteOrderLineItem"]:r0,["getOrder"]:r0,["getOrderEdit"]:r0,["getOrderPaymentAttempt"]:r0,["getOrderReceiptPDF"]:r0,["listOrderActivities"]:r0,["listOrderCharges"]:r0,["listOrderEdits"]:r0,["listOrderLineItems"]:r0,["listOrderPaymentAttempts"]:r0,["listOrders"]:r0,["payOrder"]:r0,["removeOrderDiscounts"]:r0,["removeOrderGiftCard"]:r0,["repriceOrderDiscounts"]:r0,["resolveOrderInventoryException"]:r0,["retryOrderEditRefund"]:r0,["sendOrderReceipt"]:r0,["updateOrder"]:r0,["updateOrderCharge"]:r0,["updateOrderLineItem"]:r0});
 export class Client {
@@ -409,6 +409,7 @@ this.orders = Object.freeze({
   "order_number",
   "has_backordered_quantity",
   "has_unassigned_fulfillment_quantity",
+  "has_unshipped_quantity",
   "is_on_payment_terms",
   "has_invoice",
   "has_open_fulfillment",
@@ -454,6 +455,7 @@ this.orders = Object.freeze({
   "order_number",
   "has_backordered_quantity",
   "has_unassigned_fulfillment_quantity",
+  "has_unshipped_quantity",
   "is_on_payment_terms",
   "has_invoice",
   "has_open_fulfillment",
@@ -499,6 +501,7 @@ this.orders = Object.freeze({
   "order_number",
   "has_backordered_quantity",
   "has_unassigned_fulfillment_quantity",
+  "has_unshipped_quantity",
   "is_on_payment_terms",
   "has_invoice",
   "has_open_fulfillment",
@@ -653,6 +656,7 @@ export { makeAddLineItemsRequest } from '../models/AddLineItemsRequest.js';
 export { makeAddOrderChargeRequest } from '../models/AddOrderChargeRequest.js';
 export { makeAddressRequest } from '../models/AddressRequest.js';
 export { makeApplyDiscountRequest } from '../models/ApplyDiscountRequest.js';
+export { makeApplyDiscountRequestLoyaltyReward } from '../models/ApplyDiscountRequestLoyaltyReward.js';
 export { makeApplyDiscountRequestManual } from '../models/ApplyDiscountRequestManual.js';
 export { makeApplyDiscountRequestPromotion } from '../models/ApplyDiscountRequestPromotion.js';
 export { makeApplyOrderGiftCardRequest } from '../models/ApplyOrderGiftCardRequest.js';
@@ -661,6 +665,7 @@ export { makeCancelOrderPaymentAttemptRequest } from '../models/CancelOrderPayme
 export { makeCheckoutBuyerContactRequest } from '../models/CheckoutBuyerContactRequest.js';
 export { makeCloseOrderRequest } from '../models/CloseOrderRequest.js';
 export { makeCreateOrderDiscount } from '../models/CreateOrderDiscount.js';
+export { makeCreateOrderDiscountLoyaltyReward } from '../models/CreateOrderDiscountLoyaltyReward.js';
 export { makeCreateOrderDiscountManual } from '../models/CreateOrderDiscountManual.js';
 export { makeCreateOrderDiscountPromotion } from '../models/CreateOrderDiscountPromotion.js';
 export { makeCreateOrderEditRequest } from '../models/CreateOrderEditRequest.js';
@@ -675,6 +680,7 @@ export { makeCreateOrderTipPercent } from '../models/CreateOrderTipPercent.js';
 export { makeCustomerTaxExemptionCoverageAllStatesRequest } from '../models/CustomerTaxExemptionCoverageAllStatesRequest.js';
 export { makeCustomerTaxExemptionCoverageRequest } from '../models/CustomerTaxExemptionCoverageRequest.js';
 export { makeCustomerTaxExemptionCoverageStatesRequest } from '../models/CustomerTaxExemptionCoverageStatesRequest.js';
+export { makeDeliveryAddressRequest } from '../models/DeliveryAddressRequest.js';
 export { makeDeliveryChargeTaxCalculationRequestModel } from '../models/DeliveryChargeTaxCalculationRequestModel.js';
 export { makeDeliverySelectionRecipientRequest } from '../models/DeliverySelectionRecipientRequest.js';
 export { makeDimensionsRequest } from '../models/DimensionsRequest.js';
@@ -688,6 +694,7 @@ export { makeInventoryRoutingSourceInputPolicyRevision } from '../models/Invento
 export { makeInventoryRoutingSourceRequest } from '../models/InventoryRoutingSourceRequest.js';
 export { makeLineItemFulfillmentOriginRequestModel } from '../models/LineItemFulfillmentOriginRequestModel.js';
 export { makeLineItemFulfillmentRequestModel } from '../models/LineItemFulfillmentRequestModel.js';
+export { makeLoyaltyRewardRefRequest } from '../models/LoyaltyRewardRefRequest.js';
 export { makeManualDiscountRequest } from '../models/ManualDiscountRequest.js';
 export { makeMetadataPatchRequest } from '../models/MetadataPatchRequest.js';
 export { makeMetadataRequest } from '../models/MetadataRequest.js';
@@ -708,6 +715,8 @@ export { makeOrderDraftTaxComponentRequestModel } from '../models/OrderDraftTaxC
 export { makeOrderDraftTaxJurisdictionRequestModel } from '../models/OrderDraftTaxJurisdictionRequestModel.js';
 export { makeOrderEditRemovalRequest } from '../models/OrderEditRemovalRequest.js';
 export { makeOrderGiftCardAllocationAcceptance } from '../models/OrderGiftCardAllocationAcceptance.js';
+export { makeOrderHandoverInputCarryOut } from '../models/OrderHandoverInputCarryOut.js';
+export { makeOrderHandoverInputPickup } from '../models/OrderHandoverInputPickup.js';
 export { makeOrderHandoverRequest } from '../models/OrderHandoverRequest.js';
 export { makeOrderLineItemModifierInputCatalogRequest } from '../models/OrderLineItemModifierInputCatalogRequest.js';
 export { makeOrderLineItemModifierInputTextRequest } from '../models/OrderLineItemModifierInputTextRequest.js';

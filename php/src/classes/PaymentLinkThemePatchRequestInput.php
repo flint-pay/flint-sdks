@@ -21,7 +21,7 @@ final class PaymentLinkThemePatchRequestInput extends Model {
      */
     public function getPrimaryColor(): string|null { return $this->get('primary_color'); }
     public function hasPrimaryColor(): bool { return $this->has('primary_color'); }
-    /** Send null to clear it. minLength: 1. maxLength: 255.
+    /** Title shown in place of the merchant’s business name. Use one line without line breaks, tabs, invisible control characters, links, phone numbers, email addresses, an @ sign, or angle brackets. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. Send null to clear it. minLength: 1. maxLength: 255.
      * @return string|null
      * @throws SdkError When title is omitted; use hasTitle() or valueOrDefault().
      */

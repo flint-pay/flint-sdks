@@ -1,11 +1,12 @@
-import { d8185 as c0 } from '../descriptors/data/359.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10968 as c1, d10970 as c2, d10972 as c3, d10974 as c4, d10976 as c5, d10979 as c6, d10980 as c7, d10981 as c8, d10982 as c9, d10983 as c10 } from '../descriptors/data/524.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10984 as c11, d10985 as c12, d10986 as c13, d10987 as c14, d10988 as c15, d10989 as c16, d10990 as c17, d10991 as c18, d10992 as c19, d10993 as c20 } from '../descriptors/data/525.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10968 as d10968 } from '../descriptors/data/524.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d8505 as c0 } from '../descriptors/data/374.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11392 as c1 } from '../descriptors/data/546.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11394 as c2, d11396 as c3, d11398 as c4, d11400 as c5, d11403 as c6, d11404 as c7, d11405 as c8, d11406 as c9, d11407 as c10, d11408 as c11, d11409 as c12, d11410 as c13, d11411 as c14, d11412 as c15 } from '../descriptors/data/547.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11413 as c16, d11414 as c17, d11415 as c18, d11416 as c19, d11417 as c20 } from '../descriptors/data/548.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11392 as d11392 } from '../descriptors/data/546.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10968;
+const read = d11392;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["ReturnPolicyRevisionRequest"]:c1(),["ReturnPolicyScopeRequest"]:c2(),["ReturnRestockingFeePolicyRequest"]:c3(),["ReturnShippingPolicyRequest"]:c4(),["ReturnWindowRequest"]:c5(),["SharedCodec2851"]:c6(),["SharedCodec2852"]:c7(),["SharedCodec2853"]:c8(),["SharedCodec2854"]:c9(),["SharedCodec2855"]:c10(),["SharedCodec2856"]:c11(),["SharedCodec2857"]:c12(),["SharedCodec2858"]:c13(),["SharedCodec2859"]:c14(),["SharedCodec2860"]:c15(),["SharedCodec2861"]:c16(),["SharedCodec2862"]:c17(),["SharedCodec2863"]:c18(),["SharedCodec2864"]:c19(),["SharedCodec2865"]:c20()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["ReturnPolicyRevisionRequest"]:c1(),["ReturnPolicyScopeRequest"]:c2(),["ReturnRestockingFeePolicyRequest"]:c3(),["ReturnShippingPolicyRequest"]:c4(),["ReturnWindowRequest"]:c5(),["SharedCodec2963"]:c6(),["SharedCodec2964"]:c7(),["SharedCodec2965"]:c8(),["SharedCodec2966"]:c9(),["SharedCodec2967"]:c10(),["SharedCodec2968"]:c11(),["SharedCodec2969"]:c12(),["SharedCodec2970"]:c13(),["SharedCodec2971"]:c14(),["SharedCodec2972"]:c15(),["SharedCodec2973"]:c16(),["SharedCodec2974"]:c17(),["SharedCodec2975"]:c18(),["SharedCodec2976"]:c19(),["SharedCodec2977"]:c20()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeReturnPolicyRevisionRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

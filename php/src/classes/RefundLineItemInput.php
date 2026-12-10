@@ -58,7 +58,7 @@ final class RefundLineItemInput extends Model {
      */
     public function getTaxAdjustmentReason(): mixed { return $this->get('tax_adjustment_reason'); }
     public function hasTaxAdjustmentReason(): bool { return $this->has('tax_adjustment_reason'); }
-    /** Tax to refund for each jurisdiction on the line. Required with `tax_refund_mode` `explicit` when the line has jurisdiction breakdowns. [] (Value): {@see RefundTaxBreakdownRefundInInput}. The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax refunds explicitly.
+    /** Tax to refund from jurisdiction rows on the line in `explicit` mode. The amounts must add up to `tax_money`. Omit when refunding zero tax or when the line's tax is entirely combined US automatic tax. [] (Value): {@see RefundTaxBreakdownRefundInInput}. The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax refunds explicitly.
      * @return list<RefundTaxBreakdownRefundInInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When tax_breakdown_refunds is omitted; use hasTaxBreakdownRefunds() or valueOrDefault().
      */

@@ -1,55 +1,1714 @@
-import type { SubscriptionQuantityChangeLineItemRequestInput } from './types-75.js';
-import type { MerchantSignupOwner, MerchantSignupOwnerRequestInput } from './types-44.js';
-import type { MetadataMap, MetadataRequestInput, ModifierOverride, ModifierOverrideRequestInput } from './types-45.js';
-import type { TextModifierConfigRequest } from './types-78.js';
-import type { CreateInlineModifierGroupRequestInput } from './types-11.js';
-import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { AddressRequestInput, AddressRequest } from './types-0.js';
 import type {
-    ManualDiscountRequest,
-    ManualDiscountRequestInput,
-    LineItemFulfillmentRequest,
-    LineItemFulfillmentRequestModelInput
-} from './types-42.js';
-import type { PromotionRefRequest, PromotionRefRequestInput } from './types-61.js';
+    CreateInvoiceIssueRequestInput,
+    CreateInvoiceQuickPayRequestInput,
+    CreateInvoiceIssueRequest,
+    CreateInvoiceQuickPayRequest,
+    CreateInlineModifierGroupRequestInput
+} from './types-11.js';
+import type { InvoiceCollectionRequestInput, InvoiceCollectionRequest } from './types-37.js';
+import type { InvoicePaymentDueRequestInput, InvoicePaymentDueRequest } from './types-39.js';
+import type { InvoiceScheduleEntryWriteInput, InvoiceScheduleEntryWrite } from './types-40.js';
 import type {
-    OrderEditRemovalRequest,
-    OrderEditRemovalRequestInput,
-    OrderLineItemModifierRequest,
-    OrderLineItemModifierRequestModelInput,
-    OrderHandover,
-    OrderHandoverRequestInput
+    MetadataRequestInput,
+    MetadataMap,
+    MoneyValue,
+    MoneyValueInput,
+    ModifierOverride,
+    ModifierOverrideRequestInput
 } from './types-48.js';
-import type { RefundCharge, Refund } from './types-62.js';
-import type { RefundDestinations, RefundChargeInput, RefundDestinationsInput } from './types-63.js';
-import type { ResponseMeta } from './types-65.js';
 import type {
-    Order,
-    OrderEdit,
-    OrderCalculatedLineItemTax,
-    OrderDraftLineItemInventoryDemandRequest,
-    OrderDraftLineItemInventoryDemandRequestInput,
-    OrderDraftLineItemTaxRequestModelInput,
-    OrderDeliveryDestinationRequest,
-    OrderDeliveryRequest,
-    OrderDeliveryDestinationRequestInput,
-    OrderDeliveryRequestInput
-} from './types-47.js';
-import type { Dimensions, DimensionsRequestInput } from './types-26.js';
-import type { GiftCardPurchaseRequest, GiftCardPurchaseDetailsRequestInput } from './types-31.js';
-import type { ImageReferenceRequest, ImageReferenceRequestInput } from './types-32.js';
-import type { SubscribedLineRequest, SubscribedLineRequestModelInput } from './types-72.js';
-import type { Weight, WeightRequestInput } from './types-83.js';
-import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
-import type { OrderTaxRequest, OrderTaxRequestInput } from './types-50.js';
-import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-68.js';
-import type { CheckoutGiftCardChallenge } from './types-6.js';
+    PlatformFeeRuleRequestInput,
+    PlatformFeeRuleRequest,
+    PricePreviewLineRequest,
+    PricePreviewLineRequestInput
+} from './types-61.js';
 import type {
-    PartnerAppCredentialJWKSURLRequestInput,
-    PartnerAppCredentialPublicKeyRequest,
-    PartnerAppCredentialPublicKeyRequestInput,
-    PartnerAppCredentialWorkloadIdentityRequest
-} from './types-51.js';
-import type { CreatePartnerAppCredentialWorkloadIdentityRequestInput } from './types-13.js';
+    LocationCoordinate,
+    LocationCoordinateRequestInput,
+    LoyaltyEarningRuleCreateRequest,
+    LoyaltyPointsName,
+    LoyaltyEarningRuleCreateRequestInput,
+    LoyaltyPointsNameRequestInput
+} from './types-43.js';
+import type {
+    LoyaltyRewardDiscountRequest,
+    LoyaltyRewardDiscountRequestInput,
+    LoyaltyRewardRefRequest,
+    LoyaltyRewardRefRequestInput
+} from './types-44.js';
+import type { CheckoutRedirects, CheckoutRedirectsRequestInput } from './types-7.js';
+import type { CreateSubscriptionPreviewRequestQuantityChange } from './types-16.js';
+import type {
+    SubscriptionServiceLocationRequest,
+    SubscriptionQuantityChangeLineItemRequest,
+    SubscriptionSwapPreviewRequest,
+    SubscriptionQuantityChangeLineItemRequestInput,
+    SubscriptionSwapPreviewRequestInput
+} from './types-78.js';
+import type {
+    SubscriptionDeliveryDestinationRequestInput,
+    SubscriptionDeliveryRequest,
+    SubscriptionDeliveryRequestInput
+} from './types-76.js';
+import type { MerchantSignupOwner, MerchantSignupOwnerRequestInput } from './types-47.js';
+import type { TextModifierConfigRequest } from './types-81.js';
+import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-45.js';
+import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
+/** The `order` variant of `CreateInvoiceRequest`. */
+export type CreateInvoiceRequestOrderInput = ({
+    /**
+     * Additional addresses copied on the invoice email and every reminder. [] (Value): string.
+     * minLength: 1.
+     */
+    "cc_emails"?: Array<string>;
+    /**
+     * How the invoice is collected. Omit it to use merchant_default. The invoice's collection
+     * object returns the resolved mode, and you can send it back unchanged on update. How an
+     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
+     * payment method, and a payment policy.
+     */
+    "collection"?: InvoiceCollectionRequestInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
+     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. minLength:
+     * 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Fine print at the bottom of the invoice and PDF. Omit it to use the invoice settings
+     * default_footer. minLength: 1.
+     */
+    "footer"?: string;
+    /**
+     * Issue the invoice immediately after creating it. An empty object uses merchant_default
+     * delivery. Cannot be combined with a scheduled_issue_at timestamp. Options for issuing an
+     * invoice as you create it. `delivery_mode` chooses how the invoice reaches its recipient.
+     */
+    "issue"?: CreateInvoiceIssueRequestInput;
+    /**
+     * Message to the customer, printed on the invoice and PDF. Omit it to use the invoice settings
+     * default_memo. minLength: 1.
+     */
+    "memo"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
+     * exactly one of order_id or quick_pay. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * When the invoice is due. Omit it to use merchant_default. The invoice's payment_due object
+     * returns the resolved type, and you can send it back unchanged on update. Default:
+     * {"type":"merchant_default"}. When an invoice is due, used when creating or updating an
+     * invoice: no due date, a calendar date, payment terms, or a default.
+     */
+    "payment_due"?: InvoicePaymentDueRequestInput;
+    /**
+     * Sets the platform fee for each payment Flint collects for this invoice. Only a partner app
+     * install token can set or remove a platform fee rule. Replaced as a whole: send every field
+     * you want to keep.
+     */
+    "platform_fee_rule"?: PlatformFeeRuleRequestInput;
+    /** The buyer's purchase order number, printed on the invoice and PDF. minLength: 1. */
+    "po_number"?: string;
+    /**
+     * Order details for an invoice with no existing order. Flint creates the backing order from
+     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
+     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
+     */
+    "quick_pay"?: CreateInvoiceQuickPayRequestInput;
+    /**
+     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
+     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
+     * Required at issue when delivery resolves to email, and when you schedule the issue.
+     * minLength: 1.
+     */
+    "recipient_email"?: string | null;
+    /**
+     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
+     * order number in po_number instead. minLength: 1.
+     */
+    "reference"?: string;
+    /**
+     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
+     * settings remit-to address. A complete postal address. State and postal_code are required for
+     * US addresses and optional for other countries. Send null or omit line2, state, and
+     * postal_code when the address has none.
+     */
+    "remit_to_address"?: AddressRequestInput;
+    /**
+     * Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic
+     * collection, each schedule entry, including the final balance, must resolve to at least the
+     * card payment minimum for the invoice currency (USD 0.50 for USD invoices). External
+     * collection allows smaller positive entries. Validation errors identify the entry by index,
+     * such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain
+     * surrounding whitespace. Omission preserves the current or default schedule; [] clears the
+     * authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to
+     * retain an entry and expected_version to detect concurrent edits. maxItems: 14. [] (Value):
+     * {@link InvoiceScheduleEntryWriteInput}. One payment schedule entry you supply when creating
+     * or updating an invoice. Set its kind, how much it collects, and when it is due.
+     */
+    "schedule_entries"?: Array<InvoiceScheduleEntryWriteInput>;
+    /**
+     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
+     * scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined
+     * with issue. null is the same as omitting it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "scheduled_issue_at"?: string | globalThis.Date | null;
+    /**
+     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
+     * as written, without timezone conversion. Format: date. minLength: 1. Example: "2026-08-02".
+     */
+    "service_date"?: string;
+    /** Selects the type branch. Value enum: "order". */
+    "type": "order";
+})
+    & (({
+    /** Value enum: "order". */
+    "type": ("order") & ("order");
+    /**
+     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
+     * exactly one of order_id or quick_pay. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+})
+    & (({
+    "quick_pay"?: never;
+})));
+/** The `quick_pay` variant of `CreateInvoiceRequest`. */
+export type CreateInvoiceRequestQuickPay = ({
+    /**
+     * Additional addresses copied on the invoice email and every reminder. [] (Value): string.
+     * minLength: 1.
+     */
+    "cc_emails"?: Array<string>;
+    /**
+     * How the invoice is collected. Omit it to use merchant_default. The invoice's collection
+     * object returns the resolved mode, and you can send it back unchanged on update. How an
+     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
+     * payment method, and a payment policy.
+     */
+    "collection"?: InvoiceCollectionRequest;
+    /**
+     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
+     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. minLength:
+     * 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Fine print at the bottom of the invoice and PDF. Omit it to use the invoice settings
+     * default_footer. minLength: 1.
+     */
+    "footer"?: string;
+    /**
+     * Issue the invoice immediately after creating it. An empty object uses merchant_default
+     * delivery. Cannot be combined with a scheduled_issue_at timestamp. Options for issuing an
+     * invoice as you create it. `delivery_mode` chooses how the invoice reaches its recipient.
+     */
+    "issue"?: CreateInvoiceIssueRequest;
+    /**
+     * Message to the customer, printed on the invoice and PDF. Omit it to use the invoice settings
+     * default_memo. minLength: 1.
+     */
+    "memo"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
+     * exactly one of order_id or quick_pay. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * When the invoice is due. Omit it to use merchant_default. The invoice's payment_due object
+     * returns the resolved type, and you can send it back unchanged on update. Default:
+     * {"type":"merchant_default"}. When an invoice is due, used when creating or updating an
+     * invoice: no due date, a calendar date, payment terms, or a default.
+     */
+    "payment_due"?: InvoicePaymentDueRequest;
+    /**
+     * Sets the platform fee for each payment Flint collects for this invoice. Only a partner app
+     * install token can set or remove a platform fee rule. Replaced as a whole: send every field
+     * you want to keep.
+     */
+    "platform_fee_rule"?: PlatformFeeRuleRequest;
+    /** The buyer's purchase order number, printed on the invoice and PDF. minLength: 1. */
+    "po_number"?: string;
+    /**
+     * Order details for an invoice with no existing order. Flint creates the backing order from
+     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
+     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
+     */
+    "quick_pay": CreateInvoiceQuickPayRequest;
+    /**
+     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
+     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
+     * Required at issue when delivery resolves to email, and when you schedule the issue.
+     * minLength: 1.
+     */
+    "recipient_email"?: string | null;
+    /**
+     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
+     * order number in po_number instead. minLength: 1.
+     */
+    "reference"?: string;
+    /**
+     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
+     * settings remit-to address. A complete postal address. State and postal_code are required for
+     * US addresses and optional for other countries. Send null or omit line2, state, and
+     * postal_code when the address has none.
+     */
+    "remit_to_address"?: AddressRequest;
+    /**
+     * Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic
+     * collection, each schedule entry, including the final balance, must resolve to at least the
+     * card payment minimum for the invoice currency (USD 0.50 for USD invoices). External
+     * collection allows smaller positive entries. Validation errors identify the entry by index,
+     * such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain
+     * surrounding whitespace. Omission preserves the current or default schedule; [] clears the
+     * authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to
+     * retain an entry and expected_version to detect concurrent edits. maxItems: 14. [] (Value):
+     * {@link InvoiceScheduleEntryWrite}. One payment schedule entry you supply when creating or
+     * updating an invoice. Set its kind, how much it collects, and when it is due.
+     */
+    "schedule_entries"?: Array<InvoiceScheduleEntryWrite>;
+    /**
+     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
+     * scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined
+     * with issue. null is the same as omitting it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "scheduled_issue_at"?: string | null;
+    /**
+     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
+     * as written, without timezone conversion. Format: date. minLength: 1. Example: "2026-08-02".
+     */
+    "service_date"?: string;
+    /** Selects the type branch. Value enum: "quick_pay". */
+    "type": "quick_pay" | (string & {});
+})
+    & (({
+    /** Value enum: "quick_pay". */
+    "type": "quick_pay" | (string & {});
+    /**
+     * Order details for an invoice with no existing order. Flint creates the backing order from
+     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
+     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
+     */
+    "quick_pay": CreateInvoiceQuickPayRequest;
+}));
+/** The `quick_pay` variant of `CreateInvoiceRequest`. */
+export type CreateInvoiceRequestQuickPayInput = ({
+    /**
+     * Additional addresses copied on the invoice email and every reminder. [] (Value): string.
+     * minLength: 1.
+     */
+    "cc_emails"?: Array<string>;
+    /**
+     * How the invoice is collected. Omit it to use merchant_default. The invoice's collection
+     * object returns the resolved mode, and you can send it back unchanged on update. How an
+     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
+     * payment method, and a payment policy.
+     */
+    "collection"?: InvoiceCollectionRequestInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
+     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. minLength:
+     * 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Fine print at the bottom of the invoice and PDF. Omit it to use the invoice settings
+     * default_footer. minLength: 1.
+     */
+    "footer"?: string;
+    /**
+     * Issue the invoice immediately after creating it. An empty object uses merchant_default
+     * delivery. Cannot be combined with a scheduled_issue_at timestamp. Options for issuing an
+     * invoice as you create it. `delivery_mode` chooses how the invoice reaches its recipient.
+     */
+    "issue"?: CreateInvoiceIssueRequestInput;
+    /**
+     * Message to the customer, printed on the invoice and PDF. Omit it to use the invoice settings
+     * default_memo. minLength: 1.
+     */
+    "memo"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
+     * exactly one of order_id or quick_pay. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * When the invoice is due. Omit it to use merchant_default. The invoice's payment_due object
+     * returns the resolved type, and you can send it back unchanged on update. Default:
+     * {"type":"merchant_default"}. When an invoice is due, used when creating or updating an
+     * invoice: no due date, a calendar date, payment terms, or a default.
+     */
+    "payment_due"?: InvoicePaymentDueRequestInput;
+    /**
+     * Sets the platform fee for each payment Flint collects for this invoice. Only a partner app
+     * install token can set or remove a platform fee rule. Replaced as a whole: send every field
+     * you want to keep.
+     */
+    "platform_fee_rule"?: PlatformFeeRuleRequestInput;
+    /** The buyer's purchase order number, printed on the invoice and PDF. minLength: 1. */
+    "po_number"?: string;
+    /**
+     * Order details for an invoice with no existing order. Flint creates the backing order from
+     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
+     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
+     */
+    "quick_pay": CreateInvoiceQuickPayRequestInput;
+    /**
+     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
+     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
+     * Required at issue when delivery resolves to email, and when you schedule the issue.
+     * minLength: 1.
+     */
+    "recipient_email"?: string | null;
+    /**
+     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
+     * order number in po_number instead. minLength: 1.
+     */
+    "reference"?: string;
+    /**
+     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
+     * settings remit-to address. A complete postal address. State and postal_code are required for
+     * US addresses and optional for other countries. Send null or omit line2, state, and
+     * postal_code when the address has none.
+     */
+    "remit_to_address"?: AddressRequestInput;
+    /**
+     * Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic
+     * collection, each schedule entry, including the final balance, must resolve to at least the
+     * card payment minimum for the invoice currency (USD 0.50 for USD invoices). External
+     * collection allows smaller positive entries. Validation errors identify the entry by index,
+     * such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain
+     * surrounding whitespace. Omission preserves the current or default schedule; [] clears the
+     * authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to
+     * retain an entry and expected_version to detect concurrent edits. maxItems: 14. [] (Value):
+     * {@link InvoiceScheduleEntryWriteInput}. One payment schedule entry you supply when creating
+     * or updating an invoice. Set its kind, how much it collects, and when it is due.
+     */
+    "schedule_entries"?: Array<InvoiceScheduleEntryWriteInput>;
+    /**
+     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
+     * scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined
+     * with issue. null is the same as omitting it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "scheduled_issue_at"?: string | globalThis.Date | null;
+    /**
+     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
+     * as written, without timezone conversion. Format: date. minLength: 1. Example: "2026-08-02".
+     */
+    "service_date"?: string;
+    /** Selects the type branch. Value enum: "quick_pay". */
+    "type": "quick_pay";
+})
+    & (({
+    /** Value enum: "quick_pay". */
+    "type": ("quick_pay") & ("quick_pay");
+    /**
+     * Order details for an invoice with no existing order. Flint creates the backing order from
+     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
+     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
+     */
+    "quick_pay": CreateInvoiceQuickPayRequestInput;
+})
+    & (({
+    "order_id"?: never;
+})));
+/** The request body for: Activate a license key. */
+export type CreateLicenseKeyActivationRequest = {
+    /**
+     * An identifier for this installation. An active installation with the same fingerprint is
+     * reused. minLength: 1. maxLength: 255.
+     */
+    "fingerprint"?: string;
+    /**
+     * The full license key. Generated keys match on the last 25 normalized characters. Pool keys
+     * match exactly after surrounding whitespace is trimmed. minLength: 1.
+     */
+    "key": string;
+    /**
+     * Device name shown to the buyer and merchant. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * The products this app accepts. Every ID must belong to the same merchant and environment.
+     * Without an API key, the first product sets the merchant and environment. minItems: 1.
+     * maxItems: 20. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
+     * ^prod_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids": Array<string>;
+};
+/** The request body for: Activate a license key. */
+export type CreateLicenseKeyActivationRequestInput = CreateLicenseKeyActivationRequest;
+/** The request body for: Add keys to a license key pool. */
+export type CreateLicenseKeyPoolKeysRequest = {
+    /**
+     * The full keys to upload, in order. Use at least 16 characters per key if public validation
+     * is enabled. minItems: 1. maxItems: 1000. uniqueItems: true. [] (Value): string. minLength:
+     * 8. maxLength: 255. pattern: ^[!-~][ -~]{6,253}[!-~]$.
+     */
+    "keys": Array<string>;
+    /** Confirms that you are authorized by the rights holder to sell the keys. Value enum: true. */
+    "seller_authorization_confirmed": boolean;
+};
+/** The request body for: Add keys to a license key pool. */
+export type CreateLicenseKeyPoolKeysRequestInput = {
+    /**
+     * The full keys to upload, in order. Use at least 16 characters per key if public validation
+     * is enabled. minItems: 1. maxItems: 1000. uniqueItems: true. [] (Value): string. minLength:
+     * 8. maxLength: 255. pattern: ^[!-~][ -~]{6,253}[!-~]$.
+     */
+    "keys": Array<string>;
+    /** Confirms that you are authorized by the rights holder to sell the keys. Value enum: true. */
+    "seller_authorization_confirmed": (true) & (true);
+};
+/** The request body for: Create a license key pool. */
+export type CreateLicenseKeyPoolRequest = {
+    /**
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
+     */
+    "low_stock_threshold"?: number | null;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * The name of the pool. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Whether the pool permits validation without a credential. All keys that have not been
+     * removed must have at least 16 characters. Default: false.
+     */
+    "public_validation_enabled"?: boolean;
+};
+/** The request body for: Create a license key pool. */
+export type CreateLicenseKeyPoolRequestInput = {
+    /**
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
+     */
+    "low_stock_threshold"?: number | null;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * The name of the pool. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Whether the pool permits validation without a credential. All keys that have not been
+     * removed must have at least 16 characters. Default: false.
+     */
+    "public_validation_enabled"?: boolean;
+};
+/** The request body for: Create location. */
+export type CreateLocationRequest = {
+    /**
+     * Postal address of the Location. A complete postal address. State and postal_code are
+     * required for US addresses and optional for other countries. Send null or omit line2, state,
+     * and postal_code when the address has none.
+     */
+    "address": AddressRequest;
+    /**
+     * Latitude and longitude of the Location. Send it with `coordinate_source`. A latitude and
+     * longitude for a merchant location.
+     */
+    "coordinate"?: LocationCoordinate;
+    /**
+     * Where `coordinate` came from: `merchant_supplied` if you chose or measured it, `geocoded` if
+     * you got it by geocoding the address. Send it with `coordinate`: it is required when
+     * `coordinate` is present and rejected when `coordinate` is absent. `null` counts as omitted,
+     * so it is accepted only when `coordinate` is also omitted. Value enum: "merchant_supplied",
+     * "geocoded", null.
+     */
+    "coordinate_source"?: "merchant_supplied" | "geocoded" | null | (string & {}) | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Whether this Location accepts inventory allocation. Sending this field requires
+     * commerce.inventory.allocation.write in addition to the route scope. Default: false.
+     */
+    "inventory_allocation_enabled"?: boolean;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Merchant-facing Location name, from 1 to 255 characters. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Status the Location starts in. Defaults to `active`. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * IANA time zone for the Location's local schedules, such as `America/New_York`. Defaults to
+     * the merchant's timezone, a zone inferred from the Location address, then UTC. An explicit
+     * time zone on a live Location also sets an unset business time zone. minLength: 1.
+     */
+    "timezone"?: string;
+};
+/** The request body for: Create location. */
+export type CreateLocationRequestInput = {
+    /**
+     * Postal address of the Location. A complete postal address. State and postal_code are
+     * required for US addresses and optional for other countries. Send null or omit line2, state,
+     * and postal_code when the address has none.
+     */
+    "address": AddressRequestInput;
+    /**
+     * Latitude and longitude of the Location. Send it with `coordinate_source`. A latitude and
+     * longitude for a merchant location.
+     */
+    "coordinate"?: LocationCoordinateRequestInput;
+    /**
+     * Where `coordinate` came from: `merchant_supplied` if you chose or measured it, `geocoded` if
+     * you got it by geocoding the address. Send it with `coordinate`: it is required when
+     * `coordinate` is present and rejected when `coordinate` is absent. `null` counts as omitted,
+     * so it is accepted only when `coordinate` is also omitted. Value enum: "merchant_supplied",
+     * "geocoded", null.
+     */
+    "coordinate_source"?: "merchant_supplied" | "geocoded" | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Whether this Location accepts inventory allocation. Sending this field requires
+     * commerce.inventory.allocation.write in addition to the route scope. Default: false.
+     */
+    "inventory_allocation_enabled"?: boolean;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Merchant-facing Location name, from 1 to 255 characters. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Status the Location starts in. Defaults to `active`. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /**
+     * IANA time zone for the Location's local schedules, such as `America/New_York`. Defaults to
+     * the merchant's timezone, a zone inferred from the Location address, then UTC. An explicit
+     * time zone on a live Location also sets an unset business time zone. minLength: 1.
+     */
+    "timezone"?: string;
+};
+/** The request body for: Create a loyalty account. */
+export type CreateLoyaltyAccountRequest = {
+    /**
+     * The Flint ID of the customer. minLength: 1. pattern: ^cus_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * The Flint ID of the program. minLength: 1. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * The initial account status. Defaults to active. Default: "active". Value enum: "active",
+     * "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+};
+/** The request body for: Create a loyalty account. */
+export type CreateLoyaltyAccountRequestInput = {
+    /**
+     * The Flint ID of the customer. minLength: 1. pattern: ^cus_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * The Flint ID of the program. minLength: 1. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * The initial account status. Defaults to active. Default: "active". Value enum: "active",
+     * "inactive".
+     */
+    "status"?: "active" | "inactive";
+};
+/** The request body for: Create a loyalty program. */
+export type CreateLoyaltyProgramRequest = {
+    /** Automatically enrolls an eligible customer on their first paid order. Default: true. */
+    "automatic_enrollment_enabled"?: boolean;
+    /**
+     * Controls new order earning decisions. Existing earned points can still be taken back after
+     * refunds. Default: true.
+     */
+    "earning_enabled"?: boolean;
+    /**
+     * Owned members of the program. The rules add together and are returned in ID order. The order
+     * you send them in has no effect. Omit to start with an empty collection. maxItems: 20. []
+     * (Value): {@link LoyaltyEarningRuleCreateRequest}. An earning rule whose type determines what
+     * earns points.
+     */
+    "earning_rules"?: Array<LoyaltyEarningRuleCreateRequest>;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Name of the program shown to buyers. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Send the singular and plural names buyers will see. Default:
+     * {"plural":"points","singular":"point"}. The two names buyers will see for one point and for
+     * multiple points.
+     */
+    "points_name"?: LoyaltyPointsName;
+    /** Allows new reward applications while the program is active. Default: true. */
+    "redemption_enabled"?: boolean;
+    /**
+     * Set active to make the program available or inactive to pause it. Default: "active". Value
+     * enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+};
+/** The request body for: Create a loyalty program. */
+export type CreateLoyaltyProgramRequestInput = {
+    /** Automatically enrolls an eligible customer on their first paid order. Default: true. */
+    "automatic_enrollment_enabled"?: boolean;
+    /**
+     * Controls new order earning decisions. Existing earned points can still be taken back after
+     * refunds. Default: true.
+     */
+    "earning_enabled"?: boolean;
+    /**
+     * Owned members of the program. The rules add together and are returned in ID order. The order
+     * you send them in has no effect. Omit to start with an empty collection. maxItems: 20. []
+     * (Value): {@link LoyaltyEarningRuleCreateRequestInput}. An earning rule whose type determines
+     * what earns points.
+     */
+    "earning_rules"?: Array<LoyaltyEarningRuleCreateRequestInput>;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Name of the program shown to buyers. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Send the singular and plural names buyers will see. Default:
+     * {"plural":"points","singular":"point"}. The two names buyers will see for one point and for
+     * multiple points.
+     */
+    "points_name"?: LoyaltyPointsNameRequestInput;
+    /** Allows new reward applications while the program is active. Default: true. */
+    "redemption_enabled"?: boolean;
+    /**
+     * Set active to make the program available or inactive to pause it. Default: "active". Value
+     * enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+};
+/** The request body for: Create a loyalty reward. */
+export type CreateLoyaltyRewardRequest = {
+    /** Description shown to buyers. minLength: 1. maxLength: 500. */
+    "description"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. If you omit discount_class, the new
+     * deal uses order. Omitted or null eligibility_rules leaves the deal open to all qualifying
+     * items or orders.
+     */
+    "discount": LoyaltyRewardDiscountRequest;
+    /**
+     * The program's Flint ID. minLength: 1. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Name shown in the catalog and on an order's discount line. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /** Number of points required for this reward. Format: int64. minimum: 1. maximum: 10000000. */
+    "points_cost": number;
+    /**
+     * Set active to offer the reward or inactive to pause it. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /** The reward's kind. Set on create. Value enum: "discount". */
+    "type": "discount" | (string & {});
+};
+/** The request body for: Create a loyalty reward. */
+export type CreateLoyaltyRewardRequestInput = {
+    /** Description shown to buyers. minLength: 1. maxLength: 500. */
+    "description"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. If you omit discount_class, the new
+     * deal uses order. Omitted or null eligibility_rules leaves the deal open to all qualifying
+     * items or orders.
+     */
+    "discount": LoyaltyRewardDiscountRequestInput;
+    /**
+     * The program's Flint ID. minLength: 1. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Name shown in the catalog and on an order's discount line. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /** Number of points required for this reward. Format: int64. minimum: 1. maximum: 10000000. */
+    "points_cost": number;
+    /**
+     * Set active to offer the reward or inactive to pause it. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /** The reward's kind. Set on create. Value enum: "discount". */
+    "type": "discount";
+};
+/** The request body for: Post a loyalty transaction. */
+export type CreateLoyaltyTransactionRequest = {
+    /**
+     * Description shown to the buyer. Flint trims surrounding whitespace. Supply 1 to 255
+     * characters after trimming, or send null to leave the description empty. minLength: 1.
+     * maxLength: 255.
+     */
+    "description"?: string | null;
+    /**
+     * The Flint ID of the account. minLength: 1. pattern: ^lya_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "lya_01KEZF7C00RBTT7GJAWBT2GDH2".
+     */
+    "loyalty_account_id": string;
+    /**
+     * Reward ID for a redemption or redemption reversal. Use a reward from the account's program.
+     * Omit or send null to leave the posting unlinked. minLength: 1. pattern:
+     * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
+     */
+    "loyalty_reward_id"?: string | null;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Order ID in this merchant environment. Labels the posting without affecting order earning.
+     * Omit or send null to leave the posting unlinked. minLength: 1. pattern:
+     * ^ord_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string | null;
+    /**
+     * Positive for earn and redeem_reversal, negative for earn_reversal and redeem, and either
+     * sign for adjustment. Zero is invalid. Format: int64. minimum: -10000000. maximum: 10000000.
+     */
+    "points": number;
+    /**
+     * The kind of posting. Forfeiture is recorded by Flint when an account closes. Value enum:
+     * "earn", "earn_reversal", "redeem", "redeem_reversal", "adjustment".
+     */
+    "transaction_type": "earn" | "earn_reversal" | "redeem" | "redeem_reversal" | "adjustment" | (string & {});
+};
+/** The request body for: Post a loyalty transaction. */
+export type CreateLoyaltyTransactionRequestInput = {
+    /**
+     * Description shown to the buyer. Flint trims surrounding whitespace. Supply 1 to 255
+     * characters after trimming, or send null to leave the description empty. minLength: 1.
+     * maxLength: 255.
+     */
+    "description"?: string | null;
+    /**
+     * The Flint ID of the account. minLength: 1. pattern: ^lya_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "lya_01KEZF7C00RBTT7GJAWBT2GDH2".
+     */
+    "loyalty_account_id": string;
+    /**
+     * Reward ID for a redemption or redemption reversal. Use a reward from the account's program.
+     * Omit or send null to leave the posting unlinked. minLength: 1. pattern:
+     * ^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyr_01KEZF7C00GZKT1QDMQAHRE08N".
+     */
+    "loyalty_reward_id"?: string | null;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Order ID in this merchant environment. Labels the posting without affecting order earning.
+     * Omit or send null to leave the posting unlinked. minLength: 1. pattern:
+     * ^ord_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string | null;
+    /**
+     * Positive for earn and redeem_reversal, negative for earn_reversal and redeem, and either
+     * sign for adjustment. Zero is invalid. Format: int64. minimum: -10000000. maximum: 10000000.
+     */
+    "points": number;
+    /**
+     * The kind of posting. Forfeiture is recorded by Flint when an account closes. Value enum:
+     * "earn", "earn_reversal", "redeem", "redeem_reversal", "adjustment".
+     */
+    "transaction_type": "earn" | "earn_reversal" | "redeem" | "redeem_reversal" | "adjustment";
+};
+/** The `invoice` variant of `CreateMeCheckoutSessionRequest`. */
+export type CreateMeCheckoutSessionInvoice = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirects;
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
+     * it only while no payment is in progress; otherwise the request returns 409
+     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
+     * "headless".
+     */
+    "surface"?: "hosted" | "headless" | (string & {});
+    /**
+     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
+     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
+     * buyer's invoices; send invoice_id. Value enum: "invoice".
+     */
+    "type": "invoice" | (string & {});
+})
+    & (({
+    /** Value enum: "invoice". */
+    "type": "invoice" | (string & {});
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+}));
+/** The `invoice` variant of `CreateMeCheckoutSessionRequest`. */
+export type CreateMeCheckoutSessionInvoiceInput = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirectsRequestInput;
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
+     * it only while no payment is in progress; otherwise the request returns 409
+     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
+     * "headless".
+     */
+    "surface"?: "hosted" | "headless";
+    /**
+     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
+     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
+     * buyer's invoices; send invoice_id. Value enum: "invoice".
+     */
+    "type": "invoice";
+})
+    & (({
+    /** Value enum: "invoice". */
+    "type": "invoice";
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+})
+    & (({
+    "return_resolution_id"?: never;
+})));
+/** The request body for: Create a checkout session for the current buyer. */
+export type CreateMeCheckoutSessionRequest = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirects;
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
+     * it only while no payment is in progress; otherwise the request returns 409
+     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
+     * "headless".
+     */
+    "surface"?: "hosted" | "headless" | (string & {});
+    /**
+     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
+     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
+     * buyer's invoices; send invoice_id. Value enum: "return_resolution", "invoice".
+     */
+    "type": "return_resolution" | "invoice" | (string & {});
+})
+    & ((Exclude<CreateMeCheckoutSessionReturnResolution & object, readonly unknown[]>)
+    | (Exclude<CreateMeCheckoutSessionInvoice & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The request body for: Create a checkout session for the current buyer. */
+export type CreateMeCheckoutSessionRequestInput = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirectsRequestInput;
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
+     * it only while no payment is in progress; otherwise the request returns 409
+     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
+     * "headless".
+     */
+    "surface"?: "hosted" | "headless";
+    /**
+     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
+     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
+     * buyer's invoices; send invoice_id. Value enum: "return_resolution", "invoice".
+     */
+    "type": "return_resolution" | "invoice";
+})
+    & ((Exclude<CreateMeCheckoutSessionReturnResolutionInput & object, readonly unknown[]>)
+    | (Exclude<CreateMeCheckoutSessionInvoiceInput & object, readonly unknown[]>));
+/** The `return_resolution` variant of `CreateMeCheckoutSessionRequest`. */
+export type CreateMeCheckoutSessionReturnResolution = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirects;
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id": string;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
+     * it only while no payment is in progress; otherwise the request returns 409
+     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
+     * "headless".
+     */
+    "surface"?: "hosted" | "headless" | (string & {});
+    /**
+     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
+     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
+     * buyer's invoices; send invoice_id. Value enum: "return_resolution".
+     */
+    "type": "return_resolution" | (string & {});
+})
+    & (({
+    /** Value enum: "return_resolution". */
+    "type": "return_resolution" | (string & {});
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id": string;
+}));
+/** The `return_resolution` variant of `CreateMeCheckoutSessionRequest`. */
+export type CreateMeCheckoutSessionReturnResolutionInput = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. With an invoice access token,
+     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
+     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
+     * it must be one of the buyer's invoices. minLength: 1. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirectsRequestInput;
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id": string;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
+     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
+     * it only while no payment is in progress; otherwise the request returns 409
+     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
+     * "headless".
+     */
+    "surface"?: "hosted" | "headless";
+    /**
+     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
+     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
+     * buyer's invoices; send invoice_id. Value enum: "return_resolution".
+     */
+    "type": "return_resolution";
+})
+    & (({
+    /** Value enum: "return_resolution". */
+    "type": "return_resolution";
+    /**
+     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
+     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
+     * session with the same surface is reused and returned with 200. minLength: 1. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id": string;
+})
+    & (({
+    "invoice_id"?: never;
+}) & ({
+    "invoice_schedule_entry_id"?: never;
+})));
+/** The request body for: Join a loyalty program. */
+export type CreateMeLoyaltyAccountRequest = {
+    /**
+     * The Flint ID of the program. minLength: 1. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id": string;
+};
+/** The request body for: Join a loyalty program. */
+export type CreateMeLoyaltyAccountRequestInput = CreateMeLoyaltyAccountRequest;
+/** Catalog lines to price for the customer named by the session. */
+export type CreateMePricePreviewRequest = {
+    /**
+     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
+     * maxItems: 100. [] (Value): {@link PricePreviewLineRequest}. One variant and quantity to
+     * price.
+     */
+    "line_items": Array<PricePreviewLineRequest>;
+};
+/** Catalog lines to price for the customer named by the session. */
+export type CreateMePricePreviewRequestInput = {
+    /**
+     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
+     * maxItems: 100. [] (Value): {@link PricePreviewLineRequestInput}. One variant and quantity to
+     * price.
+     */
+    "line_items": Array<PricePreviewLineRequestInput>;
+};
+/** The request body for: Preview subscription. */
+export type CreateMeSubscriptionPreviewRequest = ((CreateMeSubscriptionPreviewRequestDeliveryOptions)
+    | (CreateMeSubscriptionPreviewRequestNextRenewal)
+    | (CreateMeSubscriptionPreviewRequestPlanChange)
+    | (CreateSubscriptionPreviewRequestQuantityChange)
+    | (Record<string, unknown>));
+/** The `delivery_options` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestDeliveryOptions = {
+    /**
+     * Address to evaluate each method against: one of the customer's saved addresses or a new
+     * address. Where to deliver a subscription: a saved customer address by ID, or a new address.
+     */
+    "destination"?: SubscriptionServiceLocationRequest;
+    /** Selects the delivery options preview. Value enum: "delivery_options". */
+    "mode": "delivery_options" | (string & {});
+    /**
+     * ID of the subscription to list delivery methods for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+};
+/** The `delivery_options` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestDeliveryOptionsInput = {
+    /**
+     * Address to evaluate each method against: one of the customer's saved addresses or a new
+     * address. Where to deliver a subscription: a saved customer address by ID, or a new address.
+     */
+    "destination"?: SubscriptionDeliveryDestinationRequestInput;
+    /** Selects the delivery options preview. Value enum: "delivery_options". */
+    "mode": "delivery_options";
+    /**
+     * ID of the subscription to list delivery methods for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+};
+/** The request body for: Preview subscription. */
+export type CreateMeSubscriptionPreviewRequestInput = ((CreateMeSubscriptionPreviewRequestDeliveryOptionsInput)
+    | (CreateMeSubscriptionPreviewRequestNextRenewalInput)
+    | (CreateMeSubscriptionPreviewRequestPlanChangeInput)
+    | (CreateMeSubscriptionPreviewRequestQuantityChangeInput));
+/** The `next_renewal` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestNextRenewal = ({
+    /**
+     * Proposed complete delivery preference, as accepted by subscription PATCH. Prices the next
+     * paid renewal as if this delivery were saved. A held delivery with
+     * remaining_prepaid_deliveries greater than zero is already paid: fixing it charges nothing,
+     * while this preview still prices the next paid cycle. Nothing is saved, no stock is reserved,
+     * and no rate is guaranteed. Refusals match PATCH. The delivery preference to set on a
+     * subscription: delivery method, type, destination, and recipient.
+     */
+    "delivery"?: SubscriptionDeliveryRequest;
+    /**
+     * Reject the quantity estimate if the subscription version has changed. Requires line_items.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Proposed quantities at the next renewal. Send line_items as in change-quantity. Omitted
+     * lines keep their quantities. minItems: 1. maxItems: 50. [] (Value): {@link
+     * SubscriptionQuantityChangeLineItemRequest}. Quantity for an existing subscription line.
+     */
+    "line_items"?: Array<SubscriptionQuantityChangeLineItemRequest>;
+    /** Selects the next renewal preview. Value enum: "next_renewal". */
+    "mode": "next_renewal" | (string & {});
+    /**
+     * ID of the subscription to preview the next renewal for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * A proposed variant swap for one line item. The preview prices the next renewal as if the
+     * swap were saved, using the same checks and current price as a buyer line item update.
+     * Nothing is saved. Can't be combined with `delivery`. A proposed item swap for a buyer
+     * renewal preview: the subscription line item and the variant to price in its place.
+     */
+    "swap"?: SubscriptionSwapPreviewRequest;
+});
+/** The `next_renewal` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestNextRenewalInput = ({
+    /**
+     * Proposed complete delivery preference, as accepted by subscription PATCH. Prices the next
+     * paid renewal as if this delivery were saved. A held delivery with
+     * remaining_prepaid_deliveries greater than zero is already paid: fixing it charges nothing,
+     * while this preview still prices the next paid cycle. Nothing is saved, no stock is reserved,
+     * and no rate is guaranteed. Refusals match PATCH. The delivery preference to set on a
+     * subscription: delivery method, type, destination, and recipient.
+     */
+    "delivery"?: SubscriptionDeliveryRequestInput;
+    /**
+     * Reject the quantity estimate if the subscription version has changed. Requires line_items.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Proposed quantities at the next renewal. Send line_items as in change-quantity. Omitted
+     * lines keep their quantities. minItems: 1. maxItems: 50. [] (Value): {@link
+     * SubscriptionQuantityChangeLineItemRequestInput}. Quantity for an existing subscription line.
+     */
+    "line_items"?: Array<SubscriptionQuantityChangeLineItemRequestInput>;
+    /** Selects the next renewal preview. Value enum: "next_renewal". */
+    "mode": "next_renewal";
+    /**
+     * ID of the subscription to preview the next renewal for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * A proposed variant swap for one line item. The preview prices the next renewal as if the
+     * swap were saved, using the same checks and current price as a buyer line item update.
+     * Nothing is saved. Can't be combined with `delivery`. A proposed item swap for a buyer
+     * renewal preview: the subscription line item and the variant to price in its place.
+     */
+    "swap"?: SubscriptionSwapPreviewRequestInput;
+})
+    & (({
+    "delivery"?: never;
+} | {
+    "line_items"?: never;
+})
+    & ({
+    "swap"?: never;
+} | {
+    "delivery"?: never;
+})
+    & ({
+    "swap"?: never;
+} | {
+    "line_items"?: never;
+}));
+/** The `plan_change` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestPlanChange = ({
+    /**
+     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
+     * current interval if the target offers that pair, otherwise use the target plan's default
+     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /**
+     * Required when billing_interval is sent; billing_interval is required when this field is
+     * sent. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /** The subscription change to preview. Value enum: "plan_change". */
+    "mode": "plan_change" | (string & {});
+    /**
+     * The buyer's subscription to preview a plan change for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id": string;
+});
+/** The `plan_change` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestPlanChangeInput = ({
+    /**
+     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
+     * current interval if the target offers that pair, otherwise use the target plan's default
+     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
+    /**
+     * Required when billing_interval is sent; billing_interval is required when this field is
+     * sent. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /** The subscription change to preview. Value enum: "plan_change". */
+    "mode": "plan_change";
+    /**
+     * The buyer's subscription to preview a plan change for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id": string;
+});
 /** The `quantity_change` variant of `CreateMeSubscriptionPreviewRequest`. */
 export type CreateMeSubscriptionPreviewRequestQuantityChangeInput = {
     /**
@@ -80,9 +1739,11 @@ export type CreateMeSubscriptionPreviewRequestQuantityChangeInput = {
 /** The request body for: Create a merchant signup. */
 export type CreateMerchantSignupRequest = {
     /**
-     * The new merchant's display name until onboarding sets its legal name, 1 to 100 characters,
-     * without links or email addresses: the code email shows it. Without it, Flint names the
-     * merchant from the owner's email. minLength: 1. maxLength: 100.
+     * The new merchant's display name until onboarding sets its legal name. Use 1 to 100
+     * characters without line breaks, tabs, invisible control characters, links, or email
+     * addresses. Choose a name distinct from Flint Pay and its teams, including look-alike
+     * spellings. Without it, Flint names the merchant from the owner's email. minLength: 1.
+     * maxLength: 100.
      */
     "business_name"?: string;
     /**
@@ -136,9 +1797,11 @@ export type CreateMerchantSignupRequest = {
 /** The request body for: Create a merchant signup. */
 export type CreateMerchantSignupRequestInput = {
     /**
-     * The new merchant's display name until onboarding sets its legal name, 1 to 100 characters,
-     * without links or email addresses: the code email shows it. Without it, Flint names the
-     * merchant from the owner's email. minLength: 1. maxLength: 100.
+     * The new merchant's display name until onboarding sets its legal name. Use 1 to 100
+     * characters without line breaks, tabs, invisible control characters, links, or email
+     * addresses. Choose a name distinct from Flint Pay and its teams, including look-alike
+     * spellings. Without it, Flint names the merchant from the owner's email. minLength: 1.
+     * maxLength: 100.
      */
     "business_name"?: string;
     /**
@@ -921,11 +2584,10 @@ export type CreateOnboardingAccessLinkRequest = {
  * expired link.
  */
 export type CreateOnboardingAccessLinkRequestInput = CreateOnboardingAccessLinkRequest;
-/**
- * A discount to apply when creating an order: either a manual discount or a reference to a
- * promotion.
- */
+/** A manual discount, promotion, or loyalty reward to apply when creating an order. */
 export type CreateOrderDiscount = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequest;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -939,12 +2601,12 @@ export type CreateOrderDiscount = ({
 })
     & ((Exclude<CreateOrderDiscountPromotion & object, readonly unknown[]>)
     | (Exclude<CreateOrderDiscountManual & object, readonly unknown[]>)
+    | (Exclude<CreateOrderDiscountLoyaltyReward & object, readonly unknown[]>)
     | (Record<string, unknown>));
-/**
- * A discount to apply when creating an order: either a manual discount or a reference to a
- * promotion.
- */
+/** A manual discount, promotion, or loyalty reward to apply when creating an order. */
 export type CreateOrderDiscountInput = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequestInput;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -957,7 +2619,43 @@ export type CreateOrderDiscountInput = ({
     "promotion"?: PromotionRefRequestInput;
 })
     & ((Exclude<CreateOrderDiscountPromotionInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountManualInput & object, readonly unknown[]>));
+    | (Exclude<CreateOrderDiscountManualInput & object, readonly unknown[]>)
+    | (Exclude<CreateOrderDiscountLoyaltyRewardInput & object, readonly unknown[]>));
+/** The `Loyalty reward` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountLoyaltyReward = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward": LoyaltyRewardRefRequest;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequest;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequest;
+});
+/** The `Loyalty reward` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountLoyaltyRewardInput = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward": LoyaltyRewardRefRequestInput;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequestInput;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequestInput;
+})
+    & (({
+    "promotion"?: never;
+}) & ({
+    "manual"?: never;
+}));
 /** The `Manual` variant of `CreateOrderDiscount`. */
 export type CreateOrderDiscountManual = ({
     /**
@@ -986,6 +2684,8 @@ export type CreateOrderDiscountManualInput = ({
 })
     & (({
     "promotion"?: never;
+}) & ({
+    "loyalty_reward"?: never;
 }));
 /** The `Promotion` variant of `CreateOrderDiscount`. */
 export type CreateOrderDiscountPromotion = ({
@@ -1015,3441 +2715,6 @@ export type CreateOrderDiscountPromotionInput = ({
 })
     & (({
     "manual"?: never;
+}) & ({
+    "loyalty_reward"?: never;
 }));
-/**
- * Remove unassigned units from a paid order, add items, or do both. Removed value and released
- * charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest.
- * Flint queues any remaining refund atomically.
- */
-export type CreateOrderEditRequest = ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequest}. A
-     * line item to add to an order: a catalog variant, a bundle, or a custom item with a name and
-     * unit price.
-     */
-    "add_line_items"?: Array<CreateOrderLineItemRequest>;
-    /**
-     * What happens when the added items cost more than the removed value and released charges.
-     * refuse returns 409 LIMIT_EXCEEDED and changes nothing. collect creates the edit as pending
-     * and a payment intent for the balance; the edit is applied when that payment succeeds.
-     * Default: "refuse". Value enum: "refuse", "collect".
-     */
-    "balance_due_behavior"?: "refuse" | "collect" | (string & {});
-    /**
-     * Charges to release. Released value pays for added lines first and the rest is refunded.
-     * Omitting amount_money releases the charge's remaining refundable amount. maxItems: 100. []
-     * (Value): {@link RefundCharge}. An order charge to refund when creating a refund, with an
-     * optional amount to refund.
-     */
-    "charge_refunds"?: Array<RefundCharge>;
-    /**
-     * Refund destinations, with the same defaults as POST /v1/refunds. Default refund destinations
-     * for payment intent and gift card redemption allocations planned by Flint. Each tender type
-     * defaults to original when omitted.
-     */
-    "destinations"?: RefundDestinations;
-    /**
-     * The balance you showed the buyer, usually the preview's amount_due_money. If the edit would
-     * freeze a different balance, the request returns 409 VERSION_CONFLICT and changes nothing.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "expected_amount_due_money"?: MoneyValue;
-    /**
-     * The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch
-     * the order, preview again, and reconcile before committing with the new version and a new
-     * Idempotency-Key. Format: int64. minimum: 1.
-     */
-    "expected_order_version": number;
-    /**
-     * Internal merchant note. Omitted from buyer and webhook payloads and refund messages.
-     * minLength: 1. maxLength: 500.
-     */
-    "note"?: string;
-    /**
-     * Reason for the edit and any refund it creates. Value enum: "duplicate", "fraudulent",
-     * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-     * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-     * "accidental_order", "other", "out_of_stock".
-     */
-    "reason"?: "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock"
-        | (string & {});
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequest}. An order line and the whole units to take off
-     * it.
-     */
-    "remove_line_items"?: Array<OrderEditRemovalRequest>;
-})
-    & (({
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequest}. An order line and the whole units to take off
-     * it.
-     */
-    "remove_line_items": Array<OrderEditRemovalRequest>;
-})
-    | ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequest}. A
-     * line item to add to an order: a catalog variant, a bundle, or a custom item with a name and
-     * unit price.
-     */
-    "add_line_items": Array<CreateOrderLineItemRequest>;
-})
-    | (Record<string, unknown>));
-/**
- * Remove unassigned units from a paid order, add items, or do both. Removed value and released
- * charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest.
- * Flint queues any remaining refund atomically.
- */
-export type CreateOrderEditRequestInput = ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequestInput}.
-     * A line item to add to an order: a catalog variant, a bundle, or a custom item with a name
-     * and unit price.
-     */
-    "add_line_items"?: Array<CreateOrderLineItemRequestInput>;
-    /**
-     * What happens when the added items cost more than the removed value and released charges.
-     * refuse returns 409 LIMIT_EXCEEDED and changes nothing. collect creates the edit as pending
-     * and a payment intent for the balance; the edit is applied when that payment succeeds.
-     * Default: "refuse". Value enum: "refuse", "collect".
-     */
-    "balance_due_behavior"?: "refuse" | "collect";
-    /**
-     * Charges to release. Released value pays for added lines first and the rest is refunded.
-     * Omitting amount_money releases the charge's remaining refundable amount. maxItems: 100. []
-     * (Value): {@link RefundChargeInput}. An order charge to refund when creating a refund, with
-     * an optional amount to refund.
-     */
-    "charge_refunds"?: Array<RefundChargeInput>;
-    /**
-     * Refund destinations, with the same defaults as POST /v1/refunds. Default refund destinations
-     * for payment intent and gift card redemption allocations planned by Flint. Each tender type
-     * defaults to original when omitted.
-     */
-    "destinations"?: RefundDestinationsInput;
-    /**
-     * The balance you showed the buyer, usually the preview's amount_due_money. If the edit would
-     * freeze a different balance, the request returns 409 VERSION_CONFLICT and changes nothing.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "expected_amount_due_money"?: MoneyValueInput;
-    /**
-     * The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch
-     * the order, preview again, and reconcile before committing with the new version and a new
-     * Idempotency-Key. Format: int64. minimum: 1.
-     */
-    "expected_order_version": number;
-    /**
-     * Internal merchant note. Omitted from buyer and webhook payloads and refund messages.
-     * minLength: 1. maxLength: 500.
-     */
-    "note"?: string;
-    /**
-     * Reason for the edit and any refund it creates. Value enum: "duplicate", "fraudulent",
-     * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-     * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-     * "accidental_order", "other", "out_of_stock".
-     */
-    "reason"?: "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock";
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequestInput}. An order line and the whole units to take
-     * off it.
-     */
-    "remove_line_items"?: Array<OrderEditRemovalRequestInput>;
-})
-    & (({
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequestInput}. An order line and the whole units to take
-     * off it.
-     */
-    "remove_line_items": Array<OrderEditRemovalRequestInput>;
-})
-    | ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequestInput}.
-     * A line item to add to an order: a catalog variant, a bundle, or a custom item with a name
-     * and unit price.
-     */
-    "add_line_items": Array<CreateOrderLineItemRequestInput>;
-}));
-/** A response containing `CreateOrderEditResult` data. */
-export type CreateOrderEditResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The pending or completed
-     * edit, current order, and refunds created so far.
-     */
-    "data": CreateOrderEditResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The pending or completed edit, current order, and refunds created so far. */
-export type CreateOrderEditResult = {
-    /** The order after the edit. A customer's purchase and its payment and fulfillment progress. */
-    "order": Order;
-    /**
-     * The pending or completed edit, even when payment or refund processing is pending. Nested
-     * child of an order with frozen item changes, balance and refund amounts. A pending edit
-     * changes the order only when its balance payment succeeds. Refund completion is tracked on
-     * the refunds.
-     */
-    "order_edit": OrderEdit;
-    /**
-     * Refunds created so far. Empty for zero-value edits or while refund processing has not
-     * created them yet; refund.created follows when a refund is created. [] (Value): {@link
-     * Refund}. Money returned against a collected payment.
-     */
-    "refunds": Array<Refund>;
-};
-/**
- * A line item in a delivery preview: a catalog variant, a bundle, or a custom item with a name and
- * unit price.
- */
-export type CreateOrderLineItem = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name"?: string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "variant", "bundle", "custom". */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<CreateOrderLineItemVariant & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemBundle & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemCustom & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `bundle` variant of `CreateOrderLineItem`. */
-export type CreateOrderLineItemBundle = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name"?: string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: unknown;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** The `custom` variant of `CreateOrderLineItem`. */
-export type CreateOrderLineItemCustom = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name": string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom" | (string & {});
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name": string;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-}));
-/** The `bundle` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputBundle = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: unknown;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** The `bundle` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputBundleInput = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseDetailsRequestInput;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequestInput;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequestInput}. The quantity of one inventory item that each
-     * unit of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line
-     * item: a catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional):
-     * {@link MetadataRequestInput}. Caller-owned metadata for this selection, returned on the
-     * order line item's modifier. Values can't be empty strings. Keys starting with flint_ are
-     * reserved for Flint, are not returned, and cannot be written through the public API.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id
-     * (Optional): string. ID of the existing modifier. Treated as an opaque resource reference;
-     * accepted spellings follow resource ID validation. Its resolved price and the resulting line
-     * subtotal must satisfy the order money ceiling. The amount and every computed order amount
-     * must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequestModelInput;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderDraftLineItemTaxRequestModelInput;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle";
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: DimensionsRequestInput;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: WeightRequestInput;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: (({
-        "taxable"?: never;
-    }) & ({
-        "line_item_tax_category"?: never;
-    }));
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": ("bundle") & ("bundle");
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "product_type"?: never;
-})
-    & ({
-    "name"?: never;
-})
-    & ({
-    "unit_price_money"?: never;
-})
-    & ({
-    "unit_weight"?: never;
-})
-    & ({
-    "unit_dimensions"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "image"?: never;
-})
-    & ({
-    "inventory_demands"?: never;
-})
-    & ({
-    "fulfillment"?: never;
-})
-    & ({
-    "gift_card_purchase"?: never;
-})));
-/** The `custom` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputCustom = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom" | (string & {});
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-}));
-/** The `custom` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputCustomInput = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequestModelInput;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseDetailsRequestInput;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequestInput;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequestInput}. The quantity of one inventory item that each
-     * unit of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line
-     * item: a catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional):
-     * {@link MetadataRequestInput}. Caller-owned metadata for this selection, returned on the
-     * order line item's modifier. Values can't be empty strings. Keys starting with flint_ are
-     * reserved for Flint, are not returned, and cannot be written through the public API.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id
-     * (Optional): string. ID of the existing modifier. Treated as an opaque resource reference;
-     * accepted spellings follow resource ID validation. Its resolved price and the resulting line
-     * subtotal must satisfy the order money ceiling. The amount and every computed order amount
-     * must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequestModelInput;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderDraftLineItemTaxRequestModelInput;
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom";
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: DimensionsRequestInput;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValueInput;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: WeightRequestInput;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** Selects the type branch. Value enum: "custom". */
-    "type": ("custom") & ("custom");
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValueInput;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequestModelInput;
-})
-    & (({
-    "variant_id"?: never;
-})
-    & ({
-    "bundle_id"?: never;
-})
-    & ({
-    "gift_card_purchase"?: never;
-})));
-/** The `variant` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputVariant = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: unknown;
-    /** Selects the type branch. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-}));
-/** The `variant` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputVariantInput = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseDetailsRequestInput;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequestInput;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequestInput}. The quantity of one inventory item that each
-     * unit of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line
-     * item: a catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional):
-     * {@link MetadataRequestInput}. Caller-owned metadata for this selection, returned on the
-     * order line item's modifier. Values can't be empty strings. Keys starting with flint_ are
-     * reserved for Flint, are not returned, and cannot be written through the public API.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id
-     * (Optional): string. ID of the existing modifier. Treated as an opaque resource reference;
-     * accepted spellings follow resource ID validation. Its resolved price and the resulting line
-     * subtotal must satisfy the order money ceiling. The amount and every computed order amount
-     * must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequestModelInput;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderDraftLineItemTaxRequestModelInput;
-    /** Selects the type branch. Value enum: "variant". */
-    "type": "variant";
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: DimensionsRequestInput;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: WeightRequestInput;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: (({
-        "taxable"?: never;
-    }) & ({
-        "line_item_tax_category"?: never;
-    }));
-    /** Selects the type branch. Value enum: "variant". */
-    "type": ("variant") & ("variant");
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    "bundle_id"?: never;
-})
-    & ({
-    "product_type"?: never;
-})
-    & ({
-    "name"?: never;
-})
-    & ({
-    "unit_price_money"?: never;
-})
-    & ({
-    "unit_weight"?: never;
-})
-    & ({
-    "unit_dimensions"?: never;
-})
-    & ({
-    "description"?: never;
-})
-    & ({
-    "image"?: never;
-})
-    & ({
-    "inventory_demands"?: never;
-})
-    & ({
-    "fulfillment"?: never;
-})));
-/**
- * A line item to add to an order: a catalog variant, a bundle, or a custom item with a name and
- * unit price.
- */
-export type CreateOrderLineItemRequest = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "variant", "bundle", "custom". */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<CreateOrderLineItemInputVariant & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemInputBundle & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemInputCustom & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A line item to add to an order: a catalog variant, a bundle, or a custom item with a name and
- * unit price.
- */
-export type CreateOrderLineItemRequestInput = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseDetailsRequestInput;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequestInput;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequestInput}. The quantity of one inventory item that each
-     * unit of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line
-     * item: a catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional):
-     * {@link MetadataRequestInput}. Caller-owned metadata for this selection, returned on the
-     * order line item's modifier. Values can't be empty strings. Keys starting with flint_ are
-     * reserved for Flint, are not returned, and cannot be written through the public API.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50. [].modifier_id
-     * (Optional): string. ID of the existing modifier. Treated as an opaque resource reference;
-     * accepted spellings follow resource ID validation. Its resolved price and the resulting line
-     * subtotal must satisfy the order money ceiling. The amount and every computed order amount
-     * must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
-     * Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
-     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
-     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
-     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
-     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
-        & (({
-        "order_line_item_modifier_id"?: never;
-    }))>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequestModelInput;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderDraftLineItemTaxRequestModelInput;
-    /** Selects the type branch. Value enum: "variant", "bundle", "custom". */
-    "type": "variant" | "bundle" | "custom";
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: DimensionsRequestInput;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: WeightRequestInput;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<CreateOrderLineItemInputVariantInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemInputBundleInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemInputCustomInput & object, readonly unknown[]>));
-/** The `variant` variant of `CreateOrderLineItem`. */
-export type CreateOrderLineItemVariant = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name"?: string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: unknown;
-    /** Selects the type branch. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-}));
-/** The request body for: Create order. */
-export type CreateOrderRequest = {
-    /**
-     * A note to the buyer. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
-     */
-    "buyer_note"?: string;
-    /**
-     * ID of the customer this order belongs to. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Quotes the exact delivery method and atomically selects it with its charge and inventory
-     * hold. Requires orders-write and delivery-write. Shipment and local delivery with one choice
-     * group are supported. Cannot be combined with delivery_destination or handover. Complete
-     * delivery preference to quote and select together with the order's delivery charge and
-     * inventory hold.
-     */
-    "delivery"?: OrderDeliveryRequest;
-    /**
-     * Shipment or local-delivery destination for an order created without a delivery selection.
-     * The delivery destination you set when creating or updating an order, with an address and an
-     * optional recipient.
-     */
-    "delivery_destination"?: OrderDeliveryDestinationRequest;
-    /**
-     * Discounts applied to the order, each with its amount, status, and the line items and charges
-     * it covers. [] (Value): {@link CreateOrderDiscount}. A discount to apply when creating an
-     * order: either a manual discount or a reference to a promotion.
-     */
-    "discounts"?: Array<CreateOrderDiscount>;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Carry-out sale: every physical item is handed to the buyer at this location when the order
-     * is paid, so paying needs no delivery selection. Can't be combined with delivery_destination.
-     * Every physical item is handed to the buyer at this location when the order is paid. Replaces
-     * a delivery selection.
-     */
-    "handover"?: OrderHandover;
-    /**
-     * A note for your team. Buyer reads leave it out. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 1000.
-     */
-    "internal_note"?: string;
-    /**
-     * Where tracked demand is routed. When no source is stored or sent, Flint uses
-     * settings.inventory.default_routing_source, then the active Location in the current
-     * environment that has had inventory allocation enabled the longest. If no Location is
-     * eligible, send a routing source or configure the merchant default. The order stores the
-     * resolved source. Where you want inventory routed from: a fixed Location, an inventory
-     * allocation policy, or one policy revision, selected by `type`.
-     */
-    "inventory_routing_source"?: InventoryRoutingSourceRequest;
-    /**
-     * Items the order sells, each with its pricing, tax, and fulfillment quantities. minItems: 1.
-     * [] (Value): {@link CreateOrderLineItemRequest}. A line item to add to an order: a catalog
-     * variant, a bundle, or a custom item with a name and unit price.
-     */
-    "line_items": Array<CreateOrderLineItemRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Optional requested tip. Its effective amount must satisfy the CreateOrderTip limit.
-     * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
-     * amount_money or percent.
-     */
-    "requested_tip"?: CreateOrderTip;
-    /**
-     * Tax settings for the order. Tax settings for a new order: whether tax is enabled, its
-     * calculation, location, and exemption selection.
-     */
-    "tax"?: OrderTaxRequest;
-};
-/** The request body for: Create order. */
-export type CreateOrderRequestInput = {
-    /**
-     * A note to the buyer. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
-     */
-    "buyer_note"?: string;
-    /**
-     * ID of the customer this order belongs to. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Quotes the exact delivery method and atomically selects it with its charge and inventory
-     * hold. Requires orders-write and delivery-write. Shipment and local delivery with one choice
-     * group are supported. Cannot be combined with delivery_destination or handover. Complete
-     * delivery preference to quote and select together with the order's delivery charge and
-     * inventory hold.
-     */
-    "delivery"?: OrderDeliveryRequestInput;
-    /**
-     * Shipment or local-delivery destination for an order created without a delivery selection.
-     * The delivery destination you set when creating or updating an order, with an address and an
-     * optional recipient.
-     */
-    "delivery_destination"?: OrderDeliveryDestinationRequestInput;
-    /**
-     * Discounts applied to the order, each with its amount, status, and the line items and charges
-     * it covers. [] (Value): {@link CreateOrderDiscountInput}. A discount to apply when creating
-     * an order: either a manual discount or a reference to a promotion.
-     */
-    "discounts"?: Array<CreateOrderDiscountInput>;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Carry-out sale: every physical item is handed to the buyer at this location when the order
-     * is paid, so paying needs no delivery selection. Can't be combined with delivery_destination.
-     * Every physical item is handed to the buyer at this location when the order is paid. Replaces
-     * a delivery selection.
-     */
-    "handover"?: OrderHandoverRequestInput;
-    /**
-     * A note for your team. Buyer reads leave it out. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 1000.
-     */
-    "internal_note"?: string;
-    /**
-     * Where tracked demand is routed. When no source is stored or sent, Flint uses
-     * settings.inventory.default_routing_source, then the active Location in the current
-     * environment that has had inventory allocation enabled the longest. If no Location is
-     * eligible, send a routing source or configure the merchant default. The order stores the
-     * resolved source. Where you want inventory routed from: a fixed Location, an inventory
-     * allocation policy, or one policy revision, selected by `type`.
-     */
-    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
-    /**
-     * Items the order sells, each with its pricing, tax, and fulfillment quantities. minItems: 1.
-     * [] (Value): {@link CreateOrderLineItemRequestInput}. A line item to add to an order: a
-     * catalog variant, a bundle, or a custom item with a name and unit price.
-     */
-    "line_items": Array<CreateOrderLineItemRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Optional requested tip. Its effective amount must satisfy the CreateOrderTip limit.
-     * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
-     * amount_money or percent.
-     */
-    "requested_tip"?: CreateOrderTipInput;
-    /**
-     * Tax settings for the order. Tax settings for a new order: whether tax is enabled, its
-     * calculation, location, and exemption selection.
-     */
-    "tax"?: OrderTaxRequestInput;
-};
-/**
- * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
- * amount_money or percent.
- */
-export type CreateOrderTip = ({
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money"?: ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /** Selects the calculation type branch. Value enum: "amount", "percent". */
-    "calculation_type": "amount" | "percent" | (string & {});
-    /**
-     * Optional description that stays on the tip for your reporting. minLength: 1. maxLength: 255.
-     */
-    "description"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Optional name that stays on the tip for your reporting. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-})
-    & ((Exclude<CreateOrderTipAmount & object, readonly unknown[]>)
-    | (Exclude<CreateOrderTipPercent & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
- * amount_money or percent.
- */
-export type CreateOrderTipAmount = ({
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /** Selects the calculation type branch. Value enum: "amount". */
-    "calculation_type": "amount" | (string & {});
-    /**
-     * Optional description that stays on the tip for your reporting. minLength: 1. maxLength: 255.
-     */
-    "description"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Optional name that stays on the tip for your reporting. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-})
-    & (({
-    /** Selects the calculation type branch. Value enum: "amount". */
-    "calculation_type": "amount" | (string & {});
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-}));
-/**
- * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
- * amount_money or percent.
- */
-export type CreateOrderTipAmountInput = ({
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /** Selects the calculation type branch. Value enum: "amount". */
-    "calculation_type": "amount";
-    /**
-     * Optional description that stays on the tip for your reporting. minLength: 1. maxLength: 255.
-     */
-    "description"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Optional name that stays on the tip for your reporting. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-})
-    & (({
-    /** Selects the calculation type branch. Value enum: "amount". */
-    "calculation_type": ("amount") & ("amount");
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-})
-    & (({
-    "percent"?: never;
-})));
-/**
- * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
- * amount_money or percent.
- */
-export type CreateOrderTipInput = ({
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money"?: ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /** Selects the calculation type branch. Value enum: "amount", "percent". */
-    "calculation_type": "amount" | "percent";
-    /**
-     * Optional description that stays on the tip for your reporting. minLength: 1. maxLength: 255.
-     */
-    "description"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Optional name that stays on the tip for your reporting. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-})
-    & ((Exclude<CreateOrderTipAmountInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderTipPercentInput & object, readonly unknown[]>));
-/**
- * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
- * amount_money or percent.
- */
-export type CreateOrderTipPercent = ({
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money"?: ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /** Selects the calculation type branch. Value enum: "percent". */
-    "calculation_type": "percent" | (string & {});
-    /**
-     * Optional description that stays on the tip for your reporting. minLength: 1. maxLength: 255.
-     */
-    "description"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Optional name that stays on the tip for your reporting. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent": number;
-})
-    & (({
-    /** Selects the calculation type branch. Value enum: "percent". */
-    "calculation_type": "percent" | (string & {});
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent": number;
-}));
-/**
- * Requested tip expressed as either a flat amount or a percentage. Send exactly one of
- * amount_money or percent.
- */
-export type CreateOrderTipPercentInput = ({
-    /**
-     * Flat requested tip in the order currency. The amount must be at least 1 minor unit;
-     * otherwise, Flint returns INVALID_REQUEST with param requested_tip.amount_money.amount. For
-     * USD orders, the tip also cannot exceed the larger of $1,000 or the post-discount merchandise
-     * subtotal. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money"?: ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /** Selects the calculation type branch. Value enum: "percent". */
-    "calculation_type": "percent";
-    /**
-     * Optional description that stays on the tip for your reporting. minLength: 1. maxLength: 255.
-     */
-    "description"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Optional name that stays on the tip for your reporting. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent": number;
-})
-    & (({
-    /** Selects the calculation type branch. Value enum: "percent". */
-    "calculation_type": ("percent") & ("percent");
-    /**
-     * Requested tip percentage from 1 through 100, calculated from the post-discount merchandise
-     * subtotal. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent": number;
-})
-    & (({
-    "amount_money"?: never;
-})));
-/** The request body for: Create package item. */
-export type CreatePackageItemRequest = {
-    /**
-     * Bundle component to pack, from the order line's bundle_components. Required for every bundle
-     * line, including a line with only one component in the fulfillment. Send null for a
-     * non-bundle line. minLength: 1. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string | null;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order line whose quantity is allocated. minLength: 1. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /**
-     * Whole-number quantity in component units for a bundle component, or line units otherwise;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "quantity": number;
-};
-/** The request body for: Create package item. */
-export type CreatePackageItemRequestInput = {
-    /**
-     * Bundle component to pack, from the order line's bundle_components. Required for every bundle
-     * line, including a line with only one component in the fulfillment. Send null for a
-     * non-bundle line. minLength: 1. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string | null;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Order line whose quantity is allocated. minLength: 1. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /**
-     * Whole-number quantity in component units for a bundle component, or line units otherwise;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "quantity": number;
-};
-/**
- * Creates one package belonging to shipment_id. Inline packages omit shipment_id because their
- * enclosing create supplies the shipment.
- */
-export type CreatePackageRequest = ({
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false. */
-    "allow_refunded_units"?: boolean;
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Optional version of the owning fulfillment. If the version changed, Flint refuses the
-     * request before creating any records. Format: uint64. minimum: 1.
-     */
-    "expected_fulfillment_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequest}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequest>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: boolean;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
-     * shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /** Shipment that owns this package. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created", "shipped".
-     */
-    "status": "created" | "shipped" | (string & {});
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-})
-    & ((Exclude<CreatePackageRequestCreated & object, readonly unknown[]>)
-    | (Exclude<CreatePackageRequestShipped & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Creates one package belonging to shipment_id. Inline packages omit shipment_id because their
- * enclosing create supplies the shipment.
- */
-export type CreatePackageRequestCreated = ({
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false. */
-    "allow_refunded_units"?: boolean;
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Optional version of the owning fulfillment. If the version changed, Flint refuses the
-     * request before creating any records. Format: uint64. minimum: 1.
-     */
-    "expected_fulfillment_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequest}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequest>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
-     * shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /** Shipment that owns this package. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created".
-     */
-    "status": "created" | (string & {});
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-});
-/**
- * Creates one package belonging to shipment_id. Inline packages omit shipment_id because their
- * enclosing create supplies the shipment.
- */
-export type CreatePackageRequestCreatedInput = ({
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false. */
-    "allow_refunded_units"?: boolean;
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Optional version of the owning fulfillment. If the version changed, Flint refuses the
-     * request before creating any records. Format: uint64. minimum: 1.
-     */
-    "expected_fulfillment_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequestInput}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequestInput>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
-     * return shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /** Shipment that owns this package. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created".
-     */
-    "status": "created";
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & (({
-    "shipped_at"?: never;
-}))
-    & (({
-    "buyer_notification_behavior"?: never;
-}));
-/**
- * Creates one package belonging to shipment_id. Inline packages omit shipment_id because their
- * enclosing create supplies the shipment.
- */
-export type CreatePackageRequestInput = ({
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false. */
-    "allow_refunded_units"?: boolean;
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Optional version of the owning fulfillment. If the version changed, Flint refuses the
-     * request before creating any records. Format: uint64. minimum: 1.
-     */
-    "expected_fulfillment_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequestInput}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequestInput>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: (true) & (true);
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
-     * return shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /** Shipment that owns this package. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created", "shipped".
-     */
-    "status": "created" | "shipped";
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & ((Exclude<CreatePackageRequestCreatedInput & object, readonly unknown[]>)
-    | (Exclude<CreatePackageRequestShippedInput & object, readonly unknown[]>));
-/**
- * Creates one package belonging to shipment_id. Inline packages omit shipment_id because their
- * enclosing create supplies the shipment.
- */
-export type CreatePackageRequestShipped = ({
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false. */
-    "allow_refunded_units"?: boolean;
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Optional version of the owning fulfillment. If the version changed, Flint refuses the
-     * request before creating any records. Format: uint64. minimum: 1.
-     */
-    "expected_fulfillment_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequest}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequest>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: boolean;
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnResolutionLineItemRequest}. A Return line and the quantity to place in a return
-     * shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnResolutionLineItemRequest>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /** Shipment that owns this package. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "shipped".
-     */
-    "status": "shipped" | (string & {});
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-});
-/**
- * Creates one package belonging to shipment_id. Inline packages omit shipment_id because their
- * enclosing create supplies the shipment.
- */
-export type CreatePackageRequestShippedInput = ({
-    /** Set to true to hand over units the buyer no longer paid for. Defaults to false. */
-    "allow_refunded_units"?: boolean;
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Optional version of the owning fulfillment. If the version changed, Flint refuses the
-     * request before creating any records. Format: uint64. minimum: 1.
-     */
-    "expected_fulfillment_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreatePackageItemRequestInput}. The request body for: Create package item.
-     */
-    "items"?: Array<CreatePackageItemRequestInput>;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Put every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true.
-     */
-    "pack_fulfillment_items"?: (true) & (true);
-    /**
-     * Required for a package on a return shipment: allocates quantities from the shipment's
-     * return_line_items to this parcel. Rejected on outbound shipments. [] (Value): {@link
-     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
-     * return shipment or package. The enclosing Return or shipment determines its parent.
-     */
-    "return_line_items"?: Array<ReturnShipmentLineItemAllocationRequestInput>;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /** Shipment that owns this package. minLength: 1. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "shipped".
-     */
-    "status": "shipped";
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & (({
-    "return_line_items"?: never;
-}));
-/** The `jwks_url` variant of `CreatePartnerAppCredentialRequest`. */
-export type CreatePartnerAppCredentialJWKSURLRequest = {
-    /**
-     * The JSON Web Key Set URL to register. Required when type is jwks_url and not accepted
-     * otherwise. A public HTTPS JSON Web Key Set URL. Flint validates and fetches it before
-     * registering the credential.
-     */
-    "jwks_url": CheckoutGiftCardChallenge;
-    /**
-     * Modes this credential can mint partner app tokens for, with grant_type=client_credentials or
-     * an authorization code exchange. Defaults to ["live", "test"]. Send ["test"] for a staging or
-     * CI deployment so its key can't mint live tokens. A mint for another mode returns 400
-     * unauthorized_client. Can't be changed after creation. minItems: 1. maxItems: 2. uniqueItems:
-     * true. [] enum: "live", "test". [] (Value): string. Value enum: "live", "test".
-     */
-    "modes"?: Array<"live" | "test" | (string & {})>;
-    /**
-     * Optional name to identify this credential. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /** Credential type. Value enum: "jwks_url". */
-    "type": "jwks_url" | (string & {});
-};
-/** The `jwks_url` variant of `CreatePartnerAppCredentialRequest`. */
-export type CreatePartnerAppCredentialJWKSURLRequestInput = {
-    /**
-     * The JSON Web Key Set URL to register. Required when type is jwks_url and not accepted
-     * otherwise. A public HTTPS JSON Web Key Set URL. Flint validates and fetches it before
-     * registering the credential.
-     */
-    "jwks_url": PartnerAppCredentialJWKSURLRequestInput;
-    /**
-     * Modes this credential can mint partner app tokens for, with grant_type=client_credentials or
-     * an authorization code exchange. Defaults to ["live", "test"]. Send ["test"] for a staging or
-     * CI deployment so its key can't mint live tokens. A mint for another mode returns 400
-     * unauthorized_client. Can't be changed after creation. minItems: 1. maxItems: 2. uniqueItems:
-     * true. [] enum: "live", "test". [] (Value): string. Value enum: "live", "test".
-     */
-    "modes"?: Array<"live" | "test">;
-    /**
-     * Optional name to identify this credential. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /** Credential type. Value enum: "jwks_url". */
-    "type": "jwks_url";
-};
-/** The `public_key` variant of `CreatePartnerAppCredentialRequest`. */
-export type CreatePartnerAppCredentialPublicKeyRequest = {
-    /**
-     * Modes this credential can mint partner app tokens for, with grant_type=client_credentials or
-     * an authorization code exchange. Defaults to ["live", "test"]. Send ["test"] for a staging or
-     * CI deployment so its key can't mint live tokens. A mint for another mode returns 400
-     * unauthorized_client. Can't be changed after creation. minItems: 1. maxItems: 2. uniqueItems:
-     * true. [] enum: "live", "test". [] (Value): string. Value enum: "live", "test".
-     */
-    "modes"?: Array<"live" | "test" | (string & {})>;
-    /**
-     * Optional name to identify this credential. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /**
-     * The public JSON Web Key to register. Required when type is public_key and not accepted
-     * otherwise. The public JSON Web Key to register for client authentication.
-     */
-    "public_key": PartnerAppCredentialPublicKeyRequest;
-    /** Credential type. Value enum: "public_key". */
-    "type": "public_key" | (string & {});
-};
-/** The `public_key` variant of `CreatePartnerAppCredentialRequest`. */
-export type CreatePartnerAppCredentialPublicKeyRequestInput = {
-    /**
-     * Modes this credential can mint partner app tokens for, with grant_type=client_credentials or
-     * an authorization code exchange. Defaults to ["live", "test"]. Send ["test"] for a staging or
-     * CI deployment so its key can't mint live tokens. A mint for another mode returns 400
-     * unauthorized_client. Can't be changed after creation. minItems: 1. maxItems: 2. uniqueItems:
-     * true. [] enum: "live", "test". [] (Value): string. Value enum: "live", "test".
-     */
-    "modes"?: Array<"live" | "test">;
-    /**
-     * Optional name to identify this credential. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /**
-     * The public JSON Web Key to register. Required when type is public_key and not accepted
-     * otherwise. The public JSON Web Key to register for client authentication.
-     */
-    "public_key": PartnerAppCredentialPublicKeyRequestInput;
-    /** Credential type. Value enum: "public_key". */
-    "type": "public_key";
-};
-/**
- * An immutable public key, JWKS URL, or workload identity credential for partner app client
- * authentication.
- */
-export type CreatePartnerAppCredentialRequest = ((CreatePartnerAppCredentialPublicKeyRequest)
-    | (CreatePartnerAppCredentialJWKSURLRequest)
-    | (CreatePartnerAppCredentialWorkloadIdentityRequest)
-    | (Record<string, unknown>));
-/**
- * An immutable public key, JWKS URL, or workload identity credential for partner app client
- * authentication.
- */
-export type CreatePartnerAppCredentialRequestInput = ((CreatePartnerAppCredentialPublicKeyRequestInput)
-    | (CreatePartnerAppCredentialJWKSURLRequestInput)
-    | (CreatePartnerAppCredentialWorkloadIdentityRequestInput));
-/** The `workload_identity` variant of `CreatePartnerAppCredentialRequest`. */
-export type CreatePartnerAppCredentialWorkloadIdentityRequest = {
-    /**
-     * Modes this credential can mint partner app tokens for, with grant_type=client_credentials or
-     * an authorization code exchange. Defaults to ["live", "test"]. Send ["test"] for a staging or
-     * CI deployment so its key can't mint live tokens. A mint for another mode returns 400
-     * unauthorized_client. Can't be changed after creation. minItems: 1. maxItems: 2. uniqueItems:
-     * true. [] enum: "live", "test". [] (Value): string. Value enum: "live", "test".
-     */
-    "modes"?: Array<"live" | "test" | (string & {})>;
-    /**
-     * Optional name to identify this credential. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /** Credential type. Value enum: "workload_identity". */
-    "type": "workload_identity" | (string & {});
-    /**
-     * The external OIDC identity to register. Required when type is workload_identity and not
-     * accepted otherwise. An external OIDC identity whose subject and claim conditions must match
-     * exactly the registered policy.
-     */
-    "workload_identity": PartnerAppCredentialWorkloadIdentityRequest;
-};

@@ -1,7 +1,7 @@
 import type { Result, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { ReportDownloadsGetParams, ReportDownloadsGetResponse, RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { ReportDownloadsGetParams, ReportDownloadsGetResponse, RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -16,11 +16,11 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { ReportDownloadsGetParams, RequestOptions, ReportDownloadsGetResponse } from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ReportDownloadsGetParams, RequestOptions, ReportDownloadsGetResponse } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
+export type { Credentials } from '../declarations/types-16.js';
 export interface ReportDownloadsResource {
     /**
  * Authorizes the stable Flint download URL and redirects to a short-lived private file URL.

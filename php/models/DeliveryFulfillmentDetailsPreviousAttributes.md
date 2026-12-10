@@ -8,39 +8,29 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `carrier` | Optional | string or null | Carrier responsible for the local delivery. `carrier`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributescarrier). |
+| `carrier` | Optional | string or null | Carrier responsible for the local delivery. `carrier`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1carrier). |
 | `courier_pickup_at` | Optional | string or null | Time at which the courier collected the order. `courier_pickup_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributescourier_pickup_at). |
-| `courier_pickup_window_duration_seconds` | Optional | integer or null | Width of the promised courier pickup window, from 0 to 86400 seconds. `courier_pickup_window_duration_seconds`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributescourier_pickup_window_duration_seconds). |
-| `courier_provider_name` | Optional | string or null | Delivery network or merchant fleet provider handling the job. `courier_provider_name`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributescourier_provider_name). |
-| `courier_support_phone` | Optional | string or null | Buyer-safe support number for the courier or merchant fleet. `courier_support_phone`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributescourier_support_phone). |
+| `courier_pickup_window_duration_seconds` | Optional | integer or null | Width of the promised courier pickup window, from 0 to 86400 seconds. `courier_pickup_window_duration_seconds`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1courier_pickup_window_duration_seconds). |
+| `courier_provider_name` | Optional | string or null | Delivery network or merchant fleet provider handling the job. `courier_provider_name`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1courier_provider_name). |
+| `courier_support_phone` | Optional | string or null | Buyer-safe support number for the courier or merchant fleet. `courier_support_phone`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1courier_support_phone). |
 | `delivered_at` | Optional | string or null | When the items were delivered, in RFC3339 format. `delivered_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesdelivered_at). |
 | `delivery_due_at` | Optional | string or null | Time by which the order should be delivered. Passing it does not change status or emit an event automatically; the merchant decides how to follow up. `delivery_due_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesdelivery_due_at). |
 | `dispatched_at` | Optional | string or null | When the delivery was dispatched, in RFC3339 format. `dispatched_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesdispatched_at). |
-| `dropoff_notes` | Optional | string or null | Driver-facing notes for the final handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `dropoff_notes`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesdropoff_notes). |
+| `dropoff_notes` | Optional | string or null | Driver-facing notes for the final handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `dropoff_notes`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1dropoff_notes). |
 | `external_delivery_id` | Optional | string or null | Stable delivery job ID owned by the courier or merchant dispatch system. `external_delivery_id`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesexternal_delivery_id). |
-| `instructions` | Optional | string or null | Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `instructions`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesinstructions). |
-| `no_contact` | Optional | boolean or null | Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `no_contact`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesno_contact). |
-| `prep_time_duration_seconds` | Optional | integer or null | Expected preparation time before courier pickup, from 0 to 86400 seconds. `prep_time_duration_seconds`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesprep_time_duration_seconds). |
+| `instructions` | Optional | string or null | Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `instructions`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1instructions). |
+| `no_contact` | Optional | boolean or null | Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `no_contact`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1no_contact). |
+| `prep_time_duration_seconds` | Optional | integer or null | Expected preparation time before courier pickup, from 0 to 86400 seconds. `prep_time_duration_seconds`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1prep_time_duration_seconds). |
 | `ready_at` | Optional | string or null | Time at which the order became ready for courier pickup. `ready_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesready_at). |
 | `service_area_id` | Optional | string or null | Delivery service area assigned to this fulfillment. `service_area_id`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributesservice_area_id). |
-| `timezone` | Optional | string or null | Timezone used to display the local delivery window. Uses an IANA time zone name. `timezone`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributestimezone). |
-| `tracking_url` | Optional | string or null | Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `tracking_url`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributestracking_url). |
+| `timezone` | Optional | string or null | Timezone used to display the local delivery window. Uses an IANA time zone name. `timezone`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1timezone). |
+| `tracking_url` | Optional | string or null | Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `tracking_url`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1tracking_url). |
 | `window_end_at` | Optional | string or null | End of the promised delivery window, in RFC3339 format. `window_end_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributeswindow_end_at). |
 | `window_start_at` | Optional | string or null | Start of the promised delivery window, in RFC3339 format. `window_start_at`: [declared alternatives](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributeswindow_start_at). |
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.carrier
 
-### DeliveryFulfillmentDetailsPreviousAttributes.carrier variant 1
-
-anyOf variant 1: Carrier responsible for the local delivery..
-
-- Value shape: string. Carrier responsible for the local delivery. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.carrier variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Carrier responsible for the local delivery. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.carrier](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1carrier).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.courier_pickup_at
 
@@ -58,45 +48,15 @@ anyOf variant 2.
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.courier_pickup_window_duration_seconds
 
-### DeliveryFulfillmentDetailsPreviousAttributes.courier_pickup_window_duration_seconds variant 1
-
-anyOf variant 1: Width of the promised courier pickup window, from 0 to 86400 seconds..
-
-- Value shape: integer. Width of the promised courier pickup window, from 0 to 86400 seconds. Width of the promised courier pickup window, from 0 to 86400 seconds. Format: `int64`. minimum: `0`. maximum: `86400`. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.courier_pickup_window_duration_seconds variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Width of the promised courier pickup window, from 0 to 86400 seconds. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.courier_pickup_window_duration_seconds](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1courier_pickup_window_duration_seconds).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.courier_provider_name
 
-### DeliveryFulfillmentDetailsPreviousAttributes.courier_provider_name variant 1
-
-anyOf variant 1: Delivery network or merchant fleet provider handling the job..
-
-- Value shape: string. Delivery network or merchant fleet provider handling the job. Delivery network or merchant fleet provider handling the job. maxLength: `255`. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.courier_provider_name variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Delivery network or merchant fleet provider handling the job. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.courier_provider_name](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1courier_provider_name).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.courier_support_phone
 
-### DeliveryFulfillmentDetailsPreviousAttributes.courier_support_phone variant 1
-
-anyOf variant 1: Buyer-safe support number for the courier or merchant fleet..
-
-- Value shape: string. Buyer-safe support number for the courier or merchant fleet. Buyer-safe support number for the courier or merchant fleet. maxLength: `30`. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.courier_support_phone variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Buyer-safe support number for the courier or merchant fleet. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.courier_support_phone](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1courier_support_phone).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.delivered_at
 
@@ -142,17 +102,7 @@ anyOf variant 2.
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.dropoff_notes
 
-### DeliveryFulfillmentDetailsPreviousAttributes.dropoff_notes variant 1
-
-anyOf variant 1: Driver-facing notes for the final handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified..
-
-- Value shape: string. Driver-facing notes for the final handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. Driver-facing notes for the final handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. maxLength: `2048`. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.dropoff_notes variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Driver-facing notes for the final handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.dropoff_notes](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1dropoff_notes).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.external_delivery_id
 
@@ -170,45 +120,15 @@ anyOf variant 2.
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.instructions
 
-### DeliveryFulfillmentDetailsPreviousAttributes.instructions variant 1
-
-anyOf variant 1: Omitted for a checkout session credential that doesn't act for the customer the buyer verified..
-
-- Value shape: string. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.instructions variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.instructions](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1instructions).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.no_contact
 
-### DeliveryFulfillmentDetailsPreviousAttributes.no_contact variant 1
-
-anyOf variant 1: Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified..
-
-- Value shape: boolean. Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.no_contact variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Whether the buyer requested a no-contact handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.no_contact](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1no_contact).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.prep_time_duration_seconds
 
-### DeliveryFulfillmentDetailsPreviousAttributes.prep_time_duration_seconds variant 1
-
-anyOf variant 1: Expected preparation time before courier pickup, from 0 to 86400 seconds..
-
-- Value shape: integer. Expected preparation time before courier pickup, from 0 to 86400 seconds. Expected preparation time before courier pickup, from 0 to 86400 seconds. Format: `int64`. minimum: `0`. maximum: `86400`. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.prep_time_duration_seconds variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Expected preparation time before courier pickup, from 0 to 86400 seconds. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.prep_time_duration_seconds](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1prep_time_duration_seconds).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.ready_at
 
@@ -240,31 +160,11 @@ anyOf variant 2.
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.timezone
 
-### DeliveryFulfillmentDetailsPreviousAttributes.timezone variant 1
-
-anyOf variant 1: Timezone used to display the local delivery window. Uses an IANA time zone name..
-
-- Value shape: string. Timezone used to display the local delivery window. Uses an IANA time zone name. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.timezone variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Timezone used to display the local delivery window. Uses an IANA time zone name. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.timezone](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1timezone).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.tracking_url
 
-### DeliveryFulfillmentDetailsPreviousAttributes.tracking_url variant 1
-
-anyOf variant 1: Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout session credential that doesn't act for the customer the buyer verified..
-
-- Value shape: string. Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
-
-### DeliveryFulfillmentDetailsPreviousAttributes.tracking_url variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.local_delivery_details variant 1.tracking_url](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1local_delivery_details-variant-1tracking_url).
 
 ### DeliveryFulfillmentDetailsPreviousAttributes.window_end_at
 

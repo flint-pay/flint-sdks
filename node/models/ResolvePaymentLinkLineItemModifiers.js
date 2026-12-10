@@ -1,11 +1,11 @@
-import { d10642 as c0, d10645 as c1, d10652 as c3, d10653 as c4 } from '../descriptors/data/504.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10591 as c2 } from '../descriptors/data/499.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9013 as c5, d9014 as c6, d9015 as c7 } from '../descriptors/data/408.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10591 as d10591 } from '../descriptors/data/499.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d11090 as c0, d11093 as c1, d11100 as c3, d11101 as c4 } from '../descriptors/data/527.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11039 as c2 } from '../descriptors/data/522.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9336 as c5, d9337 as c6, d9338 as c7 } from '../descriptors/data/423.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11039 as d11039 } from '../descriptors/data/522.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10591;
+const read = d11039;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["PublicCatalogModifierRequest"]:c0(),["PublicCatalogTextModifierRequest"]:c1(),["ResolvePaymentLinkLineItemModifiers"]:c2(),["SharedCodec2613"]:c3(),["SharedCodec2614"]:c4(),["SharedCodec503"]:c5(),["SharedCodec505"]:c6(),["SharedCodec506"]:c7()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["PublicCatalogModifierRequest"]:c0(),["PublicCatalogTextModifierRequest"]:c1(),["ResolvePaymentLinkLineItemModifiers"]:c2(),["SharedCodec2725"]:c3(),["SharedCodec2726"]:c4(),["SharedCodec526"]:c5(),["SharedCodec528"]:c6(),["SharedCodec529"]:c7()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeResolvePaymentLinkLineItemModifiers(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

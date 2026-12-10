@@ -22,7 +22,20 @@ Response model.
 | `price_mode` | Required | string | Whether the price this row taxes already includes the tax. Values: `"additive"`, `"inclusive"`. |
 | `tax_breakdown_id` | Required | string | ID of this tax row. A refund names it in `tax_breakdown_refunds` to reverse this row's tax. |
 | `tax_money` | Required | [InvoiceSnapshotTaxBreakdownsItemFlatAmountTaxMoney](../models/InvoiceSnapshotTaxBreakdownsItemFlatAmountTaxMoney.md#invoicesnapshottaxbreakdownsitemflatamounttaxmoney) | The tax this row adds up to. Zero when the amount isn't taxable or the customer is tax-exempt. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `tax_type` | Required | string | The kind of tax this row collects. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`. |
-| `taxability_reason` | Required | string | Why the row's tax is what it is. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`. |
+| `tax_type` | Required | string | The kind of tax this row collects. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`, `"none"`. |
+| `taxability_reason` | Required | string | Why the row's tax is what it is. Values: [10 declared values](#invoicesnapshottaxbreakdownsitemflatamount-taxability_reason-values). |
 | `taxable_money` | Required | [InvoiceSnapshotTaxBreakdownsItemFlatAmountTaxableMoney](../models/InvoiceSnapshotTaxBreakdownsItemFlatAmountTaxableMoney.md#invoicesnapshottaxbreakdownsitemflatamounttaxablemoney) | The amount this row's tax is based on. On an additive percentage row it is the price, on an inclusive row it is the price minus the tax in it, and on a flat row it is the order's taxable amount. Zero when the amount isn't taxable. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+
+#### InvoiceSnapshotTaxBreakdownsItemFlatAmount taxability_reason values
+
+- `"standard_rated"`
+- `"not_taxable"`
+- `"customer_exempt"`
+- `"tax_disabled"`
+- `"location_required"`
+- `"calculation_incomplete"`
+- `"reverse_charge"`
+- `"not_collecting"`
+- `"not_supported"`
+- `"not_subject_to_tax"`
 

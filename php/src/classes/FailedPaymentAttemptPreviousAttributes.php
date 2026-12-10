@@ -51,7 +51,7 @@ final class FailedPaymentAttemptPreviousAttributes extends Model {
      */
     public function getCreatedAt(): string|null { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
-    /** Stable decline code recorded for this attempt. anyOf[1] (Value): string. Stable decline code recorded for this attempt. anyOf[2] (Value): null.
+    /** Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. anyOf[1] (Value): string. Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getDeclineCode(): string|null { return $this->get('decline_code'); }

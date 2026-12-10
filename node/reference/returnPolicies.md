@@ -4,7 +4,7 @@
 
 ### returnPolicies.create
 
-Create a Return policy with its first revision. The policy ID is stable across revisions, and each published revision is immutable.
+Create a Return policy with its first revision. The policy ID is stable across revisions, and each published revision is immutable. Creating a policy requires commerce.refunds.write if the merchant has or would gain an active policy with an automatic refund or store-credit outcome, or the first revision itself can automatically approve and pay out a return.
 
 `POST /v1/return-policies`
 
@@ -75,7 +75,7 @@ const result = await client.returnPolicies.create({name: "example", revision: {e
 
 ### returnPolicies.createRevision
 
-Publish a new immutable Return policy revision while preserving the stable policy identity. Send the policy's current version as expected_version to reject a concurrent policy edit or publish.
+Publish a new immutable Return policy revision while preserving the stable policy identity. Send the policy's current version as expected_version to reject a concurrent policy edit or publish. Publishing a revision requires commerce.refunds.write if the merchant has or would gain an active policy with an automatic refund or store-credit outcome, or the revision itself can automatically approve and pay out a return.
 
 `POST /v1/return-policies/{return_policy_id}/revisions`
 
@@ -144,7 +144,7 @@ const result = await client.returnPolicies.createRevision("rpol_01KEZF7C00H8C042
 
 ### returnPolicies.delete
 
-Archive a Return policy so it is no longer evaluated or offered. Archiving is permanent.
+Archive a Return policy so it is no longer evaluated or offered. Archiving is permanent. Archiving a policy requires commerce.refunds.write if the merchant has an active policy with an automatic refund or store-credit outcome.
 
 `DELETE /v1/return-policies/{return_policy_id}`
 
@@ -436,7 +436,7 @@ const result = await client.returnPolicies.listRevisions("rpol_01KEZF7C00H8C042B
 
 ### returnPolicies.update
 
-Update policy identity fields or set status to active or inactive. Rules live on revisions, so changing a window, fee, or scope means publishing a new revision.
+Update policy identity fields or set status to active or inactive. Rules live on revisions, so changing a window, fee, or scope means publishing a new revision. Changing policy status requires commerce.refunds.write if the merchant has or would gain an active policy with an automatic refund or store-credit outcome.
 
 `PATCH /v1/return-policies/{return_policy_id}`
 

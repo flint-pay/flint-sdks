@@ -14,6 +14,7 @@ Response model.
 | `outcome` | Optional | string or null | What the risk evaluation decided about the payment intent's latest payment attempt. `null` when the evaluation has no outcome to report, such as when the attempt was canceled. Values: `"authorized"`, `"manual_review"`, `"blocked"`, `"issuer_declined"`, `"invalid"`, `null`. `outcome`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesoutcome). |
 | `outcome_reason` | Optional | string or null | Why the evaluation reached its outcome. `null` when the evaluation has no reason to report, such as an authorized payment that raised no flags. Values: `"highest_risk"`, `"elevated_risk"`, `"low_authorization_probability"`, `"risk_rule"`, `"risk_policy"`, `null`. `outcome_reason`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesoutcome_reason). |
 | `payment_review_id` | Optional | string or null | The payment review opened for the attempt. Present only when the outcome is manual_review. `payment_review_id`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributespayment_review_id). |
+| `processor_dashboard_url` | Optional | string or null | Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. `processor_dashboard_url`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesprocessor_dashboard_url). |
 | `score` | Optional | integer or null | Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. `score`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesscore). |
 | `statement` | Optional | string or null | A plain-language summary of the evaluation. `statement`: [declared alternatives](../models/PaymentRiskPreviousAttributes.md#paymentriskpreviousattributesstatement). |
 
@@ -90,6 +91,20 @@ anyOf variant 1: The payment review opened for the attempt. Present only when th
 anyOf variant 2.
 
 - Value shape: null. The payment review opened for the attempt. Present only when the outcome is manual_review. 
+
+### PaymentRiskPreviousAttributes.processor_dashboard_url
+
+### PaymentRiskPreviousAttributes.processor_dashboard_url variant 1
+
+anyOf variant 1: Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it..
+
+- Value shape: string. Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. 
+
+### PaymentRiskPreviousAttributes.processor_dashboard_url variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. 
 
 ### PaymentRiskPreviousAttributes.score
 

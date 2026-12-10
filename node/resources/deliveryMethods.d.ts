@@ -1,17 +1,16 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliveryMethod } from '../declarations/types-20.js';
+import type { DeliveryMethod, DeliveryMethodListResponse } from '../declarations/types-21.js';
 import type {
-    DeliveryMethodListResponse,
     DeliveryMethodResponse,
     DeliveryMethodsCreateParams,
     DeliveryMethodsDeleteParams,
     DeliveryMethodsGetParams,
     DeliveryMethodsListParams,
     DeliveryMethodsUpdateParams
-} from '../declarations/types-21.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-22.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -32,11 +31,32 @@ export type {
     DeliveryMethodsDeleteParams,
     DeliveryMethodsGetParams,
     DeliveryMethodsListParams,
-    DeliveryMethodListResponse,
     DeliveryMethodsUpdateParams,
     DeliveryPostalCodeConditionRequestInput,
     DeliveryPostalCodeValueRequestInput,
     DeliveryMethodOriginSelectorRequestInput,
+    DeliveryPricingStrategyCreateRequestInput,
+    DeliveryPricingRateCreateRequestInput,
+    DeliveryPricingStrategyCreateInputCalculatedInput,
+    DeliveryPricingStrategyCreateInputCallbackInput,
+    DeliveryPricingStrategyCreateInputCallerSuppliedInput,
+    DeliveryPricingStrategyCreateInputFixedInput,
+    DeliveryPricingStrategyCreateInputRateTableInput,
+    DeliveryPricingStrategyCreateInputTieredInput,
+    DeliveryPricingRateRequestInput,
+    DeliveryPostalCodeCondition,
+    DeliveryPostalCodeValue,
+    DeliveryPricingStrategy,
+    DeliveryPricingRate,
+    DeliveryPricingStrategyCalculated,
+    DeliveryPricingStrategyCallback,
+    DeliveryPricingStrategyCallerSupplied
+} from '../declarations/types-22.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type {
+    DeliveryMethod,
+    DeliveryMethodListResponse,
+    DeliveryMethodConfigurationCreateRequestInput,
     DeliveryMethodOriginSelectorInputFixedLocationInput,
     DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput,
     DeliveryMethodOriginSelectorInputAllocatedOriginGroupDeliveryLocationSetInput,
@@ -44,71 +64,55 @@ export type {
     DeliveryMethodOriginSelectorInputPickupLocationCollectionInput,
     DeliveryMethodOriginSelectorInputPickupLocationCollectionDeliveryLocationSetInput,
     DeliveryMethodOriginSelectorInputPickupLocationCollectionLocationsInput,
-    DeliveryPricingRateCreateRequestInput,
-    DeliveryPostalCodeCondition,
-    DeliveryPostalCodeValue,
+    DeliveryMethodConfigurationRequestInput,
+    DeliveryMethodConfiguration,
     DeliveryMethodOriginSelector,
     DeliveryMethodOriginSelectorFixedLocation,
     DeliveryMethodOriginSelectorAllocatedOriginGroup,
     DeliveryMethodOriginSelectorPickupLocationCollection,
-    DeliveryPricingRate
-} from '../declarations/types-21.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    DeliveryMethod,
-    DeliveryMethodConfigurationCreateRequestInput,
-    DeliveryEligibilityExpressionRequestInput,
-    DeliveryEstimateRuleRequestInput,
-    DeliveryFixedPricingStrategyRequestInput,
-    DeliveryMethodConfigurationRequestInput,
-    DeliveryMethodConfiguration,
-    DeliveryEstimateRule,
-    DeliveryExternalPricingStrategy,
-    DeliveryFixedPricingStrategy,
     DeliveryMethodConfigurationPatchRequestInput,
     DeliveryLocationSetsDeleteParams
-} from '../declarations/types-20.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-21.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateDeliveryMethodRequestInput,
     CreateDeliveryMethodRequestShipmentInput,
     CreateDeliveryMethodRequestLocalDeliveryInput,
     CreateDeliveryMethodRequestPickupInput
-} from '../declarations/types-9.js';
+} from '../declarations/types-10.js';
 export type { BuyerInstructionsConfigRequestInput, BuyerInstructionsConfig } from '../declarations/types-2.js';
 export type {
+    DeliveryEligibilityExpressionRequestInput,
     DeliveryCountryConditionRequestInput,
     DeliveryCustomerBooleanConditionInput,
     DeliveryCustomerSegmentConditionInput,
     DeliveryDistanceRequestInput,
-    DeliveryAvailabilityRequestInput,
-    DeliveryBlackoutIntervalRequestInput,
-    DeliveryBusinessDayRangeRequestInput,
+    DeliveryEstimateRuleRequestInput,
     DeliveryCalculatedPricingStrategyRequestInput,
     DeliveryDistanceUnitPriceRequestInput,
     DeliveryCallbackPricingStrategyRequestInput,
     DeliveryCallerSuppliedPricingStrategyRequestInput,
+    DeliveryFixedPricingStrategyRequestInput,
     DeliveryEligibilityExpression,
     DeliveryCustomerBooleanCondition,
     DeliveryDistance,
-    DeliveryAvailability,
-    DeliveryBlackoutInterval,
-    DeliveryBusinessDayRange,
+    DeliveryEstimateRule,
     DeliveryCalculatedPricingStrategy,
-    DeliveryDistanceUnitPrice
-} from '../declarations/types-19.js';
+    DeliveryDistanceUnitPrice,
+    DeliveryExternalPricingStrategy,
+    DeliveryFixedPricingStrategy
+} from '../declarations/types-20.js';
 export type {
     DeliveryRadiusConditionRequestInput,
     DeliveryRadiusOriginInput,
     DeliveryRadiusCondition,
     DeliveryRadiusOrigin
-} from '../declarations/types-23.js';
+} from '../declarations/types-24.js';
 export type {
     DeliveryStateConditionRequestInput,
     DeliveryWindowTimeConditionInput,
     DeliveryZoneConditionRequestInput,
-    DeliveryScheduleWindowRuleRequestInput,
     DeliveryWeeklyIntervalRequestInput,
     DeliveryTransitTimeRuleRequestInput,
     DeliveryWeightUnitPriceRequestInput,
@@ -118,65 +122,69 @@ export type {
     DeliveryStateCondition,
     DeliveryWindowTimeCondition,
     DeliveryZoneCondition,
-    DeliveryScheduleWindowRule,
     DeliveryWeeklyInterval,
     DeliveryTransitTimeRule,
     DeliveryWeightUnitPrice,
     DeliveryTieredPricingStrategy,
     DeliveryTieredPricingStrategyWeight,
     DeliveryTieredPricingStrategyQuantityOrMoney
+} from '../declarations/types-26.js';
+export type {
+    DeliveryScheduleWindowRuleRequestInput,
+    DeliveryRateTablePricingStrategyCreateRequestInput,
+    DeliveryRecipientRequirementRequestInput,
+    DeliveryRateTablePricingStrategyRequestInput,
+    DeliveryScheduleWindowRule,
+    DeliveryRateTablePricingStrategy,
+    DeliveryRecipientRequirement
 } from '../declarations/types-25.js';
 export type {
-    DeliveryPricingStrategyCreateRequestInput,
+    DeliveryAvailabilityRequestInput,
+    DeliveryBlackoutIntervalRequestInput,
+    DeliveryBusinessDayRangeRequestInput,
+    DeliveryAvailability,
+    DeliveryBlackoutInterval,
+    DeliveryBusinessDayRange
+} from '../declarations/types-19.js';
+export type {
+    MoneyValueInput,
+    MetadataRequestInput,
+    MoneyValue,
+    MetadataMap,
+    MetadataPatchRequestInput,
+    MetadataPatchRequest
+} from '../declarations/types-48.js';
+export type {
     DeliveryPricingTierBandRequestInput,
-    DeliveryPricingStrategyCreateInputCalculatedInput,
-    DeliveryPricingStrategyCreateInputCallbackInput,
-    DeliveryPricingStrategyCreateInputCallerSuppliedInput,
-    DeliveryPricingStrategyCreateInputFixedInput,
-    DeliveryPricingStrategyCreateInputRateTableInput,
-    DeliveryPricingStrategyCreateInputTieredInput,
     DeliveryPricingStrategyRequestInput,
-    DeliveryPricingRateRequestInput,
     DeliveryPricingStrategyInputCalculatedInput,
     DeliveryPricingStrategyInputCallbackInput,
     DeliveryPricingStrategyInputCallerSuppliedInput,
     DeliveryPricingStrategyInputFixedInput,
     DeliveryPricingStrategyInputRateTableInput,
     DeliveryPricingStrategyInputTieredInput,
-    DeliveryPricingStrategy,
     DeliveryPricingTierBand,
-    DeliveryPricingStrategyCalculated,
-    DeliveryPricingStrategyCallback,
-    DeliveryPricingStrategyCallerSupplied,
     DeliveryPricingStrategyFixed,
     DeliveryPricingStrategyRateTable,
     DeliveryPricingStrategyTiered
-} from '../declarations/types-22.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
-export type {
-    DeliveryRateTablePricingStrategyCreateRequestInput,
-    DeliveryRecipientRequirementRequestInput,
-    DeliveryRateTablePricingStrategyRequestInput,
-    DeliveryRateTablePricingStrategy,
-    DeliveryRecipientRequirement
-} from '../declarations/types-24.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+} from '../declarations/types-23.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
+export type { Credentials } from '../declarations/types-16.js';
 export type { AddRiskListItemsRequest } from '../declarations/types-0.js';
-export type { SubscriptionCounts } from '../declarations/types-72.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateDeliveryMethodRequestInput } from '../declarations/types-79.js';
+export type { SubscriptionCounts } from '../declarations/types-75.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { UpdateDeliveryMethodRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeAddRiskListItemsRequest } from '../declarations/types-83.js';
-export { makeBuyerInstructionsConfigRequest } from '../declarations/types-84.js';
+export { makeAddRiskListItemsRequest } from '../declarations/types-86.js';
+export { makeBuyerInstructionsConfigRequest } from '../declarations/types-87.js';
 export {
     makeCreateDeliveryMethodRequest,
     makeCreateDeliveryMethodRequestLocalDelivery,
     makeCreateDeliveryMethodRequestPickup,
     makeCreateDeliveryMethodRequestShipment
-} from '../declarations/types-85.js';
+} from '../declarations/types-89.js';
 export {
     makeDeliveryAvailabilityRequest,
     makeDeliveryBlackoutIntervalRequest,
@@ -212,7 +220,9 @@ export {
     makeDeliveryPricingStrategyCreateInputCallerSupplied,
     makeDeliveryPricingStrategyCreateInputFixed,
     makeDeliveryPricingStrategyCreateInputRateTable,
-    makeDeliveryPricingStrategyCreateInputTiered,
+    makeDeliveryPricingStrategyCreateInputTiered
+} from '../declarations/types-92.js';
+export {
     makeDeliveryPricingStrategyCreateRequest,
     makeDeliveryPricingStrategyInputCalculated,
     makeDeliveryPricingStrategyInputCallback,
@@ -223,9 +233,7 @@ export {
     makeDeliveryPricingStrategyRequest,
     makeDeliveryPricingTierBandRequest,
     makeDeliveryRadiusConditionRequest,
-    makeDeliveryRadiusOrigin
-} from '../declarations/types-89.js';
-export {
+    makeDeliveryRadiusOrigin,
     makeDeliveryRateTablePricingStrategyCreateRequest,
     makeDeliveryRateTablePricingStrategyRequest,
     makeDeliveryRecipientRequirementRequest,
@@ -239,9 +247,9 @@ export {
     makeDeliveryWeightUnitPriceRequest,
     makeDeliveryWindowTimeCondition,
     makeDeliveryZoneConditionRequest
-} from '../declarations/types-90.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateDeliveryMethodRequest } from '../declarations/types-97.js';
+} from '../declarations/types-93.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdateDeliveryMethodRequest } from '../declarations/types-101.js';
 export interface DeliveryMethodsResource {
     /**
  * Delivery methods combine eligibility, pricing, schedules, estimates, tax treatment, and
@@ -262,12 +270,12 @@ export interface DeliveryMethodsResource {
     /**
  * Retires the delivery method after checking current dependencies. The retired resource remains
  * available by ID for historical records. Deleting an already archived resource returns it without
- * changing its version or repeating effects. A method referenced by
- * checkout.default_delivery_method_ids at merchant scope or by delivery_method_ids on an active or
- * inactive payment link or shop cannot be archived; the request returns 409 RESOURCE_IN_USE with
- * the blocking references. Remove the method from checkout.default_delivery_method_ids with
- * `client.settings.update` or remove it from delivery_method_ids on the payment link or shop. Open
- * checkout sessions keep their pinned revision and do not block retirement.
+ * changing its version or repeating effects. A method listed in checkout.default_delivery_methods
+ * at merchant scope or by delivery_method_ids on an active or inactive payment link or shop cannot
+ * be archived; the request returns 409 RESOURCE_IN_USE with the blocking references. Remove the
+ * method from checkout.default_delivery_methods.delivery_method_ids with `client.settings.update`
+ * or remove it from delivery_method_ids on the payment link or shop. Open checkout sessions keep
+ * their pinned revision and do not block retirement.
  *
  * `DELETE /v1/delivery-methods/{delivery_method_id}`
  * @param delivery_method_id Flint delivery method ID. Must be a valid ID with prefix dmet_.
@@ -320,11 +328,11 @@ export interface DeliveryMethodsResource {
  * values are unchanged, and requires expected_version. Other fields, such as status, metadata, and
  * external_reference_id, advance version and keep the current revision, so they never replace a
  * revoked revision. Archived resources can't be changed; create a new resource instead. A method
- * referenced by checkout.default_delivery_method_ids at merchant scope or by delivery_method_ids
- * on an active or inactive payment link or shop cannot be set inactive; the request returns 409
+ * listed in checkout.default_delivery_methods at merchant scope or by delivery_method_ids on an
+ * active or inactive payment link or shop cannot be set inactive; the request returns 409
  * RESOURCE_IN_USE with the blocking references. Remove the method from
- * checkout.default_delivery_method_ids with `client.settings.update` or remove it from
- * delivery_method_ids on the payment link or shop.
+ * checkout.default_delivery_methods.delivery_method_ids with `client.settings.update` or remove it
+ * from delivery_method_ids on the payment link or shop.
  *
  * `PATCH /v1/delivery-methods/{delivery_method_id}`
  * @param delivery_method_id Flint delivery method ID. Must be a valid ID with prefix dmet_.

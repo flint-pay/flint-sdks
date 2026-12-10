@@ -71,7 +71,7 @@ Declared alternatives: [InvoicePaymentAttemptCanceledMerchantEventDataPreviousAt
 
 ### InvoicePaymentAttemptCanceledMerchantEvent.data fields 1.previous_attributes.idempotency_key
 
-Declared alternatives: [WebhookSnapshotOrderPaymentAttemptPreviousAttributes.idempotency_key](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributes.md#webhooksnapshotorderpaymentattemptpreviousattributesidempotency_key).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.idempotency_key](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key).
 
 ### InvoicePaymentAttemptCanceledMerchantEvent.data fields 1.previous_attributes.invoice_id
 

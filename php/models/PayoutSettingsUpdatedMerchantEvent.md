@@ -30,7 +30,7 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. `actor`: [field definitions](../models/ApiKeyCreatedEvent.md#apikeycreatedeventdata-fields-1actor). |
-| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. `object`: [field definitions](../models/PayoutSettingsUpdatedMerchantEvent.md#payoutsettingsupdatedmerchanteventdata-fields-1object). |
+| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `automatic_interval_change`. `object`: [field definitions](../models/PayoutSettingsUpdatedMerchantEvent.md#payoutsettingsupdatedmerchanteventdata-fields-1object). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. `previous_attributes`: [field definitions](../models/PayoutSettingsUpdatedMerchantEvent.md#payoutsettingsupdatedmerchanteventdata-fields-1previous_attributes). |
 
 ### PayoutSettingsUpdatedMerchantEvent.data fields 1.actor
@@ -39,9 +39,9 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### PayoutSettingsUpdatedMerchantEvent.data fields 1.object
 
-The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields.
+The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `automatic_interval_change`.
 
-Field definitions: [shared fields](PayoutSettings.md#payoutsettings).
+Field definitions: [shared fields](PayoutSettingsUpdatedMerchantEventData.md#payoutsettingsupdatedmerchanteventdataobject-fields-1).
 
 ### PayoutSettingsUpdatedMerchantEvent.data fields 1.object.next_actions[]
 
@@ -111,7 +111,7 @@ Declared alternatives: [PayoutSettingsUpdatedMerchantEventDataPreviousAttributes
 
 ### PayoutSettingsUpdatedMerchantEvent.data fields 1.previous_attributes.version
 
-Declared alternatives: [PaymentSplitCanceledEvent.data fields 1.previous_attributes.version](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 
 ### PayoutSettingsUpdatedMerchantEvent.data fields 1.previous_attributes.weekly_payout_days
 

@@ -1,1 +1,1 @@
-{"shared":"OrderHandover","dependencies":["OrderHandover"]}
+{"shared":"OrderHandover","dependencies":["OrderHandover","SharedCodec209","SharedCodec2166","SharedCodec2167"]}

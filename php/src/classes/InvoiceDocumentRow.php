@@ -37,7 +37,7 @@ final class InvoiceDocumentRow extends Model {
      */
     public function getKind(): string { return $this->get('kind'); }
     public function hasKind(): bool { return $this->has('kind'); }
-    /** Discount, charge, or tax jurisdiction name. A promotion's discount row carries the promotion's buyer-facing `display_name`.
+    /** Buyer-facing discount, charge, tax jurisdiction, or payment method name. A promotion's discount row carries the promotion's buyer-facing `display_name`.
      * @return ?string
      */
     public function getName(): ?string { return $this->get('name'); }
@@ -57,12 +57,12 @@ final class InvoiceDocumentRow extends Model {
      */
     public function getPromotionCode(): ?string { return $this->get('promotion_code'); }
     public function hasPromotionCode(): bool { return $this->has('promotion_code'); }
-    /** The kind of tax on a tax row. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst".
+    /** The kind of tax on a tax row. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
      * @return ?string
      */
     public function getTaxType(): ?string { return $this->get('tax_type'); }
     public function hasTaxType(): bool { return $this->has('tax_type'); }
-    /** Why a tax row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge".
+    /** Why a tax row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax".
      * @return ?string
      */
     public function getTaxabilityReason(): ?string { return $this->get('taxability_reason'); }

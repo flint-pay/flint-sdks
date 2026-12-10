@@ -1,0 +1,1 @@
+{"shared":"LoyaltyTransactionEarning","phpRepresentation":{"kind":"record","fields":{"name":{"kind":"nullable","value":{"kind":"value","type":"string"}},"points":{"kind":"value","type":"int"},"type":{"kind":"value","type":"string"}}},"dependencies":["LoyaltyTransactionEarning"]}

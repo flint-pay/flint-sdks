@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/invoices.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import r0 from '../descriptors/resources/invoices.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import settings from '../descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["cancelInvoicePaymentAttempt"]:r0,["collectInvoice"]:r0,["createInvoice"]:r0,["createInvoiceLateFee"]:r0,["createInvoiceManualPayment"]:r0,["getInvoice"]:r0,["getInvoiceManualPayment"]:r0,["getInvoicePaymentAttempt"]:r0,["getInvoicePDF"]:r0,["issueInvoice"]:r0,["listInvoiceActivities"]:r0,["listInvoiceDeliveryAttempts"]:r0,["listInvoiceLateFees"]:r0,["listInvoiceManualPayments"]:r0,["listInvoicePaymentAttempts"]:r0,["listInvoices"]:r0,["markInvoiceUncollectible"]:r0,["regenerateInvoicePublicLink"]:r0,["reverseInvoiceManualPayment"]:r0,["sendInvoiceReminder"]:r0,["updateInvoice"]:r0,["voidInvoice"]:r0,["waiveInvoiceLateFee"]:r0});
 export class Client {
@@ -505,7 +505,6 @@ export { makeCreateInvoiceQuickPayRequest } from '../models/CreateInvoiceQuickPa
 export { makeCreateInvoiceRequest } from '../models/CreateInvoiceRequest.js';
 export { makeCreateInvoiceRequestOrder } from '../models/CreateInvoiceRequestOrder.js';
 export { makeCreateInvoiceRequestQuickPay } from '../models/CreateInvoiceRequestQuickPay.js';
-export { makeCreateOrderDiscount } from '../models/CreateOrderDiscount.js';
 export { makeCreateOrderDiscountManual } from '../models/CreateOrderDiscountManual.js';
 export { makeCreateOrderDiscountPromotion } from '../models/CreateOrderDiscountPromotion.js';
 export { makeCreateOrderLineItemInputBundle } from '../models/CreateOrderLineItemInputBundle.js';
@@ -532,6 +531,7 @@ export { makeInvoiceCollectionInputBuyerInitiated } from '../models/InvoiceColle
 export { makeInvoiceCollectionInputExternal } from '../models/InvoiceCollectionInputExternal.js';
 export { makeInvoiceCollectionInputMerchantDefault } from '../models/InvoiceCollectionInputMerchantDefault.js';
 export { makeInvoiceCollectionRequest } from '../models/InvoiceCollectionRequest.js';
+export { makeInvoiceOrderDiscount } from '../models/InvoiceOrderDiscount.js';
 export { makeInvoicePaymentDueInputCustomerDefault } from '../models/InvoicePaymentDueInputCustomerDefault.js';
 export { makeInvoicePaymentDueInputDate } from '../models/InvoicePaymentDueInputDate.js';
 export { makeInvoicePaymentDueInputMerchantDefault } from '../models/InvoicePaymentDueInputMerchantDefault.js';

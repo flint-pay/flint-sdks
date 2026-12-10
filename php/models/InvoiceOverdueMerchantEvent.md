@@ -27,7 +27,7 @@ Response model.
 
 The resource snapshot recorded for this event and rendered at the delivery API version.
 
-Field definitions: [shared fields](InvoiceCreatedMerchantEvent.md#invoicecreatedmerchanteventdata-fields-1).
+Field definitions: [shared fields](InvoiceLateFeeDueMerchantEvent.md#invoicelatefeeduemerchanteventdata-fields-1).
 
 ### InvoiceOverdueMerchantEvent.data fields 1.actor
 

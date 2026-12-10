@@ -8,24 +8,64 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `alt` | Optional | string or null | Alternative text describing the image for accessibility. `alt`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt). |
-| `height` | Optional | integer or null | Image height in pixels, when known. `height`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight). |
-| `url` | Optional | string or null | URL of the image. `url`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl). |
-| `width` | Optional | integer or null | Image width in pixels, when known. `width`: [declared alternatives](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth). |
+| `alt` | Optional | string or null | Alternative text describing the image for accessibility. `alt`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesalt). |
+| `height` | Optional | integer or null | Image height in pixels, when known. `height`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesheight). |
+| `url` | Optional | string or null | URL of the image. `url`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributesurl). |
+| `width` | Optional | integer or null | Image width in pixels, when known. `width`: [declared alternatives](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth). |
 
 ### ImagePreviousAttributes.alt
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.alt](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt).
+### ImagePreviousAttributes.alt variant 1
+
+anyOf variant 1: Alternative text describing the image for accessibility..
+
+- Value shape: string. Alternative text describing the image for accessibility. 
+
+### ImagePreviousAttributes.alt variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Alternative text describing the image for accessibility. 
 
 ### ImagePreviousAttributes.height
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.height](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight).
+### ImagePreviousAttributes.height variant 1
+
+anyOf variant 1: Image height in pixels, when known..
+
+- Value shape: integer. Image height in pixels, when known. Image height in pixels, when known. Format: `int32`. 
+
+### ImagePreviousAttributes.height variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Image height in pixels, when known. 
 
 ### ImagePreviousAttributes.url
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.url](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl).
+### ImagePreviousAttributes.url variant 1
+
+anyOf variant 1: URL of the image..
+
+- Value shape: string. URL of the image. 
+
+### ImagePreviousAttributes.url variant 2
+
+anyOf variant 2.
+
+- Value shape: null. URL of the image. 
 
 ### ImagePreviousAttributes.width
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.width](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth).
+### ImagePreviousAttributes.width variant 1
+
+anyOf variant 1: Image width in pixels, when known..
+
+- Value shape: integer. Image width in pixels, when known. Image width in pixels, when known. Format: `int32`. 
+
+### ImagePreviousAttributes.width variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Image width in pixels, when known. 
 

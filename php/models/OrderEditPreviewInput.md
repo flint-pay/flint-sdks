@@ -14,7 +14,7 @@ Request input.
 | `based_on_order_version` | Required | integer | The order version this calculation read. Eligibility and the refundable amount can change afterward, so calculate again before relying on it. Format: `int64`. |
 | `calculated_at` | Required | string | When this preview was calculated. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `charge_refunds` | Required | Array of [OrderEditChargeRefundInput](../models/OrderEditChargeRefundInput.md#ordereditchargerefundinput) | The charges that would be released, with the value and refund for each. Empty when the request lists no charges. |
-| `order_id` | Required | string | The order whose unassigned units were evaluated. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
+| `order_id` | Required | string | The order evaluated by the preview. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
 | `refund_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Money that would go back to the buyer. The removed value and released charges pay for added lines first, removals in request order and then charges, and the rest is refunded. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `remove_line_items` | Required | Array of [OrderEditRemovalInput](../models/OrderEditRemovalInput.md#ordereditremovalinput) | The requested removals, in request order, each with its value and refund. |
 | `removed_total_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | The value of the removed units: the sum of remove_line_items[].total_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |

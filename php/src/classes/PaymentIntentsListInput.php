@@ -177,7 +177,7 @@ final class PaymentIntentsListInput extends Model {
      */
     public function getReturnResolutionId(): string { return $this->get('return_resolution_id'); }
     public function hasReturnResolutionId(): bool { return $this->has('return_resolution_id'); }
-    /** Search across payment_intent_id, external_reference_id, and receipt_email. Use email or customer_id to find a linked customer's payments. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01.
+    /** Search across payment_intent_id, external_reference_id, and receipt_email. With customer read access (`customers.read` for API credentials), the query also matches the linked customer’s name. Use email or customer_id to filter by the linked customer’s email or ID. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as pi_01.
      * @return string
      * @throws SdkError When query is omitted; use hasQuery() or valueOrDefault().
      */

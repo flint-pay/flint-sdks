@@ -8,47 +8,27 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `billing_anchor_day` | Optional | integer or null | Day of the month used for monthly and yearly billing in the subscription's billing timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. `billing_anchor_day`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesbilling_anchor_day). |
-| `cancel_at_period_end` | Optional | boolean or null | True when the subscription is scheduled to cancel instead of renewing. `cancel_at_period_end`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributescancel_at_period_end). |
+| `billing_anchor_day` | Optional | integer or null | Day of the month used for monthly and yearly billing in the subscription's billing timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. `billing_anchor_day`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1billing_anchor_day). |
+| `cancel_at_period_end` | Optional | boolean or null | True when the subscription is scheduled to cancel instead of renewing. `cancel_at_period_end`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1cancel_at_period_end). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `current_period_end_at` | Optional | string or null | RFC3339 timestamp. `current_period_end_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `current_period_start_at` | Optional | string or null | RFC3339 timestamp. `current_period_start_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `customer_id` | Optional | string or null | The customer this subscription bills. `customer_id`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributescustomer_id). |
 | `next_billing_at` | Optional | string or null | When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only while a trialing or active subscription has a billing date and isn't set to cancel at the end of its period. Absent when no renewal is scheduled: a subscription in its final billing cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due one reports the failed billing date in missed_billing_at and retries at next_retry_at, an incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports is_awaiting_billing_schedule. `next_billing_at`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesnext_billing_at). |
-| `status` | Optional | string or null | Where the subscription is in its lifecycle. Each value says what it means. Values: `"trialing"`, `"active"`, `"paused"`, `"past_due"`, `"canceled"`, `"incomplete"`, `"scheduled"`. `status`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesstatus). |
+| `status` | Optional | string or null | Where the subscription is in its lifecycle. Each value says what it means. Values: `"trialing"`, `"active"`, `"paused"`, `"past_due"`, `"canceled"`, `"incomplete"`, `"scheduled"`. `status`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1status). |
 | `subscription_id` | Optional | string or null | Unique identifier for this subscription, prefixed `sub_`. `subscription_id`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributessubscription_id). |
 | `subscription_plan_id` | Optional | string or null | ID of the subscription plan the terms come from. An empty string when `terms_type` is `subscription_offer`. `subscription_plan_id`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributessubscription_plan_id). |
-| `supported_actions` | Optional | Array of string or null | Merchant lifecycle actions accepted by the subscription's current state. Always present with merchant credentials. Items values: `"cancel"`, `"pause"`, `"resume"`, `"skip_cycle"`, `"renew"`, `"change_plan"`, `"change_quantity"`. `supported_actions`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributessupported_actions). |
-| `terms_type` | Optional | string or null | Terms come from the subscription plan in subscription_plan_id, or from subscription offers identified on each offer line by subscription_offer_id. Values: `"subscription_plan"`, `"subscription_offer"`. `terms_type`: [declared alternatives](../models/ExpandedSubscriptionSummaryPreviousAttributes.md#expandedsubscriptionsummarypreviousattributesterms_type). |
+| `supported_actions` | Optional | Array of string or null | Merchant lifecycle actions accepted by the subscription's current state. Always present with merchant credentials. Items values: `"cancel"`, `"pause"`, `"resume"`, `"skip_cycle"`, `"renew"`, `"change_plan"`, `"change_quantity"`. `supported_actions`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1supported_actions). |
+| `terms_type` | Optional | string or null | Terms come from the subscription plan in subscription_plan_id, or from subscription offers identified on each offer line by subscription_offer_id. Values: `"subscription_plan"`, `"subscription_offer"`. `terms_type`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1terms_type). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.billing_anchor_day
 
-### ExpandedSubscriptionSummaryPreviousAttributes.billing_anchor_day variant 1
-
-anyOf variant 1: Day of the month used for monthly and yearly billing in the subscription's billing timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set..
-
-- Value shape: integer. Day of the month used for monthly and yearly billing in the subscription's billing timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. Day of the month used for monthly and yearly billing in the subscription's billing timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. Format: `int32`. 
-
-### ExpandedSubscriptionSummaryPreviousAttributes.billing_anchor_day variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Day of the month used for monthly and yearly billing in the subscription's billing timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.billing_anchor_day](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1billing_anchor_day).
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.cancel_at_period_end
 
-### ExpandedSubscriptionSummaryPreviousAttributes.cancel_at_period_end variant 1
-
-anyOf variant 1: True when the subscription is scheduled to cancel instead of renewing..
-
-- Value shape: boolean. True when the subscription is scheduled to cancel instead of renewing. 
-
-### ExpandedSubscriptionSummaryPreviousAttributes.cancel_at_period_end variant 2
-
-anyOf variant 2.
-
-- Value shape: null. True when the subscription is scheduled to cancel instead of renewing. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.cancel_at_period_end](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1cancel_at_period_end).
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.created_at
 
@@ -92,17 +72,7 @@ anyOf variant 2.
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.status
 
-### ExpandedSubscriptionSummaryPreviousAttributes.status variant 1
-
-anyOf variant 1: Where the subscription is in its lifecycle. Each value says what it means..
-
-- Value shape: string. Where the subscription is in its lifecycle. Each value says what it means. Values: `"trialing"`, `"active"`, `"paused"`, `"past_due"`, `"canceled"`, `"incomplete"`, `"scheduled"`.
-
-### ExpandedSubscriptionSummaryPreviousAttributes.status variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Where the subscription is in its lifecycle. Each value says what it means. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.status](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1status).
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.subscription_id
 
@@ -134,31 +104,11 @@ anyOf variant 2.
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.supported_actions
 
-### ExpandedSubscriptionSummaryPreviousAttributes.supported_actions variant 1
-
-anyOf variant 1: Merchant lifecycle actions accepted by the subscription's current state. Always present with merchant credentials..
-
-- Value shape: Array of string. Merchant lifecycle actions accepted by the subscription's current state. Always present with merchant credentials. Items values: `"cancel"`, `"pause"`, `"resume"`, `"skip_cycle"`, `"renew"`, `"change_plan"`, `"change_quantity"`.
-
-### ExpandedSubscriptionSummaryPreviousAttributes.supported_actions variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Merchant lifecycle actions accepted by the subscription's current state. Always present with merchant credentials. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.supported_actions](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1supported_actions).
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.terms_type
 
-### ExpandedSubscriptionSummaryPreviousAttributes.terms_type variant 1
-
-anyOf variant 1: Terms come from the subscription plan in subscription_plan_id, or from subscription offers identified on each offer line by subscription_offer_id..
-
-- Value shape: string. Terms come from the subscription plan in subscription_plan_id, or from subscription offers identified on each offer line by subscription_offer_id. Values: `"subscription_plan"`, `"subscription_offer"`.
-
-### ExpandedSubscriptionSummaryPreviousAttributes.terms_type variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Terms come from the subscription plan in subscription_plan_id, or from subscription offers identified on each offer line by subscription_offer_id. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription variant 1.terms_type](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription-variant-1terms_type).
 
 ### ExpandedSubscriptionSummaryPreviousAttributes.updated_at
 

@@ -5,7 +5,7 @@ namespace Flint;
  * @property-read ?int $active_variant_count
  * @property-read list<CategoryReference> $categories
  * @property-read ?string $created_at
- * @property-read ?ProductVariant $default_variant
+ * @property-read ?WebhookSnapshotProductVariant $default_variant
  * @property-read ?string $default_variant_id
  * @property-read string $delivery_configuration_status
  * @property-read ?string $description
@@ -45,9 +45,9 @@ final class ProductCreatedMerchantEventDataObject extends Model {
     public function getCreatedAt(): ?string { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
     /** The product's default variant, when one is set. A specific purchasable version of a product.
-     * @return ?ProductVariant
+     * @return ?WebhookSnapshotProductVariant
      */
-    public function getDefaultVariant(): ?ProductVariant { return $this->get('default_variant'); }
+    public function getDefaultVariant(): ?WebhookSnapshotProductVariant { return $this->get('default_variant'); }
     public function hasDefaultVariant(): bool { return $this->has('default_variant'); }
     /** Identifier of the variant chosen as this product's default, when one is set.
      * @return ?string

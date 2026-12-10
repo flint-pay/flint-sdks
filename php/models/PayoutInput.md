@@ -12,6 +12,7 @@ Request input.
 | `arrival_date` | Optional | string | Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: `date`. Example: `"2026-08-02"`. |
 | `balance_source_type` | Required | string | Balance source this payout draws from. Flint chooses the source when balance_source_type is omitted at create. Clients must accept source types added in future releases. Values: `"card"`, `"bank_account"`. |
 | `created_at` | Required | string | When the payout was created. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `created_by` | Optional | [ResourceReferenceInput](../models/ResourceReferenceInput.md#resourcereferenceinput) | The user, API key, partner app, or other credential that created this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created outside Flint, and payouts created before Flint recorded creators. A reference to another resource by `resource_type` and `resource_id`. |
 | `currency` | Required | string | ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
 | `description` | Optional | string | Description sent when the payout was created. Absent when there is none. |
 | `direction` | Required | string | Direction of the money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a negative Flint balance. Values: `"outbound"`, `"inbound"`. |

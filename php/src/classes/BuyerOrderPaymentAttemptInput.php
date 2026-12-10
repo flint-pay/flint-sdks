@@ -13,13 +13,14 @@ namespace Flint;
  * @property-read string $order_payment_attempt_id
  * @property-read list<BuyerPaymentAttemptPaymentIntentInput|array<array-key, mixed>|\stdClass> $payment_intents
  * @property-read OrderPaymentAttemptPaymentMethodSaveInput|array<array-key, mixed>|\stdClass $payment_method_save
+ * @property-read string $payment_return_status
  * @property-read list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass> $pending_actions
  * @property-read string|\DateTimeInterface $started_at
  * @property-read string $status
  * @property-read string $status_reason
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerOrderPaymentAttemptInput extends Model {
-    /** @param array{'completed_at'?: string|\DateTimeInterface, 'expected_outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_redemptions': list<PaymentAttemptGiftCardRedemptionInput|array<array-key, mixed>|\stdClass>, 'idempotency_key': null, 'is_resumable': bool, 'last_payment_error'?: BuyerPaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<BuyerPaymentAttemptPaymentIntentInput|array<array-key, mixed>|\stdClass>, 'payment_method_save'?: OrderPaymentAttemptPaymentMethodSaveInput|array<array-key, mixed>|\stdClass, 'pending_actions': list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass>, 'started_at'?: string|\DateTimeInterface, 'status': string, 'status_reason'?: string, ...}|object $values */
+    /** @param array{'completed_at'?: string|\DateTimeInterface, 'expected_outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_redemptions': list<PaymentAttemptGiftCardRedemptionInput|array<array-key, mixed>|\stdClass>, 'idempotency_key': null, 'is_resumable': bool, 'last_payment_error'?: BuyerPaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<BuyerPaymentAttemptPaymentIntentInput|array<array-key, mixed>|\stdClass>, 'payment_method_save'?: OrderPaymentAttemptPaymentMethodSaveInput|array<array-key, mixed>|\stdClass, 'payment_return_status'?: string, 'pending_actions': list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass>, 'started_at'?: string|\DateTimeInterface, 'status': string, 'status_reason'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerOrderPaymentAttemptInput')); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -87,6 +88,12 @@ final class BuyerOrderPaymentAttemptInput extends Model {
      */
     public function getPaymentMethodSave(): mixed { return $this->get('payment_method_save'); }
     public function hasPaymentMethodSave(): bool { return $this->has('payment_method_save'); }
+    /** Current return outcome from Get order payment attempt. Absent when no return is known. Value enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged".
+     * @return string
+     * @throws SdkError When payment_return_status is omitted; use hasPaymentReturnStatus() or valueOrDefault().
+     */
+    public function getPaymentReturnStatus(): string { return $this->get('payment_return_status'); }
+    public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
     /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. [] (Value): {@see PendingPaymentActionInput}. Client-side action required before continuing a payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint without a replacement credential.
      * @return list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When pending_actions is omitted; use hasPendingActions() or valueOrDefault().

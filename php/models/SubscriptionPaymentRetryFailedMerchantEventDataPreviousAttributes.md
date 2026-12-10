@@ -36,7 +36,7 @@ Declared alternatives: [ReturnCanceledMerchantEventDataPreviousAttributes.idempo
 
 Why the retry failed. Present for a recorded payment failure or a temporary card protection refusal before an attempt.
 
-Field definitions: [shared fields](PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributeslast_payment_error).
+Field definitions: [shared fields](CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1last_payment_error).
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.last_payment_error variant 1
 
@@ -53,15 +53,15 @@ anyOf variant 2.
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.last_payment_error variant 1.code
 
-Declared alternatives: [PaymentErrorSummaryPreviousAttributes.code](../models/PaymentErrorSummaryPreviousAttributes.md#paymenterrorsummarypreviousattributescode).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.last_payment_error variant 1.code](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1last_payment_error-variant-1code).
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.last_payment_error variant 1.failed_at
 
-Declared alternatives: [PaymentAttemptPaymentIntentPreviousAttributes.last_payment_error variant 1.failed_at](../models/PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributeslast_payment_error-variant-1failed_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.last_payment_error variant 1.failed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1last_payment_error-variant-1failed_at).
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.last_payment_error variant 1.message
 
-Declared alternatives: [PaymentErrorSummaryPreviousAttributes.message](../models/PaymentErrorSummaryPreviousAttributes.md#paymenterrorsummarypreviousattributesmessage).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.last_payment_error variant 1.message](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1last_payment_error-variant-1message).
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.order_id
 

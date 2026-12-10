@@ -8,6 +8,7 @@ namespace Flint;
  * @property-read ?string $delivery_configuration_reason
  * @property-read string $delivery_configuration_status
  * @property-read ?string $delivery_profile_id
+ * @property-read string|null $digital_delivery_url
  * @property-read list<ImageAttachment> $effective_images
  * @property-read ?string $external_reference_id
  * @property-read ?GiftCardProductConfiguration $gift_card_configuration
@@ -38,7 +39,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class ProductVariantCreatedMerchantEventDataObject extends Model {
-    /** @param array{'barcode'?: string, 'compare_at_price_money': mixed, 'created_at'?: string, 'delivery_configuration_reason'?: string, 'delivery_configuration_status': string, 'delivery_profile_id'?: string, 'effective_images': list<mixed>, 'external_reference_id'?: string, 'gift_card_configuration'?: mixed, 'images': list<mixed>, 'inventory_item_id'?: string, 'inventory_tracking': string, 'is_available_for_sale': bool, 'is_inheriting_product_images': bool, 'license_key_configuration': mixed, 'line_item_tax_category'?: string, 'merchant_id'?: string, 'metadata'?: mixed, 'modifier_set_id': string|null, 'name'?: string, 'position': int, 'product_id': string, 'quantity_price_breaks': list<mixed>, 'release_date': string|null, 'selected_options': list<mixed>, 'sku'?: string, 'status': string, 'taxable'?: bool, 'unit_dimensions'?: mixed, 'unit_price_money': mixed, 'unit_weight'?: mixed, 'updated_at'?: string, 'variant_id': string, 'version': int, ...}|object $values */
+    /** @param array{'barcode'?: string, 'compare_at_price_money': mixed, 'created_at'?: string, 'delivery_configuration_reason'?: string, 'delivery_configuration_status': string, 'delivery_profile_id'?: string, 'digital_delivery_url'?: string|null, 'effective_images': list<mixed>, 'external_reference_id'?: string, 'gift_card_configuration'?: mixed, 'images': list<mixed>, 'inventory_item_id'?: string, 'inventory_tracking': string, 'is_available_for_sale': bool, 'is_inheriting_product_images': bool, 'license_key_configuration': mixed, 'line_item_tax_category'?: string, 'merchant_id'?: string, 'metadata'?: mixed, 'modifier_set_id': string|null, 'name'?: string, 'position': int, 'product_id': string, 'quantity_price_breaks': list<mixed>, 'release_date': string|null, 'selected_options': list<mixed>, 'sku'?: string, 'status': string, 'taxable'?: bool, 'unit_dimensions'?: mixed, 'unit_price_money': mixed, 'unit_weight'?: mixed, 'updated_at'?: string, 'variant_id': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ProductVariantCreatedMerchantEventDataObject')); }
     /** Barcode assigned to this sellable item.
      * @return ?string
@@ -70,6 +71,11 @@ final class ProductVariantCreatedMerchantEventDataObject extends Model {
      */
     public function getDeliveryProfileId(): ?string { return $this->get('delivery_profile_id'); }
     public function hasDeliveryProfileId(): bool { return $this->has('delivery_profile_id'); }
+    /** Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength: 2048.
+     * @return string|null
+     */
+    public function getDigitalDeliveryUrl(): string|null { return $this->get('digital_delivery_url'); }
+    public function hasDigitalDeliveryUrl(): bool { return $this->has('digital_delivery_url'); }
     /** Images shown for the variant: its own gallery when nonempty, otherwise the product's gallery. [] (Value): {@see ImageAttachment}. An image attached to a resource, with its display properties and attachment metadata.
      * @return list<ImageAttachment>
      */

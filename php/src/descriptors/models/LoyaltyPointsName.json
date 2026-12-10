@@ -1,0 +1,1 @@
+{"shared":"LoyaltyPointsName","phpRepresentation":{"kind":"record","fields":{"plural":{"kind":"value","type":"string"},"singular":{"kind":"value","type":"string"}}},"dependencies":["LoyaltyPointsName"]}

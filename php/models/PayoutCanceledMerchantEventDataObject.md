@@ -14,6 +14,7 @@ Response model.
 | `arrival_date` | Optional | string | Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: `date`. |
 | `balance_source_type` | Required | string | Balance source this payout draws from. Flint chooses the source when balance_source_type is omitted at create. Clients must accept source types added in future releases. Values: `"card"`, `"bank_account"`. |
 | `created_at` | Required | string | When the payout was created. Format: `date-time`. |
+| `created_by` | Optional | [ResourceReference](../models/ResourceReference.md#resourcereference) | The user, API key, partner app, or other credential that created this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created outside Flint, and payouts created before Flint recorded creators. A reference to another resource by `resource_type` and `resource_id`. `created_by`: [field definitions](../models/PayoutResponse.md#payoutresponsedatacreated_by). |
 | `currency` | Required | string | ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. |
 | `description` | Optional | string | Description sent when the payout was created. Absent when there is none. |
 | `direction` | Required | string | Direction of the money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a negative Flint balance. Values: `"outbound"`, `"inbound"`. |
@@ -41,6 +42,10 @@ Response model.
 | `supported_actions` | Required | Array of string | Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending unless it was scheduled automatically. Inbound payouts offer no actions. Items values: `"cancel"`. |
 | `trace_id` | Optional | [PayoutTraceID](../models/PayoutTraceID.md#payouttraceid) | The bank's trace number for the transfer, which your bank can use to locate it. Its status says whether the number is pending, available, or unsupported, and value holds the number when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID, with whether it is pending, available, or unsupported. |
 | `updated_at` | Required | string | When the payout last changed. Format: `date-time`. |
+
+### PayoutCanceledMerchantEventDataObject.created_by
+
+Field definitions: [PayoutResponse.data.created_by](../models/PayoutResponse.md#payoutresponsedatacreated_by).
 
 ### PayoutCanceledMerchantEventDataObject.metadata
 

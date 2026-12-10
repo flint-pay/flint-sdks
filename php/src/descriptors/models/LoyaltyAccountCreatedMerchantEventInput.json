@@ -1,0 +1,1 @@
+{"shared":"LoyaltyAccountCreatedMerchantEvent","dependencies":["LoyaltyAccount","LoyaltyAccountCreatedMerchantEvent","MetadataMap","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec1920","SharedCodec1921","SharedCodec8","SharedCodec9"]}

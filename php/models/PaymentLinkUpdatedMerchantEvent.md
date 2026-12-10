@@ -53,7 +53,7 @@ Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.ch
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.completed_count
 
-Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.completed_count](../models/ExpandedPaymentLinkSummaryPreviousAttributes.md#expandedpaymentlinksummarypreviousattributescompleted_count).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_link variant 1.completed_count](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_link-variant-1completed_count).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.created_at
 
@@ -69,7 +69,7 @@ Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.de
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.description
 
-Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.description](../models/ExpandedPaymentLinkSummaryPreviousAttributes.md#expandedpaymentlinksummarypreviousattributesdescription).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_link variant 1.description](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_link-variant-1description).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.donation_suggested_amount_money_options
 
@@ -81,7 +81,7 @@ Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.ev
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.image
 
@@ -113,11 +113,11 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.mer
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.name
 
-Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.name](../models/ExpandedPaymentLinkSummaryPreviousAttributes.md#expandedpaymentlinksummarypreviousattributesname).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_link variant 1.name](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_link-variant-1name).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.payment_link_id
 
@@ -125,7 +125,7 @@ Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.payment_lin
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.payment_link_type
 
-Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.payment_link_type](../models/ExpandedPaymentLinkSummaryPreviousAttributes.md#expandedpaymentlinksummarypreviousattributespayment_link_type).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_link variant 1.payment_link_type](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_link-variant-1payment_link_type).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.platform_fee_rule
 
@@ -149,7 +149,7 @@ Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.sa
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.status
 
-Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.status](../models/ExpandedPaymentLinkSummaryPreviousAttributes.md#expandedpaymentlinksummarypreviousattributesstatus).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_link variant 1.status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_link-variant-1status).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.subscription_plan
 
@@ -161,7 +161,7 @@ Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.subscriptio
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.total_quantity_sold
 
-Declared alternatives: [BundleComponentPreviousAttributes.quantity](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributesquantity).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.bundle_components variant 1.[] fields 1.quantity](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesline_items-variant-1-fields-1bundle_components-variant-1-fields-1quantity).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.updated_at
 
@@ -169,7 +169,7 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.url
 
-Declared alternatives: [ExpandedPaymentLinkSummaryPreviousAttributes.url](../models/ExpandedPaymentLinkSummaryPreviousAttributes.md#expandedpaymentlinksummarypreviousattributesurl).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_link variant 1.url](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_link-variant-1url).
 
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.version
 

@@ -17,6 +17,7 @@ namespace Flint;
  * @property-read string $order_number
  * @property-read bool $has_backordered_quantity
  * @property-read bool $has_unassigned_fulfillment_quantity
+ * @property-read bool $has_unshipped_quantity
  * @property-read bool $is_on_payment_terms
  * @property-read bool $has_invoice
  * @property-read bool $has_open_fulfillment
@@ -41,7 +42,7 @@ namespace Flint;
  * @property-read list<string>|string $expand
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrdersListParams extends Model {
-    /** @param array{'page_size'?: int, 'page_token'?: string, 'customer_id'?: string, 'product_id'?: string, 'variant_id'?: string, 'email'?: string, 'order_id'?: list<string>|string, 'closed_reason'?: list<string>|string, 'status'?: list<string>|string, 'payment_status'?: list<string>|string, 'refund_status'?: list<string>|string, 'fulfillment_status'?: list<string>|string, 'order_number'?: string, 'has_backordered_quantity'?: bool, 'has_unassigned_fulfillment_quantity'?: bool, 'is_on_payment_terms'?: bool, 'has_invoice'?: bool, 'has_open_fulfillment'?: bool, 'external_reference_id'?: string, 'origin'?: list<string>|string, 'query'?: string, 'subscription_id'?: string, 'subscription_delivery_changed'?: bool, 'return_id'?: string, 'return_resolution_id'?: string, 'shop_id'?: string, 'payment_link_id'?: string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'page_size'?: int, 'page_token'?: string, 'customer_id'?: string, 'product_id'?: string, 'variant_id'?: string, 'email'?: string, 'order_id'?: list<string>|string, 'closed_reason'?: list<string>|string, 'status'?: list<string>|string, 'payment_status'?: list<string>|string, 'refund_status'?: list<string>|string, 'fulfillment_status'?: list<string>|string, 'order_number'?: string, 'has_backordered_quantity'?: bool, 'has_unassigned_fulfillment_quantity'?: bool, 'has_unshipped_quantity'?: bool, 'is_on_payment_terms'?: bool, 'has_invoice'?: bool, 'has_open_fulfillment'?: bool, 'external_reference_id'?: string, 'origin'?: list<string>|string, 'query'?: string, 'subscription_id'?: string, 'subscription_delivery_changed'?: bool, 'return_id'?: string, 'return_resolution_id'?: string, 'shop_id'?: string, 'payment_link_id'?: string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrdersListParams')); }
     /** Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum: 100. Default: 20.
      * @return int
@@ -133,6 +134,12 @@ final class OrdersListParams extends Model {
      */
     public function getHasUnassignedFulfillmentQuantity(): bool { return $this->get('has_unassigned_fulfillment_quantity'); }
     public function hasHasUnassignedFulfillmentQuantity(): bool { return $this->has('has_unassigned_fulfillment_quantity'); }
+    /** Match orders whose has_unshipped_quantity equals true or false. Combine with payment_status to find paid orders still waiting for handoff.
+     * @return bool
+     * @throws SdkError When has_unshipped_quantity is omitted; use hasHasUnshippedQuantity() or valueOrDefault().
+     */
+    public function getHasUnshippedQuantity(): bool { return $this->get('has_unshipped_quantity'); }
+    public function hasHasUnshippedQuantity(): bool { return $this->has('has_unshipped_quantity'); }
     /** Filter by whether the order is on payment terms.
      * @return bool
      * @throws SdkError When is_on_payment_terms is omitted; use hasIsOnPaymentTerms() or valueOrDefault().
@@ -163,7 +170,7 @@ final class OrdersListParams extends Model {
      */
     public function getOrigin(): mixed { return $this->get('origin'); }
     public function hasOrigin(): bool { return $this->has('origin'); }
-    /** Search across order_id, order number, external_reference_id, fulfillment external_reference_id, buyer_email, notes, and line item names and SKUs. The linked customer's name and email aren't searched; use email or customer_id to find a customer's orders. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01.
+    /** Search across order_id, order number, external_reference_id, fulfillment external_reference_id, buyer_email, notes, and line item names and SKUs. With customer read access (`customers.read` for API credentials), the query also matches the linked customer’s name. Use email or customer_id to filter by the linked customer’s email or ID. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01.
      * @return string
      * @throws SdkError When query is omitted; use hasQuery() or valueOrDefault().
      */

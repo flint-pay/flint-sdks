@@ -30,7 +30,7 @@ Request input.
 
 Replaces the promotion's eligibility conditions. Send null to remove all eligibility conditions.
 
-Field definitions: [shared fields](PromotionApplicationMethodPatchInput.md#promotionapplicationmethodpatchinputdiscounted_item_rules).
+Field definitions: [shared fields](LoyaltyEarningRuleCreateRequestInput.md#loyaltyearningrulecreaterequestinput-variant-1eligibility_rules).
 
 ### UpdatePromotionRequestInput.eligibility_rules variant 1
 

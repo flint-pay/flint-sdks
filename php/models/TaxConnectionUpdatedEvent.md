@@ -57,15 +57,15 @@ Field definitions: [shared fields](TaxConnectionUpdatedEventDataPreviousAttribut
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.coverage variant 1
 
-anyOf variant 1: Current automatic-tax coverage, independent of the seller's registrations. Sorted by country. Unsupported countries or categories require external tax..
+anyOf variant 1: Countries and categories where automatic tax calculates tax, independent of your registrations. Outside it, automatic tax records zero tax, or refuses the sale when you hold a registration in effect for the destination..
 
-- Value shape: Array of [TaxCountryCoveragePreviousAttributes](../models/TaxCountryCoveragePreviousAttributes.md#taxcountrycoveragepreviousattributes). Current automatic-tax coverage, independent of the seller's registrations. Sorted by country. Unsupported countries or categories require external tax. 
+- Value shape: Array of [TaxCountryCoveragePreviousAttributes](../models/TaxCountryCoveragePreviousAttributes.md#taxcountrycoveragepreviousattributes). Countries and categories where automatic tax calculates tax, independent of your registrations. Outside it, automatic tax records zero tax, or refuses the sale when you hold a registration in effect for the destination. 
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.coverage variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Current automatic-tax coverage, independent of the seller's registrations. Sorted by country. Unsupported countries or categories require external tax. 
+- Value shape: null. Countries and categories where automatic tax calculates tax, independent of your registrations. Outside it, automatic tax records zero tax, or refuses the sale when you hold a registration in effect for the destination. 
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.coverage variant 1.[] fields 1
 
@@ -118,16 +118,9 @@ anyOf variant 2.
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address
 
-Legal business address used as the tax origin. In live mode, comes from processor-verified onboarding details before connect and the tax account snapshot once connected. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no legal address is available.
+Business address used as the tax origin. Before live connect, Flint uses processor-verified onboarding details. If Stripe does not share the legal address, Flint can use a Stripe customer support address with a city, state, and postal code in the account's country. After live connect, it uses the tax account snapshot. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no address is available.
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `city` | Conditional | string or null | City or locality of the address. `city`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1city). |
-| `country` | Conditional | string or null | ISO 3166-1 alpha-2 country code. `country`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1country). |
-| `line1` | Conditional | string or null | Street address, including the building number. `line1`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line1). |
-| `line2` | Conditional | string or null | Apartment, suite, floor, or other address details. `line2`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line2). |
-| `postal_code` | Conditional | string or null | Postal or ZIP code of the address. `postal_code`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1postal_code). |
-| `state` | Conditional | string or null | State, province, or region of the address. `state`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1state). |
+Field definitions: [shared fields](OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1
 
@@ -140,91 +133,31 @@ anyOf AddressPreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `city`, `country`, `line1`, `line2`, `postal_code`, `state`.
-- Value shape: null. Legal business address used as the tax origin. In live mode, comes from processor-verified onboarding details before connect and the tax account snapshot once connected. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no legal address is available. 
+- Value shape: null. Business address used as the tax origin. Before live connect, Flint uses processor-verified onboarding details. If Stripe does not share the legal address, Flint can use a Stripe customer support address with a city, state, and postal code in the account's country. After live connect, it uses the tax account snapshot. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no address is available. 
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.city
 
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.city variant 1
-
-anyOf variant 1: City or locality of the address..
-
-- Value shape: string. City or locality of the address. 
-
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.city variant 2
-
-anyOf variant 2.
-
-- Value shape: null. City or locality of the address. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.city](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1city).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country
 
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country variant 1
-
-anyOf variant 1: ISO 3166-1 alpha-2 country code..
-
-- Value shape: string. ISO 3166-1 alpha-2 country code. ISO 3166-1 alpha-2 country code. minLength: `2`. maxLength: `2`. pattern: `^[A-Z]{2}$`. Example: `"US"`. 
-
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country variant 2
-
-anyOf variant 2.
-
-- Value shape: null. ISO 3166-1 alpha-2 country code. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.country](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1country).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line1
 
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line1 variant 1
-
-anyOf variant 1: Street address, including the building number..
-
-- Value shape: string. Street address, including the building number. 
-
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line1 variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Street address, including the building number. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.line1](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1line1).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line2
 
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line2 variant 1
-
-anyOf variant 1: Apartment, suite, floor, or other address details..
-
-- Value shape: string. Apartment, suite, floor, or other address details. 
-
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line2 variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Apartment, suite, floor, or other address details. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.line2](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1line2).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.postal_code
 
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.postal_code variant 1
-
-anyOf variant 1: Postal or ZIP code of the address..
-
-- Value shape: string. Postal or ZIP code of the address. 
-
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.postal_code variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Postal or ZIP code of the address. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.postal_code](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1postal_code).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.state
 
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.state variant 1
-
-anyOf variant 1: State, province, or region of the address..
-
-- Value shape: string. State, province, or region of the address. 
-
-### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.state variant 2
-
-anyOf variant 2.
-
-- Value shape: null. State, province, or region of the address. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.state](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1state).
 
 ### TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_business_name
 

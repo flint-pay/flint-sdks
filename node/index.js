@@ -5,7 +5,7 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from './runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from './runtime.js';
-import { resource, webhook, modelCodec as _sdkModelCodec } from './descriptors/root.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { resource, webhook, modelCodec as _sdkModelCodec } from './descriptors/root.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 const r0 = () => resource("analytics");
 const r1 = () => resource("apiKeys");
 const r2 = () => resource("apiRequestLogs");
@@ -64,82 +64,87 @@ const r54 = () => resource("licenseKeyActivations");
 const r55 = () => resource("licenseKeyPools");
 const r56 = () => resource("licenseKeys");
 const r57 = () => resource("locations");
-const r58 = () => resource("me");
-const r59 = () => resource("merchant");
-const r60 = () => resource("merchantAccountSessions");
-const r61 = () => resource("merchantBillingBalances");
-const r62 = () => resource("merchantBillingEntries");
-const r63 = () => resource("merchantBillingInvoices");
-const r64 = () => resource("merchantSignups");
-const r65 = () => resource("modifierGroups");
-const r66 = () => resource("modifierSets");
-const r67 = () => resource("notificationContacts");
-const r68 = () => resource("oauth");
-const r69 = () => resource("onboarding");
-const r70 = () => resource("openapi");
-const r71 = () => resource("orderEditPreviews");
-const r72 = () => resource("orders");
-const r73 = () => resource("packages");
-const r74 = () => resource("partnerAppInstalls");
-const r75 = () => resource("partnerApps");
-const r76 = () => resource("paymentIntents");
-const r77 = () => resource("paymentLinks");
-const r78 = () => resource("paymentMethodDomains");
-const r79 = () => resource("paymentMethods");
-const r80 = () => resource("paymentReviews");
-const r81 = () => resource("paymentSplits");
-const r82 = () => resource("payoutDestinations");
-const r83 = () => resource("payoutSettings");
-const r84 = () => resource("payouts");
-const r85 = () => resource("platformFeeBalanceTransactions");
-const r86 = () => resource("platformFeeBalances");
-const r87 = () => resource("platformFeePayouts");
-const r88 = () => resource("platformFees");
-const r89 = () => resource("priceLists");
-const r90 = () => resource("pricePreviews");
-const r91 = () => resource("products");
-const r92 = () => resource("promotionCodes");
-const r93 = () => resource("promotions");
-const r94 = () => resource("readers");
-const r95 = () => resource("refundPreviews");
-const r96 = () => resource("refunds");
-const r97 = () => resource("rememberedBuyers");
-const r98 = () => resource("reportDownloads");
-const r99 = () => resource("reports");
-const r100 = () => resource("resourceTimelines");
-const r101 = () => resource("returnDispositions");
-const r102 = () => resource("returnInspections");
-const r103 = () => resource("returnPolicies");
-const r104 = () => resource("returnPreviews");
-const r105 = () => resource("returnReasons");
-const r106 = () => resource("returnReceipts");
-const r107 = () => resource("returnResolutions");
-const r108 = () => resource("returns");
-const r109 = () => resource("riskLists");
-const r110 = () => resource("riskPreviews");
-const r111 = () => resource("riskRules");
-const r112 = () => resource("sandboxes");
-const r113 = () => resource("settings");
-const r114 = () => resource("shipments");
-const r115 = () => resource("shops");
-const r116 = () => resource("subscriptionDeliveryMigrations");
-const r117 = () => resource("subscriptionOffers");
-const r118 = () => resource("subscriptionPlans");
-const r119 = () => resource("subscriptionPreviews");
-const r120 = () => resource("subscriptions");
-const r121 = () => resource("taxCalculationCallbacks");
-const r122 = () => resource("taxConnection");
-const r123 = () => resource("testClocks");
-const r124 = () => resource("tickets");
-const r125 = () => resource("webhookDeliveries");
-const r126 = () => resource("webhookEndpoints");
-const r127 = () => resource("webhookEventTypes");
-const r128 = () => resource("webhookEvents");
-const r129 = () => resource("workloadIdentities");
+const r58 = () => resource("loyaltyAccounts");
+const r59 = () => resource("loyaltyPrograms");
+const r60 = () => resource("loyaltyRewardPreviews");
+const r61 = () => resource("loyaltyRewards");
+const r62 = () => resource("loyaltyTransactions");
+const r63 = () => resource("me");
+const r64 = () => resource("merchant");
+const r65 = () => resource("merchantAccountSessions");
+const r66 = () => resource("merchantBillingBalances");
+const r67 = () => resource("merchantBillingEntries");
+const r68 = () => resource("merchantBillingInvoices");
+const r69 = () => resource("merchantSignups");
+const r70 = () => resource("modifierGroups");
+const r71 = () => resource("modifierSets");
+const r72 = () => resource("notificationContacts");
+const r73 = () => resource("oauth");
+const r74 = () => resource("onboarding");
+const r75 = () => resource("openapi");
+const r76 = () => resource("orderEditPreviews");
+const r77 = () => resource("orders");
+const r78 = () => resource("packages");
+const r79 = () => resource("partnerAppInstalls");
+const r80 = () => resource("partnerApps");
+const r81 = () => resource("paymentIntents");
+const r82 = () => resource("paymentLinks");
+const r83 = () => resource("paymentMethodDomains");
+const r84 = () => resource("paymentMethods");
+const r85 = () => resource("paymentReviews");
+const r86 = () => resource("paymentSplits");
+const r87 = () => resource("payoutDestinations");
+const r88 = () => resource("payoutSettings");
+const r89 = () => resource("payouts");
+const r90 = () => resource("platformFeeBalanceTransactions");
+const r91 = () => resource("platformFeeBalances");
+const r92 = () => resource("platformFeePayouts");
+const r93 = () => resource("platformFees");
+const r94 = () => resource("priceLists");
+const r95 = () => resource("pricePreviews");
+const r96 = () => resource("products");
+const r97 = () => resource("promotionCodes");
+const r98 = () => resource("promotions");
+const r99 = () => resource("readers");
+const r100 = () => resource("refundPreviews");
+const r101 = () => resource("refunds");
+const r102 = () => resource("rememberedBuyers");
+const r103 = () => resource("reportDownloads");
+const r104 = () => resource("reports");
+const r105 = () => resource("resourceTimelines");
+const r106 = () => resource("returnDispositions");
+const r107 = () => resource("returnInspections");
+const r108 = () => resource("returnPolicies");
+const r109 = () => resource("returnPreviews");
+const r110 = () => resource("returnReasons");
+const r111 = () => resource("returnReceipts");
+const r112 = () => resource("returnResolutions");
+const r113 = () => resource("returns");
+const r114 = () => resource("riskLists");
+const r115 = () => resource("riskPreviews");
+const r116 = () => resource("riskRules");
+const r117 = () => resource("sandboxes");
+const r118 = () => resource("settings");
+const r119 = () => resource("shipments");
+const r120 = () => resource("shops");
+const r121 = () => resource("subscriptionDeliveryMigrations");
+const r122 = () => resource("subscriptionOffers");
+const r123 = () => resource("subscriptionPlans");
+const r124 = () => resource("subscriptionPreviews");
+const r125 = () => resource("subscriptions");
+const r126 = () => resource("taxCalculationCallbacks");
+const r127 = () => resource("taxConnection");
+const r128 = () => resource("testClocks");
+const r129 = () => resource("tickets");
+const r130 = () => resource("webhookDeliveries");
+const r131 = () => resource("webhookEndpoints");
+const r132 = () => resource("webhookEventTypes");
+const r133 = () => resource("webhookEvents");
+const r134 = () => resource("workloadIdentities");
 import { DescriptorSource } from './descriptor-source.js';
-import settings from './descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import settings from './descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 
-const _sdkDescriptors = new DescriptorSource(settings, {["getAnalyticsOverview"]:r0,["getPaymentVolumeTimeseries"]:r0,["getSubscriptionAnalytics"]:r0,["createAPIKey"]:r1,["getAPIKey"]:r1,["listAPIKeys"]:r1,["revokeAPIKey"]:r1,["updateAPIKey"]:r1,["getAPIRequestLog"]:r2,["listAPIRequestLogs"]:r2,["getAuthContext"]:r3,["getBalanceTransaction"]:r4,["listBalanceTransactions"]:r4,["listBalances"]:r5,["createBundle"]:r6,["deleteBundle"]:r6,["getBundle"]:r6,["listBundleComponents"]:r6,["listBundles"]:r6,["updateBundle"]:r6,["createCategory"]:r7,["deleteCategory"]:r7,["getCategory"]:r7,["listCategories"]:r7,["updateCategory"]:r7,["closeCheckoutSession"]:r8,["confirmCheckoutSessionCustomerVerification"]:r8,["createCheckoutSession"]:r8,["createCheckoutSessionCustomerVerification"]:r8,["getCheckoutSession"]:r8,["getCheckoutSessionCustomerVerification"]:r8,["listCheckoutSessionCustomerVerifications"]:r8,["listCheckoutSessions"]:r8,["updateCheckoutSession"]:r8,["createCreditNote"]:r9,["createCreditNoteAllocation"]:r9,["getCreditNote"]:r9,["getCreditNoteAllocation"]:r9,["getCreditNotePDF"]:r9,["issueCreditNote"]:r9,["listCreditNoteAllocations"]:r9,["listCreditNotes"]:r9,["reverseCreditNoteAllocation"]:r9,["updateCreditNote"]:r9,["voidCreditNote"]:r9,["createCustomDomain"]:r10,["deleteCustomDomain"]:r10,["getCustomDomain"]:r10,["listCustomDomains"]:r10,["validateCustomDomain"]:r10,["createCustomerDeletionRequest"]:r11,["getCustomerDeletionRequest"]:r11,["listCustomerDeletionRequests"]:r11,["resolveCustomerDeletionRequest"]:r11,["createCustomerSession"]:r12,["refreshCustomerSession"]:r12,["revokeCustomerSession"]:r12,["confirmCustomerVerification"]:r13,["createCustomerVerification"]:r13,["getCustomerVerification"]:r13,["listCustomerVerifications"]:r13,["cancelCustomerEmailChangeRequest"]:r14,["createCustomer"]:r14,["createCustomerAccessLink"]:r14,["createCustomerAddress"]:r14,["createCustomerEmailChangeRequest"]:r14,["createCustomerTaxExemption"]:r14,["deleteCustomerAddress"]:r14,["deleteCustomerTaxExemption"]:r14,["getCustomer"]:r14,["getCustomerAddress"]:r14,["getCustomerEmailChangeRequest"]:r14,["getCustomerEmailPreferences"]:r14,["getCustomerTaxExemption"]:r14,["linkCustomerGuestPurchases"]:r14,["listCustomerAddresses"]:r14,["listCustomerEmailChangeRequests"]:r14,["listCustomers"]:r14,["listCustomerTaxExemptions"]:r14,["revokeCustomerSessions"]:r14,["updateCustomer"]:r14,["updateCustomerAddress"]:r14,["updateCustomerTaxExemption"]:r14,["createDeliveryLocationSet"]:r15,["deleteDeliveryLocationSet"]:r15,["getDeliveryLocationSet"]:r15,["listDeliveryLocationSets"]:r15,["updateDeliveryLocationSet"]:r15,["createDeliveryMethod"]:r16,["deleteDeliveryMethod"]:r16,["getDeliveryMethod"]:r16,["listDeliveryMethods"]:r16,["updateDeliveryMethod"]:r16,["createDeliveryPreview"]:r17,["assignToUnconfiguredDeliveryProfile"]:r18,["createDeliveryProfile"]:r18,["deleteDeliveryProfile"]:r18,["getDeliveryProfile"]:r18,["listDeliveryProfiles"]:r18,["updateDeliveryProfile"]:r18,["createDeliveryQuote"]:r19,["getDeliveryQuote"]:r19,["listDeliveryQuotes"]:r19,["checkDeliveryRateCallbackConnection"]:r20,["createDeliveryRateCallback"]:r20,["createDeliveryRateCallbackTestDelivery"]:r20,["deleteDeliveryRateCallback"]:r20,["getDeliveryRateCallback"]:r20,["listDeliveryRateCallbacks"]:r20,["rotateDeliveryRateCallbackSecret"]:r20,["updateDeliveryRateCallback"]:r20,["createDeliveryRevocation"]:r21,["getDeliveryRevocation"]:r21,["listDeliveryRevocations"]:r21,["createDeliverySelection"]:r22,["getDeliverySelection"]:r22,["listDeliverySelections"]:r22,["releaseDeliverySelection"]:r22,["createDeliveryZone"]:r23,["deleteDeliveryZone"]:r23,["getDeliveryZone"]:r23,["listDeliveryZones"]:r23,["updateDeliveryZone"]:r23,["createDemoSession"]:r24,["resetDemoSession"]:r24,["createDevice"]:r25,["deleteDevice"]:r25,["getDevice"]:r25,["listDevices"]:r25,["updateDevice"]:r25,["createDiscountPreview"]:r26,["acceptDispute"]:r27,["createDisputeResponseSession"]:r27,["getDispute"]:r27,["listDisputes"]:r27,["simulateDispute"]:r27,["lookupEmailPreferenceLink"]:r28,["unsubscribeEmailPreferenceLink"]:r28,["lookupEmailPreferences"]:r29,["completeFile"]:r30,["createFile"]:r30,["getFile"]:r30,["getFraudWarning"]:r31,["listFraudWarnings"]:r31,["createFulfillmentEvent"]:r32,["getFulfillmentEvent"]:r32,["listFulfillmentEvents"]:r32,["getFulfillmentNotification"]:r33,["listFulfillmentNotifications"]:r33,["acceptFulfillment"]:r34,["cancelFulfillment"]:r34,["completeFulfillment"]:r34,["createFulfillment"]:r34,["dispatchFulfillment"]:r34,["failFulfillment"]:r34,["getFulfillment"]:r34,["holdFulfillment"]:r34,["listFulfillments"]:r34,["markFulfillmentNoShow"]:r34,["markFulfillmentPacked"]:r34,["markFulfillmentPicked"]:r34,["markFulfillmentPreparing"]:r34,["markFulfillmentReady"]:r34,["releaseFulfillmentHold"]:r34,["scheduleFulfillment"]:r34,["startFulfillment"]:r34,["updateFulfillment"]:r34,["createGiftCardFundingDisposition"]:r35,["getGiftCardFundingDisposition"]:r35,["listGiftCardFundingDispositions"]:r35,["listGiftCardImportAllowances"]:r36,["createGiftCardLoad"]:r37,["getGiftCardLoad"]:r37,["listGiftCardLoads"]:r37,["cancelGiftCardNotification"]:r38,["createGiftCardNotification"]:r38,["getGiftCardNotification"]:r38,["listGiftCardNotifications"]:r38,["cancelGiftCardRedemption"]:r39,["captureGiftCardRedemption"]:r39,["createGiftCardRedemption"]:r39,["getGiftCardRedemption"]:r39,["listGiftCardRedemptions"]:r39,["listGiftCardTransactions"]:r40,["adjustGiftCardBalance"]:r41,["cashOutGiftCard"]:r41,["closeGiftCard"]:r41,["createGiftCard"]:r41,["freezeGiftCard"]:r41,["getGiftCard"]:r41,["listGiftCards"]:r41,["lookupGiftCard"]:r41,["rotateGiftCardCode"]:r41,["unfreezeGiftCard"]:r41,["updateGiftCard"]:r41,["cancelImport"]:r42,["createImport"]:r42,["createImportEntries"]:r42,["getImport"]:r42,["listImportEntries"]:r42,["listImports"]:r42,["startImport"]:r42,["createInventoryAdjustment"]:r43,["getInventoryAdjustment"]:r43,["listInventoryAdjustments"]:r43,["createInventoryAllocationPolicy"]:r44,["deleteInventoryAllocationPolicy"]:r44,["getInventoryAllocationPolicy"]:r44,["getInventoryAllocationPolicyRevision"]:r44,["listInventoryAllocationPolicies"]:r44,["listInventoryAllocationPolicyRevisions"]:r44,["updateInventoryAllocationPolicy"]:r44,["applyInventoryCount"]:r45,["cancelInventoryCount"]:r45,["createInventoryCount"]:r45,["getInventoryCount"]:r45,["listInventoryCounts"]:r45,["updateInventoryCount"]:r45,["createInventoryItem"]:r46,["deleteInventoryItem"]:r46,["getInventoryItem"]:r46,["listInventoryItems"]:r46,["updateInventoryItem"]:r46,["getInventoryLevel"]:r47,["listInventoryLevels"]:r47,["updateInventoryLevel"]:r47,["getInventoryMovement"]:r48,["listInventoryMovements"]:r48,["createInventoryReceipt"]:r49,["getInventoryReceipt"]:r49,["listInventoryReceipts"]:r49,["commitInventoryReservation"]:r50,["consumeInventoryReservation"]:r50,["createInventoryReservation"]:r50,["getInventoryReservation"]:r50,["listInventoryReservations"]:r50,["releaseInventoryReservation"]:r50,["updateInventoryReservation"]:r50,["cancelInventoryTransfer"]:r51,["createInventoryTransfer"]:r51,["departInventoryTransfer"]:r51,["getInventoryTransfer"]:r51,["listInventoryTransfers"]:r51,["receiveInventoryTransfer"]:r51,["reportInventoryTransferLoss"]:r51,["returnInventoryTransferToOrigin"]:r51,["updateInventoryTransfer"]:r51,["createInvoicePaymentTerm"]:r52,["deleteInvoicePaymentTerm"]:r52,["getInvoicePaymentTerm"]:r52,["listInvoicePaymentTerms"]:r52,["updateInvoicePaymentTerm"]:r52,["cancelInvoicePaymentAttempt"]:r53,["collectInvoice"]:r53,["createInvoice"]:r53,["createInvoiceLateFee"]:r53,["createInvoiceManualPayment"]:r53,["getInvoice"]:r53,["getInvoiceManualPayment"]:r53,["getInvoicePaymentAttempt"]:r53,["getInvoicePDF"]:r53,["issueInvoice"]:r53,["listInvoiceActivities"]:r53,["listInvoiceDeliveryAttempts"]:r53,["listInvoiceLateFees"]:r53,["listInvoiceManualPayments"]:r53,["listInvoicePaymentAttempts"]:r53,["listInvoices"]:r53,["markInvoiceUncollectible"]:r53,["regenerateInvoicePublicLink"]:r53,["reverseInvoiceManualPayment"]:r53,["sendInvoiceReminder"]:r53,["updateInvoice"]:r53,["voidInvoice"]:r53,["waiveInvoiceLateFee"]:r53,["createLicenseKeyActivation"]:r54,["getLicenseKeyActivation"]:r54,["listLicenseKeyActivations"]:r54,["releaseLicenseKeyActivation"]:r54,["createLicenseKeyPool"]:r55,["createLicenseKeyPoolKeys"]:r55,["deleteLicenseKeyPool"]:r55,["getLicenseKeyPool"]:r55,["listLicenseKeyPoolKeys"]:r55,["listLicenseKeyPools"]:r55,["removeLicenseKeyPoolKeys"]:r55,["updateLicenseKeyPool"]:r55,["disableLicenseKey"]:r56,["getLicenseKey"]:r56,["listLicenseKeys"]:r56,["lookupLicenseKey"]:r56,["reinstateLicenseKey"]:r56,["resendLicenseKey"]:r56,["revealLicenseKey"]:r56,["rotateLicenseKeyKey"]:r56,["updateLicenseKey"]:r56,["validateLicenseKey"]:r56,["createLocation"]:r57,["deleteLocation"]:r57,["getLocation"]:r57,["listLocations"]:r57,["updateLocation"]:r57,["cancelMeReturn"]:r58,["cancelMeSubscription"]:r58,["changeMeSubscriptionPlan"]:r58,["changeMeSubscriptionQuantity"]:r58,["confirmMeEmailChangeRequest"]:r58,["createMeAddress"]:r58,["createMeCheckoutSession"]:r58,["createMeDeletionRequest"]:r58,["createMeEmailChangeRequest"]:r58,["createMeFlintWalletStoreSetup"]:r58,["createMePaymentMethod"]:r58,["createMePricePreview"]:r58,["createMeReturn"]:r58,["createMeReturnPreview"]:r58,["createMeSubscriptionPaymentRetry"]:r58,["createMeSubscriptionPreview"]:r58,["deleteMeAddress"]:r58,["deleteMePaymentMethod"]:r58,["getMe"]:r58,["getMeAddress"]:r58,["getMeCreditNote"]:r58,["getMeCreditNotePDF"]:r58,["getMeDeletionRequest"]:r58,["getMeEmailChangeRequest"]:r58,["getMeEmailPreferences"]:r58,["getMeFulfillment"]:r58,["getMeGiftCard"]:r58,["getMeInvoice"]:r58,["getMeInvoicePDF"]:r58,["getMeOrder"]:r58,["getMeOrderReceiptPDF"]:r58,["getMePackage"]:r58,["getMePaymentIntent"]:r58,["getMePaymentMethod"]:r58,["getMeRefund"]:r58,["getMeReturn"]:r58,["getMeReturnResolution"]:r58,["getMeShipment"]:r58,["getMeSubscription"]:r58,["getMeSubscriptionPaymentRetry"]:r58,["listMeAddresses"]:r58,["listMeCreditNotes"]:r58,["listMeDeletionRequests"]:r58,["listMeEmailChangeRequests"]:r58,["listMeFlintWalletCards"]:r58,["listMeFulfillmentEvents"]:r58,["listMeFulfillments"]:r58,["listMeGiftCards"]:r58,["listMeGiftCardTransactions"]:r58,["listMeInvoices"]:r58,["listMeLicenseKeyActivations"]:r58,["listMeLicenseKeys"]:r58,["listMeOrderActivities"]:r58,["listMeOrders"]:r58,["listMePackages"]:r58,["listMePaymentIntents"]:r58,["listMePaymentMethods"]:r58,["listMeRefunds"]:r58,["listMeRememberedBuyers"]:r58,["listMeReturns"]:r58,["listMeShipments"]:r58,["listMeSubscriptionPaymentRetries"]:r58,["listMeSubscriptions"]:r58,["listMeTickets"]:r58,["pauseMeSubscription"]:r58,["releaseMeLicenseKeyActivation"]:r58,["removeMeGiftCard"]:r58,["renewMeSubscription"]:r58,["resendMeLicenseKey"]:r58,["resumeMeSubscription"]:r58,["revokeMeRememberedBuyer"]:r58,["revokeMeSession"]:r58,["saveMeGiftCard"]:r58,["sendMeOrderReceipt"]:r58,["skipMeSubscriptionCycle"]:r58,["updateMe"]:r58,["updateMeAddress"]:r58,["updateMeEmailPreferences"]:r58,["updateMeSubscription"]:r58,["updateMeSubscriptionLineItem"]:r58,["getMerchant"]:r59,["simulateMerchant"]:r59,["updateMerchant"]:r59,["createMerchantAccountSession"]:r60,["refreshMerchantAccountSession"]:r60,["getMerchantBillingBalance"]:r61,["listMerchantBillingBalances"]:r61,["listMerchantBillingEntries"]:r62,["getMerchantBillingInvoice"]:r63,["listMerchantBillingInvoices"]:r63,["cancelMerchantSignup"]:r64,["createMerchantSignup"]:r64,["getMerchantSignup"]:r64,["listMerchantSignups"]:r64,["resendMerchantSignupCode"]:r64,["rotateMerchantSignupAuthorizationCodes"]:r64,["verifyMerchantSignup"]:r64,["createModifierGroup"]:r65,["deleteModifierGroup"]:r65,["getModifierGroup"]:r65,["listModifierGroups"]:r65,["updateModifierGroup"]:r65,["createModifierSet"]:r66,["deleteModifierSet"]:r66,["getModifierSet"]:r66,["listModifierSets"]:r66,["updateModifierSet"]:r66,["createNotificationContact"]:r67,["deleteNotificationContact"]:r67,["getNotificationContact"]:r67,["listNotificationContacts"]:r67,["sendNotificationContactConfirmation"]:r67,["updateNotificationContact"]:r67,["authorizeCLIDevice"]:r68,["exchangeOAuthToken"]:r68,["listCLIContexts"]:r68,["previewPartnerInstallAuthorization"]:r68,["reauthorizeCLIDevice"]:r68,["revokeOAuthToken"]:r68,["advanceOnboarding"]:r69,["createOnboardingAccessLink"]:r69,["getOnboardingState"]:r69,["startOnboarding"]:r69,["verifyOnboardingEmail"]:r69,["getOpenAPISpec"]:r70,["createOrderEditPreview"]:r71,["applyOrderDiscount"]:r72,["applyOrderGiftCard"]:r72,["cancelOrderEdit"]:r72,["cancelOrderPaymentAttempt"]:r72,["closeOrder"]:r72,["createOrder"]:r72,["createOrderAccessLink"]:r72,["createOrderCharge"]:r72,["createOrderEdit"]:r72,["createOrderLineItems"]:r72,["deleteOrderCharge"]:r72,["deleteOrderLineItem"]:r72,["getOrder"]:r72,["getOrderEdit"]:r72,["getOrderPaymentAttempt"]:r72,["getOrderReceiptPDF"]:r72,["listOrderActivities"]:r72,["listOrderCharges"]:r72,["listOrderEdits"]:r72,["listOrderLineItems"]:r72,["listOrderPaymentAttempts"]:r72,["listOrders"]:r72,["payOrder"]:r72,["removeOrderDiscounts"]:r72,["removeOrderGiftCard"]:r72,["repriceOrderDiscounts"]:r72,["resolveOrderInventoryException"]:r72,["retryOrderEditRefund"]:r72,["sendOrderReceipt"]:r72,["updateOrder"]:r72,["updateOrderCharge"]:r72,["updateOrderLineItem"]:r72,["createPackage"]:r73,["createPackageItem"]:r73,["deletePackageItem"]:r73,["getPackage"]:r73,["getPackageItem"]:r73,["listPackageItems"]:r73,["listPackages"]:r73,["markPackageDelivered"]:r73,["markPackageDeliveryAttempted"]:r73,["markPackageException"]:r73,["markPackageInTransit"]:r73,["markPackageOutForDelivery"]:r73,["markPackagePacked"]:r73,["markPackageReturned"]:r73,["markPackageShipped"]:r73,["updatePackage"]:r73,["updatePackageItem"]:r73,["voidPackage"]:r73,["listMerchantPartnerAppInstalls"]:r74,["revokeMerchantPartnerAppInstall"]:r74,["acceptPartnerAppPlatformTerms"]:r75,["createPartnerApp"]:r75,["createPartnerAppCredential"]:r75,["deletePartnerApp"]:r75,["deletePartnerAppCredential"]:r75,["getPartnerApp"]:r75,["getPartnerAppCredential"]:r75,["getPartnerAppInstall"]:r75,["listPartnerAppCredentials"]:r75,["listPartnerAppInstalls"]:r75,["listPartnerApps"]:r75,["revokePartnerAppEnvironmentGrant"]:r75,["revokePartnerAppInstall"]:r75,["rotatePartnerAppSecret"]:r75,["updatePartnerApp"]:r75,["blockPaymentIntentAttemptSignals"]:r76,["cancelPaymentIntent"]:r76,["capturePaymentIntent"]:r76,["confirmPaymentIntent"]:r76,["createPaymentIntent"]:r76,["getPaymentIntent"]:r76,["listPaymentIntentActivities"]:r76,["listPaymentIntents"]:r76,["sendPaymentIntentReceipt"]:r76,["updatePaymentIntent"]:r76,["createPaymentLink"]:r77,["getPaymentLink"]:r77,["getPaymentLinkPublic"]:r77,["listPaymentLinks"]:r77,["resolvePaymentLink"]:r77,["updatePaymentLink"]:r77,["createPaymentMethodDomain"]:r78,["getPaymentMethodDomain"]:r78,["listPaymentMethodDomains"]:r78,["updatePaymentMethodDomain"]:r78,["createPaymentMethod"]:r79,["deletePaymentMethod"]:r79,["getPaymentMethod"]:r79,["listPaymentMethods"]:r79,["simulatePaymentMethod"]:r79,["approvePaymentReview"]:r80,["declinePaymentReview"]:r80,["getPaymentReview"]:r80,["listPaymentReviews"]:r80,["getPaymentSplit"]:r81,["listPaymentSplits"]:r81,["deletePayoutDestination"]:r82,["getPayoutDestination"]:r82,["listPayoutDestinations"]:r82,["updatePayoutDestination"]:r82,["getPayoutSettings"]:r83,["updatePayoutSettings"]:r83,["cancelPayout"]:r84,["createPayout"]:r84,["getPayout"]:r84,["listPayouts"]:r84,["getPlatformFeeBalanceTransaction"]:r85,["listPlatformFeeBalanceTransactions"]:r85,["listPlatformFeeBalances"]:r86,["getPlatformFeePayout"]:r87,["listPlatformFeePayouts"]:r87,["getPlatformFee"]:r88,["listPlatformFees"]:r88,["createPriceList"]:r89,["createPriceListPrices"]:r89,["deletePriceList"]:r89,["deletePriceListPrice"]:r89,["getPriceList"]:r89,["getPriceListPrice"]:r89,["listPriceListPrices"]:r89,["listPriceLists"]:r89,["updatePriceList"]:r89,["updatePriceListPrice"]:r89,["createPricePreview"]:r90,["createProduct"]:r91,["createProductVariant"]:r91,["deleteProduct"]:r91,["deleteProductVariant"]:r91,["getProduct"]:r91,["getProductOption"]:r91,["getProductVariant"]:r91,["listProductOptions"]:r91,["listProducts"]:r91,["listProductVariants"]:r91,["updateProduct"]:r91,["updateProductVariant"]:r91,["createPromotionCode"]:r92,["deletePromotionCode"]:r92,["getPromotionCode"]:r92,["listPromotionCodes"]:r92,["updatePromotionCode"]:r92,["createPromotion"]:r93,["deletePromotion"]:r93,["getPromotion"]:r93,["listPromotions"]:r93,["updatePromotion"]:r93,["createReader"]:r94,["createReaderConnectionSession"]:r94,["deleteReader"]:r94,["getReader"]:r94,["listReaders"]:r94,["simulateReader"]:r94,["updateReader"]:r94,["createRefundPreview"]:r95,["createRefund"]:r96,["getRefund"]:r96,["listRefunds"]:r96,["updateRefund"]:r96,["lookupRememberedBuyer"]:r97,["revokeRememberedBuyer"]:r97,["getReportDownload"]:r98,["createReport"]:r99,["getReport"]:r99,["listReports"]:r99,["getResourceTimeline"]:r100,["cancelReturnDisposition"]:r101,["createReturnDisposition"]:r101,["getReturnDisposition"]:r101,["listReturnDispositions"]:r101,["retryReturnDisposition"]:r101,["createReturnInspection"]:r102,["decideReturnInspectionLineItem"]:r102,["getReturnInspection"]:r102,["listReturnInspections"]:r102,["createReturnPolicy"]:r103,["createReturnPolicyRevision"]:r103,["deleteReturnPolicy"]:r103,["getReturnPolicy"]:r103,["getReturnPolicyRevision"]:r103,["listReturnPolicies"]:r103,["listReturnPolicyRevisions"]:r103,["updateReturnPolicy"]:r103,["createReturnPreview"]:r104,["createReturnReason"]:r105,["deleteReturnReason"]:r105,["getReturnReason"]:r105,["listReturnReasons"]:r105,["updateReturnReason"]:r105,["createReturnReceipt"]:r106,["getReturnReceipt"]:r106,["listReturnReceipts"]:r106,["verifyReturnReceiptLineItem"]:r106,["cancelReturnResolution"]:r107,["confirmReturnResolution"]:r107,["createReturnResolution"]:r107,["getReturnResolution"]:r107,["listReturnResolutions"]:r107,["releaseReturnResolution"]:r107,["retryReturnResolution"]:r107,["updateReturnResolution"]:r107,["cancelReturn"]:r108,["cancelReturnLineItem"]:r108,["completeReturn"]:r108,["createReturn"]:r108,["createReturnAccessLink"]:r108,["createReturnLineItem"]:r108,["decideReturn"]:r108,["deleteReturnLineItem"]:r108,["getReturn"]:r108,["getReturnLineItem"]:r108,["listReturnActivities"]:r108,["listReturnLineItems"]:r108,["listReturns"]:r108,["processReturn"]:r108,["reopenReturn"]:r108,["updateReturn"]:r108,["updateReturnLineItem"]:r108,["waiveReturnLineItemInspection"]:r108,["createRiskList"]:r109,["createRiskListItems"]:r109,["deleteRiskList"]:r109,["deleteRiskListItem"]:r109,["getRiskList"]:r109,["getRiskListItem"]:r109,["listRiskListItems"]:r109,["listRiskLists"]:r109,["updateRiskList"]:r109,["createRiskPreview"]:r110,["createRiskRule"]:r111,["deleteRiskRule"]:r111,["getRiskRule"]:r111,["getRiskRuleAttributes"]:r111,["listRiskRules"]:r111,["updateRiskRule"]:r111,["createSandbox"]:r112,["deleteSandbox"]:r112,["getSandbox"]:r112,["listSandboxes"]:r112,["resetSandbox"]:r112,["getEffectiveSettings"]:r113,["getSettings"]:r113,["updateSettings"]:r113,["createShipment"]:r114,["getShipment"]:r114,["listShipments"]:r114,["updateShipment"]:r114,["voidShipment"]:r114,["createShop"]:r115,["deleteShop"]:r115,["getShop"]:r115,["getShopListingPublic"]:r115,["getShopPublic"]:r115,["listShopListings"]:r115,["listShops"]:r115,["resolveShop"]:r115,["updateShop"]:r115,["createSubscriptionDeliveryMigration"]:r116,["getSubscriptionDeliveryMigration"]:r116,["listSubscriptionDeliveryMigrationFailures"]:r116,["listSubscriptionDeliveryMigrations"]:r116,["createSubscriptionOffer"]:r117,["deleteSubscriptionOffer"]:r117,["getSubscriptionOffer"]:r117,["listSubscriptionOffers"]:r117,["updateSubscriptionOffer"]:r117,["createSubscriptionPlan"]:r118,["deleteSubscriptionPlan"]:r118,["getSubscriptionPlan"]:r118,["listSubscriptionPlans"]:r118,["updateSubscriptionPlan"]:r118,["createSubscriptionPreview"]:r119,["applySubscriptionPromotion"]:r120,["cancelSubscription"]:r120,["changeSubscriptionPlan"]:r120,["changeSubscriptionQuantity"]:r120,["createSubscription"]:r120,["createSubscriptionAccessLink"]:r120,["createSubscriptionLineItem"]:r120,["createSubscriptionPaymentRetry"]:r120,["deleteSubscriptionLineItem"]:r120,["getSubscription"]:r120,["getSubscriptionPaymentRetry"]:r120,["listSubscriptionLineItems"]:r120,["listSubscriptionPaymentRetries"]:r120,["listSubscriptions"]:r120,["pauseSubscription"]:r120,["removeSubscriptionPromotions"]:r120,["renewSubscription"]:r120,["resumeSubscription"]:r120,["skipSubscriptionCycle"]:r120,["updateSubscription"]:r120,["updateSubscriptionLineItem"]:r120,["checkTaxCalculationCallbackConnection"]:r121,["createTaxCalculationCallback"]:r121,["createTaxCalculationCallbackTestDelivery"]:r121,["deleteTaxCalculationCallback"]:r121,["getTaxCalculationCallback"]:r121,["listTaxCalculationCallbacks"]:r121,["rotateTaxCalculationCallbackSecret"]:r121,["updateTaxCalculationCallback"]:r121,["connectTaxConnection"]:r122,["createTaxRegistration"]:r122,["deleteTaxRegistration"]:r122,["disconnectTaxConnection"]:r122,["getTaxConnection"]:r122,["getTaxRegistration"]:r122,["listTaxRegistrations"]:r122,["updateTaxRegistration"]:r122,["advanceTestClock"]:r123,["createTestClock"]:r123,["deleteTestClock"]:r123,["getTestClock"]:r123,["listTestClocks"]:r123,["checkInTicket"]:r124,["getTicket"]:r124,["listTickets"]:r124,["lookupTicket"]:r124,["rotateTicketCode"]:r124,["undoTicketCheckIn"]:r124,["updateTicket"]:r124,["voidTicket"]:r124,["createWebhookDelivery"]:r125,["getWebhookDelivery"]:r125,["listWebhookDeliveries"]:r125,["listWebhookDeliveryAttempts"]:r125,["resendWebhookDelivery"]:r125,["createWebhookEndpoint"]:r126,["createWebhookTestEvent"]:r126,["deleteWebhookEndpoint"]:r126,["getWebhookEndpoint"]:r126,["listWebhookEndpoints"]:r126,["rotateWebhookEndpointSecret"]:r126,["signWebhookEndpointDelivery"]:r126,["updateWebhookEndpoint"]:r126,["listWebhookEventTypes"]:r127,["getWebhookEvent"]:r128,["listWebhookEvents"]:r128,["streamWebhookEvents"]:r128,["createWorkloadIdentity"]:r129,["deleteWorkloadIdentity"]:r129,["getWorkloadIdentity"]:r129,["listWorkloadIdentities"]:r129,["updateWorkloadIdentity"]:r129}, webhook);
+const _sdkDescriptors = new DescriptorSource(settings, {["getAnalyticsOverview"]:r0,["getPaymentVolumeTimeseries"]:r0,["getSubscriptionAnalytics"]:r0,["listProductSales"]:r0,["createAPIKey"]:r1,["getAPIKey"]:r1,["listAPIKeys"]:r1,["revokeAPIKey"]:r1,["updateAPIKey"]:r1,["getAPIRequestLog"]:r2,["listAPIRequestLogs"]:r2,["getAuthContext"]:r3,["getBalanceTransaction"]:r4,["listBalanceTransactions"]:r4,["listBalances"]:r5,["createBundle"]:r6,["deleteBundle"]:r6,["getBundle"]:r6,["listBundleComponents"]:r6,["listBundles"]:r6,["updateBundle"]:r6,["createCategory"]:r7,["deleteCategory"]:r7,["getCategory"]:r7,["listCategories"]:r7,["updateCategory"]:r7,["closeCheckoutSession"]:r8,["confirmCheckoutSessionCustomerVerification"]:r8,["createCheckoutSession"]:r8,["createCheckoutSessionCustomerVerification"]:r8,["getCheckoutSession"]:r8,["getCheckoutSessionCustomerVerification"]:r8,["listCheckoutSessionCustomerVerifications"]:r8,["listCheckoutSessions"]:r8,["placeCheckoutSessionOnAccount"]:r8,["updateCheckoutSession"]:r8,["createCreditNote"]:r9,["createCreditNoteAllocation"]:r9,["getCreditNote"]:r9,["getCreditNoteAllocation"]:r9,["getCreditNotePDF"]:r9,["issueCreditNote"]:r9,["listCreditNoteAllocations"]:r9,["listCreditNotes"]:r9,["reverseCreditNoteAllocation"]:r9,["updateCreditNote"]:r9,["voidCreditNote"]:r9,["createCustomDomain"]:r10,["deleteCustomDomain"]:r10,["getCustomDomain"]:r10,["listCustomDomains"]:r10,["validateCustomDomain"]:r10,["createCustomerDeletionRequest"]:r11,["getCustomerDeletionRequest"]:r11,["listCustomerDeletionRequests"]:r11,["resolveCustomerDeletionRequest"]:r11,["createCustomerSession"]:r12,["refreshCustomerSession"]:r12,["revokeCustomerSession"]:r12,["confirmCustomerVerification"]:r13,["createCustomerVerification"]:r13,["getCustomerVerification"]:r13,["listCustomerVerifications"]:r13,["cancelCustomerEmailChangeRequest"]:r14,["createCustomer"]:r14,["createCustomerAccessLink"]:r14,["createCustomerAddress"]:r14,["createCustomerEmailChangeRequest"]:r14,["createCustomerTaxExemption"]:r14,["deleteCustomerAddress"]:r14,["deleteCustomerTaxExemption"]:r14,["getCustomer"]:r14,["getCustomerAddress"]:r14,["getCustomerEmailChangeRequest"]:r14,["getCustomerEmailPreferences"]:r14,["getCustomerTaxExemption"]:r14,["linkCustomerGuestPurchases"]:r14,["listCustomerAddresses"]:r14,["listCustomerEmailChangeRequests"]:r14,["listCustomers"]:r14,["listCustomerTaxExemptions"]:r14,["revokeCustomerSessions"]:r14,["updateCustomer"]:r14,["updateCustomerAddress"]:r14,["updateCustomerTaxExemption"]:r14,["createDeliveryLocationSet"]:r15,["deleteDeliveryLocationSet"]:r15,["getDeliveryLocationSet"]:r15,["listDeliveryLocationSets"]:r15,["updateDeliveryLocationSet"]:r15,["createDeliveryMethod"]:r16,["deleteDeliveryMethod"]:r16,["getDeliveryMethod"]:r16,["listDeliveryMethods"]:r16,["updateDeliveryMethod"]:r16,["createDeliveryPreview"]:r17,["assignToUnconfiguredDeliveryProfile"]:r18,["createDeliveryProfile"]:r18,["deleteDeliveryProfile"]:r18,["getDeliveryProfile"]:r18,["listDeliveryProfiles"]:r18,["updateDeliveryProfile"]:r18,["createDeliveryQuote"]:r19,["getDeliveryQuote"]:r19,["listDeliveryQuotes"]:r19,["checkDeliveryRateCallbackConnection"]:r20,["createDeliveryRateCallback"]:r20,["createDeliveryRateCallbackTestDelivery"]:r20,["deleteDeliveryRateCallback"]:r20,["getDeliveryRateCallback"]:r20,["listDeliveryRateCallbacks"]:r20,["rotateDeliveryRateCallbackSecret"]:r20,["updateDeliveryRateCallback"]:r20,["createDeliveryRevocation"]:r21,["getDeliveryRevocation"]:r21,["listDeliveryRevocations"]:r21,["createDeliverySelection"]:r22,["getDeliverySelection"]:r22,["listDeliverySelections"]:r22,["releaseDeliverySelection"]:r22,["createDeliveryZone"]:r23,["deleteDeliveryZone"]:r23,["getDeliveryZone"]:r23,["listDeliveryZones"]:r23,["updateDeliveryZone"]:r23,["createDemoSession"]:r24,["resetDemoSession"]:r24,["createDevice"]:r25,["deleteDevice"]:r25,["getDevice"]:r25,["listDevices"]:r25,["updateDevice"]:r25,["createDiscountPreview"]:r26,["acceptDispute"]:r27,["createDisputeResponseSession"]:r27,["getDispute"]:r27,["listDisputes"]:r27,["simulateDispute"]:r27,["lookupEmailPreferenceLink"]:r28,["unsubscribeEmailPreferenceLink"]:r28,["lookupEmailPreferences"]:r29,["completeFile"]:r30,["createFile"]:r30,["getFile"]:r30,["getFraudWarning"]:r31,["listFraudWarnings"]:r31,["createFulfillmentEvent"]:r32,["getFulfillmentEvent"]:r32,["listFulfillmentEvents"]:r32,["getFulfillmentNotification"]:r33,["listFulfillmentNotifications"]:r33,["acceptFulfillment"]:r34,["cancelFulfillment"]:r34,["completeFulfillment"]:r34,["createFulfillment"]:r34,["dispatchFulfillment"]:r34,["failFulfillment"]:r34,["getFulfillment"]:r34,["holdFulfillment"]:r34,["listFulfillments"]:r34,["markFulfillmentNoShow"]:r34,["markFulfillmentPacked"]:r34,["markFulfillmentPicked"]:r34,["markFulfillmentPreparing"]:r34,["markFulfillmentReady"]:r34,["releaseFulfillmentHold"]:r34,["scheduleFulfillment"]:r34,["startFulfillment"]:r34,["updateFulfillment"]:r34,["createGiftCardFundingDisposition"]:r35,["getGiftCardFundingDisposition"]:r35,["listGiftCardFundingDispositions"]:r35,["listGiftCardImportAllowances"]:r36,["createGiftCardLoad"]:r37,["getGiftCardLoad"]:r37,["listGiftCardLoads"]:r37,["cancelGiftCardNotification"]:r38,["createGiftCardNotification"]:r38,["getGiftCardNotification"]:r38,["listGiftCardNotifications"]:r38,["cancelGiftCardRedemption"]:r39,["captureGiftCardRedemption"]:r39,["createGiftCardRedemption"]:r39,["getGiftCardRedemption"]:r39,["listGiftCardRedemptions"]:r39,["listGiftCardTransactions"]:r40,["adjustGiftCardBalance"]:r41,["cashOutGiftCard"]:r41,["closeGiftCard"]:r41,["createGiftCard"]:r41,["freezeGiftCard"]:r41,["getGiftCard"]:r41,["listGiftCards"]:r41,["lookupGiftCard"]:r41,["rotateGiftCardCode"]:r41,["unfreezeGiftCard"]:r41,["updateGiftCard"]:r41,["cancelImport"]:r42,["createImport"]:r42,["createImportEntries"]:r42,["getImport"]:r42,["listImportEntries"]:r42,["listImports"]:r42,["removeImportRecords"]:r42,["startImport"]:r42,["createInventoryAdjustment"]:r43,["getInventoryAdjustment"]:r43,["listInventoryAdjustments"]:r43,["createInventoryAllocationPolicy"]:r44,["deleteInventoryAllocationPolicy"]:r44,["getInventoryAllocationPolicy"]:r44,["getInventoryAllocationPolicyRevision"]:r44,["listInventoryAllocationPolicies"]:r44,["listInventoryAllocationPolicyRevisions"]:r44,["updateInventoryAllocationPolicy"]:r44,["applyInventoryCount"]:r45,["cancelInventoryCount"]:r45,["createInventoryCount"]:r45,["getInventoryCount"]:r45,["listInventoryCounts"]:r45,["updateInventoryCount"]:r45,["createInventoryItem"]:r46,["deleteInventoryItem"]:r46,["getInventoryItem"]:r46,["listInventoryItems"]:r46,["updateInventoryItem"]:r46,["getInventoryLevel"]:r47,["listInventoryLevels"]:r47,["updateInventoryLevel"]:r47,["getInventoryMovement"]:r48,["listInventoryMovements"]:r48,["createInventoryReceipt"]:r49,["getInventoryReceipt"]:r49,["listInventoryReceipts"]:r49,["commitInventoryReservation"]:r50,["consumeInventoryReservation"]:r50,["createInventoryReservation"]:r50,["getInventoryReservation"]:r50,["listInventoryReservations"]:r50,["releaseInventoryReservation"]:r50,["updateInventoryReservation"]:r50,["cancelInventoryTransfer"]:r51,["createInventoryTransfer"]:r51,["departInventoryTransfer"]:r51,["getInventoryTransfer"]:r51,["listInventoryTransfers"]:r51,["receiveInventoryTransfer"]:r51,["reportInventoryTransferLoss"]:r51,["returnInventoryTransferToOrigin"]:r51,["updateInventoryTransfer"]:r51,["createInvoicePaymentTerm"]:r52,["deleteInvoicePaymentTerm"]:r52,["getInvoicePaymentTerm"]:r52,["listInvoicePaymentTerms"]:r52,["updateInvoicePaymentTerm"]:r52,["cancelInvoicePaymentAttempt"]:r53,["collectInvoice"]:r53,["createInvoice"]:r53,["createInvoiceLateFee"]:r53,["createInvoiceManualPayment"]:r53,["getInvoice"]:r53,["getInvoiceManualPayment"]:r53,["getInvoicePaymentAttempt"]:r53,["getInvoicePDF"]:r53,["issueInvoice"]:r53,["listInvoiceActivities"]:r53,["listInvoiceDeliveryAttempts"]:r53,["listInvoiceLateFees"]:r53,["listInvoiceManualPayments"]:r53,["listInvoicePaymentAttempts"]:r53,["listInvoices"]:r53,["markInvoiceUncollectible"]:r53,["regenerateInvoicePublicLink"]:r53,["reverseInvoiceManualPayment"]:r53,["sendInvoiceReminder"]:r53,["updateInvoice"]:r53,["voidInvoice"]:r53,["waiveInvoiceLateFee"]:r53,["createLicenseKeyActivation"]:r54,["getLicenseKeyActivation"]:r54,["listLicenseKeyActivations"]:r54,["releaseLicenseKeyActivation"]:r54,["createLicenseKeyPool"]:r55,["createLicenseKeyPoolKeys"]:r55,["deleteLicenseKeyPool"]:r55,["getLicenseKeyPool"]:r55,["listLicenseKeyPoolKeys"]:r55,["listLicenseKeyPools"]:r55,["removeLicenseKeyPoolKeys"]:r55,["updateLicenseKeyPool"]:r55,["disableLicenseKey"]:r56,["getLicenseKey"]:r56,["listLicenseKeys"]:r56,["lookupLicenseKey"]:r56,["reinstateLicenseKey"]:r56,["resendLicenseKey"]:r56,["revealLicenseKey"]:r56,["rotateLicenseKeyKey"]:r56,["updateLicenseKey"]:r56,["validateLicenseKey"]:r56,["createLocation"]:r57,["deleteLocation"]:r57,["getLocation"]:r57,["listLocations"]:r57,["updateLocation"]:r57,["createLoyaltyAccount"]:r58,["deleteLoyaltyAccount"]:r58,["getLoyaltyAccount"]:r58,["listLoyaltyAccounts"]:r58,["updateLoyaltyAccount"]:r58,["createLoyaltyProgram"]:r59,["deleteLoyaltyProgram"]:r59,["getLoyaltyProgram"]:r59,["listLoyaltyPrograms"]:r59,["updateLoyaltyProgram"]:r59,["createLoyaltyRewardPreview"]:r60,["createLoyaltyReward"]:r61,["deleteLoyaltyReward"]:r61,["getLoyaltyReward"]:r61,["listLoyaltyRewards"]:r61,["updateLoyaltyReward"]:r61,["createLoyaltyTransaction"]:r62,["getLoyaltyTransaction"]:r62,["listLoyaltyTransactions"]:r62,["cancelMeReturn"]:r63,["cancelMeSubscription"]:r63,["changeMeSubscriptionPlan"]:r63,["changeMeSubscriptionQuantity"]:r63,["confirmMeEmailChangeRequest"]:r63,["createMeAddress"]:r63,["createMeCheckoutSession"]:r63,["createMeDeletionRequest"]:r63,["createMeEmailChangeRequest"]:r63,["createMeFlintWalletStoreSetup"]:r63,["createMeLoyaltyAccount"]:r63,["createMePaymentMethod"]:r63,["createMePricePreview"]:r63,["createMeReturn"]:r63,["createMeReturnPreview"]:r63,["createMeSubscriptionPaymentRetry"]:r63,["createMeSubscriptionPreview"]:r63,["deleteMeAddress"]:r63,["deleteMeLoyaltyAccount"]:r63,["deleteMePaymentMethod"]:r63,["getMe"]:r63,["getMeAddress"]:r63,["getMeCreditNote"]:r63,["getMeCreditNotePDF"]:r63,["getMeDeletionRequest"]:r63,["getMeEmailChangeRequest"]:r63,["getMeEmailPreferences"]:r63,["getMeFulfillment"]:r63,["getMeGiftCard"]:r63,["getMeInvoice"]:r63,["getMeInvoicePDF"]:r63,["getMeOrder"]:r63,["getMeOrderReceiptPDF"]:r63,["getMePackage"]:r63,["getMePaymentIntent"]:r63,["getMePaymentMethod"]:r63,["getMeRefund"]:r63,["getMeReturn"]:r63,["getMeReturnResolution"]:r63,["getMeShipment"]:r63,["getMeSubscription"]:r63,["getMeSubscriptionPaymentRetry"]:r63,["listMeAddresses"]:r63,["listMeCreditNotes"]:r63,["listMeDeletionRequests"]:r63,["listMeEmailChangeRequests"]:r63,["listMeFlintWalletCards"]:r63,["listMeFulfillmentEvents"]:r63,["listMeFulfillments"]:r63,["listMeGiftCards"]:r63,["listMeGiftCardTransactions"]:r63,["listMeInvoices"]:r63,["listMeLicenseKeyActivations"]:r63,["listMeLicenseKeys"]:r63,["listMeLoyaltyAccounts"]:r63,["listMeLoyaltyPrograms"]:r63,["listMeLoyaltyRewards"]:r63,["listMeLoyaltyTransactions"]:r63,["listMeOrderActivities"]:r63,["listMeOrders"]:r63,["listMePackages"]:r63,["listMePaymentIntents"]:r63,["listMePaymentMethods"]:r63,["listMeRefunds"]:r63,["listMeRememberedBuyers"]:r63,["listMeReturns"]:r63,["listMeShipments"]:r63,["listMeSubscriptionPaymentRetries"]:r63,["listMeSubscriptions"]:r63,["listMeTickets"]:r63,["pauseMeSubscription"]:r63,["releaseMeLicenseKeyActivation"]:r63,["removeMeGiftCard"]:r63,["renewMeSubscription"]:r63,["resendMeLicenseKey"]:r63,["resumeMeSubscription"]:r63,["revokeMeRememberedBuyer"]:r63,["revokeMeSession"]:r63,["saveMeGiftCard"]:r63,["sendMeOrderReceipt"]:r63,["skipMeSubscriptionCycle"]:r63,["updateMe"]:r63,["updateMeAddress"]:r63,["updateMeEmailPreferences"]:r63,["updateMeSubscription"]:r63,["updateMeSubscriptionLineItem"]:r63,["getMerchant"]:r64,["simulateMerchant"]:r64,["updateMerchant"]:r64,["createMerchantAccountSession"]:r65,["refreshMerchantAccountSession"]:r65,["getMerchantBillingBalance"]:r66,["listMerchantBillingBalances"]:r66,["listMerchantBillingEntries"]:r67,["getMerchantBillingInvoice"]:r68,["listMerchantBillingInvoices"]:r68,["cancelMerchantSignup"]:r69,["createMerchantSignup"]:r69,["getMerchantSignup"]:r69,["listMerchantSignups"]:r69,["resendMerchantSignupCode"]:r69,["rotateMerchantSignupAuthorizationCodes"]:r69,["verifyMerchantSignup"]:r69,["createModifierGroup"]:r70,["deleteModifierGroup"]:r70,["getModifierGroup"]:r70,["listModifierGroups"]:r70,["updateModifierGroup"]:r70,["createModifierSet"]:r71,["deleteModifierSet"]:r71,["getModifierSet"]:r71,["listModifierSets"]:r71,["updateModifierSet"]:r71,["createNotificationContact"]:r72,["deleteNotificationContact"]:r72,["getNotificationContact"]:r72,["listNotificationContacts"]:r72,["sendNotificationContactConfirmation"]:r72,["updateNotificationContact"]:r72,["authorizeCLIDevice"]:r73,["exchangeOAuthToken"]:r73,["listCLIContexts"]:r73,["previewPartnerInstallAuthorization"]:r73,["reauthorizeCLIDevice"]:r73,["revokeOAuthToken"]:r73,["advanceOnboarding"]:r74,["createOnboardingAccessLink"]:r74,["getOnboardingState"]:r74,["startOnboarding"]:r74,["verifyOnboardingEmail"]:r74,["getOpenAPISpec"]:r75,["createOrderEditPreview"]:r76,["applyOrderDiscount"]:r77,["applyOrderGiftCard"]:r77,["cancelOrderEdit"]:r77,["cancelOrderPaymentAttempt"]:r77,["closeOrder"]:r77,["createOrder"]:r77,["createOrderAccessLink"]:r77,["createOrderCharge"]:r77,["createOrderEdit"]:r77,["createOrderLineItems"]:r77,["deleteOrderCharge"]:r77,["deleteOrderLineItem"]:r77,["getOrder"]:r77,["getOrderEdit"]:r77,["getOrderPaymentAttempt"]:r77,["getOrderReceiptPDF"]:r77,["listOrderActivities"]:r77,["listOrderCharges"]:r77,["listOrderEdits"]:r77,["listOrderLineItems"]:r77,["listOrderPaymentAttempts"]:r77,["listOrders"]:r77,["payOrder"]:r77,["removeOrderDiscounts"]:r77,["removeOrderGiftCard"]:r77,["repriceOrderDiscounts"]:r77,["resolveOrderInventoryException"]:r77,["retryOrderEditRefund"]:r77,["sendOrderReceipt"]:r77,["updateOrder"]:r77,["updateOrderCharge"]:r77,["updateOrderLineItem"]:r77,["createPackage"]:r78,["createPackageItem"]:r78,["deletePackageItem"]:r78,["getPackage"]:r78,["getPackageItem"]:r78,["listPackageItems"]:r78,["listPackages"]:r78,["markPackageDelivered"]:r78,["markPackageDeliveryAttempted"]:r78,["markPackageException"]:r78,["markPackageInTransit"]:r78,["markPackageOutForDelivery"]:r78,["markPackagePacked"]:r78,["markPackageReturned"]:r78,["markPackageShipped"]:r78,["updatePackage"]:r78,["updatePackageItem"]:r78,["voidPackage"]:r78,["listMerchantPartnerAppInstalls"]:r79,["revokeMerchantPartnerAppInstall"]:r79,["acceptPartnerAppPlatformTerms"]:r80,["createPartnerApp"]:r80,["createPartnerAppCredential"]:r80,["deletePartnerApp"]:r80,["deletePartnerAppCredential"]:r80,["getPartnerApp"]:r80,["getPartnerAppCredential"]:r80,["getPartnerAppInstall"]:r80,["listPartnerAppCredentials"]:r80,["listPartnerAppInstalls"]:r80,["listPartnerApps"]:r80,["revokePartnerAppEnvironmentGrant"]:r80,["revokePartnerAppInstall"]:r80,["rotatePartnerAppSecret"]:r80,["updatePartnerApp"]:r80,["blockPaymentIntentAttemptSignals"]:r81,["cancelPaymentIntent"]:r81,["capturePaymentIntent"]:r81,["confirmPaymentIntent"]:r81,["createPaymentIntent"]:r81,["getPaymentIntent"]:r81,["listPaymentIntentActivities"]:r81,["listPaymentIntents"]:r81,["sendPaymentIntentReceipt"]:r81,["updatePaymentIntent"]:r81,["createPaymentLink"]:r82,["getPaymentLink"]:r82,["getPaymentLinkPublic"]:r82,["listPaymentLinks"]:r82,["resolvePaymentLink"]:r82,["updatePaymentLink"]:r82,["createPaymentMethodDomain"]:r83,["getPaymentMethodDomain"]:r83,["listPaymentMethodDomains"]:r83,["updatePaymentMethodDomain"]:r83,["createPaymentMethod"]:r84,["deletePaymentMethod"]:r84,["getPaymentMethod"]:r84,["listPaymentMethods"]:r84,["simulatePaymentMethod"]:r84,["approvePaymentReview"]:r85,["declinePaymentReview"]:r85,["getPaymentReview"]:r85,["listPaymentReviews"]:r85,["getPaymentSplit"]:r86,["listPaymentSplits"]:r86,["deletePayoutDestination"]:r87,["getPayoutDestination"]:r87,["listPayoutDestinations"]:r87,["updatePayoutDestination"]:r87,["getPayoutSettings"]:r88,["updatePayoutSettings"]:r88,["cancelPayout"]:r89,["createPayout"]:r89,["getPayout"]:r89,["listPayouts"]:r89,["getPlatformFeeBalanceTransaction"]:r90,["listPlatformFeeBalanceTransactions"]:r90,["listPlatformFeeBalances"]:r91,["getPlatformFeePayout"]:r92,["listPlatformFeePayouts"]:r92,["getPlatformFee"]:r93,["listPlatformFees"]:r93,["createPriceList"]:r94,["createPriceListPrices"]:r94,["deletePriceList"]:r94,["deletePriceListPrice"]:r94,["getPriceList"]:r94,["getPriceListPrice"]:r94,["listPriceListPrices"]:r94,["listPriceLists"]:r94,["updatePriceList"]:r94,["updatePriceListPrice"]:r94,["createPricePreview"]:r95,["createProduct"]:r96,["createProductVariant"]:r96,["deleteProduct"]:r96,["deleteProductVariant"]:r96,["getProduct"]:r96,["getProductOption"]:r96,["getProductVariant"]:r96,["listProductOptions"]:r96,["listProducts"]:r96,["listProductVariants"]:r96,["updateProduct"]:r96,["updateProductVariant"]:r96,["createPromotionCode"]:r97,["deletePromotionCode"]:r97,["getPromotionCode"]:r97,["listPromotionCodes"]:r97,["updatePromotionCode"]:r97,["createPromotion"]:r98,["deletePromotion"]:r98,["getPromotion"]:r98,["listPromotions"]:r98,["updatePromotion"]:r98,["createReader"]:r99,["createReaderConnectionSession"]:r99,["deleteReader"]:r99,["getReader"]:r99,["listReaders"]:r99,["simulateReader"]:r99,["updateReader"]:r99,["createRefundPreview"]:r100,["createRefund"]:r101,["getRefund"]:r101,["listRefunds"]:r101,["updateRefund"]:r101,["lookupRememberedBuyer"]:r102,["revokeRememberedBuyer"]:r102,["getReportDownload"]:r103,["createReport"]:r104,["getReport"]:r104,["listReports"]:r104,["getResourceTimeline"]:r105,["cancelReturnDisposition"]:r106,["createReturnDisposition"]:r106,["getReturnDisposition"]:r106,["listReturnDispositions"]:r106,["retryReturnDisposition"]:r106,["createReturnInspection"]:r107,["decideReturnInspectionLineItem"]:r107,["getReturnInspection"]:r107,["listReturnInspections"]:r107,["createReturnPolicy"]:r108,["createReturnPolicyRevision"]:r108,["deleteReturnPolicy"]:r108,["getReturnPolicy"]:r108,["getReturnPolicyRevision"]:r108,["listReturnPolicies"]:r108,["listReturnPolicyRevisions"]:r108,["updateReturnPolicy"]:r108,["createReturnPreview"]:r109,["createReturnReason"]:r110,["deleteReturnReason"]:r110,["getReturnReason"]:r110,["listReturnReasons"]:r110,["updateReturnReason"]:r110,["createReturnReceipt"]:r111,["getReturnReceipt"]:r111,["listReturnReceipts"]:r111,["verifyReturnReceiptLineItem"]:r111,["cancelReturnResolution"]:r112,["confirmReturnResolution"]:r112,["createReturnResolution"]:r112,["getReturnResolution"]:r112,["listReturnResolutions"]:r112,["releaseReturnResolution"]:r112,["retryReturnResolution"]:r112,["updateReturnResolution"]:r112,["cancelReturn"]:r113,["cancelReturnLineItem"]:r113,["completeReturn"]:r113,["createReturn"]:r113,["createReturnAccessLink"]:r113,["createReturnLineItem"]:r113,["decideReturn"]:r113,["deleteReturnLineItem"]:r113,["getReturn"]:r113,["getReturnLineItem"]:r113,["listReturnActivities"]:r113,["listReturnLineItems"]:r113,["listReturns"]:r113,["processReturn"]:r113,["reopenReturn"]:r113,["updateReturn"]:r113,["updateReturnLineItem"]:r113,["waiveReturnLineItemInspection"]:r113,["createRiskList"]:r114,["createRiskListItems"]:r114,["deleteRiskList"]:r114,["deleteRiskListItem"]:r114,["getRiskList"]:r114,["getRiskListItem"]:r114,["listRiskListItems"]:r114,["listRiskLists"]:r114,["updateRiskList"]:r114,["createRiskPreview"]:r115,["createRiskRule"]:r116,["deleteRiskRule"]:r116,["getRiskRule"]:r116,["getRiskRuleAttributes"]:r116,["listRiskRules"]:r116,["updateRiskRule"]:r116,["createSandbox"]:r117,["deleteSandbox"]:r117,["getSandbox"]:r117,["listSandboxes"]:r117,["resetSandbox"]:r117,["getEffectiveSettings"]:r118,["getSettings"]:r118,["updateSettings"]:r118,["createShipment"]:r119,["getShipment"]:r119,["listShipments"]:r119,["updateShipment"]:r119,["voidShipment"]:r119,["createShop"]:r120,["deleteShop"]:r120,["getShop"]:r120,["getShopListingPublic"]:r120,["getShopPublic"]:r120,["listShopListings"]:r120,["listShops"]:r120,["resolveShop"]:r120,["updateShop"]:r120,["createSubscriptionDeliveryMigration"]:r121,["getSubscriptionDeliveryMigration"]:r121,["listSubscriptionDeliveryMigrationFailures"]:r121,["listSubscriptionDeliveryMigrations"]:r121,["createSubscriptionOffer"]:r122,["deleteSubscriptionOffer"]:r122,["getSubscriptionOffer"]:r122,["listSubscriptionOffers"]:r122,["updateSubscriptionOffer"]:r122,["createSubscriptionPlan"]:r123,["deleteSubscriptionPlan"]:r123,["getSubscriptionPlan"]:r123,["listSubscriptionPlans"]:r123,["updateSubscriptionPlan"]:r123,["createSubscriptionPreview"]:r124,["applySubscriptionPromotion"]:r125,["cancelSubscription"]:r125,["changeSubscriptionPlan"]:r125,["changeSubscriptionQuantity"]:r125,["createSubscription"]:r125,["createSubscriptionAccessLink"]:r125,["createSubscriptionLineItem"]:r125,["createSubscriptionPaymentRetry"]:r125,["deleteSubscriptionLineItem"]:r125,["getSubscription"]:r125,["getSubscriptionPaymentRetry"]:r125,["listSubscriptionLineItems"]:r125,["listSubscriptionPaymentRetries"]:r125,["listSubscriptions"]:r125,["pauseSubscription"]:r125,["removeSubscriptionPromotions"]:r125,["renewSubscription"]:r125,["resumeSubscription"]:r125,["skipSubscriptionCycle"]:r125,["updateSubscription"]:r125,["updateSubscriptionLineItem"]:r125,["checkTaxCalculationCallbackConnection"]:r126,["createTaxCalculationCallback"]:r126,["createTaxCalculationCallbackTestDelivery"]:r126,["deleteTaxCalculationCallback"]:r126,["getTaxCalculationCallback"]:r126,["listTaxCalculationCallbacks"]:r126,["rotateTaxCalculationCallbackSecret"]:r126,["updateTaxCalculationCallback"]:r126,["connectTaxConnection"]:r127,["createTaxRegistration"]:r127,["deleteTaxRegistration"]:r127,["disconnectTaxConnection"]:r127,["getTaxConnection"]:r127,["getTaxRegistration"]:r127,["listTaxRegistrations"]:r127,["updateTaxRegistration"]:r127,["advanceTestClock"]:r128,["createTestClock"]:r128,["deleteTestClock"]:r128,["getTestClock"]:r128,["listTestClocks"]:r128,["checkInTicket"]:r129,["getTicket"]:r129,["listTickets"]:r129,["lookupTicket"]:r129,["rotateTicketCode"]:r129,["undoTicketCheckIn"]:r129,["updateTicket"]:r129,["voidTicket"]:r129,["createWebhookDelivery"]:r130,["getWebhookDelivery"]:r130,["listWebhookDeliveries"]:r130,["listWebhookDeliveryAttempts"]:r130,["resendWebhookDelivery"]:r130,["createWebhookEndpoint"]:r131,["createWebhookTestEvent"]:r131,["deleteWebhookEndpoint"]:r131,["getWebhookEndpoint"]:r131,["listWebhookEndpoints"]:r131,["rotateWebhookEndpointSecret"]:r131,["signWebhookEndpointDelivery"]:r131,["updateWebhookEndpoint"]:r131,["listWebhookEventTypes"]:r132,["getWebhookEvent"]:r133,["listWebhookEvents"]:r133,["streamWebhookEvents"]:r133,["createWorkloadIdentity"]:r134,["deleteWorkloadIdentity"]:r134,["getWorkloadIdentity"]:r134,["listWorkloadIdentities"]:r134,["updateWorkloadIdentity"]:r134}, webhook);
 
 export class Client {
   #runtime;
@@ -181,6 +186,48 @@ export class Client {
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("getSubscriptionAnalytics", result, path))),
+      listProductSales: async (params, options) => this.#runtime.request("listProductSales", _sdkRequestInput([], [], [
+  "period_start_at",
+  "period_end_at",
+  "currency",
+  "sort_by",
+  "page_size",
+  "page_token",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listProductSales", result, path))),
+      listProductSalesPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listProductSales", _sdkRequestInput([], [], [
+  "period_start_at",
+  "period_end_at",
+  "currency",
+  "sort_by",
+  "page_size",
+  "page_token",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listProductSales", result, path)),
+      listProductSalesItems: (params, options) => this.#runtime.items("listProductSales", _sdkRequestInput([], [], [
+  "period_start_at",
+  "period_end_at",
+  "currency",
+  "sort_by",
+  "page_size",
+  "page_token",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
     });
     this.apiKeys = Object.freeze({
       create: async (params, options) => this.#runtime.request("createAPIKey", _sdkRequestInput([], [], [], true, true, params, [
@@ -865,6 +912,17 @@ export class Client {
   "Flint-Version",
   "X-Request-Id"
 ]), options),
+      placeOnAccount: async (checkout_session_id, params, options) => this.#runtime.request("placeCheckoutSessionOnAccount", _sdkRequestInput([
+  "checkout_session_id"
+], [checkout_session_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("placeCheckoutSessionOnAccount", result, path))),
       update: async (checkout_session_id, params, options) => this.#runtime.request("updateCheckoutSession", _sdkRequestInput([
   "checkout_session_id"
 ], [checkout_session_id], [
@@ -1493,6 +1551,9 @@ export class Client {
   "created_before",
   "updated_after",
   "updated_before",
+  "last_purchase_after",
+  "last_purchase_before",
+  "subscription_status",
   "expand",
   "Flint-Merchant-Id",
   "Flint-Mode",
@@ -1520,6 +1581,9 @@ export class Client {
   "created_before",
   "updated_after",
   "updated_before",
+  "last_purchase_after",
+  "last_purchase_before",
+  "subscription_status",
   "expand",
   "Flint-Merchant-Id",
   "Flint-Mode",
@@ -1547,6 +1611,9 @@ export class Client {
   "created_before",
   "updated_after",
   "updated_before",
+  "last_purchase_after",
+  "last_purchase_before",
+  "subscription_status",
   "expand",
   "Flint-Merchant-Id",
   "Flint-Mode",
@@ -3548,6 +3615,7 @@ export class Client {
   "customer_id",
   "external_reference_id",
   "idempotency_key",
+  "last4",
   "page_size",
   "page_token",
   "status",
@@ -3564,6 +3632,7 @@ export class Client {
   "customer_id",
   "external_reference_id",
   "idempotency_key",
+  "last4",
   "page_size",
   "page_token",
   "status",
@@ -3580,6 +3649,7 @@ export class Client {
   "customer_id",
   "external_reference_id",
   "idempotency_key",
+  "last4",
   "page_size",
   "page_token",
   "status",
@@ -3681,6 +3751,7 @@ export class Client {
   "page_token",
   "status",
   "outcome",
+  "removal_status",
   "key",
   "Flint-Merchant-Id",
   "Flint-Mode",
@@ -3696,6 +3767,7 @@ export class Client {
   "page_token",
   "status",
   "outcome",
+  "removal_status",
   "key",
   "Flint-Merchant-Id",
   "Flint-Mode",
@@ -3711,6 +3783,7 @@ export class Client {
   "page_token",
   "status",
   "outcome",
+  "removal_status",
   "key",
   "Flint-Merchant-Id",
   "Flint-Mode",
@@ -3764,6 +3837,17 @@ export class Client {
   "Flint-Version",
   "X-Request-Id"
 ]), options),
+      removeRecords: async (import_id, params, options) => this.#runtime.request("removeImportRecords", _sdkRequestInput([
+  "import_id"
+], [import_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("removeImportRecords", result, path))),
       start: async (import_id, params, options) => this.#runtime.request("startImport", _sdkRequestInput([
   "import_id"
 ], [import_id], [
@@ -5750,6 +5834,328 @@ export class Client {
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("updateLocation", result, path))),
     });
+    this.loyaltyAccounts = Object.freeze({
+      create: async (params, options) => this.#runtime.request("createLoyaltyAccount", _sdkRequestInput([], [], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createLoyaltyAccount", result, path))),
+      delete: async (loyalty_account_id, params, options) => this.#runtime.request("deleteLoyaltyAccount", _sdkRequestInput([
+  "loyalty_account_id"
+], [loyalty_account_id], [
+  "expected_version",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteLoyaltyAccount", result, path))),
+      get: async (loyalty_account_id, params, options) => this.#runtime.request("getLoyaltyAccount", _sdkRequestInput([
+  "loyalty_account_id"
+], [loyalty_account_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("getLoyaltyAccount", result, path))),
+      list: async (params, options) => this.#runtime.request("listLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id",
+  "customer_id",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listLoyaltyAccounts", result, path))),
+      listPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id",
+  "customer_id",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listLoyaltyAccounts", result, path)),
+      listItems: (params, options) => this.#runtime.items("listLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id",
+  "customer_id",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      update: async (loyalty_account_id, params, options) => this.#runtime.request("updateLoyaltyAccount", _sdkRequestInput([
+  "loyalty_account_id"
+], [loyalty_account_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("updateLoyaltyAccount", result, path))),
+    });
+    this.loyaltyPrograms = Object.freeze({
+      create: async (params, options) => this.#runtime.request("createLoyaltyProgram", _sdkRequestInput([], [], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createLoyaltyProgram", result, path))),
+      delete: async (loyalty_program_id, params, options) => this.#runtime.request("deleteLoyaltyProgram", _sdkRequestInput([
+  "loyalty_program_id"
+], [loyalty_program_id], [
+  "expected_version",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteLoyaltyProgram", result, path))),
+      get: async (loyalty_program_id, params, options) => this.#runtime.request("getLoyaltyProgram", _sdkRequestInput([
+  "loyalty_program_id"
+], [loyalty_program_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("getLoyaltyProgram", result, path))),
+      list: async (params, options) => this.#runtime.request("listLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listLoyaltyPrograms", result, path))),
+      listPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listLoyaltyPrograms", result, path)),
+      listItems: (params, options) => this.#runtime.items("listLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      update: async (loyalty_program_id, params, options) => this.#runtime.request("updateLoyaltyProgram", _sdkRequestInput([
+  "loyalty_program_id"
+], [loyalty_program_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("updateLoyaltyProgram", result, path))),
+    });
+    this.loyaltyRewardPreviews = Object.freeze({
+      create: async (params, options) => this.#runtime.request("createLoyaltyRewardPreview", _sdkRequestInput([], [], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createLoyaltyRewardPreview", result, path))),
+    });
+    this.loyaltyRewards = Object.freeze({
+      create: async (params, options) => this.#runtime.request("createLoyaltyReward", _sdkRequestInput([], [], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createLoyaltyReward", result, path))),
+      delete: async (loyalty_reward_id, params, options) => this.#runtime.request("deleteLoyaltyReward", _sdkRequestInput([
+  "loyalty_reward_id"
+], [loyalty_reward_id], [
+  "expected_version",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteLoyaltyReward", result, path))),
+      get: async (loyalty_reward_id, params, options) => this.#runtime.request("getLoyaltyReward", _sdkRequestInput([
+  "loyalty_reward_id"
+], [loyalty_reward_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("getLoyaltyReward", result, path))),
+      list: async (params, options) => this.#runtime.request("listLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listLoyaltyRewards", result, path))),
+      listPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listLoyaltyRewards", result, path)),
+      listItems: (params, options) => this.#runtime.items("listLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id",
+  "status",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      update: async (loyalty_reward_id, params, options) => this.#runtime.request("updateLoyaltyReward", _sdkRequestInput([
+  "loyalty_reward_id"
+], [loyalty_reward_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("updateLoyaltyReward", result, path))),
+    });
+    this.loyaltyTransactions = Object.freeze({
+      create: async (params, options) => this.#runtime.request("createLoyaltyTransaction", _sdkRequestInput([], [], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createLoyaltyTransaction", result, path))),
+      get: async (loyalty_transaction_id, params, options) => this.#runtime.request("getLoyaltyTransaction", _sdkRequestInput([
+  "loyalty_transaction_id"
+], [loyalty_transaction_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("getLoyaltyTransaction", result, path))),
+      list: async (params, options) => this.#runtime.request("listLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before",
+  "customer_id",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listLoyaltyTransactions", result, path))),
+      listPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before",
+  "customer_id",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listLoyaltyTransactions", result, path)),
+      listItems: (params, options) => this.#runtime.items("listLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before",
+  "customer_id",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+    });
     this.me = Object.freeze({
       cancelReturn: async (return_id, params, options) => this.#runtime.request("cancelMeReturn", _sdkRequestInput([
   "return_id"
@@ -5813,6 +6219,11 @@ export class Client {
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createMeFlintWalletStoreSetup", result, path))),
+      createLoyaltyAccount: async (params, options) => this.#runtime.request("createMeLoyaltyAccount", _sdkRequestInput([], [], [], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createMeLoyaltyAccount", result, path))),
       createPaymentMethod: async (params, options) => this.#runtime.request("createMePaymentMethod", _sdkRequestInput([], [], [], true, false, params, [
   "Idempotency-Key",
   "Flint-Version",
@@ -5851,6 +6262,15 @@ export class Client {
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteMeAddress", result, path))),
+      deleteLoyaltyAccount: async (loyalty_account_id, params, options) => this.#runtime.request("deleteMeLoyaltyAccount", _sdkRequestInput([
+  "loyalty_account_id"
+], [loyalty_account_id], [
+  "expected_version"
+], false, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteMeLoyaltyAccount", result, path))),
       deletePaymentMethod: async (payment_method_id, params, options) => this.#runtime.request("deleteMePaymentMethod", _sdkRequestInput([
   "payment_method_id"
 ], [payment_method_id], [], false, false, params, [
@@ -6314,6 +6734,114 @@ export class Client {
   "order_id",
   "subscription_id",
   "status"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyAccounts: async (params, options) => this.#runtime.request("listMeLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyAccounts", result, path))),
+      listLoyaltyAccountsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyAccounts", result, path)),
+      listLoyaltyAccountsItems: (params, options) => this.#runtime.items("listMeLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyPrograms: async (params, options) => this.#runtime.request("listMeLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyPrograms", result, path))),
+      listLoyaltyProgramsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyPrograms", result, path)),
+      listLoyaltyProgramsItems: (params, options) => this.#runtime.items("listMeLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyRewards: async (params, options) => this.#runtime.request("listMeLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyRewards", result, path))),
+      listLoyaltyRewardsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyRewards", result, path)),
+      listLoyaltyRewardsItems: (params, options) => this.#runtime.items("listMeLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyTransactions: async (params, options) => this.#runtime.request("listMeLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyTransactions", result, path))),
+      listLoyaltyTransactionsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyTransactions", result, path)),
+      listLoyaltyTransactionsItems: (params, options) => this.#runtime.items("listMeLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before"
 ], false, false, params, [
   "Flint-Version",
   "X-Request-Id"
@@ -7926,6 +8454,7 @@ export class Client {
   "order_number",
   "has_backordered_quantity",
   "has_unassigned_fulfillment_quantity",
+  "has_unshipped_quantity",
   "is_on_payment_terms",
   "has_invoice",
   "has_open_fulfillment",
@@ -7971,6 +8500,7 @@ export class Client {
   "order_number",
   "has_backordered_quantity",
   "has_unassigned_fulfillment_quantity",
+  "has_unshipped_quantity",
   "is_on_payment_terms",
   "has_invoice",
   "has_open_fulfillment",
@@ -8016,6 +8546,7 @@ export class Client {
   "order_number",
   "has_backordered_quantity",
   "has_unassigned_fulfillment_quantity",
+  "has_unshipped_quantity",
   "is_on_payment_terms",
   "has_invoice",
   "has_open_fulfillment",
@@ -9455,6 +9986,8 @@ export class Client {
   "payout_destination_id",
   "external_reference_id",
   "query",
+  "min_amount",
+  "max_amount",
   "status",
   "created_after",
   "created_before",
@@ -9479,6 +10012,8 @@ export class Client {
   "payout_destination_id",
   "external_reference_id",
   "query",
+  "min_amount",
+  "max_amount",
   "status",
   "created_after",
   "created_before",
@@ -9503,6 +10038,8 @@ export class Client {
   "payout_destination_id",
   "external_reference_id",
   "query",
+  "min_amount",
+  "max_amount",
   "status",
   "created_after",
   "created_before",
@@ -13899,6 +14436,7 @@ export function makeAddRiskListItemsRequest(value) { return modelFromCodec(value
 export function makeAdjustGiftCardBalanceRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("AdjustGiftCardBalanceRequest"), constraints: true}); }
 export function makeAdvanceTestClockRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("AdvanceTestClockRequest"), constraints: true}); }
 export function makeApplyDiscountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("ApplyDiscountRequest"), constraints: true}); }
+export function makeApplyDiscountRequestLoyaltyReward(value) { return modelFromCodec(value, {..._sdkModelCodec("ApplyDiscountRequestLoyaltyReward"), constraints: true}); }
 export function makeApplyDiscountRequestManual(value) { return modelFromCodec(value, {..._sdkModelCodec("ApplyDiscountRequestManual"), constraints: true}); }
 export function makeApplyDiscountRequestPromotion(value) { return modelFromCodec(value, {..._sdkModelCodec("ApplyDiscountRequestPromotion"), constraints: true}); }
 export function makeApplyInventoryCountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("ApplyInventoryCountRequest"), constraints: true}); }
@@ -13906,6 +14444,7 @@ export function makeApplyOrderGiftCardRequest(value) { return modelFromCodec(val
 export function makeApplySubscriptionPromotionRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("ApplySubscriptionPromotionRequest"), constraints: true}); }
 export function makeAssessInvoiceLateFeeRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("AssessInvoiceLateFeeRequest"), constraints: true}); }
 export function makeAssignToUnconfiguredDeliveryProfileRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("AssignToUnconfiguredDeliveryProfileRequest"), constraints: true}); }
+export function makeAutomaticShipmentCompletionSettingsRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("AutomaticShipmentCompletionSettingsRequest"), constraints: true}); }
 export function makeBrandingSettingsRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("BrandingSettingsRequest"), constraints: true}); }
 export function makeBuyerCancelReturnRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("BuyerCancelReturnRequest"), constraints: true}); }
 export function makeBuyerCapabilitiesRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("BuyerCapabilitiesRequest"), constraints: true}); }
@@ -13952,6 +14491,9 @@ export function makeCheckoutBuyerContactRequest(value) { return modelFromCodec(v
 export function makeCheckoutBuyerFieldsPatchRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutBuyerFieldsPatchRequest"), constraints: true}); }
 export function makeCheckoutBuyerFieldsRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutBuyerFieldsRequest"), constraints: true}); }
 export function makeCheckoutCustomTextWriteConfig(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutCustomTextWriteConfig"), constraints: true}); }
+export function makeCheckoutDefaultDeliveryMethodsAllActiveRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutDefaultDeliveryMethodsAllActiveRequest"), constraints: true}); }
+export function makeCheckoutDefaultDeliveryMethodsListedRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutDefaultDeliveryMethodsListedRequest"), constraints: true}); }
+export function makeCheckoutDefaultDeliveryMethodsRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutDefaultDeliveryMethodsRequest"), constraints: true}); }
 export function makeCheckoutLegalConfigRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutLegalConfigRequest"), constraints: true}); }
 export function makeCheckoutMarketingOptIn(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutMarketingOptIn"), constraints: true}); }
 export function makeCheckoutMarketingOptInPatchRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CheckoutMarketingOptInPatchRequest"), constraints: true}); }
@@ -14088,9 +14630,14 @@ export function makeCreateLicenseKeyActivationRequest(value) { return modelFromC
 export function makeCreateLicenseKeyPoolKeysRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLicenseKeyPoolKeysRequest"), constraints: true}); }
 export function makeCreateLicenseKeyPoolRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLicenseKeyPoolRequest"), constraints: true}); }
 export function makeCreateLocationRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLocationRequest"), constraints: true}); }
+export function makeCreateLoyaltyAccountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLoyaltyAccountRequest"), constraints: true}); }
+export function makeCreateLoyaltyProgramRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLoyaltyProgramRequest"), constraints: true}); }
+export function makeCreateLoyaltyRewardRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLoyaltyRewardRequest"), constraints: true}); }
+export function makeCreateLoyaltyTransactionRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateLoyaltyTransactionRequest"), constraints: true}); }
 export function makeCreateMeCheckoutSessionInvoice(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMeCheckoutSessionInvoice"), constraints: true}); }
 export function makeCreateMeCheckoutSessionRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMeCheckoutSessionRequest"), constraints: true}); }
 export function makeCreateMeCheckoutSessionReturnResolution(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMeCheckoutSessionReturnResolution"), constraints: true}); }
+export function makeCreateMeLoyaltyAccountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMeLoyaltyAccountRequest"), constraints: true}); }
 export function makeCreateMePricePreviewRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMePricePreviewRequest"), constraints: true}); }
 export function makeCreateMerchantSignupRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMerchantSignupRequest"), constraints: true}); }
 export function makeCreateMeSubscriptionPreviewRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateMeSubscriptionPreviewRequest"), constraints: true}); }
@@ -14107,6 +14654,7 @@ export function makeCreateModifierSetRequest(value) { return modelFromCodec(valu
 export function makeCreateNotificationContactRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateNotificationContactRequest"), constraints: true}); }
 export function makeCreateOnboardingAccessLinkRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateOnboardingAccessLinkRequest"), constraints: true}); }
 export function makeCreateOrderDiscount(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateOrderDiscount"), constraints: true}); }
+export function makeCreateOrderDiscountLoyaltyReward(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateOrderDiscountLoyaltyReward"), constraints: true}); }
 export function makeCreateOrderDiscountManual(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateOrderDiscountManual"), constraints: true}); }
 export function makeCreateOrderDiscountPromotion(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateOrderDiscountPromotion"), constraints: true}); }
 export function makeCreateOrderEditRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("CreateOrderEditRequest"), constraints: true}); }
@@ -14392,6 +14940,7 @@ export function makeInvoiceCollectionRequest(value) { return modelFromCodec(valu
 export function makeInvoiceLateFeePolicyFixedRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoiceLateFeePolicyFixedRequest"), constraints: true}); }
 export function makeInvoiceLateFeePolicyPercentageRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoiceLateFeePolicyPercentageRequest"), constraints: true}); }
 export function makeInvoiceLateFeePolicyRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoiceLateFeePolicyRequest"), constraints: true}); }
+export function makeInvoiceOrderDiscount(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoiceOrderDiscount"), constraints: true}); }
 export function makeInvoicePaymentDueInputCustomerDefault(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoicePaymentDueInputCustomerDefault"), constraints: true}); }
 export function makeInvoicePaymentDueInputDate(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoicePaymentDueInputDate"), constraints: true}); }
 export function makeInvoicePaymentDueInputMerchantDefault(value) { return modelFromCodec(value, {..._sdkModelCodec("InvoicePaymentDueInputMerchantDefault"), constraints: true}); }
@@ -14434,6 +14983,25 @@ export function makeLookupEmailPreferencesRequest(value) { return modelFromCodec
 export function makeLookupGiftCardRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LookupGiftCardRequest"), constraints: true}); }
 export function makeLookupLicenseKeyRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LookupLicenseKeyRequest"), constraints: true}); }
 export function makeLookupTicketRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LookupTicketRequest"), constraints: true}); }
+export function makeLoyaltyEarningRuleCreateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyEarningRuleCreateRequest"), constraints: true}); }
+export function makeLoyaltyEarningRuleUpdateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyEarningRuleUpdateRequest"), constraints: true}); }
+export function makeLoyaltyEarningScheduleRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyEarningScheduleRequest"), constraints: true}); }
+export function makeLoyaltyEnrollmentEarningRuleCreateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyEnrollmentEarningRuleCreateRequest"), constraints: true}); }
+export function makeLoyaltyEnrollmentEarningRuleUpdateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyEnrollmentEarningRuleUpdateRequest"), constraints: true}); }
+export function makeLoyaltyItemEarningRuleCreateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyItemEarningRuleCreateRequest"), constraints: true}); }
+export function makeLoyaltyItemEarningRuleUpdateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyItemEarningRuleUpdateRequest"), constraints: true}); }
+export function makeLoyaltyOrderEarningRuleCreateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyOrderEarningRuleCreateRequest"), constraints: true}); }
+export function makeLoyaltyOrderEarningRuleUpdateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyOrderEarningRuleUpdateRequest"), constraints: true}); }
+export function makeLoyaltyPointsNameRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyPointsNameRequest"), constraints: true}); }
+export function makeLoyaltyRewardAmountOffMethodRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardAmountOffMethodRequest"), constraints: true}); }
+export function makeLoyaltyRewardApplicationMethodRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardApplicationMethodRequest"), constraints: true}); }
+export function makeLoyaltyRewardBuyXGetYMethodRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardBuyXGetYMethodRequest"), constraints: true}); }
+export function makeLoyaltyRewardDiscountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardDiscountRequest"), constraints: true}); }
+export function makeLoyaltyRewardPercentOffMethodRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardPercentOffMethodRequest"), constraints: true}); }
+export function makeLoyaltyRewardPreviewRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardPreviewRequest"), constraints: true}); }
+export function makeLoyaltyRewardRefRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltyRewardRefRequest"), constraints: true}); }
+export function makeLoyaltySpendEarningRuleCreateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltySpendEarningRuleCreateRequest"), constraints: true}); }
+export function makeLoyaltySpendEarningRuleUpdateRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("LoyaltySpendEarningRuleUpdateRequest"), constraints: true}); }
 export function makeManualDiscountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("ManualDiscountRequest"), constraints: true}); }
 export function makeMarketingConsentGrantRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("MarketingConsentGrantRequest"), constraints: true}); }
 export function makeMarketingConsentRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("MarketingConsentRequest"), constraints: true}); }
@@ -14492,6 +15060,8 @@ export function makeOrderDraftTaxJurisdictionRequestModel(value) { return modelF
 export function makeOrderEditPreviewRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderEditPreviewRequest"), constraints: true}); }
 export function makeOrderEditRemovalRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderEditRemovalRequest"), constraints: true}); }
 export function makeOrderGiftCardAllocationAcceptance(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderGiftCardAllocationAcceptance"), constraints: true}); }
+export function makeOrderHandoverInputCarryOut(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderHandoverInputCarryOut"), constraints: true}); }
+export function makeOrderHandoverInputPickup(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderHandoverInputPickup"), constraints: true}); }
 export function makeOrderHandoverRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderHandoverRequest"), constraints: true}); }
 export function makeOrderLineItemModifierInputCatalogRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderLineItemModifierInputCatalogRequest"), constraints: true}); }
 export function makeOrderLineItemModifierInputTextRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("OrderLineItemModifierInputTextRequest"), constraints: true}); }
@@ -14566,6 +15136,7 @@ export function makePayOrderRequestConfirmPaymentIntents(value) { return modelFr
 export function makePayOrderRequestPay(value) { return modelFromCodec(value, {..._sdkModelCodec("PayOrderRequestPay"), constraints: true}); }
 export function makePayOrderRequestResume(value) { return modelFromCodec(value, {..._sdkModelCodec("PayOrderRequestResume"), constraints: true}); }
 export function makePayOrderRequestSetup(value) { return modelFromCodec(value, {..._sdkModelCodec("PayOrderRequestSetup"), constraints: true}); }
+export function makePlaceCheckoutSessionOnAccountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("PlaceCheckoutSessionOnAccountRequest"), constraints: true}); }
 export function makePlatformFeeCapRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("PlatformFeeCapRequest"), constraints: true}); }
 export function makePlatformFeeMoney(value) { return modelFromCodec(value, {..._sdkModelCodec("PlatformFeeMoney"), constraints: true}); }
 export function makePlatformFeeRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("PlatformFeeRequest"), constraints: true}); }
@@ -14819,6 +15390,9 @@ export function makeUpdateLicenseKeyPoolRequest(value) { return modelFromCodec(v
 export function makeUpdateLicenseKeyRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateLicenseKeyRequest"), constraints: true}); }
 export function makeUpdateLineItemRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateLineItemRequest"), constraints: true}); }
 export function makeUpdateLocationRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateLocationRequest"), constraints: true}); }
+export function makeUpdateLoyaltyAccountRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateLoyaltyAccountRequest"), constraints: true}); }
+export function makeUpdateLoyaltyProgramRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateLoyaltyProgramRequest"), constraints: true}); }
+export function makeUpdateLoyaltyRewardRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateLoyaltyRewardRequest"), constraints: true}); }
 export function makeUpdateMerchantRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateMerchantRequest"), constraints: true}); }
 export function makeUpdateMeRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateMeRequest"), constraints: true}); }
 export function makeUpdateMeSubscriptionLineItemRequest(value) { return modelFromCodec(value, {..._sdkModelCodec("UpdateMeSubscriptionLineItemRequest"), constraints: true}); }

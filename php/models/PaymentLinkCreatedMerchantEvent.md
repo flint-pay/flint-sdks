@@ -41,7 +41,7 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields.
 
-Field definitions: [shared fields](PaymentLink.md#paymentlink).
+Field definitions: [shared fields](PaymentLinkCreatedMerchantEventDataObject.md#paymentlinkcreatedmerchanteventdataobject).
 
 ### PaymentLinkCreatedMerchantEvent.data fields 1.object.custom_fields[]
 
@@ -77,5 +77,5 @@ Field definitions: [PaymentLinkResponse.data.redirects](../models/PaymentLinkRes
 
 ### PaymentLinkCreatedMerchantEvent.data fields 1.object.sales_summary
 
-Field definitions: [PaymentLinkResponse.data.sales_summary](../models/PaymentLinkResponse.md#paymentlinkresponsedatasales_summary).
+Field definitions: [PaymentLinkCreatedMerchantEventDataObject.sales_summary](../models/PaymentLinkCreatedMerchantEventDataObject.md#paymentlinkcreatedmerchanteventdataobjectsales_summary).
 

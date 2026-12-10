@@ -81,12 +81,12 @@ final class BuyerInvoiceSnapshotTaxBreakdownsItemFlatAmount extends Model {
      */
     public function getTaxMoney(): BuyerInvoiceSnapshotTaxBreakdownsItemFlatAmountTaxMoney { return $this->get('tax_money'); }
     public function hasTaxMoney(): bool { return $this->has('tax_money'); }
-    /** The kind of tax this row collects. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst".
+    /** The kind of tax this row collects. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
      * @return string
      */
     public function getTaxType(): string { return $this->get('tax_type'); }
     public function hasTaxType(): bool { return $this->has('tax_type'); }
-    /** Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge".
+    /** Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax".
      * @return string
      */
     public function getTaxabilityReason(): string { return $this->get('taxability_reason'); }

@@ -25,7 +25,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `active_variant_count` | Optional | integer | Number of active variants belonging to the product. Format: `int32`. |
 | `categories` | Required | Array of [CategoryReference](../models/CategoryReference.md#categoryreference) | Always present. Empty collections are returned as []. `categories[]`: [field definitions](../models/OrderResponse.md#orderresponsedataline_itemscategories). |
 | `created_at` | Optional | string | When this resource was created, as an RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `default_variant` | Optional | [ProductVariant](../models/ProductVariant.md#productvariant) | The product's default variant, when one is set. A specific purchasable version of a product. `default_variant`: [field definitions](../models/ProductResponse.md#productresponsedatadefault_variant). |
+| `default_variant` | Optional | [WebhookSnapshotProductVariant](../models/WebhookSnapshotProductVariant.md#webhooksnapshotproductvariant) | The product's default variant, when one is set. A specific purchasable version of a product. `default_variant`: [field definitions](../models/ProductArchivedMerchantEventDataObject.md#productarchivedmerchanteventdataobjectdefault_variant). |
 | `default_variant_id` | Optional | string | Identifier of the variant chosen as this product's default, when one is set. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. |
 | `delivery_configuration_status` | Required | string | Delivery readiness aggregated across the product's non-archived variants. Values: `"configured"`, `"action_required"`, `"not_applicable"`. |
 | `description` | Optional | string | Description of the product shown to buyers. |
@@ -52,7 +52,7 @@ Field definitions: [OrderResponse.data.line_items[].categories[]](../models/Orde
 
 ### ProductArchivedMerchantEventData.object fields 1.default_variant
 
-Field definitions: [ProductResponse.data.default_variant](../models/ProductResponse.md#productresponsedatadefault_variant).
+Field definitions: [ProductArchivedMerchantEventDataObject.default_variant](../models/ProductArchivedMerchantEventDataObject.md#productarchivedmerchanteventdataobjectdefault_variant).
 
 ### ProductArchivedMerchantEventData.object fields 1.images[]
 

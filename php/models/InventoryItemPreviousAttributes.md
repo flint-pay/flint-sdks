@@ -11,7 +11,7 @@ Response model.
 | `backorder` | Optional | [BackorderPolicyPreviousAttributes](../models/BackorderPolicyPreviousAttributes.md#backorderpolicypreviousattributes) or null | Backorder settings shared by every variant using this inventory item. `backorder`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesbackorder). |
 | `barcode` | Optional | string or null | Optional searchable barcode. `barcode`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesbarcode). |
 | `created_at` | Optional | string or null | Time the inventory item was created. `created_at`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributescreated_at). |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `inventory_item_id` | Optional | string or null | Stable inventory item ID. `inventory_item_id`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesinventory_item_id). |
 | `metadata` | Optional | Map of string or null | Caller-owned metadata. `metadata`: [declared alternatives](../models/DeliveryLocationSetArchivedMerchantEventDataPreviousAttributes.md#deliverylocationsetarchivedmerchanteventdatapreviousattributesmetadata). |
 | `name` | Optional | string or null | Merchant-facing inventory item name. `name`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesname). |
@@ -95,7 +95,7 @@ anyOf variant 2.
 
 ### InventoryItemPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### InventoryItemPreviousAttributes.inventory_item_id
 

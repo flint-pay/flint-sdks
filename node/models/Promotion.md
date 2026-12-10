@@ -44,5 +44,5 @@ Value shape: Map of string. Key-value data you attach to the promotion. Caller-o
 
 Optional start and end times that limit when the promotion can apply. When a promotion is active, with a start time, an end time, and the time zone it was entered in.
 
-Field definitions: [shared fields](PromotionSchedule.md#promotionschedule).
+Field definitions: [shared fields](PromotionScheduleRequestInput.md#promotionschedulerequestinput).
 

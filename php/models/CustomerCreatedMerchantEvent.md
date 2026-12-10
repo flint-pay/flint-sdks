@@ -51,6 +51,10 @@ Field definitions: [CustomerResponse.data.marketing_consent](../models/CustomerR
 
 Field definitions: [OrderResponse.data.charges[].metadata](../models/OrderResponse.md#orderresponsedatachargesmetadata).
 
+### CustomerCreatedMerchantEvent.data fields 1.object.purchases
+
+Field definitions: [CustomerResponse.data.purchases](../models/CustomerResponse.md#customerresponsedatapurchases).
+
 ### CustomerCreatedMerchantEvent.data fields 1.object.receivables
 
 Field definitions: [CustomerResponse.data.receivables](../models/CustomerResponse.md#customerresponsedatareceivables).

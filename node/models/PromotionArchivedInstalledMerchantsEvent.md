@@ -69,7 +69,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `name` | Optional | string or null | Internal promotion name for dashboards, searching, and reporting. `name`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesname). |
 | `promotion_id` | Optional | string or null | Unique identifier for the promotion. `promotion_id`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributespromotion_id). |
 | `redemption_type` | Optional | string or null | Whether the promotion applies automatically when its rules match or requires a promotion code. Values: `"automatic"`, `"code"`. `redemption_type`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesredemption_type). |
-| `schedule` | Optional | [PromotionSchedulePreviousAttributes](../models/PromotionSchedulePreviousAttributes.md#promotionschedulepreviousattributes) or null | Optional start and end times that limit when the promotion can apply. |
+| `schedule` | Optional | [PromotionSchedulePreviousAttributes](../models/PromotionSchedulePreviousAttributes.md#promotionschedulepreviousattributes) or null | Optional start and end times that limit when the promotion can apply. `schedule`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule). |
 | `status` | Optional | string or null | Lifecycle status. Set active or inactive with PATCH; DELETE sets archived. An active promotion can still be unavailable: read available. Values: `"active"`, `"inactive"`, `"archived"`. `status`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesstatus). |
 | `unavailable_reason` | Optional | string or null | Why available is false. Present only when available is false. Values: `"inactive"`, `"archived"`, `"not_yet_started"`, `"expired"`, `"exhausted"`, `"no_active_codes"`. `unavailable_reason`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesunavailable_reason). |
 | `updated_at` | Optional | string or null | When the promotion was last updated, as an RFC3339 timestamp. `updated_at`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesupdated_at). |
@@ -247,6 +247,71 @@ anyOf variant 1: Whether the promotion applies automatically when its rules matc
 anyOf variant 2.
 
 - Value shape: null. Whether the promotion applies automatically when its rules match or requires a promotion code. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule
+
+Optional start and end times that limit when the promotion can apply.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `ends_at` | Conditional | string or null | Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. `ends_at`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1ends_at). |
+| `starts_at` | Conditional | string or null | Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. `starts_at`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1starts_at). |
+| `timezone` | Conditional | string or null | IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. `timezone`: [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1timezone). |
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1
+
+anyOf PromotionSchedulePreviousAttributes.
+
+- Optional: `ends_at`, `starts_at`, `timezone`.
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 2
+
+anyOf variant 2.
+
+- Undeclared: `ends_at`, `starts_at`, `timezone`.
+- Value shape: null. Optional start and end times that limit when the promotion can apply. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.ends_at
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.ends_at variant 1
+
+anyOf variant 1: Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time..
+
+- Value shape: string. Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. Format: `date-time`. minLength: `1`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.ends_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.starts_at
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.starts_at variant 1
+
+anyOf variant 1: Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time..
+
+- Value shape: string. Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. Format: `date-time`. minLength: `1`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.starts_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.timezone
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.timezone variant 1
+
+anyOf variant 1: IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends..
+
+- Value shape: string. IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. minLength: `1`. maxLength: `255`. 
+
+### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.timezone variant 2
+
+anyOf variant 2.
+
+- Value shape: null. IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. 
 
 ### PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.status
 

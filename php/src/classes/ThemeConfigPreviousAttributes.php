@@ -19,7 +19,7 @@ final class ThemeConfigPreviousAttributes extends Model {
      */
     public function getPrimaryColor(): string|null { return $this->get('primary_color'); }
     public function hasPrimaryColor(): bool { return $this->has('primary_color'); }
-    /** Title shown in place of the merchant's business name. anyOf[1] (Value): string. Title shown in place of the merchant's business name. anyOf[2] (Value): null.
+    /** Title shown in place of the merchant’s business name. Use one line without line breaks, tabs, invisible control characters, links, phone numbers, email addresses, an @ sign, or angle brackets. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. anyOf[1] (Value): string. Title shown in place of the merchant’s business name. Use one line without line breaks, tabs, invisible control characters, links, phone numbers, email addresses, an @ sign, or angle brackets. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getTitle(): string|null { return $this->get('title'); }

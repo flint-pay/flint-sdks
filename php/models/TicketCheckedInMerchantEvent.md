@@ -127,7 +127,7 @@ Declared alternatives: [TicketCheckedInMerchantEventDataPreviousAttributes.updat
 
 ### TicketCheckedInMerchantEvent.data fields 1.previous_attributes.version
 
-Declared alternatives: [PaymentSplitCanceledEvent.data fields 1.previous_attributes.version](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 
 ### TicketCheckedInMerchantEvent.data fields 1.previous_attributes.voided_at
 

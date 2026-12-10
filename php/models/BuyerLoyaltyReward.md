@@ -1,0 +1,22 @@
+[Model index](../MODELS.md) · [Runtime guide](../RUNTIME.md)
+
+## BuyerLoyaltyReward
+
+A discount available in a program's catalog at a fixed points cost.
+
+Response model.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `created_at` | Required | string | When the resource was created. Format: `date-time`. |
+| `description` | Required | string or null | Description shown to buyers. Null when no description is set. minLength: `1`. maxLength: `500`. |
+| `discount` | Required | [LoyaltyRewardDiscount](../models/LoyaltyRewardDiscount.md#loyaltyrewarddiscount) | The deal. An order keeps a copy when it applies this reward. The discount buyers receive when they redeem a reward. |
+| `loyalty_program_id` | Required | string | The program's Flint ID. pattern: `^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `loyalty_reward_id` | Required | string | The reward's Flint ID. pattern: `^lyr_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `name` | Required | string | Name shown in the catalog and on an order's discount line. minLength: `1`. maxLength: `255`. |
+| `points_cost` | Required | integer | Number of points required for this reward. Format: `int64`. minimum: `1`. maximum: `10000000`. |
+| `status` | Required | string | Whether the reward is active, paused, or archived. Values: `"active"`, `"inactive"`, `"archived"`. |
+| `type` | Required | string | The reward's kind. Set on create. Values: `"discount"`. |
+| `updated_at` | Required | string | When the resource last changed. Format: `date-time`. |
+| `version` | Required | integer | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. Format: `uint64`. minimum: `1`. |
+

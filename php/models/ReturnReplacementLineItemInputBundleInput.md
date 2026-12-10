@@ -14,14 +14,33 @@ Request input.
 | `name` | Optional | string | Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. |
 | `quantity` | Required | integer | Whole-number quantity; fractional quantities are not supported. Format: `int64`. |
 | `sku` | Optional | string | SKU of the replacement item. minLength: `1`. |
-| `tax` | Optional | [ReturnReplacementTaxRequestInput](../models/ReturnReplacementTaxRequestInput.md#returnreplacementtaxrequestinput) and object | Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax calculation for this catalog replacement. Its taxability comes from the catalog. Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders. External tax calculation for this catalog replacement. Its taxability comes from the catalog. `tax`: [field definitions](../models/ReturnReplacementLineItemInputBundleInput.md#returnreplacementlineiteminputbundleinputtax). |
+| `tax` | Optional | [ReturnReplacementTaxRequestInput](../models/ReturnReplacementTaxRequestInput.md#returnreplacementtaxrequestinput) and object | Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs. Automatic tax accepts taxability and category for custom merchandise. External tax can reuse an unambiguous original calculation for matching returned merchandise at the original destination. External tax calculation for this catalog replacement. Its taxability comes from the catalog. Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs. Automatic tax accepts taxability and category for custom merchandise. External tax can reuse an unambiguous original calculation for matching returned merchandise at the original destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs. External tax calculation for this catalog replacement. Its taxability comes from the catalog. `tax`: [field definitions](../models/ReturnReplacementLineItemInputBundleInput.md#returnreplacementlineiteminputbundleinputtax). |
 | `type` | Required | string | The source of the replacement merchandise: variant, bundle, or custom. Values: `"bundle"`. |
 | `unit_price_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `variant_id` | Optional | string | ID of the variant to send. Used when `type` is `variant`. minLength: `1`. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. |
 
 ### ReturnReplacementLineItemInputBundleInput.tax
 
-Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders. External tax calculation for this catalog replacement. Its taxability comes from the catalog.
+Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs. Automatic tax accepts taxability and category for custom merchandise. External tax can reuse an unambiguous original calculation for matching returned merchandise at the original destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs. External tax calculation for this catalog replacement. Its taxability comes from the catalog.
 
-Field definitions: [shared fields](ReturnReplacementTaxRequestInput.md#returnreplacementtaxrequestinput).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `calculation` | Required | [OrderDraftLineItemTaxCalculationRequestModelInput](../models/OrderDraftLineItemTaxCalculationRequestModelInput.md#orderdraftlineitemtaxcalculationrequestmodelinput) | Percentage tax components and price mode. Required when supplying tax for an external-tax replacement. A tax calculation you supply for a draft order line item, made of tax components and a price mode. |
+| `line_item_tax_category` | Optional | string | Tax category for custom replacement merchandise on automatic-tax orders. Omit to use the order's default category. Values: [12 declared values](#returnreplacementlineiteminputbundleinputtax-line_item_tax_category-values). |
+| `taxable` | Optional | boolean | Whether custom replacement merchandise is taxable. Defaults to true with automatic tax or a supplied calculation. Catalog merchandise uses its catalog taxability. |
+
+#### ReturnReplacementLineItemInputBundleInput.tax line_item_tax_category values
+
+- `"general"`
+- `"physical_goods"`
+- `"digital_goods"`
+- `"software"`
+- `"saas"`
+- `"services"`
+- `"professional_services"`
+- `"food"`
+- `"prepared_food"`
+- `"clothing"`
+- `"medical_goods"`
+- `"admission"`
 

@@ -1,9 +1,9 @@
-import { d10945 as c0, d10946 as c1, d10947 as c2, d10948 as c3 } from '../descriptors/data/522.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d10945 as d10945 } from '../descriptors/data/522.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d11369 as c0, d11370 as c1, d11371 as c2, d11372 as c3 } from '../descriptors/data/545.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11369 as d11369 } from '../descriptors/data/545.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10945;
+const read = d11369;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["ReturnInspectionLineItemRequest"]:c0(),["SharedCodec2812"]:c1(),["SharedCodec2813"]:c2(),["SharedCodec2814"]:c3()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["ReturnInspectionLineItemRequest"]:c0(),["SharedCodec2924"]:c1(),["SharedCodec2925"]:c2(),["SharedCodec2926"]:c3()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeReturnInspectionLineItemRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

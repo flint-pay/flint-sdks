@@ -78,7 +78,7 @@ $result = $client->categories->create([
 
 ### categories.delete
 
-Permanently deletes an unreferenced category and returns it with status deleted. Deleted categories cannot be retrieved or listed. Remove all product, bundle, promotion, and return configuration references before deleting.
+Permanently deletes an unreferenced category and returns it with status deleted. Deleted categories cannot be retrieved or listed. Before deleting, remove category references from products, bundles, promotions, return settings, earning rules on unarchived loyalty programs, and unarchived loyalty rewards.
 
 `DELETE /v1/categories/{category_id}`
 

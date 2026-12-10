@@ -16,7 +16,7 @@ namespace Flint;
 final class CreateMerchantSignupRequestInput extends Model {
     /** @param array{'business_name'?: string, 'code_challenge': string, 'code_challenge_method': string, 'external_reference_id'?: string, 'modes': list<string>, 'owner': MerchantSignupOwnerRequestInput|array<array-key, mixed>|\stdClass, 'partner_app_id': string, 'requested_permission_ids'?: list<string>, 'sandbox_initial_onboarding'?: string, 'timezone'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateMerchantSignupRequestInput')); }
-    /** The new merchant's display name until onboarding sets its legal name, 1 to 100 characters, without links or email addresses: the code email shows it. Without it, Flint names the merchant from the owner's email. minLength: 1. maxLength: 100.
+    /** The new merchant's display name until onboarding sets its legal name. Use 1 to 100 characters without line breaks, tabs, invisible control characters, links, or email addresses. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. Without it, Flint names the merchant from the owner's email. minLength: 1. maxLength: 100.
      * @return string
      * @throws SdkError When business_name is omitted; use hasBusinessName() or valueOrDefault().
      */

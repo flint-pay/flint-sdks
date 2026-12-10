@@ -63,7 +63,7 @@ Declared alternatives: [ModifierSetArchivedMerchantEventDataPreviousAttributes.c
 
 ### ModifierSetArchivedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ModifierSetArchivedMerchantEvent.data fields 1.previous_attributes.merchant_id
 
@@ -71,7 +71,7 @@ Declared alternatives: [ModifierSetArchivedMerchantEventDataPreviousAttributes.m
 
 ### ModifierSetArchivedMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [OrderLineItemModifierPreviousAttributes.metadata](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.line_items variant 1.[] fields 1.modifiers variant 1.[] fields 1.metadata](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata).
 
 ### ModifierSetArchivedMerchantEvent.data fields 1.previous_attributes.modifier_groups
 

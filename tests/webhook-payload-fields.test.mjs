@@ -130,7 +130,9 @@ test("PHP webhook models exclude GET-only getters while GET models keep them", a
 require 'php/src/autoload.php';
 $cases = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR);
 foreach ($cases as $case) {
-    $method = new \ReflectionMethod('Flint\\' . $case['event'] . 'MerchantEventData', 'getObject');
+    $merchantData = 'Flint\\' . $case['event'] . 'MerchantEventData';
+    $data = class_exists($merchantData) ? $merchantData : 'Flint\\' . $case['event'] . 'EventData';
+    $method = new \ReflectionMethod($data, 'getObject');
     $object = $method->getReturnType()->getName();
     foreach ($case['omitted'] as $field) {
         $getter = 'get' . str_replace('_', '', ucwords($field, '_'));
@@ -177,8 +179,8 @@ function partialArrayItems(value) {
   return value;
 }
 const retainedCreatedFields = {
-  "order.created": "is_on_payment_terms",
-  "customer.created": "on_account",
+  "order.created": ["is_on_payment_terms", "has_unshipped_quantity", "placed_on_account_at"],
+  "customer.created": ["on_account"],
 };
 
 const webhookSamples = Object.entries(api.webhooks).flatMap(
@@ -215,15 +217,20 @@ const webhookSamples = Object.entries(api.webhooks).flatMap(
           ]
         : [undefined];
       const snapshots = variants.map((previous) => ({ previous, omitted: [] }));
-      const field = retainedCreatedFields[event] ?? (event.startsWith("refund.") ? "origin" : undefined);
-      if (field && Object.hasOwn(sample.data.object, field))
-        snapshots.push({ previous: undefined, omitted: [field] });
+      const fields = retainedCreatedFields[event] ?? (event.startsWith("refund.") ? ["origin"] : []);
+      const omitted = fields.filter((field) => Object.hasOwn(sample.data.object, field));
+      if (omitted.length) snapshots.push({ previous: undefined, omitted });
       return snapshots.map(({ previous, omitted }, index) => {
         const eventBody = structuredClone(sample);
         delete eventBody.data.previous_attributes;
         if (previous !== undefined)
           eventBody.data.previous_attributes = previous;
-        for (const field of omitted) delete eventBody.data.object[field];
+        const object = eventBody.data.object;
+        for (const field of omitted) delete object[field];
+        if (event === "order.created" && omitted.length) {
+          object.handover = { location_id: "loc_01KEZF7C00CMHRRYA3MV996JB2" };
+          for (const line of object.line_items) delete line.digital_delivery_url;
+        }
         const body = JSON.stringify(eventBody);
         const id = "msg_catalog_fixture";
         const timestamp = "1700000000";
@@ -247,7 +254,7 @@ const webhookSamples = Object.entries(api.webhooks).flatMap(
 for (const event of Object.keys(retainedCreatedFields)) {
   assert.ok(
     webhookSamples.some((sample) => sample.label === `${event}/merchant/retained`),
-    event + " must cover the retained beta.15 payload",
+    event + " must cover retained payloads",
   );
 }
 for (const event of [

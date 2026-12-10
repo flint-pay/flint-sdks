@@ -8,6 +8,7 @@ namespace Flint;
  * @property-read string|null $delivery_configuration_reason
  * @property-read string|null $delivery_configuration_status
  * @property-read string|null $delivery_profile_id
+ * @property-read string|null $digital_delivery_url
  * @property-read list<ImageAttachmentPreviousAttributes>|null $effective_images
  * @property-read string|null $external_reference_id
  * @property-read GiftCardProductConfigurationPreviousAttributes|null $gift_card_configuration
@@ -38,7 +39,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class ProductVariantUpdatedMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'barcode'?: mixed, 'compare_at_price_money'?: mixed, 'created_at'?: mixed, 'delivery_configuration_reason'?: mixed, 'delivery_configuration_status'?: mixed, 'delivery_profile_id'?: mixed, 'effective_images'?: mixed, 'external_reference_id'?: mixed, 'gift_card_configuration'?: mixed, 'images'?: mixed, 'inventory_item_id'?: mixed, 'inventory_tracking'?: mixed, 'is_available_for_sale'?: mixed, 'is_inheriting_product_images'?: mixed, 'license_key_configuration'?: mixed, 'line_item_tax_category'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'modifier_set_id'?: mixed, 'name'?: mixed, 'position'?: mixed, 'product_id'?: mixed, 'quantity_price_breaks'?: mixed, 'release_date'?: mixed, 'selected_options'?: mixed, 'sku'?: mixed, 'status'?: mixed, 'taxable'?: mixed, 'unit_dimensions'?: mixed, 'unit_price_money'?: mixed, 'unit_weight'?: mixed, 'updated_at'?: mixed, 'variant_id'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'barcode'?: mixed, 'compare_at_price_money'?: mixed, 'created_at'?: mixed, 'delivery_configuration_reason'?: mixed, 'delivery_configuration_status'?: mixed, 'delivery_profile_id'?: mixed, 'digital_delivery_url'?: mixed, 'effective_images'?: mixed, 'external_reference_id'?: mixed, 'gift_card_configuration'?: mixed, 'images'?: mixed, 'inventory_item_id'?: mixed, 'inventory_tracking'?: mixed, 'is_available_for_sale'?: mixed, 'is_inheriting_product_images'?: mixed, 'license_key_configuration'?: mixed, 'line_item_tax_category'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'modifier_set_id'?: mixed, 'name'?: mixed, 'position'?: mixed, 'product_id'?: mixed, 'quantity_price_breaks'?: mixed, 'release_date'?: mixed, 'selected_options'?: mixed, 'sku'?: mixed, 'status'?: mixed, 'taxable'?: mixed, 'unit_dimensions'?: mixed, 'unit_price_money'?: mixed, 'unit_weight'?: mixed, 'updated_at'?: mixed, 'variant_id'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ProductVariantUpdatedMerchantEventDataPreviousAttributes')); }
     /** Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned to this sellable item. anyOf[2] (Value): null.
      * @return string|null
@@ -70,6 +71,11 @@ final class ProductVariantUpdatedMerchantEventDataPreviousAttributes extends Mod
      */
     public function getDeliveryProfileId(): string|null { return $this->get('delivery_profile_id'); }
     public function hasDeliveryProfileId(): bool { return $this->has('delivery_profile_id'); }
+    /** Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. anyOf[1] (Value): string. Link buyers receive once their order is paid, for example to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host or check the file. Flint copies the link when it creates each order line. Changes affect new lines only. Null when no link is set. Format: uri. maxLength: 2048. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getDigitalDeliveryUrl(): string|null { return $this->get('digital_delivery_url'); }
+    public function hasDigitalDeliveryUrl(): bool { return $this->has('digital_delivery_url'); }
     /** Images shown for the variant: its own gallery when nonempty, otherwise the product's gallery. anyOf[1] (Value): Array of {@see ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when nonempty, otherwise the product's gallery. anyOf[1][] (Value): {@see ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<ImageAttachmentPreviousAttributes>|null
      */

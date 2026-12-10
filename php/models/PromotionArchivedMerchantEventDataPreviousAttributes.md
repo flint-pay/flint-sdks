@@ -18,7 +18,7 @@ Response model.
 | `display_name` | Optional | string or null | Buyer-facing promotion name shown in checkout and order discount surfaces. `display_name`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesdisplay_name). |
 | `eligibility_rules` | Optional | Alternative shapes (see declared variants) or null | Conditions an order must satisfy for the promotion to apply. Omitted when the promotion has no eligibility conditions. `eligibility_rules`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributeseligibility_rules). |
 | `exclusivity` | Optional | [PromotionExclusivityPreviousAttributes](../models/PromotionExclusivityPreviousAttributes.md#promotionexclusivitypreviousattributes) or null | Optional group and priority used to choose one promotion from competing promotions in the same group. See Promotion for the evaluation order. |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `max_uses` | Optional | integer or null | Maximum number of redemptions across all codes and automatic applications. Omitted when there is no redemption limit. `max_uses`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesmax_uses). |
 | `max_uses_per_customer` | Optional | integer or null | Maximum reserved and redeemed uses per identified customer across every code and automatic or ID-based application. Checked atomically when payment starts. Failed, canceled, or expired attempts release their reservation; refunds do not restore uses. Counts only within the same merchant and environment; live and test mode are separate. Without an identified customer, returns 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer limit. `max_uses_per_customer`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesmax_uses_per_customer). |
 | `merchant_id` | Optional | string or null | Identifier of the merchant that owns the promotion. `merchant_id`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesmerchant_id). |
@@ -39,21 +39,21 @@ Discount effect and how it applies to eligible items or charges.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `allocation` | Conditional | string or null | How the effect is applied across the matched items or charges. each applies the effect to every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items discounts 30 USD, each capped at the item price), and a percent_off is taken from each item. across applies the effect once to the matched set as a whole: a fixed amount_off is the whole amount one time (10 USD off the group total, not prorated per item), and a percent_off is taken from the combined subtotal. For percent_off the two produce the same total and differ only in how the discount is attributed to individual line items; for amount_off they differ by the number of matched items, so set it deliberately. Defaults to each for line_item and service_charge promotions and across for order promotions. max_discounted_quantity requires each. Values: `"each"`, `"across"`. `allocation`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1allocation). |
-| `calculation_basis` | Conditional | string or null | What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Values: `"subtotal_pre_tax"`, `"subtotal_post_tax"`. `calculation_basis`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1calculation_basis). |
-| `discounted_item_rules` | Conditional | Alternative shapes (see declared variants) or null | Which line items receive the discount. Required for service_charge promotions, and for line_item promotions whose eligibility_rules include any non-line-item condition (for example order.subtotal or a customer condition). It is optional only when eligibility_rules consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST` with `param` naming this field. `discounted_item_rules`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules). |
-| `max_discounted_quantity` | Conditional | integer or null | Maximum number of matched units that receive the discount. Only valid when type is percent_off, and requires allocation each. Sending it with amount_off or buy_x_get_y returns `400 INVALID_REQUEST` naming this field. Whole-number quantity; fractional quantities are not supported. Flint discounts the first matched units in line-item order (the order items were added), not the cheapest. `max_discounted_quantity`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1max_discounted_quantity). |
-| `percent_off` | Conditional | number or null | Percentage to discount, from 1 to 100. `percent_off`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1percent_off). |
+| `allocation` | Conditional | string or null | How the effect is applied across the matched items or charges. each applies the effect to every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items discounts 30 USD, each capped at the item price), and a percent_off is taken from each item. across applies the effect once to the matched set as a whole: a fixed amount_off is the whole amount one time (10 USD off the group total, not prorated per item), and a percent_off is taken from the combined subtotal. For percent_off the two produce the same total and differ only in how the discount is attributed to individual line items; for amount_off they differ by the number of matched items, so set it deliberately. Defaults to each for line_item and service_charge promotions and across for order promotions. max_discounted_quantity requires each. Values: `"each"`, `"across"`. `allocation`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1allocation). |
+| `calculation_basis` | Conditional | string or null | What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Values: `"subtotal_pre_tax"`, `"subtotal_post_tax"`. `calculation_basis`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1calculation_basis). |
+| `discounted_item_rules` | Conditional | Alternative shapes (see declared variants) or null | Which line items receive the discount. Required for service_charge promotions, and for line_item promotions whose eligibility_rules include any non-line-item condition (for example order.subtotal or a customer condition). It is optional only when eligibility_rules consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST` with `param` naming this field. `discounted_item_rules`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1discounted_item_rules). |
+| `max_discounted_quantity` | Conditional | integer or null | Maximum number of matched units that receive the discount. Only valid when type is percent_off, and requires allocation each. Sending it with amount_off or buy_x_get_y returns `400 INVALID_REQUEST` naming this field. Whole-number quantity; fractional quantities are not supported. Flint discounts the first matched units in line-item order (the order items were added), not the cheapest. `max_discounted_quantity`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1max_discounted_quantity). |
+| `percent_off` | Conditional | number or null | Percentage to discount, from 1 to 100. `percent_off`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1percent_off). |
 | `recurrence` | Conditional | object and Alternative shapes (see declared variants) or null | Optional recurrence for subscription payments: once applies to the first charged payment, repeating applies for period_count charged payments, and forever applies to every payment. One-time orders apply the promotion once. `recurrence`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1recurrence). |
-| `type` | Conditional | string or null | `type`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1type), [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-2type), [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3type). |
+| `type` | Conditional | string or null | `type`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1type), [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-2type), [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3type). |
 | `amount_off_money` | Conditional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Positive fixed discount in the primary currency. allocation determines whether it applies to each matched item or once across the matched set. |
-| `currency_options` | Conditional | Map of [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Alternative positive fixed discounts, keyed by currency code. Each Money currency must match its key. `currency_options`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-2currency_options). |
-| `buy_min_quantity` | Conditional | integer or null | Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. `buy_min_quantity`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3buy_min_quantity). |
-| `get_percent_off` | Conditional | number or null | Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free. `get_percent_off`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3get_percent_off). |
-| `get_quantity` | Conditional | integer or null | Maximum number of reward units discounted per application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. `get_quantity`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3get_quantity). |
-| `max_applications_per_order` | Conditional | integer or null | Maximum number of times the buy_x_get_y promotion can apply to one order. Omit for no limit beyond the qualifying and reward quantities. `max_applications_per_order`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3max_applications_per_order). |
-| `qualifying_item_rules` | Conditional | Alternative shapes (see declared variants) or null | Rules that identify the items counted toward buy_min_quantity for a buy_x_get_y promotion. `qualifying_item_rules`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3qualifying_item_rules). |
-| `reward_selection` | Conditional | string or null | Which matching reward items receive the discount: the cheapest, the highest priced, or those added first to the order. Defaults to cheapest. Values: `"cheapest"`, `"highest_price"`, `"first_added"`. `reward_selection`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-3reward_selection). |
+| `currency_options` | Conditional | Map of [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Alternative positive fixed discounts, keyed by currency code. Each Money currency must match its key. `currency_options`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-2currency_options). |
+| `buy_min_quantity` | Conditional | integer or null | Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. `buy_min_quantity`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3buy_min_quantity). |
+| `get_percent_off` | Conditional | number or null | Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free. `get_percent_off`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3get_percent_off). |
+| `get_quantity` | Conditional | integer or null | Maximum number of reward units discounted per application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. `get_quantity`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3get_quantity). |
+| `max_applications_per_order` | Conditional | integer or null | Maximum number of times the buy_x_get_y promotion can apply to one order. Omit for no limit beyond the qualifying and reward quantities. `max_applications_per_order`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3max_applications_per_order). |
+| `qualifying_item_rules` | Conditional | Alternative shapes (see declared variants) or null | Rules that identify the items counted toward buy_min_quantity for a buy_x_get_y promotion. `qualifying_item_rules`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3qualifying_item_rules). |
+| `reward_selection` | Conditional | string or null | Which matching reward items receive the discount: the cheapest, the highest priced, or those added first to the order. Defaults to cheapest. Values: `"cheapest"`, `"highest_price"`, `"first_added"`. `reward_selection`: [declared alternatives](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3reward_selection). |
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1: `type` = `"percent_off"`
 
@@ -88,261 +88,23 @@ anyOf variant 2.
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.allocation
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.allocation variant 1
-
-anyOf variant 1: How the effect is applied across the matched items or charges. each applies the effect to every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items discounts 30 USD, each capped at the item price), and a percent_off is taken from each item. across applies the effect once to the matched set as a whole: a fixed amount_off is the whole amount one time (10 USD off the group total, not prorated per item), and a percent_off is taken from the combined subtotal. For percent_off the two produce the same total and differ only in how the discount is attributed to individual line items; for amount_off they differ by the number of matched items, so set it deliberately. Defaults to each for line_item and service_charge promotions and across for order promotions. max_discounted_quantity requires each..
-
-- Value shape: string. How the effect is applied across the matched items or charges. each applies the effect to every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items discounts 30 USD, each capped at the item price), and a percent_off is taken from each item. across applies the effect once to the matched set as a whole: a fixed amount_off is the whole amount one time (10 USD off the group total, not prorated per item), and a percent_off is taken from the combined subtotal. For percent_off the two produce the same total and differ only in how the discount is attributed to individual line items; for amount_off they differ by the number of matched items, so set it deliberately. Defaults to each for line_item and service_charge promotions and across for order promotions. max_discounted_quantity requires each. Values: `"each"`, `"across"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.allocation variant 2
-
-anyOf variant 2.
-
-- Value shape: null. How the effect is applied across the matched items or charges. each applies the effect to every matched item independently: a fixed amount_off is charged per item (10 USD off 3 items discounts 30 USD, each capped at the item price), and a percent_off is taken from each item. across applies the effect once to the matched set as a whole: a fixed amount_off is the whole amount one time (10 USD off the group total, not prorated per item), and a percent_off is taken from the combined subtotal. For percent_off the two produce the same total and differ only in how the discount is attributed to individual line items; for amount_off they differ by the number of matched items, so set it deliberately. Defaults to each for line_item and service_charge promotions and across for order promotions. max_discounted_quantity requires each. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.allocation](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1allocation).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.calculation_basis
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.calculation_basis variant 1
-
-anyOf variant 1: What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used by service_charge promotions; sending it there returns `400 INVALID_REQUEST`..
-
-- Value shape: string. What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. Values: `"subtotal_pre_tax"`, `"subtotal_post_tax"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.calculation_basis variant 2
-
-anyOf variant 2.
-
-- Value shape: null. What a merchandise discount is calculated from. Omitted means `subtotal_pre_tax`. Not used by service_charge promotions; sending it there returns `400 INVALID_REQUEST`. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.calculation_basis](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1calculation_basis).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules
 
-Which line items receive the discount. Required for service_charge promotions, and for line_item promotions whose eligibility_rules include any non-line-item condition (for example order.subtotal or a customer condition). It is optional only when eligibility_rules consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST` with `param` naming this field.
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `all` | Conditional | Array of Alternative shapes (see declared variants) or null | Rules and nested groups that must all match. `all`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all). |
-| `any` | Conditional | Array of Alternative shapes (see declared variants) or null | Rules and nested groups of which at least one must match. `any`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-3any). |
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1
-
-anyOf PromotionRuleGroupPreviousAttributes; anyOf variant 1.
-
-- Optional: `all`.
-- Undeclared: `any`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 2
-
-anyOf PromotionRuleGroupPreviousAttributes; anyOf variant 2.
-
-- Optional: `any`.
-- Undeclared: `all`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 3
-
-anyOf variant 2.
-
-- Undeclared: `all`, `any`.
-- Value shape: null. Which line items receive the discount. Required for service_charge promotions, and for line_item promotions whose eligibility_rules include any non-line-item condition (for example order.subtotal or a customer condition). It is optional only when eligibility_rules consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST` with `param` naming this field. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1
-
-anyOf variant 1: Rules and nested groups that must all match..
-
-- Value shape: Array of Alternative shapes (see declared variants). Rules and nested groups that must all match. Rules and nested groups that must all match. minItems: `1`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Rules and nested groups that must all match. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `attribute` | Conditional | string or null | Field the rule tests. The attribute fixes the value type and the operators that are legal for it: money attributes accept comparison operators but not eq or in, booleans accept eq only, and so on. The full attribute/type/operator matrix is machine-readable in x-flint-rule-attributes on this schema. metadata.&lt;key> reads a string from the customer's metadata and accepts the string operators. A disallowed operator returns `400 INVALID_REQUEST` naming the operator, and the message lists the operators the attribute allows. customer.paid_order_count counts the customer's other orders in the same merchant and environment, with live and test mode counted separately, that have at least one successfully settled payment above zero, including partial payments, or are completed zero-total orders, including orders completed with a 100% promotion or gift card. Later refunds and disputes do not remove an order. The current order, failed, canceled, or expired attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked through link_guest_purchases count; unlinked guest orders are never matched by email. The order's customer takes precedence over a checkout session's merchant-named or email-verified customer; typed email alone does not identify a customer. Without an identified customer the promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for a first-order guarantee across concurrent checkouts. `attribute`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-1attribute). |
-| `currency_options` | Conditional | Map of [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Alternative thresholds for money-valued rules, keyed by currency code. Each Money currency must match its key. `currency_options`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-1currency_options). |
-| `operator` | Conditional | string or null | Comparison to apply to the attribute. The attribute determines which operators are allowed. Values: `"eq"`, `"ne"`, `"gt"`, `"gte"`, `"lt"`, `"lte"`, `"in"`, `"contains"`, `"is_defined"`. `operator`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-1operator). |
-| `values` | Conditional | Array of ((string or number or boolean or [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes))) or null | Comparison values with the type required by the attribute. Omit for is_defined, which tests whether the attribute is present. `values`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-1values). |
-| `all` | Conditional | Array of Alternative shapes (see declared variants) or null | Rules and nested groups that must all match. `all`: [field definitions](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all). |
-| `any` | Conditional | Array of Alternative shapes (see declared variants) or null | Rules and nested groups of which at least one must match. `any`: [declared alternatives](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-3any). |
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1
-
-anyOf PromotionRulePreviousAttributes.
-
-- Optional: `attribute`, `currency_options`, `operator`, `values`.
-- Undeclared: `all`, `any`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 2
-
-anyOf PromotionRuleGroupPreviousAttributes; anyOf variant 1.
-
-- Optional: `all`.
-- Undeclared: `attribute`, `currency_options`, `operator`, `values`, `any`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3
-
-anyOf PromotionRuleGroupPreviousAttributes; anyOf variant 2.
-
-- Optional: `any`.
-- Undeclared: `attribute`, `currency_options`, `operator`, `values`, `all`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.attribute
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.attribute variant 1
-
-anyOf variant 1: Field the rule tests. The attribute fixes the value type and the operators that are legal for it: money attributes accept comparison operators but not eq or in, booleans accept eq only, and so on. The full attribute/type/operator matrix is machine-readable in x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's metadata and accepts the string operators. A disallowed operator returns `400 INVALID_REQUEST` naming the operator, and the message lists the operators the attribute allows. customer.paid_order_count counts the customer's other orders in the same merchant and environment, with live and test mode counted separately, that have at least one successfully settled payment above zero, including partial payments, or are completed zero-total orders, including orders completed with a 100% promotion or gift card. Later refunds and disputes do not remove an order. The current order, failed, canceled, or expired attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked through link_guest_purchases count; unlinked guest orders are never matched by email. The order's customer takes precedence over a checkout session's merchant-named or email-verified customer; typed email alone does not identify a customer. Without an identified customer the promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for a first-order guarantee across concurrent checkouts..
-
-- Value shape: string. Field the rule tests. The attribute fixes the value type and the operators that are legal for it: money attributes accept comparison operators but not eq or in, booleans accept eq only, and so on. The full attribute/type/operator matrix is machine-readable in x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's metadata and accepts the string operators. A disallowed operator returns `400 INVALID_REQUEST` naming the operator, and the message lists the operators the attribute allows. customer.paid_order_count counts the customer's other orders in the same merchant and environment, with live and test mode counted separately, that have at least one successfully settled payment above zero, including partial payments, or are completed zero-total orders, including orders completed with a 100% promotion or gift card. Later refunds and disputes do not remove an order. The current order, failed, canceled, or expired attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked through link_guest_purchases count; unlinked guest orders are never matched by email. The order's customer takes precedence over a checkout session's merchant-named or email-verified customer; typed email alone does not identify a customer. Without an identified customer the promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for a first-order guarantee across concurrent checkouts. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.attribute variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Field the rule tests. The attribute fixes the value type and the operators that are legal for it: money attributes accept comparison operators but not eq or in, booleans accept eq only, and so on. The full attribute/type/operator matrix is machine-readable in x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's metadata and accepts the string operators. A disallowed operator returns `400 INVALID_REQUEST` naming the operator, and the message lists the operators the attribute allows. customer.paid_order_count counts the customer's other orders in the same merchant and environment, with live and test mode counted separately, that have at least one successfully settled payment above zero, including partial payments, or are completed zero-total orders, including orders completed with a 100% promotion or gift card. Later refunds and disputes do not remove an order. The current order, failed, canceled, or expired attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked through link_guest_purchases count; unlinked guest orders are never matched by email. The order's customer takes precedence over a checkout session's merchant-named or email-verified customer; typed email alone does not identify a customer. Without an identified customer the promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for a first-order guarantee across concurrent checkouts. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.currency_options
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.currency_options variant 1
-
-anyOf variant 1.
-
-- Value shape: Map of [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes). Alternative thresholds for money-valued rules, keyed by currency code. Each Money currency must match its key. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.currency_options variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Alternative thresholds for money-valued rules, keyed by currency code. Each Money currency must match its key. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.operator
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.operator variant 1
-
-anyOf variant 1: Comparison to apply to the attribute. The attribute determines which operators are allowed..
-
-- Value shape: string. Comparison to apply to the attribute. The attribute determines which operators are allowed. Values: `"eq"`, `"ne"`, `"gt"`, `"gte"`, `"lt"`, `"lte"`, `"in"`, `"contains"`, `"is_defined"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.operator variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Comparison to apply to the attribute. The attribute determines which operators are allowed. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1
-
-anyOf variant 1: Comparison values with the type required by the attribute. Omit for is_defined, which tests whether the attribute is present..
-
-- Value shape: (Array of (((string or number or boolean or [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes))) and (string or number or boolean or [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes)))). Comparison values with the type required by the attribute. Omit for is_defined, which tests whether the attribute is present. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Comparison values with the type required by the attribute. Omit for is_defined, which tests whether the attribute is present. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1
-
-Rule comparison value. Use a primitive string, number, boolean, or a money object.
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `amount` | Conditional | integer string or null | Amount in the currency's minor unit, such as cents for USD. `amount`: [declared alternatives](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributesamount). |
-| `currency` | Conditional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money-variant-1currency). |
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1 variant 1
-
-anyOf String.
-
-- Undeclared: `amount`, `currency`.
-- Value shape: string. Rule comparison value. Use a primitive string, number, boolean, or a money object. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1 variant 2
-
-anyOf Number.
-
-- Undeclared: `amount`, `currency`.
-- Value shape: number. Rule comparison value. Use a primitive string, number, boolean, or a money object. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1 variant 3
-
-anyOf Boolean.
-
-- Undeclared: `amount`, `currency`.
-- Value shape: boolean. Rule comparison value. Use a primitive string, number, boolean, or a money object. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1 variant 4
-
-anyOf MoneyValuePreviousAttributes.
-
-- Optional: `amount`, `currency`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1 variant 4.amount
-
-Declared alternatives: [MoneyValuePreviousAttributes.amount](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributesamount).
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 1.values variant 1.[] fields 1 variant 4.currency
-
-Declared alternatives: [PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.currency](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money-variant-1currency).
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 2.all
-
-Field definitions: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all).
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any variant 1
-
-anyOf variant 1: Rules and nested groups of which at least one must match..
-
-- Value shape: Array of Alternative shapes (see declared variants). Rules and nested groups of which at least one must match. Rules and nested groups of which at least one must match. minItems: `1`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Rules and nested groups of which at least one must match. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any variant 1.[] fields 1
-
-Field definitions: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1).
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 2.any
-
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-3any).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.discounted_item_rules](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1discounted_item_rules).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.max_discounted_quantity
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.max_discounted_quantity variant 1
-
-anyOf variant 1: Maximum number of matched units that receive the discount. Only valid when type is percent_off, and requires allocation each. Sending it with amount_off or buy_x_get_y returns `400 INVALID_REQUEST` naming this field. Whole-number quantity; fractional quantities are not supported. Flint discounts the first matched units in line-item order (the order items were added), not the cheapest..
-
-- Value shape: integer. Maximum number of matched units that receive the discount. Only valid when type is percent_off, and requires allocation each. Sending it with amount_off or buy_x_get_y returns `400 INVALID_REQUEST` naming this field. Whole-number quantity; fractional quantities are not supported. Flint discounts the first matched units in line-item order (the order items were added), not the cheapest. Maximum number of matched units that receive the discount. Only valid when type is percent_off, and requires allocation each. Sending it with amount_off or buy_x_get_y returns `400 INVALID_REQUEST` naming this field. Whole-number quantity; fractional quantities are not supported. Flint discounts the first matched units in line-item order (the order items were added), not the cheapest. Format: `int32`. minimum: `1`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.max_discounted_quantity variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Maximum number of matched units that receive the discount. Only valid when type is percent_off, and requires allocation each. Sending it with amount_off or buy_x_get_y returns `400 INVALID_REQUEST` naming this field. Whole-number quantity; fractional quantities are not supported. Flint discounts the first matched units in line-item order (the order items were added), not the cheapest. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.max_discounted_quantity](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1max_discounted_quantity).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.percent_off
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.percent_off variant 1
-
-anyOf variant 1: Percentage to discount, from 1 to 100..
-
-- Value shape: number. Percentage to discount, from 1 to 100. Percentage to discount, from 1 to 100. minimum: `1`. maximum: `100`. multipleOf: `0.0001`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.percent_off variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Percentage to discount, from 1 to 100. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.percent_off](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1percent_off).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.recurrence
 
@@ -483,43 +245,23 @@ anyOf group 3 variant 1: Apply the promotion to every charged subscription payme
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.type
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.type variant 1
-
-anyOf variant 1: Selects the percent_off discount effect and its allowed fields..
-
-- Value shape: string. Selects the percent_off discount effect and its allowed fields. Values: `"percent_off"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.type variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Selects the percent_off discount effect and its allowed fields. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.type](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1type).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.allocation
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.allocation](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1allocation).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.allocation](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1allocation).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.calculation_basis
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.calculation_basis](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1calculation_basis).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.calculation_basis](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1calculation_basis).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.currency_options
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.currency_options variant 1
-
-anyOf variant 1.
-
-- Value shape: Map of [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes). Alternative positive fixed discounts, keyed by currency code. Each Money currency must match its key. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.currency_options variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Alternative positive fixed discounts, keyed by currency code. Each Money currency must match its key. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 2.currency_options](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-2currency_options).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.discounted_item_rules
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.discounted_item_rules](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1discounted_item_rules).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.recurrence
 
@@ -527,120 +269,39 @@ Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.app
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.type
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.type variant 1
-
-anyOf variant 1: Selects the amount_off discount effect and its allowed fields..
-
-- Value shape: string. Selects the amount_off discount effect and its allowed fields. Values: `"amount_off"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 2.type variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Selects the amount_off discount effect and its allowed fields. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 2.type](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-2type).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.allocation
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.allocation](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1allocation).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.allocation](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1allocation).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.buy_min_quantity
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.buy_min_quantity variant 1
-
-anyOf variant 1: Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported..
-
-- Value shape: integer. Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. Format: `int32`. minimum: `1`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.buy_min_quantity variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.buy_min_quantity](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3buy_min_quantity).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.calculation_basis
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.calculation_basis](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1calculation_basis).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.calculation_basis](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1calculation_basis).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.discounted_item_rules
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 1.discounted_item_rules](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-1discounted_item_rules).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.get_percent_off
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.get_percent_off variant 1
-
-anyOf variant 1: Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free..
-
-- Value shape: number. Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free. Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free. minimum: `1`. maximum: `100`. multipleOf: `0.0001`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.get_percent_off variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.get_percent_off](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3get_percent_off).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.get_quantity
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.get_quantity variant 1
-
-anyOf variant 1: Maximum number of reward units discounted per application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported..
-
-- Value shape: integer. Maximum number of reward units discounted per application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. Maximum number of reward units discounted per application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. Format: `int32`. minimum: `1`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.get_quantity variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Maximum number of reward units discounted per application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.get_quantity](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3get_quantity).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.max_applications_per_order
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.max_applications_per_order variant 1
-
-anyOf variant 1: Maximum number of times the buy_x_get_y promotion can apply to one order. Omit for no limit beyond the qualifying and reward quantities..
-
-- Value shape: integer. Maximum number of times the buy_x_get_y promotion can apply to one order. Omit for no limit beyond the qualifying and reward quantities. Maximum number of times the buy_x_get_y promotion can apply to one order. Omit for no limit beyond the qualifying and reward quantities. Format: `int32`. minimum: `1`. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.max_applications_per_order variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Maximum number of times the buy_x_get_y promotion can apply to one order. Omit for no limit beyond the qualifying and reward quantities. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.max_applications_per_order](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3max_applications_per_order).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.qualifying_item_rules
 
-Rules that identify the items counted toward buy_min_quantity for a buy_x_get_y promotion.
-
-Field definitions: [shared fields](#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules).
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.qualifying_item_rules variant 1
-
-anyOf PromotionRuleGroupPreviousAttributes; anyOf variant 1.
-
-- Optional: `all`.
-- Undeclared: `any`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.qualifying_item_rules variant 2
-
-anyOf PromotionRuleGroupPreviousAttributes; anyOf variant 2.
-
-- Optional: `any`.
-- Undeclared: `all`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.qualifying_item_rules variant 3
-
-anyOf variant 2.
-
-- Undeclared: `all`, `any`.
-- Value shape: null. Rules that identify the items counted toward buy_min_quantity for a buy_x_get_y promotion. 
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.qualifying_item_rules variant 1.all
-
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all).
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.qualifying_item_rules variant 2.any
-
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-3any).
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.qualifying_item_rules](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3qualifying_item_rules).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.recurrence
 
@@ -648,31 +309,11 @@ Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.app
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.reward_selection
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.reward_selection variant 1
-
-anyOf variant 1: Which matching reward items receive the discount: the cheapest, the highest priced, or those added first to the order. Defaults to cheapest..
-
-- Value shape: string. Which matching reward items receive the discount: the cheapest, the highest priced, or those added first to the order. Defaults to cheapest. Which matching reward items receive the discount: the cheapest, the highest priced, or those added first to the order. Defaults to cheapest. Default: `"cheapest"`. Values: `"cheapest"`, `"highest_price"`, `"first_added"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.reward_selection variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Which matching reward items receive the discount: the cheapest, the highest priced, or those added first to the order. Defaults to cheapest. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.reward_selection](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3reward_selection).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.type
 
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.type variant 1
-
-anyOf variant 1: Selects the buy_x_get_y discount effect and its allowed fields..
-
-- Value shape: string. Selects the buy_x_get_y discount effect and its allowed fields. Values: `"buy_x_get_y"`.
-
-### PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 3.type variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Selects the buy_x_get_y discount effect and its allowed fields. 
+Declared alternatives: [LoyaltyRewardDiscountPreviousAttributes.application_method variant 3.type](../models/LoyaltyRewardDiscountPreviousAttributes.md#loyaltyrewarddiscountpreviousattributesapplication_method-variant-3type).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.available
 
@@ -748,7 +389,7 @@ anyOf variant 2.
 
 Conditions an order must satisfy for the promotion to apply. Omitted when the promotion has no eligibility conditions.
 
-Field definitions: [shared fields](#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules).
+Field definitions: [shared fields](LoyaltyProgramArchivedMerchantEventDataPreviousAttributes.md#loyaltyprogramarchivedmerchanteventdatapreviousattributesearning_rules-variant-1-fields-1-variant-1eligibility_rules).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.eligibility_rules variant 1
 
@@ -773,15 +414,15 @@ anyOf variant 2.
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.eligibility_rules variant 1.all
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all).
+Declared alternatives: [LoyaltyProgramArchivedMerchantEventDataPreviousAttributes.earning_rules variant 1.[] fields 1 variant 1.eligibility_rules variant 1.all](../models/LoyaltyProgramArchivedMerchantEventDataPreviousAttributes.md#loyaltyprogramarchivedmerchanteventdatapreviousattributesearning_rules-variant-1-fields-1-variant-1eligibility_rules-variant-1all).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.eligibility_rules variant 2.any
 
-Declared alternatives: [PromotionArchivedMerchantEventDataPreviousAttributes.application_method variant 1.discounted_item_rules variant 1.all variant 1.[] fields 1 variant 3.any](../models/PromotionArchivedMerchantEventDataPreviousAttributes.md#promotionarchivedmerchanteventdatapreviousattributesapplication_method-variant-1discounted_item_rules-variant-1all-variant-1-fields-1-variant-3any).
+Declared alternatives: [LoyaltyProgramArchivedMerchantEventDataPreviousAttributes.earning_rules variant 1.[] fields 1 variant 1.eligibility_rules variant 1.all variant 1.[] fields 1 variant 3.any](../models/LoyaltyProgramArchivedMerchantEventDataPreviousAttributes.md#loyaltyprogramarchivedmerchanteventdatapreviousattributesearning_rules-variant-1-fields-1-variant-1eligibility_rules-variant-1all-variant-1-fields-1-variant-3any).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### PromotionArchivedMerchantEventDataPreviousAttributes.max_uses
 

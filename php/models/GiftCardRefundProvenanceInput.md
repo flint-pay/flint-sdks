@@ -18,7 +18,7 @@ Request input.
 | `source_gift_card_id` | Required | string | ID of the gift card the refunded value came from. Example: `"gc_01KEZF7C00RT1618WYBM1Y94CG"`. |
 | `source_gift_card_redemption_id` | Required | string | ID of the redemption whose refund created this load. Empty when a failed gift card purchase refund created it. Example: `"gcr_01KEZF7C002YD2G2J734RRZTWT"`. |
 | `source_purchase_refund_allocation_id` | Optional | string | ID of the gift card purchase refund allocation whose failure created this load. Present only then. Example: `"gcpra_01KEZF7C00HJZ2YP6AENMZK5KA"`. |
-| `source_refund_id` | Optional | string | ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. |
+| `source_refund_id` | Optional | string | ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. |
 
 ### GiftCardRefundProvenanceInput.original_source
 

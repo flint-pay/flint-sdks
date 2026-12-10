@@ -407,13 +407,13 @@ anyOf variant 2.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `country` | Optional | string or null | ISO 3166-1 alpha-2 country code. `country`: [declared alternatives](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1country). |
+| `country` | Optional | string or null | ISO 3166-1 alpha-2 country code. `country`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1country). |
 | `type` | Optional | string or null | Whether `value` is a whole postal code or the start of one. Values: `"exact"`, `"prefix"`. `type`: [declared alternatives](../models/DeliveryMethodConfigurationPreviousAttributes.md#deliverymethodconfigurationpreviousattributeseligibility-variant-1all-variant-1-fields-1not-variant-1postal_code-variant-1values-variant-1-fields-1type). |
 | `value` | Optional | string or null | The postal code, or the start of postal codes, to match. `value`: [declared alternatives](../models/DeliveryMethodConfigurationPreviousAttributes.md#deliverymethodconfigurationpreviousattributeseligibility-variant-1all-variant-1-fields-1not-variant-1postal_code-variant-1values-variant-1-fields-1value). |
 
 ### DeliveryMethodConfigurationPreviousAttributes.eligibility variant 1.all variant 1.[] fields 1.not variant 1.postal_code variant 1.values variant 1.[] fields 1.country
 
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1country).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address variant 1.country](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1country).
 
 ### DeliveryMethodConfigurationPreviousAttributes.eligibility variant 1.all variant 1.[] fields 1.not variant 1.postal_code variant 1.values variant 1.[] fields 1.type
 

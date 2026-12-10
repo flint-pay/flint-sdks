@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { InventoryTransfer, InventoryTransferListResponse } from '../declarations/types-35.js';
 import type {
+    InventoryTransfer,
+    InventoryTransferListResponse,
     InventoryTransferResponse,
     InventoryTransferResult,
     InventoryTransferResultResponse,
@@ -15,8 +16,8 @@ import type {
     InventoryTransfersReturnToOriginParams,
     InventoryTransfersUpdateParams
 } from '../declarations/types-36.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,54 +37,49 @@ export type {
     InventoryTransferResult,
     InventoryTransferResultResponse,
     InventoryTransfersCreateParams,
+    InventoryTransfer,
     InventoryTransferResponse,
     InventoryTransfersDepartParams,
     InventoryTransfersGetParams,
     InventoryTransfersListParams,
+    InventoryTransferListResponse,
     InventoryTransfersReceiveParams,
     InventoryTransfersReportLossParams,
     InventoryTransfersReturnToOriginParams,
-    InventoryTransfersUpdateParams
-} from '../declarations/types-36.js';
-export type { RequestOptions, ResourceReference, ReportInventoryTransferLossRequestInput } from '../declarations/types-64.js';
-export type {
-    InventoryTransfer,
-    InventoryTransferListResponse,
+    InventoryTransfersUpdateParams,
     InventorySourceSystemRequestInput,
     InventoryTransferLineRequestInput,
     InventoryTransferLine
-} from '../declarations/types-35.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-36.js';
+export type { RequestOptions, ResourceReference, ReportInventoryTransferLossRequestInput } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CancelInventoryTransferRequestInput } from '../declarations/types-5.js';
-export type { InventoryProvenanceRequestInput, InventoryLevel } from '../declarations/types-34.js';
+export type { InventoryProvenanceRequestInput } from '../declarations/types-35.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { InventoryItem } from '../declarations/types-33.js';
-export type { MetadataMap } from '../declarations/types-45.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession, ReceiveInventoryTransferRequestInput } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { InventoryLevel, InventoryItem } from '../declarations/types-34.js';
+export type { MetadataMap, MoneyValue } from '../declarations/types-48.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession, ReceiveInventoryTransferRequestInput } from '../declarations/types-65.js';
 export type { CreateInventoryTransferRequestInput } from '../declarations/types-11.js';
 export type { DepartInventoryTransferRequestInput } from '../declarations/types-26.js';
-export type { ReturnInventoryTransferToOriginRequestInput } from '../declarations/types-66.js';
-export type { UpdateInventoryTransferRequestInput } from '../declarations/types-79.js';
+export type { ReturnInventoryTransferToOriginRequestInput } from '../declarations/types-69.js';
+export type { UpdateInventoryTransferRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCancelInventoryTransferRequest } from '../declarations/types-84.js';
-export { makeCreateInventoryTransferRequest } from '../declarations/types-86.js';
-export { makeDepartInventoryTransferRequest } from '../declarations/types-90.js';
+export { makeCancelInventoryTransferRequest } from '../declarations/types-87.js';
+export { makeCreateInventoryTransferRequest } from '../declarations/types-89.js';
+export { makeDepartInventoryTransferRequest } from '../declarations/types-93.js';
 export {
     makeInventoryProvenanceRequest,
     makeInventorySourceSystemRequest,
     makeInventoryTransferLineRequest
-} from '../declarations/types-91.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export {
-    makeReceiveInventoryTransferRequest,
-    makeReportInventoryTransferLossRequest,
-    makeReturnInventoryTransferToOriginRequest
-} from '../declarations/types-95.js';
-export { makeUpdateInventoryTransferRequest } from '../declarations/types-98.js';
+} from '../declarations/types-94.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeReceiveInventoryTransferRequest } from '../declarations/types-98.js';
+export { makeReportInventoryTransferLossRequest, makeReturnInventoryTransferToOriginRequest } from '../declarations/types-99.js';
+export { makeUpdateInventoryTransferRequest } from '../declarations/types-101.js';
 export interface InventoryTransfersResource {
     /**
  * Cancels requested quantity that hasn't departed. Call it only when cancel is in

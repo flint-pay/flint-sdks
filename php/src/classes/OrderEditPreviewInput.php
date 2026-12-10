@@ -53,7 +53,7 @@ final class OrderEditPreviewInput extends Model {
      */
     public function getChargeRefunds(): array { return $this->get('charge_refunds'); }
     public function hasChargeRefunds(): bool { return $this->has('charge_refunds'); }
-    /** The order whose unassigned units were evaluated. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+    /** The order evaluated by the preview. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * @return string
      * @throws SdkError When order_id is omitted; use hasOrderId() or valueOrDefault().
      */

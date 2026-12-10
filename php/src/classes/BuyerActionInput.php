@@ -63,7 +63,7 @@ final class BuyerActionInput extends Model {
      */
     public function getRetryPayment(): mixed { return $this->get('retry_payment'); }
     public function hasRetryPayment(): bool { return $this->has('retry_payment'); }
-    /** Why the action can't be taken now. Present exactly when is_available is false. New reasons may be added; show a general message for a reason you don't recognize. Value enum: "sign_in_required", "store_policy", "not_in_state", "window_closed", "nothing_to_return", "collection_unavailable", "limit_reached", "delivery_hold", "in_progress".
+    /** Why the action can't be taken now. Present exactly when is_available is false. New reasons may be added; show a general message for a reason you don't recognize. Value enum: "sign_in_required", "store_policy", "not_in_state", "window_closed", "nothing_to_return", "collection_unavailable", "limit_reached", "delivery_hold", "in_progress", "store_unavailable", "bank_payments_unavailable".
      * @return string
      * @throws SdkError When unavailable_reason is omitted; use hasUnavailableReason() or valueOrDefault().
      */

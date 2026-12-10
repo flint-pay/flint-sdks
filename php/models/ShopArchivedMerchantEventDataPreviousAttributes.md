@@ -23,7 +23,7 @@ Response model.
 | `legal` | Optional | [CheckoutLegalConfigPreviousAttributes](../models/CheckoutLegalConfigPreviousAttributes.md#checkoutlegalconfigpreviousattributes) or null | Legal policies shown to buyers. Omitted when the shop has no override. |
 | `listing_count` | Optional | integer or null | The number of listings on the shop, including unavailable entries. `listing_count`: [declared alternatives](../models/ShopArchivedMerchantEventDataPreviousAttributes.md#shoparchivedmerchanteventdatapreviousattributeslisting_count). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributesmerchant_id). |
-| `metadata` | Optional | Map of string or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. `metadata`: [declared alternatives](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata). |
+| `metadata` | Optional | Map of string or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. `metadata`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata). |
 | `name` | Optional | string or null | The title buyers see on the shop. `name`: [declared alternatives](../models/ShopArchivedMerchantEventDataPreviousAttributes.md#shoparchivedmerchanteventdatapreviousattributesname). |
 | `payments` | Optional | [CheckoutPaymentConfigPreviousAttributes](../models/CheckoutPaymentConfigPreviousAttributes.md#checkoutpaymentconfigpreviousattributes) or null | Payment options for the shop. Omitted when the shop has no override. |
 | `promotion_config` | Optional | [CheckoutPromotionConfigPreviousAttributes](../models/CheckoutPromotionConfigPreviousAttributes.md#checkoutpromotionconfigpreviousattributes) or null | Promotion settings for shop checkouts. Omitted when the shop has no override. |
@@ -34,7 +34,7 @@ Response model.
 | `tip` | Optional | [CheckoutTipConfigPreviousAttributes](../models/CheckoutTipConfigPreviousAttributes.md#checkouttipconfigpreviousattributes) or null | Tipping options for the shop. Omitted when the shop has no override. |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `url` | Optional | string or null | The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when available. `url`: [declared alternatives](../models/ShopArchivedMerchantEventDataPreviousAttributes.md#shoparchivedmerchanteventdatapreviousattributesurl). |
-| `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion). |
+| `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version). |
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.checkout_session_expires_in_seconds
 
@@ -145,7 +145,7 @@ anyOf variant 2.
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.image variant 1.alt
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.alt](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesalt).
+Declared alternatives: [ImagePreviousAttributes.alt](../models/ImagePreviousAttributes.md#imagepreviousattributesalt).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.image variant 1.file_id
 
@@ -153,7 +153,7 @@ Declared alternatives: [BundleArchivedMerchantEventDataPreviousAttributes.images
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.image variant 1.height
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.height](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesheight).
+Declared alternatives: [ImagePreviousAttributes.height](../models/ImagePreviousAttributes.md#imagepreviousattributesheight).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.image variant 1.source_reference
 
@@ -161,11 +161,11 @@ Declared alternatives: [ImageAttachmentPreviousAttributes.source_reference](../m
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.image variant 1.url
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.url](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributesurl).
+Declared alternatives: [ImagePreviousAttributes.url](../models/ImagePreviousAttributes.md#imagepreviousattributesurl).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.image variant 1.width
 
-Declared alternatives: [ImageAttachmentPreviousAttributes.width](../models/ImageAttachmentPreviousAttributes.md#imageattachmentpreviousattributeswidth).
+Declared alternatives: [ImagePreviousAttributes.width](../models/ImagePreviousAttributes.md#imagepreviousattributeswidth).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.inactive_message
 
@@ -185,7 +185,7 @@ anyOf variant 2.
 
 Explicit inventory routing. Null when checkout settings apply.
 
-Field definitions: [shared fields](LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source).
+Field definitions: [shared fields](OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.inventory_routing_source variant 1
 
@@ -202,19 +202,19 @@ anyOf variant 2.
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id
 
-Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.inventory_allocation_policy_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1inventory_allocation_policy_id).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id
 
-Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_revision_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1inventory_allocation_policy_revision_id).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.location_id
 
-Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.location_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1location_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.location_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1location_id).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.type
 
-Declared alternatives: [InventoryRoutingSourcePreviousAttributes.type](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributestype).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.type](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1type).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.listing_count
 
@@ -236,7 +236,7 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.mer
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.name
 
@@ -256,7 +256,7 @@ anyOf variant 2.
 
 Redirects configured for checkouts started from the shop.
 
-Field definitions: [shared fields](CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesredirects).
+Field definitions: [shared fields](CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesredirects).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.redirects variant 1
 
@@ -273,15 +273,15 @@ anyOf variant 2.
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.redirects variant 1.cancel_url
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.redirects variant 1.cancel_url](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesredirects-variant-1cancel_url).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.redirects variant 1.cancel_url](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesredirects-variant-1cancel_url).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.redirects variant 1.expired_url
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.redirects variant 1.expired_url](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesredirects-variant-1expired_url).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.redirects variant 1.expired_url](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesredirects-variant-1expired_url).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.redirects variant 1.success_url
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.redirects variant 1.success_url](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesredirects-variant-1success_url).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.redirects variant 1.success_url](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesredirects-variant-1success_url).
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.shop_id
 
@@ -331,5 +331,5 @@ anyOf variant 2.
 
 ### ShopArchivedMerchantEventDataPreviousAttributes.version
 
-Declared alternatives: [PaymentSplitCanceledEvent.data fields 1.previous_attributes.version](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 

@@ -179,15 +179,15 @@ anyOf variant 2.
 
 ### CustomDomainArchivedEvent.data fields 1.previous_attributes.status_reason variant 1
 
-anyOf variant 1: Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains..
+anyOf variant 1: Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail..
 
-- Value shape: string. Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. Values: `"dns_record_missing"`, `"dns_record_mismatch"`, `"ownership_record_missing"`, `"ownership_record_mismatch"`, `"caa_record_blocks_certificate"`, `"proxied_by_another_provider"`, `"certificate_pending"`, `"payment_methods_pending"`, `"custom_domains_inactive"`, `"other"`, `null`.
+- Value shape: string. Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. Values: `"dns_record_missing"`, `"dns_record_mismatch"`, `"ownership_record_missing"`, `"ownership_record_mismatch"`, `"caa_record_blocks_certificate"`, `"proxied_by_another_provider"`, `"certificate_pending"`, `"payment_methods_pending"`, `"custom_domains_inactive"`, `"other"`, `null`.
 
 ### CustomDomainArchivedEvent.data fields 1.previous_attributes.status_reason variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. 
+- Value shape: null. Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. 
 
 ### CustomDomainArchivedEvent.data fields 1.previous_attributes.type
 

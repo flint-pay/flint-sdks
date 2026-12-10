@@ -11,7 +11,7 @@ The request body for: Update merchant settings. minProperties: `1`.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `branding` | Optional | [BrandingSettingsRequest](../models/BrandingSettingsRequest.md#brandingsettingsrequest) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. |
-| `checkout` | Optional | [CheckoutSettings](../models/CheckoutSettings.md#checkoutsettings) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. `checkout`: [declared alternatives](../models/UpdateSettingsRequest.md#updatesettingsrequestcheckout). |
+| `checkout` | Optional | [CheckoutSettingsRequest](../models/CheckoutSettingsRequest.md#checkoutsettingsrequest) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. |
 | `customer_account` | Optional | [CustomerAccountSettings](../models/CustomerAccountSettings.md#customeraccountsettings) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. Flint then serves the default Flint-hosted account, and GET /v1/settings omits customer_account. `customer_account`: [declared alternatives](../models/UpdateSettingsRequest.md#updatesettingsrequestcustomer_account). |
 | `customer_email_delivery` | Optional | [CustomerEmailDeliverySettings](../models/CustomerEmailDeliverySettings.md#customeremaildeliverysettings) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. `customer_email_delivery`: [declared alternatives](../models/UpdateSettingsRequest.md#updatesettingsrequestcustomer_email_delivery). |
 | `expected_version` | Optional | integer | The Settings.version last read by the caller. Required when tax_identity is present, including null. Stale versions return VERSION_CONFLICT. Format: `uint64`. minimum: `1`. |
@@ -28,43 +28,6 @@ The request body for: Update merchant settings. minProperties: `1`.
 | `tax` | Optional | [TaxSettingsRequest](../models/TaxSettingsRequest.md#taxsettingsrequest) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. |
 | `tax_identity` | Optional | [TaxIdentityPatch](../models/TaxIdentityPatch.md#taxidentitypatch) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. Legal identity displayed on invoices, credit notes, and receipts. Requires expected_version whenever present. |
 | `tipping` | Optional | [TippingSettingsPatch](../models/TippingSettingsPatch.md#tippingsettingspatch) or null | Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. |
-
-### UpdateSettingsRequest.checkout
-
-Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section.
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `default_delivery_method_ids` | Conditional | Array of string | Default delivery methods for checkout creation requests that omit delivery_method_ids, payment links without delivery_method_ids, and invoice checkouts. The default applies only when the order has items to deliver; otherwise no methods are assigned. Methods and their dependencies must be active when saved. Send [] to clear this default; null is rejected. Each checkout pins its assigned methods when created. Items: minLength: `1`. Example: `"dmet_01KEZF7C00YSG3X2D1TZJ36TM0"`. |
-| `default_expires_in_seconds` | Conditional | integer | Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice checkout sessions instead use the fixed deadline of the active invoice public-link generation. Format: `int64`. minimum: `60`. maximum: `86400`. |
-| `enabled_payment_options` | Conditional | Array of string | Payment options checkout offers by default. Effective settings fill in card, apple_pay, and google_pay when unset; an explicit empty list stays empty. Adding ach_debit in merchant settings requests ACH Direct Debit for your payment account; Flint refuses it before the account is set up, for a payment account outside the US, and in location or device settings. Each option shows only when it is available for the payment account and order. Items: minLength: `1`. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
-| `promotion_codes_enabled` | Conditional | boolean | Merchant default for whether a checkout session's buyer can apply promotion codes, hosted or headless; when unset, hosted checkout offers code entry only while an active code promotion exists in this environment. Read can_apply_promotion_code on the session. Object-level promotion_config.codes_enabled can override it for a session or payment link. |
-| `recovery_email` | Conditional | [CheckoutRecoveryEmailSettings](../models/CheckoutRecoveryEmailSettings.md#checkoutrecoveryemailsettings) | Patch object: fields you send are applied, fields you omit are unchanged. Checkout reminder email: one email to a buyer who entered an email address in hosted checkout and left without paying. Merchant scope only. Effective settings default it to off with a 3600 second delay. Checkout reminder email settings. On update, an omitted field keeps its value. `recovery_email`: [field definitions](../models/CheckoutSettings.md#checkoutsettings-variant-2recovery_email). |
-| `require_billing_address` | Conditional | boolean | Whether hosted checkout requires the buyer's billing address before payment. Defaults to false; a payment option can still require billing details. A checkout session or payment link can override it with `buyer_fields`. |
-| `require_email` | Conditional | boolean | Whether hosted checkout requires the buyer's email address before payment. Defaults to false; subscription plan checkout always requires email. A checkout session or payment link can override it with `buyer_fields`. |
-| `require_phone` | Conditional | boolean | Whether hosted checkout requires the buyer's phone number before payment. Defaults to false. A checkout session or payment link can override it with `buyer_fields`. |
-| `saved_payment_details` | Conditional | [CheckoutSavedPaymentDetailsSettings](../models/CheckoutSavedPaymentDetailsSettings.md#checkoutsavedpaymentdetailssettings) | Patch object: fields you send are applied, fields you omit are unchanged. Whether hosted checkout offers buyers the option to save the card they type for faster checkout at this merchant. Merchant scope only. Effective settings default it to on. Saved payment details settings for hosted checkout. On update, an omitted field keeps its value. `saved_payment_details`: [field definitions](../models/CheckoutSettings.md#checkoutsettings-variant-2saved_payment_details). |
-
-### UpdateSettingsRequest.checkout variant 1
-
-anyOf CheckoutSettingsRequest: Merchant defaults for checkout: delivery methods, expiration, payment options, required contact fields, promotion codes, recovery email, and saved payment details..
-
-- Optional: `default_delivery_method_ids`, `default_expires_in_seconds`, `enabled_payment_options`, `promotion_codes_enabled`, `recovery_email`, `require_billing_address`, `require_email`, `require_phone`, `saved_payment_details`.
-
-### UpdateSettingsRequest.checkout variant 2
-
-anyOf variant 2.
-
-- Undeclared: `default_delivery_method_ids`, `default_expires_in_seconds`, `enabled_payment_options`, `promotion_codes_enabled`, `recovery_email`, `require_billing_address`, `require_email`, `require_phone`, `saved_payment_details`.
-- Value shape: null. Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. 
-
-### UpdateSettingsRequest.checkout variant 1.recovery_email
-
-Field definitions: [CheckoutSettings variant 2.recovery_email](../models/CheckoutSettings.md#checkoutsettings-variant-2recovery_email).
-
-### UpdateSettingsRequest.checkout variant 1.saved_payment_details
-
-Field definitions: [CheckoutSettings variant 2.saved_payment_details](../models/CheckoutSettings.md#checkoutsettings-variant-2saved_payment_details).
 
 ### UpdateSettingsRequest.customer_account
 
@@ -136,19 +99,24 @@ Patch object: fields you send are applied, fields you omit are unchanged. Send n
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `approval_required` | Conditional | boolean | Whether a new fulfillment must be accepted before it can move into preparation, movement, or completion. Defaults to false. |
+| `automatic_shipment_completion` | Conditional | [AutomaticShipmentCompletionSettings](../models/AutomaticShipmentCompletionSettings.md#automaticshipmentcompletionsettings) | Patch object: fields you send are applied, fields you omit are unchanged. Controls automatic completion of dispatched shipment fulfillments. Patch object: fields you send are applied, fields you omit are unchanged. Controls when Flint marks a dispatched shipment delivered automatically. minProperties: `1`. `automatic_shipment_completion`: [field definitions](../models/FulfillmentSettings.md#fulfillmentsettings-variant-2automatic_shipment_completion). |
 
 ### UpdateSettingsRequest.fulfillment variant 1
 
-anyOf FulfillmentSettingsRequest: Merchant fulfillment settings, including whether fulfillments require approval (`approval_required`)..
+anyOf FulfillmentSettingsRequest: Merchant fulfillment settings for approval and automatic shipment completion..
 
-- Optional: `approval_required`.
+- Optional: `approval_required`, `automatic_shipment_completion`.
 
 ### UpdateSettingsRequest.fulfillment variant 2
 
 anyOf variant 2.
 
-- Undeclared: `approval_required`.
+- Undeclared: `approval_required`, `automatic_shipment_completion`.
 - Value shape: null. Patch object: fields you send are applied, fields you omit are unchanged. Send null to remove every value you set in this section. 
+
+### UpdateSettingsRequest.fulfillment variant 1.automatic_shipment_completion
+
+Field definitions: [FulfillmentSettings variant 2.automatic_shipment_completion](../models/FulfillmentSettings.md#fulfillmentsettings-variant-2automatic_shipment_completion).
 
 ### UpdateSettingsRequest.legal
 
@@ -156,11 +124,11 @@ Patch object: fields you send are applied, fields you omit are unchanged. Send n
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `contract_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: `1`. |
-| `refund_policy_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: `1`. |
+| `contract_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes without a username or password. Send null to clear it. minLength: `1`. |
+| `refund_policy_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes without a username or password. Send null to clear it. minLength: `1`. |
 | `require_terms_of_service` | Conditional | boolean | Whether the buyer must accept the terms of service before paying. |
-| `shipping_policy_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: `1`. |
-| `terms_of_service_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: `1`. |
+| `shipping_policy_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes without a username or password. Send null to clear it. minLength: `1`. |
+| `terms_of_service_url` | Conditional | string or null | An `https://` URL of at most 2,048 bytes without a username or password. Send null to clear it. minLength: `1`. |
 
 ### UpdateSettingsRequest.legal variant 1
 

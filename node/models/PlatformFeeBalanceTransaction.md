@@ -41,7 +41,7 @@ One entry of a partner app's platform fee ledger. Entries keep their amounts; st
 
 The signed effect on available_money plus pending_money: positive for money in, negative for money out. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### PlatformFeeBalanceTransaction.related_resource
 

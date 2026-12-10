@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { SubscriptionPlan } from '../declarations/types-74.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { SubscriptionPlan } from '../declarations/types-77.js';
 import type {
     SubscriptionPlanListResponse,
     SubscriptionPlanResponse,
@@ -10,8 +10,8 @@ import type {
     SubscriptionPlansGetParams,
     SubscriptionPlansListParams,
     SubscriptionPlansUpdateParams
-} from '../declarations/types-75.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-78.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,79 +36,91 @@ export type {
     SubscriptionPlansUpdateParams,
     SubscriptionPlanLineItemRequestInput,
     SubscriptionPlanLineItemInputVariantInput,
-    SubscriptionPlanLineItemInputBundleInput,
-    SubscriptionPlanLineItemInputCustomInput,
     SubscriptionPlanSwapVariant,
-    SubscriptionPlanLineItemVariant,
-    SubscriptionPlanLineItemCustom
-} from '../declarations/types-75.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+    SubscriptionPlanLineItemVariant
+} from '../declarations/types-78.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type {
     SubscriptionPlan,
-    SubscriptionIntervalOptionRequestInput,
+    SubscriptionPlanLineItemInputBundleInput,
+    SubscriptionPlanLineItemInputCustomInput,
     SubscriptionPlanChangeOptionRequestInput,
-    SubscriptionIntervalOption,
     SubscriptionPlanLineItem,
     SubscriptionPlanLineItemBundle,
+    SubscriptionPlanLineItemCustom,
     SubscriptionPlanChangeOption
-} from '../declarations/types-74.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-77.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateSubscriptionPlanRequestInput, Credentials } from '../declarations/types-15.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { CreateSubscriptionPlanRequestInput } from '../declarations/types-15.js';
 export type {
+    SubscriptionIntervalOptionRequestInput,
     SubscriptionEndAfterCyclesRequestInput,
+    SubscriptionIntervalOption,
     SubscriptionDeliveryMethodCounts,
     SubscriptionEndAfterCycles
-} from '../declarations/types-73.js';
-export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment, Image } from '../declarations/types-32.js';
+} from '../declarations/types-76.js';
+export type {
+    MoneyValueInput,
+    MetadataRequestInput,
+    MoneyValue,
+    MetadataMap,
+    MetadataPatchRequestInput,
+    MetadataPatchRequest
+} from '../declarations/types-48.js';
+export type { ImageRequestInput } from '../declarations/types-33.js';
+export type { ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment, Image } from '../declarations/types-32.js';
 export type {
     InventoryRoutingSourceRequestInput,
     InventoryRoutingSourceInputFixedLocationInput,
     InventoryRoutingSourceInputPolicyInput,
     InventoryRoutingSourceInputPolicyRevisionInput,
     InventoryRoutingSource
-} from '../declarations/types-35.js';
+} from '../declarations/types-36.js';
 export type {
     OrderLineItemModifierRequestModelInput,
     OrderLineItemModifierInputCatalogRequestInput,
     OrderLineItemModifierInputTextRequestInput,
+    OrderLineItemTaxRequestInput,
     OrderLineItemModifier,
     OrderLineItemTax
-} from '../declarations/types-48.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { TextModifierRequestInput, TextModifierRequest } from '../declarations/types-78.js';
-export type { OrderLineItemTaxRequestInput } from '../declarations/types-49.js';
+} from '../declarations/types-51.js';
+export type { TextModifierRequestInput, TextModifierRequest } from '../declarations/types-81.js';
 export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
-export type { SubscriptionCounts } from '../declarations/types-72.js';
-export type { SelectedProductOption } from '../declarations/types-70.js';
-export type { CategoryReference } from '../declarations/types-5.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { SubscriptionCounts } from '../declarations/types-75.js';
+export type { SelectedProductOption } from '../declarations/types-73.js';
+export type { CategoryReference } from '../declarations/types-6.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type {
     UpdateSubscriptionPlanRequestInput,
     UpdateSubscriptionPlanLineItemRequestInput,
     UpdateSubscriptionPlanLineItemInputVariantInput,
     UpdateSubscriptionPlanLineItemInputBundleInput,
     UpdateSubscriptionPlanLineItemInputCustomInput
-} from '../declarations/types-81.js';
+} from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateSubscriptionPlanRequest } from '../declarations/types-88.js';
-export { makeImageInputFile, makeImageInputSourceURL } from '../declarations/types-90.js';
+export { makeCreateSubscriptionPlanRequest } from '../declarations/types-91.js';
 export {
+    makeImageInputFile,
+    makeImageInputSourceURL,
     makeImageRequest,
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
     makeInventoryRoutingSourceRequest
-} from '../declarations/types-91.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+} from '../declarations/types-94.js';
 export {
+    makeMetadataPatchRequest,
+    makeMetadataRequest,
+    makeMoneyValue,
     makeOrderLineItemModifierInputCatalogRequest,
     makeOrderLineItemModifierInputTextRequest,
     makeOrderLineItemModifierRequestModel,
     makeOrderLineItemTaxRequest
-} from '../declarations/types-93.js';
+} from '../declarations/types-96.js';
 export {
     makeSubscriptionEndAfterCyclesRequest,
     makeSubscriptionIntervalOptionRequest,
@@ -116,16 +128,16 @@ export {
     makeSubscriptionPlanLineItemInputBundle,
     makeSubscriptionPlanLineItemInputCustom,
     makeSubscriptionPlanLineItemInputVariant,
-    makeSubscriptionPlanLineItemRequest,
-    makeTextModifierRequest
-} from '../declarations/types-97.js';
+    makeSubscriptionPlanLineItemRequest
+} from '../declarations/types-100.js';
+export { makeTextModifierRequest } from '../declarations/types-101.js';
 export {
     makeUpdateSubscriptionPlanLineItemInputBundle,
     makeUpdateSubscriptionPlanLineItemInputCustom,
     makeUpdateSubscriptionPlanLineItemInputVariant,
     makeUpdateSubscriptionPlanLineItemRequest,
     makeUpdateSubscriptionPlanRequest
-} from '../declarations/types-99.js';
+} from '../declarations/types-102.js';
 export interface SubscriptionPlansResource {
     /**
  * Creates a subscription plan: the recurring price and terms customers sign up to. Send `name`,

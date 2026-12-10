@@ -17,10 +17,6 @@ Merchant settings, as returned by GET /v1/settings. The settings for one merchan
 
 Field definitions: [shared fields](SettingsResponse.md#settingsresponsedata).
 
-### DisconnectTaxConnectionResult.settings.checkout
-
-Field definitions: [SettingsResponse.data.checkout](../models/SettingsResponse.md#settingsresponsedatacheckout).
-
 ### DisconnectTaxConnectionResult.settings.inventory
 
 Field definitions: [SettingsResponse.data.inventory](../models/SettingsResponse.md#settingsresponsedatainventory).

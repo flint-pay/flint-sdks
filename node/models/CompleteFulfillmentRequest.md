@@ -20,29 +20,29 @@
 
 anyOf CompleteFulfillmentRequest: Declared schema CompleteFulfillmentRequest. Completes the fulfillment and records its completion time..
 
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 
 ### CompleteFulfillmentRequest variant 2
 
 anyOf DispatchFulfillmentRequest: Declared schema DispatchFulfillmentRequest. Records that a shipment or local delivery fulfillment has left for its destination..
 
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 
 ### CompleteFulfillmentRequest variant 3
 
 anyOf MarkPackageDeliveredRequest: Declared schema MarkPackageDeliveredRequest. Records the package action mark_delivered..
 
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
+- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time.
 
 ### CompleteFulfillmentRequest variant 4
 
 anyOf MarkPackageDeliveryAttemptedRequest: Declared schema MarkPackageDeliveryAttemptedRequest. Records the package action mark_delivery_attempted..
 
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
+- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time.
 
 ### CompleteFulfillmentRequest variant 5
 
 anyOf MarkPackageReturnedRequest: Declared schema MarkPackageReturnedRequest. Records the package action mark_returned..
 
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
+- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time.
 

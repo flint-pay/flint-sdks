@@ -8,78 +8,29 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `address` | Optional | [AddressPreviousAttributes](../models/AddressPreviousAttributes.md#addresspreviousattributes) or null | Address where the buyer collects the order. `address`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributesaddress). |
-| `curbside_instructions` | Optional | string or null | Instructions specific to curbside handoff. `curbside_instructions`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributescurbside_instructions). |
+| `address` | Optional | [AddressPreviousAttributes](../models/AddressPreviousAttributes.md#addresspreviousattributes) or null | Address where the buyer collects the order. `address`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1address). |
+| `curbside_instructions` | Optional | string or null | Instructions specific to curbside handoff. `curbside_instructions`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1curbside_instructions). |
 | `customer_arrived_at` | Optional | string or null | Buyer-reported arrival time for curbside or counter pickup. `customer_arrived_at`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributescustomer_arrived_at). |
-| `instructions` | Optional | string or null | Pickup instructions for the buyer, such as where to go on arrival. `instructions`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributesinstructions). |
-| `location_name` | Optional | string or null | Name of the store or place where the buyer collects the order. `location_name`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributeslocation_name). |
+| `instructions` | Optional | string or null | Pickup instructions for the buyer, such as where to go on arrival. `instructions`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1instructions). |
+| `location_name` | Optional | string or null | Name of the store or place where the buyer collects the order. `location_name`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1location_name). |
 | `picked_up_at` | Optional | string or null | When the recipient collected the items, in RFC3339 format. `picked_up_at`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributespicked_up_at). |
 | `pickup_due_at` | Optional | string or null | Time by which the buyer should collect the order. Passing it does not change status or emit an event automatically; the merchant decides how to follow up. `pickup_due_at`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributespickup_due_at). |
-| `pickup_mode` | Optional | string or null | How the buyer collects the items, such as in store or curbside. Values: `"in_store"`, `"curbside"`, `"locker"`, `"other"`. `pickup_mode`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributespickup_mode). |
-| `pickup_window_duration_seconds` | Optional | integer or null | Width of the promised pickup window, from 0 to 86400 seconds. `pickup_window_duration_seconds`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributespickup_window_duration_seconds). |
-| `prep_time_duration_seconds` | Optional | integer or null | Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds. `prep_time_duration_seconds`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributesprep_time_duration_seconds). |
+| `pickup_mode` | Optional | string or null | How the buyer collects the items, such as in store or curbside. Values: `"in_store"`, `"curbside"`, `"locker"`, `"other"`. `pickup_mode`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1pickup_mode). |
+| `pickup_window_duration_seconds` | Optional | integer or null | Width of the promised pickup window, from 0 to 86400 seconds. `pickup_window_duration_seconds`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1pickup_window_duration_seconds). |
+| `prep_time_duration_seconds` | Optional | integer or null | Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds. `prep_time_duration_seconds`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1prep_time_duration_seconds). |
 | `ready_at` | Optional | string or null | When the items became ready for pickup, in RFC3339 format. `ready_at`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributesready_at). |
-| `timezone` | Optional | string or null | Timezone used to display the pickup window. Uses an IANA time zone name. `timezone`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributestimezone). |
-| `vehicle_description` | Optional | string or null | Buyer vehicle description used for curbside handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `vehicle_description`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributesvehicle_description). |
+| `timezone` | Optional | string or null | Timezone used to display the pickup window. Uses an IANA time zone name. `timezone`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1timezone). |
+| `vehicle_description` | Optional | string or null | Buyer vehicle description used for curbside handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `vehicle_description`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1vehicle_description). |
 | `window_end_at` | Optional | string or null | End of the promised pickup window, in RFC3339 format. `window_end_at`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributeswindow_end_at). |
 | `window_start_at` | Optional | string or null | Start of the promised pickup window, in RFC3339 format. `window_start_at`: [declared alternatives](../models/PickupFulfillmentDetailsPreviousAttributes.md#pickupfulfillmentdetailspreviousattributeswindow_start_at). |
 
 ### PickupFulfillmentDetailsPreviousAttributes.address
 
-Address where the buyer collects the order.
-
-Field definitions: [shared fields](TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address).
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1
-
-anyOf AddressPreviousAttributes.
-
-- Optional: `city`, `country`, `line1`, `line2`, `postal_code`, `state`.
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 2
-
-anyOf variant 2.
-
-- Undeclared: `city`, `country`, `line1`, `line2`, `postal_code`, `state`.
-- Value shape: null. Address where the buyer collects the order. 
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1.city
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.city](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1city).
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1.country
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1country).
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1.line1
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line1](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line1).
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1.line2
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line2](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line2).
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1.postal_code
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.postal_code](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1postal_code).
-
-### PickupFulfillmentDetailsPreviousAttributes.address variant 1.state
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.state](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1state).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.address](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1address).
 
 ### PickupFulfillmentDetailsPreviousAttributes.curbside_instructions
 
-### PickupFulfillmentDetailsPreviousAttributes.curbside_instructions variant 1
-
-anyOf variant 1: Instructions specific to curbside handoff..
-
-- Value shape: string. Instructions specific to curbside handoff. Instructions specific to curbside handoff. maxLength: `2048`. 
-
-### PickupFulfillmentDetailsPreviousAttributes.curbside_instructions variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Instructions specific to curbside handoff. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.curbside_instructions](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1curbside_instructions).
 
 ### PickupFulfillmentDetailsPreviousAttributes.customer_arrived_at
 
@@ -97,31 +48,11 @@ anyOf variant 2.
 
 ### PickupFulfillmentDetailsPreviousAttributes.instructions
 
-### PickupFulfillmentDetailsPreviousAttributes.instructions variant 1
-
-anyOf variant 1: Pickup instructions for the buyer, such as where to go on arrival..
-
-- Value shape: string. Pickup instructions for the buyer, such as where to go on arrival. 
-
-### PickupFulfillmentDetailsPreviousAttributes.instructions variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Pickup instructions for the buyer, such as where to go on arrival. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.instructions](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1instructions).
 
 ### PickupFulfillmentDetailsPreviousAttributes.location_name
 
-### PickupFulfillmentDetailsPreviousAttributes.location_name variant 1
-
-anyOf variant 1: Name of the store or place where the buyer collects the order..
-
-- Value shape: string. Name of the store or place where the buyer collects the order. 
-
-### PickupFulfillmentDetailsPreviousAttributes.location_name variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Name of the store or place where the buyer collects the order. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.location_name](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1location_name).
 
 ### PickupFulfillmentDetailsPreviousAttributes.picked_up_at
 
@@ -153,45 +84,15 @@ anyOf variant 2.
 
 ### PickupFulfillmentDetailsPreviousAttributes.pickup_mode
 
-### PickupFulfillmentDetailsPreviousAttributes.pickup_mode variant 1
-
-anyOf variant 1: How the buyer collects the items, such as in store or curbside..
-
-- Value shape: string. How the buyer collects the items, such as in store or curbside. Values: `"in_store"`, `"curbside"`, `"locker"`, `"other"`.
-
-### PickupFulfillmentDetailsPreviousAttributes.pickup_mode variant 2
-
-anyOf variant 2.
-
-- Value shape: null. How the buyer collects the items, such as in store or curbside. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.pickup_mode](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1pickup_mode).
 
 ### PickupFulfillmentDetailsPreviousAttributes.pickup_window_duration_seconds
 
-### PickupFulfillmentDetailsPreviousAttributes.pickup_window_duration_seconds variant 1
-
-anyOf variant 1: Width of the promised pickup window, from 0 to 86400 seconds..
-
-- Value shape: integer. Width of the promised pickup window, from 0 to 86400 seconds. Width of the promised pickup window, from 0 to 86400 seconds. Format: `int64`. minimum: `0`. maximum: `86400`. 
-
-### PickupFulfillmentDetailsPreviousAttributes.pickup_window_duration_seconds variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Width of the promised pickup window, from 0 to 86400 seconds. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.pickup_window_duration_seconds](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1pickup_window_duration_seconds).
 
 ### PickupFulfillmentDetailsPreviousAttributes.prep_time_duration_seconds
 
-### PickupFulfillmentDetailsPreviousAttributes.prep_time_duration_seconds variant 1
-
-anyOf variant 1: Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds..
-
-- Value shape: integer. Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds. Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds. Format: `int64`. minimum: `0`. maximum: `86400`. 
-
-### PickupFulfillmentDetailsPreviousAttributes.prep_time_duration_seconds variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.prep_time_duration_seconds](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1prep_time_duration_seconds).
 
 ### PickupFulfillmentDetailsPreviousAttributes.ready_at
 
@@ -209,31 +110,11 @@ anyOf variant 2.
 
 ### PickupFulfillmentDetailsPreviousAttributes.timezone
 
-### PickupFulfillmentDetailsPreviousAttributes.timezone variant 1
-
-anyOf variant 1: Timezone used to display the pickup window. Uses an IANA time zone name..
-
-- Value shape: string. Timezone used to display the pickup window. Uses an IANA time zone name. 
-
-### PickupFulfillmentDetailsPreviousAttributes.timezone variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Timezone used to display the pickup window. Uses an IANA time zone name. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.timezone](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1timezone).
 
 ### PickupFulfillmentDetailsPreviousAttributes.vehicle_description
 
-### PickupFulfillmentDetailsPreviousAttributes.vehicle_description variant 1
-
-anyOf variant 1: Buyer vehicle description used for curbside handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified..
-
-- Value shape: string. Buyer vehicle description used for curbside handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. Buyer vehicle description used for curbside handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. maxLength: `500`. 
-
-### PickupFulfillmentDetailsPreviousAttributes.vehicle_description variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Buyer vehicle description used for curbside handoff. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.pickup_details variant 1.vehicle_description](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1pickup_details-variant-1vehicle_description).
 
 ### PickupFulfillmentDetailsPreviousAttributes.window_end_at
 

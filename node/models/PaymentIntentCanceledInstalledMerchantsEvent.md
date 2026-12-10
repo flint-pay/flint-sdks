@@ -51,6 +51,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `captured_at` | Optional | string or null | When money was captured. For automatic capture, this is when the payment succeeded. Absent until capture. `captured_at`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributescaptured_at). |
 | `captured_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The amount collected from the buyer, including captured_tip_money. Reconcile revenue and print receipts from this amount, not amount_money. Zero while a hold is open, and positive whenever status is succeeded. After an overcapture it is above authorized_money. Also positive on a payment intent canceled with cancellation_reason payment_returned: Flint captured the money and is returning it through a refund with reason payment_returned. processing_fee_money, merchant_net_money, and refunds are based on it. Absent until the payment is authorized. `captured_money`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributescaptured_money). |
 | `captured_tip_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The part of captured_money that is a tip: the capture's tip_money when it sent one, otherwise the tip the authorization carried, at most captured_money. tip_money keeps the tip the authorization carried. Refunds return it last. Absent until the payment is captured. `captured_tip_money`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributescaptured_tip_money). |
+| `card_fingerprint` | Optional | string or null | Fingerprint of the card used on the latest authorized or successful attempt, scoped to your merchant and environment. It uses the same value as PaymentMethod.fingerprint and risk card-fingerprint lists. Absent when no card was authorized or charged, or when no fingerprint was recorded. `card_fingerprint`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributescard_fingerprint). |
 | `checkout_session_id` | Optional | string or null | Flint checkout session ID associated with this payment, when present. `checkout_session_id`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributescheckout_session_id). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 | `customer` | Optional | [ExpandedCustomerSummaryPreviousAttributes](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributes) or null | The linked customer. Returned only with expand=customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer. |
@@ -297,6 +298,20 @@ Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_mon
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.captured_tip_money variant 1.currency
 
 Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+
+### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.card_fingerprint
+
+### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.card_fingerprint variant 1
+
+anyOf variant 1: Fingerprint of the card used on the latest authorized or successful attempt, scoped to your merchant and environment. It uses the same value as PaymentMethod.fingerprint and risk card-fingerprint lists. Absent when no card was authorized or charged, or when no fingerprint was recorded..
+
+- Value shape: string. Fingerprint of the card used on the latest authorized or successful attempt, scoped to your merchant and environment. It uses the same value as PaymentMethod.fingerprint and risk card-fingerprint lists. Absent when no card was authorized or charged, or when no fingerprint was recorded. 
+
+### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.card_fingerprint variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Fingerprint of the card used on the latest authorized or successful attempt, scoped to your merchant and environment. It uses the same value as PaymentMethod.fingerprint and risk card-fingerprint lists. Absent when no card was authorized or charged, or when no fingerprint was recorded. 
 
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.checkout_session_id
 

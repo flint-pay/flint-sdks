@@ -33,7 +33,7 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### CheckoutSessionCreatedInstalledMerchantsEvent.data fields 1.object
 
-Field definitions: [CheckoutSessionClosedMerchantEvent.data fields 1.object](../models/CheckoutSessionClosedMerchantEvent.md#checkoutsessionclosedmerchanteventdata-fields-1object).
+Field definitions: [CheckoutSessionPlacedEvent.data fields 1.object](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1object).
 
 ### CheckoutSessionCreatedInstalledMerchantsEvent.source fields 1
 

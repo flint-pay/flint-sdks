@@ -29,6 +29,7 @@ Resource, collection, or operation result returned by this request. One payment 
 | `captured_at` | Optional | string | When money was captured. For automatic capture, this is when the payment succeeded. Absent until capture. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `captured_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The amount collected from the buyer, including captured_tip_money. Reconcile revenue and print receipts from this amount, not amount_money. Zero while a hold is open, and positive whenever status is succeeded. After an overcapture it is above authorized_money. Also positive on a payment intent canceled with cancellation_reason payment_returned: Flint captured the money and is returning it through a refund with reason payment_returned. processing_fee_money, merchant_net_money, and refunds are based on it. Absent until the payment is authorized. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `captured_tip_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The part of captured_money that is a tip: the capture's tip_money when it sent one, otherwise the tip the authorization carried, at most captured_money. tip_money keeps the tip the authorization carried. Refunds return it last. Absent until the payment is captured. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `card_fingerprint` | Optional | string | Fingerprint of the card used on the latest authorized or successful attempt, scoped to your merchant and environment. It uses the same value as PaymentMethod.fingerprint and risk card-fingerprint lists. Absent when no card was authorized or charged, or when no fingerprint was recorded. |
 | `checkout_session_id` | Optional | string | Flint checkout session ID associated with this payment, when present. Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. |
 | `created_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `customer` | Optional | [ExpandedCustomerSummary](../models/ExpandedCustomerSummary.md#expandedcustomersummary) or null | The linked customer. Returned only with expand=customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer. `customer`: [declared alternatives](../models/PaymentIntentResponse.md#paymentintentresponsedatacustomer). |
@@ -167,7 +168,7 @@ Most recent payment error. Null when no payment error is recorded.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `code` | Conditional | string | Flint-normalized payment failure code. Unknown provider values are returned as payment_failed. Values: [28 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). |
+| `code` | Conditional | string | Flint-normalized payment failure code. Unknown provider values are returned as payment_failed. Values: [30 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). |
 | `failed_at` | Conditional | string | Time the payment attempt concluded in failure. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `message` | Conditional | string | Flint-authored merchant-facing payment failure message. This is stable explanatory text, not raw provider copy. |
 | `remediation` | Conditional | [ErrorRemediation](../models/ErrorRemediation.md#errorremediation) | Guidance for resolving the payment failure before trying to collect again. Recovery guidance for an error: whether and how to `retry`, plus next steps and suggested actions. |
@@ -199,14 +200,14 @@ Field definitions: [shared fields](DisputeResponse.md#disputeresponsedataorder).
 
 anyOf ExpandedOrderSummary: An order's summary fields, including status, payment and refund status, and pricing and settlement amounts, returned when the order is expanded..
 
-- Required: `deferred_promotions`, `governing_delivery_selection_id`, `order_id`, `paid_at`, `payment_status`, `pricing_amounts`, `refund_status`, `settlement_amounts`, `status`.
+- Required: `deferred_promotions`, `governing_delivery_selection_id`, `order_id`, `paid_at`, `payment_status`, `placed_on_account_at`, `pricing_amounts`, `refund_status`, `settlement_amounts`, `status`.
 - Optional: `buyer_contact`, `closed_at`, `closed_reason`, `created_at`, `customer_id`, `fulfillment_status`, `is_on_payment_terms`, `order_number`, `payment_intent_ids`, `supported_actions`, `updated_at`.
 
 ### PaymentIntentResponse.data.order variant 2
 
 anyOf variant 2.
 
-- Undeclared: `buyer_contact`, `closed_at`, `closed_reason`, `created_at`, `customer_id`, `deferred_promotions`, `fulfillment_status`, `governing_delivery_selection_id`, `is_on_payment_terms`, `order_id`, `order_number`, `paid_at`, `payment_intent_ids`, `payment_status`, `pricing_amounts`, `refund_status`, `settlement_amounts`, `status`, `supported_actions`, `updated_at`.
+- Undeclared: `buyer_contact`, `closed_at`, `closed_reason`, `created_at`, `customer_id`, `deferred_promotions`, `fulfillment_status`, `governing_delivery_selection_id`, `is_on_payment_terms`, `order_id`, `order_number`, `paid_at`, `payment_intent_ids`, `payment_status`, `placed_on_account_at`, `pricing_amounts`, `refund_status`, `settlement_amounts`, `status`, `supported_actions`, `updated_at`.
 - Value shape: null. The linked order. Returned only with expand=order. Present only when `expand` includes `order`; `null` when expanded and there is no related order. 
 
 ### PaymentIntentResponse.data.order variant 1.buyer_contact
@@ -240,6 +241,7 @@ Risk assessment. Always present with merchant credentials. `null` when the payme
 | `outcome` | Conditional | string or null | What the risk evaluation decided about the payment intent's latest payment attempt. `null` when the evaluation has no outcome to report, such as when the attempt was canceled. Values: `"authorized"`, `"manual_review"`, `"blocked"`, `"issuer_declined"`, `"invalid"`, `null`. |
 | `outcome_reason` | Conditional | string or null | Why the evaluation reached its outcome. `null` when the evaluation has no reason to report, such as an authorized payment that raised no flags. Values: `"highest_risk"`, `"elevated_risk"`, `"low_authorization_probability"`, `"risk_rule"`, `"risk_policy"`, `null`. |
 | `payment_review_id` | Conditional | string | The payment review opened for the attempt. Present only when the outcome is manual_review. Example: `"rev_01KEZF7C00BVBQ00XDFNKB1EF6"`. |
+| `processor_dashboard_url` | Conditional | string | Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it. |
 | `score` | Conditional | integer | Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. Format: `int32`. minimum: `0`. maximum: `99`. |
 | `statement` | Conditional | string | A plain-language summary of the evaluation. |
 
@@ -248,13 +250,13 @@ Risk assessment. Always present with merchant credentials. `null` when the payme
 anyOf PaymentRisk: The risk assessment for a payment intent, with its risk level, score, outcome, and any matched rule or review..
 
 - Required: `evaluated_at`, `level`, `statement`.
-- Optional: `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `score`.
+- Optional: `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `processor_dashboard_url`, `score`.
 
 ### PaymentIntentResponse.data.risk variant 2
 
 anyOf variant 2.
 
-- Undeclared: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `score`, `statement`.
+- Undeclared: `evaluated_at`, `level`, `matched_risk_rule_id`, `outcome`, `outcome_reason`, `payment_review_id`, `processor_dashboard_url`, `score`, `statement`.
 - Value shape: null. Risk assessment. Always present with merchant credentials. `null` when the payment intent's latest payment attempt has no completed risk assessment, such as before its first confirmation. Omitted with the checkout credential. 
 
 ### PaymentIntentResponse.data.splits[]

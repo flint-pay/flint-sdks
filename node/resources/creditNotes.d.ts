@@ -6,11 +6,11 @@ import type {
     CreditNoteAllocationListResponse,
     CreditNoteAllocationResponse,
     CreditNoteAllocationResult,
-    CreditNoteAllocationResultResponse
-} from '../declarations/types-15.js';
-import type {
+    CreditNoteAllocationResultResponse,
     CreditNoteListResponse,
-    CreditNoteResponse,
+    CreditNoteResponse
+} from '../declarations/types-16.js';
+import type {
     CreditNotesCreateAllocationParams,
     CreditNotesCreateParams,
     CreditNotesGetAllocationParams,
@@ -23,10 +23,10 @@ import type {
     CreditNotesReverseAllocationParams,
     CreditNotesUpdateParams,
     CreditNotesVoidParams
-} from '../declarations/types-16.js';
-import type { IssueCreditNoteResponse, IssueCreditNoteResult } from '../declarations/types-40.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-17.js';
+import type { IssueCreditNoteResponse, IssueCreditNoteResult } from '../declarations/types-41.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -43,7 +43,6 @@ export type {
 } from '../runtime.js';
 export type {
     CreditNotesCreateParams,
-    CreditNoteResponse,
     CreditNotesCreateAllocationParams,
     CreditNotesGetParams,
     CreditNotesGetAllocationParams,
@@ -52,122 +51,114 @@ export type {
     CreditNotesIssueParams,
     CreditNotesListAllocationsParams,
     CreditNotesListParams,
-    CreditNoteListResponse,
     CreditNotesReverseAllocationParams,
     CreditNotesUpdateParams,
     CreditNotesVoidParams,
-    CreditNoteLineItemRequestInput,
-    CreditNoteCorrectionRequestModelInput,
-    CreditNoteCorrectionRequestQuantityRequestInput,
-    CreditNoteCorrectionRequestAmountRequestInput,
-    CreditNoteLineItem,
-    CreditNoteCorrectionRequestQuantity,
-    CreditNoteTaxBreakdown,
-    CreditNoteTaxBreakdownPercentage,
-    CreditNoteTaxBreakdownFlatAmount,
-    CreditNoteIssueAllocationRequestInput,
-    CreditNoteRefundRequestInput
-} from '../declarations/types-16.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+    CreditNoteTaxBreakdownPercentage
+} from '../declarations/types-17.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type {
     CreditNote,
+    CreditNoteResponse,
     CreditNoteAllocationResult,
     CreditNoteAllocationResultResponse,
     CreditNoteAllocation,
     CreditNoteAllocationResponse,
     CreditNoteAllocationListResponse,
+    CreditNoteListResponse,
+    CreditNoteLineItemRequestInput,
+    CreditNoteCorrectionRequestModelInput,
+    CreditNoteCorrectionRequestQuantityRequestInput,
+    CreditNoteCorrectionRequestAmountRequestInput,
     Credentials,
+    CreditNoteLineItem,
     CreditNoteCorrectionRequest,
-    CreditNoteCorrectionRequestAmount
-} from '../declarations/types-15.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+    CreditNoteCorrectionRequestQuantity,
+    CreditNoteCorrectionRequestAmount,
+    CreditNoteTaxBreakdown,
+    CreditNoteTaxBreakdownFlatAmount,
+    CreditNoteIssueAllocationRequestInput,
+    CreditNoteRefundRequestInput
+} from '../declarations/types-16.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type {
     IssueCreditNoteResult,
     IssueCreditNoteResponse,
-    InvoiceTip,
     IssueCreditNoteRequestInput,
     InvoicesMarkUncollectibleParams
-} from '../declarations/types-40.js';
+} from '../declarations/types-41.js';
 export type { ClientOptions, ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
 export type { CreateCreditNoteRequestInput, CreateCreditNoteAllocationRequestInput } from '../declarations/types-9.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { MoneyValueInput, MoneyValue, MetadataMap } from '../declarations/types-48.js';
 export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
-export type { TaxIdentity, TaxJurisdiction, TaxCurrencyConversion, TaxReverseCharge } from '../declarations/types-77.js';
+export type { TaxIdentity, TaxJurisdiction, TaxCurrencyConversion, TaxReverseCharge } from '../declarations/types-80.js';
 export type { Address } from '../declarations/types-0.js';
+export type { DocumentTaxID, DisputesAcceptParams } from '../declarations/types-27.js';
 export type {
-    DocumentTaxID,
     ExpandedInvoiceSummary,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
-    ExpandedPaymentIntentSummary,
-    DisputesAcceptParams
-} from '../declarations/types-27.js';
-export type { PricingAmounts } from '../declarations/types-59.js';
+    ExpandedPaymentIntentSummary
+} from '../declarations/types-28.js';
+export type { PricingAmounts, PlatformFeeRule } from '../declarations/types-61.js';
 export type {
     InvoiceSettlementAmounts,
-    InvoicePaymentTermsSnapshot,
     InvoiceScheduleEntry,
-    InvoiceScheduleAmountSpecification,
-    InvoiceScheduleAmountSpecificationFixed,
     InvoiceScheduleAmountSpecificationPercentage,
     InvoiceScheduleAmountSpecificationRemainingBalance,
     InvoiceScheduleDue,
     InvoiceScheduleDueAtIssue,
     InvoiceScheduleDueDate,
     InvoiceScheduleDueInvoiceDueDate,
-    InvoiceSnapshot
-} from '../declarations/types-39.js';
-export type { SettlementAmounts, SelectedProductOption } from '../declarations/types-70.js';
-export type { ResponseMeta, ResponseWarning, ResourceVersionRequestInput } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession, Refund, RefundAdjustmentReason } from '../declarations/types-62.js';
+    InvoiceSnapshot,
+    InvoiceTip
+} from '../declarations/types-40.js';
+export type { SettlementAmounts, SelectedProductOption } from '../declarations/types-73.js';
+export type { ResponseMeta, ResponseWarning, ResourceVersionRequestInput } from '../declarations/types-68.js';
+export type { NextAction, OrderCalculatedChargeTax } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession, Refund, RefundChargeAllocation, RefundAdjustmentReason } from '../declarations/types-65.js';
 export type {
     Invoice,
     InvoiceCollection,
     InvoiceCollectionBuyerInitiated,
     InvoiceCollectionAutomatic,
-    InvoiceCollectionExternal
-} from '../declarations/types-36.js';
+    InvoiceCollectionExternal,
+    InvoiceLateFee,
+    InvoiceLateFeePolicy,
+    InvoiceLateFeePolicyFixed,
+    InvoiceDiscount
+} from '../declarations/types-37.js';
 export type {
     InvoicePaymentPolicy,
     InvoicePaymentOptionLimit,
-    InvoicePaymentDue,
     InvoicePaymentDueNone,
-    InvoicePaymentDueDate,
     InvoicePaymentDuePaymentTerms,
+    InvoicePaymentTermsSnapshot,
     InvoicePaymentTermCalculation,
     InvoicePaymentTermCalculationOnReceipt,
     InvoicePaymentTermCalculationNetDays,
     InvoicePaymentTermCalculationDaysAfterMonthEnd,
     InvoicePaymentTermCalculationDayOfMonth,
-    InvoicePaymentTermCalculationDayOfNextMonth
-} from '../declarations/types-38.js';
+    InvoicePaymentTermCalculationDayOfNextMonth,
+    InvoiceScheduleAmountSpecification,
+    InvoiceScheduleAmountSpecificationFixed
+} from '../declarations/types-39.js';
+export type { InvoiceLateFeePolicyPercentage, InvoicePaymentDue, InvoicePaymentDueDate, InvoiceLineItem } from '../declarations/types-38.js';
+export type { CheckoutBuyerContact, CategoryReference } from '../declarations/types-6.js';
+export type { DeferredPromotion } from '../declarations/types-19.js';
+export type { OrderSettlementAmounts, OrderTaxExemption } from '../declarations/types-52.js';
+export type { OrderCharge } from '../declarations/types-50.js';
+export type { Image } from '../declarations/types-32.js';
+export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-51.js';
+export type { TextModifierRequest, UpdateCreditNoteRequestInput } from '../declarations/types-81.js';
+export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-79.js';
 export type {
-    InvoiceLateFee,
-    InvoiceLateFeePolicy,
-    InvoiceLateFeePolicyFixed,
-    InvoiceLateFeePolicyPercentage,
-    InvoiceDiscount,
-    InvoiceLineItem
-} from '../declarations/types-37.js';
-export type { MetadataMap } from '../declarations/types-45.js';
-export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type {
-    DeferredPromotion,
     CustomerTaxExemptionCoverage,
     CustomerTaxExemptionCoverageAllStates,
     CustomerTaxExemptionCoverageStates,
     CustomerTaxID
 } from '../declarations/types-18.js';
-export type { OrderSettlementAmounts, OrderTaxExemption } from '../declarations/types-49.js';
-export type { PlatformFeeRule } from '../declarations/types-58.js';
-export type { OrderCharge, OrderCalculatedChargeTax } from '../declarations/types-47.js';
-export type { CategoryReference } from '../declarations/types-5.js';
-export type { Image } from '../declarations/types-32.js';
-export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-48.js';
-export type { TextModifierRequest } from '../declarations/types-78.js';
-export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
 export type {
-    RefundChargeAllocation,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
     RefundLineItemAdjustment,
@@ -176,21 +167,20 @@ export type {
     RefundTaxBreakdownRefund,
     RefundTenderAllocation,
     RefundUnissuedGiftCardRecovery
-} from '../declarations/types-63.js';
+} from '../declarations/types-66.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-56.js';
-export type { PaymentRefund } from '../declarations/types-55.js';
-export type { SplitReversalReference } from '../declarations/types-72.js';
-export type { UpdateCreditNoteRequestInput } from '../declarations/types-79.js';
+} from '../declarations/types-59.js';
+export type { PaymentRefund } from '../declarations/types-58.js';
+export type { SplitReversalReference } from '../declarations/types-74.js';
 export {
     makeConfirmReturnResolutionRequest,
     makeCreateCreditNoteAllocationRequest,
     makeCreateCreditNoteRequest
-} from '../declarations/types-85.js';
+} from '../declarations/types-88.js';
 export {
     makeCreditNoteCorrectionRequestAmountRequest,
     makeCreditNoteCorrectionRequestModel,
@@ -198,10 +188,11 @@ export {
     makeCreditNoteIssueAllocationRequest,
     makeCreditNoteLineItemRequest,
     makeCreditNoteRefundRequest
-} from '../declarations/types-88.js';
-export { makeIssueCreditNoteRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeResourceVersionRequest } from '../declarations/types-95.js';
-export { makeTextModifierRequest, makeUpdateCreditNoteRequest } from '../declarations/types-97.js';
+} from '../declarations/types-92.js';
+export { makeIssueCreditNoteRequest } from '../declarations/types-95.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeResourceVersionRequest } from '../declarations/types-99.js';
+export { makeTextModifierRequest, makeUpdateCreditNoteRequest } from '../declarations/types-101.js';
 export interface CreditNotesResource {
     /**
  * Creates a draft credit note against an invoice that has been issued and not voided. Include
@@ -404,9 +395,9 @@ export interface CreditNotesResource {
  */
     update(credit_note_id: InputValue<string>, params: CreditNotesUpdateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<CreditNote, CreditNoteResponse>>;
     /**
- * Voids an issued credit note. Reverse every allocation first. A credit note with a pending or
- * succeeded refund can't be voided. Blockers fail with `RESOURCE_IN_USE`, and
- * `details[0].blocking_resources` lists the allocations and refunds. Void is terminal, and an
+ * Voids a draft or issued credit note. Reverse every allocation on an issued note first. A credit
+ * note with a pending or succeeded refund can't be voided. Blockers fail with `RESOURCE_IN_USE`,
+ * and `details[0].blocking_resources` lists the allocations and refunds. Void is terminal, and an
  * invoice cannot be voided while an issued credit note stands against it.
  *
  * `POST /v1/credit-notes/{credit_note_id}/void`

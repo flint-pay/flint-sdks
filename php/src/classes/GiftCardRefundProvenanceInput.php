@@ -77,7 +77,7 @@ final class GiftCardRefundProvenanceInput extends Model {
      */
     public function getSourcePurchaseRefundAllocationId(): string { return $this->get('source_purchase_refund_allocation_id'); }
     public function hasSourcePurchaseRefundAllocationId(): bool { return $this->has('source_purchase_refund_allocation_id'); }
-    /** ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+    /** ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
      * @return string
      * @throws SdkError When source_refund_id is omitted; use hasSourceRefundId() or valueOrDefault().
      */

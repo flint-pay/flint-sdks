@@ -11,7 +11,7 @@ Response model.
 | `inventory_allocation_policy_id` | Optional | string or null | ID of the allocation policy that routes demand. `inventory_allocation_policy_id`: [declared alternatives](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributesinventory_allocation_policy_id). |
 | `inventory_allocation_policy_revision_id` | Optional | string or null | ID of the allocation policy revision that routes demand. `inventory_allocation_policy_revision_id`: [declared alternatives](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributesinventory_allocation_policy_revision_id). |
 | `location_id` | Optional | string or null | ID of the fixed Location that serves all demand. `location_id`: [declared alternatives](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributeslocation_id). |
-| `type` | Optional | string or null | How Flint routes demand to Locations. Values: `"fixed_location"`, `"policy"`, `"policy_revision"`. `type`: [declared alternatives](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributestype). |
+| `type` | Optional | string or null | How Flint routes demand to Locations. Values: `"fixed_location"`, `"policy"`, `"policy_revision"`. `type`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1type). |
 
 ### InventoryRoutingSourcePreviousAttributes.inventory_allocation_policy_id
 
@@ -57,15 +57,5 @@ anyOf variant 2.
 
 ### InventoryRoutingSourcePreviousAttributes.type
 
-### InventoryRoutingSourcePreviousAttributes.type variant 1
-
-anyOf variant 1: How Flint routes demand to Locations..
-
-- Value shape: string. How Flint routes demand to Locations. Values: `"fixed_location"`, `"policy"`, `"policy_revision"`.
-
-### InventoryRoutingSourcePreviousAttributes.type variant 2
-
-anyOf variant 2.
-
-- Value shape: null. How Flint routes demand to Locations. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.type](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1type).
 

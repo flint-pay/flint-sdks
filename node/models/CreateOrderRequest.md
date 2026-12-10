@@ -16,7 +16,7 @@ The request body for: Create order.
 | `delivery_destination` | Optional | [OrderDeliveryDestinationRequest](../models/OrderDeliveryDestinationRequest.md#orderdeliverydestinationrequest) | Shipment or local-delivery destination for an order created without a delivery selection. The delivery destination you set when creating or updating an order, with an address and an optional recipient. |
 | `discounts` | Optional | Array of [CreateOrderDiscount](../models/CreateOrderDiscount.md#createorderdiscount) | Discounts applied to the order, each with its amount, status, and the line items and charges it covers. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. minLength: `1`. maxLength: `255`. Example: `"warehouse-1842"`. |
-| `handover` | Optional | [OrderHandover](../models/OrderHandover.md#orderhandover) | Carry-out sale: every physical item is handed to the buyer at this location when the order is paid, so paying needs no delivery selection. Can't be combined with delivery_destination. Every physical item is handed to the buyer at this location when the order is paid. Replaces a delivery selection. `handover`: [field definitions](../models/CreateOrderRequest.md#createorderrequesthandover). |
+| `handover` | Optional | [OrderHandover](../models/OrderHandover.md#orderhandover) | Sets the location where the buyer receives the goods. Choose carry_out to hand them over at payment or pickup to hold them for collection. Neither requires a delivery selection. Cannot be combined with delivery_destination. How the buyer receives goods at a location in place of a delivery selection. `handover`: [declared alternatives](../models/CreateOrderRequest.md#createorderrequesthandover). |
 | `internal_note` | Optional | string | A note for your team. Buyer reads leave it out. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `1000`. |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourceRequest](../models/InventoryRoutingSourceRequest.md#inventoryroutingsourcerequest) | Where tracked demand is routed. When no source is stored or sent, Flint uses settings.inventory.default_routing_source, then the active Location in the current environment that has had inventory allocation enabled the longest. If no Location is eligible, send a routing source or configure the merchant default. The order stores the resolved source. Where you want inventory routed from: a fixed Location, an inventory allocation policy, or one policy revision, selected by `type`. |
 | `line_items` | Required | Array of [CreateOrderLineItemRequest](../models/CreateOrderLineItemRequest.md#createorderlineitemrequest) | Items the order sells, each with its pricing, tax, and fulfillment quantities. minItems: `1`. |
@@ -26,11 +26,21 @@ The request body for: Create order.
 
 ### CreateOrderRequest.handover
 
-Carry-out sale: every physical item is handed to the buyer at this location when the order is paid, so paying needs no delivery selection. Can't be combined with delivery_destination. Every physical item is handed to the buyer at this location when the order is paid. Replaces a delivery selection.
+Sets the location where the buyer receives the goods. Choose carry_out to hand them over at payment or pickup to hold them for collection. Neither requires a delivery selection. Cannot be combined with delivery_destination. How the buyer receives goods at a location in place of a delivery selection.
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `location_id` | Required | string | Active location with a complete address where the buyer receives the goods. minLength: `1`. Example: `"loc_01KEZF7C00CMHRRYA3MV996JB2"`. |
+Field definitions: [shared fields](OrderHandoverRequestInput.md#orderhandoverrequestinput).
+
+### CreateOrderRequest.handover variant 1: `type` = `"carry_out"`
+
+oneOf with type: "carry_out": How the buyer receives goods at a location in place of a delivery selection..
+
+- Constraints for `type`: Values: `"carry_out"`.
+
+### CreateOrderRequest.handover variant 2: `type` = `"pickup"`
+
+oneOf with type: "pickup": How the buyer receives goods at a location in place of a delivery selection..
+
+- Constraints for `type`: Values: `"pickup"`.
 
 ### CreateOrderRequest.metadata
 

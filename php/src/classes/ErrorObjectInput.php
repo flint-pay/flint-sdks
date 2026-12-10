@@ -58,7 +58,7 @@ final class ErrorObjectInput extends Model {
      */
     public function getRemediation(): mixed { return $this->get('remediation'); }
     public function hasRemediation(): bool { return $this->has('remediation'); }
-    /** ID of this request, also sent in the X-Request-Id response header. Include it when you contact Flint support. maxLength: 128. pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+    /** ID of this request, also sent in the X-Request-Id response header. Include it when you ask Flint for help at https://help.withflintpay.com. maxLength: 128. pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      * @return string
      * @throws SdkError When request_id is omitted; use hasRequestId() or valueOrDefault().
      */

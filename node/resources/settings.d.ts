@@ -1,8 +1,8 @@
 import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { Settings, SettingsGetEffectiveParams, SettingsGetParams, SettingsResponse, SettingsUpdateParams } from '../declarations/types-70.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { Settings, SettingsGetEffectiveParams, SettingsGetParams, SettingsResponse, SettingsUpdateParams } from '../declarations/types-73.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -17,42 +17,44 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { SettingsGetEffectiveParams, Settings, SettingsResponse, SettingsGetParams, SettingsUpdateParams } from '../declarations/types-70.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { ClientOptions } from '../declarations/types-8.js';
+export type { SettingsGetEffectiveParams, Settings, SettingsResponse, SettingsGetParams, SettingsUpdateParams } from '../declarations/types-73.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { ClientOptions, CheckoutSettings, CheckoutSettingsRequestInput } from '../declarations/types-8.js';
 export type {
     AuthMode,
     BrandingSettings,
-    BuyerCapabilities,
+    AutomaticShipmentCompletionSettings,
     BrandingSettingsRequestInput,
-    BuyerCapabilitiesRequestInput
+    AutomaticShipmentCompletionSettingsRequestInput
 } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { CheckoutSettings, CheckoutSettingsRequestInput } from '../declarations/types-7.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type {
+    CheckoutDefaultDeliveryMethods,
+    CheckoutDefaultDeliveryMethodsAllActive,
+    CheckoutDefaultDeliveryMethodsListed,
+    CheckoutDefaultDeliveryMethodsRequestInput,
+    CheckoutDefaultDeliveryMethodsAllActiveRequestInput,
+    CheckoutDefaultDeliveryMethodsListedRequestInput
+} from '../declarations/types-6.js';
 export type {
     CheckoutRecoveryEmailSettings,
     CheckoutSavedPaymentDetailsSettings,
     CheckoutRecoveryEmailSettingsRequestInput,
     CheckoutSavedPaymentDetailsSettingsRequestInput
-} from '../declarations/types-6.js';
+} from '../declarations/types-7.js';
 export type {
     CustomerAccountSettings,
     CustomerAccountPresentation,
     CustomerAccountRouteTemplates,
-    CustomerEmailDeliverySettings,
     CustomerAccountSettingsRequestInput,
     CustomerAccountPresentationRequestInput,
-    CustomerAccountRouteTemplatesRequestInput,
-    CustomerEmailDeliverySettingsRequestInput
+    CustomerAccountRouteTemplatesRequestInput
 } from '../declarations/types-17.js';
-export type {
-    BuyerPauseCapability,
-    BuyerRetentionOffer,
-    BuyerPauseCapabilityInput,
-    BuyerRetentionOfferRequestInput
-} from '../declarations/types-3.js';
-export type { BuyerSkipCapability, BuyerSkipCapabilityInput } from '../declarations/types-4.js';
+export type { BuyerCapabilities, BuyerCapabilitiesRequestInput } from '../declarations/types-2.js';
+export type { BuyerPauseCapability, BuyerRetentionOffer, BuyerPauseCapabilityInput } from '../declarations/types-3.js';
+export type { BuyerSkipCapability, BuyerRetentionOfferRequestInput, BuyerSkipCapabilityInput } from '../declarations/types-4.js';
+export type { CustomerEmailDeliverySettings, CustomerEmailDeliverySettingsRequestInput } from '../declarations/types-18.js';
 export type { FulfillmentSettings, FulfillmentSettingsRequestInput } from '../declarations/types-29.js';
 export type {
     InventorySettings,
@@ -62,38 +64,34 @@ export type {
     InventoryRoutingSourceInputFixedLocationInput,
     InventoryRoutingSourceInputPolicyInput,
     InventoryRoutingSourceInputPolicyRevisionInput
-} from '../declarations/types-35.js';
-export type { InventoryOriginPolicy, InventoryOriginPolicyRequestInput } from '../declarations/types-34.js';
-export type {
-    InvoiceSettings,
-    InvoiceReminderPolicy,
-    InvoiceReminderRule,
-    InvoiceSettingsPatchInput,
-    InvoiceReminderPolicyInput,
-    InvoiceReminderRuleInput
-} from '../declarations/types-39.js';
-export type { InvoiceAutopayRetryPolicy, InvoiceAutopayRetryPolicyInput } from '../declarations/types-36.js';
+} from '../declarations/types-36.js';
+export type { InventoryOriginPolicy, InventoryOriginPolicyRequestInput } from '../declarations/types-35.js';
+export type { InvoiceSettings, InvoiceSettingsPatchInput } from '../declarations/types-40.js';
+export type { InvoiceAutopayRetryPolicy, InvoiceAutopayRetryPolicyInput } from '../declarations/types-37.js';
 export type {
     InvoicePaymentPolicy,
     InvoicePaymentOptionLimit,
+    InvoiceReminderPolicy,
+    InvoiceReminderRule,
     InvoicePaymentPolicyRequestInput,
-    InvoicePaymentOptionLimitRequestInput
-} from '../declarations/types-38.js';
-export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
+    InvoicePaymentOptionLimitRequestInput,
+    InvoiceReminderPolicyInput,
+    InvoiceReminderRuleInput
+} from '../declarations/types-39.js';
+export type { MoneyValue, MetadataMap, MoneyValueInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { Address, AddressRequestInput, AddressRequest } from '../declarations/types-0.js';
-export type { LegalSettings, LegalSettingsRequestInput, LegalSettingsRequest } from '../declarations/types-40.js';
-export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { PaymentLimitSettings, PaymentLimitSettingsPatchInput } from '../declarations/types-54.js';
-export type { PaymentSettings, PaymentSettingsPatchInput, PaymentSettingsPatch } from '../declarations/types-56.js';
-export type { StatementDescriptorStatus } from '../declarations/types-72.js';
-export type { PromotionSettings, PromotionSettingsRequestInput } from '../declarations/types-61.js';
+export type { LegalSettings, LegalSettingsRequestInput, LegalSettingsRequest } from '../declarations/types-41.js';
+export type { PaymentLimitSettings, PaymentLimitSettingsPatchInput } from '../declarations/types-57.js';
+export type { PaymentSettings, PaymentSettingsPatchInput, PaymentSettingsPatch } from '../declarations/types-59.js';
+export type { StatementDescriptorStatus } from '../declarations/types-74.js';
+export type { PromotionSettings, PromotionSettingsRequestInput } from '../declarations/types-64.js';
 export type {
     ReceiptSettings,
     ReadinessMerchantAccountSession,
     ReceiptSettingsPatchInput,
     ReceiptSettingsPatch
-} from '../declarations/types-62.js';
-export type { SubscriptionSettings, SubscriptionSettingsRequestInput } from '../declarations/types-76.js';
+} from '../declarations/types-65.js';
+export type { SubscriptionSettings, SubscriptionSettingsRequestInput } from '../declarations/types-78.js';
 export type {
     TaxSettings,
     TaxDefaultCalculation,
@@ -101,29 +99,36 @@ export type {
     TaxSettingsRequestInput,
     TaxDefaultCalculationRequestInput,
     TaxIdentityPatchInput
-} from '../declarations/types-77.js';
+} from '../declarations/types-80.js';
 export type { DocumentTaxID, DocumentTaxIDRequestInput, DisputesAcceptParams } from '../declarations/types-27.js';
-export type { TippingSettings, TippingSettingsPatchInput } from '../declarations/types-78.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { UpdateSettingsRequestInput } from '../declarations/types-81.js';
-export { makeAddressRequest } from '../declarations/types-83.js';
+export type { TippingSettings, TippingSettingsPatchInput } from '../declarations/types-81.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { UpdateSettingsRequestInput } from '../declarations/types-84.js';
 export {
+    makeAddressRequest,
+    makeAutomaticShipmentCompletionSettingsRequest,
     makeBrandingSettingsRequest,
     makeBuyerCapabilitiesRequest,
     makeBuyerPauseCapability,
     makeBuyerRetentionOfferRequest,
     makeBuyerSkipCapability,
+    makeCheckoutDefaultDeliveryMethodsAllActiveRequest,
+    makeCheckoutDefaultDeliveryMethodsListedRequest
+} from '../declarations/types-87.js';
+export {
+    makeCheckoutDefaultDeliveryMethodsRequest,
     makeCheckoutRecoveryEmailSettingsRequest,
     makeCheckoutSavedPaymentDetailsSettingsRequest,
     makeCheckoutSettingsRequest
-} from '../declarations/types-84.js';
+} from '../declarations/types-88.js';
 export {
     makeCustomerAccountPresentationRequest,
     makeCustomerAccountRouteTemplatesRequest,
     makeCustomerAccountSettingsRequest,
     makeCustomerEmailDeliverySettingsRequest
-} from '../declarations/types-88.js';
-export { makeDocumentTaxIDRequest, makeFulfillmentSettingsRequest } from '../declarations/types-90.js';
+} from '../declarations/types-92.js';
+export { makeDocumentTaxIDRequest, makeFulfillmentSettingsRequest } from '../declarations/types-93.js';
 export {
     makeInventoryOriginPolicyRequest,
     makeInventoryRoutingSourceInputFixedLocation,
@@ -131,24 +136,27 @@ export {
     makeInventoryRoutingSourceInputPolicyRevision,
     makeInventoryRoutingSourceRequest,
     makeInventorySettingsRequest,
-    makeInvoiceAutopayRetryPolicy,
+    makeInvoiceAutopayRetryPolicy
+} from '../declarations/types-94.js';
+export {
     makeInvoicePaymentOptionLimitRequest,
     makeInvoicePaymentPolicyRequest,
     makeInvoiceReminderPolicy,
-    makeInvoiceReminderRule
-} from '../declarations/types-91.js';
-export { makeInvoiceSettingsPatch, makeLegalSettingsRequest, makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makePaymentLimitSettingsPatch } from '../declarations/types-93.js';
-export { makePaymentSettingsPatch, makePromotionSettingsRequest } from '../declarations/types-94.js';
-export { makeReceiptSettingsPatch } from '../declarations/types-95.js';
+    makeInvoiceReminderRule,
+    makeInvoiceSettingsPatch,
+    makeLegalSettingsRequest
+} from '../declarations/types-95.js';
+export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makePaymentLimitSettingsPatch, makePaymentSettingsPatch } from '../declarations/types-97.js';
+export { makePromotionSettingsRequest, makeReceiptSettingsPatch } from '../declarations/types-98.js';
 export {
     makeSubscriptionSettingsRequest,
     makeTaxDefaultCalculationRequest,
     makeTaxIdentityPatch,
     makeTaxSettingsRequest,
     makeTippingSettingsPatch
-} from '../declarations/types-97.js';
-export { makeUpdateSettingsRequest } from '../declarations/types-98.js';
+} from '../declarations/types-101.js';
+export { makeUpdateSettingsRequest } from '../declarations/types-102.js';
 export interface SettingsResource {
     /**
  * Returns the authenticated merchant's settings for this environment with Flint's defaults filled

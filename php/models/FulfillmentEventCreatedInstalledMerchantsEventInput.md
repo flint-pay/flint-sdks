@@ -56,7 +56,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `previous_status` | Optional | string | Subject status before the recorded transition. Values: [23 declared values](FulfillmentEventInput.md#fulfillmenteventinput-current_status-values). |
 | `quantity_effect` | Optional | string | How the transition changes fulfillment quantities. - `preserve`: Keeps the quantity assigned without marking it fulfilled. - `fulfill`: Moves the quantity from assigned to fulfilled. - `release`: Returns the assigned quantity for reassignment. Values: `"preserve"`, `"fulfill"`, `"release"`. |
 | `reason` | Optional | string | Why the fulfillment was paused or an appointment was missed, when the transition recorded a reason. Values: [12 declared values](FulfillmentEventInput.md#fulfillmenteventinput-reason-values). |
-| `reason_message` | Optional | string | The note supplied when this action was requested. |
+| `reason_message` | Optional | string | The caller's note, or Flint's note when Flint made the change. |
 | `received_at` | Optional | string | Flint receive timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `shipment_id` | Optional | string | ID of the shipment the event is attached to. Absent when it isn't attached to a shipment. Example: `"shp_01KEZF7C00Q2AFXWXHMCDR3F68"`. |
 | `subject_type` | Required | string | Which resource current_status and previous_status describe. - `fulfillment`: The status belongs to the fulfillment named by fulfillment_id. - `shipment`: The status belongs to the shipment named by shipment_id. - `package`: The status belongs to the package named by package_id. Values: `"fulfillment"`, `"shipment"`, `"package"`. |

@@ -10,7 +10,7 @@ Replacement pricing inputs for a Quick Pay invoice draft.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `discounts` | Optional | Array of [CreateOrderDiscount](../models/CreateOrderDiscount.md#createorderdiscount) | All discounts to apply. Omit or send an empty list to remove existing discounts. |
+| `discounts` | Optional | Array of [InvoiceOrderDiscount](../models/InvoiceOrderDiscount.md#invoiceorderdiscount) | All discounts to apply. Omit or send an empty list to remove existing discounts. |
 | `line_items` | Required | Array of ([CreateOrderLineItemInputCustom](../models/CreateOrderLineItemInputCustom.md#createorderlineiteminputcustom) and object) | All replacement lines. Use custom lines with fulfillment.requirement set to none and the invoice's existing currency. minItems: `1`. Items: The `custom` variant of `CreateOrderLineItemInput`. `line_items[]`: [field definitions](../models/UpdateInvoiceQuickPayRequest.md#updateinvoicequickpayrequestline_items). |
 | `tax` | Optional | [OrderTaxRequest](../models/OrderTaxRequest.md#ordertaxrequest) | Tax inputs for the replacement lines. Omit to use the merchant's current tax settings. Tax settings for a new order: whether tax is enabled, its calculation, location, and exemption selection. |
 

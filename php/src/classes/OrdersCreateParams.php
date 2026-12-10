@@ -43,7 +43,7 @@ final class OrdersCreateParams extends Model {
      */
     public function getDeliveryDestination(): mixed { return $this->get('delivery_destination'); }
     public function hasDeliveryDestination(): bool { return $this->has('delivery_destination'); }
-    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. [] (Value): {@see CreateOrderDiscountInput}. A discount to apply when creating an order: either a manual discount or a reference to a promotion.
+    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. [] (Value): {@see CreateOrderDiscountInput}. A manual discount, promotion, or loyalty reward to apply when creating an order.
      * @return list<CreateOrderDiscountInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When discounts is omitted; use hasDiscounts() or valueOrDefault().
      */
@@ -55,7 +55,7 @@ final class OrdersCreateParams extends Model {
      */
     public function getExternalReferenceId(): string { return $this->get('external_reference_id'); }
     public function hasExternalReferenceId(): bool { return $this->has('external_reference_id'); }
-    /** Carry-out sale: every physical item is handed to the buyer at this location when the order is paid, so paying needs no delivery selection. Can't be combined with delivery_destination. Every physical item is handed to the buyer at this location when the order is paid. Replaces a delivery selection.
+    /** Sets the location where the buyer receives the goods. Choose carry_out to hand them over at payment or pickup to hold them for collection. Neither requires a delivery selection. Cannot be combined with delivery_destination. How the buyer receives goods at a location in place of a delivery selection.
      * @return OrderHandoverRequestInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When handover is omitted; use hasHandover() or valueOrDefault().
      */

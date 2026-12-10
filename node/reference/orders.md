@@ -4,7 +4,7 @@
 
 ### orders.applyDiscount
 
-Applies a promotion-backed or manual discount to an order. Checkout-authenticated buyers must provide a promotion code; resource IDs and manual discounts require merchant authentication. Unknown promotion codes have a one-hour failure budget of 5 per checkout session or known buyer. At 10 failures from a buyer IP or 50 in a merchant environment, the session and buyer limits tighten to 2. Flint excludes headless relay addresses. Reaching your session or buyer limit returns 429 RATE_LIMIT_EXCEEDED with Retry-After before the next lookup. Known codes do not consume failure budget.
+Applies a promotion, manual discount, or loyalty reward to an order. Checkout buyers use a code for promotions and can apply a loyalty reward by ID after verifying their email. Applying a promotion by ID or adding a manual discount requires merchant authentication. Unknown promotion codes have a one-hour failure budget of 5 per checkout session or known buyer. At 10 failures from a buyer IP or 50 in a merchant environment, the session and buyer limits tighten to 2. Flint excludes headless relay addresses. Reaching your session or buyer limit returns 429 RATE_LIMIT_EXCEEDED with Retry-After before the next lookup. Known codes do not consume failure budget.
 
 `POST /v1/orders/{order_id}/discounts`
 
@@ -27,6 +27,7 @@ Body model: [ApplyDiscountRequestInput](../models/ApplyDiscountRequest.md#applyd
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
+| `loyalty_reward` | Optional | [LoyaltyRewardRefRequestInput](../models/LoyaltyRewardRefRequest.md#loyaltyrewardrefrequest) | A loyalty reward to apply. Identifies the loyalty reward to apply. |
 | `manual` | Optional | [ManualDiscountRequestInput](../models/ManualDiscountRequest.md#manualdiscountrequest) | A discount you set by hand, with a name and an amount. A discount you apply by hand to an order, with a name, an amount, and the order, line items, or charges it applies to. |
 | `promotion` | Optional | [PromotionRefRequestInput](../models/PromotionRefRequest.md#promotionrefrequest) | The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion ID. |
 
@@ -41,6 +42,12 @@ Body model: [ApplyDiscountRequestPromotionInput](../models/ApplyDiscountRequestP
 The `Manual` variant of `ApplyDiscountRequest`.
 
 Body model: [ApplyDiscountRequestManualInput](../models/ApplyDiscountRequestManual.md#applydiscountrequestmanual).
+
+#### orders.applyDiscount: ApplyDiscountRequestLoyaltyReward
+
+The `Loyalty reward` variant of `ApplyDiscountRequest`.
+
+Body model: [ApplyDiscountRequestLoyaltyRewardInput](../models/ApplyDiscountRequestLoyaltyReward.md#applydiscountrequestloyaltyreward).
 
 #### Response
 
@@ -113,7 +120,7 @@ Body model: [ApplyOrderGiftCardRequestInput](../models/ApplyOrderGiftCardRequest
 | --- | --- | --- | --- |
 | `code` | Optional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
-| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Requires a checkout credential issued by email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 #### orders.applyGiftCard: Gift card code
 
@@ -123,7 +130,7 @@ Body model: [ApplyOrderGiftCardRequestInput](../models/ApplyOrderGiftCardRequest
 | --- | --- | --- | --- |
 | `code` | Required | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
-| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Requires a checkout credential issued by email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `store_credit_id` | Optional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 #### orders.applyGiftCard: Store credit ID
 
@@ -133,7 +140,7 @@ Body model: [ApplyOrderGiftCardRequestInput](../models/ApplyOrderGiftCardRequest
 | --- | --- | --- | --- |
 | `code` | Optional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
-| `store_credit_id` | Required | string | ID of a card in available_store_credit. Requires a checkout credential issued by email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `store_credit_id` | Required | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 #### Response
 
@@ -432,7 +439,7 @@ Body model: [CreateOrderRequestInput](../models/CreateOrderRequest.md#createorde
 | `delivery_destination` | Optional | [OrderDeliveryDestinationRequestInput](../models/OrderDeliveryDestinationRequest.md#orderdeliverydestinationrequest) | Shipment or local-delivery destination for an order created without a delivery selection. The delivery destination you set when creating or updating an order, with an address and an optional recipient. |
 | `discounts` | Optional | Array of [CreateOrderDiscountInput](../models/CreateOrderDiscount.md#createorderdiscount) | Discounts applied to the order, each with its amount, status, and the line items and charges it covers. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. minLength: `1`. maxLength: `255`. |
-| `handover` | Optional | [OrderHandoverRequestInput](../models/OrderHandoverRequestInput.md#orderhandoverrequestinput) | Carry-out sale: every physical item is handed to the buyer at this location when the order is paid, so paying needs no delivery selection. Can't be combined with delivery_destination. Every physical item is handed to the buyer at this location when the order is paid. Replaces a delivery selection. |
+| `handover` | Optional | [OrderHandoverRequestInput](../models/OrderHandoverRequestInput.md#orderhandoverrequestinput) | Sets the location where the buyer receives the goods. Choose carry_out to hand them over at payment or pickup to hold them for collection. Neither requires a delivery selection. Cannot be combined with delivery_destination. How the buyer receives goods at a location in place of a delivery selection. |
 | `internal_note` | Optional | string | A note for your team. Buyer reads leave it out. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `1000`. |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourceRequestInput](../models/InventoryRoutingSourceRequest.md#inventoryroutingsourcerequest) | Where tracked demand is routed. When no source is stored or sent, Flint uses settings.inventory.default_routing_source, then the active Location in the current environment that has had inventory allocation enabled the longest. If no Location is eligible, send a routing source or configure the merchant default. The order stores the resolved source. Where you want inventory routed from: a fixed Location, an inventory allocation policy, or one policy revision, selected by `type`. |
 | `line_items` | Required | Array of [CreateOrderLineItemRequestInput](../models/CreateOrderLineItemRequest.md#createorderlineitemrequest) | Items the order sells, each with its pricing, tax, and fulfillment quantities. minItems: `1`. |
@@ -631,7 +638,7 @@ Signature: `createEdit(order_id: InputValue<string>, params: OrdersCreateEditPar
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Required | [CreateOrderEditRequestInput](../models/CreateOrderEditRequest.md#createordereditrequest) | Remove unassigned units from a paid order, add items, or do both. Removed value and released charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest. Flint queues any remaining refund atomically. |
+| `body` | Required | [CreateOrderEditRequestInput](../models/CreateOrderEditRequest.md#createordereditrequest) | Remove units from a paid order, add items, or do both. Removed value and released charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest. Flint queues any remaining refund atomically. |
 
 Body model: [CreateOrderEditRequestInput](../models/CreateOrderEditRequest.md#createordereditrequest).
 
@@ -647,7 +654,7 @@ Body model: [CreateOrderEditRequestInput](../models/CreateOrderEditRequest.md#cr
 | `expected_order_version` | Required | integer | The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch the order, preview again, and reconcile before committing with the new version and a new Idempotency-Key. Format: `int64`. minimum: `1`. |
 | `note` | Optional | string | Internal merchant note. Omitted from buyer and webhook payloads and refund messages. minLength: `1`. maxLength: `500`. |
 | `reason` | Optional | string | Reason for the edit and any refund it creates. Values: [13 declared values](../models/CreateOrderEditRequest.md#createordereditrequest-reason-values). |
-| `remove_line_items` | Optional | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequest.md#ordereditremovalrequest) | Whole unassigned units to remove. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
+| `remove_line_items` | Optional | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequest.md#ordereditremovalrequest) | Whole units to remove. Use unassigned units or units in pending fulfillments with no active shipment. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
 
 #### orders.createEdit: variant 1
 
@@ -663,7 +670,7 @@ Body model: [CreateOrderEditRequestInput](../models/CreateOrderEditRequest.md#cr
 | `expected_order_version` | Required | integer | The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch the order, preview again, and reconcile before committing with the new version and a new Idempotency-Key. Format: `int64`. minimum: `1`. |
 | `note` | Optional | string | Internal merchant note. Omitted from buyer and webhook payloads and refund messages. minLength: `1`. maxLength: `500`. |
 | `reason` | Optional | string | Reason for the edit and any refund it creates. Values: [13 declared values](../models/CreateOrderEditRequest.md#createordereditrequest-reason-values). |
-| `remove_line_items` | Required | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequest.md#ordereditremovalrequest) | Whole unassigned units to remove. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
+| `remove_line_items` | Required | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequest.md#ordereditremovalrequest) | Whole units to remove. Use unassigned units or units in pending fulfillments with no active shipment. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
 
 #### orders.createEdit: variant 2
 
@@ -679,7 +686,7 @@ Body model: [CreateOrderEditRequestInput](../models/CreateOrderEditRequest.md#cr
 | `expected_order_version` | Required | integer | The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch the order, preview again, and reconcile before committing with the new version and a new Idempotency-Key. Format: `int64`. minimum: `1`. |
 | `note` | Optional | string | Internal merchant note. Omitted from buyer and webhook payloads and refund messages. minLength: `1`. maxLength: `500`. |
 | `reason` | Optional | string | Reason for the edit and any refund it creates. Values: [13 declared values](../models/CreateOrderEditRequest.md#createordereditrequest-reason-values). |
-| `remove_line_items` | Optional | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequest.md#ordereditremovalrequest) | Whole unassigned units to remove. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
+| `remove_line_items` | Optional | Array of [OrderEditRemovalRequestInput](../models/OrderEditRemovalRequest.md#ordereditremovalrequest) | Whole units to remove. Use unassigned units or units in pending fulfillments with no active shipment. Each line appears once. Original quantities and pricing stay unchanged. Send remove_line_items, add_line_items, or both. minItems: `1`. maxItems: `100`. |
 
 #### Response
 
@@ -934,7 +941,7 @@ const result = await client.orders.deleteLineItem("ord_01KEZF7C0054GQKJ142A8X367
 
 ### orders.get
 
-Returns a single order by ID. For an invoice with late fees, reading the order with the open invoice checkout credential returns the full remaining invoice balance in settlement_amounts.outstanding_money. payment_collection.expected_outstanding_money is the amount the session collects, which can be one installment.
+Returns a single order by ID. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.invoice_late_fee_money. For an invoice with late fees, settlement_amounts.outstanding_money shows the full remaining invoice balance. payment_collection.expected_outstanding_money is the amount the session collects, which can be one installment.
 
 `GET /v1/orders/{order_id}`
 
@@ -1047,7 +1054,7 @@ const result = await client.orders.getEdit("ord_01KEZF7C0054GQKJ142A8X367A", "oe
 
 ### orders.getPaymentAttempt
 
-Returns one durable payment attempt for the order. Checkout-session callers can read only attempts created by their own session.
+Returns one durable payment attempt for the order. Checkout-session callers can read only attempts created by their own session. After Checkout ends, its session token can still read the outcome of a payment Flint is returning. That read includes no payment actions.
 
 `GET /v1/orders/{order_id}/payment-attempts/{order_payment_attempt_id}`
 
@@ -1108,7 +1115,7 @@ const result = await client.orders.getPaymentAttempt("ord_01KEZF7C0054GQKJ142A8X
 
 ### orders.getReceiptPDF
 
-Downloads a numbered receipt for an order with collected money, covering successful payment intents and gift card redemptions, including payments and refunds. Orders paid only by manual cash, check, or wire invoice payments return 409 ACTION_NOT_ALLOWED with reason unsupported_state; download the invoice PDF instead. Mixed orders list only successful payment intents and gift card redemptions. Available under either order_receipts email delivery mode. Buyer and seller identity is frozen on the first snapshot write; payments, refunds, and branding are current.
+Downloads a numbered receipt for an order with collected money, covering successful payment intents and gift card redemptions, including payments and refunds. Orders paid only by manual cash, check, or wire invoice payments return 409 ACTION_NOT_ALLOWED with reason unsupported_state; download the invoice PDF instead. When an invoice was paid online and offline, the PDF itemizes its recorded payments and shows applied credit notes separately. Available under either order_receipts email delivery mode. Buyer and seller identity is frozen on the first snapshot write; payments, refunds, and branding are current.
 
 `GET /v1/orders/{order_id}/receipt-pdf`
 
@@ -1190,12 +1197,13 @@ Signature: `list(params?: OrdersListParams, options?: _SdkWithoutIdempotency<Req
 | `order_number` | Optional | string | Filter by merchant-visible order number. |
 | `has_backordered_quantity` | Optional | boolean | Filter by whether any tracked line has units waiting for stock. False includes orders with no backordered units. |
 | `has_unassigned_fulfillment_quantity` | Optional | boolean | Filter by whether any required fulfillment quantity is unassigned. True includes orders with a positive sum of line fulfillment_quantities.unassigned_quantity; false includes orders with no unassigned quantity, including orders that need no fulfillment. |
+| `has_unshipped_quantity` | Optional | boolean | Match orders whose has_unshipped_quantity equals true or false. Combine with payment_status to find paid orders still waiting for handoff. |
 | `is_on_payment_terms` | Optional | boolean | Filter by whether the order is on payment terms. |
 | `has_invoice` | Optional | boolean | Filter by whether invoice_id is set. True includes orders whose link points to a voided invoice. False includes orders without a current link, even if they have historical invoices. To find those invoices, filter the invoice list by order_id. |
 | `has_open_fulfillment` | Optional | boolean | Filter by whether the order has an open fulfillment. A fulfillment remains open until it completes, is canceled, fails, or is marked as a no-show. False includes orders with no fulfillments. |
 | `external_reference_id` | Optional | string | Exact-match filter on the caller-owned external reference ID. minLength: `1`. maxLength: `255`. |
 | `origin` | Optional | Array of string or string | Filter by order origin. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"virtual_terminal"`, `"payment_link"`, `"shop"`, `"checkout"`, `"api"`, `"subscription"`, `"invoice"`. Values: `"virtual_terminal"`, `"payment_link"`, `"shop"`, `"checkout"`, `"api"`, `"subscription"`, `"invoice"`. |
-| `query` | Optional | string | Search across order_id, order number, external_reference_id, fulfillment external_reference_id, buyer_email, notes, and line item names and SKUs. The linked customer's name and email aren't searched; use email or customer_id to find a customer's orders. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01. |
+| `query` | Optional | string | Search across order_id, order number, external_reference_id, fulfillment external_reference_id, buyer_email, notes, and line item names and SKUs. With customer read access (`customers.read` for API credentials), the query also matches the linked customer’s name. Use email or customer_id to filter by the linked customer’s email or ID. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01. |
 | `subscription_id` | Optional | string | Filter by subscription ID. pattern: `^sub_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `subscription_delivery_changed` | Optional | boolean | Filter by whether the subscriber changed delivery after this order was paid. |
 | `return_id` | Optional | string | Filter by the Return that created a replacement order. pattern: `^ret_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -1274,7 +1282,7 @@ listActivities(order_id: InputValue<string>,
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `sort_direction` | Optional | string | Sort direction. Defaults to desc. Default: `"desc"`. Values: `"asc"`, `"desc"`. |
-| `activity_type` | Optional | Array of string or string | Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [33 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). Values: [33 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). |
+| `activity_type` | Optional | Array of string or string | Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [34 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). Values: [34 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). |
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -2118,7 +2126,7 @@ Body model: [UpdateOrderRequestInput](../models/UpdateOrderRequest.md#updateorde
 | `delivery_destination` | Optional | [OrderDeliveryDestinationRequestInput](../models/OrderDeliveryDestinationRequest.md#orderdeliverydestinationrequest) or null | Complete replacement destination. Allowed while the order is open and unpaid and no delivery selection controls it. A merchant may also correct a paid subscription signup or renewal before shipment by sending expected_version, when the committed delivery methods remain eligible and shipping and tax totals stay the same. A paid destination cannot be cleared. Send null to clear an unpaid order's delivery destination. |
 | `expected_version` | Optional | integer | Order version from the last order read. Required when sending delivery or correcting a paid delivery destination. Optional for other updates; when supplied, the update fails if the order changed. Format: `int64`. minimum: `1`. |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system.  Send null to clear external_reference_id. minLength: `1`. maxLength: `255`. |
-| `handover` | Optional | [OrderHandoverRequestInput](../models/OrderHandoverRequestInput.md#orderhandoverrequestinput) or null | Carry-out handover to set or replace. Allowed while the order is open, nothing is paid, and no checkout session or delivery selection controls its delivery. Can't be combined with delivery_destination. Send null to clear it. |
+| `handover` | Optional | [OrderHandoverRequestInput](../models/OrderHandoverRequestInput.md#orderhandoverrequestinput) or null | Replaces the carry-out or pickup handover while the order is open and unpaid and no checkout session or delivery selection controls delivery. Cannot be combined with delivery_destination. Send null to clear it. Omit this field to keep the current handover. |
 | `internal_note` | Optional | string or null | Internal note about this order, visible only to the merchant. Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `1000`. |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourceRequestInput](../models/InventoryRoutingSourceRequest.md#inventoryroutingsourcerequest) | Where tracked demand is routed. When no source is stored or sent, Flint uses settings.inventory.default_routing_source, then the active Location in the current environment that has had inventory allocation enabled the longest. If no Location is eligible, send a routing source or configure the merchant default. The order stores the resolved source. Where you want inventory routed from: a fixed Location, an inventory allocation policy, or one policy revision, selected by `type`. |
 | `metadata` | Optional | [MetadataPatchRequestInput](../models/MetadataPatchRequest.md#metadatapatchrequest) or null | Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge by key, set a key to null to remove it, or set metadata to null to clear all caller-owned metadata. An empty object makes no change. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. Send null to clear caller-owned metadata and preserve Flint-managed keys. |
@@ -2291,7 +2299,8 @@ Body model: [UpdateLineItemRequestInput](../models/UpdateLineItemRequest.md#upda
 | --- | --- | --- | --- |
 | `description` | Optional | string or null |  Send null to clear description. minLength: `1`. |
 | `expected_ship_date` | Optional | string or null | Expected ship date in YYYY-MM-DD format. Send null to clear it. Omission preserves it. Accepted on paid orders as the only field apart from expected_version. Repeating the current date or clearing an already-null date leaves the order version unchanged. Format: `date`. minLength: `1`. |
-| `expected_version` | Optional | integer | Order version from the last order read, returned in data.version. Required when any of these fields is present: modifiers, gift_card_recipient, gift_card_face_value_money, subscription. Format: `int64`. minimum: `1`. |
+| `expected_version` | Optional | integer | Order version from the last order read, returned in data.version. Required when any of these fields is present: modifiers, gift_card_recipient, gift_card_face_value_money, subscription, fulfillment. Format: `int64`. minimum: `1`. |
+| `fulfillment` | Optional | [LineItemFulfillmentRequestModelInput](../models/LineItemFulfillmentRequestModelInput.md#lineitemfulfillmentrequestmodelinput) | Replaces the fulfillment requirements for a custom line. The order must be open and unpaid, with no active payment attempt, checkout session, invoice, or delivery selection controlling delivery. The line must have no fulfillment quantities. Send expected_version from the order. Omit this field to keep the current requirements. Fulfillment requirements you supply for an order line item, such as allowed fulfillment types, package size and weight, and origin. |
 | `gift_card_face_value_money` | Optional | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Selects the face value of an unpaid, unfunded gift card line within its frozen offer's custom_amount_bounds and reprices the order. Fixed-denomination offers accept only their current value. Omission preserves the value; null is not allowed. Requires expected_version from the order. Checkout credentials may send this field alone or together with gift_card_recipient. Currency must be USD. Amount must be between 1 and 200000 minor units, inclusive. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `gift_card_recipient` | Optional | [GiftCardPurchaseRecipientPatchRequestInput](../models/GiftCardPurchaseRecipientPatchRequest.md#giftcardpurchaserecipientpatchrequest) or null | Replaces the recipient of an unfunded gift card purchase. Omission preserves it; null clears it. Send expected_version from the order. Send null to clear gift_card_recipient. Requires expected_version. |
 | `metadata` | Optional | [MetadataPatchRequestInput](../models/MetadataPatchRequest.md#metadatapatchrequest) or null | Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge by key, set a key to null to remove it, or set metadata to null to clear all caller-owned metadata. An empty object makes no change. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. Send null to clear all metadata. |

@@ -8,13 +8,13 @@ namespace Flint;
 final class CheckoutBillingContactPreviousAttributesInput extends Model {
     /** @param array{'address'?: AddressPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'name'?: string|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutBillingContactPreviousAttributesInput')); }
-    /** Billing address entered by the buyer. Null when no billing address was collected. anyOf[1] (Value): {@see AddressPreviousAttributesInput}. anyOf[2] (Value): null.
+    /** Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@see AddressPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return AddressPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When address is omitted; use hasAddress() or valueOrDefault().
      */
     public function getAddress(): mixed { return $this->get('address'); }
     public function hasAddress(): bool { return $this->has('address'); }
-    /** Billing name entered by the buyer. anyOf[1] (Value): string. Billing name entered by the buyer. anyOf[2] (Value): null.
+    /** Billing name from the payment credential. Empty when unavailable. anyOf[1] (Value): string. Billing name from the payment credential. Empty when unavailable. anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When name is omitted; use hasName() or valueOrDefault().
      */

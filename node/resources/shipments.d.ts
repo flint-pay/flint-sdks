@@ -1,16 +1,18 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { Shipment, ShipmentListResponse, ShipmentResponse } from '../declarations/types-70.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 import type {
+    Shipment,
+    ShipmentListResponse,
+    ShipmentResponse,
     ShipmentsCreateParams,
     ShipmentsGetParams,
     ShipmentsListParams,
     ShipmentsUpdateParams,
     ShipmentsVoidParams
-} from '../declarations/types-71.js';
-import type { VoidShipmentResponse, VoidShipmentResult } from '../declarations/types-82.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-73.js';
+import type { VoidShipmentResponse, VoidShipmentResult } from '../declarations/types-85.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -27,47 +29,50 @@ export type {
 } from '../runtime.js';
 export type {
     ShipmentsCreateParams,
+    Shipment,
+    ShipmentResponse,
     ShipmentsGetParams,
     ShipmentsListParams,
+    ShipmentListResponse,
     ShipmentsUpdateParams,
-    ShipmentsVoidParams
-} from '../declarations/types-71.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { Shipment, ShipmentResponse, ShipmentListResponse, SettlementAmounts } from '../declarations/types-70.js';
-export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
-export type { VoidShipmentResult, VoidShipmentResponse, VoidShipmentRequestInput } from '../declarations/types-82.js';
+    ShipmentsVoidParams,
+    SettlementAmounts
+} from '../declarations/types-73.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-86.js';
+export type { VoidShipmentResult, VoidShipmentResponse } from '../declarations/types-85.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateShipmentRequestInput, CreateShipmentRequestOutboundInput, CreateShipmentRequestReturnInput } from '../declarations/types-14.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { CreateShipmentRequestInput, CreateShipmentRequestOutboundInput, CreateShipmentRequestReturnInput } from '../declarations/types-15.js';
+export type { MetadataRequestInput, MetadataMap, MoneyValue, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type {
     PackageCreateRequestInput,
     PackageCreateInputCreatedInput,
     PackageCreateInputShippedInput,
     Package
-} from '../declarations/types-50.js';
-export type { DimensionsRequestInput, Dimensions } from '../declarations/types-26.js';
-export type { CreatePackageItemRequestInput } from '../declarations/types-12.js';
-export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-68.js';
+} from '../declarations/types-53.js';
+export type { DimensionsRequestInput, Dimensions } from '../declarations/types-27.js';
+export type { CreatePackageItemRequestInput } from '../declarations/types-13.js';
+export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-71.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ExpandedOrderSummary, ExpandedPackageSummary } from '../declarations/types-27.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ExpandedOrderSummary, ExpandedPackageSummary } from '../declarations/types-28.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-59.js';
-export type { MoneyValue, NextAction } from '../declarations/types-46.js';
-export type { OrderSettlementAmounts } from '../declarations/types-49.js';
-export type { ReturnHandoffRequirementLineItem } from '../declarations/types-66.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateShipmentRequestInput, VoidPackageRequestInput } from '../declarations/types-81.js';
-export { makeCreatePackageItemRequest } from '../declarations/types-87.js';
-export { makeCreateShipmentRequest, makeCreateShipmentRequestOutbound, makeCreateShipmentRequestReturn } from '../declarations/types-88.js';
-export { makeDimensionsRequest } from '../declarations/types-90.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-93.js';
-export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-96.js';
-export { makeUpdateShipmentRequest } from '../declarations/types-98.js';
-export { makeVoidPackageRequest, makeVoidShipmentRequest, makeWeightRequest } from '../declarations/types-99.js';
+export type { DeferredPromotion } from '../declarations/types-19.js';
+export type { PricingAmounts } from '../declarations/types-61.js';
+export type { OrderSettlementAmounts } from '../declarations/types-52.js';
+export type { ReturnHandoffRequirementLineItem } from '../declarations/types-69.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { UpdateShipmentRequestInput, VoidShipmentRequestInput, VoidPackageRequestInput } from '../declarations/types-84.js';
+export { makeCreatePackageItemRequest } from '../declarations/types-90.js';
+export { makeCreateShipmentRequest, makeCreateShipmentRequestOutbound, makeCreateShipmentRequestReturn } from '../declarations/types-91.js';
+export { makeDimensionsRequest } from '../declarations/types-93.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-97.js';
+export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-99.js';
+export { makeUpdateShipmentRequest, makeVoidPackageRequest, makeVoidShipmentRequest } from '../declarations/types-102.js';
+export { makeWeightRequest } from '../declarations/types-103.js';
 export interface ShipmentsResource {
     /**
  * Creates an outbound shipment for fulfillment_id or a return shipment for return_id. For outbound

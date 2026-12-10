@@ -1,0 +1,1 @@
+{"shared":"InvoiceOrderDiscount","dependencies":["CreateOrderDiscountManual","CreateOrderDiscountPromotion","InvoiceOrderDiscount","ManualDiscountRequest","MoneyValue","PromotionRefInputPromotionCode","PromotionRefInputPromotionID","PromotionRefRequest","SharedCodec32","SharedCodec33"]}

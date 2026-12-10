@@ -64,19 +64,19 @@ A change to the merchant's balance.
 
 Signed gross amount of this balance movement, before any fee. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### BalanceTransaction.fee_money
 
 Fee deducted from this balance movement. On payments, this is processing_fee_money plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee; the payment intent carries Flint's breakdown. When your processor bills the connected account directly, this also includes the processor's processing fee. On disputes and dispute reversals, this includes the processor's dispute fee charged to your balance or actually returned to it. Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute does not by itself return the fee. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### BalanceTransaction.net_money
 
 Signed net amount of the movement: amount_money minus fee_money in the same currency. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### BalanceTransaction.related_resource
 

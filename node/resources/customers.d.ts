@@ -6,18 +6,20 @@ import type {
     CustomerAccessLinkResponse,
     CustomerAddress,
     CustomerAddressListResponse,
-    CustomerAddressResponse,
+    CustomerAddressResponse
+} from '../declarations/types-17.js';
+import type {
     CustomerEmailPreferences,
     CustomerEmailPreferencesResponse,
     CustomerListResponse,
-    CustomerResponse
-} from '../declarations/types-17.js';
-import type {
+    CustomerResponse,
     CustomerSessionsRevocation,
     CustomerSessionsRevocationResponse,
     CustomerTaxExemption,
     CustomerTaxExemptionListResponse,
-    CustomerTaxExemptionResponse,
+    CustomerTaxExemptionResponse
+} from '../declarations/types-18.js';
+import type {
     CustomersCancelEmailChangeRequestParams,
     CustomersCreateAccessLinkParams,
     CustomersCreateAddressParams,
@@ -40,11 +42,12 @@ import type {
     CustomersUpdateAddressParams,
     CustomersUpdateParams,
     CustomersUpdateTaxExemptionParams
-} from '../declarations/types-18.js';
-import type { EmailChangeRequest, EmailChangeRequestListResponse, EmailChangeRequestResponse } from '../declarations/types-27.js';
+} from '../declarations/types-19.js';
+import type { EmailChangeRequest } from '../declarations/types-27.js';
+import type { EmailChangeRequestListResponse, EmailChangeRequestResponse } from '../declarations/types-28.js';
 import type { GuestPurchaseLink, GuestPurchaseLinkResponse } from '../declarations/types-32.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -66,8 +69,6 @@ export type {
     CustomersCreateAddressParams,
     CustomersCreateEmailChangeRequestParams,
     CustomersCreateTaxExemptionParams,
-    CustomerTaxExemption,
-    CustomerTaxExemptionResponse,
     CustomersDeleteAddressParams,
     CustomersDeleteTaxExemptionParams,
     CustomersGetParams,
@@ -80,13 +81,39 @@ export type {
     CustomersListEmailChangeRequestsParams,
     CustomersListParams,
     CustomersListTaxExemptionsParams,
-    CustomerTaxExemptionListResponse,
     CustomersRevokeSessionsParams,
-    CustomerSessionsRevocation,
-    CustomerSessionsRevocationResponse,
     CustomersUpdateParams,
     CustomersUpdateAddressParams,
-    CustomersUpdateTaxExemptionParams,
+    CustomersUpdateTaxExemptionParams
+} from '../declarations/types-19.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { EmailChangeRequest, DocumentTaxIDRequestInput, DocumentTaxID, DisputesAcceptParams } from '../declarations/types-27.js';
+export type { EmailChangeRequestResponse, EmailChangeRequestListResponse, ExpandedPaymentMethodSummary } from '../declarations/types-28.js';
+export type {
+    Customer,
+    CustomerAccessLink,
+    CustomerAccessLinkResponse,
+    CustomerAddress,
+    CustomerAddressResponse,
+    CustomerAddressListResponse,
+    CustomerAccessLinkReturned,
+    CustomerAccessLinkEmailed
+} from '../declarations/types-17.js';
+export type {
+    CustomerResponse,
+    CustomerTaxExemption,
+    CustomerTaxExemptionResponse,
+    CustomerEmailPreferences,
+    CustomerEmailPreferencesResponse,
+    CustomerListResponse,
+    CustomerTaxExemptionListResponse,
+    CustomerSessionsRevocation,
+    CustomerSessionsRevocationResponse,
+    CustomerOnAccountRequestInput,
+    CustomerOnAccount,
+    CustomerPurchases,
+    CustomerReceivables,
+    CustomerReceivableBalance,
     CustomerTaxExemptionCoverageRequestInput,
     CustomerTaxExemptionCoverageAllStatesRequestInput,
     CustomerTaxExemptionCoverageStatesRequestInput,
@@ -94,97 +121,62 @@ export type {
     CustomerTaxExemptionCoverageAllStates,
     CustomerTaxExemptionCoverageStates
 } from '../declarations/types-18.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    EmailChangeRequest,
-    EmailChangeRequestResponse,
-    EmailChangeRequestListResponse,
-    DocumentTaxIDRequestInput,
-    ExpandedPaymentMethodSummary,
-    DocumentTaxID,
-    DisputesAcceptParams
-} from '../declarations/types-27.js';
-export type {
-    Customer,
-    CustomerResponse,
-    CustomerAccessLink,
-    CustomerAccessLinkResponse,
-    CustomerAddress,
-    CustomerAddressResponse,
-    CustomerEmailPreferences,
-    CustomerEmailPreferencesResponse,
-    CustomerAddressListResponse,
-    CustomerListResponse,
-    CustomerOnAccountRequestInput,
-    CustomerOnAccount,
-    CustomerReceivables,
-    CustomerReceivableBalance,
-    CustomerAccessLinkReturned,
-    CustomerAccessLinkEmailed
-} from '../declarations/types-17.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { GuestPurchaseLink, GuestPurchaseLinkResponse } from '../declarations/types-32.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue, MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type {
     CreateCustomerRequestInput,
     CreateCustomerAddressRequestInput,
-    CreateCustomerAccessLinkRequestInput,
-    CreateCustomerTaxExemptionRequestInput
+    CreateCustomerAccessLinkRequestInput
 } from '../declarations/types-9.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { TaxIdentityRequestInput, TaxIdentity, TaxIdentityPatchInput } from '../declarations/types-77.js';
+export type { TaxIdentityRequestInput, TaxIdentity, TaxIdentityPatchInput } from '../declarations/types-80.js';
 export type { CardDetails } from '../declarations/types-5.js';
 export type {
     MarketingConsent,
-    LinkCustomerGuestPurchasesRequestInput,
     MarketingConsentRequestInput,
     MarketingConsentGrantRequestInput,
-    MarketingConsentWithdrawalRequestInput,
-    LinkCustomerGuestPurchasesRequest
-} from '../declarations/types-42.js';
-export type { CreateEmailChangeRequestInput, CreateEmailChangeRequest } from '../declarations/types-10.js';
+    MarketingConsentWithdrawalRequestInput
+} from '../declarations/types-45.js';
+export type { CreateEmailChangeRequestInput, CreateCustomerTaxExemptionRequestInput, CreateEmailChangeRequest } from '../declarations/types-10.js';
+export type { LinkCustomerGuestPurchasesRequestInput, LinkCustomerGuestPurchasesRequest } from '../declarations/types-42.js';
 export type {
     UpdateCustomerRequestInput,
     UpdateCustomerAddressRequestInput,
     UpdateCustomerTaxExemptionRequestInput
-} from '../declarations/types-79.js';
-export { makeAddressRequest } from '../declarations/types-83.js';
-export {
-    makeCreateCustomerAccessLinkRequest,
-    makeCreateCustomerAddressRequest,
-    makeCreateCustomerRequest,
-    makeCreateCustomerTaxExemptionRequest
-} from '../declarations/types-85.js';
-export { makeCreateEmailChangeRequest } from '../declarations/types-86.js';
+} from '../declarations/types-82.js';
+export { makeAddressRequest } from '../declarations/types-87.js';
+export { makeCreateCustomerAccessLinkRequest, makeCreateCustomerAddressRequest, makeCreateCustomerRequest } from '../declarations/types-88.js';
+export { makeCreateCustomerTaxExemptionRequest, makeCreateEmailChangeRequest } from '../declarations/types-89.js';
 export {
     makeCustomerOnAccountRequest,
     makeCustomerTaxExemptionCoverageAllStatesRequest,
     makeCustomerTaxExemptionCoverageRequest,
     makeCustomerTaxExemptionCoverageStatesRequest
-} from '../declarations/types-88.js';
-export { makeDocumentTaxIDRequest } from '../declarations/types-90.js';
+} from '../declarations/types-92.js';
+export { makeDocumentTaxIDRequest } from '../declarations/types-93.js';
+export { makeLinkCustomerGuestPurchasesRequest } from '../declarations/types-95.js';
 export {
-    makeLinkCustomerGuestPurchasesRequest,
     makeMarketingConsentGrantRequest,
     makeMarketingConsentRequest,
     makeMarketingConsentWithdrawalRequest,
     makeMetadataPatchRequest,
     makeMetadataRequest,
     makeMoneyValue
-} from '../declarations/types-92.js';
+} from '../declarations/types-96.js';
 export {
     makeTaxIdentityPatch,
     makeTaxIdentityRequest,
     makeUpdateCustomerAddressRequest,
     makeUpdateCustomerRequest,
     makeUpdateCustomerTaxExemptionRequest
-} from '../declarations/types-97.js';
+} from '../declarations/types-101.js';
 export interface CustomersResource {
     /**
  * Cancels a pending request and invalidates its link or codes. The customer's email stays
@@ -228,15 +220,16 @@ export interface CustomersResource {
  * link. With delivery: email, Flint queues a store-branded sign-in or card request email,
  * depending on purpose. The emailed link works once within 72 hours. Both responses include
  * purpose. An email response includes sent=true and a masked recipient_email in place of the
- * credential. The url is a bearer credential. Flint returns it only in this response and in a
- * retry with the same idempotency key, so send it only to the buyer and keep it out of logs. A
- * call with a new key creates another link; earlier links keep working until they expire.
- * Optionally send return_url for a destination on your site, or omit the body. Requires
- * customers.sessions.write. Idempotency is scoped to the merchant, credential, environment, and
- * this customer's route. A replay keeps the original result, link lifetime, and open limit.
- * Without an idempotency key, each call creates a new link and has no replay result. If Flint
- * cannot retain a result after minting, contact support with the request ID before sending a new
- * request.
+ * credential. In live mode, email delivery fails with 409 MERCHANT_NOT_READY until the merchant's
+ * account can accept payments, and no link is created. The url is a bearer credential. Flint
+ * returns it only in this response and in a retry with the same idempotency key, so send it only
+ * to the buyer and keep it out of logs. A call with a new key creates another link; earlier links
+ * keep working until they expire. Optionally send return_url for a destination on your site, or
+ * omit the body. Requires customers.sessions.write. Idempotency is scoped to the merchant,
+ * credential, environment, and this customer's route. A replay keeps the original result, link
+ * lifetime, and open limit. Without an idempotency key, each call creates a new link and has no
+ * replay result. If Flint cannot retain a result after minting, contact support with the request
+ * ID before sending a new request.
  *
  * `POST /v1/customers/{customer_id}/access-links`
  * @param customer_id Flint customer ID. Must be a valid ID with prefix cus_. Malformed IDs return
@@ -511,7 +504,7 @@ export interface CustomersResource {
     listEmailChangeRequestsItems(customer_id: InputValue<string>, params?: CustomersListEmailChangeRequestsParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<EmailChangeRequest>;
     /**
  * Returns a paginated list of customers for the authenticated merchant. Without a status filter,
- * returns active and deletion_processing customers; deleted customers appear only when the filter
+ * returns active and deletion_processing customers. Deleted customers appear only when the filter
  * names deleted. Default order: created_at descending, then customer_id descending.
  *
  * `GET /v1/customers`

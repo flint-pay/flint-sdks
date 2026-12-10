@@ -1,20 +1,21 @@
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-64.js';
-import type { ResponseMeta } from './types-65.js';
-import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-12.js';
-import type { OrderChargeRequest, OrderChargeRequestInput } from './types-47.js';
-import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-66.js';
-import type { GetReturnResponse, GiftCard } from './types-29.js';
-import type { RiskListItemAddition } from './types-69.js';
-import type { MoneyValue } from './types-46.js';
-import type { SignedMoneyRequestInput } from './types-71.js';
-import type { GiftCardLoad } from './types-30.js';
-import type { GiftCardTransaction } from './types-31.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-67.js';
+import type { ResponseMeta } from './types-68.js';
+import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-13.js';
+import type { OrderChargeRequest, OrderChargeRequestInput } from './types-50.js';
+import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
+import type { GetReturnResponse, GiftCard } from './types-30.js';
+import type { RiskListItemAddition } from './types-72.js';
+import type { MoneyValue, MerchantWebhookEnvelope } from './types-48.js';
+import type { SignedMoneyRequestInput } from './types-74.js';
+import type { GiftCardLoad } from './types-31.js';
+import type { GiftCardTransaction } from './types-32.js';
 import type { InputValue } from '../runtime.js';
-import type { MerchantWebhookEnvelope } from './types-45.js';
-import type { CreateAPIKeyRequestInput, ConfigurationVersionRequestInput } from './types-8.js';
-import type { UpdateAPIKeyRequestInput } from './types-78.js';
-import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-42.js';
-import type { PromotionRefRequest, PromotionRefRequestInput } from './types-61.js';
+import type { CreateAPIKeyRequestInput } from './types-9.js';
+import type { ConfigurationVersionRequestInput } from './types-8.js';
+import type { UpdateAPIKeyRequestInput } from './types-81.js';
+import type { LoyaltyRewardRefRequest, LoyaltyRewardRefRequestInput } from './types-44.js';
+import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-45.js';
+import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 /** A credential used to authenticate API requests. */
 export type APIKey = {
     /**
@@ -92,6 +93,7 @@ export type APIKey = {
      * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
      * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
      * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
+     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
      * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
      * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
      * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
@@ -133,6 +135,7 @@ export type APIKey = {
      * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
      * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
      * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
+     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
      * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
      * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
      * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
@@ -196,6 +199,9 @@ export type APIKey = {
         | "commerce.license_keys.read"
         | "commerce.license_keys.secrets.write"
         | "commerce.license_keys.write"
+        | "commerce.loyalty.points.write"
+        | "commerce.loyalty.read"
+        | "commerce.loyalty.write"
         | "commerce.orders.read"
         | "commerce.orders.write"
         | "commerce.products.read"
@@ -500,7 +506,8 @@ export type APIRequestLog = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -598,6 +605,11 @@ export type APIRequestLog = {
         | "license_key_pool"
         | "license_key_pool_key"
         | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
         | "merchant"
         | "merchant_billing_balance"
         | "merchant_billing_entry"
@@ -855,7 +867,8 @@ export type APIRequestLogDetail = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -953,6 +966,11 @@ export type APIRequestLogDetail = {
         | "license_key_pool"
         | "license_key_pool_key"
         | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
         | "merchant"
         | "merchant_billing_balance"
         | "merchant_billing_entry"
@@ -1181,7 +1199,8 @@ export type AcceptFulfillmentRequestInput = {
     "expected_version"?: number;
     /**
      * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
      */
     "occurred_at"?: string | globalThis.Date;
     /**
@@ -1483,7 +1502,8 @@ export type AddressPreviousAttributes = {
 export type AddressRequest = ({
     /**
      * Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after
-     * trimming. minLength: 1. maxLength: 100. pattern: \S.
+     * trimming. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. minLength: 1. maxLength: 100. pattern: \S.
      */
     "city": string;
     /**
@@ -1493,25 +1513,29 @@ export type AddressRequest = ({
     "country": string;
     /**
      * Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after
-     * trimming. minLength: 1. maxLength: 255. pattern: \S.
+     * trimming. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. minLength: 1. maxLength: 255. pattern: \S.
      */
     "line1": string;
     /**
      * Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after
-     * trimming. Send null or omit it when the address has none. minLength: 1. maxLength: 255.
-     * pattern: \S.
+     * trimming. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. Send null or omit it when the address has none.
+     * minLength: 1. maxLength: 255. pattern: \S.
      */
     "line2"?: string | null;
     /**
      * Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after
-     * trimming. Send null or omit it when the address has none. Required for US addresses.
-     * minLength: 1. maxLength: 20. pattern: \S.
+     * trimming. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. Send null or omit it when the address has none.
+     * Required for US addresses. minLength: 1. maxLength: 20. pattern: \S.
      */
     "postal_code"?: string | null;
     /**
      * Nonempty after surrounding whitespace is trimmed. Limits count Unicode code points after
-     * trimming. Send null or omit it when the address has none. Required for US addresses.
-     * minLength: 1. maxLength: 100. pattern: \S.
+     * trimming. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. Send null or omit it when the address has none.
+     * Required for US addresses. minLength: 1. maxLength: 100. pattern: \S.
      */
     "state"?: string | null;
 });
@@ -1714,6 +1738,50 @@ export type AnalyticsGetPaymentVolumeTimeseriesParams = {
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 export type AnalyticsGetSubscriptionParams = AnalyticsGetOverviewParams;
+export type AnalyticsListProductSalesParams = {
+    /** Inclusive period start. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "period_start_at": InputValue<string | globalThis.Date>;
+    /** Exclusive period end. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "period_end_at"?: InputValue<string | globalThis.Date>;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency"?: InputValue<string>;
+    /**
+     * Largest first. Ties are broken by product_sales_type (product, bundle, custom), then by
+     * product_id, bundle_id, or name ascending. Default: "net_sales_money". Value enum:
+     * "net_sales_money", "net_quantity".
+     */
+    "sort_by"?: InputValue<"net_sales_money" | "net_quantity">;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 /**
  * Succeeded payments are selected by capture time. The half-open period [period_start_at,
  * period_end_at) includes its start and excludes its end. Amounts and payments_count use currency;
@@ -1721,8 +1789,9 @@ export type AnalyticsGetSubscriptionParams = AnalyticsGetOverviewParams;
  */
 export type AnalyticsOverview = {
     /**
-     * Currencies of succeeded payments captured in the period and qualifying refunds that
-     * succeeded in the period, regardless of the currency filter. The half-open period
+     * Currencies of succeeded payments captured in the period, qualifying refunds that succeeded
+     * in the period, and the refund, fee return, and dispute balance movements counted in
+     * fees_money and disputed_money, regardless of the currency filter. The half-open period
      * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
      * payments_count use currency; customer and subscription counts span currencies. [] (Value):
      * string.
@@ -1736,6 +1805,38 @@ export type AnalyticsOverview = {
      */
     "currency": string;
     /**
+     * Money disputes took from your balance in the period, including dispute fees, minus money
+     * that dispute reversals returned in the period, selected by when each balance movement
+     * occurred. Negative when reversals returned more than disputes took. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "disputed_money": MoneyValue;
+    /**
+     * Fees on the payments counted in gross_volume_money, as your balance recorded them: Flint's
+     * processing fee, add-on fees such as automatic tax and invoice or subscription collection, a
+     * partner app's platform fee, and your processor's fee when it bills your account directly.
+     * Fees returned to you in the period, such as a platform fee refunded with a refund, are
+     * subtracted, so the value can be negative. Refunds don't return processing fees. Dispute fees
+     * are in disputed_money. Flint billing, such as monthly products and event fees, isn't
+     * included. A payment whose fees your balance hasn't recorded yet adds nothing;
+     * fees_pending_payments_count counts them. The half-open period [period_start_at,
+     * period_end_at) includes its start and excludes its end. Amounts and payments_count use
+     * currency; customer and subscription counts span currencies. Signed monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "fees_money": MoneyValue;
+    /**
+     * Payments counted in payments_count whose fees your balance hasn't recorded yet, so
+     * fees_money and net_volume_money leave them out. A payment captured moments ago, or one from
+     * before your balance history finished importing, can be pending. Usually 0. The half-open
+     * period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Format:
+     * int64.
+     */
+    "fees_pending_payments_count": number;
+    /**
      * Sum of captured amounts for succeeded payments captured in the period, in currency. Excludes
      * gift card and store credit redemptions. The half-open period [period_start_at,
      * period_end_at) includes its start and excludes its end. Amounts and payments_count use
@@ -1743,6 +1844,14 @@ export type AnalyticsOverview = {
      * integer minor units plus an ISO 4217 currency code.
      */
     "gross_volume_money": MoneyValue;
+    /**
+     * gross_volume_money minus refunded_money, fees_money, and disputed_money. Amounts you pass to
+     * other sellers with payment splits aren't subtracted. Can be negative. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "net_volume_money": MoneyValue;
     /**
      * Customers selected by customer created_at in the period, across all currencies. The
      * half-open period [period_start_at, period_end_at) includes its start and excludes its end.
@@ -1852,6 +1961,9 @@ export type ApiKeyCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, rea
                 | "commerce.license_keys.read"
                 | "commerce.license_keys.secrets.write"
                 | "commerce.license_keys.write"
+                | "commerce.loyalty.points.write"
+                | "commerce.loyalty.read"
+                | "commerce.loyalty.write"
                 | "commerce.orders.read"
                 | "commerce.orders.write"
                 | "commerce.products.read"
@@ -1987,6 +2099,9 @@ export type ApiKeyRevokedEvent = ((Exclude<MerchantWebhookEnvelope & object, rea
                 | "commerce.license_keys.read"
                 | "commerce.license_keys.secrets.write"
                 | "commerce.license_keys.write"
+                | "commerce.loyalty.points.write"
+                | "commerce.loyalty.read"
+                | "commerce.loyalty.write"
                 | "commerce.orders.read"
                 | "commerce.orders.write"
                 | "commerce.products.read"
@@ -2115,6 +2230,9 @@ export type ApiKeyRevokedEvent = ((Exclude<MerchantWebhookEnvelope & object, rea
                 | "commerce.license_keys.read"
                 | "commerce.license_keys.secrets.write"
                 | "commerce.license_keys.write"
+                | "commerce.loyalty.points.write"
+                | "commerce.loyalty.read"
+                | "commerce.loyalty.write"
                 | "commerce.orders.read"
                 | "commerce.orders.write"
                 | "commerce.products.read"
@@ -2251,6 +2369,9 @@ export type ApiKeyUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, rea
                 | "commerce.license_keys.read"
                 | "commerce.license_keys.secrets.write"
                 | "commerce.license_keys.write"
+                | "commerce.loyalty.points.write"
+                | "commerce.loyalty.read"
+                | "commerce.loyalty.write"
                 | "commerce.orders.read"
                 | "commerce.orders.write"
                 | "commerce.products.read"
@@ -2379,6 +2500,9 @@ export type ApiKeyUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, rea
                 | "commerce.license_keys.read"
                 | "commerce.license_keys.secrets.write"
                 | "commerce.license_keys.write"
+                | "commerce.loyalty.points.write"
+                | "commerce.loyalty.read"
+                | "commerce.loyalty.write"
                 | "commerce.orders.read"
                 | "commerce.orders.write"
                 | "commerce.products.read"
@@ -2654,7 +2778,8 @@ export type ApiRequestLogsListParams = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -2694,7 +2819,8 @@ export type ApiRequestLogsListParams = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -2735,7 +2861,8 @@ export type ApiRequestLogsListParams = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -2775,7 +2902,8 @@ export type ApiRequestLogsListParams = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -2815,7 +2943,8 @@ export type ApiRequestLogsListParams = {
      * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
      * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
      * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
      * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
      * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
@@ -2913,6 +3042,11 @@ export type ApiRequestLogsListParams = {
         | "license_key_pool"
         | "license_key_pool_key"
         | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
         | "merchant"
         | "merchant_billing_balance"
         | "merchant_billing_entry"
@@ -3077,6 +3211,11 @@ export type ApiRequestLogsListParams = {
         | "license_key_pool"
         | "license_key_pool_key"
         | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
         | "merchant"
         | "merchant_billing_balance"
         | "merchant_billing_entry"
@@ -3167,7 +3306,7 @@ export type ApiRequestLogsListParams = {
         | "workload_identity")[]>;
     /**
      * Filter by resource ID. pattern:
-     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcia|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|imp|impe|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
+     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defa|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcia|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|imp|impe|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|lya|lyer|lyp|lyr|lyt|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcl|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|msus|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rae|rag|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
      * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "resource_id"?: InputValue<string>;
@@ -3194,6 +3333,8 @@ export type ApplyDiscountRequest = ({
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequest;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -3207,6 +3348,7 @@ export type ApplyDiscountRequest = ({
 })
     & ((Exclude<ApplyDiscountRequestPromotion & object, readonly unknown[]>)
     | (Exclude<ApplyDiscountRequestManual & object, readonly unknown[]>)
+    | (Exclude<ApplyDiscountRequestLoyaltyReward & object, readonly unknown[]>)
     | (Record<string, unknown>));
 /** The request body for: Apply discount. */
 export type ApplyDiscountRequestInput = ({
@@ -3215,6 +3357,8 @@ export type ApplyDiscountRequestInput = ({
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequestInput;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -3227,7 +3371,53 @@ export type ApplyDiscountRequestInput = ({
     "promotion"?: PromotionRefRequestInput;
 })
     & ((Exclude<ApplyDiscountRequestPromotionInput & object, readonly unknown[]>)
-    | (Exclude<ApplyDiscountRequestManualInput & object, readonly unknown[]>));
+    | (Exclude<ApplyDiscountRequestManualInput & object, readonly unknown[]>)
+    | (Exclude<ApplyDiscountRequestLoyaltyRewardInput & object, readonly unknown[]>));
+/** The `Loyalty reward` variant of `ApplyDiscountRequest`. */
+export type ApplyDiscountRequestLoyaltyReward = ({
+    /**
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward": LoyaltyRewardRefRequest;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequest;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequest;
+});
+/** The `Loyalty reward` variant of `ApplyDiscountRequest`. */
+export type ApplyDiscountRequestLoyaltyRewardInput = ({
+    /**
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward": LoyaltyRewardRefRequestInput;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequestInput;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequestInput;
+})
+    & (({
+    "promotion"?: never;
+}) & ({
+    "manual"?: never;
+}));
 /** The `Manual` variant of `ApplyDiscountRequest`. */
 export type ApplyDiscountRequestManual = ({
     /**
@@ -3235,6 +3425,8 @@ export type ApplyDiscountRequestManual = ({
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequest;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -3253,6 +3445,8 @@ export type ApplyDiscountRequestManualInput = ({
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequestInput;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -3266,6 +3460,8 @@ export type ApplyDiscountRequestManualInput = ({
 })
     & (({
     "promotion"?: never;
+}) & ({
+    "loyalty_reward"?: never;
 }));
 /** The `Promotion` variant of `ApplyDiscountRequest`. */
 export type ApplyDiscountRequestPromotion = ({
@@ -3274,6 +3470,8 @@ export type ApplyDiscountRequestPromotion = ({
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequest;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -3292,6 +3490,8 @@ export type ApplyDiscountRequestPromotionInput = ({
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward"?: LoyaltyRewardRefRequestInput;
     /**
      * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
      * order, with a name, an amount, and the order, line items, or charges it applies to.
@@ -3305,6 +3505,8 @@ export type ApplyDiscountRequestPromotionInput = ({
 })
     & (({
     "manual"?: never;
+}) & ({
+    "loyalty_reward"?: never;
 }));
 /**
  * Sets inventory levels to the counted quantities of an open physical count. Every line needs an
@@ -3329,18 +3531,20 @@ export type ApplyOrderGiftCardRequest = ({
      */
     "expected_version"?: number;
     /**
-     * ID of a card in available_store_credit. Requires a checkout credential issued by email
-     * confirmation. Send either this field or code. minLength: 1. pattern:
-     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "store_credit_id"?: string;
 })
     & ((unknown)
     | (({
     /**
-     * ID of a card in available_store_credit. Requires a checkout credential issued by email
-     * confirmation. Send either this field or code. minLength: 1. pattern:
-     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "store_credit_id": string;
 }))
@@ -3355,9 +3559,10 @@ export type ApplyOrderGiftCardRequestInput = ({
      */
     "expected_version"?: number;
     /**
-     * ID of a card in available_store_credit. Requires a checkout credential issued by email
-     * confirmation. Send either this field or code. minLength: 1. pattern:
-     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "store_credit_id"?: string;
 })
@@ -3370,73 +3575,13 @@ export type ApplyOrderGiftCardRequestInput = ({
 }))
     | (({
     /**
-     * ID of a card in available_store_credit. Requires a checkout credential issued by email
-     * confirmation. Send either this field or code. minLength: 1. pattern:
-     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * ID of a card in available_store_credit. Use the headless checkout token for the customer you
+     * attached to the order, or the credential issued by checkout email confirmation. Send either
+     * this field or code. minLength: 1. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
      */
     "store_credit_id": string;
 })
     & ({
     "code"?: never;
 })));
-/** The request body for: Apply subscription promotion. */
-export type ApplySubscriptionPromotionRequest = {
-    /**
-     * Apply only if this matches the subscription's current version. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
-     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
-     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
-     * price. Format: uint64. minimum: 1.
-     */
-    "first_cycle"?: number;
-    /**
-     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
-     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
-     */
-    "promotion": PromotionRefRequest;
-    /**
-     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
-     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
-     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "replace_promotion_id"?: string;
-};
-/** The request body for: Apply subscription promotion. */
-export type ApplySubscriptionPromotionRequestInput = {
-    /**
-     * Apply only if this matches the subscription's current version. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
-     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
-     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
-     * price. Format: uint64. minimum: 1.
-     */
-    "first_cycle"?: number;
-    /**
-     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
-     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
-     */
-    "promotion": PromotionRefRequestInput;
-    /**
-     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
-     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
-     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "replace_promotion_id"?: string;
-};
-/** The request body for: Assess an invoice late fee. */
-export type AssessInvoiceLateFeeRequest = {
-    /**
-     * Required on an invoice with a payment schedule, where it names the entry whose outstanding
-     * balance and due date the fee is based on. Omit it on an invoice without a schedule.
-     * minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-};

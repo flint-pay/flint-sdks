@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# AcceptFulfillmentRequestInput to BuyerCustomerDeletionRequestListResponseInput
+# AcceptFulfillmentRequestInput to BuyerCreditNoteResponseInput
 
 - [AcceptFulfillmentRequestInput](AcceptFulfillmentRequestInput.md)
 - [AcceptPartnerAppPlatformTermsRequestInput](AcceptPartnerAppPlatformTermsRequestInput.md)
@@ -37,6 +37,7 @@
 - [APIRequestLogQueryParamInput](APIRequestLogQueryParamInput.md)
 - [APIRequestLogReproductionInput](APIRequestLogReproductionInput.md)
 - [ApplyDiscountRequestInput](ApplyDiscountRequestInput.md)
+- [ApplyDiscountRequestLoyaltyRewardInput](ApplyDiscountRequestLoyaltyRewardInput.md)
 - [ApplyDiscountRequestManualInput](ApplyDiscountRequestManualInput.md)
 - [ApplyDiscountRequestPromotionInput](ApplyDiscountRequestPromotionInput.md)
 - [ApplyInventoryCountRequestInput](ApplyInventoryCountRequestInput.md)
@@ -47,6 +48,8 @@
 - [AssistantConnectionAuthContextInput](AssistantConnectionAuthContextInput.md)
 - [AuthContextInput](AuthContextInput.md)
 - [AuthContextResponseInput](AuthContextResponseInput.md)
+- [AutomaticShipmentCompletionSettingsInput](AutomaticShipmentCompletionSettingsInput.md)
+- [AutomaticShipmentCompletionSettingsRequestInput](AutomaticShipmentCompletionSettingsRequestInput.md)
 - [BackorderPolicyInput](BackorderPolicyInput.md)
 - [BackorderPolicyPreviousAttributesInput](BackorderPolicyPreviousAttributesInput.md)
 - [BalanceInput](BalanceInput.md)
@@ -99,7 +102,4 @@
 - [BuyerCreditNoteInput](BuyerCreditNoteInput.md)
 - [BuyerCreditNoteListResponseInput](BuyerCreditNoteListResponseInput.md)
 - [BuyerCreditNoteResponseInput](BuyerCreditNoteResponseInput.md)
-- [BuyerCustomerInput](BuyerCustomerInput.md)
-- [BuyerCustomerDeletionRequestInput](BuyerCustomerDeletionRequestInput.md)
-- [BuyerCustomerDeletionRequestListResponseInput](BuyerCustomerDeletionRequestListResponseInput.md)
 

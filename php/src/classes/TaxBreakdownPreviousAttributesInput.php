@@ -93,13 +93,13 @@ final class TaxBreakdownPreviousAttributesInput extends Model {
      */
     public function getTaxMoney(): mixed { return $this->get('tax_money'); }
     public function hasTaxMoney(): bool { return $this->has('tax_money'); }
-    /** The kind of tax this row collects. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst". anyOf[1] (Value): string. The kind of tax this row collects. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst". anyOf[2] (Value): null.
+    /** The kind of tax this row collects. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[1] (Value): string. The kind of tax this row collects. Value enum: "sales_tax", "use_tax", "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When tax_type is omitted; use hasTaxType() or valueOrDefault().
      */
     public function getTaxType(): mixed { return $this->get('tax_type'); }
     public function hasTaxType(): bool { return $this->has('tax_type'); }
-    /** Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge". anyOf[1] (Value): string. Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge". anyOf[2] (Value): null.
+    /** Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[1] (Value): string. Why the row's tax is what it is. Value enum: "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported", "not_subject_to_tax". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When taxability_reason is omitted; use hasTaxabilityReason() or valueOrDefault().
      */

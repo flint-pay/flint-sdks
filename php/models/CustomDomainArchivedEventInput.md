@@ -48,7 +48,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `payment_method_domain_id` | Required | string or null | Payment method domain associated with this hostname. `null` when none is reported. Example: `"pmdom_01KEZF7C001WQCSRGH9GWR6628"`. |
 | `redirect_expires_at` | Required | string or null | End of the redirect window for an archived hostname. After archive, dns_records lists records you can delete. `null` when the hostname isn't archived. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `status` | Required | string | Current setup and availability state of the hostname. Archived domains retain their resource identity. Values: `"provisioning"`, `"active"`, `"attention_required"`, `"inactive"`, `"archived"`. |
-| `status_reason` | Required | string or null | Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. Values: [11 declared values](CustomDomainInput.md#customdomaininput-status_reason-values). |
+| `status_reason` | Required | string or null | Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. Values: [11 declared values](CustomDomainInput.md#customdomaininput-status_reason-values). |
 | `type` | Required | string | Whether the hostname serves checkout pages or the customer account Flint hosts. Values: `"checkout"`, `"customer_account"`. |
 | `updated_at` | Required | string | When this domain resource was last updated, in RFC3339 format. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 
@@ -67,7 +67,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `payment_method_domain_id` | Optional | string or null | Payment method domain associated with this hostname. `null` when none is reported. `payment_method_domain_id`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributespayment_method_domain_id). |
 | `redirect_expires_at` | Optional | string or null | End of the redirect window for an archived hostname. After archive, dns_records lists records you can delete. `null` when the hostname isn't archived. `redirect_expires_at`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributesredirect_expires_at). |
 | `status` | Optional | string or null | Current setup and availability state of the hostname. Archived domains retain their resource identity. Values: `"provisioning"`, `"active"`, `"attention_required"`, `"inactive"`, `"archived"`. `status`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributesstatus). |
-| `status_reason` | Optional | string or null | Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. Values: [11 declared values](CustomDomainInput.md#customdomaininput-status_reason-values). `status_reason`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributesstatus_reason). |
+| `status_reason` | Optional | string or null | Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. Values: [11 declared values](CustomDomainInput.md#customdomaininput-status_reason-values). `status_reason`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributesstatus_reason). |
 | `type` | Optional | string or null | Whether the hostname serves checkout pages or the customer account Flint hosts. Values: `"checkout"`, `"customer_account"`. `type`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributestype). |
 | `updated_at` | Optional | string or null | When this domain resource was last updated, in RFC3339 format. `updated_at`: [declared alternatives](../models/CustomDomainArchivedEventInput.md#customdomainarchivedeventinputdataprevious_attributesupdated_at). |
 
@@ -201,15 +201,15 @@ anyOf variant 2.
 
 ### CustomDomainArchivedEventInput.data.previous_attributes.status_reason variant 1
 
-anyOf variant 1: Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains..
+anyOf variant 1: Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail..
 
-- Value shape: string. Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. Values: `"dns_record_missing"`, `"dns_record_mismatch"`, `"ownership_record_missing"`, `"ownership_record_mismatch"`, `"caa_record_blocks_certificate"`, `"proxied_by_another_provider"`, `"certificate_pending"`, `"payment_methods_pending"`, `"custom_domains_inactive"`, `"other"`, `null`.
+- Value shape: string. Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. Values: `"dns_record_missing"`, `"dns_record_mismatch"`, `"ownership_record_missing"`, `"ownership_record_mismatch"`, `"caa_record_blocks_certificate"`, `"proxied_by_another_provider"`, `"certificate_pending"`, `"payment_methods_pending"`, `"custom_domains_inactive"`, `"other"`, `null`.
 
 ### CustomDomainArchivedEventInput.data.previous_attributes.status_reason variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. 
+- Value shape: null. Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. 
 
 ### CustomDomainArchivedEventInput.data.previous_attributes.type
 

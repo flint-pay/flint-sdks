@@ -5,10 +5,10 @@ namespace Flint;
  * @internal
  *
  * @property-read string $order_id
- * @property-read array{'expected_version'?: int, 'manual'?: mixed, 'promotion': mixed}|object|array{'expected_version'?: int, 'manual': mixed, 'promotion'?: mixed}|object $body
+ * @property-read array{'expected_version'?: int, 'loyalty_reward'?: mixed, 'manual'?: mixed, 'promotion': mixed}|object|array{'expected_version'?: int, 'loyalty_reward'?: mixed, 'manual': mixed, 'promotion'?: mixed}|object|array{'expected_version'?: int, 'loyalty_reward': mixed, 'manual'?: mixed, 'promotion'?: mixed}|object $body
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrdersApplyDiscountInput extends Model {
-    /** @param array{'order_id': string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string, 'body': array{'expected_version'?: int, 'manual'?: mixed, 'promotion': mixed}|object|array{'expected_version'?: int, 'manual': mixed, 'promotion'?: mixed}|object}|object $values */
+    /** @param array{'order_id': string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string, 'body': array{'expected_version'?: int, 'loyalty_reward'?: mixed, 'manual'?: mixed, 'promotion': mixed}|object|array{'expected_version'?: int, 'loyalty_reward'?: mixed, 'manual': mixed, 'promotion'?: mixed}|object|array{'expected_version'?: int, 'loyalty_reward': mixed, 'manual'?: mixed, 'promotion'?: mixed}|object}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrdersApplyDiscountInput')); }
     /** Flint order ID. Must be a valid ID with prefix ord_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * @return string
@@ -35,7 +35,7 @@ final class OrdersApplyDiscountInput extends Model {
     public function getFlintSandboxId(): string { return $this->get('Flint-Sandbox-Id'); }
     public function hasFlintSandboxId(): bool { return $this->has('Flint-Sandbox-Id'); }
     /** The request body for: Apply discount.
-     * @return array{'expected_version'?: int, 'manual'?: mixed, 'promotion': mixed}|object|array{'expected_version'?: int, 'manual': mixed, 'promotion'?: mixed}|object
+     * @return array{'expected_version'?: int, 'loyalty_reward'?: mixed, 'manual'?: mixed, 'promotion': mixed}|object|array{'expected_version'?: int, 'loyalty_reward'?: mixed, 'manual': mixed, 'promotion'?: mixed}|object|array{'expected_version'?: int, 'loyalty_reward': mixed, 'manual'?: mixed, 'promotion'?: mixed}|object
      * @throws SdkError When body is omitted; use hasBody() or valueOrDefault().
      */
     public function getBody(): mixed { return $this->get('body'); }

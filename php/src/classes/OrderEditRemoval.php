@@ -26,7 +26,7 @@ final class OrderEditRemoval extends Model {
      */
     public function getRefundMoney(): MoneyValue { return $this->get('refund_money'); }
     public function hasRefundMoney(): bool { return $this->has('refund_money'); }
-    /** Whole-number quantity; fractional quantities are not supported. Whole line units currently unassigned across every fulfillment component, before this requested removal. Format: int64.
+    /** Line units available to remove before this edit, in whole units because fractional quantities are not supported. Includes unassigned units and units in pending fulfillments with no active shipment. Every component must be available for a bundle unit. Format: int64.
      * @return int
      */
     public function getRemovableQuantity(): int { return $this->get('removable_quantity'); }

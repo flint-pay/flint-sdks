@@ -1,0 +1,1 @@
+{"shared":"WebhookPayoutSettings","dependencies":["MoneyMovementBlockedReason","MoneyValue","NextAction","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec2011","SharedCodec2071","SharedCodec2748","SharedCodec5","WebhookPayoutSettings"]}

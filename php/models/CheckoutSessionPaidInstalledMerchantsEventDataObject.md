@@ -8,5 +8,5 @@ The resource snapshot, without expansions. Webhooks omit these fields: `can_plac
 
 Response model.
 
-Fields, types, descriptions and enum values: [CheckoutSessionClosedMerchantEventDataObject](../models/CheckoutSessionClosedMerchantEventDataObject.md#checkoutsessionclosedmerchanteventdataobject).
+Fields, types, descriptions and enum values: [CheckoutSessionPlacedEventDataObject](../models/CheckoutSessionPlacedEventDataObject.md#checkoutsessionplacedeventdataobject).
 

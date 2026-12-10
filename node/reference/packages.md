@@ -510,7 +510,7 @@ Body model: [MarkPackageDeliveredRequestInput](../models/MarkPackageDeliveryAtte
 | `allow_refunded_units` | Optional | boolean | Set to true to hand over units the buyer no longer paid for. Defaults to false. |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
@@ -647,7 +647,7 @@ Body model: [MarkPackageExceptionRequestInput](../models/MarkPackageExceptionReq
 | --- | --- | --- | --- |
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
@@ -720,7 +720,7 @@ Body model: [MarkPackageInTransitRequestInput](../models/MarkPackageInTransitReq
 | `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
 | `expected_delivery_at` | Optional | string or null | When the carrier or merchant expects this package to arrive. Past dates are allowed. Send null to clear it; omit to leave it unchanged on updates and transitions. Format: `date-time`. minLength: `1`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
@@ -992,7 +992,7 @@ Body model: [MarkPackageShippedRequestInput](../models/MarkPackageShippedRequest
 | `carrier` | Optional | string | Carrier handling this package. minLength: `1`. maxLength: `100`. |
 | `expected_delivery_at` | Optional | string or null | When the carrier or merchant expects this package to arrive. Past dates are allowed. Send null to clear it; omit to leave it unchanged on updates and transitions. Format: `date-time`. minLength: `1`. |
 | `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
-| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp. Format: `date-time`. minLength: `1`. |
+| `occurred_at` | Optional | string | When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time. Format: `date-time`. minLength: `1`. |
 | `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 | `service_code` | Optional | string | Carrier service used for this package. minLength: `1`. maxLength: `100`. |
 | `tracking_number` | Optional | string | Carrier tracking number for this package. minLength: `1`. maxLength: `255`. |

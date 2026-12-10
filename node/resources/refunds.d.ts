@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { CreateRefundResponse } from '../declarations/types-13.js';
-import type { Refund } from '../declarations/types-62.js';
+import type { CreateRefundResponse } from '../declarations/types-14.js';
+import type { Refund } from '../declarations/types-65.js';
 import type {
     RefundListResponse,
     RefundResponse,
@@ -10,9 +10,9 @@ import type {
     RefundsGetParams,
     RefundsListParams,
     RefundsUpdateParams
-} from '../declarations/types-63.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-66.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -35,7 +35,6 @@ export type {
     RefundsListParams,
     RefundListResponse,
     RefundsUpdateParams,
-    RefundChargeInput,
     RefundDestinationsInput,
     RefundLineItemInput,
     RefundLineItemAdjustmentRefundInInput,
@@ -44,7 +43,6 @@ export type {
     RefundTenderAllocationRequestInput,
     RefundTenderAllocationInputPaymentIntentInput,
     RefundTenderAllocationInputGiftCardRedemptionInput,
-    RefundChargeAllocation,
     RefundGiftCardCode,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
@@ -54,9 +52,9 @@ export type {
     RefundTaxBreakdownRefund,
     RefundTenderAllocation,
     RefundUnissuedGiftCardRecovery
-} from '../declarations/types-63.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+} from '../declarations/types-66.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type {
     CreateRefundResponse,
     CreateRefundRequestInput,
@@ -64,45 +62,53 @@ export type {
     CreateRefundRequestFullInput,
     CreateRefundRequestAmountInput,
     CreateRefundRequestTargetsInput
-} from '../declarations/types-13.js';
+} from '../declarations/types-14.js';
 export type {
     Refund,
+    RefundChargeInput,
     RefundAdjustmentReasonRequestInput,
     RefundAdjustmentAuditInput,
+    RefundChargeAllocation,
     RefundAdjustmentReason,
     ReadinessMerchantAccountSession
-} from '../declarations/types-62.js';
+} from '../declarations/types-65.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { SplitReversalRequestInput, SplitReversalReference } from '../declarations/types-72.js';
+export type {
+    MoneyValueInput,
+    MetadataRequestInput,
+    MoneyValue,
+    MetadataMap,
+    MetadataPatchRequestInput,
+    MetadataPatchRequest
+} from '../declarations/types-48.js';
+export type { SplitReversalRequestInput, SplitReversalReference } from '../declarations/types-74.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-27.js';
-export type { CategoryReference } from '../declarations/types-5.js';
-export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-70.js';
-export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-59.js';
-export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-28.js';
+export type { CategoryReference, CheckoutBuyerContact } from '../declarations/types-6.js';
+export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-73.js';
+export type { DeferredPromotion } from '../declarations/types-19.js';
+export type { PricingAmounts } from '../declarations/types-61.js';
+export type { OrderSettlementAmounts } from '../declarations/types-52.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-56.js';
-export type { PaymentRefund } from '../declarations/types-55.js';
-export type { OrderGiftCardAllocation } from '../declarations/types-48.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { UpdateRefundRequestInput } from '../declarations/types-80.js';
+} from '../declarations/types-59.js';
+export type { PaymentRefund } from '../declarations/types-58.js';
+export type { OrderGiftCardAllocation } from '../declarations/types-51.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { UpdateRefundRequestInput } from '../declarations/types-83.js';
 export {
     makeCreateRefundRequest,
     makeCreateRefundRequestAmount,
     makeCreateRefundRequestCreditNote,
     makeCreateRefundRequestFull,
     makeCreateRefundRequestTargets
-} from '../declarations/types-87.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+} from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeRefundAdjustmentAudit,
     makeRefundAdjustmentReasonRequest,
@@ -115,9 +121,9 @@ export {
     makeRefundTenderAllocationInputGiftCardRedemption,
     makeRefundTenderAllocationInputPaymentIntent,
     makeRefundTenderAllocationRequest
-} from '../declarations/types-95.js';
-export { makeSplitReversalRequest } from '../declarations/types-96.js';
-export { makeUpdateRefundRequest } from '../declarations/types-98.js';
+} from '../declarations/types-98.js';
+export { makeSplitReversalRequest } from '../declarations/types-100.js';
+export { makeUpdateRefundRequest } from '../declarations/types-102.js';
 export interface RefundsResource {
     /**
  * Creates a refund for an issued credit note on a paid invoice, an order, a payment intent, a

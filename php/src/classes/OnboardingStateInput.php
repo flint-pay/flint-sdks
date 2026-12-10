@@ -31,7 +31,7 @@ final class OnboardingStateInput extends Model {
      */
     public function getMerchantId(): string { return $this->get('merchant_id'); }
     public function hasMerchantId(): bool { return $this->has('merchant_id'); }
-    /** The step to take next. Omitted when no step is pending, such as while Flint prepares the sandbox. A step that moves a merchant capability or readiness axis forward, with the party that must do it (`owner`) and any required fields.
+    /** The step to take next. Omitted when no step is pending, such as while Flint prepares the sandbox. A step to advance readiness or complete a recommendation, with the party who takes it (`owner`) and any required fields.
      * @return ReadinessActionInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When next_step is omitted; use hasNextStep() or valueOrDefault().
      */

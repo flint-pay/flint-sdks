@@ -68,7 +68,7 @@ final class CreateFulfillmentRequestPickupInput extends Model {
      */
     public function getMetadata(): mixed { return $this->get('metadata'); }
     public function hasMetadata(): bool { return $this->has('metadata'); }
-    /** Paid order whose quantities this fulfillment delivers. minLength: 1. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+    /** Order whose quantities this fulfillment delivers. minLength: 1. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * @return string
      * @throws SdkError When order_id is omitted; use hasOrderId() or valueOrDefault().
      */

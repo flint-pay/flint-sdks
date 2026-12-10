@@ -78,7 +78,7 @@ anyOf variant 2.
 
 Whether this choice delivers the items together or in separate shipments.
 
-Field definitions: [shared fields](DeliveryQuoteChoiceGroupResourcePreviousAttributesOptionsItem.md#deliveryquotechoicegroupresourcepreviousattributesoptionsitemdelivery_plan).
+Field definitions: [shared fields](CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1candidate_outcomes-variant-1-fields-1option-variant-1delivery_plan).
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.delivery_plan variant 1
 
@@ -95,19 +95,19 @@ anyOf variant 2.
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.delivery_plan variant 1.complete_by_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.delivery_plan variant 1.first_arrival_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.delivery_plan variant 1.planned_delivery_count
 
-Declared alternatives: [DeliveryPlanPreviousAttributes.planned_delivery_count](../models/DeliveryPlanPreviousAttributes.md#deliveryplanpreviousattributesplanned_delivery_count).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.candidate_outcomes variant 1.{} fields 1.option variant 1.delivery_plan variant 1.planned_delivery_count](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1candidate_outcomes-variant-1-fields-1option-variant-1delivery_plan-variant-1planned_delivery_count).
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.delivery_plan variant 1.type
 
-Declared alternatives: [DeliveryPlanPreviousAttributes.type](../models/DeliveryPlanPreviousAttributes.md#deliveryplanpreviousattributestype).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.candidate_outcomes variant 1.{} fields 1.option variant 1.delivery_plan variant 1.type](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1candidate_outcomes-variant-1-fields-1option-variant-1delivery_plan-variant-1type).
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.delivery_window_id
 
@@ -144,7 +144,7 @@ Window choice and buyer instructions stored with this selection. Omitted when ne
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `delivery_window_id` | Conditional | string or null | ID from the option's offered_windows. Required when window_selection is offered; omit it otherwise. `delivery_window_id`: [declared alternatives](../models/DeliverySelectionChoiceResourcePreviousAttributes.md#deliveryselectionchoiceresourcepreviousattributesinput-fields-1-variant-1delivery_window_id). |
-| `instructions` | Conditional | string or null | Buyer instructions for the selected option, without leading or trailing whitespace. Send this field only when buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `instructions`: [declared alternatives](../models/DeliverySelectionInstructionsRequestPreviousAttributes.md#deliveryselectioninstructionsrequestpreviousattributesinstructions). |
+| `instructions` | Conditional | string or null | Buyer instructions for the selected option, without leading or trailing whitespace or Unicode bidirectional embedding, override, or isolate characters. Send this field only when buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. `instructions`: [declared alternatives](../models/DeliverySelectionInstructionsRequestPreviousAttributes.md#deliveryselectioninstructionsrequestpreviousattributesinstructions). |
 
 ### DeliverySelectionChoiceResourcePreviousAttributes.input fields 1 variant 1
 
