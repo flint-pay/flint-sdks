@@ -524,7 +524,10 @@
               "order_line_item_ids": [
                 "li_01K1P6G4M7H2N8Q9R3S5T6V7WX"
               ],
-              "status": "pending"
+              "status": "pending",
+              "loyalty_account_id": null,
+              "loyalty_points": null,
+              "loyalty_reward_id": null
             }
           ],
           "dispute_status": "none",
@@ -711,7 +714,8 @@
                   "amount": "0",
                   "currency": "USD"
                 }
-              }
+              },
+              "digital_delivery_url": null
             }
           ],
           "merchant_id": "mer_01K1P6G4M7H2N8Q9R3S5T6V7WX",
@@ -866,7 +870,10 @@
             }
           ],
           "updated_at": "2026-08-02T16:00:00Z",
-          "version": 1
+          "version": 1,
+          "has_unshipped_quantity": false,
+          "loyalty": null,
+          "placed_on_account_at": null
         }
       },
       "meta": {
@@ -1263,7 +1270,10 @@
               "order_line_item_ids": [
                 "li_01K1P6G4M7H2N8Q9R3S5T6V7WX"
               ],
-              "status": "pending"
+              "status": "pending",
+              "loyalty_account_id": null,
+              "loyalty_points": null,
+              "loyalty_reward_id": null
             }
           ],
           "dispute_status": "none",
@@ -1450,7 +1460,8 @@
                   "amount": "0",
                   "currency": "USD"
                 }
-              }
+              },
+              "digital_delivery_url": null
             }
           ],
           "merchant_id": "mer_01K1P6G4M7H2N8Q9R3S5T6V7WX",
@@ -1605,7 +1616,10 @@
             }
           ],
           "updated_at": "2026-08-02T16:00:00Z",
-          "version": 1
+          "version": 1,
+          "has_unshipped_quantity": false,
+          "loyalty": null,
+          "placed_on_account_at": null
         }
       },
       "meta": {
