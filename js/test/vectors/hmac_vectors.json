@@ -1,0 +1,86 @@
+{
+  "now": 1700000000,
+  "secret": "whsec_ZmxpbnQtaG1hYy12ZWN0b3JzLXNlY3JldC0zMmJ5dGU=",
+  "tolerance_seconds": 300,
+  "vectors": [
+    {
+      "name": "valid",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1700000000",
+      "webhook_signature": "v1,KsRmZJtbLAo1wAQh6wneqz3pMq2U9Hh35oXBouPMpc4=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": true
+    },
+    {
+      "name": "second_signature_matches",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1700000000",
+      "webhook_signature": "v1,i2IZZeH88+e4FbA1AoV2ZvviveTVNiUezNBaWMrlHUM= v1,KsRmZJtbLAo1wAQh6wneqz3pMq2U9Hh35oXBouPMpc4=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": true
+    },
+    {
+      "name": "changed_body",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1700000000",
+      "webhook_signature": "v1,KsRmZJtbLAo1wAQh6wneqz3pMq2U9Hh35oXBouPMpc4=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9MX0K",
+      "expected_valid": false,
+      "expected_error": "signature_invalid"
+    },
+    {
+      "name": "changed_id",
+      "webhook_id": "whev_other",
+      "webhook_timestamp": "1700000000",
+      "webhook_signature": "v1,KsRmZJtbLAo1wAQh6wneqz3pMq2U9Hh35oXBouPMpc4=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": false,
+      "expected_error": "signature_invalid"
+    },
+    {
+      "name": "wrong_secret",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1700000000",
+      "webhook_signature": "v1,i2IZZeH88+e4FbA1AoV2ZvviveTVNiUezNBaWMrlHUM=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": false,
+      "expected_error": "signature_invalid"
+    },
+    {
+      "name": "wrong_version",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1700000000",
+      "webhook_signature": "v2,KsRmZJtbLAo1wAQh6wneqz3pMq2U9Hh35oXBouPMpc4=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": false,
+      "expected_error": "signature_invalid"
+    },
+    {
+      "name": "stale_timestamp",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1699999699",
+      "webhook_signature": "v1,zFBHpfmTPiwIsOI0G9a0sZohbWNFCqgyFylU0JIF5+8=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": false,
+      "expected_error": "timestamp_out_of_range"
+    },
+    {
+      "name": "future_timestamp",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1700000301",
+      "webhook_signature": "v1,YWi2vqxXhRyHnaOiJsx/3dv89AVyXnKm9M6zpavsplQ=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": false,
+      "expected_error": "timestamp_out_of_range"
+    },
+    {
+      "name": "edge_of_tolerance",
+      "webhook_id": "whev_hmac_vectors",
+      "webhook_timestamp": "1699999700",
+      "webhook_signature": "v1,svrHVPLH6QW1sCOU0Ycmq+AU+Sl5fFx8EV5MvDxNyBI=",
+      "body_base64": "eyJ3ZWJob29rX2V2ZW50X2lkIjoid2hldl9obWFjX3ZlY3RvcnMiLCJldmVudF90eXBlIjoib3JkZXIucGFpZCIsImRhdGEiOnsib2JqZWN0Ijp7Im9yZGVyX2lkIjoib3JkX2htYWNfdmVjdG9ycyJ9fX0K",
+      "expected_valid": true
+    }
+  ],
+  "version": 1
+}

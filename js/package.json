@@ -1,0 +1,74 @@
+{
+  "name": "@flintpay/js",
+  "version": "0.1.0-beta.1",
+  "description": "Open Flint Checkout from your own page and learn how it ended, and serve the route behind it from any fetch runtime.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/server/browser.js"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/browser/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./server": {
+      "types": "./dist/types/server/index.d.ts",
+      "workerd": "./dist/server/index.js",
+      "worker": "./dist/server/index.js",
+      "edge-light": "./dist/server/index.js",
+      "deno": "./dist/server/index.js",
+      "bun": "./dist/server/index.js",
+      "node": "./dist/server/index.js",
+      "browser": "./dist/server/browser.js",
+      "default": "./dist/server/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
+    "test": "vitest run",
+    "test:e2e": "node scripts/build.mjs && playwright test --config=e2e/playwright.config.ts",
+    "test:deno": "node scripts/run-portable.mjs deno",
+    "test:bun": "node scripts/run-portable.mjs bun",
+    "test:workerd": "node scripts/run-portable.mjs workerd",
+    "test:runtimes": "node scripts/run-portable.mjs deno bun workerd"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "esbuild": "0.28.1",
+    "jsdom": "30.0.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.10",
+    "workerd": "1.20261202.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flint-pay/flint-sdks.git",
+    "directory": "js"
+  }
+}

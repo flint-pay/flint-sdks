@@ -36,6 +36,10 @@ REVIEWED_PEM_PARSER_SHA256 = "7e0e790c460bd71605e3275d191ffbc5830120e0a690e86af1
 REVIEWED_PEM_PARSER_PATHS = {
     "php/custom/Partner/PrivateKeyJwt.php", "custom/Partner/PrivateKeyJwt.php",
 }
+# The package's synthetic webhook vectors use an isolated test key and endpoint.
+# Permit only this reviewed file, and only for the JWT pattern.
+REVIEWED_JS_JWT_FIXTURE_SHA256 = "6a08ff570359ea5f2e60765922eccfc637bc872168f856a70ce60cd32b20f270"
+REVIEWED_JS_JWT_FIXTURE_PATHS = {"test/vectors/jwt_vectors.json", "js/test/vectors/jwt_vectors.json"}
 
 
 def scan(name, data, depth=0, member_path=None):
@@ -75,8 +79,14 @@ def scan(name, data, depth=0, member_path=None):
         path.as_posix() in REVIEWED_PEM_PARSER_PATHS
         and hashlib.sha256(data).hexdigest() == REVIEWED_PEM_PARSER_SHA256
     )
+    reviewed_js_jwt = (
+        path.as_posix() in REVIEWED_JS_JWT_FIXTURE_PATHS
+        and hashlib.sha256(data).hexdigest() == REVIEWED_JS_JWT_FIXTURE_SHA256
+    )
     for kind, pattern in PATTERNS.items():
-        if re.search(pattern, data) and not (kind == "private key" and reviewed_parser):
+        if (re.search(pattern, data)
+                and not (kind == "private key" and reviewed_parser)
+                and not (kind == "JWT" and reviewed_js_jwt)):
             findings.append((name, kind))
     for email in re.findall(rb"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", data):
         domain = email.rsplit(b"@", 1)[1].lower()

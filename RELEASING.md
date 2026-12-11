@@ -2,6 +2,8 @@
 
 This repository publishes `@flintpay/node` to npm and `flintpay/flint` to Packagist. Both use the version in `spec/profiles/full-common-sdk.json` and a shared `vVERSION` Git tag. PHP uses the root Composer manifest; no distribution mirror is required.
 
+The JavaScript checkout library `@flintpay/js` follows its own version and `js-vVERSION` tags. See [Releasing the JavaScript checkout library](#releasing-the-javascript-checkout-library).
+
 The package version is independent of the `Flint-Version` API date. Compatible SDK fixes or additions still need a new package version when published; they do not require changing the API date. Never replace the contents of a published version.
 
 ## Official references
@@ -127,3 +129,43 @@ npm run release:prepare --prefix .context/release-check
 Use a new worktree path if that one already exists. This does not bypass published compatibility history: the scripts still reconstruct earlier release tags. For an already published version, bump the package version instead.
 
 For npm authentication failures, check the exact repository/workflow/environment fields, `id-token: write`, the npm CLI minimum, and direct publishing permission. `npm whoami` does not test OIDC; authentication happens during publication. If Packagist is missing the tag, check its hook status and trigger a manual update before retrying anything on npm.
+
+## Releasing the JavaScript checkout library
+
+Prepare a release PR in this repository. In the Flint checkout, fetch `origin/main` and export the package from the reviewed Flint commit with Node 24 and npm. Pass the proposed tag to the vendoring command without creating it.
+
+```sh
+git fetch origin main
+mise exec node@24 -- python3 scripts/vendor-flint-js.py \
+  "$FLINT_SOURCE_SHA" "$FLINT_SDK_CHECKOUT" js-v0.1.0-beta.1
+```
+
+Vendoring checks the proposed version against published npm versions, sets the release metadata, updates the npm lockfile, and records the pinned Flint SHA and the complete `js/` tree hash in `sdk.lock.json`. Commit `js/` and the lock record together. Review the diff against the pinned source, including any new test fixtures, before pushing to this public repository.
+
+To test source from an open Flint pull request, pass its full head SHA and `--source-pr NUMBER`. This records `js.onMain: false` for the candidate. Before merging the SDK release PR, fetch Flint `origin/main` and re-vendor from the merged commit without `--source-pr`. Publication requires `js.onMain: true`.
+
+From the SDK checkout, run the same preparation used by the release workflow:
+
+```sh
+node scripts/release-flint-js.mjs prepare js-v0.1.0-beta.1 "$(mktemp -d)"
+```
+
+The command checks the source hash and version, installs locked dependencies with lifecycle scripts disabled, builds and typechecks, runs package tests on Node and workerd, scans the vendored source and packed archive, and verifies all three imports in a clean consumer. It also verifies that a browser build of `@flintpay/js/server` throws on import. The command prints the resulting archive path and checksum.
+
+The first real publication is `0.1.0-beta.1` under npm `next`. The stable `0.1.0` goes under `latest` after phase 1A acceptance and owner approval. Before the first release, confirm `npm-js` is configured for owner review of `js-v*` tags and the npm trusted publisher is set to `flint-pay`, `flint-sdks`, `release.yml`, environment `npm-js`, with direct publishing enabled. npm requires the first successful OIDC publish within two days of creating that publisher.
+
+After the release PR has merged and the owner has approved the version, tag the exact reviewed SDK commit on `main`. Set `SDK_RELEASE_SHA` to that commit.
+
+```sh
+git fetch origin main --tags
+git merge-base --is-ancestor "$SDK_RELEASE_SHA" origin/main
+git tag -a js-v0.1.0-beta.1 "$SDK_RELEASE_SHA" -m 'Flint JS 0.1.0-beta.1'
+git push origin js-v0.1.0-beta.1
+```
+
+The owner approves the `npm-js` deployment in **Actions → Publish SDKs → Review deployments**. The `js-v*` run publishes the tested archive to npm with provenance. Prereleases go to `next` and stable releases go to `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
+
+```sh
+npm view @flintpay/js@next version dist.integrity
+npm view @flintpay/js dist-tags --json
+```

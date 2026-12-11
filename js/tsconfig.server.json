@@ -1,0 +1,11 @@
+{
+  // The server kit and its portable cases, without Node's types, so nothing in
+  // them reaches for a Node API that Deno, Bun or workerd lacks.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "types": []
+  },
+  "include": ["src/server/**/*", "src/contract.ts", "test/**/*"],
+  "exclude": ["node_modules", "dist", "test/**/*.test.ts"]
+}
