@@ -1,8 +1,8 @@
-import { d468 as c0 } from '../descriptors/data/29.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
-import { d8583 as c1 } from '../descriptors/data/379.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
-import { d8557 as c2 } from '../descriptors/data/378.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
-import { d10949 as c3 } from '../descriptors/data/516.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
-import { d468 as d468 } from '../descriptors/data/29.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d468 as c0 } from '../descriptors/data/29.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
+import { d8583 as c1 } from '../descriptors/data/379.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
+import { d8557 as c2 } from '../descriptors/data/378.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
+import { d10949 as c3 } from '../descriptors/data/516.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
+import { d468 as d468 } from '../descriptors/data/29.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
 const read = d468;
 let prepared;

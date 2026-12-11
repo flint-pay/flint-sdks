@@ -1147,12 +1147,14 @@ export interface MeResource {
  * reject a concurrent change. Retry with the same key to recover the same result. Returns 200
  * including on decline, with the unchanged subscription, a closed unpaid order, and a failed
  * order_payment_attempt. Inspect order_payment_attempt.last_payment_error before trying again. The
- * order and order_payment_attempt are null when billing starts at the next renewal. When the store
- * cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason
- * processing_restricted for a restricted store or payment_account_disconnected for a disconnected
- * payments account. Changes billed at a future renewal remain available. A closed store is
- * read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status.
- * Receipts and order history remain readable.
+ * order and order_payment_attempt are null when billing starts at the next renewal. If card
+ * payment protection stops the charge and the order closes unpaid, Flint records 409
+ * ACTION_NOT_ALLOWED with reason payment_not_started. Wait until details[0].resets_at when present
+ * before sending a new request. When the store cannot accept payments, a new payment fails with
+ * 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or
+ * payment_account_disconnected for a disconnected payments account. Changes billed at a future
+ * renewal remain available. A closed store is read-only: commerce changes fail with 409
+ * ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
  *
  * `POST /v1/me/subscriptions/{subscription_id}/change-plan`
  * @param subscription_id Subscription ID. Must be a valid ID with prefix sub_. Malformed IDs
@@ -1178,11 +1180,14 @@ export interface MeResource {
  * another change is pending. Retry with the same key to recover the original result. Returns 200
  * on decline with unchanged subscription; inspect order_payment_attempt.last_payment_error. The
  * order and order_payment_attempt are null for period_end or zero net charge. Send
- * expected_version to reject concurrent changes. When the store cannot accept payments, a new
- * payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted
- * store or payment_account_disconnected for a disconnected payments account. Changes billed at a
- * future renewal remain available. A closed store is read-only: commerce changes fail with 409
- * ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+ * expected_version to reject concurrent changes. If card payment protection stops the charge and
+ * the order closes unpaid, Flint records 409 ACTION_NOT_ALLOWED with reason payment_not_started.
+ * Wait until details[0].resets_at when present before sending a new request. When the store cannot
+ * accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason
+ * processing_restricted for a restricted store or payment_account_disconnected for a disconnected
+ * payments account. Changes billed at a future renewal remain available. A closed store is
+ * read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status.
+ * Receipts and order history remain readable.
  *
  * `POST /v1/me/subscriptions/{subscription_id}/change-quantity`
  * @param subscription_id Subscription ID. Must be a valid ID with prefix sub_. Malformed IDs
@@ -2557,12 +2562,14 @@ export interface MeResource {
  * buyer session and an idempotency key. Send expected_version to reject concurrent changes. Retry
  * with the same key to recover the same attempt. Returns the subscription, renewal order, and
  * payment attempt, including when the payment is declined. Inspect
- * order_payment_attempt.last_payment_error for a failed payment. When the store cannot accept
- * payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a
- * restricted store or payment_account_disconnected for a disconnected payments account. Changes
- * billed at a future renewal remain available. A closed store is read-only: commerce changes fail
- * with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain
- * readable.
+ * order_payment_attempt.last_payment_error for a failed payment. If card payment protection stops
+ * the charge and the order closes unpaid, Flint records 409 ACTION_NOT_ALLOWED with reason
+ * payment_not_started. Wait until details[0].resets_at when present before sending a new request.
+ * When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and
+ * reason processing_restricted for a restricted store or payment_account_disconnected for a
+ * disconnected payments account. Changes billed at a future renewal remain available. A closed
+ * store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason
+ * terminal_status. Receipts and order history remain readable.
  *
  * `POST /v1/me/subscriptions/{subscription_id}/renew`
  * @param subscription_id Subscription ID. Must be a valid ID with prefix sub_. Malformed IDs

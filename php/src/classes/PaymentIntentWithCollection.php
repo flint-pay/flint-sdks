@@ -323,7 +323,7 @@ final class PaymentIntentWithCollection extends Model {
      */
     public function getReleasedMoney(): ?MoneyValue { return $this->get('released_money'); }
     public function hasReleasedMoney(): bool { return $this->has('released_money'); }
-    /** Remaining payment refund capacity after pending and completed refunds and order reservations. Present on affected merchant payment detail reads, including when the amount is zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** The amount available for an amount refund on this payment. Accounts for pending and completed refunds, order reservations, retained refund adjustments, invoice limits, and funds assigned to standalone gift card loads. Present on merchant payment detail reads when status is succeeded, including when the amount is zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return ?MoneyValue
      */
     public function getRemainingRefundableMoney(): ?MoneyValue { return $this->get('remaining_refundable_money'); }

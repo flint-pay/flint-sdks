@@ -125,18 +125,18 @@ The payment attempt, including declines. Null when billing_starts is next_renewa
 
 Field definitions: [shared fields](BuyerSubscriptionPlanChangeResultResponse.md#buyersubscriptionplanchangeresultresponsedataorder_payment_attempt).
 
-### BuyerSubscriptionQuantityChangeResultResponse.data.order_payment_attempt variant 1
+### BuyerSubscriptionQuantityChangeResultResponse.data.order_payment_attempt variant 1: `required_client_action_type` = `"stripe"`
 
 anyOf BuyerOrderPaymentAttempt: An attempt to pay an order..
 
 - Required: `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `pending_actions`, `status`.
-- Optional: `completed_at`, `last_payment_error`, `payment_method_save`, `payment_return_status`, `started_at`, `status_reason`.
+- Optional: `completed_at`, `last_payment_error`, `payment_method_save`, `payment_return_status`, `required_client_action_type`, `started_at`, `status_reason`.
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order_payment_attempt variant 2
 
 anyOf variant 2.
 
-- Undeclared: `completed_at`, `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `last_payment_error`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `payment_method_save`, `payment_return_status`, `pending_actions`, `started_at`, `status`, `status_reason`.
+- Undeclared: `completed_at`, `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `last_payment_error`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `payment_method_save`, `payment_return_status`, `pending_actions`, `required_client_action_type`, `started_at`, `status`, `status_reason`.
 - Value shape: null. The payment attempt, including declines. Null when billing_starts is next_renewal or period_end, or the net charge is zero. 
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order_payment_attempt variant 1.gift_card_redemptions[]

@@ -15,13 +15,14 @@ namespace Flint;
  * @property-read OrderPaymentAttemptPaymentMethodSaveInput|array<array-key, mixed>|\stdClass $payment_method_save
  * @property-read string $payment_return_status
  * @property-read list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass> $pending_actions
+ * @property-read string $required_client_action_type
  * @property-read string|\DateTimeInterface $started_at
  * @property-read string $status
  * @property-read string $status_reason
  * @property-read list<string> $supported_actions
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderPaymentAttemptInput extends Model {
-    /** @param array{'completed_at'?: string|\DateTimeInterface, 'expected_outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_redemptions': list<PaymentAttemptGiftCardRedemptionInput|array<array-key, mixed>|\stdClass>, 'idempotency_key': string|null, 'is_resumable': bool, 'last_payment_error'?: PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<PaymentAttemptPaymentIntentInput|array<array-key, mixed>|\stdClass>, 'payment_method_save'?: OrderPaymentAttemptPaymentMethodSaveInput|array<array-key, mixed>|\stdClass, 'payment_return_status'?: string, 'pending_actions': list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass>, 'started_at'?: string|\DateTimeInterface, 'status': string, 'status_reason'?: string, 'supported_actions'?: list<string>, ...}|object $values */
+    /** @param array{'completed_at'?: string|\DateTimeInterface, 'expected_outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_redemptions': list<PaymentAttemptGiftCardRedemptionInput|array<array-key, mixed>|\stdClass>, 'idempotency_key': string|null, 'is_resumable': bool, 'last_payment_error'?: PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<PaymentAttemptPaymentIntentInput|array<array-key, mixed>|\stdClass>, 'payment_method_save'?: OrderPaymentAttemptPaymentMethodSaveInput|array<array-key, mixed>|\stdClass, 'payment_return_status'?: string, 'pending_actions': list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass>, 'required_client_action_type'?: string, 'started_at'?: string|\DateTimeInterface, 'status': string, 'status_reason'?: string, 'supported_actions': list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderPaymentAttemptInput')); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -95,12 +96,18 @@ final class OrderPaymentAttemptInput extends Model {
      */
     public function getPaymentReturnStatus(): string { return $this->get('payment_return_status'); }
     public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
-    /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. [] (Value): {@see PendingPaymentActionInput}. Client-side action required before continuing a payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint without a replacement credential.
+    /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. A step that can't open as a URL isn't listed until you resume with `required_client_action_type`. [] (Value): {@see PendingPaymentActionInput}. Client-side action required before continuing a payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint without a replacement credential.
      * @return list<PendingPaymentActionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When pending_actions is omitted; use hasPendingActions() or valueOrDefault().
      */
     public function getPendingActions(): array { return $this->get('pending_actions'); }
     public function hasPendingActions(): bool { return $this->has('pending_actions'); }
+    /** The `client_action_type` to resume this attempt with. Present while a pending step can't open as a Flint URL. Finish any steps in `pending_actions`, then resume with this type to receive the step. Omitted when no step needs a different type. Value enum: "stripe".
+     * @return string
+     * @throws SdkError When required_client_action_type is omitted; use hasRequiredClientActionType() or valueOrDefault().
+     */
+    public function getRequiredClientActionType(): string { return $this->get('required_client_action_type'); }
+    public function hasRequiredClientActionType(): bool { return $this->has('required_client_action_type'); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When started_at is omitted; use hasStartedAt() or valueOrDefault().
@@ -119,7 +126,7 @@ final class OrderPaymentAttemptInput extends Model {
      */
     public function getStatusReason(): string { return $this->get('status_reason'); }
     public function hasStatusReason(): bool { return $this->has('status_reason'); }
-    /** Lifecycle actions accepted now. Cancel is available during collection until a payment leg succeeds. Attempts applying their outcome to the order and terminal attempts list no actions. Always present with merchant credentials. [] enum: "cancel". [] (Value): string.  Value enum: "cancel".
+    /** Lifecycle actions accepted now. Cancel can be available during collection until a payment leg succeeds. A checkout credential sees only cancel when available. Attempts applying their outcome to the order and terminal attempts list no actions. [] enum: "cancel". [] (Value): string.  Value enum: "cancel".
      * @return list<string>
      * @throws SdkError When supported_actions is omitted; use hasSupportedActions() or valueOrDefault().
      */

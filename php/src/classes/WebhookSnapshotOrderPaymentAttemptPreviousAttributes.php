@@ -15,13 +15,14 @@ namespace Flint;
  * @property-read OrderPaymentAttemptPaymentMethodSavePreviousAttributes|null $payment_method_save
  * @property-read string|null $payment_return_status
  * @property-read list<PendingPaymentActionPreviousAttributes>|null $pending_actions
+ * @property-read string|null $required_client_action_type
  * @property-read string|null $started_at
  * @property-read string|null $status
  * @property-read string|null $status_reason
  * @property-read list<string>|null $supported_actions
  * Presence-aware response; omitted optional fields return null. */
 final class WebhookSnapshotOrderPaymentAttemptPreviousAttributes extends Model {
-    /** @param array{'completed_at'?: mixed, 'expected_outstanding_money'?: mixed, 'gift_card_redemptions'?: mixed, 'idempotency_key'?: mixed, 'is_resumable'?: mixed, 'last_payment_error'?: mixed, 'mode'?: mixed, 'order_id'?: mixed, 'order_payment_attempt_id'?: mixed, 'payment_intents'?: mixed, 'payment_method_save'?: mixed, 'payment_return_status'?: mixed, 'pending_actions'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'status_reason'?: mixed, 'supported_actions'?: mixed, ...}|object $values */
+    /** @param array{'completed_at'?: mixed, 'expected_outstanding_money'?: mixed, 'gift_card_redemptions'?: mixed, 'idempotency_key'?: mixed, 'is_resumable'?: mixed, 'last_payment_error'?: mixed, 'mode'?: mixed, 'order_id'?: mixed, 'order_payment_attempt_id'?: mixed, 'payment_intents'?: mixed, 'payment_method_save'?: mixed, 'payment_return_status'?: mixed, 'pending_actions'?: mixed, 'required_client_action_type'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'status_reason'?: mixed, 'supported_actions'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookSnapshotOrderPaymentAttemptPreviousAttributes')); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -83,11 +84,16 @@ final class WebhookSnapshotOrderPaymentAttemptPreviousAttributes extends Model {
      */
     public function getPaymentReturnStatus(): string|null { return $this->get('payment_return_status'); }
     public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
-    /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1] (Value): Array of {@see PendingPaymentActionPreviousAttributes}. Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1][] (Value): {@see PendingPaymentActionPreviousAttributes}. anyOf[2] (Value): null.
+    /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. A step that can't open as a URL isn't listed until you resume with `required_client_action_type`. anyOf[1] (Value): Array of {@see PendingPaymentActionPreviousAttributes}. Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. A step that can't open as a URL isn't listed until you resume with `required_client_action_type`. anyOf[1][] (Value): {@see PendingPaymentActionPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<PendingPaymentActionPreviousAttributes>|null
      */
     public function getPendingActions(): array|null { return $this->get('pending_actions'); }
     public function hasPendingActions(): bool { return $this->has('pending_actions'); }
+    /** The `client_action_type` to resume this attempt with. Present while a pending step can't open as a Flint URL. Finish any steps in `pending_actions`, then resume with this type to receive the step. Omitted when no step needs a different type. Value enum: "stripe". anyOf[1] (Value): string. The `client_action_type` to resume this attempt with. Present while a pending step can't open as a Flint URL. Finish any steps in `pending_actions`, then resume with this type to receive the step. Omitted when no step needs a different type. Value enum: "stripe". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getRequiredClientActionType(): string|null { return $this->get('required_client_action_type'); }
+    public function hasRequiredClientActionType(): bool { return $this->has('required_client_action_type'); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -103,7 +109,7 @@ final class WebhookSnapshotOrderPaymentAttemptPreviousAttributes extends Model {
      */
     public function getStatusReason(): string|null { return $this->get('status_reason'); }
     public function hasStatusReason(): bool { return $this->has('status_reason'); }
-    /** Lifecycle actions accepted now. Cancel is available during collection until a payment leg succeeds. Attempts applying their outcome to the order and terminal attempts list no actions. Always present with merchant credentials. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions accepted now. Cancel is available during collection until a payment leg succeeds. Attempts applying their outcome to the order and terminal attempts list no actions. Always present with merchant credentials. [] enum: "cancel". anyOf[1][] (Value): string.  Value enum: "cancel". anyOf[2] (Value): null.
+    /** Lifecycle actions accepted now. Cancel can be available during collection until a payment leg succeeds. A checkout credential sees only cancel when available. Attempts applying their outcome to the order and terminal attempts list no actions. [] enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions accepted now. Cancel can be available during collection until a payment leg succeeds. A checkout credential sees only cancel when available. Attempts applying their outcome to the order and terminal attempts list no actions. [] enum: "cancel". anyOf[1][] (Value): string.  Value enum: "cancel". anyOf[2] (Value): null.
      * @return list<string>|null
      */
     public function getSupportedActions(): array|null { return $this->get('supported_actions'); }
