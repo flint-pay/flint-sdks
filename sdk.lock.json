@@ -9,5 +9,12 @@
     "path": "web/apps/developers/src/generated/openapi.json",
     "sha256": "fd29ebe8a1bb208be8a24b0abca0b868cfe12a92ec2bacbab8cdc151e0e3998b",
     "version": "2026-09-07"
+  },
+  "js": {
+    "repository": "https://github.com/flint-pay/flint",
+    "revision": "ed820ea4e734fd4d2bdc55588313236565c9be6b",
+    "path": "web/libs/flint-js",
+    "sha256": "55133a4a933774a4b7706e1ec15ca034e690cd52abf8835090c0b92cd52f3fa5",
+    "onMain": true
   }
 }

@@ -1,0 +1,23 @@
+{
+  "name": "@flintpay/js",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^default", "{workspaceRoot}/tsconfig.base.json", "{workspaceRoot}/pnpm-lock.yaml"],
+      "outputs": [],
+      "options": {
+        "command": "pnpm typecheck",
+        "cwd": "web/libs/flint-js"
+      }
+    },
+    "build": {
+      "cache": true,
+      "outputs": ["{projectRoot}/dist"]
+    }
+  },
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals", "{workspaceRoot}/shared/webhooksigning/testdata/**/*"]
+  }
+}
