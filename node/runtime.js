@@ -3622,8 +3622,8 @@ function decodeWebhookFromPlan(source, rawBody, redactFields) {
     const schema = typeof eventType === 'string' && Object.hasOwn(w.events, eventType)
         ? w.events[eventType]
         : undefined;
-    // Decode first: malformed declared payloads remain protocol errors. Matching is
-    // a separate predicate over the original exact JSON values, not decoded strings.
+    // The signature authenticates the event independently of the generated schema.
+    // Match the original exact JSON values, rather than the decoded strings.
     let decoded = event;
     if (schema) {
         try {
@@ -3636,8 +3636,7 @@ function decodeWebhookFromPlan(source, rawBody, redactFields) {
         catch (cause) {
             if (!(cause instanceof SdkError) || !validationFailures.has(cause))
                 throw cause;
-            throw createSdkError('webhook', 'Invalid webhook payload' +
-                (validationFailures.has(cause) ? ': ' + validationFailures.get(cause) : ''), 'response', false, undefined, undefined, undefined, { cause });
+            return { event: plainNumbers(event), known: false, reason: 'unmatched_envelope' };
         }
     }
     let known = false;
