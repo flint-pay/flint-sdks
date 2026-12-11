@@ -102,22 +102,38 @@ test("public artifact scanner refuses empty releases", () => {
 test("public artifact scanner detects Flint API and OAuth credentials without logging values", () => {
   const directory = mkdtempSync(join(tmpdir(), "flint-public-scan-"));
   try {
-    for (const prefix of ["flint_test_", "flint_live_", "fwat_", "fcat_", "fcrt_"]) {
-      const value = prefix + "abc_def-".repeat(6);
-      writeFileSync(
-        join(directory, "config.json"),
-        JSON.stringify({ token: value }),
-      );
-      const result = spawnSync("python3", [scanner, directory], {
+    const tokens = Object.fromEntries([
+      "flint_test_", "flint_live_", "flint_sk_", "flint_pk_", "flint_cses_", "flint_cref_",
+      "fwat_", "fcat_", "fcrt_", "fcdc_", "fpat_", "fmat_", "fmrt_", "fmac_",
+      "fps_", "fpac_", "fprt_", "ivt_",
+      "fpat_v1.", "devsess_v1.", "devver_v1.", "aslaunch_v1.",
+      "ckat_v1.", "cklt_v1.", "ckse_v1.", "ckms_v1.", "ckmt_v1.", "ckmp_v1.", "ckft_v1.",
+    ].map((prefix) => [prefix, prefix + "abc_def-".repeat(6)]));
+    tokens["plrc_v1."] = "plrc_v1." + "abc_".repeat(8) + "." + "def-".repeat(11);
+    tokens.whsec_ = "whsec_" + "+/AB".repeat(10) + "A=";
+    tokens.ctx_ = "ctx_" + "a1".repeat(32);
+    tokens.session_ = "session_" + "a1".repeat(32);
+    const fixture = spawnSync("python3", ["-c", `
+import io, json, sys, tarfile
+with tarfile.open(sys.argv[1], "w:gz") as tar:
+    for prefix, token in json.load(sys.stdin).items():
+        data = json.dumps({"token": token}).encode()
+        member = tarfile.TarInfo("package/" + prefix + ".json")
+        member.size = len(data)
+        tar.addfile(member, io.BytesIO(data))
+`, join(directory, "fixture.tgz")], {
+      input: JSON.stringify(tokens),
+      encoding: "utf8",
+    });
+    assert.equal(fixture.status, 0, fixture.stderr);
+    const result = spawnSync("python3", [scanner, directory], {
         encoding: "utf8",
-      });
-      assert.equal(result.status, 1);
-      assert.ok(
-        JSON.parse(result.stdout).findings.some(
-          ([, kind]) => kind === "Flint token",
-        ),
-      );
-      assert.ok(!result.stdout.includes(value));
+    });
+    assert.equal(result.status, 1, result.stderr);
+    const findings = new Map(JSON.parse(result.stdout).findings);
+    for (const [prefix, token] of Object.entries(tokens)) {
+      assert.equal(findings.get(`fixture.tgz!/package/${prefix}.json`), "Flint token", prefix);
+      assert.ok(!result.stdout.includes(token));
     }
   } finally {
     rmSync(directory, { recursive: true, force: true });

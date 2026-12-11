@@ -90,11 +90,48 @@ jobs:
           gh release create "$RELEASE_TAG" --verify-tag --title "Flint SDKs $VERSION" --notes-file "$RUNNER_TEMP/release-notes.md" "${FLAGS[@]}"
       # Packagist indexes this same repository's root composer.json and Git tag.
       # Enable the Packagist GitHub integration once; no separate PHP repo is used.
-  release-js:
+  prepare-js:
     if: startsWith(github.ref_name, 'js-v')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Show the tagged commit for owner approval
+        run: |
+          COMMIT="$(git rev-parse HEAD)"
+          printf 'Tagged SDK commit %s\n\nBefore approval, confirm independently that this commit is on SDK main.\n' "$COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          git merge-base --is-ancestor "$COMMIT" origin/main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - name: Verify, test and pack the vendored source
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: node scripts/release-flint-js.mjs prepare "$RELEASE_TAG" "$RUNNER_TEMP/flint-js" --require-main-source
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: artifact
+        with:
+          name: flint-${{ github.ref_name }}
+          path: ${{ runner.temp }}/flint-js/
+          if-no-files-found: error
+          retention-days: 90
+  release-js:
+    if: startsWith(github.ref_name, 'js-v')
+    needs: prepare-js
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: npm-js
+    concurrency:
+      group: flint-js-npm-publication
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
@@ -103,32 +140,30 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify the tagged commit is on main
-        run: git merge-base --is-ancestor HEAD origin/main
+      - name: Record the approved SDK commit
+        run: |
+          COMMIT="$(git rev-parse HEAD)"
+          printf 'Tagged SDK commit %s\n\nThe approver must confirm independently that this commit is on SDK main.\n' "$COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          git merge-base --is-ancestor "$COMMIT" origin/main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "24"
           registry-url: https://registry.npmjs.org
-      - name: Install npm with trusted publishing support
-        run: npm install --global npm@11.21.0 --ignore-scripts
-      - name: Verify, test and pack the vendored source
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: ${{ needs.prepare-js.outputs.artifact-id }}
+          path: ${{ runner.temp }}/flint-js
+      - name: Verify and scan the downloaded archive
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: node scripts/release-flint-js.mjs prepare "$RELEASE_TAG" "$RUNNER_TEMP/flint-js" --require-main-source
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: flint-${{ github.ref_name }}
-          path: ${{ runner.temp }}/flint-js/*.tgz
-          if-no-files-found: error
-          retention-days: 90
+        run: |
+          python3 scripts/verify-flint-js-release.py verify "$RELEASE_TAG" "$RUNNER_TEMP/flint-js"
+          python3 scripts/scan-public-artifacts.py "$RUNNER_TEMP/flint-js"
       - name: Publish the tested npm archive with provenance
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          VERSION="${RELEASE_TAG#js-v}"
-          DIST_TAG=latest
-          if [[ "${VERSION%%+*}" == *-* ]]; then
-            DIST_TAG=next
-          fi
-          npm publish "$RUNNER_TEMP/flint-js/flintpay-js-$VERSION.tgz" \
+          DIST_TAG="$(python3 scripts/verify-flint-js-release.py registry "$RELEASE_TAG")"
+          cd "$RUNNER_TEMP/flint-js"
+          npm publish "./flintpay-js-${RELEASE_TAG#js-v}.tgz" \
             --ignore-scripts --access public --tag "$DIST_TAG" --provenance

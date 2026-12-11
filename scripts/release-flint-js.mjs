@@ -46,6 +46,7 @@ async function prepare(tag, destination, requireMainSource) {
   assert.equal(hash, lock.sha256, "Vendored js/ tree differs from sdk.lock.json");
   console.log(`Verified js/ SHA-256 ${hash} (Flint ${lock.revision})`);
   const pkg = readJSON(join(source, "package.json"));
+  const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
   assert.equal(pkg.name, "@flintpay/js");
   assert.equal(tag, `js-v${pkg.version}`, "Tag must match @flintpay/js version");
 
@@ -68,7 +69,7 @@ async function prepare(tag, destination, requireMainSource) {
     run("npm", ["pack", "--ignore-scripts", "--pack-destination", output], project);
     const archiveName = `flintpay-js-${pkg.version}.tgz`;
     const archive = join(output, archiveName);
-    scan(output);
+    const digest = sha256(readFileSync(archive));
 
     mkdirSync(consumer);
     writeFileSync(join(consumer, "package.json"), '{"private":true,"type":"module"}\n');
@@ -96,10 +97,25 @@ async function prepare(tag, destination, requireMainSource) {
     });
     await assert.rejects(import(pathToFileURL(browserBundle)), /runs on your server/);
 
+    assert.equal(sha256(readFileSync(archive)), digest, "Packed archive changed during its consumer tests");
+    const plan = {
+      package: pkg.name,
+      version: pkg.version,
+      tag,
+      npmTag: pkg.version.includes("-") ? "next" : "latest",
+      commit,
+      sourceRevision: lock.revision,
+      sourceSha256: lock.sha256,
+      archive: archiveName,
+      sha256: digest,
+    };
+    writeFileSync(join(output, "publication-plan.json"), JSON.stringify(plan, null, 2) + "\n");
+    scan(output);
     mkdirSync(destination, { recursive: true });
     const prepared = join(destination, archiveName);
     copyFileSync(archive, prepared, constants.COPYFILE_EXCL);
-    console.log(`Prepared ${prepared} (SHA-256 ${sha256(readFileSync(prepared))})`);
+    copyFileSync(join(output, "publication-plan.json"), join(destination, "publication-plan.json"), constants.COPYFILE_EXCL);
+    console.log(`Prepared ${prepared} (SHA-256 ${digest})`);
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }

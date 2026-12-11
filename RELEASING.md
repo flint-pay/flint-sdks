@@ -140,19 +140,22 @@ mise exec node@24 -- python3 scripts/vendor-flint-js.py \
   "$FLINT_SOURCE_SHA" "$FLINT_SDK_CHECKOUT" js-v0.1.0-beta.1
 ```
 
-Vendoring checks the proposed version against published npm versions, sets the release metadata, updates the npm lockfile, and records the pinned Flint SHA and the complete `js/` tree hash in `sdk.lock.json`. Commit `js/` and the lock record together. Review the diff against the pinned source, including any new test fixtures, before pushing to this public repository.
+Vendoring requires a canonical npm version without build metadata and checks it against published versions. It sets the release metadata, updates the npm lockfile, and records the pinned Flint SHA and the complete `js/` tree hash in `sdk.lock.json`. Commit `js/` and the lock record together. Review the diff against the pinned source, including any new test fixtures, before pushing to this public repository.
 
 To test source from an open Flint pull request, pass its full head SHA and `--source-pr NUMBER`. This records `js.onMain: false` for the candidate. Before merging the SDK release PR, fetch Flint `origin/main` and re-vendor from the merged commit without `--source-pr`. Publication requires `js.onMain: true`.
 
 From the SDK checkout, run the same preparation used by the release workflow:
 
 ```sh
-node scripts/release-flint-js.mjs prepare js-v0.1.0-beta.1 "$(mktemp -d)"
+ARCHIVE_DIR="$(mktemp -d)"
+node scripts/release-flint-js.mjs prepare js-v0.1.0-beta.1 "$ARCHIVE_DIR"
+python3 scripts/verify-flint-js-release.py verify js-v0.1.0-beta.1 "$ARCHIVE_DIR" --allow-candidate
+python3 scripts/scan-public-artifacts.py "$ARCHIVE_DIR"
 ```
 
-The command checks the source hash and version, installs locked dependencies with lifecycle scripts disabled, builds and typechecks, runs package tests on Node and workerd, scans the vendored source and packed archive, and verifies all three imports in a clean consumer. It also verifies that a browser build of `@flintpay/js/server` throws on import. The command prints the resulting archive path and checksum.
+Preparation checks the source hash and version, installs locked dependencies with lifecycle scripts disabled, builds and typechecks, and runs package tests on Node and workerd. It verifies all three imports in a clean consumer, checks that a browser build of `@flintpay/js/server` throws on import, and scans the source and tested tarball. The publication plan records the artifact digest and both source commits. In GitHub Actions, only the separate `npm-js` job can obtain an npm OIDC token. It verifies the downloaded plan, digest, and package manifest, then scans and publishes without executing the package.
 
-The first real publication is `0.1.0-beta.1` under npm `next`. The stable `0.1.0` goes under `latest` after phase 1A acceptance and owner approval. Before the first release, confirm `npm-js` is configured for owner review of `js-v*` tags and the npm trusted publisher is set to `flint-pay`, `flint-sdks`, `release.yml`, environment `npm-js`, with direct publishing enabled. npm requires the first successful OIDC publish within two days of creating that publisher.
+The first real publication is `0.1.0-beta.1` under npm `next`. The stable `0.1.0` goes under `latest` after phase 1A acceptance and owner approval. After the one-time bootstrap publish, in npm's package settings enable **Require two-factor authentication and disallow tokens**, keep only the owner as a maintainer with write access, and reserve interactive 2FA for recovery. Confirm `npm-js` is configured for owner review of `js-v*` tags, then set the npm trusted publisher to `flint-pay`, `flint-sdks`, `release.yml`, environment `npm-js`, with direct publishing enabled. npm requires the first successful OIDC publish within two days of creating that publisher.
 
 After the release PR has merged and the owner has approved the version, tag the exact reviewed SDK commit on `main`. Set `SDK_RELEASE_SHA` to that commit.
 
@@ -163,7 +166,9 @@ git tag -a js-v0.1.0-beta.1 "$SDK_RELEASE_SHA" -m 'Flint JS 0.1.0-beta.1'
 git push origin js-v0.1.0-beta.1
 ```
 
-The owner approves the `npm-js` deployment in **Actions → Publish SDKs → Review deployments**. The `js-v*` run publishes the tested archive to npm with provenance. Prereleases go to `next` and stable releases go to `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
+Before approving `npm-js` in **Actions → Publish SDKs → Review deployments**, the owner compares the commit SHA in the Actions summary with the tag's peeled commit and independently confirms it is on SDK `main` with the ancestry command above. The check in Actions runs the tagged commit's workflow, so the owner's verification is required.
+
+The `js-v*` run publishes the tested archive to npm with provenance. Publication runs one at a time and rechecks npm immediately before publishing. Prereleases go to `next` and stable releases advance `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
 
 ```sh
 npm view @flintpay/js@next version dist.integrity
