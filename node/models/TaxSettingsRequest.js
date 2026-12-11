@@ -1,6 +1,6 @@
-import { d11648 as c0, d11649 as c1 } from '../descriptors/data/561.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
-import { d8265 as c2 } from '../descriptors/data/348.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
-import { d8265 as d8265 } from '../descriptors/data/348.js?sdk=9cce36067fcbabaa3d72c83d39034ab385c24cbfc9954bad694b49328717c584';
+import { d11648 as c0, d11649 as c1 } from '../descriptors/data/561.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8265 as c2 } from '../descriptors/data/348.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8265 as d8265 } from '../descriptors/data/348.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
 const read = d8265;
 let prepared;

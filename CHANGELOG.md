@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.0.0-beta.19
+
+Node and PHP target API date `2026-09-07` with Flint commit `b7824430a3f2e0ac30a8b468b1ab21108121d449` and SDK generator commit `4c0f152c9201d790231d2ff72aae8e2bf6763f30`. Install this prerelease from npm `next` or request `8.0.0-beta.19` in Composer.
+
+- The webhook verifiers return authentic deliveries they cannot decode as untyped JSON with `known: false` and `reason: "unmatched_envelope"`. This covers `balance_transaction.created` deliveries pinned to `2026-02-01`. See the [beta.19 migration notes](MIGRATION.md#changes-in-800-beta19).
+
 ## 8.0.0-beta.18
 
 Node and PHP target API date `2026-09-07` with Flint commit `a19e9aab48ebf5abb869847dc9cf79de49b2c770` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.18` in Composer.

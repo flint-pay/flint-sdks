@@ -209,12 +209,13 @@ const webhookOptions = { secrets: '${webhookSecret}', nowSeconds: ${webhookTimes
 for (const { type, keyState, body, headers } of JSON.parse(readFileSync('webhooks.json', 'utf8'))) {
   const raw = Buffer.from(body);
   await assert.rejects(verifyWebhookAsync(Buffer.from(body + ' '), headers, webhookOptions), { code: 'webhook_invalid_signature' });
-  if (keyState === 'invalid') {
-    await assert.rejects(verifyWebhookAsync(raw, headers, webhookOptions), /idempotency_key/);
-    assert.throws(() => verifyWebhook(raw, headers, webhookOptions.secrets, webhookOptions.nowSeconds), /idempotency_key/);
-    continue;
-  }
   for (const verified of [await verifyWebhookAsync(raw, headers, webhookOptions), verifyWebhook(raw, headers, webhookOptions.secrets, webhookOptions.nowSeconds)]) {
+    if (keyState === 'invalid') {
+      assert.equal(verified.known, false, type);
+      assert.equal(verified.reason, 'unmatched_envelope', type);
+      assert.deepEqual(JSON.parse(JSON.stringify(verified.event)), JSON.parse(body), type);
+      continue;
+    }
     assert.equal(verified.known, true, type);
     assert.equal(verified.event.event_type, type);
     const object = verified.event.data.object;
@@ -318,13 +319,12 @@ foreach (json_decode(file_get_contents('webhooks.json'), true, 512, JSON_THROW_O
     if ($error->code !== 'webhook_invalid_signature') throw $error;
   }
   $keyState = $case['keyState'];
-  try {
-    $verified = \\Flint\\Webhooks::verifyDelivery($case['body'], $case['headers'], $webhookOptions);
-  } catch (\\Flint\\Errors\\WebhookVerificationError $error) {
-    if ($keyState === 'invalid' && str_contains($error->getMessage(), 'idempotency_key')) continue;
-    throw $error;
+  $verified = \\Flint\\Webhooks::verifyDelivery($case['body'], $case['headers'], $webhookOptions);
+  if ($keyState === 'invalid') {
+    if ($verified['known'] || $verified['reason'] !== 'unmatched_envelope') throw new \\RuntimeException('Invalid creating key decoded as typed: ' . $case['type']);
+    if ($verified['event'] != json_decode($case['body'], false, 512, JSON_THROW_ON_ERROR)) throw new \\RuntimeException('Untyped event changed: ' . $case['type']);
+    continue;
   }
-  if ($keyState === 'invalid') throw new \\RuntimeException('Accepted an invalid creating key');
   if (!$verified['known'] || $verified['event']->getEventType() !== $case['type']) throw new \\RuntimeException('Unrecognized webhook: ' . $case['type']);
   $object = $verified['event']->getData()->getObject();
   if ($object->hasIdempotencyKey() !== ($keyState !== 'omitted')) throw new \\RuntimeException('Key presence not preserved: ' . $case['type']);
