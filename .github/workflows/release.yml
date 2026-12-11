@@ -96,9 +96,22 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      actions: read
     outputs:
       artifact-id: ${{ steps.artifact.outputs.artifact-id }}
     steps:
+      - name: Refuse overlapping JS releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for status in queued in_progress requested waiting pending; do
+            ACTIVE="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=push&status=$status&per_page=100" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID and ((.head_branch // \"\") | startswith(\"js-v\"))) | .html_url")"
+            if [[ -n "$ACTIVE" ]]; then
+              printf 'Another JS release is active. Push one release tag at a time.\n%s\n' "$ACTIVE" >&2
+              exit 1
+            fi
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0

@@ -168,7 +168,7 @@ git push origin js-v0.1.0-beta.1
 
 Before approving `npm-js` in **Actions → Publish SDKs → Review deployments**, the owner compares the commit SHA in the Actions summary with the tag's peeled commit and independently confirms it is on SDK `main` with the ancestry command above. The check in Actions runs the tagged commit's workflow, so the owner's verification is required.
 
-The `js-v*` run publishes the tested archive to npm with provenance. Publication runs one at a time and rechecks npm immediately before publishing. Prereleases go to `next` and stable releases advance `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
+Push JS release tags one at a time, after the previous run finishes. Preparation refuses to start while another JS release is queued or running. Publication rechecks npm immediately before publishing and stops if the registry lookup fails, including if the package has not been bootstrapped. Prereleases go to `next` and stable releases advance `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
 
 ```sh
 npm view @flintpay/js@next version dist.integrity

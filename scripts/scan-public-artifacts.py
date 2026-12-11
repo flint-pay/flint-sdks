@@ -1,11 +1,11 @@
 """Scan every release file and nested archive without logging matched values."""
 
+import argparse
 import io
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
-import sys
 import tarfile
 import zipfile
 
@@ -14,16 +14,6 @@ PATTERNS = {
     "GitHub token": rb"(?:gh[pousr]_[A-Za-z0-9]{32,}|github_pat_[A-Za-z0-9_]{60,})",
     "AWS key": rb"AKIA[A-Z0-9]{16}",
     "Stripe live key": rb"(?:sk|rk)_live_[A-Za-z0-9]{20,}",
-    # Public API credential types plus webhook, OAuth, checkout and session secrets.
-    "Flint token": (
-        rb"(?:flint_(?:test|live|sk|pk|cses|cref|bag|bsn)_|"
-        rb"(?:fcat|fwat|fcrt|fcdc|fpat|fmat|fmrt|fmac|fps|fpac|fprt|ivt|plink|ptok|psec)_)[A-Za-z0-9_-]{25,}"
-        rb"|whsec_[A-Za-z0-9+/=_-]{25,}"
-        rb"|(?:ck(?:at|lt|se|ms|mt|mp|ft)|fpat|devver|devsess|aslaunch|shrc|ivacc|oal|oas|paemail|parelay)"
-        rb"_v1\.[A-Za-z0-9_-]{25,}"
-        rb"|plrc_v1\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{32,}"
-        rb"|(?:ctx|session)_[a-fA-F0-9]{64}(?![A-Za-z0-9_-])"
-    ),
     "JWT": rb"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{25,}\.[A-Za-z0-9_-]{20,}",
     "credential URL": rb"https?://[^\s/<>]{1,80}:[^\s/<>]{6,80}@",
 }
@@ -61,6 +51,7 @@ REVIEWED_FLINT_EXAMPLES = {
     "ebe78204e021639c601a86acaca043e51ca2da378cea98fb5f4aef93b15a60a1",  # ctx_
     "c6fa1d5850d33b2b5e3658b5735785fbd97f91483ef39ed9b1d594bd9d15cb27",  # session_
     "ab05ba80e53737ca35f50e5bbc2879365664c727aa83201d365acba921bdf7b8",  # flint_cref_
+    "d36e3cc265b45f87d488b2c66965e7982d91108696a14e819e98af1532d7b79c",  # rbt_
 }
 
 
@@ -116,7 +107,20 @@ def scan(name, data, depth=0, member_path=None):
             findings.append((name, "email requires public-data review"))
 
 
-root = Path(sys.argv[1]).resolve()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("directory", type=Path)
+parser.add_argument("--credential-fixtures", type=Path, default=(
+    Path(__file__).resolve().parent.parent / "js/test/vectors/issued_credentials.json"
+))
+args = parser.parse_args()
+cases = json.loads(args.credential_fixtures.read_text())
+if not cases:
+    raise SystemExit("Flint credential fixtures are empty")
+PATTERNS["Flint token"] = b"|".join(
+    re.escape(case["prefix"].encode("ascii")) + case["pattern"].encode("ascii")
+    for case in sorted(cases, key=lambda case: -len(case["prefix"]))
+)
+root = args.directory.resolve()
 if not root.is_dir():
     raise SystemExit("Expected a release directory")
 for path in sorted(root.rglob("*")):

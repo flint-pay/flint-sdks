@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -28,6 +29,10 @@ function serverHeldPrefixes(): string[] {
 }
 
 describe("the secret key guard", () => {
+  it.runIf(existsSync(monolith))("keeps the release scanner fixture in sync with Flint credential issuers", () => {
+    const generator = new URL("../../../../../scripts/flint-js-credential-fixtures.py", import.meta.url);
+    execFileSync("python3", [fileURLToPath(generator), "--check"]);
+  }, 15_000);
   it.runIf(existsSync(monolith))("keeps the fixture in sync with the API's credential table", () => {
     expect(serverHeldPrefixes().sort()).toEqual([...credentialPrefixes].sort());
   });

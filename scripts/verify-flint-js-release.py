@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
-from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
@@ -21,9 +20,12 @@ COMMIT = re.compile(r"[a-f0-9]{40}")
 
 def version_key(version):
     match = VERSION.fullmatch(version)
-    if not match:
+    if len(version) > 256 or not match:
         raise ValueError(f"Invalid canonical npm version: {version}")
     major, minor, patch, prerelease = match.groups()
+    components = tuple(map(int, (major, minor, patch)))
+    if max(components) > 2**53 - 1:
+        raise ValueError(f"Invalid canonical npm version: {version}")
     identifiers = []
     for part in prerelease.split(".") if prerelease else []:
         if part.isdigit():
@@ -33,7 +35,7 @@ def version_key(version):
             identifiers.append((0, number))
         else:
             identifiers.append((1, part))
-    return int(major), int(minor), int(patch), identifiers or [(2, "")]
+    return (*components, identifiers or [(2, "")])
 
 
 def release_version(tag):
@@ -102,13 +104,17 @@ def check_registry(tag):
         "Accept": "application/vnd.npm.install-v1+json",
         "Cache-Control": "no-cache",
     })
-    try:
-        with urlopen(request, timeout=30) as response:
-            metadata = json.load(response)
-    except HTTPError as error:
-        if error.code != 404:
-            raise
-        metadata = {"versions": {}, "dist-tags": {}}
+    with urlopen(request, timeout=30) as response:
+        if response.status != 200:
+            raise ValueError(f"Unexpected npm registry status: {response.status}")
+        metadata = json.load(response)
+    if (
+        not isinstance(metadata, dict) or metadata.get("name") != PACKAGE
+        or not isinstance(metadata.get("versions"), dict) or not metadata["versions"]
+        or not isinstance(metadata.get("dist-tags"), dict)
+        or not all(isinstance(v, str) and v in metadata["versions"] for v in metadata["dist-tags"].values())
+    ):
+        raise ValueError("Incomplete npm registry metadata for the bootstrapped checkout library")
     print(publication_dist_tag(tag, metadata))
 
 
