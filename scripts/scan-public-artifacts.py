@@ -14,12 +14,13 @@ PATTERNS = {
     "GitHub token": rb"(?:gh[pousr]_[A-Za-z0-9]{32,}|github_pat_[A-Za-z0-9_]{60,})",
     "AWS key": rb"AKIA[A-Z0-9]{16}",
     "Stripe live key": rb"(?:sk|rk)_live_[A-Za-z0-9]{20,}",
-    # Public API credential types plus webhook, partner OAuth, and checkout secrets.
+    # Public API credential types plus webhook, OAuth, checkout and session secrets.
     "Flint token": (
-        rb"(?:flint_(?:test|live|sk|pk|cses|cref)_|"
-        rb"(?:fcat|fwat|fcrt|fcdc|fpat|fmat|fmrt|fmac|fps|fpac|fprt|ivt)_)[A-Za-z0-9_-]{25,}"
+        rb"(?:flint_(?:test|live|sk|pk|cses|cref|bag|bsn)_|"
+        rb"(?:fcat|fwat|fcrt|fcdc|fpat|fmat|fmrt|fmac|fps|fpac|fprt|ivt|plink|ptok|psec)_)[A-Za-z0-9_-]{25,}"
         rb"|whsec_[A-Za-z0-9+/=_-]{25,}"
-        rb"|(?:ck(?:at|lt|se|ms|mt|mp|ft)|fpat|devver|devsess|aslaunch)_v1\.[A-Za-z0-9_-]{25,}"
+        rb"|(?:ck(?:at|lt|se|ms|mt|mp|ft)|fpat|devver|devsess|aslaunch|shrc|ivacc|oal|oas|paemail|parelay)"
+        rb"_v1\.[A-Za-z0-9_-]{25,}"
         rb"|plrc_v1\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{32,}"
         rb"|(?:ctx|session)_[a-fA-F0-9]{64}(?![A-Za-z0-9_-])"
     ),
