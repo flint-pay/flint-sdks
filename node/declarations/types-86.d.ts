@@ -2570,12 +2570,19 @@ export type WebhookSnapshotOrderPaymentAttempt = {
         | (string & {});
     /**
      * Steps the buyer must finish in your client before the attempt can continue, such as
-     * authentication. Empty when none is pending. Complete them, then resume the attempt. []
-     * (Value): {@link PendingPaymentAction}. Client-side action required before continuing a
+     * authentication. Empty when none is pending. Complete them, then resume the attempt. A step
+     * that can't open as a URL isn't listed until you resume with `required_client_action_type`.
+     * [] (Value): {@link PendingPaymentAction}. Client-side action required before continuing a
      * payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a
      * standalone PaymentIntent through its confirm endpoint without a replacement credential.
      */
     "pending_actions": Array<PendingPaymentAction>;
+    /**
+     * The `client_action_type` to resume this attempt with. Present while a pending step can't
+     * open as a Flint URL. Finish any steps in `pending_actions`, then resume with this type to
+     * receive the step. Omitted when no step needs a different type. Value enum: "stripe".
+     */
+    "required_client_action_type"?: "stripe" | (string & {});
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "started_at"?: string;
     /**
@@ -2643,12 +2650,12 @@ export type WebhookSnapshotOrderPaymentAttempt = {
         | "zero_balance_hold_acquisition_failed"
         | (string & {});
     /**
-     * Lifecycle actions accepted now. Cancel is available during collection until a payment leg
-     * succeeds. Attempts applying their outcome to the order and terminal attempts list no
-     * actions. Always present with merchant credentials. [] enum: "cancel". [] (Value): string.
-     * Value enum: "cancel".
+     * Lifecycle actions accepted now. Cancel can be available during collection until a payment
+     * leg succeeds. A checkout credential sees only cancel when available. Attempts applying their
+     * outcome to the order and terminal attempts list no actions. [] enum: "cancel". [] (Value):
+     * string. Value enum: "cancel".
      */
-    "supported_actions"?: Array<"cancel" | (string & {})>;
+    "supported_actions": Array<"cancel" | (string & {})>;
 };
 export type WebhookSnapshotOrderPaymentAttemptPreviousAttributes = {
     /**
@@ -2765,13 +2772,25 @@ export type WebhookSnapshotOrderPaymentAttemptPreviousAttributes = {
         | (null));
     /**
      * Steps the buyer must finish in your client before the attempt can continue, such as
-     * authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1]
-     * (Value): Array of {@link PendingPaymentActionPreviousAttributes}. Steps the buyer must
-     * finish in your client before the attempt can continue, such as authentication. Empty when
-     * none is pending. Complete them, then resume the attempt. anyOf[1][] (Value): {@link
-     * PendingPaymentActionPreviousAttributes}. anyOf[2] (Value): null.
+     * authentication. Empty when none is pending. Complete them, then resume the attempt. A step
+     * that can't open as a URL isn't listed until you resume with `required_client_action_type`.
+     * anyOf[1] (Value): Array of {@link PendingPaymentActionPreviousAttributes}. Steps the buyer
+     * must finish in your client before the attempt can continue, such as authentication. Empty
+     * when none is pending. Complete them, then resume the attempt. A step that can't open as a
+     * URL isn't listed until you resume with `required_client_action_type`. anyOf[1][] (Value):
+     * {@link PendingPaymentActionPreviousAttributes}. anyOf[2] (Value): null.
      */
     "pending_actions"?: ((Array<PendingPaymentActionPreviousAttributes>) | (null));
+    /**
+     * The `client_action_type` to resume this attempt with. Present while a pending step can't
+     * open as a Flint URL. Finish any steps in `pending_actions`, then resume with this type to
+     * receive the step. Omitted when no step needs a different type. Value enum: "stripe".
+     * anyOf[1] (Value): string. The `client_action_type` to resume this attempt with. Present
+     * while a pending step can't open as a Flint URL. Finish any steps in `pending_actions`, then
+     * resume with this type to receive the step. Omitted when no step needs a different type.
+     * Value enum: "stripe". anyOf[2] (Value): null.
+     */
+    "required_client_action_type"?: (("stripe" | (string & {})) | (null));
     /**
      * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
      * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -2863,13 +2882,14 @@ export type WebhookSnapshotOrderPaymentAttemptPreviousAttributes = {
         | (string & {}))
         | (null));
     /**
-     * Lifecycle actions accepted now. Cancel is available during collection until a payment leg
-     * succeeds. Attempts applying their outcome to the order and terminal attempts list no
-     * actions. Always present with merchant credentials. [] enum: "cancel". anyOf[1] (Value):
-     * Array of string. Lifecycle actions accepted now. Cancel is available during collection until
-     * a payment leg succeeds. Attempts applying their outcome to the order and terminal attempts
-     * list no actions. Always present with merchant credentials. [] enum: "cancel". anyOf[1][]
-     * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+     * Lifecycle actions accepted now. Cancel can be available during collection until a payment
+     * leg succeeds. A checkout credential sees only cancel when available. Attempts applying their
+     * outcome to the order and terminal attempts list no actions. [] enum: "cancel". anyOf[1]
+     * (Value): Array of string. Lifecycle actions accepted now. Cancel can be available during
+     * collection until a payment leg succeeds. A checkout credential sees only cancel when
+     * available. Attempts applying their outcome to the order and terminal attempts list no
+     * actions. [] enum: "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2]
+     * (Value): null.
      */
     "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
 };

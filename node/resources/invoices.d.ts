@@ -451,8 +451,9 @@ export interface InvoicesResource {
  */
     cancelPaymentAttempt(invoice_id: InputValue<string>, invoice_payment_attempt_id: InputValue<string>, params?: InvoicesCancelPaymentAttemptParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<InvoicePaymentAttempt, InvoicePaymentAttemptResponse>>;
     /**
- * Charges the invoice's saved payment method or the supplied saved payment method. Send a
- * caller-chosen idempotency key, and reuse it when you retry the same collection.
+ * Charges the invoice's saved payment method or the supplied saved payment method. Reuse the
+ * idempotency key to replay the result. If the request ends with payment_not_started, use a new
+ * key to try to collect again.
  *
  * `POST /v1/invoices/{invoice_id}/collect`
  * @param invoice_id Flint invoice ID. Must be a valid ID with prefix inv_. Malformed IDs return

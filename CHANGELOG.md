@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.0.0-beta.18
+
+Node and PHP target API date `2026-09-07` with Flint commit `a19e9aab48ebf5abb869847dc9cf79de49b2c770` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.18` in Composer.
+
+- Use `paymentIntents.get` to read `remaining_refundable_money` on a succeeded merchant payment, including standalone payments and payments with zero remaining. The amount accounts for pending refunds as soon as Flint reserves the money.
+- Order payment attempts can report `required_client_action_type` when a waiting step needs a different client action type. Merchant order activity can report `refund_failure_reason` for a failed refund.
+
+See the [beta.18 migration notes](MIGRATION.md#changes-in-800-beta18) when upgrading.
+
 ## 8.0.0-beta.17
 
 Node and PHP target API date `2026-09-07` with Flint commit `43374ef1dbb79d19fa1a202c1d0e254f15d6fa34` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.17` in Composer.

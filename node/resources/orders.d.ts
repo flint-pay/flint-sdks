@@ -687,7 +687,9 @@ export interface OrdersResource {
  */
     cancelEdit(order_id: InputValue<string>, order_edit_id: InputValue<string>, params: OrdersCancelEditParams | undefined, options: _SdkRequiredIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<CancelOrderEditResult, CancelOrderEditResponse>>;
     /**
- * Cancels an active order payment attempt, its unsettled payment legs, and its attempt-owned holds.
+ * Cancels an active order payment attempt, its unsettled payment legs, and its attempt-owned
+ * holds. A checkout credential can only cancel an attempt before any payment has been authorized
+ * or captured.
  *
  * `POST /v1/orders/{order_id}/payment-attempts/{order_payment_attempt_id}/cancel`
  * @param order_id Flint order ID. Must be a valid ID with prefix ord_. Malformed IDs return 400

@@ -71,7 +71,7 @@ const result = await client.invoices.cancelPaymentAttempt("inv_01KEZF7C00A5GEBMW
 
 ### invoices.collect
 
-Charges the invoice's saved payment method or the supplied saved payment method. Send a caller-chosen idempotency key, and reuse it when you retry the same collection.
+Charges the invoice's saved payment method or the supplied saved payment method. Reuse the idempotency key to replay the result. If the request ends with payment_not_started, use a new key to try to collect again.
 
 `POST /v1/invoices/{invoice_id}/collect`
 

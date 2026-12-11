@@ -20,11 +20,12 @@ namespace Flint;
  * @property-read string $payment_intent_id
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $payment_money
  * @property-read string $payment_review_id
+ * @property-read string $refund_failure_reason
  * @property-read string $refund_id
  * @property-read SignedMoneyInput|array<array-key, mixed>|\stdClass $running_balance_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderActivityInput extends Model {
-    /** @param array{'activity_type'?: string, 'actor'?: PaymentActivityActorInput|array<array-key, mixed>|\stdClass, 'balance_delta_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'checkout_session_id'?: string, 'created_at': string|\DateTimeInterface, 'description': string, 'dispute_id'?: string, 'fulfillment_id'?: string, 'order_activity_id': string, 'order_charge_id'?: string, 'order_discount_id'?: string, 'order_id': string, 'order_line_item_id'?: string, 'order_tip_id'?: string, 'origin'?: string, 'payment_intent_id'?: string, 'payment_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'payment_review_id'?: string, 'refund_id'?: string, 'running_balance_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'activity_type'?: string, 'actor'?: PaymentActivityActorInput|array<array-key, mixed>|\stdClass, 'balance_delta_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'checkout_session_id'?: string, 'created_at': string|\DateTimeInterface, 'description': string, 'dispute_id'?: string, 'fulfillment_id'?: string, 'order_activity_id': string, 'order_charge_id'?: string, 'order_discount_id'?: string, 'order_id': string, 'order_line_item_id'?: string, 'order_tip_id'?: string, 'origin'?: string, 'payment_intent_id'?: string, 'payment_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'payment_review_id'?: string, 'refund_failure_reason'?: string, 'refund_id'?: string, 'running_balance_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderActivityInput')); }
     /** The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Value enum: "created", "dispute_opened", "dispute_closed", "line_item_added", "line_item_updated", "line_item_removed", "discount_applied", "discount_removed", "tax_updated", "requested_tip_added", "requested_tip_updated", "requested_tip_removed", "charge_added", "charge_updated", "charge_removed", "charge_fulfillment_updated", "order_edited", "payment_review_opened", "payment_review_closed", "order_updated", "customer_prices_applied", "placed_on_account", "adjustment", "closed", "payment", "payment_failed", "refund", "refund_failed", "checkout_session_created", "checkout_session_expired", "checkout_session_invalidated", "fulfillment_created", "fulfillment_updated", "fulfillment_state_changed".
      * @return string
@@ -134,6 +135,12 @@ final class OrderActivityInput extends Model {
      */
     public function getPaymentReviewId(): string { return $this->get('payment_review_id'); }
     public function hasPaymentReviewId(): bool { return $this->has('payment_review_id'); }
+    /** Flint's failure reason for a refund_failed activity, when recorded. Merchant reads only. Buyer activity lists omit it. Read the refund for the authoritative outcome. Value enum: "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request", "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted", "refund_failed".
+     * @return string
+     * @throws SdkError When refund_failure_reason is omitted; use hasRefundFailureReason() or valueOrDefault().
+     */
+    public function getRefundFailureReason(): string { return $this->get('refund_failure_reason'); }
+    public function hasRefundFailureReason(): bool { return $this->has('refund_failure_reason'); }
     /** Related refund when activity_type points at a refund outcome. Read the refund for the authoritative outcome. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
      * @return string
      * @throws SdkError When refund_id is omitted; use hasRefundId() or valueOrDefault().

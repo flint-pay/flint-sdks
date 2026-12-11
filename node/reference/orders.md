@@ -265,7 +265,7 @@ const result = await client.orders.cancelEdit("ord_01KEZF7C0054GQKJ142A8X367A", 
 
 ### orders.cancelPaymentAttempt
 
-Cancels an active order payment attempt, its unsettled payment legs, and its attempt-owned holds.
+Cancels an active order payment attempt, its unsettled payment legs, and its attempt-owned holds. A checkout credential can only cancel an attempt before any payment has been authorized or captured.
 
 `POST /v1/orders/{order_id}/payment-attempts/{order_payment_attempt_id}/cancel`
 

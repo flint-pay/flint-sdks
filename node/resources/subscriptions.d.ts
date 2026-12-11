@@ -508,7 +508,9 @@ export interface SubscriptionsResource {
  * order_payment_attempt.last_payment_error and update the subscription payment method before
  * trying again. Send expected_version to reject a concurrent change. A competing paid change
  * returns 409. The same key replays that conflict. Read the subscription and use a new key if you
- * still want to make the change.
+ * still want to make the change. If card payment protection stops the charge and the order closes
+ * unpaid, Flint records 409 ACTION_NOT_ALLOWED with reason payment_not_started. Wait until
+ * details[0].resets_at when present before sending a new request.
  *
  * `POST /v1/subscriptions/{subscription_id}/change-plan`
  * @param subscription_id Subscription ID. Must be a valid ID with prefix sub_. Malformed IDs
@@ -542,7 +544,10 @@ export interface SubscriptionsResource {
  * concurrent change. A competing prorated_now request returns 409. The same key replays that
  * conflict. Read the subscription and use a new key if you still want to change the quantity. If
  * the outcome remains uncertain, retrieve the subscription and its orders; contact Flint support
- * with the original key and request ID when those reads cannot establish the result.
+ * with the original key and request ID when those reads cannot establish the result. If card
+ * payment protection stops the charge and the order closes unpaid, Flint records 409
+ * ACTION_NOT_ALLOWED with reason payment_not_started. Wait until details[0].resets_at when present
+ * before sending a new request.
  *
  * `POST /v1/subscriptions/{subscription_id}/change-quantity`
  * @param subscription_id Subscription ID. Must be a valid ID with prefix sub_. Malformed IDs
@@ -830,7 +835,9 @@ export interface SubscriptionsResource {
  * subscription's payment method must be active and allow off-session charges. Requires an
  * idempotency key; retry with the same key to recover the same attempt. Returns the subscription,
  * renewal order, and payment attempt, including when the payment is declined. Inspect
- * order_payment_attempt.last_payment_error for a failed payment.
+ * order_payment_attempt.last_payment_error for a failed payment. If card payment protection stops
+ * the charge and the order closes unpaid, Flint records 409 ACTION_NOT_ALLOWED with reason
+ * payment_not_started. Wait until details[0].resets_at when present before sending a new request.
  *
  * `POST /v1/subscriptions/{subscription_id}/renew`
  * @param subscription_id Subscription ID. Must be a valid ID with prefix sub_. Malformed IDs

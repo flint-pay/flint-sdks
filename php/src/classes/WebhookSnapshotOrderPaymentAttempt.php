@@ -15,13 +15,14 @@ namespace Flint;
  * @property-read ?OrderPaymentAttemptPaymentMethodSave $payment_method_save
  * @property-read ?string $payment_return_status
  * @property-read list<PendingPaymentAction> $pending_actions
+ * @property-read ?string $required_client_action_type
  * @property-read ?string $started_at
  * @property-read string $status
  * @property-read ?string $status_reason
- * @property-read ?list<string> $supported_actions
+ * @property-read list<string> $supported_actions
  * Presence-aware response; omitted optional fields return null. */
 final class WebhookSnapshotOrderPaymentAttempt extends Model {
-    /** @param array{'completed_at'?: string, 'expected_outstanding_money': mixed, 'gift_card_redemptions': list<mixed>, 'idempotency_key'?: string|null, 'is_resumable': bool, 'last_payment_error'?: mixed, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<mixed>, 'payment_method_save'?: mixed, 'payment_return_status'?: string, 'pending_actions': list<mixed>, 'started_at'?: string, 'status': string, 'status_reason'?: string, 'supported_actions'?: list<string>, ...}|object $values */
+    /** @param array{'completed_at'?: string, 'expected_outstanding_money': mixed, 'gift_card_redemptions': list<mixed>, 'idempotency_key'?: string|null, 'is_resumable': bool, 'last_payment_error'?: mixed, 'mode': string, 'order_id': string, 'order_payment_attempt_id': string, 'payment_intents': list<mixed>, 'payment_method_save'?: mixed, 'payment_return_status'?: string, 'pending_actions': list<mixed>, 'required_client_action_type'?: string, 'started_at'?: string, 'status': string, 'status_reason'?: string, 'supported_actions': list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookSnapshotOrderPaymentAttempt')); }
     /** RFC3339 timestamp. Format: date-time.
      * @return ?string
@@ -83,11 +84,16 @@ final class WebhookSnapshotOrderPaymentAttempt extends Model {
      */
     public function getPaymentReturnStatus(): ?string { return $this->get('payment_return_status'); }
     public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
-    /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. [] (Value): {@see PendingPaymentAction}. Client-side action required before continuing a payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint without a replacement credential.
+    /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. A step that can't open as a URL isn't listed until you resume with `required_client_action_type`. [] (Value): {@see PendingPaymentAction}. Client-side action required before continuing a payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint without a replacement credential.
      * @return list<PendingPaymentAction>
      */
     public function getPendingActions(): array { return $this->get('pending_actions'); }
     public function hasPendingActions(): bool { return $this->has('pending_actions'); }
+    /** The `client_action_type` to resume this attempt with. Present while a pending step can't open as a Flint URL. Finish any steps in `pending_actions`, then resume with this type to receive the step. Omitted when no step needs a different type. Value enum: "stripe".
+     * @return ?string
+     */
+    public function getRequiredClientActionType(): ?string { return $this->get('required_client_action_type'); }
+    public function hasRequiredClientActionType(): bool { return $this->has('required_client_action_type'); }
     /** RFC3339 timestamp. Format: date-time.
      * @return ?string
      */
@@ -103,9 +109,9 @@ final class WebhookSnapshotOrderPaymentAttempt extends Model {
      */
     public function getStatusReason(): ?string { return $this->get('status_reason'); }
     public function hasStatusReason(): bool { return $this->has('status_reason'); }
-    /** Lifecycle actions accepted now. Cancel is available during collection until a payment leg succeeds. Attempts applying their outcome to the order and terminal attempts list no actions. Always present with merchant credentials. [] enum: "cancel". [] (Value): string.  Value enum: "cancel".
-     * @return ?list<string>
+    /** Lifecycle actions accepted now. Cancel can be available during collection until a payment leg succeeds. A checkout credential sees only cancel when available. Attempts applying their outcome to the order and terminal attempts list no actions. [] enum: "cancel". [] (Value): string.  Value enum: "cancel".
+     * @return list<string>
      */
-    public function getSupportedActions(): ?array { return $this->get('supported_actions'); }
+    public function getSupportedActions(): array { return $this->get('supported_actions'); }
     public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
 }

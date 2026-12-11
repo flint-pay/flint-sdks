@@ -3700,6 +3700,28 @@ export type OrderActivity = {
      */
     "payment_review_id"?: string;
     /**
+     * Flint's failure reason for a refund_failed activity, when recorded. Merchant reads only.
+     * Buyer activity lists omit it. Read the refund for the authoritative outcome. Value enum:
+     * "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
+     * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
+     * "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed".
+     */
+    "refund_failure_reason"?: "expired_or_canceled_card"
+        | "lost_or_stolen_card"
+        | "insufficient_funds"
+        | "insufficient_available_balance"
+        | "declined"
+        | "merchant_request"
+        | "payment_disputed"
+        | "already_refunded"
+        | "amount_exceeds_refundable"
+        | "refund_abandoned"
+        | "payment_refund_failed"
+        | "payment_refund_not_attempted"
+        | "refund_failed"
+        | (string & {});
+    /**
      * Related refund when activity_type points at a refund outcome. Read the refund for the
      * authoritative outcome. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
      */

@@ -1,6 +1,6 @@
 # SDK 8.0.0
 
-This guide covers upgrading from `7.0.0` to the `8.0.0-beta.17` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.17` or `flintpay/flint:8.0.0-beta.17`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
+This guide covers upgrading from `7.0.0` to the `8.0.0-beta.18` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.18` or `flintpay/flint:8.0.0-beta.18`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
 
 TypeScript reports most of these changes as compile errors, so run `tsc` after upgrading and work through the output. PHP reports them when the call runs; use the search patterns in [Finding call sites](#finding-call-sites).
 
@@ -14,6 +14,13 @@ What changed, most common first:
 - [Results](#results-carry-lastresponse): results carry `lastResponse`, and the `*WithResponse` methods are removed.
 - [Credentials](#credentials): a credential option passed empty throws instead of falling back to the environment.
 - [Type names](#type-names), [examples](#examples-and-the-default-host), [packaging](#packaging) and [API contract changes](#api-contract-changes-in-800).
+
+## Changes in 8.0.0-beta.18
+
+- For merchant payment details, read `remaining_refundable_money` when it is present, including an amount of zero. It can be absent when using an older backend or reading a payment that has yet to succeed.
+- Handle optional `required_client_action_type` when resuming payment attempts. Merchant refund activity can include optional `refund_failure_reason`.
+- Supply `supported_actions` when constructing an `OrderPaymentAttempt` or `WebhookSnapshotOrderPaymentAttempt` model, including synthetic fixtures. Use an empty array when the attempt offers no actions.
+- The webhook snapshot and its previous attributes model now declare `required_client_action_type`. Use the generated client action type when setting this optional field.
 
 ## Changes in 8.0.0-beta.17
 
