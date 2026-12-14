@@ -255,7 +255,7 @@ console.log('Installed npm package: all operations, model cases and partner OAut
       assert.ok(
         entries.every(
           (path) =>
-            !/^(node\/|spec\/|tests\/|scripts\/|\.generated\/|\.tools\/|\.context\/)/.test(
+            !/^(js\/|node\/|spec\/|tests\/|scripts\/|\.generated\/|\.tools\/|\.context\/)/.test(
               path,
             ),
         ),

@@ -77,6 +77,7 @@ export function composerManifest(source) {
         "/CLAUDE.md",
         "/claude",
         "/CONTRIBUTING.md",
+        "/js",
         "/node",
         "/node_modules",
         "/vendor",

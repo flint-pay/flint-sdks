@@ -1,0 +1,6 @@
+# Runtimes the server kit's tests must pass on (pnpm test:deno, pnpm test:bun).
+# Scoped to this package so only checkouts that work on it download them;
+# install with `mise install` from this directory.
+[tools]
+deno = "2.9.8"
+bun = "1.4.5"
