@@ -68,7 +68,10 @@ export function createFlint(options: CreateFlintOptions): Flint {
   if (hasToken && typeof options.token !== "function" && (typeof options.token !== "string" || options.token === "")) {
     throw new TypeError("createFlint's token must be a nonempty string or a function that returns one.");
   }
-  const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
+  const rawBaseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
+  let end = rawBaseUrl.length;
+  while (end > 0 && rawBaseUrl[end - 1] === "/") end--;
+  const baseUrl = rawBaseUrl.slice(0, end);
   try {
     new URL(baseUrl);
   } catch {

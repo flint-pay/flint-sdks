@@ -19,6 +19,8 @@ import { LIBRARY_VERSION } from "../version.js";
 import { FOCUS_CHECK_INTERVAL_MS, UNREADY_TAB_GRACE_MS, env, openCheckout, resetRegistryForTests, resumeCheckout, type Checkout, type CheckoutEvents } from "./checkout.js";
 import { STORAGE_KEY, readRecords, resetStorageForTests } from "./storage.js";
 
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const ENDPOINT = "https://shop.example/api/checkout";
 
 let route: FakeRoute;
@@ -71,7 +73,7 @@ describe("openCheckout in a new tab", () => {
     expect(open.checkout_id).toMatch(/^[A-Za-z0-9_-]{22}$/);
     expect(open.checkout_session_id).toBeUndefined();
     expect(tab.location.href).toMatch(
-      new RegExp(`^${MOUNT_URL.replace(/\./g, "\\.")}\\?flint_protocol=1&flint_display=new_tab#mount_token=ckmt_v1\\.t\\d+$`),
+      new RegExp(`^${escapeRegExp(MOUNT_URL)}\\?flint_protocol=1&flint_display=new_tab#mount_token=ckmt_v1\\.t\\d+$`),
     );
     expect(checkout.checkoutSessionId).toBe("cs_1");
     expect(navigate).not.toHaveBeenCalled();
@@ -649,7 +651,7 @@ describe("same tab and frames", () => {
     await c.handshake();
     c.notify("ec.error", { error: { status: "error", messages: [{ type: "error", code: "not_supported_error", severity: "unrecoverable" }], continue_url: `${MOUNT_URL}?v=2` } });
     await settle();
-    expect(navigate).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^${MOUNT_URL.replace(/\./g, "\\.")}\\?v=2&flint_display=same_tab#mount_token=ckmt_v1\\.`)));
+    expect(navigate).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^${escapeRegExp(MOUNT_URL)}\\?v=2&flint_display=same_tab#mount_token=ckmt_v1\\.`)));
     expect(tab.closed).toBe(true);
     expect(seen).toEqual([]);
   });
