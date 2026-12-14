@@ -16,7 +16,7 @@ import {
   type FakeRoute,
 } from "../testing/fakes.js";
 import { LIBRARY_VERSION } from "../version.js";
-import { FOCUS_CHECK_INTERVAL_MS, env, openCheckout, resetRegistryForTests, resumeCheckout, type Checkout, type CheckoutEvents } from "./checkout.js";
+import { FOCUS_CHECK_INTERVAL_MS, UNREADY_TAB_GRACE_MS, env, openCheckout, resetRegistryForTests, resumeCheckout, type Checkout, type CheckoutEvents } from "./checkout.js";
 import { STORAGE_KEY, readRecords, resetStorageForTests } from "./storage.js";
 
 const ENDPOINT = "https://shop.example/api/checkout";
@@ -174,7 +174,29 @@ describe("openCheckout in a new tab", () => {
     expect(seen).toEqual([{ event: "error", payload: { code: "protocol_error", message: "Checkout restarted too many times.", retryable: false } }]);
   });
 
-  it("answers unknown methods with a JSON-RPC error and refuses navigation requests", async () => {
+  it("counts only restarts that never rendered: a reload after Checkout started begins the count again", async () => {
+    route.reply(() => openAnswer());
+    const seen = record(openCheckout({ endpoint: ENDPOINT }));
+    await settle();
+    for (let round = 0; round < 3; round++) {
+      // Two restarts that never render, then one that does: six reloads in all, never three in a row unrendered.
+      await fakeCheckout().handshake();
+      await fakeCheckout().handshake();
+      const rendered = fakeCheckout();
+      await rendered.handshake();
+      rendered.notify("ec.start", { checkout: { checkout_session_id: "cs_1" } });
+      await settle();
+    }
+    expect(seen.filter(({ event }) => event === "error")).toEqual([]);
+    await fakeCheckout().handshake();
+    await fakeCheckout().handshake();
+    await fakeCheckout().handshake();
+    await expect(fakeCheckout().handshake()).rejects.toThrow("did not answer");
+    await settle();
+    expect(seen.at(-1)).toEqual({ event: "error", payload: { code: "protocol_error", message: "Checkout restarted too many times.", retryable: false } });
+  });
+
+  it("answers unknown methods with a JSON-RPC error and refuses navigation requests from a new tab", async () => {
     route.reply(() => openAnswer());
     openCheckout({ endpoint: ENDPOINT });
     await settle();
@@ -342,11 +364,80 @@ describe("repeat presses and tab storage", () => {
     route.reply(() => openAnswer());
     const first = openCheckout({ endpoint: ENDPOINT, body: { a: 1, b: [1, 2] } });
     await settle();
+    const c = fakeCheckout();
+    await c.handshake();
+    c.notify("ec.start", { checkout: { checkout_session_id: "cs_1" } });
+    await settle();
     const again = openCheckout({ endpoint: ENDPOINT, body: { b: [1, 2], a: 1 } });
     expect(again).toBe(first);
     expect(tab.focus).toHaveBeenCalled();
     expect(route.requests).toHaveLength(1);
     expect(openCheckout({ endpoint: ENDPOINT, body: { a: 2 } })).not.toBe(first);
+  });
+
+  it("focuses a tab that is still loading: a press within the grace period keeps it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    route.reply(() => openAnswer());
+    const first = openCheckout({ endpoint: ENDPOINT });
+    const seen = record(first);
+    await settle();
+    vi.advanceTimersByTime(UNREADY_TAB_GRACE_MS - 1000);
+    const loading = tab;
+    expect(openCheckout({ endpoint: ENDPOINT })).toBe(first);
+    expect(loading.focus).toHaveBeenCalled();
+    expect(loading.closed).toBe(false);
+    expect(seen).toEqual([]);
+    expect(route.requests).toHaveLength(1);
+  });
+
+  it("closes a tab that never became ready and starts again on a repeat press, firing close once", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    route.reply(() => openAnswer());
+    const first = openCheckout({ endpoint: ENDPOINT });
+    const seen = record(first);
+    await settle();
+    // The tab was reloaded while it redeemed its token: it shows "go back" and never says ec.start.
+    await fakeCheckout().handshake();
+    vi.advanceTimersByTime(UNREADY_TAB_GRACE_MS);
+    const stuck = tab;
+    tab = new FakeTab();
+    const second = openCheckout({ endpoint: ENDPOINT });
+    const seenSecond = record(second);
+    expect(second).not.toBe(first);
+    expect(stuck.closed).toBe(true);
+    expect(stuck.focus).not.toHaveBeenCalled();
+    await settle();
+    expect(seen).toEqual([{ event: "close", payload: { checkoutSessionId: "cs_1", completed: false } }]);
+    // The same checkout continues in the new tab.
+    const [open1, open2] = route.requests as RouteOpenRequest[];
+    expect(open2).toMatchObject({ checkout_id: open1?.checkout_id, checkout_session_id: "cs_1", mount_secret: "ckms_v1.secret" });
+    expect(tab.location.href).toContain("flint_display=new_tab#mount_token=");
+    const c = fakeCheckout();
+    await c.handshake();
+    c.notify("ec.start", { checkout: { checkout_session_id: "cs_1" } });
+    await settle();
+    expect(seenSecond).toEqual([{ event: "ready", payload: { checkoutSessionId: "cs_1", display: "new_tab" } }]);
+    // A third press focuses the working tab; the first instance never speaks again.
+    expect(openCheckout({ endpoint: ENDPOINT })).toBe(second);
+    expect(tab.focus).toHaveBeenCalled();
+    expect(seen.filter((s) => s.event === "close")).toHaveLength(1);
+  });
+
+  it("fires close once when the buyer closed the tab and the next press finds it gone", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    route.reply((request) => (request.action === "open" ? openAnswer() : mountAnswer()));
+    const first = openCheckout({ endpoint: ENDPOINT });
+    const seen = record(first);
+    await settle();
+    await fakeCheckout().handshake();
+    tab.close();
+    await vi.advanceTimersByTimeAsync(600);
+    await settle();
+    expect(seen.map((s) => s.event)).toEqual(["close"]);
+    tab = new FakeTab();
+    expect(openCheckout({ endpoint: ENDPOINT })).not.toBe(first);
+    await settle();
+    expect(seen.map((s) => s.event)).toEqual(["close"]);
   });
 
   it("continues in a new tab when a repeat press finds a handle the opener policy cut", async () => {

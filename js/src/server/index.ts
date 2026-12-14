@@ -4,7 +4,7 @@ import { type CheckoutHandlerOptions, createCheckoutHandler } from "./handler.js
 import { JwksCache, type WebhookHandlerOptions, createWebhookHandler } from "./webhooks.js";
 
 export { FLINT_VERSION, FlintApiError, FlintRouteError };
-export type { CheckoutBuyer, CheckoutHandlerOptions, CheckoutResolution } from "./handler.js";
+export type { CheckoutBuyer, CheckoutHandlerOptions, CheckoutResolution, QuickPayProductType } from "./handler.js";
 export type { FlintWebhookCallback, FlintWebhookEvent, WebhookFailureCode, WebhookHandlerOptions } from "./webhooks.js";
 export type { CheckoutRouteErrorCode } from "./errors.js";
 

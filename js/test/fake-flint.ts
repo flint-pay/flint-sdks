@@ -15,6 +15,8 @@ export interface FakeSession {
   surface: string;
   type: string;
   order_id: string | null;
+  /** The order's customer, which the session acts for. */
+  customer_id?: string | null;
   page_origin: string | null;
   completion_outcome: string | null;
   merchant: string;
@@ -67,6 +69,8 @@ export class FakeFlint {
   jwksHeaders: Record<string, string> = { "cache-control": "public, max-age=300" };
   jwksFetches = 0;
   frameEnabled = true;
+  /** Answer an order session that asks for ACH debit with the API's ach_transaction_purpose_unresolved warning. */
+  achUnresolvedForOrders = false;
   private idempotency = new Map<string, { fingerprint: string; status: number; sessionId?: string; orderId?: string; creator: string }>();
   private overrides: Override[] = [];
   private counter = 0;
@@ -108,9 +112,9 @@ export class FakeFlint {
     return session;
   }
 
-  seedOrder(merchant = "mer_self"): string {
+  seedOrder(merchant = "mer_self", customerId?: string): string {
     const orderId = this.id("ord");
-    this.orders.set(orderId, { order_id: orderId, merchant, body: {} });
+    this.orders.set(orderId, { order_id: orderId, merchant, body: customerId ? { customer_id: customerId } : {} });
     return orderId;
   }
 
@@ -121,6 +125,7 @@ export class FakeFlint {
       surface: session.surface,
       type: session.type,
       order_id: session.order_id,
+      ...(session.customer_id ? { customer_id: session.customer_id } : {}),
       page_origin: session.page_origin,
       completion_outcome: session.completion_outcome,
     };
@@ -163,6 +168,13 @@ export class FakeFlint {
       return jsonResponse(200, this.jwks, this.jwksHeaders);
     }
     if (method === "POST" && path === "/v1/orders") return this.createOrder(call);
+    const orderRead = /^\/v1\/orders\/([^/]+)$/.exec(path);
+    if (method === "GET" && orderRead) {
+      const order = this.orders.get(decodeURIComponent(orderRead[1]!));
+      if (!order || order.merchant !== this.merchantOf(call)) return apiError(404, "RESOURCE_NOT_FOUND");
+      const customer = order.body["customer_id"];
+      return jsonResponse(200, { data: { order_id: order.order_id, ...(typeof customer === "string" ? { customer_id: customer } : {}) }, request_id: "req_fake" });
+    }
     if (method === "POST" && path === "/v1/checkout-sessions") return this.createSession(call);
     let match = /^\/v1\/checkout-sessions\/([^/]+)\/mount-tokens$/.exec(path);
     if (method === "POST" && match) return this.mint(call, decodeURIComponent(match[1]!));
@@ -226,10 +238,11 @@ export class FakeFlint {
     );
   }
 
-  private sessionResponse(session: FakeSession, withSecret: boolean, replayed: boolean): Response {
+  private sessionResponse(session: FakeSession, withSecret: boolean, replayed: boolean, warnings?: unknown[]): Response {
     const data: Record<string, unknown> = this.view(session);
     if (withSecret && session.surface === "embedded") data["mount_secret"] = session.mount_secret;
-    return jsonResponse(201, { data, request_id: "req_fake" }, replayed ? { "idempotency-replayed": "true" } : undefined);
+    const body = { data, request_id: "req_fake", ...(warnings ? { meta: { warnings } } : {}) };
+    return jsonResponse(201, body, replayed ? { "idempotency-replayed": "true" } : undefined);
   }
 
   private createSession(call: RecordedCall): Response {
@@ -240,11 +253,26 @@ export class FakeFlint {
       call,
       "createCheckoutSession",
       () => {
+        // The API's variants: an order session takes the order's customer and has no customer_id field.
+        if (body["type"] === "order") {
+          for (const field of ["customer_id", "quick_pay_item", "subscription_plan_id", "subscription_terms", "tax", "discounts"]) {
+            if (field in body) {
+              return {
+                response: apiError(400, "INVALID_REQUEST", {
+                  param: field,
+                  details: [{ code: "UNKNOWN_FIELD", param: field, message: `${field} is not a field of this request.` }],
+                }),
+              };
+            }
+          }
+        }
         let orderId: string | null = null;
+        let customerId: string | null = null;
         if (body["type"] === "order") {
           const order = this.orders.get(body["order_id"]);
           if (!order || order.merchant !== merchant) return { response: apiError(404, "RESOURCE_NOT_FOUND", { param: "order_id" }) };
           orderId = order.order_id;
+          customerId = typeof order.body["customer_id"] === "string" ? order.body["customer_id"] : null;
           const open = this.openSessionsFor(orderId);
           const current = open[0];
           if (current) {
@@ -267,10 +295,12 @@ export class FakeFlint {
           }
         } else {
           orderId = this.id("ord");
-          this.orders.set(orderId, { order_id: orderId, merchant, body: {} });
+          customerId = typeof body["customer_id"] === "string" ? body["customer_id"] : null;
+          this.orders.set(orderId, { order_id: orderId, merchant, body: customerId ? { customer_id: customerId } : {} });
         }
         const session = this.seedSession({
           order_id: orderId,
+          customer_id: customerId,
           type: String(body["type"]),
           surface: body["surface"] ?? "hosted",
           page_origin: body["page_origin"] ?? null,
@@ -278,7 +308,16 @@ export class FakeFlint {
           creator: credential,
           request: body,
         });
-        return { response: this.sessionResponse(session, true, false), record: { status: 201, sessionId: session.checkout_session_id } };
+        // As the API: ACH debit asked for on an amount with no goods or services classification is left out, with a warning.
+        const productType = body["quick_pay_item"]?.["product_type"];
+        const achAsked = body["payments"]?.["enabled_payment_options"]?.includes?.("ach_debit") === true;
+        const unclassified = body["type"] === "quick_pay"
+          ? productType === undefined || productType === "fee"
+          : body["type"] === "order" && this.achUnresolvedForOrders;
+        const warnings = achAsked && unclassified
+          ? [{ code: "ach_transaction_purpose_unresolved", severity: "warning", message: "ACH debit is unavailable because the order has no transaction purpose. Classify the order items to offer ACH debit." }]
+          : undefined;
+        return { response: this.sessionResponse(session, true, false, warnings), record: { status: 201, sessionId: session.checkout_session_id } };
       },
       (record) => {
         const session = this.sessions.get(record.sessionId!)!;

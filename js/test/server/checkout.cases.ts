@@ -94,6 +94,59 @@ test("open creates an embedded session on the page's origin and mints a mount to
   equal(response.headers.get("cache-control"), "no-store");
 });
 
+test("quickPay's productType goes to Flint as quick_pay_item.product_type, so the checkout can offer ACH debit", async () => {
+  for (const productType of ["physical", "digital", "service", "fee"] as const) {
+    const { fake, handler } = setup({ quickPay: { name: "Lesson", amountMoney: { amount: 6000, currency: "USD" }, productType } });
+    equal((await handler(post(openPayload()))).status, 200, productType);
+    equal(fake.callsTo("POST", /^\/v1\/checkout-sessions$/)[0]!.body["quick_pay_item"], {
+      name: "Lesson",
+      amount_money: { amount: 6000, currency: "USD" },
+      product_type: productType,
+    });
+  }
+});
+
+test("a quickPay productType Flint doesn't know is refused before any call", async () => {
+  for (const productType of ["goods", "", 3, null]) {
+    const { fake, handler } = setup({ quickPay: { name: "Lesson", amountMoney: { amount: 6000, currency: "USD" }, productType } } as unknown as CheckoutResolution);
+    const response = await handler(post(openPayload()));
+    equal(response.status, 500, String(productType));
+    equal(fake.calls.length, 0);
+    assert(captured().errors.some((message) => message.includes("productType")), "the log names productType");
+  }
+});
+
+test("Flint leaving ACH debit out of a session is said once, naming productType", async () => {
+  const { handler } = setup({
+    quickPay: { name: "Lesson", amountMoney: { amount: 6000, currency: "USD" } },
+    session: { payments: { enabled_payment_options: ["card", "ach_debit"] } },
+  });
+  equal((await handler(post(openPayload()))).status, 200);
+  await handler(post(openPayload({ checkout_id: "j4Zk9QpL2mW8xR4tV6yB1d" })));
+  const warnings = captured().warnings.filter((message) => message.includes("ach_transaction_purpose_unresolved"));
+  equal(warnings.length, 1, "it warns once");
+  assert(warnings[0]!.includes("productType"));
+});
+
+test("an order session Flint leaves ACH debit out of is said without the quickPay advice", async () => {
+  const { fake, handler } = setup({ order: "ord_1", session: { payments: { enabled_payment_options: ["card", "ach_debit"] } } });
+  fake.orders.set("ord_1", { order_id: "ord_1", merchant: "mer_self", body: {} });
+  fake.achUnresolvedForOrders = true;
+  equal((await handler(post(openPayload()))).status, 200);
+  const warnings = captured().warnings.filter((message) => message.includes("ach_transaction_purpose_unresolved"));
+  equal(warnings.length, 1);
+  assert(!warnings[0]!.includes("quickPay"), "no quickPay advice for an order");
+});
+
+test("a classified quickPay with ACH debit asked for opens without a warning", async () => {
+  const { handler } = setup({
+    quickPay: { name: "Lesson", amountMoney: { amount: 6000, currency: "USD" }, productType: "service" },
+    session: { payments: { enabled_payment_options: ["card", "ach_debit"] } },
+  });
+  equal((await handler(post(openPayload()))).status, 200);
+  equal(captured().warnings.filter((message) => message.includes("ach_transaction_purpose_unresolved")), []);
+});
+
 test("open leaves frame_url out while Flint sends none", async () => {
   const { fake, handler } = setup();
   fake.frameEnabled = false;
@@ -113,6 +166,25 @@ test("mount answers open without the mount secret", async () => {
   equal(body.mount_secret, undefined);
   assert(body.mount.token !== first.mount.token, "each mount is a new token");
   equal(fake.callsTo("POST", /^\/v1\/checkout-sessions$/).length, 1, "mount creates nothing");
+});
+
+test("mount waits out Flint's OPERATION_IN_PROGRESS while the order's balance settles", async () => {
+  const { fake, handler } = setup();
+  const first = await answer(await handler(post(openPayload())));
+  const mount = { contract: 1, action: "mount", checkout_session_id: first.checkout_session_id, mount_secret: first.mount_secret };
+  const busy = () => apiError(409, "OPERATION_IN_PROGRESS", { headers: { "retry-after": "0.01" } });
+  // Back from Affirm, the first mints meet the order still settling; a later one answers.
+  fake.override("POST", /\/mount-tokens$/, busy, 2);
+  const settled = await handler(post(mount));
+  equal(settled.status, 200);
+  equal((await answer(settled)).status, "open");
+  equal(fake.callsTo("POST", /\/mount-tokens$/).length, 4, "the open's mint, two busy answers, then the one that answered");
+  // Busy for longer than the retries: the page hears a retryable failure.
+  fake.override("POST", /\/mount-tokens$/, busy, 4);
+  const stillBusy = await handler(post(mount));
+  equal(stillBusy.status, 500);
+  equal((await answer(stillBusy)).error.retryable, true);
+  equal(fake.callsTo("POST", /\/mount-tokens$/).length, 8, "one try and three retries");
 });
 
 test("a mint whose session has an outcome answers complete", async () => {
@@ -280,6 +352,98 @@ test("the catalog path creates one order and one session across a retry", async 
   const session = [...fake.sessions.values()][0]!;
   equal(session.request["order_id"], [...fake.orders.keys()][0]);
   equal(session.request["client_reference"], "user-42");
+  equal("customer_id" in session.request, false, "the order carries the customer");
+  equal(session.customer_id, "cus_1");
+});
+
+test("a customer goes where each source's create takes it, never as a field the request refuses", async () => {
+  const buyer = { customerId: "cus_1", reference: "user-1" };
+  const shapes: Array<{ name: string; plan: (fake: FakeFlint) => CheckoutResolution; sessionCustomer: boolean }> = [
+    { name: "items", plan: () => ({ items: [{ variantId: "var_1", quantity: 1 }], buyer }), sessionCustomer: false },
+    { name: "order", plan: (fake) => ({ order: fake.seedOrder("mer_self", "cus_1"), buyer }), sessionCustomer: false },
+    { name: "subscriptionPlan", plan: () => ({ subscriptionPlan: "plan_1", buyer }), sessionCustomer: true },
+    { name: "quickPay", plan: () => ({ quickPay: { name: "Gift", amountMoney: { amount: 500, currency: "USD" } }, buyer }), sessionCustomer: true },
+  ];
+  for (const shape of shapes) {
+    let plan: CheckoutResolution | undefined;
+    const { fake, handler } = setup(() => plan!);
+    plan = shape.plan(fake);
+    const response = await handler(post(openPayload()));
+    equal(response.status, 200, `${shape.name}: ${JSON.stringify(captured().errors)}`);
+    const body = await answer(response);
+    equal(body.status, "open", shape.name);
+    const [create] = fake.callsTo("POST", /^\/v1\/checkout-sessions$/);
+    equal("customer_id" in create!.body, shape.sessionCustomer, `${shape.name} sends customer_id on the session`);
+    if (shape.sessionCustomer) equal(create!.body.customer_id, "cus_1", shape.name);
+    equal(create!.body.client_reference, "user-1", shape.name);
+    equal(fake.sessions.get(body.checkout_session_id)!.customer_id, "cus_1", `${shape.name} acts for the buyer`);
+  }
+});
+
+test("an order that isn't the named buyer's is checkout_unavailable before anything is created or replaced", async () => {
+  for (const owner of [undefined, "cus_other"]) {
+    let orderId = "";
+    const { fake, handler } = setup(() => ({ order: orderId, buyer: { customerId: "cus_1" } }));
+    orderId = fake.seedOrder("mer_self", owner);
+    // The real buyer's open checkout on that order.
+    const victim = fake.seedSession({ order_id: orderId, customer_id: owner ?? null });
+    const response = await handler(post(openPayload()));
+    equal(response.status, 404, String(owner));
+    equal((await answer(response)).error, { code: "checkout_unavailable", message: "This checkout cannot be opened.", retryable: false });
+    equal(fake.callsTo("POST", /.*/).length, 0, "nothing is created, replaced or minted");
+    equal(victim.status, "open", "the real buyer's checkout is untouched");
+    const logged = captured().errors.join("\n");
+    assert(logged.includes(`order ${orderId}`) && logged.includes(owner ? `customer ${owner}` : "no customer"), logged);
+    assert(logged.includes("set customer_id when you create the order"), logged);
+  }
+});
+
+test("an order ID Flint doesn't know is checkout_unavailable for a named buyer", async () => {
+  const { fake, handler } = setup({ order: "ord_missing", buyer: { customerId: "cus_1" } });
+  const response = await handler(post(openPayload()));
+  equal(response.status, 404);
+  equal((await answer(response)).error.code, "checkout_unavailable");
+  equal(fake.callsTo("POST", /.*/).length, 0);
+});
+
+test("the buyer's own order is read once, then opened", async () => {
+  let orderId = "";
+  const { fake, handler } = setup(() => ({ order: orderId, buyer: { customerId: "cus_1" } }));
+  orderId = fake.seedOrder("mer_self", "cus_1");
+  equal((await answer(await handler(post(openPayload())))).status, "open");
+  equal(fake.callsTo("GET", /^\/v1\/orders\//).length, 1);
+});
+
+test("a tab's own session that a race moved to another customer's order is not mounted", async () => {
+  let orderId = "";
+  const { fake, handler } = setup(() => ({ order: orderId, buyer: { customerId: "cus_1" } }));
+  orderId = fake.seedOrder("mer_self", "cus_1");
+  // The order read says cus_1; the session Flint mints for says otherwise (the backstop).
+  const owned = fake.seedSession({ order_id: orderId, customer_id: "cus_other" });
+  const response = await handler(post(openPayload({ checkout_session_id: owned.checkout_session_id, mount_secret: owned.mount_secret })));
+  equal(response.status, 500);
+  equal((await answer(response)).mount, undefined);
+});
+
+test("a create Flint refuses with 400 logs the call, the status, the field and the request ID", async () => {
+  const { fake, handler } = setup();
+  fake.override("POST", /^\/v1\/checkout-sessions$/, () =>
+    apiError(400, "INVALID_REQUEST", { param: "customer_id", details: [{ code: "UNKNOWN_FIELD", param: "customer_id" }] }),
+  );
+  const response = await handler(post(openPayload()));
+  equal(response.status, 500);
+  equal((await answer(response)).error, {
+    code: "internal_error",
+    message: "The checkout route failed; its server log has the cause.",
+    retryable: true,
+  });
+  const [logged] = captured().errors;
+  assert(
+    logged?.includes("creating the quick_pay checkout session (POST /v1/checkout-sessions)") &&
+      logged.includes("400 INVALID_REQUEST at customer_id") &&
+      logged.includes("req_fake"),
+    String(logged),
+  );
 });
 
 test("a changed cart under the same checkout ID answers checkout_changed", async () => {

@@ -26,8 +26,8 @@ describe("the package", () => {
     for (const range of Object.values(ranges)) expect(range).not.toMatch(/^(catalog|workspace):/);
   });
 
-  it("keeps the browser entry under 15 kB minified", async () => {
-    expect(await minifiedSize("src/browser/index.ts")).toBeLessThan(15_000);
+  it("keeps the browser entry, overlay included, under 25 kB minified", async () => {
+    expect(await minifiedSize("src/browser/index.ts")).toBeLessThan(25_000);
   });
 
   it("adds little to the browser entry in the React entry", async () => {

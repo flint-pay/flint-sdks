@@ -14,7 +14,14 @@ import { runtime } from "./runtime.js";
 
 
 export interface CheckoutBuyer {
-  /** Sent as `customer_id`. */
+  /**
+   * The buyer's customer. With `items`, `subscriptionPlan` or `quickPay` it is sent as
+   * `customer_id` on the order or session the kit creates. With `order`, the session takes
+   * the order's own customer: set `customer_id` when you create the order. The kit then
+   * reads the order first (`GET /v1/orders/{id}`, so the credential needs to read orders)
+   * and answers `checkout_unavailable` for an order that belongs to another customer, or
+   * to none, before it creates or replaces anything.
+   */
   customerId?: string;
   /** Sent as `prefill.email`. */
   email?: string;
@@ -41,6 +48,10 @@ interface ResolutionFields {
   platformFeeRule?: Record<string, unknown>;
 }
 
+/** How a `quickPay` amount is classified for ACH debit, as the API's `product_type`. */
+export type QuickPayProductType = "physical" | "digital" | "service" | "fee";
+const QUICK_PAY_PRODUCT_TYPES: ReadonlySet<string> = new Set<QuickPayProductType>(["physical", "digital", "service", "fee"]);
+
 /** What `resolve` returns: exactly one of `order`, `items`, `subscriptionPlan` or `quickPay`. */
 export type CheckoutResolution = ResolutionFields &
   (
@@ -54,8 +65,13 @@ export type CheckoutResolution = ResolutionFields &
         quickPay?: never;
       }
     | {
-        /** A named amount. Take the amount from your own data, never from the request. */
-        quickPay: { name: string; amountMoney: { amount: number; currency: string } };
+        /**
+         * A named amount. Take the amount from your own data, never from the request.
+         * `productType` classifies it, sent as `quick_pay_item.product_type`: `physical`,
+         * `digital` and `service` let the checkout offer ACH debit, which an unclassified
+         * amount or a `fee` never does.
+         */
+        quickPay: { name: string; amountMoney: { amount: number; currency: string }; productType?: QuickPayProductType };
         order?: never;
         items?: never;
         subscriptionPlan?: never;
@@ -107,6 +123,15 @@ const RESERVED_SESSION_FIELDS = [
 ] as const;
 
 const RESOURCE_ID = /^[A-Za-z0-9_]{1,255}$/;
+/** The create warning Flint returns when it leaves ACH debit out for want of a classification. */
+const ACH_PURPOSE_UNRESOLVED = "ach_transaction_purpose_unresolved";
+/**
+ * How long `mount` waits before each retry of an OPERATION_IN_PROGRESS answer, in
+ * milliseconds. Flint answers it for a moment while the order's balance settles, such as
+ * when the buyer comes back from Affirm and resumeCheckout mounts the checkout at once.
+ */
+export const MOUNT_BUSY_RETRY_MS = [500, 1000, 2000];
+const MAX_BUSY_WAIT_MS = 2000;
 const HEADER_TOKEN = /^[!#$%&'*+.^_`|~0-9a-z-]+$/;
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -120,6 +145,19 @@ class ConfigurationError extends Error {
 
 /** The tab's secret does not open this session here. */
 class NotOwnedError extends Error {}
+
+/** Which of the kit's own Flint calls an error came from, for the server log. */
+const failedCalls = new WeakMap<FlintApiError, string>();
+
+/** Runs one of the kit's Flint calls, naming it on the error Flint answers with. */
+async function labelled<T>(call: string, run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (error instanceof FlintApiError && !failedCalls.has(error)) failedCalls.set(error, call);
+    throw error;
+  }
+}
 
 /** A finished session. Outcome and order ID are Flint's, passed through as read. */
 function complete(checkoutSessionId: string, session: Record<string, unknown>, outcome: string): RouteAnswer {
@@ -138,6 +176,8 @@ interface RequestContext {
   pageUrl: string | undefined;
   merchantId: string | undefined;
   buyerIp: string | undefined;
+  /** `resolve`'s `buyer.customerId`: the session must act for this customer. */
+  customerId?: string | undefined;
 }
 
 function str(value: unknown): string | undefined {
@@ -177,6 +217,24 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
     }
   }
   const usesToken = config.credential.kind === "token";
+  let achWarned = false;
+
+  /**
+   * Flint created the session but can't offer ACH debit it was asked to: the amount or
+   * items have no classification (a `quickPay` without `productType`, or catalog items
+   * whose products have none). The buyer sees the other methods, so say it once, where
+   * the developer looks.
+   */
+  function warnAchUnavailable(body: unknown, quickPay: boolean): void {
+    if (achWarned || !isRecord(body) || !isRecord(body["meta"])) return;
+    const warnings = body["meta"]["warnings"];
+    if (!Array.isArray(warnings)) return;
+    const warning = warnings.find((item) => isRecord(item) && item["code"] === ACH_PURPOSE_UNRESOLVED);
+    if (!warning) return;
+    achWarned = true;
+    const message = `@flintpay/js/server: ${ACH_PURPOSE_UNRESOLVED}: ${String(warning["message"] ?? "ACH debit is unavailable.")}`;
+    runtime.warn(quickPay ? `${message} With quickPay, set productType.` : message);
+  }
 
   function matchOrigin(origin: string | null): { allowed: boolean; exact: boolean } {
     if (!origin || !canonicalOrigin(origin)) return { allowed: false, exact: false };
@@ -216,17 +274,66 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
     return value;
   }
 
+  /** A session acts for its order's customer: refuse one that isn't the buyer `resolve` named. */
+  function checkCustomer(ctx: RequestContext, session: Record<string, unknown>): void {
+    if (!ctx.customerId) return;
+    const customer = str(session["customer_id"]);
+    if (customer === ctx.customerId) return;
+    const order = str(session["order_id"]);
+    throw new ConfigurationError(
+      `resolve named buyer.customerId ${ctx.customerId}, but the checkout's order${order ? ` ${order}` : ""} belongs to ${customer ? `customer ${customer}` : "no customer"}. A checkout on an order acts for the order's customer: set customer_id when you create the order, and return that order only to its buyer.`,
+    );
+  }
+
+  /**
+   * Before anything is written for an existing order, checks it belongs to the buyer `resolve`
+   * named. The order ID may come from the buyer's request, so a mismatch is the buyer's
+   * `checkout_unavailable`, not a 500: otherwise a buyer could replace, and so end, another
+   * buyer's open checkout. The server log still says why.
+   */
+  async function checkOrderBuyer(ctx: RequestContext, orderId: string): Promise<void> {
+    const refuse = (why: string): never => {
+      runtime.logError(
+        `@flintpay/js/server: refused to open order ${orderId} for buyer.customerId ${ctx.customerId}: ${why}. A checkout on an order acts for the order's customer: set customer_id when you create the order, and return that order only to its buyer. The route answered 404 checkout_unavailable.`,
+      );
+      throw new FlintRouteError(404, "checkout_unavailable", "This checkout cannot be opened.");
+    };
+    let order: Record<string, unknown>;
+    try {
+      order = await labelled("reading the order (GET /v1/orders/{id})", () =>
+        apiRequest(config, { method: "GET", path: `/v1/orders/${encodeURIComponent(orderId)}`, merchantId: ctx.merchantId }),
+      );
+    } catch (error) {
+      if (error instanceof FlintApiError && error.status === 404) return refuse("Flint has no such order");
+      throw error;
+    }
+    const customer = str(order["customer_id"]);
+    if (customer !== ctx.customerId) refuse(`it belongs to ${customer ? `customer ${customer}` : "no customer"}`);
+  }
+
   async function mint(ctx: RequestContext, sessionId: string, mountSecret: string): Promise<RouteAnswer> {
-    const result = await callApi(config, {
-      method: "POST",
-      path: `/v1/checkout-sessions/${encodeURIComponent(sessionId)}/mount-tokens`,
-      body: ctx.pageUrl === undefined ? { mount_secret: mountSecret } : { mount_secret: mountSecret, page_url: ctx.pageUrl },
-      merchantId: ctx.merchantId,
-      buyerIp: ctx.buyerIp,
-    });
+    const call = () =>
+      callApi(config, {
+        method: "POST",
+        path: `/v1/checkout-sessions/${encodeURIComponent(sessionId)}/mount-tokens`,
+        body: ctx.pageUrl === undefined ? { mount_secret: mountSecret } : { mount_secret: mountSecret, page_url: ctx.pageUrl },
+        merchantId: ctx.merchantId,
+        buyerIp: ctx.buyerIp,
+      });
+    let result = await call();
+    // A refused mint minted nothing, so asking again is safe.
+    for (const delay of MOUNT_BUSY_RETRY_MS) {
+      if (result.status !== 409) break;
+      const busy = FlintApiError.fromResponse(result.status, result.body, result.headers);
+      if (busy.code !== "OPERATION_IN_PROGRESS") break;
+      const after = Number(busy.retryAfter) * 1000;
+      await new Promise((resolve) => setTimeout(resolve, after > 0 ? Math.min(after, MAX_BUSY_WAIT_MS) : delay));
+      result = await call();
+    }
     if (result.status === 200 || result.status === 201) {
       const data = dataOf(result);
       const session = isRecord(data["checkout_session"]) ? data["checkout_session"] : {};
+      checkCustomer(ctx, session);
       const id = str(session["checkout_session_id"]) ?? sessionId;
       const outcome = str(session["completion_outcome"]);
       if (outcome) return complete(id, session, outcome);
@@ -245,11 +352,14 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
     const error = FlintApiError.fromResponse(result.status, result.body, result.headers);
     if (result.status === 409 && error.code === "ACTION_NOT_ALLOWED" && error.reason === "terminal_status") {
       // The secret matched, so the tab owns this session: report how it ended.
-      const session = await apiRequest(config, {
-        method: "GET",
-        path: `/v1/checkout-sessions/${encodeURIComponent(sessionId)}`,
-        merchantId: ctx.merchantId,
-      });
+      const session = await labelled("reading the checkout session (GET /v1/checkout-sessions/{id})", () =>
+        apiRequest(config, {
+          method: "GET",
+          path: `/v1/checkout-sessions/${encodeURIComponent(sessionId)}`,
+          merchantId: ctx.merchantId,
+        }),
+      );
+      checkCustomer(ctx, session);
       const outcome = str(session["completion_outcome"]);
       if (outcome) return complete(sessionId, session, outcome);
       // Flint's own words, passed through: a newer status reaches the page unchanged.
@@ -262,24 +372,31 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
     ) {
       throw new NotOwnedError();
     }
+    failedCalls.set(error, "minting a mount token (POST /v1/checkout-sessions/{id}/mount-tokens)");
     throw error;
   }
 
   async function createSession(ctx: RequestContext, body: Record<string, unknown>, key: string): Promise<Record<string, unknown>> {
-    return apiRequest(config, {
-      method: "POST",
-      path: "/v1/checkout-sessions",
-      body,
-      idempotencyKey: key,
-      merchantId: ctx.merchantId,
-      buyerIp: ctx.buyerIp,
+    return labelled(`creating the ${String(body["type"])} checkout session (POST /v1/checkout-sessions)`, async () => {
+      const result = await callApi(config, {
+        method: "POST",
+        path: "/v1/checkout-sessions",
+        body,
+        idempotencyKey: key,
+        merchantId: ctx.merchantId,
+        buyerIp: ctx.buyerIp,
+      });
+      const data = dataOf(result);
+      warnAchUnavailable(result.body, body["type"] === "quick_pay");
+      return data;
     });
   }
 
   function buildSessionBody(ctx: RequestContext, plan: CheckoutResolution, target: Record<string, unknown>): Record<string, unknown> {
     const body: Record<string, unknown> = { ...(plan.session ?? {}), ...target, surface: "embedded", page_origin: ctx.origin };
     const buyer = plan.buyer;
-    if (buyer?.customerId) body["customer_id"] = buyer.customerId;
+    // A session on an order takes the order's customer, and its create refuses customer_id.
+    if (buyer?.customerId && target["type"] !== "order") body["customer_id"] = buyer.customerId;
     if (buyer?.email) body["prefill"] = { email: buyer.email };
     if (buyer?.reference) body["client_reference"] = buyer.reference;
     if (plan.metadata) body["metadata"] = plan.metadata;
@@ -377,6 +494,10 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
       if (!isRecord(quick) || !str(quick["name"]) || !isRecord(quick["amountMoney"])) {
         throw new ConfigurationError("resolve's quickPay needs a name and amountMoney.");
       }
+      const productType = quick["productType"];
+      if (productType !== undefined && (typeof productType !== "string" || !QUICK_PAY_PRODUCT_TYPES.has(productType))) {
+        throw new ConfigurationError("resolve's quickPay productType must be physical, digital, service or fee.");
+      }
     }
     if (plan.session !== undefined) {
       if (!isRecord(plan.session)) throw new ConfigurationError("resolve's session must be an object.");
@@ -408,10 +529,12 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
     if (resolved instanceof Response) return resolved;
     const plan = validateResolution(resolved);
     ctx.merchantId = usesToken ? plan.merchantId : str(plan.merchantId);
+    ctx.customerId = str(plan.buyer?.customerId);
     ctx.buyerIp = await resolveBuyerIp(ctx.request);
     const key = `flint-js/v1/${base64UrlEncode(await sha256(utf8(checkoutId)))}`;
     let answer: RouteAnswer;
     if (plan.order !== undefined) {
+      if (ctx.customerId) await checkOrderBuyer(ctx, plan.order);
       answer = await sessionForOrder(ctx, plan, plan.order, key, { sessionId: tabSessionId, mountSecret: tabSecret });
     } else if (plan.items !== undefined) {
       const orderBody: Record<string, unknown> = {
@@ -420,14 +543,16 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
       if (plan.buyer?.customerId) orderBody["customer_id"] = plan.buyer.customerId;
       if (plan.metadata) orderBody["metadata"] = plan.metadata;
       if (plan.buyer?.reference) orderBody["client_reference"] = plan.buyer.reference;
-      const order = await apiRequest(config, {
-        method: "POST",
-        path: "/v1/orders",
-        body: orderBody,
-        idempotencyKey: key,
-        merchantId: ctx.merchantId,
-        buyerIp: ctx.buyerIp,
-      });
+      const order = await labelled("creating the order for resolve's items (POST /v1/orders)", () =>
+        apiRequest(config, {
+          method: "POST",
+          path: "/v1/orders",
+          body: orderBody,
+          idempotencyKey: key,
+          merchantId: ctx.merchantId,
+          buyerIp: ctx.buyerIp,
+        }),
+      );
       const orderId = str(order["order_id"]);
       if (!orderId) throw new ConfigurationError("Flint created an order without an order_id.");
       answer = await sessionForOrder(ctx, plan, orderId, key, { sessionId: tabSessionId, mountSecret: tabSecret });
@@ -438,10 +563,12 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
         if (plan.subscriptionTerms !== undefined) target["subscription_terms"] = plan.subscriptionTerms;
       } else {
         const quick = plan.quickPay!;
-        target = {
-          type: "quick_pay",
-          quick_pay_item: { name: quick.name, amount_money: { amount: quick.amountMoney.amount, currency: quick.amountMoney.currency } },
+        const item: Record<string, unknown> = {
+          name: quick.name,
+          amount_money: { amount: quick.amountMoney.amount, currency: quick.amountMoney.currency },
         };
+        if (quick.productType !== undefined) item["product_type"] = quick.productType;
+        target = { type: "quick_pay", quick_pay_item: item };
       }
       answer = await mintCreated(ctx, await createSession(ctx, buildSessionBody(ctx, plan, target), key));
     }
@@ -493,7 +620,8 @@ export function createCheckoutHandler(config: ApiConfig, options: CheckoutHandle
         return new FlintRouteError(409, "merchant_not_ready", "This store cannot take payments yet.");
       }
       runtime.logError(
-        `@flintpay/js/server: Flint refused the request: ${error.status} ${error.code}${error.param ? ` at ${error.param}` : ""}: ${error.message}${error.requestId ? ` (${error.requestId})` : ""}`,
+        `@flintpay/js/server: Flint refused ${failedCalls.get(error) ?? "a request"} with ${error.status} ${error.code}${error.param ? ` at ${error.param}` : ""}: ${error.message}${error.requestId ? ` (request ${error.requestId})` : ""}. The route answered 500 internal_error: the cause is in this route's resolve or the kit, not the buyer's request.`,
+        error,
       );
       return new FlintRouteError(500, "internal_error", "The checkout route failed; its server log has the cause.");
     }

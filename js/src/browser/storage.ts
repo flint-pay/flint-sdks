@@ -55,6 +55,9 @@ function writeRecords(records: CheckoutRecord[]): void {
   }
 }
 
+/** Whether records reach sessionStorage, so they are still here when the tab comes back to this page. */
+export const recordsPersist = () => !broken;
+
 export const findByKey = (key: string) => readRecords().find((r) => r.key === key);
 
 export const findBySession = (checkoutSessionId: string) => readRecords().find((r) => r.checkout_session_id === checkoutSessionId);

@@ -3,6 +3,7 @@
 // Written as closures, and internal names end in `_`, to keep the bundle small.
 import type { CheckoutErrorCode, CompletionOutcome, Json, RouteAnswer, RouteMount, RouteMountRequest } from "../contract.js";
 import { containsServerCredential, looksLikeServerCredential } from "./guard.js";
+import { FRAME_READY_TIMEOUT_MS, openShell, type Shell } from "./overlay.js";
 import { connect, errorAnswer, type AuthAnswer, type Channel, type ProtocolMessage } from "./protocol.js";
 import { callRoute, checkoutError, type CheckoutError, type CredentialsOption, type HeadersOption, type RouteTarget } from "./route.js";
 import {
@@ -11,6 +12,7 @@ import {
   newCheckoutId,
   putRecord,
   recordKey,
+  recordsPersist,
   removeRecord,
   updateRecord,
   type CheckoutRecord,
@@ -86,8 +88,19 @@ export const env = {
   },
 };
 
+export { FRAME_READY_TIMEOUT_MS };
+/**
+ * Whether `auto` overlays a top-level page. Off until the frame route is enabled in
+ * production (EMBEDDED_CHECKOUT_FRAME_ENABLED): without a `frame_url` the overlay
+ * reaches a new tab only after the route answers, past the click, where browsers may
+ * block it. Until then `auto` opens the new tab inside the click and the overlay is
+ * used only for an explicit `display: "overlay"`.
+ */
+export const AUTO_PREFERS_OVERLAY = false;
 export const FOCUS_CHECK_INTERVAL_MS = 5000;
 export const TAB_WATCH_INTERVAL_MS = 500;
+/** How long a new tab may load before a repeat press, finding it still not ready, closes it and starts again. */
+export const UNREADY_TAB_GRACE_MS = 10_000;
 
 interface Instance extends Checkout {
   isOpen_(): boolean;
@@ -103,13 +116,16 @@ function flintError(code: FlintError["code"], message: string): FlintError {
 
 const pageUrl = () => location.origin + location.pathname;
 
-function mountAddress(mountUrl: string, display: "new_tab" | "same_tab", token: string): string {
-  const url = new URL(mountUrl);
+function withDisplay(address: string, display: Presentation): URL {
+  const url = new URL(address);
   url.searchParams.set("flint_protocol", "1");
   url.searchParams.set("flint_display", display);
   url.hash = "";
-  return `${url}#mount_token=${encodeURIComponent(token)}`;
+  return url;
 }
+
+const mountAddress = (mountUrl: string, display: "new_tab" | "same_tab", token: string) =>
+  `${withDisplay(mountUrl, display)}#mount_token=${encodeURIComponent(token)}`;
 
 function sameAddress(a: string, b: string): boolean {
   try {
@@ -150,9 +166,17 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
   let state = State.Opening as State;
   let destroyed = false;
   let sessionId: string | null = null;
-  let presentation: "new_tab" | "same_tab" | undefined;
+  let presentation: Presentation | undefined;
+  let shell: Shell | undefined;
+  let frameTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The overlay already said `frame_blocked` and shows the shell's button. */
+  let frameBlockedSent = false;
+  /** The open answer's token, until the frame's first `ec.ready` takes it. */
+  let frameToken: string | undefined;
   let tab: Window | undefined;
   let tabLoaded = false;
+  /** When the tab was sent to the mount address. */
+  let tabSentAt = 0;
   let mountUrl: string | undefined;
   let channel: Channel | undefined;
   let completed = false;
@@ -208,6 +232,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
   }
   function stopTab(): void {
     stopTabTimer();
+    clearTimeout(frameTimer);
     clearTimeout(trailing);
     trailing = undefined;
     channel?.detach_();
@@ -215,11 +240,31 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     removeEventListener("focus", onFocus);
     document.removeEventListener("visibilitychange", onFocus);
   }
-  function finish(): void {
+  function dropShell(): void {
+    clearTimeout(frameTimer);
+    shell?.remove_();
+    shell = undefined;
+  }
+  /**
+   * Ends the checkout. An overlay Checkout has drawn in stays up, with its channel, so
+   * the buyer reads the receipt or the ended state and closes it.
+   */
+  function finish(keepShell?: boolean): void {
     state = State.Done;
-    stopTab();
+    if (keepShell) {
+      clearTimeout(frameTimer);
+      shell?.busy_(false);
+    } else {
+      stopTab();
+      dropShell();
+    }
     removeEventListener("pageshow", onPageShow);
     if (registry.get(key) === instance) registry.delete(key);
+  }
+  const keepOverlay = () => presentation === "overlay" && !!channel?.established_();
+  function unlock(): void {
+    inFlight = false;
+    shell?.busy_(false);
   }
   function close(): void {
     emitClose();
@@ -231,7 +276,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     inFlight = false;
     const record = current();
     if (record) removeRecord(record.checkout_id);
-    finish();
+    finish(keepOverlay());
     emit("complete", checkout);
   }
   function finishExpired(checkoutSessionId: string, reason: string): void {
@@ -239,7 +284,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     inFlight = false;
     const record = current();
     if (record) removeRecord(record.checkout_id);
-    finish();
+    finish(keepOverlay());
     emit("expired", { checkoutSessionId, reason });
   }
   function fail(error: CheckoutError, record: CheckoutRecord): void {
@@ -318,8 +363,27 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     handleAnswer(result.answer);
   }
 
+  function setPresentation(p: Presentation): void {
+    presentation = p;
+    const record = current();
+    if (record) updateRecord(record.checkout_id, { display: p });
+  }
+
   function show(m: RouteMount): void {
     mountUrl = m.mount_url;
+    if (presentation === "overlay") {
+      if (m.frame_url) return showFrame(m.frame_url, m.token);
+      // The route answered after the shell's button showed (FRAME_READY_TIMEOUT_MS):
+      // `blocked` went out then, and the buyer's click on that button goes on.
+      if (frameBlockedSent) return awaitClick();
+      // Checkout serves no frame here. Go on to a new tab while the click may still
+      // allow one, then the same tab; in a frame, the shell's button.
+      emit("blocked", { reason: "frame_blocked", display: "overlay" });
+      tab = env.openTab_() ?? undefined;
+      if (!tab && !env.isTopLevel_()) return awaitClick();
+      dropShell();
+      setPresentation(tab ? "new_tab" : "same_tab");
+    }
     const record = current();
     if (presentation === "same_tab") {
       if (record) updateRecord(record.checkout_id, { left_for: "same_tab", page_href: location.href });
@@ -338,6 +402,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
       return close();
     }
     tabLoaded = true;
+    tabSentAt = Date.now();
     state = State.Mounted;
     stopTabTimer();
     tabTimer = setInterval(() => {
@@ -350,9 +415,45 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     document.addEventListener("visibilitychange", onFocus);
   }
 
+  /**
+   * The shell, opened at the press (or on the way back from a payment step). Its
+   * FRAME_READY_TIMEOUT_MS run from then, not from the route's answer: the buyer has
+   * been looking at it since, so a slow route and a refused frame together still get
+   * the button at FRAME_READY_TIMEOUT_MS. A frame that says `ec.ready` later hides it.
+   */
+  function openOverlay(): Shell {
+    if (shell) return shell;
+    shell = openShell(() => instance.close(), continueFromShell);
+    frameTimer = setTimeout(() => {
+      if (state !== State.AwaitingClick && !channel?.established_()) blockedHere("frame_blocked");
+    }, FRAME_READY_TIMEOUT_MS);
+    return shell;
+  }
+
+  function showFrame(frameUrl: string, token: string): void {
+    const src = withDisplay(frameUrl, "overlay");
+    frameToken = token;
+    state = State.Mounted;
+    channel?.detach_();
+    channel = connect(openOverlay().frame_(String(src)), src.origin, handlers);
+  }
+
+  /** The overlay cannot go on: say so, and offer the next presentation behind a click. */
+  function blockedHere(reason: string): void {
+    if (reason === "frame_blocked") frameBlockedSent = true;
+    emit("blocked", { reason, display: "overlay" });
+    shell?.fallback_();
+  }
+
   // The result without a channel.
 
   function onPageShow(event: PageTransitionEvent): void {
+    // Back from a payment step with the browser's Back button, restored as it left: the
+    // overlay is still here, so a later visit with the session's ID is not that return.
+    if (event.persisted && presentation === "overlay") {
+      const record = current();
+      if (record?.left_for) updateRecord(record.checkout_id, { left_for: undefined, page_href: undefined });
+    }
     // Back from a same-tab checkout, or a new tab that never became ready, restored
     // from the back/forward cache: the next press opens again.
     if (event.persisted && !ended()
@@ -407,15 +508,27 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     start_(id: string) {
       if (!mine(id)) return;
       readyFired = true;
-      emit("ready", { checkoutSessionId: id, display: "new_tab" });
+      clearTimeout(frameTimer);
+      shell?.started_();
+      emit("ready", { checkoutSessionId: id, display: presentation === "overlay" ? "overlay" : "new_tab" });
     },
     payment_(flight: boolean) {
       if (ended() || !sessionId) return;
       inFlight = flight;
+      shell?.busy_(flight);
       if (flight) emit("confirmed", { checkoutSessionId: sessionId });
     },
-    complete_(checkout: CheckoutEvents["complete"]) {
-      if (mine(checkout.checkoutSessionId)) finishComplete(checkout);
+    complete_(checkout: CheckoutEvents["complete"], redirectUrl?: string) {
+      if (!mine(checkout.checkoutSessionId)) return;
+      finishComplete(checkout);
+      // An overlay follows the session's success address, which is on the page's origin.
+      try {
+        if (presentation === "overlay" && redirectUrl && new URL(redirectUrl).origin === location.origin) {
+          env.navigate_(redirectUrl);
+        }
+      } catch {
+        // Not an address: the overlay stays on the receipt.
+      }
     },
     error_(messages: ProtocolMessage[], continueUrl?: string) {
       if (ended()) return;
@@ -428,15 +541,51 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     },
     closeRequest_() {
       inFlight = false;
-      if (!ended()) close();
+      if (!closeSent) close();
+    },
+    navigate_(url: string) {
+      // A frame can't leave for a payment page itself: the top window goes, and the
+      // buyer comes back to this page with the session's ID, where resumeCheckout
+      // reopens the overlay. A new tab navigates itself.
+      if (ended() || presentation !== "overlay" || !channel?.established_()) return "refused";
+      const record = current();
+      if (!record?.mount_secret) return "refused";
+      updateRecord(record.checkout_id, { left_for: "payment_step", page_href: location.href });
+      // Without storage the buyer would come back to a page that can't reopen the
+      // checkout: stay, and Checkout offers another way to pay.
+      if (!recordsPersist()) {
+        updateRecord(record.checkout_id, { left_for: undefined, page_href: undefined });
+        return "unsupported";
+      }
+      // Answer Checkout first: the page is leaving.
+      setTimeout(() => env.navigate_(url));
+      return "going";
     },
     blocked_(reason: string) {
-      if (!ended()) emit("blocked", { reason, display: "new_tab" });
+      if (ended()) return;
+      if (presentation === "overlay") blockedHere(reason);
+      else emit("blocked", { reason, display: "new_tab" });
     },
     protocolError_(message: string) {
-      if (!ended()) emit("error", checkoutError("protocol_error", message));
+      // The channel is gone, and with it any word that a payment ended: unlock closing,
+      // and offer a new tab instead of a frame that can no longer talk to the page.
+      unlock();
+      if (ended()) return;
+      emit("error", checkoutError("protocol_error", message));
+      shell?.fallback_();
     },
-    ready_: () => ({ locale, display: "new_tab" as const }),
+    async ready_() {
+      // A new document. Checkout reports a payment only when its state changes, so a
+      // reloaded frame that is idle never says so.
+      unlock();
+      const base = { status: "success" as const, locale, display: presentation === "overlay" ? "overlay" as const : "new_tab" as const };
+      if (presentation !== "overlay") return base;
+      // A frame gets the open answer's token once; a reloaded frame gets a fresh one.
+      const token = frameToken;
+      frameToken = undefined;
+      const answer = token ? { status: "success" as const, credential: token } : await freshCredential();
+      return answer.status === "success" ? { ...base, credential: answer.credential } : answer;
+    },
   };
 
   async function freshCredential(): Promise<AuthAnswer> {
@@ -468,6 +617,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     updateRecord(record.checkout_id, { display: "same_tab", left_for: "same_tab", page_href: location.href });
     closeTab();
     stopTab();
+    dropShell();
     presentation = "same_tab";
     const address = new URL(continueUrl);
     address.searchParams.set("flint_display", "same_tab");
@@ -475,23 +625,43 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
     env.navigate_(`${address}#mount_token=${encodeURIComponent(answer.mount.token)}`);
   }
 
-  function awaitClick(reason: string, display: Presentation): void {
+  /** Waits for a fresh click on the shell's button, or the merchant's `continueInNewTab`. */
+  function awaitClick(reason?: string, display?: Presentation): void {
     state = State.AwaitingClick;
-    emitLater("blocked", { reason, display });
+    if (reason) emitLater("blocked", { reason, display: display as Presentation });
+    openOverlay().fallback_();
   }
 
-  function continueInNewTab(): void {
-    if (ended()) return;
-    if (presentation === "new_tab" && tab && !tab.closed) return tab.focus();
-    const opened = env.openTab_();
-    if (!opened) return emitLater("blocked", { reason: "popup_blocked", display: "new_tab" });
+  /** Leaves the overlay, or a blocked start, for a new tab or the same tab. */
+  function switchTo(p: "new_tab" | "same_tab"): void {
     stopTab();
-    tab = opened;
-    tabLoaded = false;
-    presentation = "new_tab";
-    if (state === State.Opening) return; // The pending answer uses the tab.
+    dropShell();
+    presentation = p;
+    if (state === State.Opening) return; // The pending answer uses it.
     const record = current();
     void (record?.mount_secret ? remount(record) : openRoute());
+  }
+
+  function continueInNewTab(): boolean {
+    if (ended()) return true;
+    if (presentation === "new_tab" && tab && !tab.closed) {
+      tab.focus();
+      return true;
+    }
+    const opened = env.openTab_();
+    if (!opened) {
+      emitLater("blocked", { reason: "popup_blocked", display: "new_tab" });
+      return false;
+    }
+    tab = opened;
+    tabLoaded = false;
+    switchTo("new_tab");
+    return true;
+  }
+
+  /** The shell's button. Where no tab opens even from a click, a top-level page goes on in this one. */
+  function continueFromShell(): void {
+    if (!continueInNewTab() && env.isTopLevel_()) switchTo("same_tab");
   }
 
   const instance = {
@@ -526,25 +696,43 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
       destroyed = true;
       listeners.clear();
     },
-    continueInNewTab,
+    continueInNewTab(): void {
+      continueInNewTab();
+    },
     /**
      * True while a repeat press should get this instance back: until it ends, unless it
-     * left by the same tab or its new tab closed after a channel. A tab whose handle the
-     * page's opener policy cut never had a channel, so the press continues it.
+     * left by the same tab, its new tab closed after a channel, or its new tab never
+     * became ready within UNREADY_TAB_GRACE_MS. A tab whose handle the page's opener
+     * policy cut never had a channel, so the press continues it. A tab still open that
+     * never said `ec.start` after that long may be a document that can't go on (one
+     * reloaded while it redeemed its token shows "go back"): the press closes it and
+     * starts again rather than focusing it. Before then it is only loading, and is focused.
      */
-    isOpen_: () => !ended() && (state !== State.Mounted
-      || (presentation === "new_tab" && !!tab && (!tab.closed || !channel?.established_()))),
+    isOpen_: () => !ended() && (state !== State.Mounted || presentation === "overlay"
+      || (presentation === "new_tab" && !!tab && (tab.closed
+        ? !channel?.established_()
+        : readyFired || Date.now() - tabSentAt < UNREADY_TAB_GRACE_MS))),
     reuse_(): void {
-      // Focuses a live tab, or opens a new one with a fresh token.
-      if (state === State.AwaitingClick || state === State.Mounted) continueInNewTab();
+      // Focuses a live tab, or opens a new one with a fresh token. A live overlay holds
+      // the page already.
+      if (state === State.AwaitingClick || (state === State.Mounted && presentation !== "overlay")) continueInNewTab();
     },
-    /** A repeat press found this checkout's tab gone: report it closed so a fresh one opens. */
+    /** A repeat press found this checkout's tab gone or stuck: close it and report it closed, once, so a fresh one opens. */
     discard_(): void {
-      if (!ended()) close();
+      if (ended()) return;
+      closeTab();
+      close();
     },
-    start_(requested: Display): void {
-      const display = requested === "overlay" ? "auto" : requested; // The overlay ships in 1B.
+    start_(display: Display): void {
       addEventListener("pageshow", onPageShow);
+      const top = env.isTopLevel_();
+      // `auto` overlays a top-level page once AUTO_PREFERS_OVERLAY is on. A page inside a
+      // frame goes to a new tab: the frame route lets only the page's own origin frame Checkout.
+      if (display === "overlay" || (display === "auto" && AUTO_PREFERS_OVERLAY && top)) {
+        presentation = "overlay";
+        openOverlay();
+        return void openRoute();
+      }
       if (display !== "same_tab") {
         tab = env.openTab_() ?? undefined;
         if (tab) {
@@ -553,7 +741,7 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
         }
       }
       // Inside a frame the library never navigates: the mount route refuses frames.
-      if (!env.isTopLevel_()) {
+      if (!top) {
         return display === "same_tab" ? awaitClick("frame_blocked", "same_tab") : awaitClick("popup_blocked", "new_tab");
       }
       if (display === "new_tab") return awaitClick("popup_blocked", "new_tab");
@@ -569,9 +757,14 @@ function createCheckout(target: RouteTarget, key: string, body: Json | undefined
       if (ended()) return;
       if (!result.ok) return fail(result.error, record);
       if (result.answer.status !== "open") return handleAnswer(result.answer);
-      // Still open. A return from a payment step reopens the overlay once it ships (1B);
-      // until then, and for a buyer who came back from a same-tab checkout on purpose, it closed.
+      // Still open. A return from a payment step reopens the overlay; a buyer who came
+      // back from a same-tab checkout did so on purpose, so it closed.
       updateRecord(record.checkout_id, { left_for: undefined, page_href: undefined });
+      if (record.left_for === "payment_step" && result.answer.mount.frame_url) {
+        addEventListener("pageshow", onPageShow);
+        setPresentation("overlay");
+        return handleAnswer(result.answer);
+      }
       close();
     },
   };

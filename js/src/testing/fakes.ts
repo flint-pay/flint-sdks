@@ -5,6 +5,7 @@ import type { RouteRequest } from "../contract.js";
 
 export const CHECKOUT_ORIGIN = "https://checkout.flint.test";
 export const MOUNT_URL = `${CHECKOUT_ORIGIN}/checkout/mount/ckmp_v1.path`;
+export const FRAME_URL = `${CHECKOUT_ORIGIN}/checkout/frame/ckmp_v1.path`;
 
 export type RouteReply = { status: number; body: unknown; headers?: Record<string, string> } | "unreachable";
 
@@ -52,6 +53,13 @@ export function openAnswer(overrides: Record<string, unknown> = {}) {
   } as const;
 }
 
+/** An open answer whose mint carries a `frame_url`, as once the frame route serves. */
+export function frameAnswer(overrides: Record<string, unknown> = {}) {
+  const answer = openAnswer(overrides);
+  const body = answer.body as Record<string, any>;
+  return { status: 200, body: { ...body, mount: { ...body.mount, frame_url: FRAME_URL } } };
+}
+
 export function mountAnswer(overrides: Record<string, unknown> = {}) {
   const answer = openAnswer(overrides);
   const { mount_secret: _secret, ...body } = answer.body as Record<string, unknown>;
@@ -92,7 +100,8 @@ export class FakeCheckout {
   private nextId = 1;
   private waiting = new Map<number, (result: unknown) => void>();
 
-  constructor(private readonly tab: FakeTab) {}
+  /** `tab` is the window the page opened: a FakeTab, or a frame's window with a spied postMessage. */
+  constructor(private readonly tab: Pick<FakeTab, "postMessage">) {}
 
   /** Steps 1 to 4 of the handshake. Resolves with the page's second answer. */
   async handshake(origin = CHECKOUT_ORIGIN): Promise<Record<string, unknown>> {
