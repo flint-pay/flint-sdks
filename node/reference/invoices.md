@@ -100,7 +100,7 @@ Body model: [CollectInvoiceRequestInput](../models/CollectInvoiceRequest.md#coll
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `invoice_schedule_entry_id` | Optional | string | Optional. The schedule entry to collect. Only the earliest entry that is due and still has an outstanding balance can be collected; omit it to collect that entry. Not allowed on an invoice without a schedule. minLength: `1`. |
+| `invoice_schedule_entry_id` | Optional | string | Optional. The schedule entry to collect. Use currently_due_schedule_entry_id to identify the selected entry. Omit this field to collect that entry. Not allowed on an invoice without a schedule. minLength: `1`. |
 | `payment_method_id` | Optional | string | Optional. The customer's saved payment method to charge. Omit it to charge the invoice's `collection.payment_method_id`. The method must be active, belong to the invoice's customer, allow charges without the buyer present, and be a payment option the invoice allows. If the invoice has no method either, the request is refused. Only invoices collected automatically can be collected this way. minLength: `1`. |
 
 #### Response
@@ -775,7 +775,7 @@ listActivities(invoice_id: InputValue<string>,
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `sort_direction` | Optional | string | Sort direction. Defaults to desc. Default: `"desc"`. Values: `"asc"`, `"desc"`. |
-| `activity_type` | Optional | Array of string or string | Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [30 declared values](#invoiceslistactivities-input-activity_type--values). Values: [30 declared values](#invoiceslistactivities-input-activity_type--values). |
+| `activity_type` | Optional | Array of string or string | Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [31 declared values](#invoiceslistactivities-input-activity_type--values). Values: [31 declared values](#invoiceslistactivities-input-activity_type--values). |
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -808,6 +808,7 @@ listActivities(invoice_id: InputValue<string>,
 - `"late_fee_waived"`
 - `"credited"`
 - `"payment_failed"`
+- `"payment_canceled"`
 - `"payment_returned"`
 - `"reopened"`
 - `"credit_note_allocated"`

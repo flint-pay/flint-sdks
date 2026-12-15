@@ -414,7 +414,7 @@ $result = $client->shops->listListings('shop_01KEZF7C005VQBPV4FZHDZPAHE', [], ne
 
 ### shops.resolve
 
-Creates a hosted checkout session and its order from a cart. Reuse the same resolution context and idempotency key to retry the same cart.
+Creates a hosted checkout session and its order from a cart. Send the same private cart_key to reuse the cart's open checkout across tabs. Without cart_key, retry with the original resolution context and idempotency key.
 
 `POST /v1/shops/{shop_id}/resolve`
 

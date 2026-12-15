@@ -1,8 +1,5 @@
+import type { MerchantWebhookEnvelope } from './types-48.js';
 import type {
-    PartnerAppPlatformCapabilityPreviousAttributes,
-    PartnerAppPlatformCurrentTermsPreviousAttributes,
-    PartnerAppPlatformLimitsPreviousAttributes,
-    PartnerAppMerchantActionRouting,
     PartnerAppMerchantActionRoutingPreviousAttributes,
     PartnerAppPaymentSplits,
     PartnerAppPaymentSplitsPreviousAttributes,
@@ -10,20 +7,23 @@ import type {
     PartnerAppPermissionManifestEntryPreviousAttributes,
     PartnerAppPlatform,
     PartnerApp,
-    PartnerAppPlatformContact,
     PartnerAppMerchantReadiness,
     PartnerAppMerchantReadinessPreviousAttributes
 } from './types-54.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput, MerchantWebhookEnvelope } from './types-48.js';
-import type { PlatformFeeCap } from './types-60.js';
-import type { PlatformFeeCapPreviousAttributes, PlatformFeeRequest, PlatformFeeRequestInput } from './types-61.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-67.js';
-import type { ResponseMeta, ReturnActor } from './types-68.js';
+import type { PlatformFeeCap, PlatformFeeCapPreviousAttributes, PlatformFeeRequest, PlatformFeeRequestInput } from './types-61.js';
+import type {
+    ReturnBalancePaymentLink,
+    ResourceReference,
+    ResourceReferencePreviousAttributes,
+    ResponseMeta,
+    ReturnActor
+} from './types-68.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput, Order } from './types-49.js';
 import type { InputValue } from '../runtime.js';
 import type { AcceptPartnerAppPlatformTermsRequestInput } from './types-0.js';
 import type { CreatePartnerAppCredentialRequestInput, CreatePartnerAppRequestInput } from './types-13.js';
 import type { CheckoutSessionsListCustomerVerificationsParams } from './types-8.js';
-import type { RotatePartnerAppSecretRequestInput } from './types-72.js';
+import type { RotatePartnerAppSecretRequestInput } from './types-73.js';
 import type { UpdatePartnerAppRequestInput } from './types-83.js';
 import type { WebhookEventSource } from './types-85.js';
 import type { CheckoutBuyerContactRequest, CheckoutBuyerContactRequestInput } from './types-6.js';
@@ -38,13 +38,220 @@ import type {
     PaymentSourceCredentialStripePaymentMethod,
     PaymentSourceCredentialStripePaymentMethodInput
 } from './types-59.js';
-import type { Order } from './types-49.js';
-import type {
-    PaymentErrorSummary,
-    PaymentErrorSummaryPreviousAttributes,
-    PaymentClientActionURLPreviousAttributes
-} from './types-56.js';
-import type { StripePaymentClientAction, StripePaymentClientActionPreviousAttributes } from './types-75.js';
+/** One platform capability and whether the app can use it in live mode. */
+export type PartnerAppPlatformCapability = {
+    /**
+     * The platform capability. Value enum: "platform_fees", "merchant_onboarding",
+     * "create_merchants", "payment_splits".
+     */
+    "capability": "platform_fees" | "merchant_onboarding" | "create_merchants" | "payment_splits" | (string & {});
+    /**
+     * Why the capability is inactive. Present only while status is inactive. Value enum:
+     * "requirements_due", "pending_review", "not_approved", "rejected", "paused".
+     */
+    "inactive_reason"?: "requirements_due" | "pending_review" | "not_approved" | "rejected" | "paused" | (string & {});
+    /** Whether the capability works in live mode. Value enum: "active", "inactive". */
+    "status": "active" | "inactive" | (string & {});
+};
+export type PartnerAppPlatformCapabilityPreviousAttributes = {
+    /**
+     * The platform capability. Value enum: "platform_fees", "merchant_onboarding",
+     * "create_merchants", "payment_splits". anyOf[1] (Value): string. The platform capability.
+     * Value enum: "platform_fees", "merchant_onboarding", "create_merchants", "payment_splits".
+     * anyOf[2] (Value): null.
+     */
+    "capability"?: (("platform_fees" | "merchant_onboarding" | "create_merchants" | "payment_splits" | (string & {}))
+        | (null));
+    /**
+     * Why the capability is inactive. Present only while status is inactive. Value enum:
+     * "requirements_due", "pending_review", "not_approved", "rejected", "paused". anyOf[1]
+     * (Value): string. Why the capability is inactive. Present only while status is inactive.
+     * Value enum: "requirements_due", "pending_review", "not_approved", "rejected", "paused".
+     * anyOf[2] (Value): null.
+     */
+    "inactive_reason"?: (("requirements_due" | "pending_review" | "not_approved" | "rejected" | "paused" | (string & {}))
+        | (null));
+    /**
+     * Whether the capability works in live mode. Value enum: "active", "inactive". anyOf[1]
+     * (Value): string. Whether the capability works in live mode. Value enum: "active",
+     * "inactive". anyOf[2] (Value): null.
+     */
+    "status"?: (("active" | "inactive" | (string & {})) | (null));
+};
+/** The platform's support contact shown to merchants. */
+export type PartnerAppPlatformContact = {
+    /**
+     * Where the platform's merchants get support. Format: email. maxLength: 320. Example:
+     * "buyer@example.com".
+     */
+    "support_email": string;
+    /**
+     * Support phone number in E.164 format, such as +14155550123. Optional. pattern:
+     * ^\+[1-9][0-9]{1,14}$.
+     */
+    "support_phone"?: string;
+    /**
+     * The platform's website, as an https URL. Format: uri. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "website_url": string;
+};
+/**
+ * The current version of Flint's platform terms: the only version accept-platform-terms accepts.
+ */
+export type PartnerAppPlatformCurrentTerms = {
+    /**
+     * When accepting this version becomes required. Until then an earlier accepted version keeps
+     * the platform_terms requirement met; from then the app needs this one. Absent when this
+     * version is already required. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "acceptance_due_at"?: string;
+    /**
+     * The current platform terms version. Send it as platform_terms_version to
+     * accept-platform-terms.
+     */
+    "platform_terms_version": string;
+    /**
+     * Where Flint publishes this version's text: the Flint Platform Agreement. `null` when the
+     * version has no published text. Format: uri. Example: "https://example.com/receipt".
+     */
+    "url": string | null;
+};
+export type PartnerAppPlatformCurrentTermsPreviousAttributes = {
+    /**
+     * When accepting this version becomes required. Until then an earlier accepted version keeps
+     * the platform_terms requirement met; from then the app needs this one. Absent when this
+     * version is already required. anyOf[1] (Value): string. When accepting this version becomes
+     * required. Until then an earlier accepted version keeps the platform_terms requirement met;
+     * from then the app needs this one. Absent when this version is already required. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "acceptance_due_at"?: ((string) | (null));
+    /**
+     * The current platform terms version. Send it as platform_terms_version to
+     * accept-platform-terms. anyOf[1] (Value): string. The current platform terms version. Send it
+     * as platform_terms_version to accept-platform-terms. anyOf[2] (Value): null.
+     */
+    "platform_terms_version"?: ((string) | (null));
+    /**
+     * Where Flint publishes this version's text: the Flint Platform Agreement. `null` when the
+     * version has no published text. anyOf[1] (Value): string. Where Flint publishes this
+     * version's text: the Flint Platform Agreement. `null` when the version has no published text.
+     * Format: uri. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+     */
+    "url"?: ((string) | (null));
+};
+export type PartnerAppPlatformLimitedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "allowed_scopes": Array<string>;
+            "api_version": string;
+            "api_version_changed_at"?: string;
+            "api_version_previous"?: string;
+            "api_version_rollback_expires_at"?: string;
+            "client_id": string;
+            "client_secret_enabled": boolean;
+            "client_secret_last_used_at": string | null;
+            "created_at": string;
+            "default_requested_permissions": Array<string>;
+            "merchant_action_routing"?: ReturnBalancePaymentLink;
+            "merchant_action_url"?: string;
+            "name": string;
+            "partner_app_id": string;
+            "payment_splits"?: PartnerAppPaymentSplits;
+            "permission_manifest": Array<PartnerAppPermissionManifestEntry>;
+            "platform": PartnerAppPlatform;
+            "platform_fee_cap"?: PlatformFeeCap;
+            "platform_profile"?: PartnerAppPlatformProfile;
+            "previous_secret_expires_at"?: string;
+            "redirect_uris": Array<string>;
+            "status": "active" | "archived" | (string & {});
+            "supported_actions": Array<"accept_platform_terms" | (string & {})>;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "allowed_scopes"?: ((Array<string>) | (null));
+            "api_version"?: ((string) | (null));
+            "api_version_changed_at"?: ((string) | (null));
+            "api_version_previous"?: ((string) | (null));
+            "api_version_rollback_expires_at"?: ((string) | (null));
+            "client_id"?: ((string) | (null));
+            "client_secret_enabled"?: ((boolean) | (null));
+            "client_secret_last_used_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "default_requested_permissions"?: ((Array<string>) | (null));
+            "merchant_action_routing"?: ((PartnerAppMerchantActionRoutingPreviousAttributes) | (null));
+            "merchant_action_url"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "payment_splits"?: ((PartnerAppPaymentSplitsPreviousAttributes) | (null));
+            "permission_manifest"?: ((Array<PartnerAppPermissionManifestEntryPreviousAttributes>) | (null));
+            "platform"?: ((PartnerAppPlatformPreviousAttributes) | (null));
+            "platform_fee_cap"?: ((PlatformFeeCapPreviousAttributes) | (null));
+            "platform_profile"?: ((PartnerAppPlatformProfilePreviousAttributes) | (null));
+            "previous_secret_expires_at"?: ((string) | (null));
+            "redirect_uris"?: ((Array<string>) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"accept_platform_terms" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "partner_app.platform_limited";
+})
+    & {
+    "event_type": "partner_app.platform_limited";
+});
+/** Soft limits on the platform's live use, and its usage against them. */
+export type PartnerAppPlatformLimits = {
+    /**
+     * Live merchants the platform is expected to use a platform capability on: a succeeded live
+     * platform fee, or live onboarding through an install. Format: int64. minimum: 1.
+     */
+    "live_merchant_limit": number;
+    /**
+     * Monthly fee-bearing live volume, keyed by currency code: captured amounts of live payments
+     * whose platform fee succeeded, in each calendar month (UTC). Only USD today. * (Value):
+     * {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "monthly_volume_limit_currency_options": Record<string, MoneyValue>;
+    /**
+     * The platform's current usage against each limit. Usage is an observation: it changes without
+     * a write to the app, doesn't advance the app's version, and sends no event. The platform's
+     * usage against its limits, as Flint last counted it.
+     */
+    "usage": PartnerAppPlatformUsage;
+};
+export type PartnerAppPlatformLimitsPreviousAttributes = {
+    /**
+     * Live merchants the platform is expected to use a platform capability on: a succeeded live
+     * platform fee, or live onboarding through an install. anyOf[1] (Value): integer. Live
+     * merchants the platform is expected to use a platform capability on: a succeeded live
+     * platform fee, or live onboarding through an install. Format: int64. minimum: 1. anyOf[2]
+     * (Value): null.
+     */
+    "live_merchant_limit"?: ((number) | (null));
+    /**
+     * Monthly fee-bearing live volume, keyed by currency code: captured amounts of live payments
+     * whose platform fee succeeded, in each calendar month (UTC). Only USD today. anyOf[1]
+     * (Value): Map of {@link MoneyValuePreviousAttributes}. anyOf[1].* (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "monthly_volume_limit_currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
+    /**
+     * The platform's current usage against each limit. Usage is an observation: it changes without
+     * a write to the app, doesn't advance the app's version, and sends no event. anyOf[1] (Value):
+     * {@link PartnerAppPlatformUsagePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "usage"?: ((PartnerAppPlatformUsagePreviousAttributes) | (null));
+};
 export type PartnerAppPlatformPreviousAttributes = {
     /**
      * One entry per platform capability in the published order. payment_splits appears only when
@@ -257,7 +464,7 @@ export type PartnerAppPlatformRejectedEvent = ((Exclude<MerchantWebhookEnvelope 
             "client_secret_last_used_at": string | null;
             "created_at": string;
             "default_requested_permissions": Array<string>;
-            "merchant_action_routing"?: PartnerAppMerchantActionRouting;
+            "merchant_action_routing"?: ReturnBalancePaymentLink;
             "merchant_action_url"?: string;
             "name": string;
             "partner_app_id": string;
@@ -453,7 +660,7 @@ export type PartnerAppUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object,
             "client_secret_last_used_at": string | null;
             "created_at": string;
             "default_requested_permissions": Array<string>;
-            "merchant_action_routing"?: PartnerAppMerchantActionRouting;
+            "merchant_action_routing"?: ReturnBalancePaymentLink;
             "merchant_action_url"?: string;
             "name": string;
             "partner_app_id": string;
@@ -3108,277 +3315,4 @@ export type PaymentAttemptGiftCardRedemption = {
      * amount represented as integer minor units plus an ISO 4217 currency code.
      */
     "tip_money": MoneyValue;
-};
-export type PaymentAttemptGiftCardRedemptionPreviousAttributes = {
-    /**
-     * The amount reserved on the gift card for this attempt, in USD, including `tip_money`. It is
-     * taken from the card only if the attempt succeeds. A failed or canceled attempt releases it.
-     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the gift card redeemed. anyOf[1] (Value): string. ID of the gift card redeemed.
-     * Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
-     */
-    "gift_card_id"?: ((string) | (null));
-    /**
-     * ID of the redemption that holds this amount on the gift card. anyOf[1] (Value): string. ID
-     * of the redemption that holds this amount on the gift card. Example:
-     * "gcr_01KEZF7C002YD2G2J734RRZTWT". anyOf[2] (Value): null.
-     */
-    "gift_card_redemption_id"?: ((string) | (null));
-    /**
-     * Last four characters of the card's current code. anyOf[1] (Value): string. Last four
-     * characters of the card's current code. anyOf[2] (Value): null.
-     */
-    "last4"?: ((string) | (null));
-    /**
-     * The part of `amount_money` that is a tip. Zero when the redemption carries no tip. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tip_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/**
- * A payment intent used as one leg of an order payment attempt, with its amount, status, tip, and
- * latest error.
- */
-export type PaymentAttemptPaymentIntent = {
-    /**
-     * The amount requested from the buyer, including any tip_money. Capturing doesn't change it:
-     * after a partial capture it still shows the requested amount, and captured_money shows what
-     * was collected. On a standalone payment intent, PATCH can change it only before the first
-     * confirmation attempt. An amount_money or tip_money change that leaves too little for stored
-     * splits returns LIMIT_EXCEEDED at the changed field with minimum_money. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
-     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
-     * while status is requires_capture. Omitted until a hold is placed. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "authorization_expires_at"?: string;
-    /**
-     * Payment intent's stored capturable amount. A positive amount does not override
-     * authorization_expires_at or the payment status. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "capturable_money"?: MoneyValue;
-    /**
-     * Money collected through this payment, once nothing more can be collected. Positive when
-     * money was collected, including a payment Flint couldn't accept and is refunding (the payment
-     * intent's cancellation_reason is payment_returned). Zero when nothing was collected, for
-     * example after a decline or a released authorization. Absent while the outcome can still
-     * change, such as an ACH debit that hasn't settled or an open hold. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "captured_money"?: MoneyValue;
-    /**
-     * The most recent payment error recorded on this payment, when it has a public error code.
-     * Absent when none is recorded. A summary of why a payment attempt failed, with a normalized
-     * error code, a message, the failure time, and remediation.
-     */
-    "last_payment_error"?: PaymentErrorSummary;
-    /** Flint payment intent ID. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-    "payment_intent_id": string;
-    /**
-     * The reader the payment is or was last presented on. Set when Flint presents it and kept
-     * afterward. While processing or requires_action with a reader_id and no
-     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
-     * the payment can stay processing while Flint captures it. Example:
-     * "rdr_01KEZF7C007JA0G24M7SD6P46C".
-     */
-    "reader_id"?: string;
-    /**
-     * Payment option used by this leg, using the same values as
-     * PaymentIntent.selected_payment_option. Fixed when the attempt becomes terminal. Omitted when
-     * no payment option has been selected. Value enum: "card", "apple_pay", "google_pay",
-     * "affirm", "ach_debit", "card_present".
-     */
-    "selected_payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | "card_present" | (string & {});
-    /**
-     * Lifecycle status. requires_payment_method covers both a new payment intent and one whose
-     * last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired
-     * are final. Refunds and disputes never change status. Value enum: "requires_payment_method",
-     * "requires_confirmation", "requires_action", "processing", "requires_capture", "canceled",
-     * "succeeded", "expired".
-     */
-    "status": "requires_payment_method"
-        | "requires_confirmation"
-        | "requires_action"
-        | "processing"
-        | "requires_capture"
-        | "canceled"
-        | "succeeded"
-        | "expired"
-        | (string & {});
-    /**
-     * The part of `amount_money` that is a tip. Zero when the payment carries no tip. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "tip_money": MoneyValue;
-};
-export type PaymentAttemptPaymentIntentPreviousAttributes = {
-    /**
-     * The amount requested from the buyer, including any tip_money. Capturing doesn't change it:
-     * after a partial capture it still shows the requested amount, and captured_money shows what
-     * was collected. On a standalone payment intent, PATCH can change it only before the first
-     * confirmation attempt. An amount_money or tip_money change that leaves too little for stored
-     * splits returns LIMIT_EXCEEDED at the changed field with minimum_money. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
-     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
-     * while status is requires_capture. Omitted until a hold is placed. anyOf[1] (Value): string.
-     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
-     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
-     * while status is requires_capture. Omitted until a hold is placed. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "authorization_expires_at"?: ((string) | (null));
-    /**
-     * Payment intent's stored capturable amount. A positive amount does not override
-     * authorization_expires_at or the payment status. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "capturable_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Money collected through this payment, once nothing more can be collected. Positive when
-     * money was collected, including a payment Flint couldn't accept and is refunding (the payment
-     * intent's cancellation_reason is payment_returned). Zero when nothing was collected, for
-     * example after a decline or a released authorization. Absent while the outcome can still
-     * change, such as an ACH debit that hasn't settled or an open hold. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * The most recent payment error recorded on this payment, when it has a public error code.
-     * Absent when none is recorded. anyOf[1] (Value): {@link
-     * PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
-    /**
-     * Flint payment intent ID. anyOf[1] (Value): string. Flint payment intent ID. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
-     */
-    "payment_intent_id"?: ((string) | (null));
-    /**
-     * The reader the payment is or was last presented on. Set when Flint presents it and kept
-     * afterward. While processing or requires_action with a reader_id and no
-     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
-     * the payment can stay processing while Flint captures it. anyOf[1] (Value): string. The
-     * reader the payment is or was last presented on. Set when Flint presents it and kept
-     * afterward. While processing or requires_action with a reader_id and no
-     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
-     * the payment can stay processing while Flint captures it. Example:
-     * "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
-     */
-    "reader_id"?: ((string) | (null));
-    /**
-     * Payment option used by this leg, using the same values as
-     * PaymentIntent.selected_payment_option. Fixed when the attempt becomes terminal. Omitted when
-     * no payment option has been selected. Value enum: "card", "apple_pay", "google_pay",
-     * "affirm", "ach_debit", "card_present". anyOf[1] (Value): string. Payment option used by this
-     * leg, using the same values as PaymentIntent.selected_payment_option. Fixed when the attempt
-     * becomes terminal. Omitted when no payment option has been selected. Value enum: "card",
-     * "apple_pay", "google_pay", "affirm", "ach_debit", "card_present". anyOf[2] (Value): null.
-     */
-    "selected_payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | "card_present" | (string & {}))
-        | (null));
-    /**
-     * Lifecycle status. requires_payment_method covers both a new payment intent and one whose
-     * last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired
-     * are final. Refunds and disputes never change status. Value enum: "requires_payment_method",
-     * "requires_confirmation", "requires_action", "processing", "requires_capture", "canceled",
-     * "succeeded", "expired". anyOf[1] (Value): string. Lifecycle status. requires_payment_method
-     * covers both a new payment intent and one whose last attempt failed, so read
-     * last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes
-     * never change status. Value enum: "requires_payment_method", "requires_confirmation",
-     * "requires_action", "processing", "requires_capture", "canceled", "succeeded", "expired".
-     * anyOf[2] (Value): null.
-     */
-    "status"?: (("requires_payment_method"
-        | "requires_confirmation"
-        | "requires_action"
-        | "processing"
-        | "requires_capture"
-        | "canceled"
-        | "succeeded"
-        | "expired"
-        | (string & {}))
-        | (null));
-    /**
-     * The part of `amount_money` that is a tip. Zero when the payment carries no tip. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tip_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/**
- * How to finish a payment step. Flint's API returns a Stripe client secret only for
- * client_action_type stripe. With url, Stripe's authentication page receives what it needs to run
- * the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a
- * payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer,
- * and the payment intent ends canceled with cancellation_reason payment_returned.
- */
-export type PaymentClientAction = ((PaymentClientActionURL) | (PaymentClientActionStripe) | (Record<string, unknown>));
-/**
- * How to finish a payment step. Flint's API returns a Stripe client secret only for
- * client_action_type stripe. With url, Stripe's authentication page receives what it needs to run
- * the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a
- * payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer,
- * and the payment intent ends canceled with cancellation_reason payment_returned.
- */
-export type PaymentClientActionPreviousAttributes = (((PaymentClientActionURLPreviousAttributes)
-    | (PaymentClientActionStripePreviousAttributes)
-    | (unknown)));
-/** The `stripe` variant of `PaymentClientAction`. */
-export type PaymentClientActionStripe = {
-    /**
-     * Stripe.js initialization and a Stripe client secret returned by Flint's API for
-     * client_action_type stripe. Use the client secret only with handleNextAction; it can also
-     * confirm the underlying payment with another card. Stripe initialization context plus one
-     * flow-specific authority object. Exactly one of payment_intent, setup_intent, or
-     * terminal_payment_intent is present.
-     */
-    "stripe": StripePaymentClientAction;
-    /**
-     * Selects how to complete the step. The url type opens the authentication page; the stripe
-     * type returns a Stripe client secret for Stripe.js handleNextAction. Value enum: "stripe".
-     */
-    "type": "stripe" | (string & {});
-};
-export type PaymentClientActionStripePreviousAttributes = {
-    /**
-     * Stripe.js initialization and a Stripe client secret returned by Flint's API for
-     * client_action_type stripe. Use the client secret only with handleNextAction; it can also
-     * confirm the underlying payment with another card. anyOf[1] (Value): {@link
-     * StripePaymentClientActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "stripe"?: ((StripePaymentClientActionPreviousAttributes) | (null));
-    /**
-     * Selects how to complete the step. The url type opens the authentication page; the stripe
-     * type returns a Stripe client secret for Stripe.js handleNextAction. Value enum: "stripe".
-     * anyOf[1] (Value): string. Selects how to complete the step. The url type opens the
-     * authentication page; the stripe type returns a Stripe client secret for Stripe.js
-     * handleNextAction. Value enum: "stripe". anyOf[2] (Value): null.
-     */
-    "type"?: (("stripe" | (string & {})) | (null));
-};
-/** The `url` variant of `PaymentClientAction`. */
-export type PaymentClientActionURL = {
-    /**
-     * Selects how to complete the step. The url type opens the authentication page; the stripe
-     * type returns a Stripe client secret for Stripe.js handleNextAction. Value enum: "url".
-     */
-    "type": "url" | (string & {});
-    /**
-     * Bearer URL on Flint's payment-return host. Open it as a redirect, popup, or iframe before
-     * expires_at. The Flint API response contains no Stripe client secret; Stripe's authentication
-     * page receives what it needs to run the challenge, including the client secret for hosted
-     * 3DS2. minLength: 1.
-     */
-    "url": string;
 };

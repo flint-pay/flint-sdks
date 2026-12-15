@@ -9,5 +9,4 @@ const result = await client.tickets.lookup(
     admission_code: "0123456789AB1234",
   }
 );
-console.log(result.order_id);
-console.log(result.order_line_item_id);
+console.log(result);

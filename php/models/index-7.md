@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# CreateOrderLineItemRequestInput to CreateTapToPayReaderRequestInput
+# CreateOrderLineItemInputBundleInput to CreateSubscriptionPreviewRequestPromotionApplyInput
 
+- [CreateOrderLineItemInputBundleInput](CreateOrderLineItemInputBundleInput.md)
+- [CreateOrderLineItemInputCustomInput](CreateOrderLineItemInputCustomInput.md)
+- [CreateOrderLineItemInputVariantInput](CreateOrderLineItemInputVariantInput.md)
 - [CreateOrderLineItemRequestInput](CreateOrderLineItemRequestInput.md)
 - [CreateOrderLineItemVariantInput](CreateOrderLineItemVariantInput.md)
 - [CreateOrderRequestInput](CreateOrderRequestInput.md)
@@ -99,7 +102,4 @@
 - [CreateSubscriptionPreviewRequestNextRenewalInput](CreateSubscriptionPreviewRequestNextRenewalInput.md)
 - [CreateSubscriptionPreviewRequestPlanChangeInput](CreateSubscriptionPreviewRequestPlanChangeInput.md)
 - [CreateSubscriptionPreviewRequestPromotionApplyInput](CreateSubscriptionPreviewRequestPromotionApplyInput.md)
-- [CreateSubscriptionPreviewRequestQuantityChangeInput](CreateSubscriptionPreviewRequestQuantityChangeInput.md)
-- [CreateSubscriptionRequestInput](CreateSubscriptionRequestInput.md)
-- [CreateTapToPayReaderRequestInput](CreateTapToPayReaderRequestInput.md)
 

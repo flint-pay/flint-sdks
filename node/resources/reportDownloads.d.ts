@@ -1,7 +1,7 @@
 import type { Result, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { ReportDownloadsGetParams, ReportDownloadsGetResponse, RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -17,7 +17,7 @@ export type {
     WorkloadIdentitySource
 } from '../runtime.js';
 export type { ReportDownloadsGetParams, RequestOptions, ReportDownloadsGetResponse } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';

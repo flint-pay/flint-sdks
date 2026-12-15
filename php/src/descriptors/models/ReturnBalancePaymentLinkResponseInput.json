@@ -1,0 +1,1 @@
+{"shared":"ReturnBalancePaymentLinkResponse","dependencies":["MoneyValue","NextAction","ReadinessMerchantAccountSession","ResourceReference","ResourceType","ResponseMeta","ResponseWarning","ReturnBalancePaymentLink","ReturnBalancePaymentLinkResponse","SharedCodec2023","SharedCodec2083","SharedCodec2692","SharedCodec2763","SharedCodec2861","SharedCodec5"]}

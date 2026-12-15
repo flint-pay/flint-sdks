@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PromotionCodesSummaryInput to ReaderUpdatedMerchantEventInput
+# PromotionBuyXGetYMethodRequestInput to ReaderConnectionSessionResponseInput
 
+- [PromotionBuyXGetYMethodRequestInput](PromotionBuyXGetYMethodRequestInput.md)
+- [PromotionCandidateInput](PromotionCandidateInput.md)
+- [PromotionCodeInput](PromotionCodeInput.md)
+- [PromotionCodeArchivedInstalledMerchantsEventInput](PromotionCodeArchivedInstalledMerchantsEventInput.md)
+- [PromotionCodeArchivedMerchantEventInput](PromotionCodeArchivedMerchantEventInput.md)
+- [PromotionCodeCreatedInstalledMerchantsEventInput](PromotionCodeCreatedInstalledMerchantsEventInput.md)
+- [PromotionCodeCreatedMerchantEventInput](PromotionCodeCreatedMerchantEventInput.md)
+- [PromotionCodeListResponseInput](PromotionCodeListResponseInput.md)
+- [PromotionCodeRequestInput](PromotionCodeRequestInput.md)
+- [PromotionCodeResponseInput](PromotionCodeResponseInput.md)
 - [PromotionCodesSummaryInput](PromotionCodesSummaryInput.md)
 - [PromotionCodesSummaryPreviousAttributesInput](PromotionCodesSummaryPreviousAttributesInput.md)
 - [PromotionCodeUpdatedInstalledMerchantsEventInput](PromotionCodeUpdatedInstalledMerchantsEventInput.md)
@@ -92,14 +102,4 @@
 - [ReaderConnectionSessionInput](ReaderConnectionSessionInput.md)
 - [ReaderConnectionSessionClientSessionInput](ReaderConnectionSessionClientSessionInput.md)
 - [ReaderConnectionSessionResponseInput](ReaderConnectionSessionResponseInput.md)
-- [ReaderConnectionSessionStripeInput](ReaderConnectionSessionStripeInput.md)
-- [ReaderConnectivityInput](ReaderConnectivityInput.md)
-- [ReaderConnectivityPreviousAttributesInput](ReaderConnectivityPreviousAttributesInput.md)
-- [ReaderCreatedInstalledMerchantsEventInput](ReaderCreatedInstalledMerchantsEventInput.md)
-- [ReaderCreatedMerchantEventInput](ReaderCreatedMerchantEventInput.md)
-- [ReaderListResponseInput](ReaderListResponseInput.md)
-- [ReaderPaymentSourceTipInput](ReaderPaymentSourceTipInput.md)
-- [ReaderResponseInput](ReaderResponseInput.md)
-- [ReaderUpdatedInstalledMerchantsEventInput](ReaderUpdatedInstalledMerchantsEventInput.md)
-- [ReaderUpdatedMerchantEventInput](ReaderUpdatedMerchantEventInput.md)
 

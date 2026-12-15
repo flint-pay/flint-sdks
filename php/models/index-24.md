@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# PartnerAppCredentialJWKSURLRequestInput to PaymentIntentFulfillmentHoldUpdatedInstalledMerchantsEventInput
+# PackageResponseInput to PaymentIntentAuthorizationExpiringInstalledMerchantsEventInput
 
+- [PackageResponseInput](PackageResponseInput.md)
+- [PackageUpdatedInstalledMerchantsEventInput](PackageUpdatedInstalledMerchantsEventInput.md)
+- [PackageUpdatedMerchantEventInput](PackageUpdatedMerchantEventInput.md)
+- [PartnerAppInput](PartnerAppInput.md)
+- [PartnerAppAuthContextInput](PartnerAppAuthContextInput.md)
+- [PartnerAppCredentialInput](PartnerAppCredentialInput.md)
+- [PartnerAppCredentialJWKSURLInput](PartnerAppCredentialJWKSURLInput.md)
 - [PartnerAppCredentialJWKSURLRequestInput](PartnerAppCredentialJWKSURLRequestInput.md)
 - [PartnerAppCredentialListResponseInput](PartnerAppCredentialListResponseInput.md)
 - [PartnerAppCredentialPublicKeyInput](PartnerAppCredentialPublicKeyInput.md)
@@ -86,6 +93,7 @@
 - [PaymentCollectionStripeElementsInput](PaymentCollectionStripeElementsInput.md)
 - [PaymentCollectionStripeElementsPreviousAttributesInput](PaymentCollectionStripeElementsPreviousAttributesInput.md)
 - [PaymentCollectionStripePreviousAttributesInput](PaymentCollectionStripePreviousAttributesInput.md)
+- [PaymentDisputeOutcomeInput](PaymentDisputeOutcomeInput.md)
 - [PaymentErrorSummaryInput](PaymentErrorSummaryInput.md)
 - [PaymentErrorSummaryPreviousAttributesInput](PaymentErrorSummaryPreviousAttributesInput.md)
 - [PaymentFulfillmentHoldInput](PaymentFulfillmentHoldInput.md)
@@ -94,12 +102,4 @@
 - [PaymentIntentActivityInput](PaymentIntentActivityInput.md)
 - [PaymentIntentActivityListResponseInput](PaymentIntentActivityListResponseInput.md)
 - [PaymentIntentAuthorizationExpiringInstalledMerchantsEventInput](PaymentIntentAuthorizationExpiringInstalledMerchantsEventInput.md)
-- [PaymentIntentAuthorizationExpiringMerchantEventInput](PaymentIntentAuthorizationExpiringMerchantEventInput.md)
-- [PaymentIntentCanceledInstalledMerchantsEventInput](PaymentIntentCanceledInstalledMerchantsEventInput.md)
-- [PaymentIntentCanceledMerchantEventInput](PaymentIntentCanceledMerchantEventInput.md)
-- [PaymentIntentCreatedInstalledMerchantsEventInput](PaymentIntentCreatedInstalledMerchantsEventInput.md)
-- [PaymentIntentCreatedMerchantEventInput](PaymentIntentCreatedMerchantEventInput.md)
-- [PaymentIntentExpiredInstalledMerchantsEventInput](PaymentIntentExpiredInstalledMerchantsEventInput.md)
-- [PaymentIntentExpiredMerchantEventInput](PaymentIntentExpiredMerchantEventInput.md)
-- [PaymentIntentFulfillmentHoldUpdatedInstalledMerchantsEventInput](PaymentIntentFulfillmentHoldUpdatedInstalledMerchantsEventInput.md)
 

@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# InvoiceOrderDiscountInput to InvoiceScheduleEntryInput
+# InvoiceManualPaymentReversedMerchantEventInput to InvoiceScheduleDueWriteAtIssueInput
 
+- [InvoiceManualPaymentReversedMerchantEventInput](InvoiceManualPaymentReversedMerchantEventInput.md)
+- [InvoiceMarkedUncollectibleInstalledMerchantsEventInput](InvoiceMarkedUncollectibleInstalledMerchantsEventInput.md)
+- [InvoiceMarkedUncollectibleMerchantEventInput](InvoiceMarkedUncollectibleMerchantEventInput.md)
 - [InvoiceOrderDiscountInput](InvoiceOrderDiscountInput.md)
 - [InvoiceOverdueInstalledMerchantsEventInput](InvoiceOverdueInstalledMerchantsEventInput.md)
 - [InvoiceOverdueMerchantEventInput](InvoiceOverdueMerchantEventInput.md)
@@ -99,7 +102,4 @@
 - [InvoiceScheduleDuePreviousAttributesInput](InvoiceScheduleDuePreviousAttributesInput.md)
 - [InvoiceScheduleDueWriteInput](InvoiceScheduleDueWriteInput.md)
 - [InvoiceScheduleDueWriteAtIssueInput](InvoiceScheduleDueWriteAtIssueInput.md)
-- [InvoiceScheduleDueWriteDateInput](InvoiceScheduleDueWriteDateInput.md)
-- [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
-- [InvoiceScheduleEntryInput](InvoiceScheduleEntryInput.md)
 

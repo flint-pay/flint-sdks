@@ -13,7 +13,7 @@ import type {
 } from '../declarations/types-58.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { SavePaymentMethodResponse } from '../declarations/types-73.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -40,17 +40,16 @@ export type {
     PaymentMethodsSimulateParams,
     PaymentMethodConsent
 } from '../declarations/types-58.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { SavePaymentMethodResponse, SavePaymentMethodRequestInput } from '../declarations/types-73.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { StripeClientSetup, StripeClientSetupStripe, StripeClientAuthority } from '../declarations/types-75.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { MoneyValue } from '../declarations/types-48.js';
 export type { CardDetails } from '../declarations/types-5.js';
 export type { ExpandedCustomerSummary, ErrorRemediation } from '../declarations/types-28.js';
 export type { PaymentErrorSummary } from '../declarations/types-56.js';

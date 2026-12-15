@@ -82,7 +82,7 @@ final class CheckoutSessionsListParams extends Model {
      */
     public function getInvoiceId(): string { return $this->get('invoice_id'); }
     public function hasInvoiceId(): bool { return $this->has('invoice_id'); }
-    /** Filter by checkout surface. Sessions created before surfaces existed are hosted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "hosted", "headless". Value enum: "hosted", "headless". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "hosted", "headless". anyOf[1][] (Value): string.  Value enum: "hosted", "headless". anyOf[2] (Value): string.  Value enum: "hosted", "headless".
+    /** Filter by checkout surface. Sessions created before surfaces existed are hosted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "hosted", "headless", "embedded". Value enum: "hosted", "headless", "embedded". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "hosted", "headless", "embedded". anyOf[1][] (Value): string.  Value enum: "hosted", "headless", "embedded". anyOf[2] (Value): string.  Value enum: "hosted", "headless", "embedded".
      * @return list<string>|string
      * @throws SdkError When surface is omitted; use hasSurface() or valueOrDefault().
      */

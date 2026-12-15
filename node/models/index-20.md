@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# InventoryItemListResponse to InventoryTransferReturnedMerchantEvent
+# InventoryCountUpdatedMerchantEvent to InventoryTransferResponse
 
+- [InventoryCountUpdatedMerchantEvent](InventoryCountUpdatedMerchantEvent.md)
+- [InventoryItem](InventoryItem.md)
+- [InventoryItemCreateRequest](InventoryItemCreateRequest.md)
+- [InventoryItemCreateRequestInput](InventoryItemCreateRequestInput.md)
 - [InventoryItemListResponse](InventoryItemListResponse.md)
 - [InventoryItemPreviousAttributes](InventoryItemPreviousAttributes.md)
 - [InventoryItemResponse](InventoryItemResponse.md)
@@ -98,8 +102,4 @@
 - [InventoryTransferReceivedInstalledMerchantsEvent](InventoryTransferReceivedInstalledMerchantsEvent.md)
 - [InventoryTransferReceivedMerchantEvent](InventoryTransferReceivedMerchantEvent.md)
 - [InventoryTransferResponse](InventoryTransferResponse.md)
-- [InventoryTransferResult](InventoryTransferResult.md)
-- [InventoryTransferResultResponse](InventoryTransferResultResponse.md)
-- [InventoryTransferReturnedInstalledMerchantsEvent](InventoryTransferReturnedInstalledMerchantsEvent.md)
-- [InventoryTransferReturnedMerchantEvent](InventoryTransferReturnedMerchantEvent.md)
 

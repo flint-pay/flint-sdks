@@ -1,13 +1,15 @@
+import type { GetReturnReceiptResponse, GetReturnResolutionResponse, GetReturnResponse } from './types-30.js';
+import type { MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
 import type {
-    ReturnResolutionAdjustmentRequestInput,
-    ReturnResolutionLineItemRequestInput,
+    ReturnReplacementLineItemRequest,
     ReturnResolutionAdjustmentRequest,
     ReturnResolutionLineItemRequest,
+    ReturnResolutionAdjustmentRequestInput,
+    ReturnReplacementLineItemRequestInput,
+    ReturnResolutionLineItemRequestInput,
     ReturnShipmentLineItemAllocationRequestInput
 } from './types-71.js';
-import type { ReturnReplacementLineItemRequestInput, ReturnReplacementLineItemRequest } from './types-70.js';
-import type { MetadataMap, MetadataRequestInput, MoneyValue, MoneyValueInput } from './types-48.js';
-import type { GetReturnResolutionResponse, GetReturnResponse } from './types-30.js';
 import type { RiskPredicateNodeRequest, RiskPredicateNodeRequestInput } from './types-72.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-53.js';
 import type {
@@ -38,32 +40,221 @@ import type { ShopListingRequest, ShopListingRequestInput } from './types-74.js'
 import type {
     SubscriptionIntervalOption,
     SubscriptionIntervalOptionRequestInput,
+    SubscriptionPlanChangeOption,
+    SubscriptionPlanChangeOptionRequestInput
+} from './types-77.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type {
     SubscriptionEndAfterCycles,
     SubscriptionEndAfterCyclesRequestInput,
+    SubscriptionCreatePreviewRequest,
+    SubscriptionCreatePreviewRequestInput,
     SubscriptionDeliveryDestinationRequestInput,
-    SubscriptionDeliveryRequest,
-    SubscriptionDeliveryRequestInput
+    SubscriptionDeliveryRequest
 } from './types-76.js';
-import type {
-    SubscriptionPlanChangeOption,
-    SubscriptionPlanChangeOptionRequestInput,
-    SubscriptionPlanChangeLineItemRequest,
-    SubscriptionPlanChangeLineItemRequestInput
-} from './types-77.js';
 import type {
     SubscriptionPlanLineItemRequest,
     SubscriptionPlanLineItemRequestInput,
-    SubscriptionServiceLocationRequest,
-    SubscriptionQuantityChangeLineItemRequest,
-    SubscriptionQuantityChangeLineItemRequestInput
+    SubscriptionQuantityChangeLineItemRequest
 } from './types-78.js';
 import type {
+    CreateSubscriptionPreviewRequestPlanChange,
+    CreateSubscriptionPreviewRequestPromotionApply,
     CreateSubscriptionPreviewRequestQuantityChange,
+    CreateSubscriptionPreviewRequestNextRenewalInput,
+    CreateSubscriptionPreviewRequestPlanChangeInput,
+    CreateSubscriptionPreviewRequestPromotionApplyInput,
     CreateSubscriptionPreviewRequestQuantityChangeInput
 } from './types-16.js';
-import type { SubscriptionCreatePreviewRequest, SubscriptionCreatePreviewRequestInput } from './types-75.js';
 import type { UpdateDeliveryMethodRequest, UpdateDeliveryMethodRequestInput } from './types-82.js';
-import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
+import type { SubscriptionServiceLocationRequest } from './types-79.js';
+export type CreateReturnReceiptResponse = GetReturnReceiptResponse;
+/** The request body for: Create return. */
+export type CreateReturnRequest = {
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The lines to check or return, each naming an order line item. minItems: 1. [] (Value):
+     * {@link ReturnLineItemRequest}. An order line item to return, with the quantity, return
+     * reason, and optionally a note and the resolution the buyer wants.
+     */
+    "line_items": Array<ReturnLineItemRequest>;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * ID of the Order to return items from. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+};
+/** The request body for: Create return. */
+export type CreateReturnRequestInput = {
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The lines to check or return, each naming an order line item. minItems: 1. [] (Value):
+     * {@link ReturnLineItemRequestInput}. An order line item to return, with the quantity, return
+     * reason, and optionally a note and the resolution the buyer wants.
+     */
+    "line_items": Array<ReturnLineItemRequestInput>;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * ID of the Order to return items from. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+};
+/**
+ * A request to preview the amounts of a return resolution for a return, selected by
+ * `resolution_type`: refund, exchange, replacement, no monetary action, or correction.
+ */
+export type CreateReturnResolutionPreviewRequest = ({
+    /**
+     * Fees, credits, and waivers to apply to the resolution, up to 50. When you create a
+     * resolution for return lines, Flint applies each line's policy restocking fee unless you send
+     * a restocking deduction or waiver for that line. With multiple lines, use return_line_item_id
+     * to select the fee to override. [] (Value): {@link ReturnResolutionAdjustmentRequest}. A fee
+     * or credit to apply to a return resolution, with the assessed and applied amounts and whether
+     * it is applied or waived.
+     */
+    "adjustments"?: Array<ReturnResolutionAdjustmentRequest>;
+    /**
+     * ID of the settled resolution to correct. Send only with `resolution_type: correction`.
+     * minLength: 1. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "corrects_return_resolution_id"?: string;
+    /**
+     * Optional version of the parent Return. A stale value returns VERSION_CONFLICT with the
+     * Return ID and its current version. Format: int64. minimum: 1.
+     */
+    "expected_return_version"?: number;
+    /**
+     * Where the gift-card-paid portion would be refunded. original credits the original gift card;
+     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
+     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action. An
+     * unsupported selection returns INVALID_REQUEST with a NOT_ALLOWED detail at
+     * resolution.gift_card_refund_destination and conflicting_fields naming
+     * resolution.resolution_type. Store credit and its corrections always issue new gift cards.
+     * Default: "original". Value enum: "original", "new_gift_card".
+     */
+    "gift_card_refund_destination"?: "original" | "new_gift_card" | (string & {});
+    /**
+     * Return lines and quantities to cover, up to 100. Not allowed on a correction. [] (Value):
+     * {@link ReturnResolutionLineItemRequest}. A return line and quantity to include in a return
+     * resolution.
+     */
+    "line_items"?: Array<ReturnResolutionLineItemRequest>;
+    /**
+     * Required for merchant exchange and replacement requests. original_price preserves the
+     * selected units' net paid amounts using refund allocation; current_price uses catalog prices;
+     * merchant_agreed_price uses each supplied unit_price_money. Buyer requests must omit
+     * pricing_basis: replacements use original_price; exchanges use original_price when every
+     * replacement matches selected returned merchandise by variant, bundle, or product, otherwise
+     * current_price. Value enum: "original_price", "current_price", "merchant_agreed_price".
+     */
+    "pricing_basis"?: "original_price" | "current_price" | "merchant_agreed_price" | (string & {});
+    /**
+     * Merchandise the buyer receives instead, up to 100. Send with `exchange` or `replacement`. []
+     * (Value): {@link ReturnReplacementLineItemRequest}. A replacement item to include in a return
+     * resolution, from a variant, a bundle, or a custom name and price.
+     */
+    "replacement_line_items"?: Array<ReturnReplacementLineItemRequest>;
+    /**
+     * What the buyer gets for the approved quantity. Value enum: "refund", "exchange",
+     * "replacement", "store_credit", "no_monetary_action", "correction".
+     */
+    "resolution_type": "refund"
+        | "exchange"
+        | "replacement"
+        | "store_credit"
+        | "no_monetary_action"
+        | "correction"
+        | (string & {});
+    /**
+     * ID of the Return the resolution is for. minLength: 1. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id": string;
+})
+    & ((Exclude<CreateReturnResolutionPreviewRequestStandard & object, readonly unknown[]>)
+    | (Exclude<CreateReturnResolutionPreviewRequestCorrection & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `correction` variant of `CreateReturnResolutionPreviewRequest`. */
+export type CreateReturnResolutionPreviewRequestCorrection = ({
+    /**
+     * Fees, credits, and waivers to apply to the resolution, up to 50. When you create a
+     * resolution for return lines, Flint applies each line's policy restocking fee unless you send
+     * a restocking deduction or waiver for that line. With multiple lines, use return_line_item_id
+     * to select the fee to override. [] (Value): {@link ReturnResolutionAdjustmentRequest}. A fee
+     * or credit to apply to a return resolution, with the assessed and applied amounts and whether
+     * it is applied or waived.
+     */
+    "adjustments": Array<ReturnResolutionAdjustmentRequest>;
+    /**
+     * ID of the settled resolution to correct. Send only with `resolution_type: correction`.
+     * minLength: 1. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "corrects_return_resolution_id": string;
+    /**
+     * Optional version of the parent Return. A stale value returns VERSION_CONFLICT with the
+     * Return ID and its current version. Format: int64. minimum: 1.
+     */
+    "expected_return_version"?: number;
+    /**
+     * Where the gift-card-paid portion would be refunded. original credits the original gift card;
+     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
+     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action. An
+     * unsupported selection returns INVALID_REQUEST with a NOT_ALLOWED detail at
+     * resolution.gift_card_refund_destination and conflicting_fields naming
+     * resolution.resolution_type. Store credit and its corrections always issue new gift cards.
+     * Default: "original". Value enum: "original", "new_gift_card".
+     */
+    "gift_card_refund_destination"?: "original" | "new_gift_card" | (string & {});
+    /** What the buyer gets for the approved quantity. Value enum: "correction". */
+    "resolution_type": "correction" | (string & {});
+    /**
+     * ID of the Return the resolution is for. minLength: 1. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id": string;
+})
+    & (({
+    /**
+     * Fees, credits, and waivers to apply to the resolution, up to 50. When you create a
+     * resolution for return lines, Flint applies each line's policy restocking fee unless you send
+     * a restocking deduction or waiver for that line. With multiple lines, use return_line_item_id
+     * to select the fee to override. minItems: 1.
+     */
+    "adjustments": unknown;
+    /** What the buyer gets for the approved quantity. Value enum: "correction". */
+    "resolution_type"?: unknown;
+    /**
+     * ID of the settled resolution to correct. Send only with `resolution_type: correction`.
+     * minLength: 1. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "corrects_return_resolution_id": string;
+}));
 /** The `correction` variant of `CreateReturnResolutionPreviewRequest`. */
 export type CreateReturnResolutionPreviewRequestCorrectionInput = ({
     /**
@@ -3598,188 +3789,3 @@ export type CreateSubscriptionPreviewRequestNextRenewal = ({
      */
     "subscription_id": string;
 });
-/** The `next_renewal` variant of `CreateSubscriptionPreviewRequest`. */
-export type CreateSubscriptionPreviewRequestNextRenewalInput = ({
-    /**
-     * Proposed complete delivery preference, as accepted by subscription PATCH. Prices the next
-     * paid renewal as if this delivery were saved. A held delivery with
-     * remaining_prepaid_deliveries greater than zero is already paid: fixing it charges nothing,
-     * while this preview still prices the next paid cycle. Nothing is saved, no stock is reserved,
-     * and no rate is guaranteed. Refusals match PATCH. The delivery preference to set on a
-     * subscription: delivery method, type, destination, and recipient.
-     */
-    "delivery"?: SubscriptionDeliveryRequestInput;
-    /**
-     * Reject the quantity estimate if the subscription version has changed. Requires line_items.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Proposed quantities at the next renewal. Send line_items as in change-quantity. Omitted
-     * lines keep their quantities. minItems: 1. maxItems: 50. [] (Value): {@link
-     * SubscriptionQuantityChangeLineItemRequestInput}. Quantity for an existing subscription line.
-     */
-    "line_items"?: Array<SubscriptionQuantityChangeLineItemRequestInput>;
-    /** Selects the next renewal preview. Value enum: "next_renewal". */
-    "mode": "next_renewal";
-    /**
-     * ID of the subscription to preview the next renewal for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-})
-    & (({
-    "delivery"?: never;
-} | {
-    "line_items"?: never;
-}));
-/** The `plan_change` variant of `CreateSubscriptionPreviewRequest`. */
-export type CreateSubscriptionPreviewRequestPlanChange = ({
-    /**
-     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
-     * current interval if the target offers that pair, otherwise use the target plan's default
-     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /**
-     * Required when billing_interval is sent; billing_interval is required when this field is
-     * sent. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * now bills a new period with credit for unused paid item time. next_renewal changes the plan
-     * immediately and keeps the current paid period and next billing date. period_end keeps the
-     * current plan until the next charged renewal, then applies and bills the scheduled terms.
-     * prorated_now charges the new terms for the rest of the current period, less unused paid item
-     * credit, and keeps the billing period and anchor. Value enum: "now", "next_renewal",
-     * "period_end", "prorated_now".
-     */
-    "billing_starts": "now" | "next_renewal" | "period_end" | "prorated_now" | (string & {});
-    /**
-     * Optional quantities for target plan lines, with no duplicate IDs. Omitted lines carry their
-     * paired current line's quantity, or use the target line's quantity when unpaired. If an
-     * adjusted current quantity cannot be paired, send a quantity for every target line. []
-     * (Value): {@link SubscriptionPlanChangeLineItemRequest}. Quantity override for a line in the
-     * target subscription plan.
-     */
-    "line_items"?: Array<SubscriptionPlanChangeLineItemRequest>;
-    /** Selects the plan change preview. Value enum: "plan_change". */
-    "mode": "plan_change" | (string & {});
-    /**
-     * ID of the subscription to preview a plan change for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-});
-/** The `plan_change` variant of `CreateSubscriptionPreviewRequest`. */
-export type CreateSubscriptionPreviewRequestPlanChangeInput = ({
-    /**
-     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
-     * current interval if the target offers that pair, otherwise use the target plan's default
-     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
-    /**
-     * Required when billing_interval is sent; billing_interval is required when this field is
-     * sent. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * now bills a new period with credit for unused paid item time. next_renewal changes the plan
-     * immediately and keeps the current paid period and next billing date. period_end keeps the
-     * current plan until the next charged renewal, then applies and bills the scheduled terms.
-     * prorated_now charges the new terms for the rest of the current period, less unused paid item
-     * credit, and keeps the billing period and anchor. Value enum: "now", "next_renewal",
-     * "period_end", "prorated_now".
-     */
-    "billing_starts": "now" | "next_renewal" | "period_end" | "prorated_now";
-    /**
-     * Optional quantities for target plan lines, with no duplicate IDs. Omitted lines carry their
-     * paired current line's quantity, or use the target line's quantity when unpaired. If an
-     * adjusted current quantity cannot be paired, send a quantity for every target line. []
-     * (Value): {@link SubscriptionPlanChangeLineItemRequestInput}. Quantity override for a line in
-     * the target subscription plan.
-     */
-    "line_items"?: Array<SubscriptionPlanChangeLineItemRequestInput>;
-    /** Selects the plan change preview. Value enum: "plan_change". */
-    "mode": "plan_change";
-    /**
-     * ID of the subscription to preview a plan change for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-});
-/** The `promotion_apply` variant of `CreateSubscriptionPreviewRequest`. */
-export type CreateSubscriptionPreviewRequestPromotionApply = {
-    /**
-     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
-     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
-     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
-     * price. Format: uint64. minimum: 1.
-     */
-    "first_cycle"?: number;
-    /**
-     * Preview applying a promotion to an existing subscription without saving changes. Value enum:
-     * "promotion_apply".
-     */
-    "mode": "promotion_apply" | (string & {});
-    /**
-     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
-     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
-     */
-    "promotion": PromotionRefRequest;
-    /**
-     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
-     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
-     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "replace_promotion_id"?: string;
-    /**
-     * ID of the subscription to preview. minLength: 1. pattern: ^sub_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-};
-/** The `promotion_apply` variant of `CreateSubscriptionPreviewRequest`. */
-export type CreateSubscriptionPreviewRequestPromotionApplyInput = {
-    /**
-     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
-     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
-     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
-     * price. Format: uint64. minimum: 1.
-     */
-    "first_cycle"?: number;
-    /**
-     * Preview applying a promotion to an existing subscription without saving changes. Value enum:
-     * "promotion_apply".
-     */
-    "mode": "promotion_apply";
-    /**
-     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
-     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
-     */
-    "promotion": PromotionRefRequestInput;
-    /**
-     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
-     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
-     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "replace_promotion_id"?: string;
-    /**
-     * ID of the subscription to preview. minLength: 1. pattern: ^sub_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-};

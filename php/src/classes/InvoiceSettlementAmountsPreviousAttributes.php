@@ -25,7 +25,7 @@ final class InvoiceSettlementAmountsPreviousAttributes extends Model {
      */
     public function getCreditedMoney(): MoneyValuePreviousAttributes|null { return $this->get('credited_money'); }
     public function hasCreditedMoney(): bool { return $this->has('credited_money'); }
-    /** The part of outstanding_money due now. Without schedule_entries, it equals outstanding_money. With schedule_entries, it is the outstanding amount of the first entry, in schedule order, whose due date has started and that still has a balance, or 0 when there is none. This is the amount the next collect call or checkout session charges. Always 0 unless the invoice is open or partially_paid. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** The amount selected for the next online payment. With schedule_entries, it is the outstanding amount of the next eligible entry whose due date has started. It is 0 when there is no selected amount. Check supported_actions or buyer_actions to determine what you can do now. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getCurrentlyDueMoney(): MoneyValuePreviousAttributes|null { return $this->get('currently_due_money'); }

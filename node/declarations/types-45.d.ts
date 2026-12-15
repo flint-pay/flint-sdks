@@ -1,15 +1,17 @@
+import type { InputValue } from '../runtime.js';
+import type { UpdateLoyaltyRewardRequestInput } from './types-83.js';
 import type {
-    PromotionRuleGroupPreviousAttributes,
-    PromotionSchedulePreviousAttributes,
-    PromotionRuleGroupRequest,
+    PromotionRuleGroup,
     PromotionSchedule,
-    PromotionRuleGroupRequestInput
+    PromotionRuleGroupRequest,
+    PromotionRuleGroupRequestInput,
+    PromotionRuleGroupPreviousAttributes,
+    PromotionSchedulePreviousAttributes
 } from './types-64.js';
 import type { LoyaltyEarningScheduleRequestInput } from './types-43.js';
-import type { MetadataMap, MerchantWebhookEnvelope, MoneyValue, MoneyValueInput } from './types-48.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
 import type {
     CreateLoyaltyTransactionRequestInput,
     CreateMeCheckoutSessionRequestInput,
@@ -18,6 +20,7 @@ import type {
     CreateMeSubscriptionPreviewRequestInput
 } from './types-12.js';
 import type { DisputesAcceptParams } from './types-27.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type { AcceptFulfillmentRequestInput } from './types-0.js';
 import type {
     BuyerCancelReturnRequestInput,
@@ -30,6 +33,270 @@ import type { ConfirmEmailChangeRequestInput } from './types-8.js';
 import type { CreateCustomerAddressRequestInput } from './types-9.js';
 import type { CreateEmailChangeRequestInput } from './types-10.js';
 import type { SaveMePaymentMethodRequestInput } from './types-73.js';
+export type LoyaltyRewardsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact loyalty program ID. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
+     */
+    "loyalty_program_id"?: InputValue<string>;
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type LoyaltyRewardsUpdateParams = (InputValue<UpdateLoyaltyRewardRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** The `spend` variant of `LoyaltyEarningRule`. */
+export type LoyaltySpendEarningRule = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
+     * (Value): {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups. anyOf[2] (Value): null.
+     */
+    "eligibility_rules": ((PromotionRuleGroup) | (null) | (unknown));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. Null when the rule has no additional conditions. anyOf[1] (Value):
+     * {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all (AND) or
+     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
+     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
+     * before nested groups. Under any, a nested group containing only one rule reads back as that
+     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
+     * scope. These deterministic normalizations stabilize after one round trip.
+     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
+     * group, including its nested groups. anyOf[2] (Value): null.
+     */
+    "item_rules": ((PromotionRuleGroup) | (null) | (unknown));
+    /**
+     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
+     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
+     */
+    "loyalty_earning_rule_id": string;
+    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
+    "name": string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
+     * null.
+     */
+    "schedule": ((PromotionSchedule) | (null));
+    /**
+     * Replaced as a whole: send the amount and currency. Each full unit of this spend earns the
+     * rule's points. amount (Required): integer string. Amount in cents required to earn one
+     * increment of points. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 1. currency (Required): string. Uses ISO 4217 currency codes. Value
+     * enum: "USD".
+     */
+    "spend_money": {
+        /**
+         * Amount in cents required to earn one increment of points. Use an integer string (decimal
+         * digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /** Uses ISO 4217 currency codes. Value enum: "USD". */
+        "currency": "USD" | (string & {});
+    };
+    /** Selects how the rule earns points. Value enum: "spend". */
+    "type": "spend" | (string & {});
+};
+/** The `spend` variant of `LoyaltyEarningRuleCreateInput`. */
+export type LoyaltySpendEarningRuleCreateRequest = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. anyOf[1] (Value): {@link PromotionRuleGroupRequest}. A rule group
+     * is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "item_rules"?: ((PromotionRuleGroupRequest) | (null) | (unknown));
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * PromotionSchedule}. Replaced as a whole: send every schedule field you want to keep.
+     * minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((PromotionSchedule) | (null));
+    /**
+     * Replaced as a whole: send the amount and currency. Each full unit of this spend earns the
+     * rule's points. amount (Required): integer string. Amount in cents required to earn one
+     * increment of points. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 1. currency (Required): string. Uses ISO 4217 currency codes. Value
+     * enum: "USD".
+     */
+    "spend_money": {
+        /**
+         * Amount in cents required to earn one increment of points. Use an integer string (decimal
+         * digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /** Uses ISO 4217 currency codes. Value enum: "USD". */
+        "currency": "USD" | (string & {});
+    };
+    /** Selects how the rule earns points. Value enum: "spend". */
+    "type": "spend" | (string & {});
+};
+/** The `spend` variant of `LoyaltyEarningRuleCreateInput`. */
+export type LoyaltySpendEarningRuleCreateRequestInput = {
+    /**
+     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
+     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
+     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
+     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+     * rules, or send null where the field is clearable. Responses list rules before nested groups.
+     * Under any, a nested group containing only one rule reads back as that rule. Under all,
+     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
+     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
+     * line items matched by the line_item.* rules in the same all group, including its nested
+     * groups. anyOf[2] (Value): null.
+     */
+    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
+    /**
+     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
+     * or line_item.categories. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     * anyOf[2] (Value): null.
+     */
+    "item_rules"?: ((PromotionRuleGroupRequestInput) | (null));
+    /**
+     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
+     * maximum: 1000000.
+     */
+    "points": number;
+    /**
+     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
+     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
+     * to keep. minProperties: 1. anyOf[2] (Value): null.
+     */
+    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
+    /**
+     * Replaced as a whole: send the amount and currency. Each full unit of this spend earns the
+     * rule's points. amount (Required): integer string. Amount in cents required to earn one
+     * increment of points. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 1. currency (Required): string. Uses ISO 4217 currency codes. Value
+     * enum: "USD".
+     */
+    "spend_money": {
+        /**
+         * Amount in cents required to earn one increment of points. Use an integer string (decimal
+         * digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /** Uses ISO 4217 currency codes. Value enum: "USD". */
+        "currency": "USD";
+    };
+    /** Selects how the rule earns points. Value enum: "spend". */
+    "type": "spend";
+};
 export type LoyaltySpendEarningRulePreviousAttributes = {
     /**
      * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
@@ -1384,8 +1651,3 @@ export type MeDeleteLoyaltyAccountParams = {
     "expected_version"?: InputValue<number>;
 };
 export type MeDeletePaymentMethodParams = {};
-export type MeGetAddressParams = {};
-export type MeGetCreditNotePDFParams = {};
-export type MeGetCreditNotePDFResponse = Uint8Array;
-export type MeGetCreditNoteParams = {};
-export type MeGetDeletionRequestParams = {};

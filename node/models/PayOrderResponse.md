@@ -28,7 +28,7 @@ No additional constraints.
 
 ### PayOrderResponse variant 1.data
 
-Resource, collection, or operation result returned by this request. The order is the primary resource and expected_version target; order_payment_attempt is the canceled attempt.
+Resource, collection, or operation result returned by this request. The order is the primary resource and expected_version target. The order_payment_attempt shows the current attempt status.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |

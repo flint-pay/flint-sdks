@@ -13,6 +13,8 @@ namespace Flint;
  * @property-read ?string $canceled_at
  * @property-read ?SubscriptionCancellationDetails $cancellation_details
  * @property-read ?string $cancellation_reason
+ * @property-read string|null $checkout_session_id
+ * @property-read string|null $client_reference
  * @property-read int $completed_cycles
  * @property-read ?string $contract_end_at
  * @property-read ?string $contract_start_at
@@ -31,6 +33,7 @@ namespace Flint;
  * @property-read string|null $expires_at
  * @property-read ?string $external_reference_id
  * @property-read SubscriptionGiftRecipient|null $gift_recipient
+ * @property-read ?bool $has_replacement_renewal_card
  * @property-read string|null $idempotency_key
  * @property-read ?SubscriptionInventoryWait $inventory_wait
  * @property-read ?bool $is_awaiting_billing_schedule
@@ -78,7 +81,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class SubscriptionCreatedMerchantEventDataObject extends Model {
-    /** @param array{'billing_anchor_day'?: int, 'billing_hold'?: mixed, 'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<mixed>, 'billing_schedule_owner': string, 'billing_schedule_waiting_started_at'?: string, 'cancel_at_period_end': bool, 'canceled_at'?: string, 'cancellation_details'?: mixed, 'cancellation_reason'?: string, 'completed_cycles': int, 'contract_end_at'?: string, 'contract_start_at'?: string, 'created_at': string, 'current_period_end_at'?: string, 'current_period_start_at'?: string, 'customer'?: mixed, 'customer_id': string, 'deliveries_per_period': int, 'delivery'?: mixed, 'delivery_hold'?: mixed, 'delivery_interval': string|null, 'delivery_interval_count': int|null, 'early_termination_fee_money'?: mixed, 'end_after': mixed, 'expires_at': string|null, 'external_reference_id'?: string, 'gift_recipient': mixed, 'idempotency_key'?: string|null, 'inventory_wait'?: mixed, 'is_awaiting_billing_schedule'?: bool, 'last_payment_error'?: mixed, 'line_items': list<mixed>, 'merchant_id': string, 'metadata'?: mixed, 'missed_billing_at'?: string, 'next_billing_at'?: string, 'next_delivery_at': string|null, 'next_retry_at': string|null, 'open_renewal_order_id'?: string, 'outstanding_money'?: mixed, 'pause_reason'?: string, 'paused_at'?: string, 'paused_delivery_hold': mixed, 'payment_link_id'?: string, 'payment_method'?: mixed, 'payment_method_due_at': string|null, 'payment_method_id': string|null, 'platform_fee_rule'?: mixed, 'promotions': list<mixed>, 'prorate_first_period': bool, 'recurring_subtotal_money': mixed, 'remaining_cycles': int|null, 'remaining_prepaid_deliveries': int, 'resume_requested_at': string|null, 'scheduled_cancel_at': string|null, 'scheduled_plan_change': mixed, 'scheduled_promotions': list<mixed>, 'scheduled_resume_at': string|null, 'service_location'?: mixed, 'starts_at'?: string, 'status': string, 'subscription_id': string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax'?: mixed, 'terms_type': string, 'test_clock_id'?: string, 'trial_end_at'?: string, 'upcoming_delivery_hold'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'billing_anchor_day'?: int, 'billing_hold'?: mixed, 'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<mixed>, 'billing_schedule_owner': string, 'billing_schedule_waiting_started_at'?: string, 'cancel_at_period_end': bool, 'canceled_at'?: string, 'cancellation_details'?: mixed, 'cancellation_reason'?: string, 'checkout_session_id'?: string|null, 'client_reference'?: string|null, 'completed_cycles': int, 'contract_end_at'?: string, 'contract_start_at'?: string, 'created_at': string, 'current_period_end_at'?: string, 'current_period_start_at'?: string, 'customer'?: mixed, 'customer_id': string, 'deliveries_per_period': int, 'delivery'?: mixed, 'delivery_hold'?: mixed, 'delivery_interval': string|null, 'delivery_interval_count': int|null, 'early_termination_fee_money'?: mixed, 'end_after': mixed, 'expires_at': string|null, 'external_reference_id'?: string, 'gift_recipient': mixed, 'has_replacement_renewal_card'?: bool, 'idempotency_key'?: string|null, 'inventory_wait'?: mixed, 'is_awaiting_billing_schedule'?: bool, 'last_payment_error'?: mixed, 'line_items': list<mixed>, 'merchant_id': string, 'metadata'?: mixed, 'missed_billing_at'?: string, 'next_billing_at'?: string, 'next_delivery_at': string|null, 'next_retry_at': string|null, 'open_renewal_order_id'?: string, 'outstanding_money'?: mixed, 'pause_reason'?: string, 'paused_at'?: string, 'paused_delivery_hold': mixed, 'payment_link_id'?: string, 'payment_method'?: mixed, 'payment_method_due_at': string|null, 'payment_method_id': string|null, 'platform_fee_rule'?: mixed, 'promotions': list<mixed>, 'prorate_first_period': bool, 'recurring_subtotal_money': mixed, 'remaining_cycles': int|null, 'remaining_prepaid_deliveries': int, 'resume_requested_at': string|null, 'scheduled_cancel_at': string|null, 'scheduled_plan_change': mixed, 'scheduled_promotions': list<mixed>, 'scheduled_resume_at': string|null, 'service_location'?: mixed, 'starts_at'?: string, 'status': string, 'subscription_id': string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax'?: mixed, 'terms_type': string, 'test_clock_id'?: string, 'trial_end_at'?: string, 'upcoming_delivery_hold'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SubscriptionCreatedMerchantEventDataObject')); }
     /** UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32. minimum: 1. maximum: 31.
      * @return ?int
@@ -135,6 +138,16 @@ final class SubscriptionCreatedMerchantEventDataObject extends Model {
      */
     public function getCancellationReason(): ?string { return $this->get('cancellation_reason'); }
     public function hasCancellationReason(): bool { return $this->has('cancellation_reason'); }
+    /** ID of the checkout session that created this subscription. Null when the subscription was created directly or before Flint recorded this link.
+     * @return string|null
+     */
+    public function getCheckoutSessionId(): string|null { return $this->get('checkout_session_id'); }
+    public function hasCheckoutSessionId(): bool { return $this->has('checkout_session_id'); }
+    /** The signup order's client_reference, copied when Flint creates the subscription. Your server sets this reference when it creates the checkout session or order. For checkout started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it before using it to identify the buyer. `null` when no reference was set. Available only to merchant credentials and in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
+     * @return string|null
+     */
+    public function getClientReference(): string|null { return $this->get('client_reference'); }
+    public function hasClientReference(): bool { return $this->has('client_reference'); }
     /** Billing cycles charged so far, including cycles imported with `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
      * @return int
      */
@@ -225,6 +238,11 @@ final class SubscriptionCreatedMerchantEventDataObject extends Model {
      */
     public function getGiftRecipient(): SubscriptionGiftRecipient|null { return $this->get('gift_recipient'); }
     public function hasGiftRecipient(): bool { return $this->has('gift_recipient'); }
+    /** Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound.
+     * @return ?bool
+     */
+    public function getHasReplacementRenewalCard(): ?bool { return $this->get('has_replacement_renewal_card'); }
+    public function hasHasReplacementRenewalCard(): bool { return $this->has('has_replacement_renewal_card'); }
     /** The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field.
      * @return string|null
      */
@@ -240,7 +258,7 @@ final class SubscriptionCreatedMerchantEventDataObject extends Model {
      */
     public function getIsAwaitingBillingSchedule(): ?bool { return $this->get('is_awaiting_billing_schedule'); }
     public function hasIsAwaitingBillingSchedule(): bool { return $this->has('is_awaiting_billing_schedule'); }
-    /** Latest renewal payment failure, present only while status is past_due and the latest payment failed. Buyer responses omit merchant remediation and sensitive decline signals. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
+    /** Latest renewal payment failure while past_due. Omitted when the failed payment used a previous saved card. Buyer responses omit merchant remediation and sensitive decline signals. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
      * @return ?PaymentErrorSummary
      */
     public function getLastPaymentError(): ?PaymentErrorSummary { return $this->get('last_payment_error'); }
@@ -350,7 +368,7 @@ final class SubscriptionCreatedMerchantEventDataObject extends Model {
      */
     public function getRemainingCycles(): int|null { return $this->get('remaining_cycles'); }
     public function hasRemainingCycles(): bool { return $this->has('remaining_cycles'); }
-    /** Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period minus one. When delivery_hold is present and this count is positive, fixing delivery releases an already-paid delivery with shipping waived and no new charge. A next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses consume none. Frozen on cancellation for manual refunds. Format: int32. minimum: 0. maximum: 23.
+    /** Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period minus one. When delivery_hold is present and this count is positive, fixing delivery releases an already-paid delivery with shipping waived and no new charge. A next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund after customer deletion can cover prepaid deliveries from a charge Flint was still recording when the subscription was canceled. Format: int32. minimum: 0. maximum: 23.
      * @return int
      */
     public function getRemainingPrepaidDeliveries(): int { return $this->get('remaining_prepaid_deliveries'); }

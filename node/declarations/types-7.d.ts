@@ -53,15 +53,19 @@ import type {
     LicenseKeyInventoryAvailability,
     LicenseKeyInventoryAvailabilityPreviousAttributes
 } from './types-41.js';
-import type { MetadataMap, MerchantWebhookEnvelope, MoneyValue } from './types-48.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { OrderPaymentAttempt } from './types-52.js';
 import type { PaymentCollection, PaymentCollectionPreviousAttributes } from './types-56.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-61.js';
 import type { SetupCollection, SetupCollectionPreviousAttributes } from './types-73.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { WebhookCheckoutSession, WebhookSnapshotBuyerRefundPreviousAttributes } from './types-85.js';
-import type { WebhookSnapshotOrderPaymentAttemptPreviousAttributes } from './types-86.js';
+import type { WebhookCheckoutSession } from './types-85.js';
+import type {
+    WebhookSnapshotBuyerRefundPreviousAttributes,
+    WebhookSnapshotOrderPaymentAttemptPreviousAttributes
+} from './types-86.js';
 import type { ResponseMeta } from './types-68.js';
+import type { MoneyValue } from './types-49.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateCheckoutSessionCustomerVerificationRequestInput } from './types-9.js';
 /** The merchant's support contact. Each field is omitted when the merchant has not set it. */
@@ -734,15 +738,23 @@ export type CheckoutSession = {
      */
     "checkout_session_id": string;
     /**
-     * The reference the payment link URL or resolve request carried, such as your user ID. `null`
-     * when none was sent or checkout did not start from a payment link. Returned only to merchant
-     * credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a
-     * claim, not proof of identity. Always present with merchant credentials. minLength: 1.
-     * maxLength: 255.
+     * Your server sets this reference when it creates the checkout session or order. For checkout
+     * started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied
+     * reference as a claim and verify it before using it to identify the buyer. `null` when no
+     * reference was set. Available only to merchant credentials and in webhooks. Always present
+     * with merchant credentials. minLength: 1. maxLength: 255.
      */
     "client_reference"?: string | null;
     /** The note supplied when the checkout session was closed. */
     "closed_reason_message"?: string;
+    /**
+     * The buyer's outcome, derived from the session status and its active payment attempt. Null
+     * when the buyer has not finished or the session ended without payment.
+     * payment_intent.processing and payment_intent.payment_failed signal changes while a payment
+     * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
+     * "placed_on_account", "processing", null.
+     */
+    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -966,7 +978,7 @@ export type CheckoutSession = {
      * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "order_id"?: string;
-    /** Origin of the page that renders this headless checkout. Omitted when not set. */
+    /** Origin of the merchant's page for this headless or embedded checkout. Omitted when unset. */
     "page_origin"?: string;
     /**
      * Whether at least one saved card this checkout lists would be refused for the current
@@ -1005,8 +1017,9 @@ export type CheckoutSession = {
      */
     "payment_link"?: ((ExpandedPaymentLinkSummary) | (null));
     /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     * ID of the payment link that started this session. Omitted from buyer reads when the session
+     * has ended after a failed bank payment. Also absent for sessions created without a payment
+     * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
      */
     "payment_link_id"?: string;
     /**
@@ -1028,13 +1041,14 @@ export type CheckoutSession = {
      */
     "payment_method_save"?: CheckoutPaymentMethodSave;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+     * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
@@ -1092,8 +1106,10 @@ export type CheckoutSession = {
      */
     "recovery_payment_attempt_id"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -1150,6 +1166,13 @@ export type CheckoutSession = {
      */
     "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
     /**
+     * IDs of subscriptions created by this session. Empty until provisioning finishes and for
+     * sessions paid before Flint recorded this link. This list can change without a session event
+     * or version change. Subscribe to subscription.created for new links. [] (Value): string.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_ids": Array<string>;
+    /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      */
@@ -1174,10 +1197,11 @@ export type CheckoutSession = {
      */
     "supported_actions": Array<"close" | "place_on_account" | (string & {})>;
     /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+     * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+     * session opens Flint Checkout from your page. A headless session uses your own checkout UI.
+     * Value enum: "hosted", "headless", "embedded".
      */
-    "surface": "hosted" | "headless" | (string & {});
+    "surface": "hosted" | "headless" | "embedded" | (string & {});
     /**
      * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
      * session: whether it collects tax and any tax location the merchant fixed.
@@ -1232,7 +1256,7 @@ export type CheckoutSession = {
      * Hosted checkout URL that carries a one-time launch credential. Send the buyer here to pay.
      * Present only for hosted sessions read with a merchant credential that can manage checkout
      * sessions. Launch results include it for hosted sessions: create, payment-link resolve, and
-     * invoice and return-resolution checkout. Omitted for headless sessions.
+     * invoice and return-resolution checkout.
      */
     "url"?: string;
     /**
@@ -1290,6 +1314,7 @@ export type CheckoutSessionClosedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -1332,11 +1357,12 @@ export type CheckoutSessionClosedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -1378,6 +1404,7 @@ export type CheckoutSessionClosedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -1420,11 +1447,12 @@ export type CheckoutSessionClosedEvent = ((((Exclude<MerchantWebhookEnvelope & o
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -1520,21 +1548,32 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -1684,10 +1723,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -1713,25 +1753,27 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -1770,16 +1812,18 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -1803,12 +1847,21 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -1833,26 +1886,27 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -1943,22 +1997,34 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -2085,10 +2151,10 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -2110,25 +2176,27 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -2165,22 +2233,23 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -2195,16 +2264,24 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -2221,13 +2298,14 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -2324,15 +2402,16 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -2341,6 +2420,19 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -2528,9 +2620,9 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -2563,28 +2655,31 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -2633,9 +2728,11 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -2679,6 +2776,17 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -2712,13 +2820,15 @@ export type CheckoutSessionClosedInstalledMerchantsEvent = (Exclude<PartnerWebho
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -2896,21 +3006,32 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -3060,10 +3181,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -3089,25 +3211,27 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -3146,16 +3270,18 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -3179,12 +3305,21 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -3209,26 +3344,27 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -3319,22 +3455,34 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -3461,10 +3609,10 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -3486,25 +3634,27 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -3541,22 +3691,23 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -3571,16 +3722,24 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -3597,13 +3756,14 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -3700,15 +3860,16 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -3717,6 +3878,19 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -3904,9 +4078,9 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -3939,28 +4113,31 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -4009,9 +4186,11 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -4055,6 +4234,17 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -4088,13 +4278,15 @@ export type CheckoutSessionClosedMerchantEvent = (Exclude<MerchantWebhookEnvelop
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -4457,6 +4649,7 @@ export type CheckoutSessionExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -4499,11 +4692,12 @@ export type CheckoutSessionExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -4545,6 +4739,7 @@ export type CheckoutSessionExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -4587,11 +4782,12 @@ export type CheckoutSessionExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -4687,21 +4883,32 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -4851,10 +5058,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -4880,25 +5088,27 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -4937,16 +5147,18 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -4970,12 +5182,21 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -5000,26 +5221,27 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -5110,22 +5332,34 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -5252,10 +5486,10 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -5277,25 +5511,27 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -5332,22 +5568,23 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -5362,16 +5599,24 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -5388,13 +5633,14 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -5491,15 +5737,16 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -5508,6 +5755,19 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -5695,9 +5955,9 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -5730,28 +5990,31 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -5800,9 +6063,11 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -5846,6 +6111,17 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -5879,13 +6155,15 @@ export type CheckoutSessionExpiredInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -6063,21 +6341,32 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -6227,10 +6516,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -6256,25 +6546,27 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -6313,16 +6605,18 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -6346,12 +6640,21 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -6376,26 +6679,27 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -6486,22 +6790,34 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -6628,10 +6944,10 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -6653,25 +6969,27 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -6708,22 +7026,23 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -6738,16 +7057,24 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -6764,13 +7091,14 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -6867,15 +7195,16 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -6884,6 +7213,19 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -7071,9 +7413,9 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -7106,28 +7448,31 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -7176,9 +7521,11 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -7222,6 +7569,17 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -7255,13 +7613,15 @@ export type CheckoutSessionExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -7361,6 +7721,7 @@ export type CheckoutSessionInvalidatedEvent = ((((Exclude<MerchantWebhookEnvelop
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -7403,11 +7764,12 @@ export type CheckoutSessionInvalidatedEvent = ((((Exclude<MerchantWebhookEnvelop
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -7449,6 +7811,7 @@ export type CheckoutSessionInvalidatedEvent = ((((Exclude<MerchantWebhookEnvelop
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -7491,11 +7854,12 @@ export type CheckoutSessionInvalidatedEvent = ((((Exclude<MerchantWebhookEnvelop
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -7591,21 +7955,32 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -7755,10 +8130,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -7784,25 +8160,27 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -7841,16 +8219,18 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -7874,12 +8254,21 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -7904,26 +8293,27 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -8014,22 +8404,34 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -8156,10 +8558,10 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -8181,25 +8583,27 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -8236,22 +8640,23 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -8266,16 +8671,24 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -8292,13 +8705,14 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -8395,15 +8809,16 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -8412,6 +8827,19 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -8599,9 +9027,9 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -8634,28 +9062,31 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -8704,9 +9135,11 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -8750,6 +9183,17 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -8783,13 +9227,15 @@ export type CheckoutSessionInvalidatedInstalledMerchantsEvent = (Exclude<Partner
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -8967,21 +9413,32 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -9131,10 +9588,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -9160,25 +9618,27 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -9217,16 +9677,18 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -9250,12 +9712,21 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -9280,26 +9751,27 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -9390,22 +9862,34 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -9532,10 +10016,10 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -9557,25 +10041,27 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -9612,22 +10098,23 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -9642,16 +10129,24 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -9668,13 +10163,14 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -9771,15 +10267,16 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -9788,6 +10285,19 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -9975,9 +10485,9 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -10010,28 +10520,31 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -10080,9 +10593,11 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -10126,6 +10641,17 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -10159,13 +10685,15 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -10252,8 +10780,8 @@ export type CheckoutSessionInvalidatedMerchantEvent = (Exclude<MerchantWebhookEn
 });
 /**
  * The session returned when launching checkout. Use `url` for hosted checkout or
- * `checkout_auth_token` for headless checkout. A session in which a buyer completes an order's
- * payment.
+ * `checkout_auth_token` for headless checkout. Embedded checkout returns `mount_secret` to request
+ * a mount token. A session in which a buyer completes an order's payment.
  */
 export type CheckoutSessionLaunch = ({
     /**
@@ -10320,14 +10848,23 @@ export type CheckoutSessionLaunch = ({
      */
     "checkout_session_id": string;
     /**
-     * The reference the payment link URL or resolve request carried, such as your user ID. `null`
-     * when none was sent or checkout did not start from a payment link. Returned only to merchant
-     * credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a
-     * claim, not proof of identity. minLength: 1. maxLength: 255.
+     * Your server sets this reference when it creates the checkout session or order. For checkout
+     * started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied
+     * reference as a claim and verify it before using it to identify the buyer. `null` when no
+     * reference was set. Available only to merchant credentials and in webhooks. minLength: 1.
+     * maxLength: 255.
      */
     "client_reference": string | null;
     /** The note supplied when the checkout session was closed. */
     "closed_reason_message"?: string;
+    /**
+     * The buyer's outcome, derived from the session status and its active payment attempt. Null
+     * when the buyer has not finished or the session ended without payment.
+     * payment_intent.processing and payment_intent.payment_failed signal changes while a payment
+     * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
+     * "placed_on_account", "processing", null.
+     */
+    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -10551,7 +11088,7 @@ export type CheckoutSessionLaunch = ({
      * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "order_id"?: string;
-    /** Origin of the page that renders this headless checkout. Omitted when not set. */
+    /** Origin of the merchant's page for this headless or embedded checkout. Omitted when unset. */
     "page_origin"?: string;
     /**
      * Whether at least one saved card this checkout lists would be refused for the current
@@ -10590,8 +11127,9 @@ export type CheckoutSessionLaunch = ({
      */
     "payment_link"?: ((ExpandedPaymentLinkSummary) | (null));
     /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     * ID of the payment link that started this session. Omitted from buyer reads when the session
+     * has ended after a failed bank payment. Also absent for sessions created without a payment
+     * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
      */
     "payment_link_id"?: string;
     /**
@@ -10613,13 +11151,14 @@ export type CheckoutSessionLaunch = ({
      */
     "payment_method_save"?: CheckoutPaymentMethodSave;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+     * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
@@ -10677,8 +11216,10 @@ export type CheckoutSessionLaunch = ({
      */
     "recovery_payment_attempt_id"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -10735,6 +11276,13 @@ export type CheckoutSessionLaunch = ({
      */
     "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
     /**
+     * IDs of subscriptions created by this session. Empty until provisioning finishes and for
+     * sessions paid before Flint recorded this link. This list can change without a session event
+     * or version change. Subscribe to subscription.created for new links. [] (Value): string.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_ids": Array<string>;
+    /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      */
@@ -10759,10 +11307,11 @@ export type CheckoutSessionLaunch = ({
      */
     "supported_actions": Array<"close" | "place_on_account" | (string & {})>;
     /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+     * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+     * session opens Flint Checkout from your page. A headless session uses your own checkout UI.
+     * Value enum: "hosted", "headless", "embedded".
      */
-    "surface": "hosted" | "headless" | (string & {});
+    "surface": "hosted" | "headless" | "embedded" | (string & {});
     /**
      * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
      * session: whether it collects tax and any tax location the merchant fixed.
@@ -10823,7 +11372,7 @@ export type CheckoutSessionLaunch = ({
     "updated_at": string;
     /**
      * Hosted checkout URL with a one-time launch credential. Send the buyer here to pay. Omitted
-     * when the session is headless or another credential replays the request.
+     * for headless and embedded sessions and when another credential replays the request.
      */
     "url"?: string;
     /**
@@ -10835,9 +11384,15 @@ export type CheckoutSessionLaunch = ({
     & ({
     /**
      * Headless checkout credential. Send it as Authorization: Bearer <checkout_auth_token>.
-     * Omitted when the session is hosted or another credential replays the request.
+     * Omitted for hosted and embedded sessions and when another credential replays the request.
      */
     "checkout_auth_token"?: string;
+    /**
+     * Secret with the ckms_v1. prefix used to request mount tokens for this embedded session.
+     * Present only when creating an embedded session or replaying that create with the original
+     * credential. Keep it out of URLs.
+     */
+    "mount_secret"?: string;
     /**
      * One-time identity token returned only when a successful code confirmation remembered the
      * buyer. Store it on your backend or in an HttpOnly cookie. It never opens saved cards.
@@ -10850,7 +11405,8 @@ export type CheckoutSessionLaunchResponse = {
     /**
      * Resource, collection, or operation result returned by this request. The session returned
      * when launching checkout. Use `url` for hosted checkout or `checkout_auth_token` for headless
-     * checkout. A session in which a buyer completes an order's payment.
+     * checkout. Embedded checkout returns `mount_secret` to request a mount token. A session in
+     * which a buyer completes an order's payment.
      */
     "data": CheckoutSessionLaunch;
     /**
@@ -10902,6 +11458,7 @@ export type CheckoutSessionPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -10944,11 +11501,12 @@ export type CheckoutSessionPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -10990,6 +11548,7 @@ export type CheckoutSessionPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -11032,11 +11591,12 @@ export type CheckoutSessionPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obj
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -11132,21 +11692,32 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -11296,10 +11867,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -11325,25 +11897,27 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -11382,16 +11956,18 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -11415,12 +11991,21 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -11445,26 +12030,27 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -11555,22 +12141,34 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -11697,10 +12295,10 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -11722,25 +12320,27 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -11777,22 +12377,23 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -11807,16 +12408,24 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -11833,13 +12442,14 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -11936,15 +12546,16 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -11953,6 +12564,19 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -12140,9 +12764,9 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -12175,28 +12799,31 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -12245,9 +12872,11 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -12291,6 +12920,17 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -12324,13 +12964,15 @@ export type CheckoutSessionPaidInstalledMerchantsEvent = (Exclude<PartnerWebhook
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -12508,21 +13150,32 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -12672,10 +13325,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -12701,25 +13355,27 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -12758,16 +13414,18 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -12791,12 +13449,21 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -12821,26 +13488,27 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -12931,22 +13599,34 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -13073,10 +13753,10 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -13098,25 +13778,27 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -13153,22 +13835,23 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -13183,16 +13866,24 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -13209,13 +13900,14 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -13312,15 +14004,16 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -13329,6 +14022,19 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -13516,9 +14222,9 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -13551,28 +14257,31 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -13621,9 +14330,11 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -13667,6 +14378,17 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -13700,13 +14422,15 @@ export type CheckoutSessionPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope 
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -13806,6 +14530,7 @@ export type CheckoutSessionPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvel
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -13848,11 +14573,12 @@ export type CheckoutSessionPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvel
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -13894,6 +14620,7 @@ export type CheckoutSessionPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvel
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -13936,11 +14663,12 @@ export type CheckoutSessionPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvel
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -14036,21 +14764,32 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -14200,10 +14939,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -14229,25 +14969,27 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -14286,16 +15028,18 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -14319,12 +15063,21 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -14349,26 +15102,27 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -14459,22 +15213,34 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -14601,10 +15367,10 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -14626,25 +15392,27 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -14681,22 +15449,23 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -14711,16 +15480,24 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -14737,13 +15514,14 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -14840,15 +15618,16 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -14857,6 +15636,19 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -15044,9 +15836,9 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -15079,28 +15871,31 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -15149,9 +15944,11 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -15195,6 +15992,17 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -15228,13 +16036,15 @@ export type CheckoutSessionPartiallyPaidInstalledMerchantsEvent = (Exclude<Partn
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -15412,21 +16222,32 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -15576,10 +16397,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -15605,25 +16427,27 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -15662,16 +16486,18 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -15695,12 +16521,21 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -15725,26 +16560,27 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -15835,22 +16671,34 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -15977,10 +16825,10 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -16002,25 +16850,27 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -16057,22 +16907,23 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -16087,16 +16938,24 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -16113,13 +16972,14 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -16216,15 +17076,16 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -16233,6 +17094,19 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -16420,9 +17294,9 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -16455,28 +17329,31 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -16525,9 +17402,11 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -16571,6 +17450,17 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -16604,13 +17494,15 @@ export type CheckoutSessionPartiallyPaidMerchantEvent = (Exclude<MerchantWebhook
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -16710,6 +17602,7 @@ export type CheckoutSessionPlacedEvent = ((Exclude<MerchantWebhookEnvelope & obj
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -16752,11 +17645,12 @@ export type CheckoutSessionPlacedEvent = ((Exclude<MerchantWebhookEnvelope & obj
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -16881,6 +17775,7 @@ export type CheckoutSessionUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -16923,11 +17818,12 @@ export type CheckoutSessionUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -16969,6 +17865,7 @@ export type CheckoutSessionUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "checkout_session_id"?: ((string) | (null));
             "client_reference"?: ((string) | (null));
             "closed_reason_message"?: ((string) | (null));
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             "created_at"?: ((string) | (null));
             "custom_field_answers"?: ((Array<CustomFieldAnswerPreviousAttributes>) | (null));
             "custom_fields"?: ((Array<CustomFieldPreviousAttributes>) | (null));
@@ -17011,11 +17908,12 @@ export type CheckoutSessionUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "shop_id"?: ((string) | (null));
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
+            "subscription_ids"?: ((Array<string>) | (null));
             "subscription_plan_id"?: ((string) | (null));
             "subscription_terms"?: ((CheckoutSubscriptionTermsPreviousAttributes) | (null));
             "superseding_checkout_session_id"?: ((string) | (null));
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             "tax"?: ((CheckoutSessionTaxPreviousAttributes) | (null));
             "terminal_reason"?: (("payment_succeeded"
                 | "payment_partially_succeeded"
@@ -17111,21 +18009,32 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -17275,10 +18184,11 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -17304,25 +18214,27 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -17361,16 +18273,18 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -17394,12 +18308,21 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -17424,26 +18347,27 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -17534,22 +18458,34 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -17676,10 +18612,10 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -17701,25 +18637,27 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -17756,22 +18694,23 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -17786,16 +18725,24 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -17812,13 +18759,14 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -17915,15 +18863,16 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -17932,6 +18881,19 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -18119,9 +19081,9 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -18154,28 +19116,31 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -18224,9 +19189,11 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -18270,6 +19237,17 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -18303,13 +19281,15 @@ export type CheckoutSessionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebh
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.
@@ -18487,21 +19467,32 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * this checkout session, prefixed `cs_`. previous_attributes.checkout_session_id.anyOf[1]
      * (Value): string. Unique identifier for this checkout session, prefixed `cs_`. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null.
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
      * previous_attributes.closed_reason_message (Optional): string or null. The note supplied when
      * the checkout session was closed. previous_attributes.closed_reason_message.anyOf[1] (Value):
      * string. The note supplied when the checkout session was closed.
      * previous_attributes.closed_reason_message.anyOf[2] (Value): null.
+     * previous_attributes.completion_outcome (Optional): string or null. The buyer's outcome,
+     * derived from the session status and its active payment attempt. Null when the buyer has not
+     * finished or the session ended without payment. payment_intent.processing and
+     * payment_intent.payment_failed signal changes while a payment is settling, without advancing
+     * the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[1] (Value): string. The
+     * buyer's outcome, derived from the session status and its active payment attempt. Null when
+     * the buyer has not finished or the session ended without payment. payment_intent.processing
+     * and payment_intent.payment_failed signal changes while a payment is settling, without
+     * advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account",
+     * "processing", null. previous_attributes.completion_outcome.anyOf[2] (Value): null.
      * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
      * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
@@ -18651,10 +19642,11 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * the order the session collects payment for, fixed at creation. Absent when the session has
      * no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
      * (Value): null. previous_attributes.page_origin (Optional): string or null. Origin of the
-     * page that renders this headless checkout. Omitted when not set.
-     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the page that renders
-     * this headless checkout. Omitted when not set. previous_attributes.page_origin.anyOf[2]
-     * (Value): null. previous_attributes.payment_collection (Optional): {@link
+     * merchant's page for this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[1] (Value): string. Origin of the merchant's page for
+     * this headless or embedded checkout. Omitted when unset.
+     * previous_attributes.page_origin.anyOf[2] (Value): null.
+     * previous_attributes.payment_collection (Optional): {@link
      * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
      * Checkout-credential reads include it only while the session is open. Returned only to the
      * checkout credential; never in webhook payloads.
@@ -18680,25 +19672,27 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.payment_link.anyOf[1] (Value): {@link
      * ExpandedPaymentLinkSummaryPreviousAttributes}. previous_attributes.payment_link.anyOf[2]
      * (Value): null. previous_attributes.payment_link_id (Optional): string or null. ID of the
-     * payment link the session was started from. Absent when it was not started from a payment
-     * link. previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link
-     * the session was started from. Absent when it was not started from a payment link. Example:
+     * payment link that started this session. Omitted from buyer reads when the session has ended
+     * after a failed bank payment. Also absent for sessions created without a payment link.
+     * previous_attributes.payment_link_id.anyOf[1] (Value): string. ID of the payment link that
+     * started this session. Omitted from buyer reads when the session has ended after a failed
+     * bank payment. Also absent for sessions created without a payment link. Example:
      * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". previous_attributes.payment_link_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_return_url (Optional): string or null. Headless sessions only.
-     * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as
-     * Affirm, whatever the outcome; read the session there to show the result. Required when the
-     * session offers affirm. It can't contain credentials, a query string, or a fragment. Query
-     * strings are deliberately excluded so credentials and provider state cannot cross Flint's
-     * payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. previous_attributes.payment_return_url.anyOf[1] (Value): string. Headless
-     * sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect
-     * payment such as Affirm, whatever the outcome; read the session there to show the result.
-     * Required when the session offers affirm. It can't contain credentials, a query string, or a
-     * fragment. Query strings are deliberately excluded so credentials and provider state cannot
-     * cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * previous_attributes.payment_return_url (Optional): string or null. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * previous_attributes.payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where
+     * Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+     * required when the session offers Affirm. For embedded checkout it is optional and must be on
+     * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+     * session there to show the result. Use a URL without credentials, a query, or a fragment,
+     * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+     * For embedded checkout this includes names ending in .localhost. Up to 2,048 characters.
+     * Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
      * previous_attributes.payment_return_url.anyOf[2] (Value): null. previous_attributes.payments
      * (Optional): {@link CheckoutPaymentConfigPreviousAttributes} or null. Configured payment
      * options for merchant credentials; currently available payment options for the checkout
@@ -18737,16 +19731,18 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.promotion_config.anyOf[1] (Value): {@link
      * CheckoutPromotionConfigPreviousAttributes}. previous_attributes.promotion_config.anyOf[2]
      * (Value): null. previous_attributes.redirects (Optional): {@link
-     * CheckoutRedirectsPreviousAttributes} or null. Where hosted checkout sends the buyer. Not
-     * allowed when surface is headless; use payment_return_url.
-     * previous_attributes.redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-     * previous_attributes.redirects.anyOf[2] (Value): null. previous_attributes.refunds
-     * (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or null. All
-     * buyer-visible refunds on this session’s order, including refunds made by the store. Uses the
-     * same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array,
-     * with [] when there are none, and omitted from other responses and webhooks. A failed refund
-     * with failure_reason refund_abandoned could not be completed: tell the buyer to contact the
-     * store to get their money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
+     * CheckoutRedirectsPreviousAttributes} or null. Where Flint Checkout sends the buyer. For
+     * embedded checkout, only success_url is accepted and it must be on page_origin. Embedded
+     * checkout reports cancel and expiry to the opening page through events. For headless
+     * checkout, use payment_return_url. previous_attributes.redirects.anyOf[1] (Value): {@link
+     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
+     * previous_attributes.refunds (Optional): Array of {@link
+     * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
+     * session’s order, including refunds made by the store. Uses the same buyer projection as
+     * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
+     * none, and omitted from other responses and webhooks. A failed refund with failure_reason
+     * refund_abandoned could not be completed: tell the buyer to contact the store to get their
+     * money back. previous_attributes.refunds.anyOf[1] (Value): Array of {@link
      * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s
      * order, including refunds made by the store. Uses the same buyer projection as
      * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
@@ -18770,12 +19766,21 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * Where the session is in its lifecycle. Only an `open` session accepts payment.
      * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
      * "partially_paid", "expired", "closed", "invalidated", "placed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_plan_id
-     * (Optional): string or null. ID of the subscription plan a session of type
-     * `subscription_plan` signs the buyer up for. Absent for other types.
-     * previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the subscription
-     * plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
-     * Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_ids
+     * (Optional): Array of string or null. IDs of subscriptions created by this session. Empty
+     * until provisioning finishes and for sessions paid before Flint recorded this link. This list
+     * can change without a session event or version change. Subscribe to subscription.created for
+     * new links. previous_attributes.subscription_ids.anyOf[1] (Value): Array of string. IDs of
+     * subscriptions created by this session. Empty until provisioning finishes and for sessions
+     * paid before Flint recorded this link. This list can change without a session event or
+     * version change. Subscribe to subscription.created for new links.
+     * previous_attributes.subscription_ids.anyOf[1][] (Value): string. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". previous_attributes.subscription_ids.anyOf[2] (Value):
+     * null. previous_attributes.subscription_plan_id (Optional): string or null. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. previous_attributes.subscription_plan_id.anyOf[1] (Value): string. ID of the
+     * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for
+     * other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      * previous_attributes.subscription_plan_id.anyOf[2] (Value): null.
      * previous_attributes.subscription_terms (Optional): {@link
      * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription checkout
@@ -18800,26 +19805,27 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * order qualify. Empty when the session ends. [] enum: "close", "place_on_account".
      * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "close",
      * "place_on_account". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.surface (Optional): string or null. How the session is presented to the
-     * buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-     * your own page. Value enum: "hosted", "headless". previous_attributes.surface.anyOf[1]
-     * (Value): string. How the session is presented to the buyer. A hosted session has a `url` on
-     * Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-     * "headless". previous_attributes.surface.anyOf[2] (Value): null. previous_attributes.tax
-     * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
-     * settings. Omitted when the session sets none. previous_attributes.tax.anyOf[1] (Value):
-     * {@link CheckoutSessionTaxPreviousAttributes}. previous_attributes.tax.anyOf[2] (Value):
-     * null. previous_attributes.terminal_reason (Optional): string or null. Why the session ended.
-     * The checkout credential can still read its own closed, expired, or placed session.
-     * placed_on_account means the buyer placed the order and Flint issued its invoice.
-     * order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially
-     * succeeds outside the session. order_mutated applies when an edit closes or completes its
-     * order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant
-     * edits keep hosted and headless sessions open. A session already past expires_at ends with
-     * expired before the edit is applied. Value enum: "payment_succeeded",
-     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
-     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
-     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     * previous_attributes.surface (Optional): string or null. How the buyer opens checkout. A
+     * hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout
+     * from your page. A headless session uses your own checkout UI. Value enum: "hosted",
+     * "headless", "embedded". previous_attributes.surface.anyOf[1] (Value): string. How the buyer
+     * opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens
+     * Flint Checkout from your page. A headless session uses your own checkout UI. Value enum:
+     * "hosted", "headless", "embedded". previous_attributes.surface.anyOf[2] (Value): null.
+     * previous_attributes.tax (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null.
+     * The session's tax settings. Omitted when the session sets none.
+     * previous_attributes.tax.anyOf[1] (Value): {@link CheckoutSessionTaxPreviousAttributes}.
+     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.terminal_reason
+     * (Optional): string or null. Why the session ended. The checkout credential can still read
+     * its own closed, expired, or placed session. placed_on_account means the buyer placed the
+     * order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated
+     * sessions when payment succeeds or partially succeeds outside the session. order_mutated
+     * applies when an edit closes or completes its order, or ends an invoice, return-resolution,
+     * or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A
+     * session already past expires_at ends with expired before the edit is applied. Value enum:
+     * "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant",
+     * "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere",
+     * "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * previous_attributes.terminal_reason.anyOf[1] (Value): string. Why the session ended. The
      * checkout credential can still read its own closed, expired, or placed session.
      * placed_on_account means the buyer placed the order and Flint issued its invoice.
@@ -18910,22 +19916,34 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * checkout_session_id.anyOf[1] (Value): string. Unique identifier for this checkout
          * session, prefixed `cs_`. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
          * checkout_session_id.anyOf[2] (Value): null. client_reference (Optional): string or null.
-         * The reference the payment link URL or resolve request carried, such as your user ID.
-         * `null` when none was sent or checkout did not start from a payment link. Returned only
-         * to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so
-         * treat it as a claim, not proof of identity. Always present with merchant credentials.
-         * client_reference.anyOf[1] (Value): string. The reference the payment link URL or resolve
-         * request carried, such as your user ID. `null` when none was sent or checkout did not
-         * start from a payment link. Returned only to merchant credentials; omitted for buyer
-         * credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity.
-         * Always present with merchant credentials. minLength: 1. maxLength: 255.
+         * Your server sets this reference when it creates the checkout session or order. For
+         * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. client_reference.anyOf[1] (Value):
+         * string. Your server sets this reference when it creates the checkout session or order.
+         * For checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+         * browser-supplied reference as a claim and verify it before using it to identify the
+         * buyer. `null` when no reference was set. Available only to merchant credentials and in
+         * webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
          * client_reference.anyOf[2] (Value): null. closed_reason_message (Optional): string or
          * null. The note supplied when the checkout session was closed.
          * closed_reason_message.anyOf[1] (Value): string. The note supplied when the checkout
-         * session was closed. closed_reason_message.anyOf[2] (Value): null. created_at (Optional):
-         * string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
-         * (Value): null. custom_field_answers (Optional): Array of {@link
+         * session was closed. closed_reason_message.anyOf[2] (Value): null. completion_outcome
+         * (Optional): string or null. The buyer's outcome, derived from the session status and its
+         * active payment attempt. Null when the buyer has not finished or the session ended
+         * without payment. payment_intent.processing and payment_intent.payment_failed signal
+         * changes while a payment is settling, without advancing the session version. Value enum:
+         * "paid", "partially_paid", "placed_on_account", "processing", null.
+         * completion_outcome.anyOf[1] (Value): string. The buyer's outcome, derived from the
+         * session status and its active payment attempt. Null when the buyer has not finished or
+         * the session ended without payment. payment_intent.processing and
+         * payment_intent.payment_failed signal changes while a payment is settling, without
+         * advancing the session version. Value enum: "paid", "partially_paid",
+         * "placed_on_account", "processing", null. completion_outcome.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
+         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. custom_field_answers (Optional): Array of {@link
          * CustomFieldAnswerPreviousAttributes} or null. Saved answers in question order. An
          * unchecked checkbox appears as false when that answer was saved. For payment link
          * sessions, these are the answers recorded on the order when the link was resolved. Empty
@@ -19052,10 +20070,10 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * creation. Absent when the session has no order. order_id.anyOf[1] (Value): string. ID of
          * the order the session collects payment for, fixed at creation. Absent when the session
          * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value):
-         * null. page_origin (Optional): string or null. Origin of the page that renders this
-         * headless checkout. Omitted when not set. page_origin.anyOf[1] (Value): string. Origin of
-         * the page that renders this headless checkout. Omitted when not set. page_origin.anyOf[2]
-         * (Value): null. payment_collection (Optional): {@link
+         * null. page_origin (Optional): string or null. Origin of the merchant's page for this
+         * headless or embedded checkout. Omitted when unset. page_origin.anyOf[1] (Value): string.
+         * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+         * unset. page_origin.anyOf[2] (Value): null. payment_collection (Optional): {@link
          * PaymentCollectionPreviousAttributes} or null. Guidance for collecting a payment source.
          * Checkout-credential reads include it only while the session is open. Returned only to
          * the checkout credential; never in webhook payloads. payment_collection.anyOf[1] (Value):
@@ -19077,25 +20095,27 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
          * related payment link. payment_link.anyOf[1] (Value): {@link
          * ExpandedPaymentLinkSummaryPreviousAttributes}. payment_link.anyOf[2] (Value): null.
-         * payment_link_id (Optional): string or null. ID of the payment link the session was
-         * started from. Absent when it was not started from a payment link.
-         * payment_link_id.anyOf[1] (Value): string. ID of the payment link the session was started
-         * from. Absent when it was not started from a payment link. Example:
+         * payment_link_id (Optional): string or null. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link.
+         * payment_link_id.anyOf[1] (Value): string. ID of the payment link that started this
+         * session. Omitted from buyer reads when the session has ended after a failed bank
+         * payment. Also absent for sessions created without a payment link. Example:
          * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". payment_link_id.anyOf[2] (Value): null.
-         * payment_return_url (Optional): string or null. Headless sessions only. Absolute HTTPS
-         * URL on your site where Flint sends the buyer after a redirect payment such as Affirm,
-         * whatever the outcome; read the session there to show the result. Required when the
-         * session offers affirm. It can't contain credentials, a query string, or a fragment.
-         * Query strings are deliberately excluded so credentials and provider state cannot cross
-         * Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
-         * 2,048 characters. payment_return_url.anyOf[1] (Value): string. Headless sessions only.
-         * Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment
-         * such as Affirm, whatever the outcome; read the session there to show the result.
-         * Required when the session offers affirm. It can't contain credentials, a query string,
-         * or a fragment. Query strings are deliberately excluded so credentials and provider state
-         * cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-         * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to
+         * payment_return_url (Optional): string or null. Absolute HTTPS URL where Flint sends the
+         * buyer after a redirect payment such as Affirm. For headless checkout it is required when
+         * the session offers Affirm. For embedded checkout it is optional and must be on
+         * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the
+         * session there to show the result. Use a URL without credentials, a query, or a fragment,
+         * such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback
+         * URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048
+         * characters. payment_return_url.anyOf[1] (Value): string. Absolute HTTPS URL where Flint
+         * sends the buyer after a redirect payment such as Affirm. For headless checkout it is
+         * required when the session offers Affirm. For embedded checkout it is optional and must
+         * be on page_origin. Use Punycode for internationalized hostnames on embedded checkout.
+         * Read the session there to show the result. Use a URL without credentials, a query, or a
+         * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP
+         * loopback URLs. For embedded checkout this includes names ending in .localhost. Up to
          * 2,048 characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
          * payment_return_url.anyOf[2] (Value): null. payments (Optional): {@link
          * CheckoutPaymentConfigPreviousAttributes} or null. Configured payment options for
@@ -19132,22 +20152,23 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * Whether automatic promotions apply to this session and whether the buyer can enter
          * promotion codes. promotion_config.anyOf[1] (Value): {@link
          * CheckoutPromotionConfigPreviousAttributes}. promotion_config.anyOf[2] (Value): null.
-         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where hosted
-         * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-         * redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. refunds (Optional): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes} or null. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1] (Value): Array of {@link
-         * WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this
-         * session’s order, including refunds made by the store. Uses the same buyer projection as
-         * /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are
-         * none, and omitted from other responses and webhooks. A failed refund with failure_reason
-         * refund_abandoned could not be completed: tell the buyer to contact the store to get
-         * their money back. refunds.anyOf[1][] (Value): {@link
+         * redirects (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Where Flint
+         * Checkout sends the buyer. For embedded checkout, only success_url is accepted and it
+         * must be on page_origin. Embedded checkout reports cancel and expiry to the opening page
+         * through events. For headless checkout, use payment_return_url. redirects.anyOf[1]
+         * (Value): {@link CheckoutRedirectsPreviousAttributes}. redirects.anyOf[2] (Value): null.
+         * refunds (Optional): Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes} or
+         * null. All buyer-visible refunds on this session’s order, including refunds made by the
+         * store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session
+         * reads as an array, with [] when there are none, and omitted from other responses and
+         * webhooks. A failed refund with failure_reason refund_abandoned could not be completed:
+         * tell the buyer to contact the store to get their money back. refunds.anyOf[1] (Value):
+         * Array of {@link WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds
+         * on this session’s order, including refunds made by the store. Uses the same buyer
+         * projection as /v1/me/refunds. Included on GET single-session reads as an array, with []
+         * when there are none, and omitted from other responses and webhooks. A failed refund with
+         * failure_reason refund_abandoned could not be completed: tell the buyer to contact the
+         * store to get their money back. refunds.anyOf[1][] (Value): {@link
          * WebhookSnapshotBuyerRefundPreviousAttributes}. refunds.anyOf[2] (Value): null.
          * setup_collection (Optional): {@link SetupCollectionPreviousAttributes} or null. Guidance
          * for collecting a payment method to save. Checkout-credential reads include it only while
@@ -19162,16 +20183,24 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * "placed". status.anyOf[1] (Value): string. Where the session is in its lifecycle. Only
          * an `open` session accepts payment. `terminal_reason` says why a session that is not open
          * ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated",
-         * "placed". status.anyOf[2] (Value): null. subscription_plan_id (Optional): string or
-         * null. ID of the subscription plan a session of type `subscription_plan` signs the buyer
-         * up for. Absent for other types. subscription_plan_id.anyOf[1] (Value): string. ID of the
-         * subscription plan a session of type `subscription_plan` signs the buyer up for. Absent
-         * for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-         * subscription_plan_id.anyOf[2] (Value): null. subscription_terms (Optional): {@link
-         * CheckoutSubscriptionTermsPreviousAttributes} or null. Renewal terms a subscription
-         * checkout commits the buyer to. Frozen when the session's order was created, so later
-         * plan changes do not alter them. Absent when the checkout starts no subscription.
-         * subscription_terms.anyOf[1] (Value): {@link
+         * "placed". status.anyOf[2] (Value): null. subscription_ids (Optional): Array of string or
+         * null. IDs of subscriptions created by this session. Empty until provisioning finishes
+         * and for sessions paid before Flint recorded this link. This list can change without a
+         * session event or version change. Subscribe to subscription.created for new links.
+         * subscription_ids.anyOf[1] (Value): Array of string. IDs of subscriptions created by this
+         * session. Empty until provisioning finishes and for sessions paid before Flint recorded
+         * this link. This list can change without a session event or version change. Subscribe to
+         * subscription.created for new links. subscription_ids.anyOf[1][] (Value): string.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_ids.anyOf[2] (Value): null.
+         * subscription_plan_id (Optional): string or null. ID of the subscription plan a session
+         * of type `subscription_plan` signs the buyer up for. Absent for other types.
+         * subscription_plan_id.anyOf[1] (Value): string. ID of the subscription plan a session of
+         * type `subscription_plan` signs the buyer up for. Absent for other types. Example:
+         * "plan_01KEZF7C004CY5ZR33XST2AASV". subscription_plan_id.anyOf[2] (Value): null.
+         * subscription_terms (Optional): {@link CheckoutSubscriptionTermsPreviousAttributes} or
+         * null. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+         * session's order was created, so later plan changes do not alter them. Absent when the
+         * checkout starts no subscription. subscription_terms.anyOf[1] (Value): {@link
          * CheckoutSubscriptionTermsPreviousAttributes}. subscription_terms.anyOf[2] (Value): null.
          * superseding_checkout_session_id (Optional): string or null. ID of the session that
          * replaced this one. Present when `terminal_reason` is `superseded`.
@@ -19188,13 +20217,14 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * qualify. Empty when the session ends. [] enum: "close", "place_on_account".
          * supported_actions.anyOf[1][] (Value): string. Value enum: "close", "place_on_account".
          * supported_actions.anyOf[2] (Value): null. surface (Optional): string or null. How the
-         * session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-         * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-         * surface.anyOf[1] (Value): string. How the session is presented to the buyer. A hosted
-         * session has a `url` on Flint's checkout page; a headless one is rendered on your own
-         * page. Value enum: "hosted", "headless". surface.anyOf[2] (Value): null. tax (Optional):
-         * {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax settings.
-         * Omitted when the session sets none. tax.anyOf[1] (Value): {@link
+         * buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[1] (Value): string. How
+         * the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+         * session opens Flint Checkout from your page. A headless session uses your own checkout
+         * UI. Value enum: "hosted", "headless", "embedded". surface.anyOf[2] (Value): null. tax
+         * (Optional): {@link CheckoutSessionTaxPreviousAttributes} or null. The session's tax
+         * settings. Omitted when the session sets none. tax.anyOf[1] (Value): {@link
          * CheckoutSessionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. terminal_reason
          * (Optional): string or null. Why the session ended. The checkout credential can still
          * read its own closed, expired, or placed session. placed_on_account means the buyer
@@ -19291,15 +20321,16 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "checkout_session_id"?: ((string) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -19308,6 +20339,19 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * The note supplied when the checkout session was closed. anyOf[2] (Value): null.
              */
             "closed_reason_message"?: ((string) | (null));
+            /**
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[1] (Value): string.
+             * The buyer's outcome, derived from the session status and its active payment attempt.
+             * Null when the buyer has not finished or the session ended without payment.
+             * payment_intent.processing and payment_intent.payment_failed signal changes while a
+             * payment is settling, without advancing the session version. Value enum: "paid",
+             * "partially_paid", "placed_on_account", "processing", null. anyOf[2] (Value): null.
+             */
+            "completion_outcome"?: (("paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {})) | (null));
             /**
              * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
              * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -19495,9 +20539,9 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "order_id"?: ((string) | (null));
             /**
-             * Origin of the page that renders this headless checkout. Omitted when not set.
-             * anyOf[1] (Value): string. Origin of the page that renders this headless checkout.
-             * Omitted when not set. anyOf[2] (Value): null.
+             * Origin of the merchant's page for this headless or embedded checkout. Omitted when
+             * unset. anyOf[1] (Value): string. Origin of the merchant's page for this headless or
+             * embedded checkout. Omitted when unset. anyOf[2] (Value): null.
              */
             "page_origin"?: ((string) | (null));
             /**
@@ -19530,28 +20574,31 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "payment_link"?: ((ExpandedPaymentLinkSummaryPreviousAttributes) | (null));
             /**
-             * ID of the payment link the session was started from. Absent when it was not started
-             * from a payment link. anyOf[1] (Value): string. ID of the payment link the session
-             * was started from. Absent when it was not started from a payment link. Example:
-             * "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
+             * ID of the payment link that started this session. Omitted from buyer reads when the
+             * session has ended after a failed bank payment. Also absent for sessions created
+             * without a payment link. anyOf[1] (Value): string. ID of the payment link that
+             * started this session. Omitted from buyer reads when the session has ended after a
+             * failed bank payment. Also absent for sessions created without a payment link.
+             * Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". anyOf[2] (Value): null.
              */
             "payment_link_id"?: ((string) | (null));
             /**
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. anyOf[1] (Value): string.
-             * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer
-             * after a redirect payment such as Affirm, whatever the outcome; read the session
-             * there to show the result. Required when the session offers affirm. It can't contain
-             * credentials, a query string, or a fragment. Query strings are deliberately excluded
-             * so credentials and provider state cannot cross Flint's payment relay. Put merchant
-             * identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode
-             * also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength:
-             * 2048. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+             * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as
+             * Affirm. For headless checkout it is required when the session offers Affirm. For
+             * embedded checkout it is optional and must be on page_origin. Use Punycode for
+             * internationalized hostnames on embedded checkout. Read the session there to show the
+             * result. Use a URL without credentials, a query, or a fragment, such as
+             * https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs.
+             * For embedded checkout this includes names ending in .localhost. Up to 2,048
+             * characters. anyOf[1] (Value): string. Absolute HTTPS URL where Flint sends the buyer
+             * after a redirect payment such as Affirm. For headless checkout it is required when
+             * the session offers Affirm. For embedded checkout it is optional and must be on
+             * page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read
+             * the session there to show the result. Use a URL without credentials, a query, or a
+             * fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts
+             * HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+             * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+             * "https://example.com/receipt". anyOf[2] (Value): null.
              */
             "payment_return_url"?: ((string) | (null));
             /**
@@ -19600,9 +20647,11 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
             /**
-             * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-             * payment_return_url. anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-             * anyOf[2] (Value): null.
+             * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is
+             * accepted and it must be on page_origin. Embedded checkout reports cancel and expiry
+             * to the opening page through events. For headless checkout, use payment_return_url.
+             * anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
             /**
@@ -19646,6 +20695,17 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
             "status"?: (("open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {}))
                 | (null));
             /**
+             * IDs of subscriptions created by this session. Empty until provisioning finishes and
+             * for sessions paid before Flint recorded this link. This list can change without a
+             * session event or version change. Subscribe to subscription.created for new links.
+             * anyOf[1] (Value): Array of string. IDs of subscriptions created by this session.
+             * Empty until provisioning finishes and for sessions paid before Flint recorded this
+             * link. This list can change without a session event or version change. Subscribe to
+             * subscription.created for new links. anyOf[1][] (Value): string. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_ids"?: ((Array<string>) | (null));
+            /**
              * ID of the subscription plan a session of type `subscription_plan` signs the buyer up
              * for. Absent for other types. anyOf[1] (Value): string. ID of the subscription plan a
              * session of type `subscription_plan` signs the buyer up for. Absent for other types.
@@ -19679,13 +20739,15 @@ export type CheckoutSessionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              */
             "supported_actions"?: ((Array<"close" | "place_on_account" | (string & {})>) | (null));
             /**
-             * How the session is presented to the buyer. A hosted session has a `url` on Flint's
-             * checkout page; a headless one is rendered on your own page. Value enum: "hosted",
-             * "headless". anyOf[1] (Value): string. How the session is presented to the buyer. A
-             * hosted session has a `url` on Flint's checkout page; a headless one is rendered on
-             * your own page. Value enum: "hosted", "headless". anyOf[2] (Value): null.
+             * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An
+             * embedded session opens Flint Checkout from your page. A headless session uses your
+             * own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[1] (Value):
+             * string. How the buyer opens checkout. A hosted session opens from a Flint checkout
+             * link. An embedded session opens Flint Checkout from your page. A headless session
+             * uses your own checkout UI. Value enum: "hosted", "headless", "embedded". anyOf[2]
+             * (Value): null.
              */
-            "surface"?: (("hosted" | "headless" | (string & {})) | (null));
+            "surface"?: (("hosted" | "headless" | "embedded" | (string & {})) | (null));
             /**
              * The session's tax settings. Omitted when the session sets none. anyOf[1] (Value):
              * {@link CheckoutSessionTaxPreviousAttributes}. anyOf[2] (Value): null.

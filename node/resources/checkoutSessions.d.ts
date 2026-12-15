@@ -15,6 +15,7 @@ import type {
     CheckoutSessionsCreateCustomerVerificationParams
 } from '../declarations/types-7.js';
 import type {
+    CheckoutSessionsCreateMountTokenParams,
     CheckoutSessionsCreateParams,
     CheckoutSessionsGetCustomerVerificationParams,
     CheckoutSessionsGetParams,
@@ -24,8 +25,9 @@ import type {
     CheckoutSessionsUpdateParams,
     ClientOptions
 } from '../declarations/types-8.js';
+import type { CreateCheckoutSessionMountTokenResponse, CreateCheckoutSessionMountTokenResult } from '../declarations/types-9.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -72,9 +74,10 @@ export type {
     CheckoutSessionBuyerContactRequestInput,
     CheckoutSessionBuyerContactRequest
 } from '../declarations/types-7.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     CheckoutSessionsCreateParams,
+    CheckoutSessionsCreateMountTokenParams,
     CheckoutSessionsGetParams,
     CheckoutSessionsGetCustomerVerificationParams,
     CheckoutSessionsListCustomerVerificationsParams,
@@ -97,26 +100,43 @@ export type {
     CloseCheckoutSessionRequest,
     ConfirmCheckoutSessionCustomerVerificationRequest
 } from '../declarations/types-8.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type {
+    CreateCheckoutSessionMountTokenResult,
+    CreateCheckoutSessionMountTokenResponse,
+    CreateCheckoutSessionRequestInput,
+    CreateCheckoutSessionDiscountInput,
+    CreateCheckoutSessionOrderInput,
+    CreateCheckoutSessionQuickPayInput,
+    CreateCheckoutSessionSubscriptionPlanInput,
+    CreateCheckoutSessionReturnResolutionInput,
+    CreateCheckoutSessionInvoiceInput,
+    CreateCheckoutSessionCustomerVerificationRequestInput,
+    CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput,
+    CreateCheckoutSessionIdentifyCustomerVerificationRequestInput,
+    CreateCheckoutSessionSavePaymentMethodVerificationRequestInput,
+    CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequestInput,
+    CreateCheckoutSessionUseSavedPaymentMethodsByEmailRequestInput,
+    CreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequestInput,
+    CreateCheckoutSessionPayToNewAddressVerificationRequestInput,
+    CreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequestInput,
+    CreateCheckoutSessionMountTokenRequestInput
+} from '../declarations/types-9.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { OrderPaymentAttempt, OrderPaymentAttemptPaymentMethodSave, OrderSettlementAmounts } from '../declarations/types-52.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
+export type { PaymentAttemptGiftCardRedemption } from '../declarations/types-55.js';
 export type {
-    MoneyValue,
-    MetadataMap,
-    MetadataRequestInput,
-    MoneyValueInput,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
-export type {
-    PaymentAttemptGiftCardRedemption,
+    PaymentErrorSummary,
     PaymentAttemptPaymentIntent,
     PaymentClientAction,
     PaymentClientActionURL,
-    PaymentClientActionStripe
-} from '../declarations/types-55.js';
-export type { PaymentErrorSummary, PaymentCollection, PaymentCollectionStripe, PaymentCollectionStripeElements } from '../declarations/types-56.js';
+    PaymentClientActionStripe,
+    PaymentCollection,
+    PaymentCollectionStripe,
+    PaymentCollectionStripeElements
+} from '../declarations/types-56.js';
 export type {
     ErrorRemediation,
     ExpandedCustomerSummary,
@@ -125,8 +145,8 @@ export type {
     ExpandedPaymentIntentSummary,
     ExpandedPaymentLinkSummary
 } from '../declarations/types-28.js';
-export type { NextAction } from '../declarations/types-49.js';
-export type { ReadinessMerchantAccountSession, RefundAdjustmentReason } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
@@ -187,13 +207,7 @@ export type { DeliveryLocationSummaryResource, DeliveryMerchantDiagnostic } from
 export type { DeliveryRecipientRequirement } from '../declarations/types-25.js';
 export type { LicenseKeyInventoryAvailability, LegalSettings } from '../declarations/types-41.js';
 export type { InventoryRoutingSource } from '../declarations/types-36.js';
-export type {
-    PricingAmounts,
-    PlatformFeeRule,
-    PlatformFeeRequestInput,
-    PlatformFeeMoneyInput,
-    PlatformFeeRuleRequestInput
-} from '../declarations/types-61.js';
+export type { PricingAmounts } from '../declarations/types-62.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
 export type {
     SettlementAmounts,
@@ -203,17 +217,20 @@ export type {
     SetupCollectionStripe
 } from '../declarations/types-73.js';
 export type { Image } from '../declarations/types-32.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-59.js';
+export type { PlatformFeeRule, PlatformFeeRequestInput, PlatformFeeMoneyInput, PlatformFeeRuleRequestInput } from '../declarations/types-61.js';
 export type { BuyerRefund, BuyerPaymentRefund } from '../declarations/types-3.js';
 export type {
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
     RefundLineItemAdjustment,
+    RefundAdjustmentReason,
     RefundLineItemAutomaticRefund,
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
@@ -222,35 +239,20 @@ export type {
 export type { OrderGiftCardAllocation, OrderLineItemTaxRequestInput } from '../declarations/types-51.js';
 export type {
     SubscriptionIntervalOption,
-    SubscriptionEndAfterCycles,
     SubscriptionGiftRecipient,
     SubscriptionGiftRecipientRequestInput,
-    SubscriptionGiftRecipientRequest
-} from '../declarations/types-76.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type {
-    CreateCheckoutSessionRequestInput,
-    CreateCheckoutSessionDiscountInput,
-    CreateCheckoutSessionOrderInput,
-    CreateCheckoutSessionQuickPayInput,
-    CreateCheckoutSessionSubscriptionPlanInput,
-    CreateCheckoutSessionReturnResolutionInput,
-    CreateCheckoutSessionInvoiceInput,
-    CreateCheckoutSessionCustomerVerificationRequestInput,
-    CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput,
-    CreateCheckoutSessionIdentifyCustomerVerificationRequestInput,
-    CreateCheckoutSessionSavePaymentMethodVerificationRequestInput,
-    CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequestInput,
-    CreateCheckoutSessionUseSavedPaymentMethodsByEmailRequestInput,
-    CreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequestInput,
-    CreateCheckoutSessionPayToNewAddressVerificationRequestInput,
-    CreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequestInput
-} from '../declarations/types-9.js';
+    SubscriptionPlanChangeLineItemRequestInput,
+    SubscriptionGiftRecipientRequest,
+    SubscriptionPlanChangeLineItemRequest
+} from '../declarations/types-77.js';
+export type { SubscriptionEndAfterCycles } from '../declarations/types-76.js';
 export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-64.js';
-export type { SubscriptionPlanChangeLineItemRequestInput, SubscriptionPlanChangeLineItemRequest } from '../declarations/types-77.js';
-export type { ThemeConfigRequestInput, UpdateCheckoutSessionRequestInput } from '../declarations/types-81.js';
-export { makeAddressRequest, makeCheckoutBuyerFieldsRequest, makeCheckoutCustomTextWriteConfig } from '../declarations/types-87.js';
+export type { ThemeConfigRequestInput } from '../declarations/types-81.js';
+export type { UpdateCheckoutSessionRequestInput } from '../declarations/types-82.js';
+export { makeAddressRequest } from '../declarations/types-87.js';
 export {
+    makeCheckoutBuyerFieldsRequest,
+    makeCheckoutCustomTextWriteConfig,
     makeCheckoutLegalConfigRequest,
     makeCheckoutMarketingOptIn,
     makeCheckoutPaymentConfigRequest,
@@ -269,8 +271,11 @@ export {
     makeCreateCheckoutSessionCustomerVerificationRequest,
     makeCreateCheckoutSessionDiscount,
     makeCreateCheckoutSessionGiftCardPurchaseVerificationRequest,
-    makeCreateCheckoutSessionIdentifyCustomerVerificationRequest,
+    makeCreateCheckoutSessionIdentifyCustomerVerificationRequest
+} from '../declarations/types-88.js';
+export {
     makeCreateCheckoutSessionInvoice,
+    makeCreateCheckoutSessionMountTokenRequest,
     makeCreateCheckoutSessionOrder,
     makeCreateCheckoutSessionPayToNewAddressVerificationRequest,
     makeCreateCheckoutSessionQuickPay,
@@ -281,10 +286,11 @@ export {
     makeCreateCheckoutSessionUseSavedPaymentMethodsByEmailRequest,
     makeCreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequest,
     makeCreateCheckoutSessionUseSavedPaymentMethodsVerificationRequest
-} from '../declarations/types-88.js';
+} from '../declarations/types-89.js';
 export { makeCustomFieldRequest } from '../declarations/types-92.js';
 export { makeDeliveryWindowRequest } from '../declarations/types-93.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue, makeOrderLineItemTaxRequest } from '../declarations/types-96.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeOrderLineItemTaxRequest } from '../declarations/types-97.js';
 export {
     makePlaceCheckoutSessionOnAccountRequest,
     makePlatformFeeMoney,
@@ -294,8 +300,12 @@ export {
     makePromotionRefInputPromotionID,
     makePromotionRefRequest
 } from '../declarations/types-98.js';
-export { makeSubscriptionGiftRecipientRequest, makeSubscriptionPlanChangeLineItemRequest } from '../declarations/types-100.js';
-export { makeThemeConfigRequest, makeUpdateCheckoutSessionRequest } from '../declarations/types-101.js';
+export {
+    makeSubscriptionGiftRecipientRequest,
+    makeSubscriptionPlanChangeLineItemRequest,
+    makeThemeConfigRequest,
+    makeUpdateCheckoutSessionRequest
+} from '../declarations/types-101.js';
 export interface CheckoutSessionsResource {
     /**
  * Closes an open checkout session before it expires. For a shop checkout, this also closes its
@@ -376,17 +386,25 @@ export interface CheckoutSessionsResource {
  */
     confirmCustomerVerification(checkout_session_id: InputValue<string>, checkout_session_customer_verification_id: InputValue<string>, params: CheckoutSessionsConfirmCustomerVerificationParams, options?: RequestOptions<"checkout">): Promise<WithResponseInfo<CheckoutSessionWithSecret, CheckoutSessionCustomerVerificationConfirmationResponse>>;
     /**
- * Creates a hosted or headless checkout session for an order, quick-pay charge, subscription plan
- * signup, a return resolution's buyer balance, or what is due now on an invoice. Subscription
- * signup requires a buyer email before payment. Creation never implicitly replaces an open order
- * session. To replace one, send order_id with replace_checkout_session_id set to the expected
- * current session; the compare-and-swap replacement and collection-lock transfer commit
+ * Creates a checkout session for an order, quick-pay charge, subscription plan signup, a return
+ * resolution's buyer balance, or what is due now on an invoice. Hosted and headless checkout
+ * support all five types. For headless order, quick_pay and subscription_plan sessions, a same-key
+ * replay by the original credential issues a fresh checkout_auth_token for the same session. A
+ * token reissued after payment can read the outcome and open the receipt. Use the checkout
+ * credential the buyer paid with for ticket admission codes, full license keys, or buyer account
+ * access. Embedded checkout supports order, quick_pay and subscription_plan once Flint enables
+ * writes. It requires page_origin and returns a mount_secret to request a mount token.
+ * Subscription signup requires a buyer email before payment. Creation never implicitly replaces an
+ * open order session. To replace one, send order_id with replace_checkout_session_id set to the
+ * expected current session; the compare-and-swap replacement and collection-lock transfer commit
  * atomically. Scopes depend on type: order, quick_pay and subscription_plan need
  * checkouts.checkout_sessions.write, return_resolution needs commerce.returns.resolutions.write,
  * and invoice needs commerce.invoices.write. A credential without the type's scope gets 403
  * INSUFFICIENT_SCOPE. A return_resolution or invoice session reuses the open session with the same
  * surface and returns 200; a different surface replaces an idle session and is refused while a
- * payment is in progress. Read the resolution or invoice with its own GET.
+ * payment is in progress. Read the resolution or invoice with its own GET. Requests with
+ * `Flint-Buyer-Ip-Address` use the `embedded_checkout` rate limit class. Requests without it use
+ * `payment`.
  *
  * `POST /v1/checkout-sessions`
  * @see https://developers.withflintpay.com/docs/api/checkout-sessions#createCheckoutSession
@@ -421,6 +439,28 @@ export interface CheckoutSessionsResource {
  * "ada@example.com", purpose: "use_saved_payment_methods"}, { idempotencyKey: idempotencyKey })
  */
     createCustomerVerification(checkout_session_id: InputValue<string>, params: CheckoutSessionsCreateCustomerVerificationParams, options?: RequestOptions<"checkout">): Promise<WithResponseInfo<CheckoutSessionCustomerVerification, CheckoutSessionCustomerVerificationResponse>>;
+    /**
+ * Creates a one-time token for opening an embedded checkout session. The token expires after 120
+ * seconds or one hour after the checkout session expires, whichever comes first. A replay with the
+ * same Idempotency-Key returns the original result with mount_token omitted. A session that has
+ * ended returns ACTION_NOT_ALLOWED with reason terminal_status after Flint verifies the mount
+ * secret. This operation uses the `embedded_checkout_mount` rate limit class. Send
+ * `Flint-Buyer-Ip-Address` to apply its per-buyer IP budget as well.
+ *
+ * `POST /v1/checkout-sessions/{checkout_session_id}/mount-tokens`
+ * @param checkout_session_id Flint checkout session ID. Must be a valid ID with prefix cs_.
+ * Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not
+ * exist return 404 RESOURCE_NOT_FOUND.
+ * @see
+ * https://developers.withflintpay.com/docs/api/checkout-sessions#createCheckoutSessionMountToken
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.checkoutSessions.createMountToken("cs_01KEZF7C004JRWFW43H037MQRN", {mount_secret:
+ * "example"}, { idempotencyKey: idempotencyKey })
+ */
+    createMountToken(checkout_session_id: InputValue<string>, params: CheckoutSessionsCreateMountTokenParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<CreateCheckoutSessionMountTokenResult, CreateCheckoutSessionMountTokenResponse>>;
     /**
  * Returns a single checkout session by ID. When you read an open session with the checkout
  * credential and the store's own payment provider account is disconnected, the session includes

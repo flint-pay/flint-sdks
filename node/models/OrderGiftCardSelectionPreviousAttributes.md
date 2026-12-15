@@ -12,7 +12,8 @@
 | --- | --- | --- | --- |
 | `available_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The card's available balance. `available_money`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributes.md#ordergiftcardselectionpreviousattributesavailable_money). |
 | `gift_card_id` | Optional | string or null | ID of the gift card selected for the order. `gift_card_id`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributes.md#ordergiftcardselectionpreviousattributesgift_card_id). |
-| `last4` | Optional | string or null | Last four characters of the card's current code. `last4`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributes.md#ordergiftcardselectionpreviousattributeslast4). |
+| `is_frozen` | Optional | boolean or null | Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. `is_frozen`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributes.md#ordergiftcardselectionpreviousattributesis_frozen). |
+| `last4` | Optional | string or null | Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. `last4`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributes.md#ordergiftcardselectionpreviousattributeslast4). |
 | `requires_authorization` | Optional | boolean or null | Whether the card's current code must be applied again before the order can use it. `requires_authorization`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributes.md#ordergiftcardselectionpreviousattributesrequires_authorization). |
 
 ### OrderGiftCardSelectionPreviousAttributes.available_money
@@ -56,19 +57,33 @@ anyOf variant 2.
 
 - Value shape: null. ID of the gift card selected for the order. 
 
+### OrderGiftCardSelectionPreviousAttributes.is_frozen
+
+### OrderGiftCardSelectionPreviousAttributes.is_frozen variant 1
+
+anyOf variant 1: Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code..
+
+- Value shape: boolean. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Example: `false`. 
+
+### OrderGiftCardSelectionPreviousAttributes.is_frozen variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. 
+
 ### OrderGiftCardSelectionPreviousAttributes.last4
 
 ### OrderGiftCardSelectionPreviousAttributes.last4 variant 1
 
-anyOf variant 1: Last four characters of the card's current code..
+anyOf variant 1: Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again..
 
-- Value shape: string. Last four characters of the card's current code. 
+- Value shape: string. Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. 
 
 ### OrderGiftCardSelectionPreviousAttributes.last4 variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Last four characters of the card's current code. 
+- Value shape: null. Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. 
 
 ### OrderGiftCardSelectionPreviousAttributes.requires_authorization
 

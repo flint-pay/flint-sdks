@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PlatformFeeCapInput to PromotionCodeResponseInput
+# PickupFulfillmentDetailsInput to PromotionBuyXGetYMethodPreviousAttributesInput
 
+- [PickupFulfillmentDetailsInput](PickupFulfillmentDetailsInput.md)
+- [PickupFulfillmentDetailsPreviousAttributesInput](PickupFulfillmentDetailsPreviousAttributesInput.md)
+- [PlaceCheckoutSessionOnAccountRequestInput](PlaceCheckoutSessionOnAccountRequestInput.md)
+- [PlatformFeeInput](PlatformFeeInput.md)
+- [PlatformFeeBalanceInput](PlatformFeeBalanceInput.md)
+- [PlatformFeeBalanceListResponseInput](PlatformFeeBalanceListResponseInput.md)
+- [PlatformFeeBalanceTransactionInput](PlatformFeeBalanceTransactionInput.md)
+- [PlatformFeeBalanceTransactionListResponseInput](PlatformFeeBalanceTransactionListResponseInput.md)
+- [PlatformFeeBalanceTransactionResponseInput](PlatformFeeBalanceTransactionResponseInput.md)
+- [PlatformFeeCanceledEventInput](PlatformFeeCanceledEventInput.md)
 - [PlatformFeeCapInput](PlatformFeeCapInput.md)
 - [PlatformFeeCapPreviousAttributesInput](PlatformFeeCapPreviousAttributesInput.md)
 - [PlatformFeeCapRequestInput](PlatformFeeCapRequestInput.md)
@@ -92,14 +102,4 @@
 - [PromotionArchivedMerchantEventInput](PromotionArchivedMerchantEventInput.md)
 - [PromotionBuyXGetYMethodInput](PromotionBuyXGetYMethodInput.md)
 - [PromotionBuyXGetYMethodPreviousAttributesInput](PromotionBuyXGetYMethodPreviousAttributesInput.md)
-- [PromotionBuyXGetYMethodRequestInput](PromotionBuyXGetYMethodRequestInput.md)
-- [PromotionCandidateInput](PromotionCandidateInput.md)
-- [PromotionCodeInput](PromotionCodeInput.md)
-- [PromotionCodeArchivedInstalledMerchantsEventInput](PromotionCodeArchivedInstalledMerchantsEventInput.md)
-- [PromotionCodeArchivedMerchantEventInput](PromotionCodeArchivedMerchantEventInput.md)
-- [PromotionCodeCreatedInstalledMerchantsEventInput](PromotionCodeCreatedInstalledMerchantsEventInput.md)
-- [PromotionCodeCreatedMerchantEventInput](PromotionCodeCreatedMerchantEventInput.md)
-- [PromotionCodeListResponseInput](PromotionCodeListResponseInput.md)
-- [PromotionCodeRequestInput](PromotionCodeRequestInput.md)
-- [PromotionCodeResponseInput](PromotionCodeResponseInput.md)
 

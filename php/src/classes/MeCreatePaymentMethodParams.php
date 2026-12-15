@@ -2,13 +2,20 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read string $bind_subscription_id
  * @property-read string $return_url
  * @property-read string $stripe_payment_method
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class MeCreatePaymentMethodParams extends Model {
-    /** @param array{'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string}|object $values */
+    /** @param array{'bind_subscription_id'?: string, 'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('MeCreatePaymentMethodParams')); }
+    /** The buyer's past-due subscription to attach the collected card to after setup succeeds. Flint skips binding if the subscription is not past due when requested, is canceled before binding, has a newer card choice, or the confirmed card is unavailable for renewals. Starting a payment retry is a separate request. minLength: 1. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * @return string
+     * @throws SdkError When bind_subscription_id is omitted; use hasBindSubscriptionId() or valueOrDefault().
+     */
+    public function getBindSubscriptionId(): string { return $this->get('bind_subscription_id'); }
+    public function hasBindSubscriptionId(): bool { return $this->has('bind_subscription_id'); }
     /** HTTPS URL to return the buyer to after issuer authentication. minLength: 1.
      * @return string
      * @throws SdkError When return_url is omitted; use hasReturnUrl() or valueOrDefault().

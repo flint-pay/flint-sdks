@@ -343,6 +343,7 @@ How the pinned return policy judged this line when the Return was created, with 
 | `return_policy_revision_id` | Conditional | string or null | ID of the policy revision that judged the line. Absent when none matched. `return_policy_revision_id`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributeseligibility-variant-1return_policy_revision_id). |
 | `return_shipping_payer` | Conditional | string or null | Who pays return shipping under the policy. Null when the line is not eligible, requires no merchandise return, or the policy does not specify a payer. This field does not promise a prepaid label. Values: `"merchant"`, `"buyer"`, `null`. `return_shipping_payer`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributes.md#returnlineitemeligibilitypreviousattributesreturn_shipping_payer). |
 | `status` | Conditional | string or null | Whether the policy lets the buyer return this. `review_required` means the merchant decides. Values: `"eligible"`, `"ineligible"`, `"review_required"`. `status`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributes.md#returnlineitemeligibilitypreviousattributesstatus). |
+| `unavailable_resolution_types` | Conditional | Array of [ReturnResolutionUnavailabilityPreviousAttributes](../models/ReturnResolutionUnavailabilityPreviousAttributes.md#returnresolutionunavailabilitypreviousattributes) or null | Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. `unavailable_resolution_types`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributes.md#returnlineitemeligibilitypreviousattributesunavailable_resolution_types). |
 
 #### ReturnLineItemPreviousAttributes.eligibility reason values
 
@@ -360,13 +361,13 @@ How the pinned return policy judged this line when the Return was created, with 
 
 anyOf ReturnLineItemEligibilityPreviousAttributes.
 
-- Optional: `allowed_resolution_types`, `decision_proposal`, `eligible_quantity`, `evaluated_at`, `expires_at`, `ineligibility_reason`, `policy_adjustment_proposals`, `reason`, `reason_message`, `return_policy_id`, `return_policy_revision_id`, `return_shipping_payer`, `status`.
+- Optional: `allowed_resolution_types`, `decision_proposal`, `eligible_quantity`, `evaluated_at`, `expires_at`, `ineligibility_reason`, `policy_adjustment_proposals`, `reason`, `reason_message`, `return_policy_id`, `return_policy_revision_id`, `return_shipping_payer`, `status`, `unavailable_resolution_types`.
 
 ### ReturnLineItemPreviousAttributes.eligibility variant 2
 
 anyOf variant 2.
 
-- Undeclared: `allowed_resolution_types`, `decision_proposal`, `eligible_quantity`, `evaluated_at`, `expires_at`, `ineligibility_reason`, `policy_adjustment_proposals`, `reason`, `reason_message`, `return_policy_id`, `return_policy_revision_id`, `return_shipping_payer`, `status`.
+- Undeclared: `allowed_resolution_types`, `decision_proposal`, `eligible_quantity`, `evaluated_at`, `expires_at`, `ineligibility_reason`, `policy_adjustment_proposals`, `reason`, `reason_message`, `return_policy_id`, `return_policy_revision_id`, `return_shipping_payer`, `status`, `unavailable_resolution_types`.
 - Value shape: null. How the pinned return policy judged this line when the Return was created, with the policy revision it used. 
 
 ### ReturnLineItemPreviousAttributes.eligibility variant 1.allowed_resolution_types
@@ -440,6 +441,10 @@ Declared alternatives: [ReturnLineItemEligibilityPreviousAttributes.return_shipp
 ### ReturnLineItemPreviousAttributes.eligibility variant 1.status
 
 Declared alternatives: [ReturnLineItemEligibilityPreviousAttributes.status](../models/ReturnLineItemEligibilityPreviousAttributes.md#returnlineitemeligibilitypreviousattributesstatus).
+
+### ReturnLineItemPreviousAttributes.eligibility variant 1.unavailable_resolution_types
+
+Declared alternatives: [ReturnLineItemEligibilityPreviousAttributes.unavailable_resolution_types](../models/ReturnLineItemEligibilityPreviousAttributes.md#returnlineitemeligibilitypreviousattributesunavailable_resolution_types).
 
 ### ReturnLineItemPreviousAttributes.fulfillment
 

@@ -1,12 +1,12 @@
 import type { BuyerTicket } from './types-4.js';
 import type { ResponseMeta } from './types-68.js';
-import type { MoneyValue, MoneyValueInput } from './types-48.js';
-import type { TipPaymentIntentAllocation, TipValueSettlementAllocation } from './types-81.js';
+import type { MoneyValue, MoneyValueInput, Order } from './types-49.js';
+import type { TipPaymentIntentAllocation } from './types-81.js';
+import type { TipValueSettlementAllocation } from './types-82.js';
 import type { ContextSummary } from './types-8.js';
 import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-26.js';
 import type { AcceptFulfillmentRequestInput, ApplyInventoryCountRequestInput } from './types-0.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
-import type { Order } from './types-49.js';
 import type { OrderEdit } from './types-50.js';
 import type { PayOrderResponse } from './types-55.js';
 import type { GetReturnDispositionResponse, GetReturnResponse, GetReturnResolutionResponse, GiftCard } from './types-30.js';
@@ -17,7 +17,7 @@ import type {
     ReadinessRequirementsPreviousAttributes
 } from './types-65.js';
 import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-61.js';
-import type { SplitReversalRequest } from './types-74.js';
+import type { SplitReversalRequest } from './types-75.js';
 import type { GiftCardTransaction } from './types-32.js';
 /** Event details captured when the ticket's order was placed. */
 export type BuyerTicketEvent = {
@@ -1299,9 +1299,9 @@ export type CancelMeSubscriptionRequest = {
      */
     "cancellation_comment"?: string;
     /**
-     * Optional. Why the subscription is being canceled. When the store lists
-     * customer_account.buyer_capabilities.cancellation_reasons, a reason a buyer sends must be one
-     * of them; merchant credentials may send any code. Recorded in
+     * Optional. Why the subscription is being canceled. A buyer can choose a reason from
+     * customer_account.buyer_capabilities.cancellation_reasons and must omit this field if the
+     * list is empty. Merchant credentials can send any listed code. Recorded in
      * cancellation_details.reason_code. Value enum: "too_expensive", "missing_features",
      * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
      */
@@ -1341,9 +1341,9 @@ export type CancelMeSubscriptionRequestInput = {
      */
     "cancellation_comment"?: string;
     /**
-     * Optional. Why the subscription is being canceled. When the store lists
-     * customer_account.buyer_capabilities.cancellation_reasons, a reason a buyer sends must be one
-     * of them; merchant credentials may send any code. Recorded in
+     * Optional. Why the subscription is being canceled. A buyer can choose a reason from
+     * customer_account.buyer_capabilities.cancellation_reasons and must omit this field if the
+     * list is empty. Merchant credentials can send any listed code. Recorded in
      * cancellation_details.reason_code. Value enum: "too_expensive", "missing_features",
      * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
      */
@@ -1593,9 +1593,9 @@ export type CancelSubscriptionRequest = {
      */
     "cancellation_comment"?: string;
     /**
-     * Optional. Why the subscription is being canceled. When the store lists
-     * customer_account.buyer_capabilities.cancellation_reasons, a reason a buyer sends must be one
-     * of them; merchant credentials may send any code. Recorded in
+     * Optional. Why the subscription is being canceled. A buyer can choose a reason from
+     * customer_account.buyer_capabilities.cancellation_reasons and must omit this field if the
+     * list is empty. Merchant credentials can send any listed code. Recorded in
      * cancellation_details.reason_code. Value enum: "too_expensive", "missing_features",
      * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
      */
@@ -1643,9 +1643,9 @@ export type CancelSubscriptionRequestInput = {
      */
     "cancellation_comment"?: string;
     /**
-     * Optional. Why the subscription is being canceled. When the store lists
-     * customer_account.buyer_capabilities.cancellation_reasons, a reason a buyer sends must be one
-     * of them; merchant credentials may send any code. Recorded in
+     * Optional. Why the subscription is being canceled. A buyer can choose a reason from
+     * customer_account.buyer_capabilities.cancellation_reasons and must omit this field if the
+     * list is empty. Merchant credentials can send any listed code. Recorded in
      * cancellation_details.reason_code. Value enum: "too_expensive", "missing_features",
      * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
      */

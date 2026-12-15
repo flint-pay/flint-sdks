@@ -14,7 +14,7 @@ import type {
     InventoryCountsUpdateParams
 } from '../declarations/types-34.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -48,15 +48,15 @@ export type {
     InventoryCountObservationRequestInput,
     InventoryCountObservationRequest
 } from '../declarations/types-34.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { ApplyInventoryCountRequestInput } from '../declarations/types-0.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { MetadataMap, MoneyValue } from '../declarations/types-48.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { MetadataMap } from '../declarations/types-48.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { CancelInventoryCountRequestInput } from '../declarations/types-5.js';
 export type { CreateInventoryCountRequestInput, CreateInventoryCountRequest } from '../declarations/types-11.js';
@@ -64,10 +64,11 @@ export type { InventorySourceSystem, InventorySourceSystemRequestInput } from '.
 export type { UpdateInventoryCountRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeApplyInventoryCountRequest, makeCancelInventoryCountRequest } from '../declarations/types-87.js';
-export { makeCreateInventoryCountRequest } from '../declarations/types-89.js';
-export { makeInventoryCountObservationRequest, makeInventorySourceSystemRequest } from '../declarations/types-94.js';
+export { makeCreateInventoryCountRequest } from '../declarations/types-90.js';
+export { makeInventoryCountObservationRequest } from '../declarations/types-94.js';
+export { makeInventorySourceSystemRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateInventoryCountRequest } from '../declarations/types-101.js';
+export { makeUpdateInventoryCountRequest } from '../declarations/types-102.js';
 export interface InventoryCountsResource {
     /**
  * Sets inventory levels to the counted quantities of an open physical count. Every line needs an

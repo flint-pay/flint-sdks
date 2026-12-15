@@ -15,9 +15,10 @@ namespace Flint;
  * @property-read ?string $return_policy_revision_id
  * @property-read string|null $return_shipping_payer
  * @property-read string $status
+ * @property-read ?list<CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibilityUnavailableResolutionTypesItem> $unavailable_resolution_types
  * Presence-aware response; omitted optional fields return null. */
 final class CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibility extends Model {
-    /** @param array{'allowed_resolution_types': list<string>, 'decision_proposal'?: mixed, 'eligible_quantity': int, 'evaluated_at'?: string, 'expires_at'?: string, 'ineligibility_reason'?: string, 'policy_adjustment_proposals': list<mixed>, 'reason': string, 'reason_message': string, 'return_policy_id'?: string, 'return_policy_revision_id'?: string, 'return_shipping_payer': string|null, 'status': string, ...}|object $values */
+    /** @param array{'allowed_resolution_types': list<string>, 'decision_proposal'?: mixed, 'eligible_quantity': int, 'evaluated_at'?: string, 'expires_at'?: string, 'ineligibility_reason'?: string, 'policy_adjustment_proposals': list<mixed>, 'reason': string, 'reason_message': string, 'return_policy_id'?: string, 'return_policy_revision_id'?: string, 'return_shipping_payer': string|null, 'status': string, 'unavailable_resolution_types'?: list<mixed>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibility')); }
     /** Resolution types the policy allows for this line. [] enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value): string.  Value enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
      * @return list<string>
@@ -84,4 +85,9 @@ final class CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEli
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. [] (Value): {@see CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibilityUnavailableResolutionTypesItem}. One resolution type the order's current payments rule out.
+     * @return ?list<CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibilityUnavailableResolutionTypesItem>
+     */
+    public function getUnavailableResolutionTypes(): ?array { return $this->get('unavailable_resolution_types'); }
+    public function hasUnavailableResolutionTypes(): bool { return $this->has('unavailable_resolution_types'); }
 }

@@ -52,6 +52,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `collection` | Optional | [InvoiceCollectionPreviousAttributes](../models/InvoiceCollectionPreviousAttributes.md#invoicecollectionpreviousattributes) or null | How this invoice is collected, resolved when the draft is written. Send this object back when updating its collection policy. |
 | `collection_block_status` | Optional | string or null | Whether collection is blocked. While it is inventory_blocked, collection attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Values: `"none"`, `"inventory_blocked"`, `"resolved"`. `collection_block_status`: [declared alternatives](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescollection_block_status). |
 | `created_at` | Optional | string or null | When the invoice was created. `created_at`: [declared alternatives](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescreated_at). |
+| `currently_due_schedule_entry_id` | Optional | string or null | The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. `currently_due_schedule_entry_id`: [declared alternatives](../models/InvoiceCollectionBlockedInstalledMerchantsEvent.md#invoicecollectionblockedinstalledmerchantseventdataprevious_attributescurrently_due_schedule_entry_id). |
 | `customer` | Optional | [ExpandedCustomerSummaryPreviousAttributes](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributes) or null | Summary of the billed customer. Returned only with expand=customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer. |
 | `customer_id` | Optional | string or null | Customer billed by this invoice. Absent when the invoice has no customer. `customer_id`: [declared alternatives](../models/InvoiceCollectionBlockedInstalledMerchantsEvent.md#invoicecollectionblockedinstalledmerchantseventdataprevious_attributescustomer_id). |
 | `delivery_mode` | Optional | string or null | How issue delivered the invoice. Values: `"email"`, `"caller_managed"`. `delivery_mode`: [declared alternatives](../models/InvoiceCollectionBlockedInstalledMerchantsEvent.md#invoicecollectionblockedinstalledmerchantseventdataprevious_attributesdelivery_mode). |
@@ -132,6 +133,20 @@ Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.collection_bloc
 ### InvoiceCollectionBlockedInstalledMerchantsEvent.data.previous_attributes.created_at
 
 Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.created_at](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescreated_at).
+
+### InvoiceCollectionBlockedInstalledMerchantsEvent.data.previous_attributes.currently_due_schedule_entry_id
+
+### InvoiceCollectionBlockedInstalledMerchantsEvent.data.previous_attributes.currently_due_schedule_entry_id variant 1
+
+anyOf variant 1: The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now..
+
+- Value shape: string. The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. Example: `"invse_01KEZF7C006JCPQBD8VZ0RNT6R"`. 
+
+### InvoiceCollectionBlockedInstalledMerchantsEvent.data.previous_attributes.currently_due_schedule_entry_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. 
 
 ### InvoiceCollectionBlockedInstalledMerchantsEvent.data.previous_attributes.customer_id
 

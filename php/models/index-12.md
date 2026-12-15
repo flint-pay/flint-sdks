@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackWithSecretInput to DeviceInput
+# DeliveryRateCallbackTestDeliveryResponseInput to DemoSessionAPIKeyInput
 
+- [DeliveryRateCallbackTestDeliveryResponseInput](DeliveryRateCallbackTestDeliveryResponseInput.md)
+- [DeliveryRateCallbackUpdatedInstalledMerchantsEventInput](DeliveryRateCallbackUpdatedInstalledMerchantsEventInput.md)
+- [DeliveryRateCallbackUpdatedMerchantEventInput](DeliveryRateCallbackUpdatedMerchantEventInput.md)
 - [DeliveryRateCallbackWithSecretInput](DeliveryRateCallbackWithSecretInput.md)
 - [DeliveryRateCallbackWithSecretResponseInput](DeliveryRateCallbackWithSecretResponseInput.md)
 - [DeliveryRateEvaluationAllocationInput](DeliveryRateEvaluationAllocationInput.md)
@@ -99,7 +102,4 @@
 - [DeliveryZoneUpdatedMerchantEventInput](DeliveryZoneUpdatedMerchantEventInput.md)
 - [DemoSessionInput](DemoSessionInput.md)
 - [DemoSessionAPIKeyInput](DemoSessionAPIKeyInput.md)
-- [DemoSessionResponseInput](DemoSessionResponseInput.md)
-- [DepartInventoryTransferRequestInput](DepartInventoryTransferRequestInput.md)
-- [DeviceInput](DeviceInput.md)
 

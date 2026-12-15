@@ -2,7 +2,7 @@
 
 ## BuyerSubscriptionLastPaymentError
 
-Why the latest subscription renewal payment failed. Omits merchant remediation and sensitive decline signals.
+Latest renewal payment failure while past_due. Omitted when the failed payment used a previous saved card. Omits merchant remediation and sensitive decline signals.
 
 Response model.
 

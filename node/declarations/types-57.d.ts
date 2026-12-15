@@ -1,15 +1,26 @@
+import type { PaymentIntent, PaymentCollection } from './types-56.js';
+import type { PendingPaymentAction } from './types-60.js';
+import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { CancelPaymentIntentRequestInput, CapturePaymentIntentRequestInput } from './types-5.js';
+import type { ConfirmPaymentIntentRequestInput, CheckoutTaxConfig, CheckoutTipConfig } from './types-8.js';
+import type { CreatePaymentIntentRequestInput } from './types-13.js';
 import type { SendPaymentIntentReceiptRequestInput } from './types-73.js';
 import type { UpdatePaymentIntentRequestInput } from './types-83.js';
-import type { MoneyValue, MetadataMap, MerchantWebhookEnvelope, MoneyValuePreviousAttributes, MoneyValueInput } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { CheckoutBuyerFields, CheckoutCustomTextConfig } from './types-6.js';
 import type { CheckoutPaymentConfig, CheckoutPromotionConfig, CheckoutRedirects } from './types-7.js';
-import type { CheckoutTaxConfig, CheckoutTipConfig } from './types-8.js';
 import type { ExpandedSubscriptionPlanSummary } from './types-28.js';
 import type { ImageAttachment } from './types-32.js';
 import type { InventoryRoutingSource } from './types-36.js';
 import type { LegalSettings } from './types-41.js';
-import type { PaymentLinkSalesSummary } from './types-58.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type {
+    PaymentLinkSalesSummary,
+    PaymentLinkLineItemVariant,
+    PaymentLinkLineItemVariantPreviousAttributes
+} from './types-58.js';
 import type { PlatformFeeRule } from './types-61.js';
 import type { ThemeConfig } from './types-81.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
@@ -17,7 +28,320 @@ import type { WebhookSnapshotPaymentLinkSalesSummary } from './types-86.js';
 import type { InventoryAvailability, InventoryAvailabilityPreviousAttributes } from './types-34.js';
 import type { OrderLineItemTax, OrderLineItemTaxPreviousAttributes, OrderLineItemTaxRequestInput } from './types-51.js';
 import type { ProductPriceRange, ProductPriceRangePreviousAttributes } from './types-62.js';
-import type { ResponseMeta } from './types-68.js';
+/**
+ * One payment from a buyer, standalone or as a leg of an order. amount_money is the amount
+ * requested. Once the payment is authorized, authorized_money equals amount_money (on a payment
+ * intent canceled with cancellation_reason payment_returned, the authorization Flint released) and
+ * splits into captured_money (collected), capturable_money (still on hold), and released_money
+ * (returned without being charged), so authorized_money equals the sum of those three whenever the
+ * capture is at most the authorization. An overcapture (see request_overcapture) has
+ * capturable_money and released_money zero and captured_money above authorized_money. Reconcile
+ * revenue from captured_money.
+ */
+export type PaymentIntentWithAction = (Exclude<PaymentIntent & object, readonly unknown[]>)
+    & ({
+    /**
+     * Typed browser authority for this payment's current action, including an order leg. Complete
+     * it, then call the same confirm endpoint without payment_source. `null` when no buyer action
+     * is needed or Flint cannot produce the action yet. If status is requires_action and this is
+     * `null`, call confirm again without payment_source. anyOf[1] (Value): {@link
+     * PendingPaymentAction}. Client-side action required before continuing a payment. Resume an
+     * order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent
+     * through its confirm endpoint without a replacement credential. anyOf[2] (Value): null.
+     */
+    "current_payment_action": ((PendingPaymentAction) | (null));
+});
+/**
+ * One payment from a buyer, standalone or as a leg of an order. amount_money is the amount
+ * requested. Once the payment is authorized, authorized_money equals amount_money (on a payment
+ * intent canceled with cancellation_reason payment_returned, the authorization Flint released) and
+ * splits into captured_money (collected), capturable_money (still on hold), and released_money
+ * (returned without being charged), so authorized_money equals the sum of those three whenever the
+ * capture is at most the authorization. An overcapture (see request_overcapture) has
+ * capturable_money and released_money zero and captured_money above authorized_money. Reconcile
+ * revenue from captured_money.
+ */
+export type PaymentIntentWithCollection = (Exclude<PaymentIntent & object, readonly unknown[]>)
+    & ({
+    /**
+     * Setup details your client uses to collect the buyer's payment details. Returned on both
+     * standalone and order-owned creates except card_present payments, which have no
+     * payment_collection. On GET, returned only for a standalone intent in requires_payment_method
+     * or requires_confirmation, and omitted for an intent owned by a checkout session when read
+     * with merchant credentials. Order-owned intents never include it on GET; use
+     * Order.payment_collection, whose selectable_payment_intents lists the staged payments.
+     * Client-side details for collecting payment from the buyer, such as the Stripe settings to
+     * initialize Stripe.js.
+     */
+    "payment_collection"?: PaymentCollection;
+});
+/** A response containing `PaymentIntentWithCollection` data. */
+export type PaymentIntentWithCollectionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. One payment from a
+     * buyer, standalone or as a leg of an order. amount_money is the amount requested. Once the
+     * payment is authorized, authorized_money equals amount_money (on a payment intent canceled
+     * with cancellation_reason payment_returned, the authorization Flint released) and splits into
+     * captured_money (collected), capturable_money (still on hold), and released_money (returned
+     * without being charged), so authorized_money equals the sum of those three whenever the
+     * capture is at most the authorization. An overcapture (see request_overcapture) has
+     * capturable_money and released_money zero and captured_money above authorized_money.
+     * Reconcile revenue from captured_money.
+     */
+    "data": PaymentIntentWithCollection;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type PaymentIntentsBlockAttemptSignalsParams = DisputesAcceptParams;
+export type PaymentIntentsCancelParams = (InputValue<CancelPaymentIntentRequestInput>
+    | {
+    "cancellation_reason"?: never;
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentIntentsCaptureParams = (InputValue<CapturePaymentIntentRequestInput>
+    | {
+    "amount_money"?: never;
+    "expected_version"?: never;
+    "final_amount_money"?: never;
+    "platform_fee"?: never;
+    "splits"?: never;
+    "tip_money"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentIntentsConfirmParams = (InputValue<ConfirmPaymentIntentRequestInput>
+    | {
+    "buyer_ip_address"?: never;
+    "client_action_type"?: never;
+    "expected_version"?: never;
+    "payment_return_url"?: never;
+    "payment_source"?: never;
+    "save_payment_method"?: never;
+    "save_payment_method_consent_text"?: never;
+})
+    & {
+    /**
+     * An optional stable random device identifier, independent of the payment intent. Keep it for
+     * subsequent payments from the same device; it grants no access. pattern: ^[a-f0-9]{32}$.
+     */
+    "Flint-Buyer-Device"?: InputValue<string>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentIntentsCreateParams = (InputValue<CreatePaymentIntentRequestInput>
+    | {
+    "amount_money"?: never;
+    "capture_method"?: never;
+    "customer_id"?: never;
+    "expected_order_version"?: never;
+    "external_reference_id"?: never;
+    "metadata"?: never;
+    "order_id"?: never;
+    "payment_options"?: never;
+    "payment_return_url"?: never;
+    "payment_source_selection"?: never;
+    "platform_fee"?: never;
+    "receipt_email"?: never;
+    "request_overcapture"?: never;
+    "splits"?: never;
+    "tip_money"?: never;
+    "transaction_purpose"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentIntentsCreateResponse = ({
+    "data"?: {
+        [key: string]: unknown;
+    };
+})
+    & (Exclude<PaymentIntentWithCollectionResponse & object, readonly unknown[]>);
+export type PaymentIntentsGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: customer, invoice, order.
+     * Expansion requires payments.payment_intents.read plus the read scope for each expanded
+     * resource. Limits: at most 10 unique expand paths per request. Checkout session credentials
+     * cannot use expand on this route. [] enum: "customer", "invoice", "order". Value enum:
+     * "customer", "invoice", "order". anyOf[1] (Value): Array of string. [] enum: "customer",
+     * "invoice", "order". anyOf[1][] (Value): string. Value enum: "customer", "invoice", "order".
+     * anyOf[2] (Value): string. Value enum: "customer", "invoice", "order".
+     */
+    "expand"?: InputValue<("customer" | "invoice" | "order") | readonly ("customer" | "invoice" | "order")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentIntentsListActivitiesParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /**
+     * Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or
+     * unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "created", "updated", "status_changed", "failed", "canceled", "expired",
+     * "refund_created", "refund_status_changed", "dispute_status_changed", "receipt_sent",
+     * "receipt_queued", "receipt_delivery_failed". Value enum: "created", "updated",
+     * "status_changed", "failed", "canceled", "expired", "refund_created",
+     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
+     * "receipt_delivery_failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "created", "updated", "status_changed", "failed", "canceled", "expired", "refund_created",
+     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
+     * "receipt_delivery_failed". anyOf[1][] (Value): string. Value enum: "created", "updated",
+     * "status_changed", "failed", "canceled", "expired", "refund_created",
+     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
+     * "receipt_delivery_failed". anyOf[2] (Value): string. Value enum: "created", "updated",
+     * "status_changed", "failed", "canceled", "expired", "refund_created",
+     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
+     * "receipt_delivery_failed".
+     */
+    "activity_type"?: InputValue<("created"
+        | "updated"
+        | "status_changed"
+        | "failed"
+        | "canceled"
+        | "expired"
+        | "refund_created"
+        | "refund_status_changed"
+        | "dispute_status_changed"
+        | "receipt_sent"
+        | "receipt_queued"
+        | "receipt_delivery_failed")
+        | readonly ("created"
+        | "updated"
+        | "status_changed"
+        | "failed"
+        | "canceled"
+        | "expired"
+        | "refund_created"
+        | "refund_status_changed"
+        | "dispute_status_changed"
+        | "receipt_sent"
+        | "receipt_queued"
+        | "receipt_delivery_failed")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type PaymentIntentsListParams = {
     /**
      * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
@@ -6448,778 +6772,3 @@ export type PaymentLinkLineItemPreviousAttributes = ({
     | (Exclude<PaymentLinkLineItemCustomFixedPreviousAttributes & object, readonly unknown[]>)
     | (Exclude<PaymentLinkLineItemCustomVariablePreviousAttributes & object, readonly unknown[]>)
     | (Record<string, unknown>)));
-/**
- * A line item you add to a payment link when creating it, from a catalog variant, a bundle, or an
- * ad hoc name and price.
- */
-export type PaymentLinkLineItemRequest = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValue;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValue;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValue>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * How the line item is defined. Value enum: "variant", "bundle", "custom_fixed",
-     * "custom_variable".
-     */
-    "type": "variant" | "bundle" | "custom_fixed" | "custom_variable" | (string & {});
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ((Exclude<PaymentLinkLineItemInputVariant & object, readonly unknown[]>)
-    | (Exclude<PaymentLinkLineItemInputBundle & object, readonly unknown[]>)
-    | (Exclude<PaymentLinkLineItemInputCustomFixed & object, readonly unknown[]>)
-    | (Exclude<PaymentLinkLineItemInputCustomVariable & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A line item you add to a payment link when creating it, from a catalog variant, a bundle, or an
- * ad hoc name and price.
- */
-export type PaymentLinkLineItemRequestInput = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
-    "description"?: string;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. minLength: 1. maxLength: 100.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValueInput;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValueInput;
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
-     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTaxRequestInput;
-    /**
-     * How the line item is defined. Value enum: "variant", "bundle", "custom_fixed",
-     * "custom_variable".
-     */
-    "type": "variant" | "bundle" | "custom_fixed" | "custom_variable";
-    /**
-     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
-     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ((Exclude<PaymentLinkLineItemInputVariantInput & object, readonly unknown[]>)
-    | (Exclude<PaymentLinkLineItemInputBundleInput & object, readonly unknown[]>)
-    | (Exclude<PaymentLinkLineItemInputCustomFixedInput & object, readonly unknown[]>)
-    | (Exclude<PaymentLinkLineItemInputCustomVariableInput & object, readonly unknown[]>));
-/** A line item on a payment link. */
-export type PaymentLinkLineItemVariant = ({
-    /** Whether the buyer can change the quantity in checkout. */
-    "allow_quantity_adjustment"?: boolean;
-    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
-    "allow_unit_price_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle a `bundle` line sells. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /** Description of an ad hoc line item. */
-    "description"?: string;
-    /**
-     * Current stock in purchase units for a fixed variant or bundle on merchant reads. Omitted for
-     * event tiers, ad hoc and variant choice lines, and when stock could not be read. Routed
-     * inventory and license key stock for one order line, computed at read time. Reads hold no
-     * stock.
-     */
-    "inventory_availability"?: InventoryAvailability;
-    /**
-     * True when the referenced variant or bundle cannot be sold, or no listed variant in
-     * variant_ids can be sold in the line currency. Always false on ad hoc line items.
-     */
-    "is_catalog_item_unavailable": boolean;
-    /**
-     * True when event capacity or catalog stock cannot supply the line minimum. For a choice line,
-     * true when every offered variant is sold out.
-     */
-    "is_sold_out"?: boolean;
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update.
-     */
-    "key"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "max_quantity"?: number;
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money"?: MoneyValue;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "min_quantity"?: number;
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money"?: MoneyValue;
-    /** Name of an ad hoc line item. Catalog lines take the catalog name. */
-    "name"?: string;
-    /**
-     * Unique identifier for this payment link line item, prefixed `plli_`. Example:
-     * "plli_01KEZF7C004V7GVCCNMYYCBAJS".
-     */
-    "payment_link_line_item_id": string;
-    /**
-     * Parent catalog context only. The product that the variants in variant_ids belong to. Present
-     * only on buyer choice lines; refused on input. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification configured on a custom line for ACH debit. Null when unclassified or
-     * catalog-backed; catalog lines get their product classification when checkout starts. Value
-     * enum: "physical", "service", "fee", "digital", "gift_card", null.
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card" | null | (string & {}) | null;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "quantity": number;
-    /**
-     * For an event tier, the whole number of admissions left after sales and payment holds,
-     * limited by both the tier and event caps. Omitted when neither cap applies. The count uses
-     * whole admissions because fractional quantities are not supported. Format: int32.
-     */
-    "remaining_quantity"?: number;
-    /**
-     * Current catalog name of the referenced variant or bundle, or the product name for
-     * variant_ids lines. A variant reads as the product name, plus the variant name when the
-     * variant is a named option combination. This is the catalog value at read time, not a stored
-     * snapshot: checkout resolves it again when a buyer opens the link. Absent on ad-hoc line
-     * items and when the catalog object no longer exists.
-     */
-    "resolved_name"?: string;
-    /**
-     * Current lowest and highest catalog unit prices among listed variants that can be sold in the
-     * line currency. Computed at read time, not stored. Omitted when no listed variant can be
-     * sold. The lowest and highest unit prices across a product's variants.
-     */
-    "resolved_price_range"?: ProductPriceRange;
-    /**
-     * Current catalog unit price of the referenced variant or bundle. For a fixed variant this is
-     * the base price that applies below the first quantity price break. This is the catalog value
-     * at read time, not a stored snapshot: checkout resolves the price again when a buyer opens
-     * the link, so the amount a buyer pays can differ. Absent on ad-hoc line items, variant_ids
-     * lines, and when the catalog object no longer exists. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "resolved_unit_price_money"?: MoneyValue;
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValue}. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "suggested_unit_price_money_options"?: Array<MoneyValue>;
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
-     * category and whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /** How the line item is defined. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * Price of one unit of a `custom_fixed` line item. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant a `variant` line sells. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /** Value enum: "variant". */
-    "type": "variant" | (string & {});
-})
-    & (({
-    /**
-     * ID of the catalog variant a `variant` line sells. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    | ({
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
-     * maxItems: 100. uniqueItems: true. [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids": Array<string>;
-})
-    | (Record<string, unknown>)));
-export type PaymentLinkLineItemVariantPreviousAttributes = ({
-    /**
-     * Whether the buyer can change the quantity in checkout. anyOf[1] (Value): boolean. Whether
-     * the buyer can change the quantity in checkout. anyOf[2] (Value): null.
-     */
-    "allow_quantity_adjustment"?: ((boolean) | (null));
-    /**
-     * Whether the buyer sets the unit price. Only `custom_variable` lines allow it. anyOf[1]
-     * (Value): boolean. Whether the buyer sets the unit price. Only `custom_variable` lines allow
-     * it. anyOf[2] (Value): null.
-     */
-    "allow_unit_price_adjustment"?: ((boolean) | (null));
-    /**
-     * ID of the catalog bundle a `bundle` line sells. anyOf[1] (Value): string. ID of the catalog
-     * bundle a `bundle` line sells. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value):
-     * null.
-     */
-    "bundle_id"?: ((string) | (null));
-    /**
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. anyOf[1] (Value): string.
-     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
-     * Must be in variant_ids. Omit it to require a buyer selection. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value):
-     * null.
-     */
-    "default_variant_id"?: ((string) | (null));
-    /**
-     * Description of an ad hoc line item. anyOf[1] (Value): string. Description of an ad hoc line
-     * item. anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * Current stock in purchase units for a fixed variant or bundle on merchant reads. Omitted for
-     * event tiers, ad hoc and variant choice lines, and when stock could not be read. anyOf[1]
-     * (Value): {@link InventoryAvailabilityPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "inventory_availability"?: ((InventoryAvailabilityPreviousAttributes) | (null));
-    /**
-     * True when the referenced variant or bundle cannot be sold, or no listed variant in
-     * variant_ids can be sold in the line currency. Always false on ad hoc line items. anyOf[1]
-     * (Value): boolean. True when the referenced variant or bundle cannot be sold, or no listed
-     * variant in variant_ids can be sold in the line currency. Always false on ad hoc line items.
-     * anyOf[2] (Value): null.
-     */
-    "is_catalog_item_unavailable"?: ((boolean) | (null));
-    /**
-     * True when event capacity or catalog stock cannot supply the line minimum. For a choice line,
-     * true when every offered variant is sold out. anyOf[1] (Value): boolean. True when event
-     * capacity or catalog stock cannot supply the line minimum. For a choice line, true when every
-     * offered variant is sold out. anyOf[2] (Value): null.
-     */
-    "is_sold_out"?: ((boolean) | (null));
-    /**
-     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
-     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
-     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
-     * when omitted on update. anyOf[1] (Value): string. Keys the resolve override maps. Stable
-     * line item key used in checkout overrides. Must not have leading or trailing whitespace.
-     * Assigned as line_item_1, line_item_2, and so on when omitted, skipping numbers already used
-     * by explicit keys; retained for an existing line item when omitted on update. anyOf[2]
-     * (Value): null.
-     */
-    "key"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "max_quantity"?: ((number) | (null));
-    /**
-     * Optional whole-number admission capacity across all orders for an event tier; fractional
-     * quantities are not supported. Must be at least 1 and cannot exceed
-     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
-     * in a line_items replacement removes an existing cap. anyOf[1] (Value): integer. Optional
-     * whole-number admission capacity across all orders for an event tier; fractional quantities
-     * are not supported. Must be at least 1 and cannot exceed event_config.max_total_quantity when
-     * the event is capped. Omit for no tier cap; omitting it in a line_items replacement removes
-     * an existing cap. Format: int32. minimum: 1. anyOf[2] (Value): null.
-     */
-    "max_total_quantity"?: ((number) | (null));
-    /**
-     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
-     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
-     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "max_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "min_quantity"?: ((number) | (null));
-    /**
-     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "min_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Name of an ad hoc line item. Catalog lines take the catalog name. anyOf[1] (Value): string.
-     * Name of an ad hoc line item. Catalog lines take the catalog name. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Unique identifier for this payment link line item, prefixed `plli_`. anyOf[1] (Value):
-     * string. Unique identifier for this payment link line item, prefixed `plli_`. Example:
-     * "plli_01KEZF7C004V7GVCCNMYYCBAJS". anyOf[2] (Value): null.
-     */
-    "payment_link_line_item_id"?: ((string) | (null));
-    /**
-     * Parent catalog context only. The product that the variants in variant_ids belong to. Present
-     * only on buyer choice lines; refused on input. anyOf[1] (Value): string. Parent catalog
-     * context only. The product that the variants in variant_ids belong to. Present only on buyer
-     * choice lines; refused on input. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
-     * (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Classification configured on a custom line for ACH debit. Null when unclassified or
-     * catalog-backed; catalog lines get their product classification when checkout starts. Value
-     * enum: "physical", "service", "fee", "digital", "gift_card", null. anyOf[1] (Value): string.
-     * Classification configured on a custom line for ACH debit. Null when unclassified or
-     * catalog-backed; catalog lines get their product classification when checkout starts. Value
-     * enum: "physical", "service", "fee", "digital", "gift_card", null. anyOf[2] (Value): null.
-     */
-    "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | null | (string & {})) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "quantity"?: ((number) | (null));
-    /**
-     * For an event tier, the whole number of admissions left after sales and payment holds,
-     * limited by both the tier and event caps. Omitted when neither cap applies. The count uses
-     * whole admissions because fractional quantities are not supported. anyOf[1] (Value): integer.
-     * For an event tier, the whole number of admissions left after sales and payment holds,
-     * limited by both the tier and event caps. Omitted when neither cap applies. The count uses
-     * whole admissions because fractional quantities are not supported. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "remaining_quantity"?: ((number) | (null));
-    /**
-     * Current catalog name of the referenced variant or bundle, or the product name for
-     * variant_ids lines. A variant reads as the product name, plus the variant name when the
-     * variant is a named option combination. This is the catalog value at read time, not a stored
-     * snapshot: checkout resolves it again when a buyer opens the link. Absent on ad-hoc line
-     * items and when the catalog object no longer exists. anyOf[1] (Value): string. Current
-     * catalog name of the referenced variant or bundle, or the product name for variant_ids lines.
-     * A variant reads as the product name, plus the variant name when the variant is a named
-     * option combination. This is the catalog value at read time, not a stored snapshot: checkout
-     * resolves it again when a buyer opens the link. Absent on ad-hoc line items and when the
-     * catalog object no longer exists. anyOf[2] (Value): null.
-     */
-    "resolved_name"?: ((string) | (null));
-    /**
-     * Current lowest and highest catalog unit prices among listed variants that can be sold in the
-     * line currency. Computed at read time, not stored. Omitted when no listed variant can be
-     * sold. anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "resolved_price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-    /**
-     * Current catalog unit price of the referenced variant or bundle. For a fixed variant this is
-     * the base price that applies below the first quantity price break. This is the catalog value
-     * at read time, not a stored snapshot: checkout resolves the price again when a buyer opens
-     * the link, so the amount a buyer pays can differ. Absent on ad-hoc line items, variant_ids
-     * lines, and when the catalog object no longer exists. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "resolved_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
-     * for the price, bounds, and suggested prices. anyOf[1] (Value): Array of {@link
-     * MoneyValuePreviousAttributes}. Unit prices offered as one-tap choices when the buyer sets
-     * the price. Use the same currency for the price, bounds, and suggested prices. anyOf[1][]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "suggested_unit_price_money_options"?: ((Array<MoneyValuePreviousAttributes>) | (null));
-    /**
-     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. anyOf[1] (Value):
-     * {@link OrderLineItemTaxPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax"?: ((OrderLineItemTaxPreviousAttributes) | (null));
-    /**
-     * How the line item is defined. Value enum: "variant". anyOf[1] (Value): string. How the line
-     * item is defined. Value enum: "variant". anyOf[2] (Value): null.
-     */
-    "type"?: (("variant" | (string & {})) | (null));
-    /**
-     * Price of one unit of a `custom_fixed` line item. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the catalog variant a `variant` line sells. anyOf[1] (Value): string. ID of the
-     * catalog variant a `variant` line sells. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-     * (Value): null.
-     */
-    "variant_id"?: ((string) | (null));
-    /**
-     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
-     * sellable variants of one product in one currency. Available only on standard payment links.
-     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. anyOf[1]
-     * (Value): Array of string. Variant IDs buyers may choose from, in the order offered. Contains
-     * 1 to 100 unique, active, sellable variants of one product in one currency. Available only on
-     * standard payment links. Mutually exclusive with variant_id, bundle_id, and ad hoc line item
-     * fields. minItems: 1. maxItems: 100. uniqueItems: true. anyOf[1][] (Value): string. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value):
-     * null.
-     */
-    "variant_ids"?: ((Array<string>) | (null));
-})
-    & (({
-    /**
-     * Value enum: "variant". anyOf[1] (Value): string. Value enum: "variant". anyOf[2] (Value):
-     * null.
-     */
-    "type"?: (("variant" | (string & {})) | (null));
-})
-    & (((unknown) | (unknown) | (Record<string, unknown>))));
-/** A page of `PaymentLink` objects. */
-export type PaymentLinkListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * PaymentLink}. A reusable link that opens checkout.
-     */
-    "data": Array<PaymentLink>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Payment settings on a payment link: the enabled payment options and a note shown with payment.
- */
-export type PaymentLinkPaymentConfigInput = {
-    /**
-     * Payment options for this payment link. Checkout offers only the options that are also
-     * enabled in settings.checkout.enabled_payment_options; omit the list to use that setting. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit">;
-    /**
-     * Whether checkout offers approved customers the option to place an order on account without
-     * paying. Flint rejects enabling on-account checkout on donation links, event links, and links
-     * with a subscription plan. Omit to leave the option off.
-     */
-    "on_account_enabled"?: boolean;
-    /**
-     * Whether a buyer who places the order on account must give a PO number. Applies when
-     * on_account_enabled is true. Flint rejects enabling on-account checkout on donation links,
-     * event links, and links with a subscription plan. Omit to make the PO number optional. Value
-     * enum: "optional", "required".
-     */
-    "on_account_po_number_collection"?: "optional" | "required";
-    /** A note shown to the buyer with the payment options. minLength: 1. maxLength: 500. */
-    "payment_note"?: string;
-};
-/** Changes to a payment link's payment settings. Send null on the payment note to clear it. */
-export type PaymentLinkPaymentPatchRequest = {
-    /**
-     * Payment options for this payment link. Checkout offers only the options that are also
-     * enabled in settings.checkout.enabled_payment_options; omit the list to use that setting. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})>;
-    /**
-     * Whether checkout offers approved customers the option to place an order on account without
-     * paying. Flint rejects enabling on-account checkout on donation links, event links, and links
-     * with a subscription plan. Omit to leave unchanged. Send null to remove the setting.
-     */
-    "on_account_enabled"?: boolean | null;
-    /**
-     * Whether a buyer who places the order on account must give a PO number. Applies when
-     * on_account_enabled is true. Flint rejects enabling on-account checkout on donation links,
-     * event links, and links with a subscription plan. Omit to leave unchanged. Send null to
-     * remove the setting. Value enum: "optional", "required", null.
-     */
-    "on_account_po_number_collection"?: "optional" | "required" | null | (string & {}) | null;
-    /** Send null to clear it. minLength: 1. maxLength: 500. */
-    "payment_note"?: string | null;
-};
-/** Changes to a payment link's payment settings. Send null on the payment note to clear it. */
-export type PaymentLinkPaymentPatchRequestInput = {
-    /**
-     * Payment options for this payment link. Checkout offers only the options that are also
-     * enabled in settings.checkout.enabled_payment_options; omit the list to use that setting. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit">;
-    /**
-     * Whether checkout offers approved customers the option to place an order on account without
-     * paying. Flint rejects enabling on-account checkout on donation links, event links, and links
-     * with a subscription plan. Omit to leave unchanged. Send null to remove the setting.
-     */
-    "on_account_enabled"?: boolean | null;
-    /**
-     * Whether a buyer who places the order on account must give a PO number. Applies when
-     * on_account_enabled is true. Flint rejects enabling on-account checkout on donation links,
-     * event links, and links with a subscription plan. Omit to leave unchanged. Send null to
-     * remove the setting. Value enum: "optional", "required", null.
-     */
-    "on_account_po_number_collection"?: "optional" | "required" | null;
-    /** Send null to clear it. minLength: 1. maxLength: 500. */
-    "payment_note"?: string | null;
-};
-/**
- * Changes to a payment link's hosted checkout destinations. Omit a URL to leave it unchanged, or
- * send null to clear it.
- */
-export type PaymentLinkRedirectsPatchRequest = {
-    /**
-     * Where the buyer goes when they leave checkout without paying. The session stays open until
-     * it expires. Absolute HTTPS URL without a username or password. Test mode also accepts HTTP
-     * loopback URLs. Up to 2,048 characters. Send null to clear it. Format: uri. minLength: 1.
-     * maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "cancel_url"?: string | null;
-    /**
-     * Where Flint sends a buyer who opens the session after it expires. Without it, the buyer sees
-     * Flint's expired-checkout page. Absolute HTTPS URL without a username or password. Test mode
-     * also accepts HTTP loopback URLs. Up to 2,048 characters. Send null to clear it. Format: uri.
-     * minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "expired_url"?: string | null;
-    /**
-     * Where the buyer goes after paying. Flint adds checkout_session_id and order_id query
-     * parameters, replacing any with those names. The redirect doesn't prove payment: confirm with
-     * the order.paid webhook or by reading the session. Absolute HTTPS URL without a username or
-     * password. Test mode also accepts HTTP loopback URLs. Up to 2,048 characters. Send null to
-     * clear it. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "success_url"?: string | null;
-};
-/**
- * Changes to a payment link's hosted checkout destinations. Omit a URL to leave it unchanged, or
- * send null to clear it.
- */
-export type PaymentLinkRedirectsPatchRequestInput = PaymentLinkRedirectsPatchRequest;
-/** Buyer-editable email prefill for payment-link checkout. It never identifies a customer. */
-export type PaymentLinkResolvePrefillRequestInput = {
-    /**
-     * Email to fill in for the buyer, who can change it. It is not verified, so it never links the
-     * purchase to an existing customer. The local part before @ must be at most 64 octets (UTF-8
-     * bytes). Format: email. minLength: 1. maxLength: 320. Example: "buyer@example.com".
-     */
-    "email"?: string;
-};

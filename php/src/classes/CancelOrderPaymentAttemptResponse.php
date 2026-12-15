@@ -9,7 +9,7 @@ namespace Flint;
 final class CancelOrderPaymentAttemptResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CancelOrderPaymentAttemptResponse')); }
-    /** Resource, collection, or operation result returned by this request. The order is the primary resource and expected_version target; order_payment_attempt is the canceled attempt.
+    /** Resource, collection, or operation result returned by this request. The order is the primary resource and expected_version target. The order_payment_attempt shows the current attempt status.
      * @return CancelOrderPaymentAttemptResult
      */
     public function getData(): CancelOrderPaymentAttemptResult { return $this->get('data'); }

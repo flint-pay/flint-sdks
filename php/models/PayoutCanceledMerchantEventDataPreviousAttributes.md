@@ -343,7 +343,7 @@ The payout destination, inlined when you request expand=payout_destination. null
 | `bank_name` | Conditional | string or null | Name of the bank, when your processor reports it. `bank_name`: [declared alternatives](../models/ExpandedPayoutDestinationSummaryPreviousAttributes.md#expandedpayoutdestinationsummarypreviousattributesbank_name). |
 | `country` | Conditional | string or null | ISO 3166-1 alpha-2 country code. `country`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address-variant-1country). |
 | `created_at` | Conditional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
-| `currency` | Conditional | string or null | ISO 4217 currency code. `currency`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription_plan-variant-1currency). |
+| `currency` | Conditional | string or null | Currency of the destination, when known. Uses ISO 4217 currency codes. `currency`: [declared alternatives](../models/PayoutCanceledMerchantEventDataPreviousAttributes.md#payoutcanceledmerchanteventdatapreviousattributespayout_destination-variant-1currency). |
 | `is_default_for_currency` | Conditional | boolean or null | Whether this is the default destination for its currency. Scheduled payouts, and payouts created without payout_destination_id, go to the default, and only an active destination can be it. `is_default_for_currency`: [declared alternatives](../models/ExpandedPayoutDestinationSummaryPreviousAttributes.md#expandedpayoutdestinationsummarypreviousattributesis_default_for_currency). |
 | `last4` | Conditional | string or null | Last four digits of the account or card number. `last4`: [declared alternatives](../models/ExpandedPayoutDestinationSummaryPreviousAttributes.md#expandedpayoutdestinationsummarypreviousattributeslast4). |
 | `payout_destination_id` | Conditional | string or null | Unique identifier for this payout destination, prefixed `pdest_`. `payout_destination_id`: [declared alternatives](../models/PayoutCanceledMerchantEventDataPreviousAttributes.md#payoutcanceledmerchanteventdatapreviousattributespayout_destination-variant-1payout_destination_id). |
@@ -383,7 +383,17 @@ Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attrib
 
 ### PayoutCanceledMerchantEventDataPreviousAttributes.payout_destination variant 1.currency
 
-Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription_plan variant 1.currency](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription_plan-variant-1currency).
+### PayoutCanceledMerchantEventDataPreviousAttributes.payout_destination variant 1.currency variant 1
+
+anyOf variant 1: Currency of the destination, when known. Uses ISO 4217 currency codes..
+
+- Value shape: string. Currency of the destination, when known. Uses ISO 4217 currency codes. Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. 
+
+### PayoutCanceledMerchantEventDataPreviousAttributes.payout_destination variant 1.currency variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Currency of the destination, when known. Uses ISO 4217 currency codes. 
 
 ### PayoutCanceledMerchantEventDataPreviousAttributes.payout_destination variant 1.is_default_for_currency
 

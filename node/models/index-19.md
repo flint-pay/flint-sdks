@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# GiftCardRestrictionPreviousAttributes to InventoryItemCreateRequestInput
+# GiftCardRefundProvenance to InventoryCountUpdatedInstalledMerchantsEvent
 
+- [GiftCardRefundProvenance](GiftCardRefundProvenance.md)
+- [GiftCardRefundProvenancePreviousAttributes](GiftCardRefundProvenancePreviousAttributes.md)
+- [GiftCardResponse](GiftCardResponse.md)
+- [GiftCardRestriction](GiftCardRestriction.md)
 - [GiftCardRestrictionPreviousAttributes](GiftCardRestrictionPreviousAttributes.md)
 - [GiftCardTransaction](GiftCardTransaction.md)
 - [GiftCardTransactionCreatedInstalledMerchantsEvent](GiftCardTransactionCreatedInstalledMerchantsEvent.md)
@@ -98,8 +102,4 @@
 - [InventoryCountResult](InventoryCountResult.md)
 - [InventoryCountResultResponse](InventoryCountResultResponse.md)
 - [InventoryCountUpdatedInstalledMerchantsEvent](InventoryCountUpdatedInstalledMerchantsEvent.md)
-- [InventoryCountUpdatedMerchantEvent](InventoryCountUpdatedMerchantEvent.md)
-- [InventoryItem](InventoryItem.md)
-- [InventoryItemCreateRequest](InventoryItemCreateRequest.md)
-- [InventoryItemCreateRequestInput](InventoryItemCreateRequestInput.md)
 

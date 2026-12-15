@@ -1,19 +1,17 @@
 import type { APIKeyWithSecret, AddressRequest, AddressRequestInput } from './types-0.js';
 import type { ResponseMeta } from './types-68.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
-import type { MetadataMap, MoneyValue, MetadataRequestInput, MoneyValueInput } from './types-48.js';
+import type { MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type { CallerSuppliedDeliveryMethodResultRequest, CallerSuppliedDeliveryMethodResultRequestInput } from './types-5.js';
-import type {
-    DeliveryAddressRequest,
-    DeliveryBuyerLocationRequest,
-    DeliveryAddressRequestInput,
-    DeliveryBuyerLocationRequestInput
-} from './types-19.js';
-import type { DeliveryInventoryAssignmentRequest, DeliveryInventoryAssignmentRequestInput } from './types-20.js';
+import type { DeliveryAddressRequest, DeliveryAddressRequestInput } from './types-19.js';
+import type { DeliveryBuyerLocationRequest, DeliveryBuyerLocationRequestInput } from './types-20.js';
+import type { DeliveryInventoryAssignmentRequest, DeliveryInventoryAssignmentRequestInput } from './types-21.js';
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 import type {
     CheckoutRedirects,
     CheckoutRedirectsRequestInput,
+    CheckoutSession,
     CheckoutPaymentConfig,
     CheckoutPrefillRequest,
     CheckoutPromotionConfig,
@@ -43,13 +41,246 @@ import type { LegalSettings } from './types-41.js';
 import type { PlatformFeeRequest, PlatformFeeRuleRequest, PlatformFeeRequestInput, PlatformFeeRuleRequestInput } from './types-61.js';
 import type { ThemeConfig, ThemeConfigRequestInput } from './types-81.js';
 import type { CreditNoteLineItemRequest, CreditNoteLineItemRequestInput } from './types-16.js';
-import type {
-    CustomerImportEntryRequest,
-    CustomerImportEntryRequestInput,
-    CustomerOnAccountRequest,
-    CustomerOnAccountRequestInput
-} from './types-18.js';
-import type { TaxIdentityPatch, TaxIdentityRequestInput } from './types-80.js';
+/** The request body for: Create an API key. */
+export type CreateAPIKeyRequest = ({
+    /**
+     * Key access. Full and read_only resolve from the current scope catalog for the key's mode;
+     * restricted holds only its listed scopes. Granting full or read_only requires a freshly
+     * verified authorized user session, or a full-access API key in the key's mode or a live
+     * full-access key granting a test key. Value enum: "full", "read_only", "restricted".
+     */
+    "access": "full" | "read_only" | "restricted" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * A label that helps you tell keys apart, 1 to 100 characters. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1. maxLength: 100.
+     */
+    "name": string;
+    /**
+     * Links this key to a connected app's install. Revoking the install or its grant for this
+     * key's environment revokes the key. The install must be active and authorized for that
+     * environment. Set only at creation; it never changes. Omit for an unlinked key. Keys created
+     * by a linked key inherit its link. Each install can have up to 25 linked keys that have not
+     * been revoked per environment. minLength: 1. pattern: ^pinst_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id"?: string;
+    /**
+     * Public ID of the sandbox the new test key is bound to. A live credential or a user session
+     * sends it to create a test key in that sandbox, and omits it for a live key. A sandbox-bound
+     * credential, such as a test key, may name only its own sandbox and gets a test key there
+     * either way; any other sandbox returns 404. A Dashboard or onboarding session may name any of
+     * the merchant's active sandboxes, and an onboarding session must send it: its first key goes
+     * to default_sandbox_id. Storage generation IDs are never accepted. minLength: 1. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "sandbox_id"?: string;
+    /**
+     * The scopes to grant. Required only with access restricted; forbidden with full or read_only.
+     * For a test key, use only scopes whose key_modes includes test in x-flint-scopes. The
+     * developer.sandboxes.read and developer.sandboxes.write scopes are valid on test keys;
+     * developer.partner_apps.read and developer.partner_apps.write are live-only. minItems: 1.
+     * uniqueItems: true. [] enum: "accounts.api_keys.read", "accounts.api_keys.write",
+     * "accounts.devices.read", "accounts.devices.write", "accounts.workload_identities.read",
+     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
+     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
+     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
+     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
+     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
+     * "commerce.delivery.read", "commerce.delivery.write",
+     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
+     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
+     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
+     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
+     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
+     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
+     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
+     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
+     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
+     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
+     * "commerce.returns.operations.write", "commerce.returns.policies.write",
+     * "commerce.returns.read", "commerce.returns.reasons.write",
+     * "commerce.returns.resolutions.write", "commerce.returns.write",
+     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
+     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
+     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
+     * "developer.merchant_signups.read", "developer.merchant_signups.write",
+     * "developer.partner_apps.read", "developer.partner_apps.write",
+     * "developer.request_logs.read", "developer.request_logs.self.read",
+     * "developer.resource_timelines.read", "developer.sandboxes.read",
+     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
+     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
+     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
+     * "merchants.profile.read", "merchants.profile.write",
+     * "money_movement.balance_transactions.read", "money_movement.balances.read",
+     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
+     * "money_movement.payout_settings.write", "money_movement.payouts.read",
+     * "money_movement.payouts.write", "money_movement.platform_fees.read",
+     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
+     * "payments.payment_intents.write", "payments.payment_method_domains.read",
+     * "payments.payment_method_domains.write", "payments.payment_methods.read",
+     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
+     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
+     * "settings.read", "settings.write", "webhooks.read", "webhooks.write". [] (Value): string.
+     * Value enum: "accounts.api_keys.read", "accounts.api_keys.write", "accounts.devices.read",
+     * "accounts.devices.write", "accounts.workload_identities.read",
+     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
+     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
+     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
+     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
+     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
+     * "commerce.delivery.read", "commerce.delivery.write",
+     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
+     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
+     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
+     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
+     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
+     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
+     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
+     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
+     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
+     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
+     * "commerce.returns.operations.write", "commerce.returns.policies.write",
+     * "commerce.returns.read", "commerce.returns.reasons.write",
+     * "commerce.returns.resolutions.write", "commerce.returns.write",
+     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
+     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
+     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
+     * "developer.merchant_signups.read", "developer.merchant_signups.write",
+     * "developer.partner_apps.read", "developer.partner_apps.write",
+     * "developer.request_logs.read", "developer.request_logs.self.read",
+     * "developer.resource_timelines.read", "developer.sandboxes.read",
+     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
+     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
+     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
+     * "merchants.profile.read", "merchants.profile.write",
+     * "money_movement.balance_transactions.read", "money_movement.balances.read",
+     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
+     * "money_movement.payout_settings.write", "money_movement.payouts.read",
+     * "money_movement.payouts.write", "money_movement.platform_fees.read",
+     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
+     * "payments.payment_intents.write", "payments.payment_method_domains.read",
+     * "payments.payment_method_domains.write", "payments.payment_methods.read",
+     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
+     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
+     * "settings.read", "settings.write", "webhooks.read", "webhooks.write".
+     */
+    "scopes"?: Array<"accounts.api_keys.read"
+        | "accounts.api_keys.write"
+        | "accounts.devices.read"
+        | "accounts.devices.write"
+        | "accounts.workload_identities.read"
+        | "accounts.workload_identities.write"
+        | "analytics.read"
+        | "checkouts.checkout_sessions.read"
+        | "checkouts.checkout_sessions.write"
+        | "checkouts.payment_links.read"
+        | "checkouts.payment_links.write"
+        | "checkouts.shops.read"
+        | "checkouts.shops.write"
+        | "commerce.bundles.read"
+        | "commerce.bundles.write"
+        | "commerce.catalog.read"
+        | "commerce.catalog.write"
+        | "commerce.credit_notes.read"
+        | "commerce.credit_notes.write"
+        | "commerce.delivery.read"
+        | "commerce.delivery.write"
+        | "commerce.gift_cards.adjustments.write"
+        | "commerce.gift_cards.read"
+        | "commerce.gift_cards.redemptions.write"
+        | "commerce.gift_cards.secrets.write"
+        | "commerce.gift_cards.write"
+        | "commerce.inventory.allocation.write"
+        | "commerce.inventory.policies.write"
+        | "commerce.inventory.read"
+        | "commerce.inventory.write"
+        | "commerce.invoices.read"
+        | "commerce.invoices.write"
+        | "commerce.license_keys.read"
+        | "commerce.license_keys.secrets.write"
+        | "commerce.license_keys.write"
+        | "commerce.loyalty.points.write"
+        | "commerce.loyalty.read"
+        | "commerce.loyalty.write"
+        | "commerce.orders.read"
+        | "commerce.orders.write"
+        | "commerce.products.read"
+        | "commerce.products.write"
+        | "commerce.promotions.read"
+        | "commerce.promotions.write"
+        | "commerce.refunds.read"
+        | "commerce.refunds.tax_overrides.write"
+        | "commerce.refunds.write"
+        | "commerce.returns.operations.write"
+        | "commerce.returns.policies.write"
+        | "commerce.returns.read"
+        | "commerce.returns.reasons.write"
+        | "commerce.returns.resolutions.write"
+        | "commerce.returns.write"
+        | "commerce.subscription_plans.read"
+        | "commerce.subscription_plans.write"
+        | "commerce.subscriptions.read"
+        | "commerce.subscriptions.write"
+        | "commerce.tickets.read"
+        | "commerce.tickets.write"
+        | "customers.read"
+        | "customers.sessions.write"
+        | "customers.write"
+        | "developer.merchant_signups.read"
+        | "developer.merchant_signups.write"
+        | "developer.partner_apps.read"
+        | "developer.partner_apps.write"
+        | "developer.request_logs.read"
+        | "developer.request_logs.self.read"
+        | "developer.resource_timelines.read"
+        | "developer.sandboxes.read"
+        | "developer.sandboxes.write"
+        | "developer.test_clocks.read"
+        | "developer.test_clocks.write"
+        | "merchant_billing.read"
+        | "merchants.account_sessions.write"
+        | "merchants.locations.read"
+        | "merchants.locations.write"
+        | "merchants.onboarding.read"
+        | "merchants.onboarding.write"
+        | "merchants.profile.read"
+        | "merchants.profile.write"
+        | "money_movement.balance_transactions.read"
+        | "money_movement.balances.read"
+        | "money_movement.payment_splits.read"
+        | "money_movement.payout_settings.read"
+        | "money_movement.payout_settings.write"
+        | "money_movement.payouts.read"
+        | "money_movement.payouts.write"
+        | "money_movement.platform_fees.read"
+        | "payments.disputes.read"
+        | "payments.disputes.write"
+        | "payments.payment_intents.read"
+        | "payments.payment_intents.write"
+        | "payments.payment_method_domains.read"
+        | "payments.payment_method_domains.write"
+        | "payments.payment_methods.read"
+        | "payments.payment_methods.write"
+        | "payments.readers.read"
+        | "payments.readers.write"
+        | "reports.read"
+        | "reports.write"
+        | "risk.controls.write"
+        | "risk.read"
+        | "risk.reviews.write"
+        | "settings.read"
+        | "settings.write"
+        | "webhooks.read"
+        | "webhooks.write"
+        | (string & {})>;
+})
+    & ((Exclude<CreateAPIKeyRequestFull & object, readonly unknown[]>)
+    | (Exclude<CreateAPIKeyRequestReadOnly & object, readonly unknown[]>)
+    | (Exclude<CreateAPIKeyRequestRestricted & object, readonly unknown[]>)
+    | (Record<string, unknown>));
 /** The `full` variant of `CreateAPIKeyRequest`. */
 export type CreateAPIKeyRequestFull = ({
     /**
@@ -2248,28 +2479,31 @@ export type CreateCheckoutSessionInvoice = ({
      */
     "invoice_schedule_entry_id"?: string;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -2287,10 +2521,12 @@ export type CreateCheckoutSessionInvoice = ({
      */
     "return_url"?: string;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless" | (string & {});
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
     /**
      * What the checkout collects payment for. order: an order you created; send order_id.
      * quick_pay: one named amount; send quick_pay_item, and Flint creates the order.
@@ -2305,6 +2541,8 @@ export type CreateCheckoutSessionInvoice = ({
     "type": "invoice" | (string & {});
 })
     & (({
+    /** Value enum: "hosted", "headless". */
+    "surface"?: unknown;
     /** Value enum: "invoice". */
     "type": "invoice" | (string & {});
     /**
@@ -2330,28 +2568,31 @@ export type CreateCheckoutSessionInvoiceInput = ({
      */
     "invoice_schedule_entry_id"?: string;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirectsRequestInput;
     /**
@@ -2369,10 +2610,12 @@ export type CreateCheckoutSessionInvoiceInput = ({
      */
     "return_url"?: string;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless";
+    "surface"?: "hosted" | "headless" | "embedded";
     /**
      * What the checkout collects payment for. order: an order you created; send order_id.
      * quick_pay: one named amount; send quick_pay_item, and Flint creates the order.
@@ -2387,6 +2630,8 @@ export type CreateCheckoutSessionInvoiceInput = ({
     "type": "invoice";
 })
     & (({
+    /** Value enum: "hosted", "headless". */
+    "surface"?: "hosted" | "headless";
     /** Value enum: "invoice". */
     "type": "invoice";
     /**
@@ -2442,6 +2687,9 @@ export type CreateCheckoutSessionInvoiceInput = ({
     "external_reference_id"?: never;
 })
     & ({
+    "client_reference"?: never;
+})
+    & ({
     "legal"?: never;
 })
     & ({
@@ -2471,6 +2719,66 @@ export type CreateCheckoutSessionInvoiceInput = ({
     & ({
     "return_resolution_id"?: never;
 })));
+/** The request body for: Create a checkout mount token. */
+export type CreateCheckoutSessionMountTokenRequest = {
+    /**
+     * The page opening Checkout. Use the session's page_origin and omit credentials, query
+     * parameters, and fragments. Format: uri. minLength: 1. Example:
+     * "https://example.com/receipt".
+     */
+    "page_url"?: string;
+};
+/** The request body for: Create a checkout mount token. */
+export type CreateCheckoutSessionMountTokenRequestInput = {
+    /** The mount secret returned when the embedded checkout session was created. minLength: 1. */
+    "mount_secret": string;
+    /**
+     * The page opening Checkout. Use the session's page_origin and omit credentials, query
+     * parameters, and fragments. Format: uri. minLength: 1. Example:
+     * "https://example.com/receipt".
+     */
+    "page_url"?: string;
+};
+/** A response containing `CreateCheckoutSessionMountTokenResult` data. */
+export type CreateCheckoutSessionMountTokenResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The embedded checkout
+     * session and the information needed to open it.
+     */
+    "data": CreateCheckoutSessionMountTokenResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The embedded checkout session and the information needed to open it. */
+export type CreateCheckoutSessionMountTokenResult = {
+    /**
+     * The checkout session as it appears in a merchant read. A session in which a buyer completes
+     * an order's payment.
+     */
+    "checkout_session": CheckoutSession;
+    /**
+     * The Checkout frame URL, when frame presentation is available. Format: uri. Example:
+     * "https://example.com/receipt".
+     */
+    "frame_url"?: string;
+    /** The single-use token to give to Checkout. Omitted on an idempotent replay. */
+    "mount_token"?: string;
+    /** When the mount token expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "mount_token_expires_at": string;
+    /**
+     * The Checkout page URL. Its path grants no access without the mount token. Format: uri.
+     * Example: "https://example.com/receipt".
+     */
+    "mount_url": string;
+};
 /** The `order` variant of `CreateCheckoutSessionRequest`. */
 export type CreateCheckoutSessionOrder = ({
     /**
@@ -2479,6 +2787,14 @@ export type CreateCheckoutSessionOrder = ({
      * configured here.
      */
     "buyer_fields"?: CheckoutBuyerFields;
+    /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
     /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
@@ -2546,22 +2862,23 @@ export type CreateCheckoutSessionOrder = ({
      */
     "order_id": string;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -2619,8 +2936,10 @@ export type CreateCheckoutSessionOrder = ({
      */
     "promotion_config"?: CheckoutPromotionConfig;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -2630,10 +2949,12 @@ export type CreateCheckoutSessionOrder = ({
      */
     "replace_checkout_session_id"?: string;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless" | (string & {});
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
     /**
      * The title and colors for this session's checkout. Fields you omit come from your branding
      * settings. Colors and title to apply to a checkout session's page.
@@ -2685,6 +3006,14 @@ export type CreateCheckoutSessionOrderInput = ({
      * configured here.
      */
     "buyer_fields"?: CheckoutBuyerFieldsRequestInput;
+    /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
     /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
@@ -2752,22 +3081,23 @@ export type CreateCheckoutSessionOrderInput = ({
      */
     "order_id": string;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -2825,8 +3155,10 @@ export type CreateCheckoutSessionOrderInput = ({
      */
     "promotion_config"?: CheckoutPromotionConfigRequestInput;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirectsRequestInput;
     /**
@@ -2836,10 +3168,12 @@ export type CreateCheckoutSessionOrderInput = ({
      */
     "replace_checkout_session_id"?: string;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless";
+    "surface"?: "hosted" | "headless" | "embedded";
     /**
      * The title and colors for this session's checkout. Fields you omit come from your branding
      * settings. Colors and title to apply to a checkout session's page.
@@ -2944,6 +3278,14 @@ export type CreateCheckoutSessionQuickPay = ({
      */
     "buyer_fields"?: CheckoutBuyerFields;
     /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
      * answers. To change an order session’s questions, replace the session. maxItems: 20. []
@@ -3007,22 +3349,23 @@ export type CreateCheckoutSessionQuickPay = ({
      */
     "metadata"?: MetadataMap;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -3086,15 +3429,19 @@ export type CreateCheckoutSessionQuickPay = ({
      */
     "quick_pay_item": CheckoutQuickPayItemRequest;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless" | (string & {});
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
     /**
      * Automatic tax settings for the order Flint creates from quick_pay_item or
      * subscription_plan_id. With order_id, set tax on the order; sending tax returns
@@ -3154,6 +3501,14 @@ export type CreateCheckoutSessionQuickPayInput = ({
      * configured here.
      */
     "buyer_fields"?: CheckoutBuyerFieldsRequestInput;
+    /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
     /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
@@ -3218,22 +3573,23 @@ export type CreateCheckoutSessionQuickPayInput = ({
      */
     "metadata"?: MetadataRequestInput;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -3297,15 +3653,19 @@ export type CreateCheckoutSessionQuickPayInput = ({
      */
     "quick_pay_item": CheckoutQuickPayItemRequestInput;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirectsRequestInput;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless";
+    "surface"?: "hosted" | "headless" | "embedded";
     /**
      * Automatic tax settings for the order Flint creates from quick_pay_item or
      * subscription_plan_id. With order_id, set tax on the order; sending tax returns
@@ -3393,6 +3753,14 @@ export type CreateCheckoutSessionRequest = ({
      */
     "buyer_fields"?: CheckoutBuyerFields;
     /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
      * answers. To change an order session’s questions, replace the session. maxItems: 20. []
@@ -3487,22 +3855,23 @@ export type CreateCheckoutSessionRequest = ({
      */
     "order_id"?: string;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -3566,8 +3935,10 @@ export type CreateCheckoutSessionRequest = ({
      */
     "quick_pay_item"?: CheckoutQuickPayItemRequest;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -3608,10 +3979,12 @@ export type CreateCheckoutSessionRequest = ({
      */
     "subscription_terms"?: CheckoutSubscriptionTermsRequest;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless" | (string & {});
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
     /**
      * Automatic tax settings for the order Flint creates from quick_pay_item or
      * subscription_plan_id. With order_id, set tax on the order; sending tax returns
@@ -3657,6 +4030,14 @@ export type CreateCheckoutSessionRequestInput = ({
      * configured here.
      */
     "buyer_fields"?: CheckoutBuyerFieldsRequestInput;
+    /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
     /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
@@ -3752,22 +4133,23 @@ export type CreateCheckoutSessionRequestInput = ({
      */
     "order_id"?: string;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -3831,8 +4213,10 @@ export type CreateCheckoutSessionRequestInput = ({
      */
     "quick_pay_item"?: CheckoutQuickPayItemRequestInput;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirectsRequestInput;
     /**
@@ -3873,10 +4257,12 @@ export type CreateCheckoutSessionRequestInput = ({
      */
     "subscription_terms"?: CheckoutSubscriptionTermsRequestInput;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless";
+    "surface"?: "hosted" | "headless" | "embedded";
     /**
      * Automatic tax settings for the order Flint creates from quick_pay_item or
      * subscription_plan_id. With order_id, set tax on the order; sending tax returns
@@ -3916,28 +4302,31 @@ export type CreateCheckoutSessionRequestInput = ({
 /** The `return_resolution` variant of `CreateCheckoutSessionRequest`. */
 export type CreateCheckoutSessionReturnResolution = ({
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -3962,10 +4351,12 @@ export type CreateCheckoutSessionReturnResolution = ({
      */
     "return_url"?: string;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless" | (string & {});
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
     /**
      * What the checkout collects payment for. order: an order you created; send order_id.
      * quick_pay: one named amount; send quick_pay_item, and Flint creates the order.
@@ -3980,6 +4371,8 @@ export type CreateCheckoutSessionReturnResolution = ({
     "type": "return_resolution" | (string & {});
 })
     & (({
+    /** Value enum: "hosted", "headless". */
+    "surface"?: unknown;
     /** Value enum: "return_resolution". */
     "type": "return_resolution" | (string & {});
     /**
@@ -3993,28 +4386,31 @@ export type CreateCheckoutSessionReturnResolution = ({
 /** The `return_resolution` variant of `CreateCheckoutSessionRequest`. */
 export type CreateCheckoutSessionReturnResolutionInput = ({
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirectsRequestInput;
     /**
@@ -4039,10 +4435,12 @@ export type CreateCheckoutSessionReturnResolutionInput = ({
      */
     "return_url"?: string;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless";
+    "surface"?: "hosted" | "headless" | "embedded";
     /**
      * What the checkout collects payment for. order: an order you created; send order_id.
      * quick_pay: one named amount; send quick_pay_item, and Flint creates the order.
@@ -4057,6 +4455,8 @@ export type CreateCheckoutSessionReturnResolutionInput = ({
     "type": "return_resolution";
 })
     & (({
+    /** Value enum: "hosted", "headless". */
+    "surface"?: "hosted" | "headless";
     /** Value enum: "return_resolution". */
     "type": "return_resolution";
     /**
@@ -4111,6 +4511,9 @@ export type CreateCheckoutSessionReturnResolutionInput = ({
 })
     & ({
     "external_reference_id"?: never;
+})
+    & ({
+    "client_reference"?: never;
 })
     & ({
     "legal"?: never;
@@ -4204,6 +4607,14 @@ export type CreateCheckoutSessionSubscriptionPlan = ({
      */
     "buyer_fields"?: CheckoutBuyerFields;
     /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
      * answers. To change an order session’s questions, replace the session. maxItems: 20. []
@@ -4267,22 +4678,23 @@ export type CreateCheckoutSessionSubscriptionPlan = ({
      */
     "metadata"?: MetadataMap;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -4340,8 +4752,10 @@ export type CreateCheckoutSessionSubscriptionPlan = ({
      */
     "promotion_config"?: CheckoutPromotionConfig;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /** An active plan. minLength: 1. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". */
@@ -4355,10 +4769,12 @@ export type CreateCheckoutSessionSubscriptionPlan = ({
      */
     "subscription_terms"?: CheckoutSubscriptionTermsRequest;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless" | (string & {});
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
     /**
      * Automatic tax settings for the order Flint creates from quick_pay_item or
      * subscription_plan_id. With order_id, set tax on the order; sending tax returns
@@ -4444,6 +4860,14 @@ export type CreateCheckoutSessionSubscriptionPlanInput = ({
      */
     "buyer_fields"?: CheckoutBuyerFieldsRequestInput;
     /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When
+     * Flint creates the order, it copies the reference and metadata from the session. An existing
+     * order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
      * Questions owned by this session, in display order. Keys must be unique. Allowed for order,
      * quick_pay and subscription_plan sessions. Orders from payment links already have the link’s
      * answers. To change an order session’s questions, replace the session. maxItems: 20. []
@@ -4507,22 +4931,23 @@ export type CreateCheckoutSessionSubscriptionPlanInput = ({
      */
     "metadata"?: MetadataRequestInput;
     /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * Origin of your checkout page, such as https://shop.example.com. Required for embedded
+     * checkout and optional for headless checkout. Embedded checkout sends messages and returns
+     * the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use
+     * HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port.
+     * Use Punycode for internationalized hostnames. For embedded checkout, use a different host
+     * from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and
      * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      */
     "page_origin"?: string;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example:
      * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
@@ -4580,8 +5005,10 @@ export type CreateCheckoutSessionSubscriptionPlanInput = ({
      */
     "promotion_config"?: CheckoutPromotionConfigRequestInput;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirectsRequestInput;
     /** An active plan. minLength: 1. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". */
@@ -4595,10 +5022,12 @@ export type CreateCheckoutSessionSubscriptionPlanInput = ({
      */
     "subscription_terms"?: CheckoutSubscriptionTermsRequestInput;
     /**
-     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
-     * "hosted". Value enum: "hosted", "headless".
+     * Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint
+     * Checkout from your page and requires page_origin. Only order, quick_pay and
+     * subscription_plan support embedded, and writes require Flint to enable the surface. Default:
+     * "hosted". Value enum: "hosted", "headless", "embedded".
      */
-    "surface"?: "hosted" | "headless";
+    "surface"?: "hosted" | "headless" | "embedded";
     /**
      * Automatic tax settings for the order Flint creates from quick_pay_item or
      * subscription_plan_id. With order_id, set tax on the order; sending tax returns
@@ -5122,263 +5551,3 @@ export type CreateCustomerDeletionRequest = {
      */
     "customer_id": string;
 };
-/** The request body for: Request customer account deletion. */
-export type CreateCustomerDeletionRequestInput = CreateCustomerDeletionRequest;
-/** The `customers` variant of `CreateImportEntriesRequest`. */
-export type CreateCustomerImportEntriesRequest = {
-    /**
-     * The customer entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
-     * {@link CustomerImportEntryRequest}. A customer to import or a row the caller rejected.
-     */
-    "entries": Array<CustomerImportEntryRequest>;
-    /** The type of records in this batch. Must match the import. Value enum: "customers". */
-    "import_type": "customers" | (string & {});
-};
-/** The `customers` variant of `CreateImportEntriesRequest`. */
-export type CreateCustomerImportEntriesRequestInput = {
-    /**
-     * The customer entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
-     * {@link CustomerImportEntryRequestInput}. A customer to import or a row the caller rejected.
-     */
-    "entries": Array<CustomerImportEntryRequestInput>;
-    /** The type of records in this batch. Must match the import. Value enum: "customers". */
-    "import_type": ("customers") & ("customers");
-};
-/** The request body for: Create customer. */
-export type CreateCustomerRequest = ({
-    /**
-     * Initial saved addresses, created atomically with the customer. Each entry uses the
-     * address-book create shape. At most one entry may be the billing default and one the shipping
-     * default. Defaults populate billing_address and shipping_address. Omit or send [] for none.
-     * When on_email_conflict is return_existing, an existing customer and its addresses stay
-     * unchanged. [] (Value): {@link CreateCustomerAddressRequest}. The request body for: Create a
-     * customer address; Create an address for the current buyer.
-     */
-    "addresses"?: Array<CreateCustomerAddressRequest>;
-    /**
-     * When this person became your customer. Send an RFC 3339 timestamp at or before the current
-     * time. Flint stores the instant in UTC at second precision. Omit or send null to leave it
-     * unset. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_since_at"?: string | null;
-    /**
-     * ID of the invoice payment term that applies to this customer's invoices created with
-     * `payment_due.type` set to `customer_default`. minLength: 1. Example:
-     * "ipt_01KEZF7C0064N1V301BBMQ37R4".
-     */
-    "default_invoice_payment_term_id"?: string;
-    /**
-     * Customer email, unique among the environment's customers. Required when `on_email_conflict`
-     * is `return_existing`. The local part before @ must be at most 64 octets (UTF-8 bytes).
-     * Format: email. minLength: 1. maxLength: 320. Example: "buyer@example.com".
-     */
-    "email"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Internal note about this customer. Not returned to customer sessions. Surrounding whitespace
-     * is trimmed before length validation. A supplied value cannot be blank; use null where
-     * clearing is supported. minLength: 1. maxLength: 1000.
-     */
-    "internal_note"?: string;
-    /**
-     * Flag you set on the customer, for example after checking ID in store. Promotion and delivery
-     * rules can match it. Flint does not set it; it is unrelated to customer verifications, which
-     * prove a buyer controls an email address.
-     */
-    "is_merchant_verified"?: boolean;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Customer name, up to 255 characters (Unicode code points) after trimming surrounding
-     * whitespace. Use one line without line breaks, control characters, or Unicode bidirectional
-     * embedding, override, or isolate characters. Joiners and left-to-right and right-to-left
-     * marks are allowed. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Approval and an optional credit limit for orders placed on account. Patch object. Fields you
-     * send are applied. Fields you omit are unchanged.
-     */
-    "on_account"?: CustomerOnAccountRequest;
-    /**
-     * What to do when an active customer in this environment already has `email`. `error` returns
-     * `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged
-     * with `200` instead of creating one; it requires `email`. Emails match case-insensitively.
-     * Default: "error". Value enum: "error", "return_existing".
-     */
-    "on_email_conflict"?: "error" | "return_existing" | (string & {});
-    /**
-     * Customer phone number in E.164 format: a leading `+`, then the country code and number as
-     * digits only, such as `+14155551234`, matching `^\+[1-9][0-9]{1,14}$`. Flint trims
-     * surrounding whitespace but rejects spaces, hyphens, dots, and parentheses inside the number,
-     * so send `+14155550100`, not `+1 (415) 555-0100`. Leave out a national trunk prefix: send
-     * `+442079460958`, not `+4402079460958`. minLength: 1. Example: "+14155551234".
-     */
-    "phone"?: string;
-    /**
-     * ID of a wholesale price list in this merchant environment. An inactive list can be assigned
-     * but does not apply. An archived list returns 409 ACTION_NOT_ALLOWED; a missing list returns
-     * 404 RESOURCE_NOT_FOUND. Omit or send null for no direct list. minLength: 1. pattern:
-     * ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
-     */
-    "price_list_id"?: string | null;
-    /**
-     * Free-form label you assign, such as wholesale, so promotion and delivery rules can match
-     * groups of customers. It is not an ID; Flint does not check it against any resource.
-     * minLength: 1.
-     */
-    "segment"?: string;
-    /**
-     * Whether Flint treats this customer as exempt from tax on their orders, so it skips tax
-     * calculation for them. Defaults to `false`.
-     */
-    "tax_exempt"?: boolean;
-    /**
-     * Legal name, registered address and tax IDs printed on this customer's invoices and credit
-     * notes. Merchant-provided legal identity displayed on invoices and credit notes. Flint does
-     * not verify IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ
-     * destination to its tax provider, which can apply a reverse charge; other IDs do not change
-     * tax treatment. Tax IDs are an owned collection in display order; replacing the array
-     * requires the parent's expected_version. Existing entries retain their document_tax_id; omit
-     * an entry to remove it, or omit its ID to add one.
-     */
-    "tax_identity"?: TaxIdentityPatch;
-    /**
-     * Sandbox only. ID of a test clock to create the customer on. The customer, and every
-     * subscription created for it, read the clock's time instead of real time. A customer can't be
-     * moved to another clock or taken off one. A live credential gets `403 FORBIDDEN` with reason
-     * `test_mode_required`. minLength: 1. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
-     */
-    "test_clock_id"?: string;
-});
-/** The request body for: Create customer. */
-export type CreateCustomerRequestInput = ({
-    /**
-     * Initial saved addresses, created atomically with the customer. Each entry uses the
-     * address-book create shape. At most one entry may be the billing default and one the shipping
-     * default. Defaults populate billing_address and shipping_address. Omit or send [] for none.
-     * When on_email_conflict is return_existing, an existing customer and its addresses stay
-     * unchanged. [] (Value): {@link CreateCustomerAddressRequestInput}. The request body for:
-     * Create a customer address; Create an address for the current buyer.
-     */
-    "addresses"?: Array<CreateCustomerAddressRequestInput>;
-    /**
-     * When this person became your customer. Send an RFC 3339 timestamp at or before the current
-     * time. Flint stores the instant in UTC at second precision. Omit or send null to leave it
-     * unset. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "customer_since_at"?: string | globalThis.Date | null;
-    /**
-     * ID of the invoice payment term that applies to this customer's invoices created with
-     * `payment_due.type` set to `customer_default`. minLength: 1. Example:
-     * "ipt_01KEZF7C0064N1V301BBMQ37R4".
-     */
-    "default_invoice_payment_term_id"?: string;
-    /**
-     * Customer email, unique among the environment's customers. Required when `on_email_conflict`
-     * is `return_existing`. The local part before @ must be at most 64 octets (UTF-8 bytes).
-     * Format: email. minLength: 1. maxLength: 320. Example: "buyer@example.com".
-     */
-    "email"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Internal note about this customer. Not returned to customer sessions. Surrounding whitespace
-     * is trimmed before length validation. A supplied value cannot be blank; use null where
-     * clearing is supported. minLength: 1. maxLength: 1000.
-     */
-    "internal_note"?: string;
-    /**
-     * Flag you set on the customer, for example after checking ID in store. Promotion and delivery
-     * rules can match it. Flint does not set it; it is unrelated to customer verifications, which
-     * prove a buyer controls an email address.
-     */
-    "is_merchant_verified"?: boolean;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Customer name, up to 255 characters (Unicode code points) after trimming surrounding
-     * whitespace. Use one line without line breaks, control characters, or Unicode bidirectional
-     * embedding, override, or isolate characters. Joiners and left-to-right and right-to-left
-     * marks are allowed. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Approval and an optional credit limit for orders placed on account. Patch object. Fields you
-     * send are applied. Fields you omit are unchanged.
-     */
-    "on_account"?: CustomerOnAccountRequestInput;
-    /**
-     * What to do when an active customer in this environment already has `email`. `error` returns
-     * `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged
-     * with `200` instead of creating one; it requires `email`. Emails match case-insensitively.
-     * Default: "error". Value enum: "error", "return_existing".
-     */
-    "on_email_conflict"?: "error" | "return_existing";
-    /**
-     * Customer phone number in E.164 format: a leading `+`, then the country code and number as
-     * digits only, such as `+14155551234`, matching `^\+[1-9][0-9]{1,14}$`. Flint trims
-     * surrounding whitespace but rejects spaces, hyphens, dots, and parentheses inside the number,
-     * so send `+14155550100`, not `+1 (415) 555-0100`. Leave out a national trunk prefix: send
-     * `+442079460958`, not `+4402079460958`. minLength: 1. Example: "+14155551234".
-     */
-    "phone"?: string;
-    /**
-     * ID of a wholesale price list in this merchant environment. An inactive list can be assigned
-     * but does not apply. An archived list returns 409 ACTION_NOT_ALLOWED; a missing list returns
-     * 404 RESOURCE_NOT_FOUND. Omit or send null for no direct list. minLength: 1. pattern:
-     * ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
-     */
-    "price_list_id"?: string | null;
-    /**
-     * Free-form label you assign, such as wholesale, so promotion and delivery rules can match
-     * groups of customers. It is not an ID; Flint does not check it against any resource.
-     * minLength: 1.
-     */
-    "segment"?: string;
-    /**
-     * Whether Flint treats this customer as exempt from tax on their orders, so it skips tax
-     * calculation for them. Defaults to `false`.
-     */
-    "tax_exempt"?: boolean;
-    /**
-     * Legal name, registered address and tax IDs printed on this customer's invoices and credit
-     * notes. Merchant-provided legal identity displayed on invoices and credit notes. Flint does
-     * not verify IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ
-     * destination to its tax provider, which can apply a reverse charge; other IDs do not change
-     * tax treatment. Tax IDs are an owned collection in display order; replacing the array
-     * requires the parent's expected_version. Existing entries retain their document_tax_id; omit
-     * an entry to remove it, or omit its ID to add one.
-     */
-    "tax_identity"?: TaxIdentityRequestInput;
-    /**
-     * Sandbox only. ID of a test clock to create the customer on. The customer, and every
-     * subscription created for it, read the clock's time instead of real time. A customer can't be
-     * moved to another clock or taken off one. A live credential gets `403 FORBIDDEN` with reason
-     * `test_mode_required`. minLength: 1. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
-     */
-    "test_clock_id"?: string;
-});

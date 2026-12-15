@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# LookupEmailPreferencesRequestInput to MarkPackagePackedRequestInput
+# LocationCoordinateRequestInput to MarkPackageExceptionRequestInput
 
+- [LocationCoordinateRequestInput](LocationCoordinateRequestInput.md)
+- [LocationListResponseInput](LocationListResponseInput.md)
+- [LocationResponseInput](LocationResponseInput.md)
 - [LookupEmailPreferencesRequestInput](LookupEmailPreferencesRequestInput.md)
 - [LookupGiftCardRequestInput](LookupGiftCardRequestInput.md)
 - [LookupLicenseKeyRequestInput](LookupLicenseKeyRequestInput.md)
@@ -99,7 +102,4 @@
 - [MarkPackageDeliveredRequestInput](MarkPackageDeliveredRequestInput.md)
 - [MarkPackageDeliveryAttemptedRequestInput](MarkPackageDeliveryAttemptedRequestInput.md)
 - [MarkPackageExceptionRequestInput](MarkPackageExceptionRequestInput.md)
-- [MarkPackageInTransitRequestInput](MarkPackageInTransitRequestInput.md)
-- [MarkPackageOutForDeliveryRequestInput](MarkPackageOutForDeliveryRequestInput.md)
-- [MarkPackagePackedRequestInput](MarkPackagePackedRequestInput.md)
 

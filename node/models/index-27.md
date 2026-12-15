@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# OrderEdit to OrderRefundPreview
+# OrderDraftLineItemTaxCalculationRequestModelInput to OrderPaymentSourceSelectionInput
 
+- [OrderDraftLineItemTaxCalculationRequestModelInput](OrderDraftLineItemTaxCalculationRequestModelInput.md)
+- [OrderDraftLineItemTaxRequestModelInput](OrderDraftLineItemTaxRequestModelInput.md)
+- [OrderDraftTaxComponentRequestModelInput](OrderDraftTaxComponentRequestModelInput.md)
+- [OrderDraftTaxJurisdictionRequestModelInput](OrderDraftTaxJurisdictionRequestModelInput.md)
 - [OrderEdit](OrderEdit.md)
 - [OrderEditCanceledInstalledMerchantsEvent](OrderEditCanceledInstalledMerchantsEvent.md)
 - [OrderEditCanceledMerchantEvent](OrderEditCanceledMerchantEvent.md)
@@ -98,8 +102,4 @@
 - [OrderPaymentSourceCardSelectionInput](OrderPaymentSourceCardSelectionInput.md)
 - [OrderPaymentSourceSelection](OrderPaymentSourceSelection.md)
 - [OrderPaymentSourceSelectionInput](OrderPaymentSourceSelectionInput.md)
-- [OrderPlacedOnAccountEvent](OrderPlacedOnAccountEvent.md)
-- [OrderRefundedInstalledMerchantsEvent](OrderRefundedInstalledMerchantsEvent.md)
-- [OrderRefundedMerchantEvent](OrderRefundedMerchantEvent.md)
-- [OrderRefundPreview](OrderRefundPreview.md)
 

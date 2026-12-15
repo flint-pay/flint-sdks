@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# PaymentIntentFulfillmentHoldUpdatedMerchantEventInput to PaymentReviewPaymentSummaryInput
+# PaymentIntentAuthorizationExpiringMerchantEventInput to PaymentMethodWithSetupInput
 
+- [PaymentIntentAuthorizationExpiringMerchantEventInput](PaymentIntentAuthorizationExpiringMerchantEventInput.md)
+- [PaymentIntentCanceledInstalledMerchantsEventInput](PaymentIntentCanceledInstalledMerchantsEventInput.md)
+- [PaymentIntentCanceledMerchantEventInput](PaymentIntentCanceledMerchantEventInput.md)
+- [PaymentIntentCreatedInstalledMerchantsEventInput](PaymentIntentCreatedInstalledMerchantsEventInput.md)
+- [PaymentIntentCreatedMerchantEventInput](PaymentIntentCreatedMerchantEventInput.md)
+- [PaymentIntentExpiredInstalledMerchantsEventInput](PaymentIntentExpiredInstalledMerchantsEventInput.md)
+- [PaymentIntentExpiredMerchantEventInput](PaymentIntentExpiredMerchantEventInput.md)
+- [PaymentIntentFulfillmentHoldUpdatedInstalledMerchantsEventInput](PaymentIntentFulfillmentHoldUpdatedInstalledMerchantsEventInput.md)
 - [PaymentIntentFulfillmentHoldUpdatedMerchantEventInput](PaymentIntentFulfillmentHoldUpdatedMerchantEventInput.md)
 - [PaymentIntentListResponseInput](PaymentIntentListResponseInput.md)
 - [PaymentIntentOvercaptureInput](PaymentIntentOvercaptureInput.md)
@@ -12,6 +20,8 @@
 - [PaymentIntentPlatformFeePreviousAttributesInput](PaymentIntentPlatformFeePreviousAttributesInput.md)
 - [PaymentIntentProcessingInstalledMerchantsEventInput](PaymentIntentProcessingInstalledMerchantsEventInput.md)
 - [PaymentIntentProcessingMerchantEventInput](PaymentIntentProcessingMerchantEventInput.md)
+- [PaymentIntentReadInput](PaymentIntentReadInput.md)
+- [PaymentIntentReadResponseInput](PaymentIntentReadResponseInput.md)
 - [PaymentIntentRequiresActionInstalledMerchantsEventInput](PaymentIntentRequiresActionInstalledMerchantsEventInput.md)
 - [PaymentIntentRequiresActionMerchantEventInput](PaymentIntentRequiresActionMerchantEventInput.md)
 - [PaymentIntentRequiresCaptureInstalledMerchantsEventInput](PaymentIntentRequiresCaptureInstalledMerchantsEventInput.md)
@@ -92,14 +102,4 @@
 - [PaymentMethodUpdatedInstalledMerchantsEventInput](PaymentMethodUpdatedInstalledMerchantsEventInput.md)
 - [PaymentMethodUpdatedMerchantEventInput](PaymentMethodUpdatedMerchantEventInput.md)
 - [PaymentMethodWithSetupInput](PaymentMethodWithSetupInput.md)
-- [PaymentProcessingFeeDetailInput](PaymentProcessingFeeDetailInput.md)
-- [PaymentRefundInput](PaymentRefundInput.md)
-- [PaymentRefundPreviousAttributesInput](PaymentRefundPreviousAttributesInput.md)
-- [PaymentReviewInput](PaymentReviewInput.md)
-- [PaymentReviewClosedInstalledMerchantsEventInput](PaymentReviewClosedInstalledMerchantsEventInput.md)
-- [PaymentReviewClosedMerchantEventInput](PaymentReviewClosedMerchantEventInput.md)
-- [PaymentReviewListResponseInput](PaymentReviewListResponseInput.md)
-- [PaymentReviewOpenedInstalledMerchantsEventInput](PaymentReviewOpenedInstalledMerchantsEventInput.md)
-- [PaymentReviewOpenedMerchantEventInput](PaymentReviewOpenedMerchantEventInput.md)
-- [PaymentReviewPaymentSummaryInput](PaymentReviewPaymentSummaryInput.md)
 

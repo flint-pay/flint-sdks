@@ -1,7 +1,12 @@
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { ResponseMeta } from './types-68.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateDeliveryLocationSetRequestInput } from './types-10.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdateDeliveryLocationSetRequestInput } from './types-82.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type {
-    DeliveryLocationSet,
     DeliveryEligibilityMismatch,
     DeliveryEligibilityMismatchPreviousAttributes,
     DeliveryEligibilityExpression,
@@ -12,13 +17,7 @@ import type {
     DeliveryEligibilityExpressionPreviousAttributes,
     DeliveryEstimateRulePreviousAttributes
 } from './types-20.js';
-import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
-import type { CreateDeliveryLocationSetRequestInput } from './types-10.js';
-import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdateDeliveryLocationSetRequestInput } from './types-82.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
-import type { SubscriptionCounts, SubscriptionCountsPreviousAttributes } from './types-75.js';
+import type { SubscriptionCounts, SubscriptionCountsPreviousAttributes } from './types-76.js';
 import type {
     BuyerInstructionsConfig,
     BuyerInstructionsConfigRequestInput,
@@ -27,10 +26,10 @@ import type {
 import type {
     DeliveryPricingStrategy,
     DeliveryMethodOriginSelectorRequest,
-    DeliveryPricingStrategyCreateRequest,
     DeliveryMethodOriginSelectorRequestInput,
-    DeliveryPricingStrategyCreateRequestInput,
-    DeliveryMethodOriginSelectorPreviousAttributes
+    DeliveryMethodOriginSelectorPreviousAttributes,
+    DeliveryMethodOriginSelectorPickupLocationCollection,
+    DeliveryMethodOriginSelectorInputPickupLocationCollectionLocations
 } from './types-22.js';
 import type {
     DeliveryRecipientRequirement,
@@ -40,11 +39,159 @@ import type {
     DeliveryRecipientRequirementPreviousAttributes
 } from './types-25.js';
 import type {
+    DeliveryPricingStrategyCreateRequest,
+    DeliveryPricingStrategyCreateRequestInput,
     DeliveryPricingStrategyRequest,
     DeliveryPricingStrategyRequestInput,
     DeliveryPricingStrategyPreviousAttributes
 } from './types-23.js';
 import type { DeliveryTransitTimeRule, DeliveryTransitTimeRuleRequestInput } from './types-26.js';
+/**
+ * Assigns a quantity of an inventory item at a location to a demand when creating a delivery
+ * quote.
+ */
+export type DeliveryInventoryAssignmentRequest = {
+    /** Key of the inventory demand this assignment serves. minLength: 1. */
+    "demand_key": string;
+    /**
+     * ID of the inventory item assigned. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id": string;
+    /**
+     * ID of the Location the stock is assigned from. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+};
+/**
+ * Assigns a quantity of an inventory item at a location to a demand when creating a delivery
+ * quote.
+ */
+export type DeliveryInventoryAssignmentRequestInput = DeliveryInventoryAssignmentRequest;
+/** The inventory reservation held for a delivery selection: its owner, status, and expiry. */
+export type DeliveryInventoryReservationSummary = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at": string;
+    /**
+     * ID of the inventory reservation holding stock for the selection. Example:
+     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_id": string;
+    /** Which kind of owner holds the reservation. Value enum: "order". */
+    "owner_type": "order" | (string & {});
+    /** Whether the reservation is still holding stock. Value enum: "active", "closed". */
+    "status": "active" | "closed" | (string & {});
+};
+/** The locations available to a delivery method. */
+export type DeliveryLocationSet = {
+    /** Current member Locations. The location IDs in a delivery location set. */
+    "configuration": DeliveryLocationSetConfiguration;
+    /** Time the location set was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Immutable revision used for new quotes. Example: "dlsr_01KEZF7C00HN2NT80H5VNQSVFJ". */
+    "current_delivery_location_set_revision_id": string;
+    /** Stable delivery location set ID. Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H". */
+    "delivery_location_set_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys starting with
+     * flint_ are reserved for Flint and are not returned. Writes follow the limits on
+     * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /** Merchant-facing location set name. */
+    "name": string;
+    /** Current location set lifecycle status. Value enum: "active", "archived". */
+    "status": "active" | "archived" | (string & {});
+    /** Time the location set last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /** Optimistic-concurrency version for location set writes. Format: uint64. minimum: 1. */
+    "version": number;
+};
+export type DeliveryLocationSetArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "configuration": DeliveryLocationSetConfiguration;
+            "created_at": string;
+            "current_delivery_location_set_revision_id": string;
+            "delivery_location_set_id": string;
+            "external_reference_id"?: string;
+            "metadata"?: MetadataMap;
+            "name": string;
+            "status": "active" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "configuration"?: ((DeliveryLocationSetConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_delivery_location_set_revision_id"?: ((string) | (null));
+            "delivery_location_set_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "delivery_location_set.archived";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "configuration": DeliveryLocationSetConfiguration;
+            "created_at": string;
+            "current_delivery_location_set_revision_id": string;
+            "delivery_location_set_id": string;
+            "external_reference_id"?: string;
+            "metadata"?: MetadataMap;
+            "name": string;
+            "status": "active" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "configuration"?: ((DeliveryLocationSetConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_delivery_location_set_revision_id"?: ((string) | (null));
+            "delivery_location_set_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "delivery_location_set.archived";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "delivery_location_set.archived";
+});
 /**
  * The `delivery_location_set.archived` webhook payload for the `installed_merchants` event source.
  * Fields shared by partner webhook payloads.
@@ -7639,161 +7786,3 @@ export type DeliveryMethodOriginSelectorInputPickupLocationCollectionDeliveryLoc
     /** Where delivery starts. Value enum: "pickup_location_collection". */
     "type": "pickup_location_collection" | (string & {});
 });
-/** The Delivery location set selector for a pickup_location_collection delivery origin. */
-export type DeliveryMethodOriginSelectorInputPickupLocationCollectionDeliveryLocationSetInput = ({
-    /**
-     * ID of the delivery location set that names the Locations in the group. minLength: 1.
-     * Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H".
-     */
-    "delivery_location_set_id": string;
-    /**
-     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * IDs of the Locations in the group. minItems: 1. maxItems: 1000. uniqueItems: true. []
-     * (Value): string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": "pickup_location_collection";
-})
-    & (({
-    "location_id"?: never;
-}) & ({
-    "location_ids"?: never;
-}));
-/** The `pickup_location_collection` variant of `DeliveryMethodOriginSelectorInput`. */
-export type DeliveryMethodOriginSelectorInputPickupLocationCollectionInput = ({
-    /**
-     * Named delivery location set to reuse. Send either delivery_location_set_id or inline
-     * location_ids, never both. The set may contain at most 25 Locations for
-     * allocated_origin_group or 1,000 for pickup_location_collection. minLength: 1. Example:
-     * "dls_01KEZF7C00C4WWN7RYTRF55C4H".
-     */
-    "delivery_location_set_id"?: string;
-    /**
-     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Inline Location IDs for a set managed by this delivery method. Send either location_ids or
-     * delivery_location_set_id, never both. Use 1 to 25 unique Locations for
-     * allocated_origin_group or 1 to 1,000 for pickup_location_collection. Reads return these
-     * Location IDs without exposing the managed set. [] (Value): string. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": "pickup_location_collection";
-})
-    & (({
-    /**
-     * IDs of the Locations in the group. minItems: 1. maxItems: 1000. uniqueItems: true. []
-     * (Value): string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": ("pickup_location_collection") & ("pickup_location_collection");
-})
-    & ((Exclude<DeliveryMethodOriginSelectorInputPickupLocationCollectionDeliveryLocationSetInput & object, readonly unknown[]>)
-    | (Exclude<DeliveryMethodOriginSelectorInputPickupLocationCollectionLocationsInput & object, readonly unknown[]>))
-    & ({
-    "location_id"?: never;
-}));
-/** The Locations selector for a pickup_location_collection delivery origin. */
-export type DeliveryMethodOriginSelectorInputPickupLocationCollectionLocations = ({
-    /**
-     * ID of the delivery location set that names the Locations in the group. minLength: 1.
-     * Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H".
-     */
-    "delivery_location_set_id"?: string;
-    /**
-     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * IDs of the Locations in the group. minItems: 1. maxItems: 1000. uniqueItems: true. []
-     * (Value): string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids": Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": "pickup_location_collection" | (string & {});
-});
-/** The Locations selector for a pickup_location_collection delivery origin. */
-export type DeliveryMethodOriginSelectorInputPickupLocationCollectionLocationsInput = ({
-    /**
-     * ID of the delivery location set that names the Locations in the group. minLength: 1.
-     * Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H".
-     */
-    "delivery_location_set_id"?: string;
-    /**
-     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * IDs of the Locations in the group. minItems: 1. maxItems: 1000. uniqueItems: true. []
-     * (Value): string. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids": Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": "pickup_location_collection";
-})
-    & (({
-    "location_id"?: never;
-}) & ({
-    "delivery_location_set_id"?: never;
-}));
-/** The `pickup_location_collection` variant of `DeliveryMethodOriginSelector`. */
-export type DeliveryMethodOriginSelectorPickupLocationCollection = ({
-    /**
-     * ID of the delivery location set that names the Locations in the group. Example:
-     * "dls_01KEZF7C00C4WWN7RYTRF55C4H".
-     */
-    "delivery_location_set_id"?: string;
-    /**
-     * ID of the location set revision in effect for this method revision. Example:
-     * "dlsr_01KEZF7C00HN2NT80H5VNQSVFJ".
-     */
-    "delivery_location_set_revision_id"?: string;
-    /**
-     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
-     * otherwise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * IDs of the Locations in the group. [] (Value): string. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": "pickup_location_collection" | (string & {});
-})
-    & (({
-    /**
-     * IDs of the Locations in the group. minItems: 1. maxItems: 1000. uniqueItems: true. []
-     * (Value): string. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /** Where delivery starts. Value enum: "pickup_location_collection". */
-    "type": unknown;
-})
-    & (({
-    /**
-     * ID of the delivery location set that names the Locations in the group. Example:
-     * "dls_01KEZF7C00C4WWN7RYTRF55C4H".
-     */
-    "delivery_location_set_id": string;
-})
-    | ({
-    /**
-     * IDs of the Locations in the group. IDs of the Locations in the group. minItems: 1. maxItems:
-     * 1000. uniqueItems: true. [] (Value): string. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids": (Array<string>) & (Array<string>);
-})
-    | (Record<string, unknown>)));

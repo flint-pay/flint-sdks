@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PaymentLinkCreatedInstalledMerchantsEvent to PaymentReviewRisk
+# PaymentIntentSucceededMerchantEvent to PaymentReviewListResponse
 
+- [PaymentIntentSucceededMerchantEvent](PaymentIntentSucceededMerchantEvent.md)
+- [PaymentIntentUpdatedInstalledMerchantsEvent](PaymentIntentUpdatedInstalledMerchantsEvent.md)
+- [PaymentIntentUpdatedMerchantEvent](PaymentIntentUpdatedMerchantEvent.md)
+- [PaymentIntentWithAction](PaymentIntentWithAction.md)
+- [PaymentIntentWithCollection](PaymentIntentWithCollection.md)
+- [PaymentIntentWithCollectionResponse](PaymentIntentWithCollectionResponse.md)
+- [PaymentLimitSettings](PaymentLimitSettings.md)
+- [PaymentLimitSettingsPatch](PaymentLimitSettingsPatch.md)
+- [PaymentLimitSettingsPatchInput](PaymentLimitSettingsPatchInput.md)
+- [PaymentLink](PaymentLink.md)
 - [PaymentLinkCreatedInstalledMerchantsEvent](PaymentLinkCreatedInstalledMerchantsEvent.md)
 - [PaymentLinkCreatedMerchantEvent](PaymentLinkCreatedMerchantEvent.md)
 - [PaymentLinkCustomField](PaymentLinkCustomField.md)
@@ -92,14 +102,4 @@
 - [PaymentReviewClosedInstalledMerchantsEvent](PaymentReviewClosedInstalledMerchantsEvent.md)
 - [PaymentReviewClosedMerchantEvent](PaymentReviewClosedMerchantEvent.md)
 - [PaymentReviewListResponse](PaymentReviewListResponse.md)
-- [PaymentReviewOpenedInstalledMerchantsEvent](PaymentReviewOpenedInstalledMerchantsEvent.md)
-- [PaymentReviewOpenedMerchantEvent](PaymentReviewOpenedMerchantEvent.md)
-- [PaymentReviewPaymentSummary](PaymentReviewPaymentSummary.md)
-- [PaymentReviewPaymentSummaryPreviousAttributes](PaymentReviewPaymentSummaryPreviousAttributes.md)
-- [PaymentReviewReopenedInstalledMerchantsEvent](PaymentReviewReopenedInstalledMerchantsEvent.md)
-- [PaymentReviewReopenedMerchantEvent](PaymentReviewReopenedMerchantEvent.md)
-- [PaymentReviewResolutionFailure](PaymentReviewResolutionFailure.md)
-- [PaymentReviewResolutionFailurePreviousAttributes](PaymentReviewResolutionFailurePreviousAttributes.md)
-- [PaymentReviewResponse](PaymentReviewResponse.md)
-- [PaymentReviewRisk](PaymentReviewRisk.md)
 

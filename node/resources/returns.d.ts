@@ -5,7 +5,8 @@ import type { ClientOptions, CompleteReturnResponse } from '../declarations/type
 import type { CreateReturnResponse } from '../declarations/types-15.js';
 import type { DecideReturnResponse, DeleteReturnLineItemResponse } from '../declarations/types-19.js';
 import type { GetReturnLineItemResponse, GetReturnResponse } from '../declarations/types-30.js';
-import type { ListReturnActivitiesResponse, ListReturnLineItemsResponse, ListReturnsResponse } from '../declarations/types-42.js';
+import type { ListReturnActivitiesResponse, ListReturnLineItemsResponse } from '../declarations/types-42.js';
+import type { ListReturnsResponse } from '../declarations/types-43.js';
 import type { ProcessExistingReturnResponse } from '../declarations/types-62.js';
 import type { ReopenReturnResponse, RequestOptions } from '../declarations/types-67.js';
 import type { ReturnActivity } from '../declarations/types-68.js';
@@ -16,7 +17,9 @@ import type {
     ReturnsCancelLineItemParams,
     ReturnsCancelParams,
     ReturnsCompleteParams,
-    ReturnsCreateAccessLinkParams,
+    ReturnsCreateAccessLinkParams
+} from '../declarations/types-71.js';
+import type {
     ReturnsCreateLineItemParams,
     ReturnsCreateParams,
     ReturnsDecideParams,
@@ -31,11 +34,10 @@ import type {
     ReturnsUpdateLineItemParams,
     ReturnsUpdateParams,
     ReturnsWaiveLineItemInspectionParams
-} from '../declarations/types-71.js';
-import type { UpdateReturnLineItemResponse } from '../declarations/types-83.js';
-import type { UpdateReturnResponse } from '../declarations/types-84.js';
+} from '../declarations/types-72.js';
+import type { UpdateReturnLineItemResponse, UpdateReturnResponse } from '../declarations/types-84.js';
 import type { WaiveReturnLineInspectionResponse } from '../declarations/types-85.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -55,8 +57,33 @@ export type {
     ReturnResource,
     ReturnsCancelLineItemParams,
     ReturnsCompleteParams,
-    ReturnsCreateParams,
     ReturnsCreateAccessLinkParams,
+    ReturnSourceSystem,
+    ReturnUnverifiedItem,
+    ReturnResolution,
+    ReturnResolutionAdjustment,
+    ReturnResolutionExecutionBlocker,
+    ReturnResolutionLineItem,
+    ReturnReplacementLineItem,
+    ReturnResolutionUnavailability,
+    ReturnResolutionAdjustmentRequestInput,
+    ReturnReplacementLineItemRequestInput,
+    ReturnReplacementTaxRequestInput,
+    ReturnReplacementLineItemInputVariantInput,
+    ReturnReplacementLineItemInputBundleInput,
+    ReturnReplacementLineItemInputCustomInput,
+    ReturnSourceSystemRequestInput
+} from '../declarations/types-71.js';
+export type { RequestOptions, ReopenReturnResponse, ReopenReturnRequestInput } from '../declarations/types-67.js';
+export type {
+    CancelReturnResponse,
+    CancelReturnLineItemResponse,
+    CancelReturnRequestInput,
+    CancelReturnLineItemRequestInput
+} from '../declarations/types-5.js';
+export type { CompleteReturnResponse, ClientOptions, CompleteReturnRequestInput } from '../declarations/types-8.js';
+export type {
+    ReturnsCreateParams,
     ReturnsCreateLineItemParams,
     ReturnsDecideParams,
     ReturnsDeleteLineItemParams,
@@ -69,25 +96,10 @@ export type {
     ReturnsReopenParams,
     ReturnsUpdateParams,
     ReturnsUpdateLineItemParams,
-    ReturnsWaiveLineItemInspectionParams,
-    ReturnSourceSystem,
-    ReturnUnverifiedItem,
-    ReturnResolutionAdjustment,
-    ReturnResolutionExecutionBlocker,
-    ReturnResolutionLineItem,
-    ReturnResolutionAdjustmentRequestInput,
-    ReturnSourceSystemRequestInput
-} from '../declarations/types-71.js';
-export type { RequestOptions, ReopenReturnResponse, ResourceReference, ReopenReturnRequestInput } from '../declarations/types-67.js';
-export type {
-    CancelReturnResponse,
-    CancelReturnLineItemResponse,
-    CancelReturnRequestInput,
-    CancelReturnLineItemRequestInput
-} from '../declarations/types-5.js';
-export type { CompleteReturnResponse, ClientOptions, CompleteReturnRequestInput } from '../declarations/types-8.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { CreateReturnResponse } from '../declarations/types-15.js';
+    ReturnsWaiveLineItemInspectionParams
+} from '../declarations/types-72.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { CreateReturnResponse, CreateReturnRequestInput } from '../declarations/types-15.js';
 export type {
     AccessLink,
     AccessLinkResponse,
@@ -99,6 +111,9 @@ export type { DecideReturnResponse, DeleteReturnLineItemResponse, DeferredPromot
 export type { GetReturnResponse, GetReturnLineItemResponse } from '../declarations/types-30.js';
 export type {
     ReturnLineItem,
+    ReturnFinancialSummary,
+    ReturnHandoffRequirement,
+    ReturnHandoffDestination,
     ReturnHandoffRequirementLineItem,
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationLineItem,
@@ -114,7 +129,6 @@ export type {
 export type {
     ListReturnActivitiesResponse,
     ListReturnLineItemsResponse,
-    ListReturnsResponse,
     LineItemFulfillmentRequestModelInput,
     LineItemFulfillmentOriginRequestModelInput
 } from '../declarations/types-42.js';
@@ -122,38 +136,35 @@ export type {
     ReturnActivity,
     ReturnActor,
     ReturnCompletionBlocker,
-    ReturnFinancialSummary,
-    ReturnHandoffRequirement,
-    ReturnHandoffDestination,
     ReturnDisposition,
+    ResourceReference,
     ResponseMeta,
     ResponseWarning
 } from '../declarations/types-68.js';
+export type { ListReturnsResponse } from '../declarations/types-43.js';
 export type {
     ReturnProcessResult,
     ReturnReceipt,
     ReturnReceiptLineItem,
-    ReturnResolution,
-    ReturnReplacementLineItem,
     ReturnReason,
     ReturnProcessDecisionInput,
     ReturnProcessDispositionRequestInput,
     ReturnProcessInspectionRequestInput,
     ReturnProcessResolutionRequestInput,
-    ReturnReplacementLineItemRequestInput,
-    ReturnReplacementTaxRequestInput,
-    ReturnReplacementLineItemInputVariantInput,
-    ReturnReplacementLineItemInputBundleInput,
-    ReturnReplacementLineItemInputCustomInput,
     ReturnProcessReceiptRequestInput
 } from '../declarations/types-70.js';
 export type {
     ProcessExistingReturnResponse,
+    PricingAmounts,
     ProcessExistingReturnRequestInput,
     ProcessExistingReturnLineItemRequestInput
 } from '../declarations/types-62.js';
-export type { UpdateReturnResponse, UpdateReturnRequestInput } from '../declarations/types-84.js';
-export type { UpdateReturnLineItemResponse, UpdateReturnLineItemRequestInput } from '../declarations/types-83.js';
+export type {
+    UpdateReturnResponse,
+    UpdateReturnLineItemResponse,
+    UpdateReturnRequestInput,
+    UpdateReturnLineItemRequestInput
+} from '../declarations/types-84.js';
 export type { WaiveReturnLineInspectionResponse, WaiveReturnLineInspectionRequestInput } from '../declarations/types-85.js';
 export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -164,18 +175,11 @@ export type {
     ExpandedShipmentSummary,
     ExpandedPackageSummary
 } from '../declarations/types-28.js';
-export type {
-    MoneyValue,
-    MetadataMap,
-    MetadataRequestInput,
-    MoneyValueInput,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { CheckoutBuyerContact, CategoryReference } from '../declarations/types-6.js';
-export type { PricingAmounts } from '../declarations/types-61.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts, SelectedProductOption, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from '../declarations/types-73.js';
+export type { SettlementAmounts, SelectedProductOption, ServiceFulfillmentDetails } from '../declarations/types-73.js';
 export type { Image } from '../declarations/types-32.js';
 export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-51.js';
 export type { TextModifierRequest } from '../declarations/types-81.js';
@@ -185,11 +189,13 @@ export type {
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-59.js';
-export type { Refund, RefundChargeAllocation, RefundAdjustmentReason, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { Refund, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type {
+    RefundChargeAllocation,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
     RefundLineItemAdjustment,
+    RefundAdjustmentReason,
     RefundLineItemAutomaticRefund,
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
@@ -197,9 +203,7 @@ export type {
     RefundUnissuedGiftCardRecovery
 } from '../declarations/types-66.js';
 export type { PaymentRefund } from '../declarations/types-58.js';
-export type { SplitReversalReference } from '../declarations/types-74.js';
-export type { CreateReturnRequestInput } from '../declarations/types-14.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { SplitReversalReference } from '../declarations/types-75.js';
 export type {
     Fulfillment,
     FulfillmentHold,
@@ -211,26 +215,24 @@ export type {
 export type { DigitalFulfillmentDetails, DisputesAcceptParams } from '../declarations/types-27.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
 export type { PickupFulfillmentDetails } from '../declarations/types-60.js';
+export type { ShipmentFulfillmentDetails } from '../declarations/types-74.js';
 export type {
     OrderDraftLineItemTaxCalculationRequestModelInput,
     OrderDraftTaxComponentRequestModelInput,
     OrderDraftTaxJurisdictionRequestModelInput
 } from '../declarations/types-50.js';
 export type { ImportsCancelParams } from '../declarations/types-33.js';
-export { makeAddReturnLineItemRequest } from '../declarations/types-86.js';
-export { makeCancelReturnLineItemRequest, makeCancelReturnRequest } from '../declarations/types-87.js';
-export { makeCompleteReturnRequest } from '../declarations/types-88.js';
+export { makeAddReturnLineItemRequest } from '../declarations/types-87.js';
+export { makeCancelReturnLineItemRequest, makeCancelReturnRequest, makeCompleteReturnRequest } from '../declarations/types-88.js';
 export { makeCreateReturnRequest } from '../declarations/types-91.js';
 export { makeDecideReturnRequest } from '../declarations/types-92.js';
 export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel
-} from '../declarations/types-96.js';
+} from '../declarations/types-97.js';
 export { makeProcessExistingReturnLineItemRequest, makeProcessExistingReturnRequest } from '../declarations/types-98.js';
 export {
     makeReopenReturnRequest,
@@ -243,13 +245,15 @@ export {
     makeReturnProcessResolutionRequest,
     makeReturnReplacementLineItemInputBundle,
     makeReturnReplacementLineItemInputCustom,
-    makeReturnReplacementLineItemInputVariant,
+    makeReturnReplacementLineItemInputVariant
+} from '../declarations/types-99.js';
+export {
     makeReturnReplacementLineItemRequest,
     makeReturnReplacementTaxRequest,
     makeReturnResolutionAdjustmentRequest,
     makeReturnSourceSystemRequest,
     makeReturnUnverifiedItem
-} from '../declarations/types-99.js';
+} from '../declarations/types-100.js';
 export { makeTextModifierRequest } from '../declarations/types-101.js';
 export { makeUpdateReturnLineItemRequest, makeUpdateReturnRequest } from '../declarations/types-102.js';
 export { makeWaiveReturnLineInspectionRequest } from '../declarations/types-103.js';

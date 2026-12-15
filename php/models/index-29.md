@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# ReadinessActionInput to ResolvePaymentLinkLineItemModifiersInput
+# ReaderConnectionSessionStripeInput to ReportSucceededEventInput
 
+- [ReaderConnectionSessionStripeInput](ReaderConnectionSessionStripeInput.md)
+- [ReaderConnectivityInput](ReaderConnectivityInput.md)
+- [ReaderConnectivityPreviousAttributesInput](ReaderConnectivityPreviousAttributesInput.md)
+- [ReaderCreatedInstalledMerchantsEventInput](ReaderCreatedInstalledMerchantsEventInput.md)
+- [ReaderCreatedMerchantEventInput](ReaderCreatedMerchantEventInput.md)
+- [ReaderListResponseInput](ReaderListResponseInput.md)
+- [ReaderPaymentSourceTipInput](ReaderPaymentSourceTipInput.md)
+- [ReaderResponseInput](ReaderResponseInput.md)
+- [ReaderUpdatedInstalledMerchantsEventInput](ReaderUpdatedInstalledMerchantsEventInput.md)
+- [ReaderUpdatedMerchantEventInput](ReaderUpdatedMerchantEventInput.md)
 - [ReadinessActionInput](ReadinessActionInput.md)
 - [ReadinessActionPreviousAttributesInput](ReadinessActionPreviousAttributesInput.md)
 - [ReadinessAxisInput](ReadinessAxisInput.md)
@@ -92,14 +102,4 @@
 - [ReportResponseInput](ReportResponseInput.md)
 - [ReportSucceededInput](ReportSucceededInput.md)
 - [ReportSucceededEventInput](ReportSucceededEventInput.md)
-- [ReportSucceededPreviousAttributesInput](ReportSucceededPreviousAttributesInput.md)
-- [RepriceDiscountsRequestInput](RepriceDiscountsRequestInput.md)
-- [ResendLicenseKeyRequestInput](ResendLicenseKeyRequestInput.md)
-- [ResendWebhookDeliveryRequestInput](ResendWebhookDeliveryRequestInput.md)
-- [ResetDemoSessionRequestInput](ResetDemoSessionRequestInput.md)
-- [ResolveCustomerDeletionRequestInput](ResolveCustomerDeletionRequestInput.md)
-- [ResolvedPaymentLinkCheckoutInput](ResolvedPaymentLinkCheckoutInput.md)
-- [ResolvedShopCheckoutInput](ResolvedShopCheckoutInput.md)
-- [ResolveOrderInventoryExceptionRequestInput](ResolveOrderInventoryExceptionRequestInput.md)
-- [ResolvePaymentLinkLineItemModifiersInput](ResolvePaymentLinkLineItemModifiersInput.md)
 

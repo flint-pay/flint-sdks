@@ -15,7 +15,7 @@ import type {
     ReadersUpdateParams
 } from '../declarations/types-65.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -48,27 +48,21 @@ export type {
     ReaderConnectionSessionClientSession,
     ReaderConnectionSessionStripe
 } from '../declarations/types-65.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateReaderRequestInput } from '../declarations/types-14.js';
 export type { CreateSmartReaderRequestInput } from '../declarations/types-15.js';
-export type {
-    MetadataRequestInput,
-    MetadataMap,
-    MoneyValue,
-    MoneyValueInput,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { CreateTapToPayReaderRequestInput, Credentials } from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
-export type { SimulateReaderRequestInput } from '../declarations/types-74.js';
-export type { UpdateReaderRequestInput } from '../declarations/types-83.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-49.js';
+export type { SimulateReaderRequestInput } from '../declarations/types-75.js';
+export type { UpdateReaderRequestInput } from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateReaderRequest, makeCreateSmartReaderRequest, makeCreateTapToPayReaderRequest } from '../declarations/types-91.js';
+export { makeCreateReaderRequest, makeCreateSmartReaderRequest } from '../declarations/types-91.js';
+export { makeCreateTapToPayReaderRequest } from '../declarations/types-92.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeSimulateReaderRequest } from '../declarations/types-100.js';
 export { makeUpdateReaderRequest } from '../declarations/types-102.js';

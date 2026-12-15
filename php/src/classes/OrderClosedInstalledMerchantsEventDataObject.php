@@ -120,7 +120,7 @@ final class OrderClosedInstalledMerchantsEventDataObject extends Model {
      */
     public function getCheckoutSessionIds(): array { return $this->get('checkout_session_ids'); }
     public function hasCheckoutSessionIds(): bool { return $this->has('checkout_session_ids'); }
-    /** The reference the payment link URL or resolve request carried, such as your user ID. `null` when none was sent or checkout did not start from a payment link. Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+    /** Your server sets this reference when it creates the checkout session or order. For checkout started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it before using it to identify the buyer. `null` when no reference was set. Available only to merchant credentials and in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
      * @return string|null
      */
     public function getClientReference(): string|null { return $this->get('client_reference'); }

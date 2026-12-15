@@ -2,7 +2,7 @@
 
 ## CancelOrderPaymentAttemptResultInput
 
-The order is the primary resource and expected_version target; order_payment_attempt is the canceled attempt.
+The order is the primary resource and expected_version target. The order_payment_attempt shows the current attempt status.
 
 Request input.
 

@@ -13,6 +13,7 @@ Response model.
 | `collection` | Optional | object and Alternative shapes (see declared variants) or null | How this invoice is collected, resolved when the draft is written. Send this object back when updating its collection policy. `collection`: [declared alternatives](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributescollection). |
 | `collection_block_status` | Optional | string or null | Whether collection is blocked. While it is inventory_blocked, collection attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Values: `"none"`, `"inventory_blocked"`, `"resolved"`. `collection_block_status`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1collection_block_status). |
 | `created_at` | Optional | string or null | When the invoice was created. `created_at`: [declared alternatives](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescreated_at). |
+| `currently_due_schedule_entry_id` | Optional | string or null | The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. `currently_due_schedule_entry_id`: [declared alternatives](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributescurrently_due_schedule_entry_id). |
 | `customer` | Optional | [ExpandedCustomerSummaryPreviousAttributes](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributes) or null | Summary of the billed customer. Returned only with expand=customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer. `customer`: [declared alternatives](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributescustomer). |
 | `customer_id` | Optional | string or null | Customer billed by this invoice. Absent when the invoice has no customer. `customer_id`: [declared alternatives](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributescustomer_id). |
 | `delivery_mode` | Optional | string or null | How issue delivered the invoice. Values: `"email"`, `"caller_managed"`. `delivery_mode`: [declared alternatives](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributesdelivery_mode). |
@@ -320,6 +321,20 @@ Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attrib
 ### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.created_at
 
 Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.created_at](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescreated_at).
+
+### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.currently_due_schedule_entry_id
+
+### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.currently_due_schedule_entry_id variant 1
+
+anyOf variant 1: The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now..
+
+- Value shape: string. The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. 
+
+### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.currently_due_schedule_entry_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now. 
 
 ### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.customer
 
@@ -1130,6 +1145,7 @@ anyOf variant 2.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_specification` | Optional | object and Alternative shapes (see declared variants) or null | How the entry's amount is set: a fixed amount, a percent of the invoice total, or the remaining balance. `amount_specification`: [declared alternatives](../models/InvoiceScheduleEntryPreviousAttributes.md#invoicescheduleentrypreviousattributesamount_specification). |
+| `collection_pending_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. |
 | `credited_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Credit note credit allocated to this entry, minus reversed allocations. |
 | `due` | Optional | object and Alternative shapes (see declared variants) or null | When the entry is due. `due`: [declared alternatives](../models/InvoiceScheduleEntryPreviousAttributes.md#invoicescheduleentrypreviousattributesdue). |
 | `invoice_schedule_entry_id` | Optional | string or null | Flint invoice schedule entry ID. Kept across draft edits that send it back with the entry. `invoice_schedule_entry_id`: [declared alternatives](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributesschedule_entries-variant-1-fields-1invoice_schedule_entry_id). |

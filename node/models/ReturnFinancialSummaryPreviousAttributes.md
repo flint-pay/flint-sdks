@@ -14,7 +14,7 @@
 | `credit_adjustment_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Credits added by confirmed, non-canceled resolutions. `credit_adjustment_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributescredit_adjustment_money). |
 | `deduction_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Fees withheld by confirmed, non-canceled resolutions. `deduction_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesdeduction_money). |
 | `due_from_buyer_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not succeeded. `due_from_buyer_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesdue_from_buyer_money). |
-| `due_to_buyer_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded. `due_to_buyer_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesdue_to_buyer_money). |
+| `due_to_buyer_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Amount still owed on confirmed, non-canceled resolutions after successful refunds and dispute coverage. `due_to_buyer_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesdue_to_buyer_money). |
 | `refunded_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Refund amounts that succeeded. `refunded_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesrefunded_money). |
 | `replacement_total_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Value of replacement merchandise on confirmed, non-canceled resolutions. `replacement_total_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesreplacement_total_money). |
 | `returned_discount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Sum of return_value.discount_money across the Return's line items. `returned_discount_money`: [declared alternatives](../models/ReturnFinancialSummaryPreviousAttributes.md#returnfinancialsummarypreviousattributesreturned_discount_money). |
@@ -132,7 +132,7 @@ Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_mon
 
 ### ReturnFinancialSummaryPreviousAttributes.due_to_buyer_money
 
-Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded.
+Amount still owed on confirmed, non-canceled resolutions after successful refunds and dispute coverage.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -147,7 +147,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded. 
+- Value shape: null. Amount still owed on confirmed, non-canceled resolutions after successful refunds and dispute coverage. 
 
 ### ReturnFinancialSummaryPreviousAttributes.due_to_buyer_money variant 1.amount
 

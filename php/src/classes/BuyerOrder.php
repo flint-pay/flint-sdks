@@ -46,7 +46,7 @@ namespace Flint;
  * @property-read string $refund_status
  * @property-read list<OrderReturnCreditSettlement> $return_credit_settlements
  * @property-read ?string $return_resolution_id
- * @property-read OrderSettlementAmounts $settlement_amounts
+ * @property-read OrderSettlementDetails $settlement_amounts
  * @property-read ?BuyerSetupCollection $setup_collection
  * @property-read ?string $shop_id
  * @property-read string $status
@@ -285,9 +285,9 @@ final class BuyerOrder extends Model {
     public function getReturnResolutionId(): ?string { return $this->get('return_resolution_id'); }
     public function hasReturnResolutionId(): bool { return $this->has('return_resolution_id'); }
     /** How much of the order has been paid, refunded, credited, written off, and settled as tips, and what is still outstanding. The bill settlement amounts plus order overpayments, settled tips, debt discharged by final capture, and value order edits removed. Money collected, returned, waived, and still owed on a bill.
-     * @return OrderSettlementAmounts
+     * @return OrderSettlementDetails
      */
-    public function getSettlementAmounts(): OrderSettlementAmounts { return $this->get('settlement_amounts'); }
+    public function getSettlementAmounts(): OrderSettlementDetails { return $this->get('settlement_amounts'); }
     public function hasSettlementAmounts(): bool { return $this->has('settlement_amounts'); }
     /** Instructions for saving a payment method for a subscription order. Omitted when setup is unavailable. Client guidance for saving a payment method on the merchant's connected account.
      * @return ?BuyerSetupCollection

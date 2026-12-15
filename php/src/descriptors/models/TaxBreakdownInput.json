@@ -1,1 +1,1 @@
-{"shared":"TaxBreakdown","dependencies":["MoneyValue","SharedCodec3232","SharedCodec3233","SharedCodec710","SharedCodec712","TaxBreakdown","TaxJurisdiction"]}
+{"shared":"TaxBreakdown","dependencies":["MoneyValue","SharedCodec3250","SharedCodec3251","SharedCodec722","SharedCodec724","TaxBreakdown","TaxJurisdiction"]}

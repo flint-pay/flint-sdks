@@ -1,22 +1,23 @@
+import type { ResponseMeta } from './types-68.js';
+import type { ReturnPolicyRevision, ReturnReason, ReturnReceipt } from './types-70.js';
+import type { ReturnResolution, ReturnResource } from './types-71.js';
 import type { Address } from './types-0.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
-import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateLocationRequestInput, CreateLoyaltyAccountRequestInput } from './types-12.js';
-import type { InventoryAllocationPoliciesDeleteParams } from './types-33.js';
+import type { InventoryAllocationPoliciesDeleteParams } from './types-34.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdateLocationRequestInput, UpdateLoyaltyAccountRequestInput } from './types-82.js';
+import type { UpdateLocationRequestInput, UpdateLoyaltyAccountRequestInput } from './types-83.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type {
     LoyaltySpendEarningRule,
     LoyaltySpendEarningRuleCreateRequest,
-    LoyaltySpendEarningRuleCreateRequestInput
-} from './types-44.js';
-import type {
+    LoyaltySpendEarningRuleCreateRequestInput,
     LoyaltySpendEarningRulePreviousAttributes,
     LoyaltySpendEarningRuleUpdateRequest,
     LoyaltySpendEarningRuleUpdateRequestInput
 } from './types-45.js';
+import type { LoyaltyOrderEarningRuleUpdateRequestInput } from './types-44.js';
 import type {
     PromotionSchedule,
     PromotionSchedulePreviousAttributes,
@@ -25,6 +26,121 @@ import type {
     PromotionRuleGroupRequestInput,
     PromotionRuleGroupPreviousAttributes
 } from './types-64.js';
+/** A page of `ReturnPolicyRevision` objects. */
+export type ListReturnPolicyRevisionsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnPolicyRevision}. A saved revision of a return policy.
+     */
+    "data": Array<ReturnPolicyRevision>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnReason` objects. */
+export type ListReturnReasonsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnReason}. A reason customers can select when requesting a return.
+     */
+    "data": Array<ReturnReason>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnReceipt` objects. */
+export type ListReturnReceiptsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnReceipt}. A record of returned items arriving at a location.
+     */
+    "data": Array<ReturnReceipt>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `ReturnResolution` objects. */
+export type ListReturnResolutionsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnResolution}. The refund, exchange, or other outcome of a return.
+     */
+    "data": Array<ReturnResolution>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A page of `Return` objects. */
+export type ListReturnsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * ReturnResource}. A request to send purchased items back.
+     */
+    "data": Array<ReturnResource>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /**
  * A physical or logical place a merchant operates from. Every Location can hold stock.
  * inventory_allocation_enabled controls whether it accepts inventory allocation.
@@ -3342,130 +3458,4 @@ export type LoyaltyOrderEarningRuleUpdateRequest = {
     "schedule"?: ((PromotionSchedule) | (null));
     /** Selects how the rule earns points. Value enum: "order". */
     "type": "order" | (string & {});
-};
-/** The `order` variant of `LoyaltyEarningRuleUpdateInput`. */
-export type LoyaltyOrderEarningRuleUpdateRequestInput = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. anyOf[1] (Value): {@link PromotionRuleGroupRequestInput}. A
-     * rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
-     * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
-     * rules, or send null where the field is clearable. Responses list rules before nested groups.
-     * Under any, a nested group containing only one rule reads back as that rule. Under all,
-     * nested groups keep their boundaries to preserve matched_items.subtotal scope. These
-     * deterministic normalizations stabilize after one round trip. matched_items.subtotal sums the
-     * line items matched by the line_item.* rules in the same all group, including its nested
-     * groups. anyOf[2] (Value): null.
-     */
-    "eligibility_rules"?: ((PromotionRuleGroupRequestInput) | (null));
-    /**
-     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
-     */
-    "loyalty_earning_rule_id"?: string;
-    /**
-     * Name shown to buyers. Send null for an unnamed rule. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * LoyaltyEarningScheduleRequestInput}. Replaced as a whole: send every schedule field you want
-     * to keep. minProperties: 1. anyOf[2] (Value): null.
-     */
-    "schedule"?: ((LoyaltyEarningScheduleRequestInput) | (null));
-    /** Selects how the rule earns points. Value enum: "order". */
-    "type": "order";
-};
-/** The singular and plural names buyers see for program points. */
-export type LoyaltyPointsName = {
-    /** What multiple points are called. minLength: 1. maxLength: 32. */
-    "plural": string;
-    /** What one point is called. minLength: 1. maxLength: 32. */
-    "singular": string;
-};
-export type LoyaltyPointsNamePreviousAttributes = {
-    /**
-     * What multiple points are called. anyOf[1] (Value): string. What multiple points are called.
-     * minLength: 1. maxLength: 32. anyOf[2] (Value): null.
-     */
-    "plural"?: ((string) | (null));
-    /**
-     * What one point is called. anyOf[1] (Value): string. What one point is called. minLength: 1.
-     * maxLength: 32. anyOf[2] (Value): null.
-     */
-    "singular"?: ((string) | (null));
-};
-/** The two names buyers will see for one point and for multiple points. */
-export type LoyaltyPointsNameRequestInput = {
-    /**
-     * What multiple points are called. Surrounding whitespace is trimmed before length validation.
-     * A supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 32.
-     */
-    "plural": string;
-    /**
-     * What one point is called. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 32.
-     */
-    "singular": string;
-};
-/** The merchant environment's rules and settings for earning and redeeming points. */
-export type LoyaltyProgram = {
-    /** Automatically enrolls an eligible customer on their first paid order. */
-    "automatic_enrollment_enabled": boolean;
-    /** When the resource was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Controls new order earning decisions. Existing earned points can still be taken back after
-     * refunds.
-     */
-    "earning_enabled": boolean;
-    /**
-     * Owned members of the program. The rules add together and are returned in ID order. The order
-     * you send them in has no effect. maxItems: 20. [] (Value): {@link LoyaltyEarningRule}. An
-     * earning rule whose type determines what earns points.
-     */
-    "earning_rules": Array<LoyaltyEarningRule>;
-    /**
-     * The program's Flint ID. pattern: ^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lyp_01KEZF7C0083JRQXG1X4BTTXX3".
-     */
-    "loyalty_program_id": string;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata": MetadataMap;
-    /** Name of the program shown to buyers. minLength: 1. maxLength: 255. */
-    "name": string;
-    /**
-     * The singular and plural names of the program's points. The singular and plural names buyers
-     * see for program points.
-     */
-    "points_name": LoyaltyPointsName;
-    /** Allows new reward applications while the program is active. */
-    "redemption_enabled": boolean;
-    /**
-     * Whether the program is active, paused, or archived. Value enum: "active", "inactive",
-     * "archived".
-     */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /** When the resource last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
 };

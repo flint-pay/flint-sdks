@@ -1,20 +1,5 @@
 import type {
-    OrderTaxLocationPostalAddressRequest,
-    OrderTaxLocationInputFullAddress,
-    OrderTaxLocationInputPostalCode,
-    OrderTaxLocationInputFullAddressInput,
-    OrderTaxLocationInputPostalCodeInput,
-    OrderTaxAttentionPreviousAttributes,
-    OrderTaxCallbackEvaluationPreviousAttributes,
-    OrderTaxExemptionPreviousAttributes,
-    OrderTaxCalculationRequest,
-    OrderTaxExemptionRequest,
-    OrderTaxCalculationRequestInput,
-    OrderTaxExemptionRequestInput,
-    OrderReturnCreditSettlementPreviousAttributes,
-    OrderSettlementAmountsPreviousAttributes
-} from './types-52.js';
-import type {
+    Address,
     AddressPreviousAttributes,
     ApplyDiscountRequestInput,
     ApplyOrderGiftCardRequestInput,
@@ -26,11 +11,23 @@ import type {
     DeliveryChargeTaxCalculationRequest,
     DeliveryChargeTaxCalculationRequestModelInput
 } from './types-20.js';
+import type {
+    OrderTaxAttentionPreviousAttributes,
+    OrderTaxCallbackEvaluationPreviousAttributes,
+    OrderTaxExemptionPreviousAttributes,
+    OrderTaxCalculationRequest,
+    OrderTaxExemptionRequest,
+    OrderTaxCalculationRequestInput,
+    OrderTaxExemptionRequestInput,
+    OrderReturnCreditSettlementPreviousAttributes,
+    OrderSettlementAmountsPreviousAttributes
+} from './types-52.js';
 import type { TaxBreakdownPreviousAttributes } from './types-79.js';
-import type { TaxReverseChargePreviousAttributes } from './types-80.js';
+import type { TaxReverseChargePreviousAttributes, TicketedEventPreviousAttributes } from './types-81.js';
 import type {
     OrderChargeTaxAssignment,
     OrderChargeTaxAssignmentInput,
+    OrderAuthorizationAmountsPreviousAttributes,
     OrderChargePreviousAttributes,
     OrderDeliveryDestinationPreviousAttributes,
     OrderDeliverySummaryPreviousAttributes
@@ -51,23 +48,20 @@ import type {
     ExpandedPaymentIntentSummaryPreviousAttributes,
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     ExpandedSubscriptionSummaryPreviousAttributes,
-    ExpandedOrderSummary,
-    ExpandedOrderSummaryPreviousAttributes
+    ExpandedOrderSummary
 } from './types-28.js';
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { InventoryRoutingSourcePreviousAttributes } from './types-36.js';
 import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-48.js';
-import type { OrderAuthorizationAmountsPreviousAttributes } from './types-49.js';
 import type { PartnerWebhookEnvelope, PayOrderRequestInput } from './types-55.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
-import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-81.js';
-import type { WebhookOrder } from './types-85.js';
+import type { TipPreviousAttributes } from './types-82.js';
 import type {
+    WebhookOrder,
     WebhookSnapshotOrderDiscountPreviousAttributes,
     WebhookSnapshotOrderLineItemPreviousAttributes,
     Weight,
-    WeightRequestInput,
-    WeightPreviousAttributes
+    WeightRequestInput
 } from './types-86.js';
 import type { InputValue } from '../runtime.js';
 import type { CancelOrderEditRequestInput, CancelOrderPaymentAttemptRequestInput } from './types-5.js';
@@ -79,18 +73,216 @@ import type {
     CreatePackageItemRequest,
     CreatePackageItemRequestInput
 } from './types-13.js';
-import type { DisputesAcceptParams, Dimensions, DimensionsRequestInput, DimensionsPreviousAttributes } from './types-27.js';
+import type { DisputesAcceptParams, Dimensions, DimensionsRequestInput } from './types-27.js';
 import type {
     RemoveDiscountsRequestInput,
     RepriceDiscountsRequestInput,
     ResolveOrderInventoryExceptionRequestInput
 } from './types-67.js';
-import type { RetryOrderEditRefundRequestInput, ResponseMeta } from './types-68.js';
+import type { RetryOrderEditRefundRequestInput } from './types-68.js';
 import type { SendOrderReceiptRequestInput } from './types-73.js';
-import type { UpdateOrderChargeRequestInput, UpdateOrderRequestInput } from './types-83.js';
-import type { UpdateLineItemRequestInput } from './types-82.js';
-import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-69.js';
+import type { UpdateOrderChargeRequestInput, UpdateLineItemRequestInput, UpdateOrderRequestInput } from './types-83.js';
+import type { ReturnHandoffRequirementLineItem } from './types-69.js';
 import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-71.js';
+/**
+ * The taxing jurisdiction of an externally supplied tax component, identified by code, level,
+ * name, state, and country.
+ */
+export type OrderTaxJurisdictionRequestInput = {
+    /**
+     * Your stable key for the jurisdiction: 1 to 128 letters, digits, `.`, `_`, `:`, or `-`,
+     * starting with a letter or digit. Reports group tax by this code. minLength: 1. maxLength:
+     * 128. pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$.
+     */
+    "code": string;
+    /**
+     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
+     * "US".
+     */
+    "country": string;
+    /**
+     * The level of government that imposes the tax. Value enum: "state", "county", "city",
+     * "district", "country", "province".
+     */
+    "level": "state" | "county" | "city" | "district" | "country" | "province";
+    /**
+     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
+     * length validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 200. pattern: ^[^\s\x00](?:[^\r\n\x00]*[^\s\x00])?$.
+     */
+    "name": string;
+    /**
+     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
+     * letters or digits), required below country level and omitted at country level. minLength: 1.
+     * maxLength: 3. pattern: ^[A-Z0-9]{1,3}$.
+     */
+    "state"?: string;
+};
+/**
+ * The location Flint uses to calculate tax on an order, with its address, address type, and where
+ * the address came from.
+ */
+export type OrderTaxLocation = {
+    /**
+     * Omitted for a checkout session credential that doesn't act for the customer the buyer
+     * verified. A postal address. Every address has country. Addresses Flint checked as complete
+     * (customer and saved addresses, merchant, location, invoice, order delivery destination, tax
+     * identity, fulfillment recipient and pickup addresses) always have line1 and city, and US
+     * ones always have state and postal_code. Delivery quote destinations, buyer locations and
+     * postal-code tax locations hold only what was provided, such as postal_code and country.
+     */
+    "address"?: Address;
+    /**
+     * Where the tax address came from. Value enum: "provided", "fulfillment", "customer",
+     * "location", "merchant".
+     */
+    "address_source": "provided" | "fulfillment" | "customer" | "location" | "merchant" | (string & {});
+    /**
+     * The kind of address Flint used to calculate tax. Value enum: "postal_code", "tax_address",
+     * "billing_address", "shipping_address", "business_address".
+     */
+    "address_type": "postal_code"
+        | "tax_address"
+        | "billing_address"
+        | "shipping_address"
+        | "business_address"
+        | (string & {});
+    /**
+     * ID of the customer whose saved address Flint used, when `address_source` is `customer`.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * ID of the fulfillment whose shipping address Flint used. Absent when the address is the
+     * order's `delivery_destination`. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id"?: string;
+    /**
+     * ID of the pickup store whose address Flint used, when `address_source` is `location`.
+     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+};
+/** A full street address you supply as an order's tax location. */
+export type OrderTaxLocationFullAddressRequest = ({
+    /**
+     * One line of text. Line breaks and control characters, including text-direction overrides and
+     * isolates, are invalid. minLength: 1. pattern: \S.
+     */
+    "city": string;
+    /**
+     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
+     * "US".
+     */
+    "country": string;
+    /**
+     * One line of text. Line breaks and control characters, including text-direction overrides and
+     * isolates, are invalid. minLength: 1. pattern: \S.
+     */
+    "line1": string;
+    /**
+     * One line of text. Line breaks and control characters, including text-direction overrides and
+     * isolates, are invalid. minLength: 1.
+     */
+    "line2"?: string;
+    /**
+     * One line of text. Line breaks and control characters, including text-direction overrides and
+     * isolates, are invalid. minLength: 1. pattern: \S.
+     */
+    "postal_code"?: string;
+    /**
+     * One line of text. Line breaks and control characters, including text-direction overrides and
+     * isolates, are invalid. minLength: 1. pattern: \S.
+     */
+    "state"?: string;
+});
+/** A full street address you supply as an order's tax location. */
+export type OrderTaxLocationFullAddressRequestInput = OrderTaxLocationFullAddressRequest;
+/**
+ * The `billing_address` variant of `OrderTaxLocationInput`. The `shipping_address` variant of
+ * `OrderTaxLocationInput`. The `tax_address` variant of `OrderTaxLocationInput`.
+ */
+export type OrderTaxLocationInputFullAddress = {
+    /**
+     * The address to calculate tax from. A full street address you supply as an order's tax
+     * location.
+     */
+    "address": OrderTaxLocationFullAddressRequest;
+    /**
+     * Where the tax address comes from. The only accepted value is provided, which is the default.
+     * Default: "provided". Value enum: "provided".
+     */
+    "address_source"?: "provided" | (string & {});
+    /**
+     * The kind of address you are sending. Value enum: "tax_address", "billing_address",
+     * "shipping_address".
+     */
+    "address_type": "tax_address" | "billing_address" | "shipping_address" | (string & {});
+};
+/**
+ * The `billing_address` variant of `OrderTaxLocationInput`. The `shipping_address` variant of
+ * `OrderTaxLocationInput`. The `tax_address` variant of `OrderTaxLocationInput`.
+ */
+export type OrderTaxLocationInputFullAddressInput = {
+    /**
+     * The address to calculate tax from. A full street address you supply as an order's tax
+     * location.
+     */
+    "address": OrderTaxLocationFullAddressRequestInput;
+    /**
+     * Where the tax address comes from. The only accepted value is provided, which is the default.
+     * Default: "provided". Value enum: "provided".
+     */
+    "address_source"?: "provided";
+    /**
+     * The kind of address you are sending. Value enum: "tax_address", "billing_address",
+     * "shipping_address".
+     */
+    "address_type": "tax_address" | "billing_address" | "shipping_address";
+};
+/** The `postal_code` variant of `OrderTaxLocationInput`. */
+export type OrderTaxLocationInputPostalCode = {
+    /**
+     * The address to calculate tax from. A postal code, with an optional country, you supply as an
+     * order's tax location.
+     */
+    "address": OrderTaxLocationPostalAddressRequest;
+    /**
+     * Where the tax address comes from. The only accepted value is provided, which is the default.
+     * Default: "provided". Value enum: "provided".
+     */
+    "address_source"?: "provided" | (string & {});
+    /** The kind of address you are sending. Value enum: "postal_code". */
+    "address_type": "postal_code" | (string & {});
+};
+/** The `postal_code` variant of `OrderTaxLocationInput`. */
+export type OrderTaxLocationInputPostalCodeInput = {
+    /**
+     * The address to calculate tax from. A postal code, with an optional country, you supply as an
+     * order's tax location.
+     */
+    "address": OrderTaxLocationPostalAddressRequestInput;
+    /**
+     * Where the tax address comes from. The only accepted value is provided, which is the default.
+     * Default: "provided". Value enum: "provided".
+     */
+    "address_source"?: "provided";
+    /** The kind of address you are sending. Value enum: "postal_code". */
+    "address_type": "postal_code";
+};
+/** A postal code, with an optional country, you supply as an order's tax location. */
+export type OrderTaxLocationPostalAddressRequest = {
+    /**
+     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Default:
+     * "US". Example: "US".
+     */
+    "country"?: string;
+    /**
+     * One line of text. Line breaks and control characters, including text-direction overrides and
+     * isolates, are invalid. minLength: 1. pattern: \S.
+     */
+    "postal_code": string;
+};
 /** A postal code, with an optional country, you supply as an order's tax location. */
 export type OrderTaxLocationPostalAddressRequestInput = OrderTaxLocationPostalAddressRequest;
 export type OrderTaxLocationPreviousAttributes = {
@@ -829,25 +1021,25 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
      * (Value): Array of string. IDs of the checkout sessions opened for this order.
      * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null. previous_attributes.closed_at
-     * (Optional): string or null. When the order last closed. Present exactly when status is
-     * closed. previous_attributes.closed_at.anyOf[1] (Value): string. When the order last closed.
-     * Present exactly when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.closed_at.anyOf[2] (Value): null. previous_attributes.closed_reason
-     * (Optional): string or null. Why the order closed. Present exactly when status is closed.
-     * Flint returns other for an unrecognized reason and may add new values. Value enum:
-     * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-     * "superseded", "return_resolution_canceled", "other".
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.closed_at (Optional): string or null. When the order last closed.
+     * Present exactly when status is closed. previous_attributes.closed_at.anyOf[1] (Value):
+     * string. When the order last closed. Present exactly when status is closed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. Why the order closed.
+     * Present exactly when status is closed. Flint returns other for an unrecognized reason and
+     * may add new values. Value enum: "invoice_voided", "paid", "closed_by_merchant",
+     * "checkout_expired", "written_off", "superseded", "return_resolution_canceled", "other".
      * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the order closed. Present
      * exactly when status is closed. Flint returns other for an unrecognized reason and may add
      * new values. Value enum: "invoice_voided", "paid", "closed_by_merchant", "checkout_expired",
@@ -1359,18 +1551,19 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
          * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
          * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
          * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. The reference the payment
-         * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-         * checkout did not start from a payment link. Returned only to merchant credentials;
-         * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not
-         * proof of identity. Always present with merchant credentials. client_reference.anyOf[1]
-         * (Value): string. The reference the payment link URL or resolve request carried, such as
-         * your user ID. `null` when none was sent or checkout did not start from a payment link.
-         * Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-         * browser, so treat it as a claim, not proof of identity. Always present with merchant
-         * credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the order last closed. Present exactly when
-         * status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
+         * (Value): null. client_reference (Optional): string or null. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
+         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
+         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
          * Present exactly when status is closed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
          * string or null. Why the order closed. Present exactly when status is closed. Flint
@@ -1847,15 +2040,16 @@ export type OrderUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
              */
             "checkout_session_ids"?: ((Array<string>) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -2586,25 +2780,25 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
      * (Value): Array of string. IDs of the checkout sessions opened for this order.
      * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null. previous_attributes.closed_at
-     * (Optional): string or null. When the order last closed. Present exactly when status is
-     * closed. previous_attributes.closed_at.anyOf[1] (Value): string. When the order last closed.
-     * Present exactly when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.closed_at.anyOf[2] (Value): null. previous_attributes.closed_reason
-     * (Optional): string or null. Why the order closed. Present exactly when status is closed.
-     * Flint returns other for an unrecognized reason and may add new values. Value enum:
-     * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-     * "superseded", "return_resolution_canceled", "other".
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.closed_at (Optional): string or null. When the order last closed.
+     * Present exactly when status is closed. previous_attributes.closed_at.anyOf[1] (Value):
+     * string. When the order last closed. Present exactly when status is closed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. Why the order closed.
+     * Present exactly when status is closed. Flint returns other for an unrecognized reason and
+     * may add new values. Value enum: "invoice_voided", "paid", "closed_by_merchant",
+     * "checkout_expired", "written_off", "superseded", "return_resolution_canceled", "other".
      * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the order closed. Present
      * exactly when status is closed. Flint returns other for an unrecognized reason and may add
      * new values. Value enum: "invoice_voided", "paid", "closed_by_merchant", "checkout_expired",
@@ -3116,18 +3310,19 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
          * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
          * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
          * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. The reference the payment
-         * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-         * checkout did not start from a payment link. Returned only to merchant credentials;
-         * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not
-         * proof of identity. Always present with merchant credentials. client_reference.anyOf[1]
-         * (Value): string. The reference the payment link URL or resolve request carried, such as
-         * your user ID. `null` when none was sent or checkout did not start from a payment link.
-         * Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-         * browser, so treat it as a claim, not proof of identity. Always present with merchant
-         * credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the order last closed. Present exactly when
-         * status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
+         * (Value): null. client_reference (Optional): string or null. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
+         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
+         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
          * Present exactly when status is closed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
          * string or null. Why the order closed. Present exactly when status is closed. Flint
@@ -3604,15 +3799,16 @@ export type OrderUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
              */
             "checkout_session_ids"?: ((Array<string>) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -4427,6 +4623,12 @@ export type OrdersCreateLineItemsParams = (InputValue<AddLineItemsRequestInput>)
 };
 export type OrdersCreateParams = (InputValue<CreateOrderRequestInput>)
     & {
+    /**
+     * The buyer's IPv4 or IPv6 address for rate limiting. Send it from your server with a secret
+     * API key, partner app token, or workload identity token. IPv6 zone identifiers are invalid.
+     * minLength: 1. maxLength: 64.
+     */
+    "Flint-Buyer-Ip-Address"?: InputValue<string>;
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
      * a merchant-bound one, which it must match. Other credentials may send it only with their own
@@ -6743,2010 +6945,3 @@ export type PackageCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
     /** Value enum: "package.created". */
     "event_type"?: "package.created";
 });
-/** An order item assigned to a package. */
-export type PackageItem = {
-    /**
-     * Bundle component this item counts, in component units. `null` when the line isn't a bundle
-     * component or a legacy allocation has no component recorded. Look the component up in the
-     * order line's bundle_components. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id": string | null;
-    /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Fulfillment containing this package item. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". */
-    "fulfillment_id": string;
-    /**
-     * Caller-owned metadata for this package item. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Present only when `expand` includes `order`; `null` when expanded and there is no related
-     * order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields, including
-     * status, payment and refund status, and pricing and settlement amounts, returned when the
-     * order is expanded. anyOf[2] (Value): null.
-     */
-    "order"?: ((ExpandedOrderSummary) | (null));
-    /** Order containing the allocated line item. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /**
-     * Order line whose quantity this package item allocates. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /** Package containing this item. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". */
-    "package_id": string;
-    /** Unique identifier for this package allocation. Example: "pki_01KEZF7C00CEFTYV5RD7XVYQ7B". */
-    "package_item_id": string;
-    /**
-     * Whole-number quantity in component units for a bundle component, or line units otherwise;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "quantity": number;
-    /** Shipment containing the package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-    "shipment_id": string;
-    /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Persisted item version, independent of package shipment and capacity guards. Format: uint64.
-     * minimum: 1.
-     */
-    "version": number;
-};
-/** A page of `PackageItem` objects. */
-export type PackageItemListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * PackageItem}. An order item assigned to a package.
-     */
-    "data": Array<PackageItem>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `PackageItem` data. */
-export type PackageItemResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. An order item assigned
-     * to a package.
-     */
-    "data": PackageItem;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `Package` objects. */
-export type PackageListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Package}. A package within a shipment.
-     */
-    "data": Array<Package>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `Package` data. */
-export type PackageResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A package within a
-     * shipment.
-     */
-    "data": Package;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type PackageUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "carrier"?: string;
-            "created_at": string;
-            "delivered_at"?: string;
-            "dimensions"?: Dimensions;
-            "expected_delivery_at"?: string | null;
-            "external_reference_id"?: string;
-            "external_system"?: string;
-            "fulfillment_id": string;
-            "label_url"?: string;
-            "metadata"?: MetadataMap;
-            "order"?: ((ExpandedOrderSummary) | (null));
-            "order_id": string;
-            "package_id": string;
-            "return_id"?: string;
-            "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
-            "service_code"?: string;
-            "shipment_id": string;
-            "shipped_at"?: string;
-            "status": "created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {});
-            "status_reason"?: string;
-            "supported_actions": Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>;
-            "tracking_number"?: string;
-            "tracking_url"?: string;
-            "updated_at": string;
-            "version": number;
-            "weight"?: Weight;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "carrier"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "delivered_at"?: ((string) | (null));
-            "dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            "expected_delivery_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "external_system"?: ((string) | (null));
-            "fulfillment_id"?: ((string) | (null));
-            "label_url"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "package_id"?: ((string) | (null));
-            "return_id"?: ((string) | (null));
-            "return_line_items"?: ((Array<ReturnHandoffRequirementLineItemPreviousAttributes>) | (null));
-            "service_code"?: ((string) | (null));
-            "shipment_id"?: ((string) | (null));
-            "shipped_at"?: ((string) | (null));
-            "status"?: (("created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {}))
-                | (null));
-            "status_reason"?: ((string) | (null));
-            "supported_actions"?: ((Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>)
-                | (null));
-            "tracking_number"?: ((string) | (null));
-            "tracking_url"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "weight"?: ((WeightPreviousAttributes) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "package.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "carrier"?: string;
-            "created_at": string;
-            "delivered_at"?: string;
-            "dimensions"?: Dimensions;
-            "expected_delivery_at"?: string | null;
-            "external_reference_id"?: string;
-            "external_system"?: string;
-            "fulfillment_id": string;
-            "label_url"?: string;
-            "metadata"?: MetadataMap;
-            "order"?: ((ExpandedOrderSummary) | (null));
-            "order_id": string;
-            "package_id": string;
-            "return_id"?: string;
-            "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
-            "service_code"?: string;
-            "shipment_id": string;
-            "shipped_at"?: string;
-            "status": "created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {});
-            "status_reason"?: string;
-            "supported_actions": Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>;
-            "tracking_number"?: string;
-            "tracking_url"?: string;
-            "updated_at": string;
-            "version": number;
-            "weight"?: Weight;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "carrier"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "delivered_at"?: ((string) | (null));
-            "dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            "expected_delivery_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "external_system"?: ((string) | (null));
-            "fulfillment_id"?: ((string) | (null));
-            "label_url"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "package_id"?: ((string) | (null));
-            "return_id"?: ((string) | (null));
-            "return_line_items"?: ((Array<ReturnHandoffRequirementLineItemPreviousAttributes>) | (null));
-            "service_code"?: ((string) | (null));
-            "shipment_id"?: ((string) | (null));
-            "shipped_at"?: ((string) | (null));
-            "status"?: (("created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {}))
-                | (null));
-            "status_reason"?: ((string) | (null));
-            "supported_actions"?: ((Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>)
-                | (null));
-            "tracking_number"?: ((string) | (null));
-            "tracking_url"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-            "weight"?: ((WeightPreviousAttributes) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "package.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "package.updated";
-});
-/**
- * The `package.updated` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type PackageUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.carrier (Optional): string. Carrier transporting the package.
-     * object.created_at (Required): string. Creation timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.delivered_at (Optional): string. Package delivery timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.dimensions (Optional): {@link
-     * Dimensions}. Physical length, width, and height of the package. Package or item dimensions
-     * as `length`, `width`, and `height` in the given `unit`. object.expected_delivery_at
-     * (Optional): string or null. When the carrier or merchant expects this package to arrive.
-     * Null when no estimate is set. Retained after delivery as history. This estimate is separate
-     * from the fulfillment's promised shipment window. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.external_reference_id (Optional): string. Caller-owned
-     * identifier for this resource in an external system. Requires external_system. External
-     * references are not unique. Use Idempotency-Key for retries. maxLength: 255. Example:
-     * "warehouse-1842". object.external_system (Optional): string. Name of the external system
-     * that external_reference_id belongs to. External references are not unique. Use
-     * Idempotency-Key for retries. object.fulfillment_id (Required): string. Fulfillment whose
-     * items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". object.label_url
-     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-     * require external_system for provenance. Flint does not host the label file. Omitted for a
-     * checkout session credential that doesn't act for the customer the buyer verified.
-     * object.metadata (Optional): {@link MetadataMap}. Caller-owned key-value metadata associated
-     * with the package. Caller-owned key-value data stored on a resource. Keys starting with
-     * flint_ are reserved for Flint and are not returned. Writes follow the limits on
-     * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them.
-     * object.order (Optional): {@link ExpandedOrderSummary} or null. Order summary returned when
-     * the order relationship is expanded. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. object.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummary}. An order's summary fields, including status, payment and refund
-     * status, and pricing and settlement amounts, returned when the order is expanded.
-     * object.order.anyOf[2] (Value): null. object.order_id (Required): string. Order whose items
-     * are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.package_id (Required):
-     * string. Stable identifier of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R".
-     * object.return_id (Optional): string. Return this package belongs to. Present only on
-     * packages of return shipments. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * object.return_line_items (Optional): Array of {@link ReturnHandoffRequirementLineItem}.
-     * Return line quantities allocated to this parcel. Present only on packages of return
-     * shipments. object.return_line_items[] (Value): {@link ReturnHandoffRequirementLineItem}. A
-     * return line and the quantity placed in a return shipment or package. object.service_code
-     * (Optional): string. Carrier service used for the package. object.shipment_id (Required):
-     * string. Shipment carrying this package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68".
-     * object.shipped_at (Optional): string. Package handoff timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.status (Required): string. Current package lifecycle state.
-     * Package states are the source used to derive shipment status. - `created`: The package
-     * record exists but has not been packed or handed off. - `packed`: The package is packed and
-     * awaiting carrier handoff. - `shipped`: The package was handed to the carrier. -
-     * `in_transit`: The carrier is moving the package through its network. - `out_for_delivery`:
-     * The package is on its final delivery route. - `delivered`: The carrier reported successful
-     * delivery. - `delivery_attempted`: The carrier attempted delivery but did not complete it.
-     * Follow the carrier instructions before retrying delivery. - `exception`: A carrier exception
-     * is blocking normal progress. Resolve the carrier-reported issue. - `returned`: The package
-     * was returned toward or to its origin. - `voided`: The package was voided and will not
-     * continue through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     * object.status_reason (Optional): string. Additional explanation of the package's current
-     * status. object.supported_actions (Required): Array of string. Lifecycle actions Flint
-     * accepts now. mark_in_transit can repeat while in transit to refresh expected_delivery_at. []
-     * enum: "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-     * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-     * object.supported_actions[] (Value): string. Value enum: "mark_delivered",
-     * "mark_delivery_attempted", "mark_exception", "mark_in_transit", "mark_out_for_delivery",
-     * "mark_packed", "mark_returned", "mark_shipped", "void". object.tracking_number (Optional):
-     * string. Omitted for a checkout session credential that doesn't act for the customer the
-     * buyer verified. object.tracking_url (Optional): string. Absolute HTTPS carrier tracking URL.
-     * Embedded URL credentials are rejected. Omitted for a checkout session credential that
-     * doesn't act for the customer the buyer verified. object.updated_at (Required): string. Last
-     * update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
-     * (Required): integer. Monotonic package version for expected_version checks. Format: uint64.
-     * minimum: 1. object.weight (Optional): {@link Weight}. Physical weight of the package. A
-     * weight value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.carrier (Optional): string or null. Carrier transporting the package.
-     * previous_attributes.carrier.anyOf[1] (Value): string. Carrier transporting the package.
-     * previous_attributes.carrier.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. Creation timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.delivered_at
-     * (Optional): string or null. Package delivery timestamp.
-     * previous_attributes.delivered_at.anyOf[1] (Value): string. Package delivery timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.delivered_at.anyOf[2] (Value): null. previous_attributes.dimensions
-     * (Optional): {@link DimensionsPreviousAttributes} or null. Physical length, width, and height
-     * of the package. previous_attributes.dimensions.anyOf[1] (Value): {@link
-     * DimensionsPreviousAttributes}. previous_attributes.dimensions.anyOf[2] (Value): null.
-     * previous_attributes.expected_delivery_at (Optional): string or null. When the carrier or
-     * merchant expects this package to arrive. Null when no estimate is set. Retained after
-     * delivery as history. This estimate is separate from the fulfillment's promised shipment
-     * window. previous_attributes.expected_delivery_at.anyOf[1] (Value): string. When the carrier
-     * or merchant expects this package to arrive. Null when no estimate is set. Retained after
-     * delivery as history. This estimate is separate from the fulfillment's promised shipment
-     * window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.expected_delivery_at.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system. Requires external_system. External
-     * references are not unique. Use Idempotency-Key for retries.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Requires external_system. External references are
-     * not unique. Use Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.external_system (Optional): string or null. Name of the external system
-     * that external_reference_id belongs to. External references are not unique. Use
-     * Idempotency-Key for retries. previous_attributes.external_system.anyOf[1] (Value): string.
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. previous_attributes.external_system.anyOf[2]
-     * (Value): null. previous_attributes.fulfillment_id (Optional): string or null. Fulfillment
-     * whose items are in the package. previous_attributes.fulfillment_id.anyOf[1] (Value): string.
-     * Fulfillment whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     * previous_attributes.fulfillment_id.anyOf[2] (Value): null. previous_attributes.label_url
-     * (Optional): string or null. HTTPS shipping-label URL supplied by your integration. Non-Flint
-     * URLs require external_system for provenance. Flint does not host the label file. Omitted for
-     * a checkout session credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.label_url.anyOf[1] (Value): string. HTTPS shipping-label URL supplied by
-     * your integration. Non-Flint URLs require external_system for provenance. Flint does not host
-     * the label file. Omitted for a checkout session credential that doesn't act for the customer
-     * the buyer verified. previous_attributes.label_url.anyOf[2] (Value): null.
-     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Caller-owned key-value
-     * metadata associated with the package. previous_attributes.metadata.anyOf[1] (Value): {@link
-     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order
-     * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. Order summary returned
-     * when the order relationship is expanded. Present only when `expand` includes `order`; `null`
-     * when expanded and there is no related order. previous_attributes.order.anyOf[1] (Value):
-     * {@link ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value):
-     * null. previous_attributes.order_id (Optional): string or null. Order whose items are in the
-     * package. previous_attributes.order_id.anyOf[1] (Value): string. Order whose items are in the
-     * package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
-     * (Value): null. previous_attributes.package_id (Optional): string or null. Stable identifier
-     * of the package. previous_attributes.package_id.anyOf[1] (Value): string. Stable identifier
-     * of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R".
-     * previous_attributes.package_id.anyOf[2] (Value): null. previous_attributes.return_id
-     * (Optional): string or null. Return this package belongs to. Present only on packages of
-     * return shipments. previous_attributes.return_id.anyOf[1] (Value): string. Return this
-     * package belongs to. Present only on packages of return shipments. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X". previous_attributes.return_id.anyOf[2] (Value): null.
-     * previous_attributes.return_line_items (Optional): Array of {@link
-     * ReturnHandoffRequirementLineItemPreviousAttributes} or null. Return line quantities
-     * allocated to this parcel. Present only on packages of return shipments.
-     * previous_attributes.return_line_items.anyOf[1] (Value): Array of {@link
-     * ReturnHandoffRequirementLineItemPreviousAttributes}. Return line quantities allocated to
-     * this parcel. Present only on packages of return shipments.
-     * previous_attributes.return_line_items.anyOf[1][] (Value): {@link
-     * ReturnHandoffRequirementLineItemPreviousAttributes}.
-     * previous_attributes.return_line_items.anyOf[2] (Value): null.
-     * previous_attributes.service_code (Optional): string or null. Carrier service used for the
-     * package. previous_attributes.service_code.anyOf[1] (Value): string. Carrier service used for
-     * the package. previous_attributes.service_code.anyOf[2] (Value): null.
-     * previous_attributes.shipment_id (Optional): string or null. Shipment carrying this package.
-     * previous_attributes.shipment_id.anyOf[1] (Value): string. Shipment carrying this package.
-     * Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". previous_attributes.shipment_id.anyOf[2] (Value):
-     * null. previous_attributes.shipped_at (Optional): string or null. Package handoff timestamp.
-     * previous_attributes.shipped_at.anyOf[1] (Value): string. Package handoff timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.shipped_at.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Current package lifecycle
-     * state. Package states are the source used to derive shipment status. - `created`: The
-     * package record exists but has not been packed or handed off. - `packed`: The package is
-     * packed and awaiting carrier handoff. - `shipped`: The package was handed to the carrier. -
-     * `in_transit`: The carrier is moving the package through its network. - `out_for_delivery`:
-     * The package is on its final delivery route. - `delivered`: The carrier reported successful
-     * delivery. - `delivery_attempted`: The carrier attempted delivery but did not complete it.
-     * Follow the carrier instructions before retrying delivery. - `exception`: A carrier exception
-     * is blocking normal progress. Resolve the carrier-reported issue. - `returned`: The package
-     * was returned toward or to its origin. - `voided`: The package was voided and will not
-     * continue through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     * previous_attributes.status.anyOf[1] (Value): string. Current package lifecycle state.
-     * Package states are the source used to derive shipment status. - `created`: The package
-     * record exists but has not been packed or handed off. - `packed`: The package is packed and
-     * awaiting carrier handoff. - `shipped`: The package was handed to the carrier. -
-     * `in_transit`: The carrier is moving the package through its network. - `out_for_delivery`:
-     * The package is on its final delivery route. - `delivered`: The carrier reported successful
-     * delivery. - `delivery_attempted`: The carrier attempted delivery but did not complete it.
-     * Follow the carrier instructions before retrying delivery. - `exception`: A carrier exception
-     * is blocking normal progress. Resolve the carrier-reported issue. - `returned`: The package
-     * was returned toward or to its origin. - `voided`: The package was voided and will not
-     * continue through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.status_reason
-     * (Optional): string or null. Additional explanation of the package's current status.
-     * previous_attributes.status_reason.anyOf[1] (Value): string. Additional explanation of the
-     * package's current status. previous_attributes.status_reason.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. mark_in_transit can repeat while in transit to refresh
-     * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-     * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-     * "mark_returned", "mark_shipped", "void". previous_attributes.supported_actions.anyOf[1]
-     * (Value): Array of string. Lifecycle actions Flint accepts now. mark_in_transit can repeat
-     * while in transit to refresh expected_delivery_at. [] enum: "mark_delivered",
-     * "mark_delivery_attempted", "mark_exception", "mark_in_transit", "mark_out_for_delivery",
-     * "mark_packed", "mark_returned", "mark_shipped", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
-     * "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-     * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.tracking_number (Optional): string or null. Omitted for a checkout
-     * session credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.tracking_number.anyOf[1] (Value): string. Omitted for a checkout session
-     * credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.tracking_number.anyOf[2] (Value): null. previous_attributes.tracking_url
-     * (Optional): string or null. Absolute HTTPS carrier tracking URL. Embedded URL credentials
-     * are rejected. Omitted for a checkout session credential that doesn't act for the customer
-     * the buyer verified. previous_attributes.tracking_url.anyOf[1] (Value): string. Absolute
-     * HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout
-     * session credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.tracking_url.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. Last update timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Monotonic package version for expected_version checks.
-     * previous_attributes.version.anyOf[1] (Value): integer. Monotonic package version for
-     * expected_version checks. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2]
-     * (Value): null. previous_attributes.weight (Optional): {@link WeightPreviousAttributes} or
-     * null. Physical weight of the package. previous_attributes.weight.anyOf[1] (Value): {@link
-     * WeightPreviousAttributes}. previous_attributes.weight.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields. carrier
-         * (Optional): string. Carrier transporting the package. created_at (Required): string.
-         * Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". delivered_at
-         * (Optional): string. Package delivery timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". dimensions (Optional): {@link Dimensions}. Physical length,
-         * width, and height of the package. Package or item dimensions as `length`, `width`, and
-         * `height` in the given `unit`. expected_delivery_at (Optional): string or null. When the
-         * carrier or merchant expects this package to arrive. Null when no estimate is set.
-         * Retained after delivery as history. This estimate is separate from the fulfillment's
-         * promised shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * external_reference_id (Optional): string. Caller-owned identifier for this resource in
-         * an external system. Requires external_system. External references are not unique. Use
-         * Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842". external_system
-         * (Optional): string. Name of the external system that external_reference_id belongs to.
-         * External references are not unique. Use Idempotency-Key for retries. fulfillment_id
-         * (Required): string. Fulfillment whose items are in the package. Example:
-         * "ful_01KEZF7C00F24WVSTTWR1FQX5T". label_url (Optional): string. HTTPS shipping-label URL
-         * supplied by your integration. Non-Flint URLs require external_system for provenance.
-         * Flint does not host the label file. Omitted for a checkout session credential that
-         * doesn't act for the customer the buyer verified. metadata (Optional): {@link
-         * MetadataMap}. Caller-owned key-value metadata associated with the package. Caller-owned
-         * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint
-         * and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput;
-         * maps written before those limits may not satisfy them. order (Optional): {@link
-         * ExpandedOrderSummary} or null. Order summary returned when the order relationship is
-         * expanded. Present only when `expand` includes `order`; `null` when expanded and there is
-         * no related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's
-         * summary fields, including status, payment and refund status, and pricing and settlement
-         * amounts, returned when the order is expanded. order.anyOf[2] (Value): null. order_id
-         * (Required): string. Order whose items are in the package. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". package_id (Required): string. Stable identifier of
-         * the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". return_id (Optional): string.
-         * Return this package belongs to. Present only on packages of return shipments. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_line_items (Optional): Array of {@link
-         * ReturnHandoffRequirementLineItem}. Return line quantities allocated to this parcel.
-         * Present only on packages of return shipments. return_line_items[] (Value): {@link
-         * ReturnHandoffRequirementLineItem}. A return line and the quantity placed in a return
-         * shipment or package. service_code (Optional): string. Carrier service used for the
-         * package. shipment_id (Required): string. Shipment carrying this package. Example:
-         * "shp_01KEZF7C00Q2AFXWXHMCDR3F68". shipped_at (Optional): string. Package handoff
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
-         * string. Current package lifecycle state. Package states are the source used to derive
-         * shipment status. - `created`: The package record exists but has not been packed or
-         * handed off. - `packed`: The package is packed and awaiting carrier handoff. - `shipped`:
-         * The package was handed to the carrier. - `in_transit`: The carrier is moving the package
-         * through its network. - `out_for_delivery`: The package is on its final delivery route. -
-         * `delivered`: The carrier reported successful delivery. - `delivery_attempted`: The
-         * carrier attempted delivery but did not complete it. Follow the carrier instructions
-         * before retrying delivery. - `exception`: A carrier exception is blocking normal
-         * progress. Resolve the carrier-reported issue. - `returned`: The package was returned
-         * toward or to its origin. - `voided`: The package was voided and will not continue
-         * through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-         * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned",
-         * "voided". status_reason (Optional): string. Additional explanation of the package's
-         * current status. supported_actions (Required): Array of string. Lifecycle actions Flint
-         * accepts now. mark_in_transit can repeat while in transit to refresh
-         * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-         * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-         * "mark_returned", "mark_shipped", "void". supported_actions[] (Value): string. Value
-         * enum: "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-         * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-         * tracking_number (Optional): string. Omitted for a checkout session credential that
-         * doesn't act for the customer the buyer verified. tracking_url (Optional): string.
-         * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for
-         * a checkout session credential that doesn't act for the customer the buyer verified.
-         * updated_at (Required): string. Last update timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Monotonic package version for
-         * expected_version checks. Format: uint64. minimum: 1. weight (Optional): {@link Weight}.
-         * Physical weight of the package. A weight value in grams, kilograms, ounces, or pounds,
-         * used in delivery profile configuration.
-         */
-        "object": {
-            /** Carrier transporting the package. */
-            "carrier"?: string;
-            /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /** Package delivery timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "delivered_at"?: string;
-            /**
-             * Physical length, width, and height of the package. Package or item dimensions as
-             * `length`, `width`, and `height` in the given `unit`.
-             */
-            "dimensions"?: Dimensions;
-            /**
-             * When the carrier or merchant expects this package to arrive. Null when no estimate
-             * is set. Retained after delivery as history. This estimate is separate from the
-             * fulfillment's promised shipment window. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "expected_delivery_at"?: string | null;
-            /**
-             * Caller-owned identifier for this resource in an external system. Requires
-             * external_system. External references are not unique. Use Idempotency-Key for
-             * retries. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Name of the external system that external_reference_id belongs to. External
-             * references are not unique. Use Idempotency-Key for retries.
-             */
-            "external_system"?: string;
-            /**
-             * Fulfillment whose items are in the package. Example:
-             * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-             */
-            "fulfillment_id": string;
-            /**
-             * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-             * external_system for provenance. Flint does not host the label file. Omitted for a
-             * checkout session credential that doesn't act for the customer the buyer verified.
-             */
-            "label_url"?: string;
-            /**
-             * Caller-owned key-value metadata associated with the package. Caller-owned key-value
-             * data stored on a resource. Keys starting with flint_ are reserved for Flint and are
-             * not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-             * written before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Order summary returned when the order relationship is expanded. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields, including
-             * status, payment and refund status, and pricing and settlement amounts, returned when
-             * the order is expanded. anyOf[2] (Value): null.
-             */
-            "order"?: ((ExpandedOrderSummary) | (null));
-            /** Order whose items are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-            "order_id": string;
-            /** Stable identifier of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". */
-            "package_id": string;
-            /**
-             * Return this package belongs to. Present only on packages of return shipments.
-             * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-             */
-            "return_id"?: string;
-            /**
-             * Return line quantities allocated to this parcel. Present only on packages of return
-             * shipments. [] (Value): {@link ReturnHandoffRequirementLineItem}. A return line and
-             * the quantity placed in a return shipment or package.
-             */
-            "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
-            /** Carrier service used for the package. */
-            "service_code"?: string;
-            /** Shipment carrying this package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-            "shipment_id": string;
-            /** Package handoff timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "shipped_at"?: string;
-            /**
-             * Current package lifecycle state. Package states are the source used to derive
-             * shipment status. - `created`: The package record exists but has not been packed or
-             * handed off. - `packed`: The package is packed and awaiting carrier handoff. -
-             * `shipped`: The package was handed to the carrier. - `in_transit`: The carrier is
-             * moving the package through its network. - `out_for_delivery`: The package is on its
-             * final delivery route. - `delivered`: The carrier reported successful delivery. -
-             * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow
-             * the carrier instructions before retrying delivery. - `exception`: A carrier
-             * exception is blocking normal progress. Resolve the carrier-reported issue. -
-             * `returned`: The package was returned toward or to its origin. - `voided`: The
-             * package was voided and will not continue through delivery. Value enum: "created",
-             * "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-             * "delivery_attempted", "exception", "returned", "voided".
-             */
-            "status": "created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {});
-            /** Additional explanation of the package's current status. */
-            "status_reason"?: string;
-            /**
-             * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to
-             * refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-             * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-             * "mark_returned", "mark_shipped", "void". [] (Value): string. Value enum:
-             * "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-             * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-             */
-            "supported_actions": Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>;
-            /**
-             * Omitted for a checkout session credential that doesn't act for the customer the
-             * buyer verified.
-             */
-            "tracking_number"?: string;
-            /**
-             * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted
-             * for a checkout session credential that doesn't act for the customer the buyer
-             * verified.
-             */
-            "tracking_url"?: string;
-            /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Monotonic package version for expected_version checks. Format: uint64. minimum: 1.
-             */
-            "version": number;
-            /**
-             * Physical weight of the package. A weight value in grams, kilograms, ounces, or
-             * pounds, used in delivery profile configuration.
-             */
-            "weight"?: Weight;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. carrier (Optional): string or null. Carrier
-         * transporting the package. carrier.anyOf[1] (Value): string. Carrier transporting the
-         * package. carrier.anyOf[2] (Value): null. created_at (Optional): string or null. Creation
-         * timestamp. created_at.anyOf[1] (Value): string. Creation timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivered_at
-         * (Optional): string or null. Package delivery timestamp. delivered_at.anyOf[1] (Value):
-         * string. Package delivery timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * delivered_at.anyOf[2] (Value): null. dimensions (Optional): {@link
-         * DimensionsPreviousAttributes} or null. Physical length, width, and height of the
-         * package. dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-         * dimensions.anyOf[2] (Value): null. expected_delivery_at (Optional): string or null. When
-         * the carrier or merchant expects this package to arrive. Null when no estimate is set.
-         * Retained after delivery as history. This estimate is separate from the fulfillment's
-         * promised shipment window. expected_delivery_at.anyOf[1] (Value): string. When the
-         * carrier or merchant expects this package to arrive. Null when no estimate is set.
-         * Retained after delivery as history. This estimate is separate from the fulfillment's
-         * promised shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * expected_delivery_at.anyOf[2] (Value): null. external_reference_id (Optional): string or
-         * null. Caller-owned identifier for this resource in an external system. Requires
-         * external_system. External references are not unique. Use Idempotency-Key for retries.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Requires external_system. External references are not
-         * unique. Use Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. external_system (Optional): string or
-         * null. Name of the external system that external_reference_id belongs to. External
-         * references are not unique. Use Idempotency-Key for retries. external_system.anyOf[1]
-         * (Value): string. Name of the external system that external_reference_id belongs to.
-         * External references are not unique. Use Idempotency-Key for retries.
-         * external_system.anyOf[2] (Value): null. fulfillment_id (Optional): string or null.
-         * Fulfillment whose items are in the package. fulfillment_id.anyOf[1] (Value): string.
-         * Fulfillment whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-         * fulfillment_id.anyOf[2] (Value): null. label_url (Optional): string or null. HTTPS
-         * shipping-label URL supplied by your integration. Non-Flint URLs require external_system
-         * for provenance. Flint does not host the label file. Omitted for a checkout session
-         * credential that doesn't act for the customer the buyer verified. label_url.anyOf[1]
-         * (Value): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-         * require external_system for provenance. Flint does not host the label file. Omitted for
-         * a checkout session credential that doesn't act for the customer the buyer verified.
-         * label_url.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
-         * Caller-owned key-value metadata associated with the package. metadata.anyOf[1] (Value):
-         * {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Order summary returned when the order
-         * relationship is expanded. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. Order whose items are in the package. order_id.anyOf[1]
-         * (Value): string. Order whose items are in the package. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. package_id
-         * (Optional): string or null. Stable identifier of the package. package_id.anyOf[1]
-         * (Value): string. Stable identifier of the package. Example:
-         * "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". package_id.anyOf[2] (Value): null. return_id
-         * (Optional): string or null. Return this package belongs to. Present only on packages of
-         * return shipments. return_id.anyOf[1] (Value): string. Return this package belongs to.
-         * Present only on packages of return shipments. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-         * return_id.anyOf[2] (Value): null. return_line_items (Optional): Array of {@link
-         * ReturnHandoffRequirementLineItemPreviousAttributes} or null. Return line quantities
-         * allocated to this parcel. Present only on packages of return shipments.
-         * return_line_items.anyOf[1] (Value): Array of {@link
-         * ReturnHandoffRequirementLineItemPreviousAttributes}. Return line quantities allocated to
-         * this parcel. Present only on packages of return shipments. return_line_items.anyOf[1][]
-         * (Value): {@link ReturnHandoffRequirementLineItemPreviousAttributes}.
-         * return_line_items.anyOf[2] (Value): null. service_code (Optional): string or null.
-         * Carrier service used for the package. service_code.anyOf[1] (Value): string. Carrier
-         * service used for the package. service_code.anyOf[2] (Value): null. shipment_id
-         * (Optional): string or null. Shipment carrying this package. shipment_id.anyOf[1]
-         * (Value): string. Shipment carrying this package. Example:
-         * "shp_01KEZF7C00Q2AFXWXHMCDR3F68". shipment_id.anyOf[2] (Value): null. shipped_at
-         * (Optional): string or null. Package handoff timestamp. shipped_at.anyOf[1] (Value):
-         * string. Package handoff timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * shipped_at.anyOf[2] (Value): null. status (Optional): string or null. Current package
-         * lifecycle state. Package states are the source used to derive shipment status. -
-         * `created`: The package record exists but has not been packed or handed off. - `packed`:
-         * The package is packed and awaiting carrier handoff. - `shipped`: The package was handed
-         * to the carrier. - `in_transit`: The carrier is moving the package through its network. -
-         * `out_for_delivery`: The package is on its final delivery route. - `delivered`: The
-         * carrier reported successful delivery. - `delivery_attempted`: The carrier attempted
-         * delivery but did not complete it. Follow the carrier instructions before retrying
-         * delivery. - `exception`: A carrier exception is blocking normal progress. Resolve the
-         * carrier-reported issue. - `returned`: The package was returned toward or to its origin.
-         * - `voided`: The package was voided and will not continue through delivery. Value enum:
-         * "created", "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-         * "delivery_attempted", "exception", "returned", "voided". status.anyOf[1] (Value):
-         * string. Current package lifecycle state. Package states are the source used to derive
-         * shipment status. - `created`: The package record exists but has not been packed or
-         * handed off. - `packed`: The package is packed and awaiting carrier handoff. - `shipped`:
-         * The package was handed to the carrier. - `in_transit`: The carrier is moving the package
-         * through its network. - `out_for_delivery`: The package is on its final delivery route. -
-         * `delivered`: The carrier reported successful delivery. - `delivery_attempted`: The
-         * carrier attempted delivery but did not complete it. Follow the carrier instructions
-         * before retrying delivery. - `exception`: A carrier exception is blocking normal
-         * progress. Resolve the carrier-reported issue. - `returned`: The package was returned
-         * toward or to its origin. - `voided`: The package was voided and will not continue
-         * through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-         * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned",
-         * "voided". status.anyOf[2] (Value): null. status_reason (Optional): string or null.
-         * Additional explanation of the package's current status. status_reason.anyOf[1] (Value):
-         * string. Additional explanation of the package's current status. status_reason.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Lifecycle actions
-         * Flint accepts now. mark_in_transit can repeat while in transit to refresh
-         * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-         * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-         * "mark_returned", "mark_shipped", "void". supported_actions.anyOf[1] (Value): Array of
-         * string. Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit
-         * to refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-         * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-         * "mark_returned", "mark_shipped", "void". supported_actions.anyOf[1][] (Value): string.
-         * Value enum: "mark_delivered", "mark_delivery_attempted", "mark_exception",
-         * "mark_in_transit", "mark_out_for_delivery", "mark_packed", "mark_returned",
-         * "mark_shipped", "void". supported_actions.anyOf[2] (Value): null. tracking_number
-         * (Optional): string or null. Omitted for a checkout session credential that doesn't act
-         * for the customer the buyer verified. tracking_number.anyOf[1] (Value): string. Omitted
-         * for a checkout session credential that doesn't act for the customer the buyer verified.
-         * tracking_number.anyOf[2] (Value): null. tracking_url (Optional): string or null.
-         * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for
-         * a checkout session credential that doesn't act for the customer the buyer verified.
-         * tracking_url.anyOf[1] (Value): string. Absolute HTTPS carrier tracking URL. Embedded URL
-         * credentials are rejected. Omitted for a checkout session credential that doesn't act for
-         * the customer the buyer verified. tracking_url.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. Last update timestamp. updated_at.anyOf[1] (Value): string.
-         * Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Monotonic
-         * package version for expected_version checks. version.anyOf[1] (Value): integer.
-         * Monotonic package version for expected_version checks. Format: uint64. minimum: 1.
-         * version.anyOf[2] (Value): null. weight (Optional): {@link WeightPreviousAttributes} or
-         * null. Physical weight of the package. weight.anyOf[1] (Value): {@link
-         * WeightPreviousAttributes}. weight.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Carrier transporting the package. anyOf[1] (Value): string. Carrier transporting the
-             * package. anyOf[2] (Value): null.
-             */
-            "carrier"?: ((string) | (null));
-            /**
-             * Creation timestamp. anyOf[1] (Value): string. Creation timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Package delivery timestamp. anyOf[1] (Value): string. Package delivery timestamp.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "delivered_at"?: ((string) | (null));
-            /**
-             * Physical length, width, and height of the package. anyOf[1] (Value): {@link
-             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            /**
-             * When the carrier or merchant expects this package to arrive. Null when no estimate
-             * is set. Retained after delivery as history. This estimate is separate from the
-             * fulfillment's promised shipment window. anyOf[1] (Value): string. When the carrier
-             * or merchant expects this package to arrive. Null when no estimate is set. Retained
-             * after delivery as history. This estimate is separate from the fulfillment's promised
-             * shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
-             */
-            "expected_delivery_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Requires
-             * external_system. External references are not unique. Use Idempotency-Key for
-             * retries. anyOf[1] (Value): string. Caller-owned identifier for this resource in an
-             * external system. Requires external_system. External references are not unique. Use
-             * Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842". anyOf[2]
-             * (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Name of the external system that external_reference_id belongs to. External
-             * references are not unique. Use Idempotency-Key for retries. anyOf[1] (Value):
-             * string. Name of the external system that external_reference_id belongs to. External
-             * references are not unique. Use Idempotency-Key for retries. anyOf[2] (Value): null.
-             */
-            "external_system"?: ((string) | (null));
-            /**
-             * Fulfillment whose items are in the package. anyOf[1] (Value): string. Fulfillment
-             * whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". anyOf[2]
-             * (Value): null.
-             */
-            "fulfillment_id"?: ((string) | (null));
-            /**
-             * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-             * external_system for provenance. Flint does not host the label file. Omitted for a
-             * checkout session credential that doesn't act for the customer the buyer verified.
-             * anyOf[1] (Value): string. HTTPS shipping-label URL supplied by your integration.
-             * Non-Flint URLs require external_system for provenance. Flint does not host the label
-             * file. Omitted for a checkout session credential that doesn't act for the customer
-             * the buyer verified. anyOf[2] (Value): null.
-             */
-            "label_url"?: ((string) | (null));
-            /**
-             * Caller-owned key-value metadata associated with the package. anyOf[1] (Value):
-             * {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Order summary returned when the order relationship is expanded. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * Order whose items are in the package. anyOf[1] (Value): string. Order whose items
-             * are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value):
-             * null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * Stable identifier of the package. anyOf[1] (Value): string. Stable identifier of the
-             * package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". anyOf[2] (Value): null.
-             */
-            "package_id"?: ((string) | (null));
-            /**
-             * Return this package belongs to. Present only on packages of return shipments.
-             * anyOf[1] (Value): string. Return this package belongs to. Present only on packages
-             * of return shipments. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value):
-             * null.
-             */
-            "return_id"?: ((string) | (null));
-            /**
-             * Return line quantities allocated to this parcel. Present only on packages of return
-             * shipments. anyOf[1] (Value): Array of {@link
-             * ReturnHandoffRequirementLineItemPreviousAttributes}. Return line quantities
-             * allocated to this parcel. Present only on packages of return shipments. anyOf[1][]
-             * (Value): {@link ReturnHandoffRequirementLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "return_line_items"?: ((Array<ReturnHandoffRequirementLineItemPreviousAttributes>) | (null));
-            /**
-             * Carrier service used for the package. anyOf[1] (Value): string. Carrier service used
-             * for the package. anyOf[2] (Value): null.
-             */
-            "service_code"?: ((string) | (null));
-            /**
-             * Shipment carrying this package. anyOf[1] (Value): string. Shipment carrying this
-             * package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". anyOf[2] (Value): null.
-             */
-            "shipment_id"?: ((string) | (null));
-            /**
-             * Package handoff timestamp. anyOf[1] (Value): string. Package handoff timestamp.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "shipped_at"?: ((string) | (null));
-            /**
-             * Current package lifecycle state. Package states are the source used to derive
-             * shipment status. - `created`: The package record exists but has not been packed or
-             * handed off. - `packed`: The package is packed and awaiting carrier handoff. -
-             * `shipped`: The package was handed to the carrier. - `in_transit`: The carrier is
-             * moving the package through its network. - `out_for_delivery`: The package is on its
-             * final delivery route. - `delivered`: The carrier reported successful delivery. -
-             * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow
-             * the carrier instructions before retrying delivery. - `exception`: A carrier
-             * exception is blocking normal progress. Resolve the carrier-reported issue. -
-             * `returned`: The package was returned toward or to its origin. - `voided`: The
-             * package was voided and will not continue through delivery. Value enum: "created",
-             * "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-             * "delivery_attempted", "exception", "returned", "voided". anyOf[1] (Value): string.
-             * Current package lifecycle state. Package states are the source used to derive
-             * shipment status. - `created`: The package record exists but has not been packed or
-             * handed off. - `packed`: The package is packed and awaiting carrier handoff. -
-             * `shipped`: The package was handed to the carrier. - `in_transit`: The carrier is
-             * moving the package through its network. - `out_for_delivery`: The package is on its
-             * final delivery route. - `delivered`: The carrier reported successful delivery. -
-             * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow
-             * the carrier instructions before retrying delivery. - `exception`: A carrier
-             * exception is blocking normal progress. Resolve the carrier-reported issue. -
-             * `returned`: The package was returned toward or to its origin. - `voided`: The
-             * package was voided and will not continue through delivery. Value enum: "created",
-             * "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-             * "delivery_attempted", "exception", "returned", "voided". anyOf[2] (Value): null.
-             */
-            "status"?: (("created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {}))
-                | (null));
-            /**
-             * Additional explanation of the package's current status. anyOf[1] (Value): string.
-             * Additional explanation of the package's current status. anyOf[2] (Value): null.
-             */
-            "status_reason"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to
-             * refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-             * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-             * "mark_returned", "mark_shipped", "void". anyOf[1] (Value): Array of string.
-             * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to
-             * refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-             * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-             * "mark_returned", "mark_shipped", "void". anyOf[1][] (Value): string. Value enum:
-             * "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-             * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-             * anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>)
-                | (null));
-            /**
-             * Omitted for a checkout session credential that doesn't act for the customer the
-             * buyer verified. anyOf[1] (Value): string. Omitted for a checkout session credential
-             * that doesn't act for the customer the buyer verified. anyOf[2] (Value): null.
-             */
-            "tracking_number"?: ((string) | (null));
-            /**
-             * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted
-             * for a checkout session credential that doesn't act for the customer the buyer
-             * verified. anyOf[1] (Value): string. Absolute HTTPS carrier tracking URL. Embedded
-             * URL credentials are rejected. Omitted for a checkout session credential that doesn't
-             * act for the customer the buyer verified. anyOf[2] (Value): null.
-             */
-            "tracking_url"?: ((string) | (null));
-            /**
-             * Last update timestamp. anyOf[1] (Value): string. Last update timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Monotonic package version for expected_version checks. anyOf[1] (Value): integer.
-             * Monotonic package version for expected_version checks. Format: uint64. minimum: 1.
-             * anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * Physical weight of the package. anyOf[1] (Value): {@link WeightPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "weight"?: ((WeightPreviousAttributes) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "package.updated". */
-    "event_type"?: "package.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `package.updated` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type PackageUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.carrier (Optional): string. Carrier transporting the package.
-     * object.created_at (Required): string. Creation timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.delivered_at (Optional): string. Package delivery timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.dimensions (Optional): {@link
-     * Dimensions}. Physical length, width, and height of the package. Package or item dimensions
-     * as `length`, `width`, and `height` in the given `unit`. object.expected_delivery_at
-     * (Optional): string or null. When the carrier or merchant expects this package to arrive.
-     * Null when no estimate is set. Retained after delivery as history. This estimate is separate
-     * from the fulfillment's promised shipment window. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.external_reference_id (Optional): string. Caller-owned
-     * identifier for this resource in an external system. Requires external_system. External
-     * references are not unique. Use Idempotency-Key for retries. maxLength: 255. Example:
-     * "warehouse-1842". object.external_system (Optional): string. Name of the external system
-     * that external_reference_id belongs to. External references are not unique. Use
-     * Idempotency-Key for retries. object.fulfillment_id (Required): string. Fulfillment whose
-     * items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". object.label_url
-     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-     * require external_system for provenance. Flint does not host the label file. Omitted for a
-     * checkout session credential that doesn't act for the customer the buyer verified.
-     * object.metadata (Optional): {@link MetadataMap}. Caller-owned key-value metadata associated
-     * with the package. Caller-owned key-value data stored on a resource. Keys starting with
-     * flint_ are reserved for Flint and are not returned. Writes follow the limits on
-     * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them.
-     * object.order (Optional): {@link ExpandedOrderSummary} or null. Order summary returned when
-     * the order relationship is expanded. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. object.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummary}. An order's summary fields, including status, payment and refund
-     * status, and pricing and settlement amounts, returned when the order is expanded.
-     * object.order.anyOf[2] (Value): null. object.order_id (Required): string. Order whose items
-     * are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.package_id (Required):
-     * string. Stable identifier of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R".
-     * object.return_id (Optional): string. Return this package belongs to. Present only on
-     * packages of return shipments. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * object.return_line_items (Optional): Array of {@link ReturnHandoffRequirementLineItem}.
-     * Return line quantities allocated to this parcel. Present only on packages of return
-     * shipments. object.return_line_items[] (Value): {@link ReturnHandoffRequirementLineItem}. A
-     * return line and the quantity placed in a return shipment or package. object.service_code
-     * (Optional): string. Carrier service used for the package. object.shipment_id (Required):
-     * string. Shipment carrying this package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68".
-     * object.shipped_at (Optional): string. Package handoff timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.status (Required): string. Current package lifecycle state.
-     * Package states are the source used to derive shipment status. - `created`: The package
-     * record exists but has not been packed or handed off. - `packed`: The package is packed and
-     * awaiting carrier handoff. - `shipped`: The package was handed to the carrier. -
-     * `in_transit`: The carrier is moving the package through its network. - `out_for_delivery`:
-     * The package is on its final delivery route. - `delivered`: The carrier reported successful
-     * delivery. - `delivery_attempted`: The carrier attempted delivery but did not complete it.
-     * Follow the carrier instructions before retrying delivery. - `exception`: A carrier exception
-     * is blocking normal progress. Resolve the carrier-reported issue. - `returned`: The package
-     * was returned toward or to its origin. - `voided`: The package was voided and will not
-     * continue through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     * object.status_reason (Optional): string. Additional explanation of the package's current
-     * status. object.supported_actions (Required): Array of string. Lifecycle actions Flint
-     * accepts now. mark_in_transit can repeat while in transit to refresh expected_delivery_at. []
-     * enum: "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-     * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-     * object.supported_actions[] (Value): string. Value enum: "mark_delivered",
-     * "mark_delivery_attempted", "mark_exception", "mark_in_transit", "mark_out_for_delivery",
-     * "mark_packed", "mark_returned", "mark_shipped", "void". object.tracking_number (Optional):
-     * string. Omitted for a checkout session credential that doesn't act for the customer the
-     * buyer verified. object.tracking_url (Optional): string. Absolute HTTPS carrier tracking URL.
-     * Embedded URL credentials are rejected. Omitted for a checkout session credential that
-     * doesn't act for the customer the buyer verified. object.updated_at (Required): string. Last
-     * update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
-     * (Required): integer. Monotonic package version for expected_version checks. Format: uint64.
-     * minimum: 1. object.weight (Optional): {@link Weight}. Physical weight of the package. A
-     * weight value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.carrier (Optional): string or null. Carrier transporting the package.
-     * previous_attributes.carrier.anyOf[1] (Value): string. Carrier transporting the package.
-     * previous_attributes.carrier.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. Creation timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.delivered_at
-     * (Optional): string or null. Package delivery timestamp.
-     * previous_attributes.delivered_at.anyOf[1] (Value): string. Package delivery timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.delivered_at.anyOf[2] (Value): null. previous_attributes.dimensions
-     * (Optional): {@link DimensionsPreviousAttributes} or null. Physical length, width, and height
-     * of the package. previous_attributes.dimensions.anyOf[1] (Value): {@link
-     * DimensionsPreviousAttributes}. previous_attributes.dimensions.anyOf[2] (Value): null.
-     * previous_attributes.expected_delivery_at (Optional): string or null. When the carrier or
-     * merchant expects this package to arrive. Null when no estimate is set. Retained after
-     * delivery as history. This estimate is separate from the fulfillment's promised shipment
-     * window. previous_attributes.expected_delivery_at.anyOf[1] (Value): string. When the carrier
-     * or merchant expects this package to arrive. Null when no estimate is set. Retained after
-     * delivery as history. This estimate is separate from the fulfillment's promised shipment
-     * window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.expected_delivery_at.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system. Requires external_system. External
-     * references are not unique. Use Idempotency-Key for retries.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Requires external_system. External references are
-     * not unique. Use Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.external_system (Optional): string or null. Name of the external system
-     * that external_reference_id belongs to. External references are not unique. Use
-     * Idempotency-Key for retries. previous_attributes.external_system.anyOf[1] (Value): string.
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. previous_attributes.external_system.anyOf[2]
-     * (Value): null. previous_attributes.fulfillment_id (Optional): string or null. Fulfillment
-     * whose items are in the package. previous_attributes.fulfillment_id.anyOf[1] (Value): string.
-     * Fulfillment whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     * previous_attributes.fulfillment_id.anyOf[2] (Value): null. previous_attributes.label_url
-     * (Optional): string or null. HTTPS shipping-label URL supplied by your integration. Non-Flint
-     * URLs require external_system for provenance. Flint does not host the label file. Omitted for
-     * a checkout session credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.label_url.anyOf[1] (Value): string. HTTPS shipping-label URL supplied by
-     * your integration. Non-Flint URLs require external_system for provenance. Flint does not host
-     * the label file. Omitted for a checkout session credential that doesn't act for the customer
-     * the buyer verified. previous_attributes.label_url.anyOf[2] (Value): null.
-     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Caller-owned key-value
-     * metadata associated with the package. previous_attributes.metadata.anyOf[1] (Value): {@link
-     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order
-     * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. Order summary returned
-     * when the order relationship is expanded. Present only when `expand` includes `order`; `null`
-     * when expanded and there is no related order. previous_attributes.order.anyOf[1] (Value):
-     * {@link ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value):
-     * null. previous_attributes.order_id (Optional): string or null. Order whose items are in the
-     * package. previous_attributes.order_id.anyOf[1] (Value): string. Order whose items are in the
-     * package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2]
-     * (Value): null. previous_attributes.package_id (Optional): string or null. Stable identifier
-     * of the package. previous_attributes.package_id.anyOf[1] (Value): string. Stable identifier
-     * of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R".
-     * previous_attributes.package_id.anyOf[2] (Value): null. previous_attributes.return_id
-     * (Optional): string or null. Return this package belongs to. Present only on packages of
-     * return shipments. previous_attributes.return_id.anyOf[1] (Value): string. Return this
-     * package belongs to. Present only on packages of return shipments. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X". previous_attributes.return_id.anyOf[2] (Value): null.
-     * previous_attributes.return_line_items (Optional): Array of {@link
-     * ReturnHandoffRequirementLineItemPreviousAttributes} or null. Return line quantities
-     * allocated to this parcel. Present only on packages of return shipments.
-     * previous_attributes.return_line_items.anyOf[1] (Value): Array of {@link
-     * ReturnHandoffRequirementLineItemPreviousAttributes}. Return line quantities allocated to
-     * this parcel. Present only on packages of return shipments.
-     * previous_attributes.return_line_items.anyOf[1][] (Value): {@link
-     * ReturnHandoffRequirementLineItemPreviousAttributes}.
-     * previous_attributes.return_line_items.anyOf[2] (Value): null.
-     * previous_attributes.service_code (Optional): string or null. Carrier service used for the
-     * package. previous_attributes.service_code.anyOf[1] (Value): string. Carrier service used for
-     * the package. previous_attributes.service_code.anyOf[2] (Value): null.
-     * previous_attributes.shipment_id (Optional): string or null. Shipment carrying this package.
-     * previous_attributes.shipment_id.anyOf[1] (Value): string. Shipment carrying this package.
-     * Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". previous_attributes.shipment_id.anyOf[2] (Value):
-     * null. previous_attributes.shipped_at (Optional): string or null. Package handoff timestamp.
-     * previous_attributes.shipped_at.anyOf[1] (Value): string. Package handoff timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.shipped_at.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Current package lifecycle
-     * state. Package states are the source used to derive shipment status. - `created`: The
-     * package record exists but has not been packed or handed off. - `packed`: The package is
-     * packed and awaiting carrier handoff. - `shipped`: The package was handed to the carrier. -
-     * `in_transit`: The carrier is moving the package through its network. - `out_for_delivery`:
-     * The package is on its final delivery route. - `delivered`: The carrier reported successful
-     * delivery. - `delivery_attempted`: The carrier attempted delivery but did not complete it.
-     * Follow the carrier instructions before retrying delivery. - `exception`: A carrier exception
-     * is blocking normal progress. Resolve the carrier-reported issue. - `returned`: The package
-     * was returned toward or to its origin. - `voided`: The package was voided and will not
-     * continue through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     * previous_attributes.status.anyOf[1] (Value): string. Current package lifecycle state.
-     * Package states are the source used to derive shipment status. - `created`: The package
-     * record exists but has not been packed or handed off. - `packed`: The package is packed and
-     * awaiting carrier handoff. - `shipped`: The package was handed to the carrier. -
-     * `in_transit`: The carrier is moving the package through its network. - `out_for_delivery`:
-     * The package is on its final delivery route. - `delivered`: The carrier reported successful
-     * delivery. - `delivery_attempted`: The carrier attempted delivery but did not complete it.
-     * Follow the carrier instructions before retrying delivery. - `exception`: A carrier exception
-     * is blocking normal progress. Resolve the carrier-reported issue. - `returned`: The package
-     * was returned toward or to its origin. - `voided`: The package was voided and will not
-     * continue through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.status_reason
-     * (Optional): string or null. Additional explanation of the package's current status.
-     * previous_attributes.status_reason.anyOf[1] (Value): string. Additional explanation of the
-     * package's current status. previous_attributes.status_reason.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * Flint accepts now. mark_in_transit can repeat while in transit to refresh
-     * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-     * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-     * "mark_returned", "mark_shipped", "void". previous_attributes.supported_actions.anyOf[1]
-     * (Value): Array of string. Lifecycle actions Flint accepts now. mark_in_transit can repeat
-     * while in transit to refresh expected_delivery_at. [] enum: "mark_delivered",
-     * "mark_delivery_attempted", "mark_exception", "mark_in_transit", "mark_out_for_delivery",
-     * "mark_packed", "mark_returned", "mark_shipped", "void".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
-     * "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-     * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.tracking_number (Optional): string or null. Omitted for a checkout
-     * session credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.tracking_number.anyOf[1] (Value): string. Omitted for a checkout session
-     * credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.tracking_number.anyOf[2] (Value): null. previous_attributes.tracking_url
-     * (Optional): string or null. Absolute HTTPS carrier tracking URL. Embedded URL credentials
-     * are rejected. Omitted for a checkout session credential that doesn't act for the customer
-     * the buyer verified. previous_attributes.tracking_url.anyOf[1] (Value): string. Absolute
-     * HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for a checkout
-     * session credential that doesn't act for the customer the buyer verified.
-     * previous_attributes.tracking_url.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. Last update timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Monotonic package version for expected_version checks.
-     * previous_attributes.version.anyOf[1] (Value): integer. Monotonic package version for
-     * expected_version checks. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2]
-     * (Value): null. previous_attributes.weight (Optional): {@link WeightPreviousAttributes} or
-     * null. Physical weight of the package. previous_attributes.weight.anyOf[1] (Value): {@link
-     * WeightPreviousAttributes}. previous_attributes.weight.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields. carrier
-         * (Optional): string. Carrier transporting the package. created_at (Required): string.
-         * Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". delivered_at
-         * (Optional): string. Package delivery timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". dimensions (Optional): {@link Dimensions}. Physical length,
-         * width, and height of the package. Package or item dimensions as `length`, `width`, and
-         * `height` in the given `unit`. expected_delivery_at (Optional): string or null. When the
-         * carrier or merchant expects this package to arrive. Null when no estimate is set.
-         * Retained after delivery as history. This estimate is separate from the fulfillment's
-         * promised shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * external_reference_id (Optional): string. Caller-owned identifier for this resource in
-         * an external system. Requires external_system. External references are not unique. Use
-         * Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842". external_system
-         * (Optional): string. Name of the external system that external_reference_id belongs to.
-         * External references are not unique. Use Idempotency-Key for retries. fulfillment_id
-         * (Required): string. Fulfillment whose items are in the package. Example:
-         * "ful_01KEZF7C00F24WVSTTWR1FQX5T". label_url (Optional): string. HTTPS shipping-label URL
-         * supplied by your integration. Non-Flint URLs require external_system for provenance.
-         * Flint does not host the label file. Omitted for a checkout session credential that
-         * doesn't act for the customer the buyer verified. metadata (Optional): {@link
-         * MetadataMap}. Caller-owned key-value metadata associated with the package. Caller-owned
-         * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint
-         * and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput;
-         * maps written before those limits may not satisfy them. order (Optional): {@link
-         * ExpandedOrderSummary} or null. Order summary returned when the order relationship is
-         * expanded. Present only when `expand` includes `order`; `null` when expanded and there is
-         * no related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's
-         * summary fields, including status, payment and refund status, and pricing and settlement
-         * amounts, returned when the order is expanded. order.anyOf[2] (Value): null. order_id
-         * (Required): string. Order whose items are in the package. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". package_id (Required): string. Stable identifier of
-         * the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". return_id (Optional): string.
-         * Return this package belongs to. Present only on packages of return shipments. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_line_items (Optional): Array of {@link
-         * ReturnHandoffRequirementLineItem}. Return line quantities allocated to this parcel.
-         * Present only on packages of return shipments. return_line_items[] (Value): {@link
-         * ReturnHandoffRequirementLineItem}. A return line and the quantity placed in a return
-         * shipment or package. service_code (Optional): string. Carrier service used for the
-         * package. shipment_id (Required): string. Shipment carrying this package. Example:
-         * "shp_01KEZF7C00Q2AFXWXHMCDR3F68". shipped_at (Optional): string. Package handoff
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
-         * string. Current package lifecycle state. Package states are the source used to derive
-         * shipment status. - `created`: The package record exists but has not been packed or
-         * handed off. - `packed`: The package is packed and awaiting carrier handoff. - `shipped`:
-         * The package was handed to the carrier. - `in_transit`: The carrier is moving the package
-         * through its network. - `out_for_delivery`: The package is on its final delivery route. -
-         * `delivered`: The carrier reported successful delivery. - `delivery_attempted`: The
-         * carrier attempted delivery but did not complete it. Follow the carrier instructions
-         * before retrying delivery. - `exception`: A carrier exception is blocking normal
-         * progress. Resolve the carrier-reported issue. - `returned`: The package was returned
-         * toward or to its origin. - `voided`: The package was voided and will not continue
-         * through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-         * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned",
-         * "voided". status_reason (Optional): string. Additional explanation of the package's
-         * current status. supported_actions (Required): Array of string. Lifecycle actions Flint
-         * accepts now. mark_in_transit can repeat while in transit to refresh
-         * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-         * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-         * "mark_returned", "mark_shipped", "void". supported_actions[] (Value): string. Value
-         * enum: "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-         * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-         * tracking_number (Optional): string. Omitted for a checkout session credential that
-         * doesn't act for the customer the buyer verified. tracking_url (Optional): string.
-         * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for
-         * a checkout session credential that doesn't act for the customer the buyer verified.
-         * updated_at (Required): string. Last update timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Monotonic package version for
-         * expected_version checks. Format: uint64. minimum: 1. weight (Optional): {@link Weight}.
-         * Physical weight of the package. A weight value in grams, kilograms, ounces, or pounds,
-         * used in delivery profile configuration.
-         */
-        "object": {
-            /** Carrier transporting the package. */
-            "carrier"?: string;
-            /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /** Package delivery timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "delivered_at"?: string;
-            /**
-             * Physical length, width, and height of the package. Package or item dimensions as
-             * `length`, `width`, and `height` in the given `unit`.
-             */
-            "dimensions"?: Dimensions;
-            /**
-             * When the carrier or merchant expects this package to arrive. Null when no estimate
-             * is set. Retained after delivery as history. This estimate is separate from the
-             * fulfillment's promised shipment window. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "expected_delivery_at"?: string | null;
-            /**
-             * Caller-owned identifier for this resource in an external system. Requires
-             * external_system. External references are not unique. Use Idempotency-Key for
-             * retries. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Name of the external system that external_reference_id belongs to. External
-             * references are not unique. Use Idempotency-Key for retries.
-             */
-            "external_system"?: string;
-            /**
-             * Fulfillment whose items are in the package. Example:
-             * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-             */
-            "fulfillment_id": string;
-            /**
-             * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-             * external_system for provenance. Flint does not host the label file. Omitted for a
-             * checkout session credential that doesn't act for the customer the buyer verified.
-             */
-            "label_url"?: string;
-            /**
-             * Caller-owned key-value metadata associated with the package. Caller-owned key-value
-             * data stored on a resource. Keys starting with flint_ are reserved for Flint and are
-             * not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-             * written before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Order summary returned when the order relationship is expanded. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields, including
-             * status, payment and refund status, and pricing and settlement amounts, returned when
-             * the order is expanded. anyOf[2] (Value): null.
-             */
-            "order"?: ((ExpandedOrderSummary) | (null));
-            /** Order whose items are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-            "order_id": string;
-            /** Stable identifier of the package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". */
-            "package_id": string;
-            /**
-             * Return this package belongs to. Present only on packages of return shipments.
-             * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-             */
-            "return_id"?: string;
-            /**
-             * Return line quantities allocated to this parcel. Present only on packages of return
-             * shipments. [] (Value): {@link ReturnHandoffRequirementLineItem}. A return line and
-             * the quantity placed in a return shipment or package.
-             */
-            "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
-            /** Carrier service used for the package. */
-            "service_code"?: string;
-            /** Shipment carrying this package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
-            "shipment_id": string;
-            /** Package handoff timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "shipped_at"?: string;
-            /**
-             * Current package lifecycle state. Package states are the source used to derive
-             * shipment status. - `created`: The package record exists but has not been packed or
-             * handed off. - `packed`: The package is packed and awaiting carrier handoff. -
-             * `shipped`: The package was handed to the carrier. - `in_transit`: The carrier is
-             * moving the package through its network. - `out_for_delivery`: The package is on its
-             * final delivery route. - `delivered`: The carrier reported successful delivery. -
-             * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow
-             * the carrier instructions before retrying delivery. - `exception`: A carrier
-             * exception is blocking normal progress. Resolve the carrier-reported issue. -
-             * `returned`: The package was returned toward or to its origin. - `voided`: The
-             * package was voided and will not continue through delivery. Value enum: "created",
-             * "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-             * "delivery_attempted", "exception", "returned", "voided".
-             */
-            "status": "created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {});
-            /** Additional explanation of the package's current status. */
-            "status_reason"?: string;
-            /**
-             * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to
-             * refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-             * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-             * "mark_returned", "mark_shipped", "void". [] (Value): string. Value enum:
-             * "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-             * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-             */
-            "supported_actions": Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>;
-            /**
-             * Omitted for a checkout session credential that doesn't act for the customer the
-             * buyer verified.
-             */
-            "tracking_number"?: string;
-            /**
-             * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted
-             * for a checkout session credential that doesn't act for the customer the buyer
-             * verified.
-             */
-            "tracking_url"?: string;
-            /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Monotonic package version for expected_version checks. Format: uint64. minimum: 1.
-             */
-            "version": number;
-            /**
-             * Physical weight of the package. A weight value in grams, kilograms, ounces, or
-             * pounds, used in delivery profile configuration.
-             */
-            "weight"?: Weight;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. carrier (Optional): string or null. Carrier
-         * transporting the package. carrier.anyOf[1] (Value): string. Carrier transporting the
-         * package. carrier.anyOf[2] (Value): null. created_at (Optional): string or null. Creation
-         * timestamp. created_at.anyOf[1] (Value): string. Creation timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivered_at
-         * (Optional): string or null. Package delivery timestamp. delivered_at.anyOf[1] (Value):
-         * string. Package delivery timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * delivered_at.anyOf[2] (Value): null. dimensions (Optional): {@link
-         * DimensionsPreviousAttributes} or null. Physical length, width, and height of the
-         * package. dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-         * dimensions.anyOf[2] (Value): null. expected_delivery_at (Optional): string or null. When
-         * the carrier or merchant expects this package to arrive. Null when no estimate is set.
-         * Retained after delivery as history. This estimate is separate from the fulfillment's
-         * promised shipment window. expected_delivery_at.anyOf[1] (Value): string. When the
-         * carrier or merchant expects this package to arrive. Null when no estimate is set.
-         * Retained after delivery as history. This estimate is separate from the fulfillment's
-         * promised shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * expected_delivery_at.anyOf[2] (Value): null. external_reference_id (Optional): string or
-         * null. Caller-owned identifier for this resource in an external system. Requires
-         * external_system. External references are not unique. Use Idempotency-Key for retries.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Requires external_system. External references are not
-         * unique. Use Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. external_system (Optional): string or
-         * null. Name of the external system that external_reference_id belongs to. External
-         * references are not unique. Use Idempotency-Key for retries. external_system.anyOf[1]
-         * (Value): string. Name of the external system that external_reference_id belongs to.
-         * External references are not unique. Use Idempotency-Key for retries.
-         * external_system.anyOf[2] (Value): null. fulfillment_id (Optional): string or null.
-         * Fulfillment whose items are in the package. fulfillment_id.anyOf[1] (Value): string.
-         * Fulfillment whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-         * fulfillment_id.anyOf[2] (Value): null. label_url (Optional): string or null. HTTPS
-         * shipping-label URL supplied by your integration. Non-Flint URLs require external_system
-         * for provenance. Flint does not host the label file. Omitted for a checkout session
-         * credential that doesn't act for the customer the buyer verified. label_url.anyOf[1]
-         * (Value): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-         * require external_system for provenance. Flint does not host the label file. Omitted for
-         * a checkout session credential that doesn't act for the customer the buyer verified.
-         * label_url.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
-         * Caller-owned key-value metadata associated with the package. metadata.anyOf[1] (Value):
-         * {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Order summary returned when the order
-         * relationship is expanded. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. Order whose items are in the package. order_id.anyOf[1]
-         * (Value): string. Order whose items are in the package. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. package_id
-         * (Optional): string or null. Stable identifier of the package. package_id.anyOf[1]
-         * (Value): string. Stable identifier of the package. Example:
-         * "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". package_id.anyOf[2] (Value): null. return_id
-         * (Optional): string or null. Return this package belongs to. Present only on packages of
-         * return shipments. return_id.anyOf[1] (Value): string. Return this package belongs to.
-         * Present only on packages of return shipments. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-         * return_id.anyOf[2] (Value): null. return_line_items (Optional): Array of {@link
-         * ReturnHandoffRequirementLineItemPreviousAttributes} or null. Return line quantities
-         * allocated to this parcel. Present only on packages of return shipments.
-         * return_line_items.anyOf[1] (Value): Array of {@link
-         * ReturnHandoffRequirementLineItemPreviousAttributes}. Return line quantities allocated to
-         * this parcel. Present only on packages of return shipments. return_line_items.anyOf[1][]
-         * (Value): {@link ReturnHandoffRequirementLineItemPreviousAttributes}.
-         * return_line_items.anyOf[2] (Value): null. service_code (Optional): string or null.
-         * Carrier service used for the package. service_code.anyOf[1] (Value): string. Carrier
-         * service used for the package. service_code.anyOf[2] (Value): null. shipment_id
-         * (Optional): string or null. Shipment carrying this package. shipment_id.anyOf[1]
-         * (Value): string. Shipment carrying this package. Example:
-         * "shp_01KEZF7C00Q2AFXWXHMCDR3F68". shipment_id.anyOf[2] (Value): null. shipped_at
-         * (Optional): string or null. Package handoff timestamp. shipped_at.anyOf[1] (Value):
-         * string. Package handoff timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * shipped_at.anyOf[2] (Value): null. status (Optional): string or null. Current package
-         * lifecycle state. Package states are the source used to derive shipment status. -
-         * `created`: The package record exists but has not been packed or handed off. - `packed`:
-         * The package is packed and awaiting carrier handoff. - `shipped`: The package was handed
-         * to the carrier. - `in_transit`: The carrier is moving the package through its network. -
-         * `out_for_delivery`: The package is on its final delivery route. - `delivered`: The
-         * carrier reported successful delivery. - `delivery_attempted`: The carrier attempted
-         * delivery but did not complete it. Follow the carrier instructions before retrying
-         * delivery. - `exception`: A carrier exception is blocking normal progress. Resolve the
-         * carrier-reported issue. - `returned`: The package was returned toward or to its origin.
-         * - `voided`: The package was voided and will not continue through delivery. Value enum:
-         * "created", "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-         * "delivery_attempted", "exception", "returned", "voided". status.anyOf[1] (Value):
-         * string. Current package lifecycle state. Package states are the source used to derive
-         * shipment status. - `created`: The package record exists but has not been packed or
-         * handed off. - `packed`: The package is packed and awaiting carrier handoff. - `shipped`:
-         * The package was handed to the carrier. - `in_transit`: The carrier is moving the package
-         * through its network. - `out_for_delivery`: The package is on its final delivery route. -
-         * `delivered`: The carrier reported successful delivery. - `delivery_attempted`: The
-         * carrier attempted delivery but did not complete it. Follow the carrier instructions
-         * before retrying delivery. - `exception`: A carrier exception is blocking normal
-         * progress. Resolve the carrier-reported issue. - `returned`: The package was returned
-         * toward or to its origin. - `voided`: The package was voided and will not continue
-         * through delivery. Value enum: "created", "packed", "shipped", "in_transit",
-         * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned",
-         * "voided". status.anyOf[2] (Value): null. status_reason (Optional): string or null.
-         * Additional explanation of the package's current status. status_reason.anyOf[1] (Value):
-         * string. Additional explanation of the package's current status. status_reason.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Lifecycle actions
-         * Flint accepts now. mark_in_transit can repeat while in transit to refresh
-         * expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-         * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-         * "mark_returned", "mark_shipped", "void". supported_actions.anyOf[1] (Value): Array of
-         * string. Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit
-         * to refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-         * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-         * "mark_returned", "mark_shipped", "void". supported_actions.anyOf[1][] (Value): string.
-         * Value enum: "mark_delivered", "mark_delivery_attempted", "mark_exception",
-         * "mark_in_transit", "mark_out_for_delivery", "mark_packed", "mark_returned",
-         * "mark_shipped", "void". supported_actions.anyOf[2] (Value): null. tracking_number
-         * (Optional): string or null. Omitted for a checkout session credential that doesn't act
-         * for the customer the buyer verified. tracking_number.anyOf[1] (Value): string. Omitted
-         * for a checkout session credential that doesn't act for the customer the buyer verified.
-         * tracking_number.anyOf[2] (Value): null. tracking_url (Optional): string or null.
-         * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted for
-         * a checkout session credential that doesn't act for the customer the buyer verified.
-         * tracking_url.anyOf[1] (Value): string. Absolute HTTPS carrier tracking URL. Embedded URL
-         * credentials are rejected. Omitted for a checkout session credential that doesn't act for
-         * the customer the buyer verified. tracking_url.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. Last update timestamp. updated_at.anyOf[1] (Value): string.
-         * Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Monotonic
-         * package version for expected_version checks. version.anyOf[1] (Value): integer.
-         * Monotonic package version for expected_version checks. Format: uint64. minimum: 1.
-         * version.anyOf[2] (Value): null. weight (Optional): {@link WeightPreviousAttributes} or
-         * null. Physical weight of the package. weight.anyOf[1] (Value): {@link
-         * WeightPreviousAttributes}. weight.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Carrier transporting the package. anyOf[1] (Value): string. Carrier transporting the
-             * package. anyOf[2] (Value): null.
-             */
-            "carrier"?: ((string) | (null));
-            /**
-             * Creation timestamp. anyOf[1] (Value): string. Creation timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Package delivery timestamp. anyOf[1] (Value): string. Package delivery timestamp.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "delivered_at"?: ((string) | (null));
-            /**
-             * Physical length, width, and height of the package. anyOf[1] (Value): {@link
-             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            /**
-             * When the carrier or merchant expects this package to arrive. Null when no estimate
-             * is set. Retained after delivery as history. This estimate is separate from the
-             * fulfillment's promised shipment window. anyOf[1] (Value): string. When the carrier
-             * or merchant expects this package to arrive. Null when no estimate is set. Retained
-             * after delivery as history. This estimate is separate from the fulfillment's promised
-             * shipment window. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
-             */
-            "expected_delivery_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Requires
-             * external_system. External references are not unique. Use Idempotency-Key for
-             * retries. anyOf[1] (Value): string. Caller-owned identifier for this resource in an
-             * external system. Requires external_system. External references are not unique. Use
-             * Idempotency-Key for retries. maxLength: 255. Example: "warehouse-1842". anyOf[2]
-             * (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Name of the external system that external_reference_id belongs to. External
-             * references are not unique. Use Idempotency-Key for retries. anyOf[1] (Value):
-             * string. Name of the external system that external_reference_id belongs to. External
-             * references are not unique. Use Idempotency-Key for retries. anyOf[2] (Value): null.
-             */
-            "external_system"?: ((string) | (null));
-            /**
-             * Fulfillment whose items are in the package. anyOf[1] (Value): string. Fulfillment
-             * whose items are in the package. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". anyOf[2]
-             * (Value): null.
-             */
-            "fulfillment_id"?: ((string) | (null));
-            /**
-             * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-             * external_system for provenance. Flint does not host the label file. Omitted for a
-             * checkout session credential that doesn't act for the customer the buyer verified.
-             * anyOf[1] (Value): string. HTTPS shipping-label URL supplied by your integration.
-             * Non-Flint URLs require external_system for provenance. Flint does not host the label
-             * file. Omitted for a checkout session credential that doesn't act for the customer
-             * the buyer verified. anyOf[2] (Value): null.
-             */
-            "label_url"?: ((string) | (null));
-            /**
-             * Caller-owned key-value metadata associated with the package. anyOf[1] (Value):
-             * {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Order summary returned when the order relationship is expanded. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * Order whose items are in the package. anyOf[1] (Value): string. Order whose items
-             * are in the package. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value):
-             * null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * Stable identifier of the package. anyOf[1] (Value): string. Stable identifier of the
-             * package. Example: "pkg_01KEZF7C00ZZA16BJCEJBWKJ5R". anyOf[2] (Value): null.
-             */
-            "package_id"?: ((string) | (null));
-            /**
-             * Return this package belongs to. Present only on packages of return shipments.
-             * anyOf[1] (Value): string. Return this package belongs to. Present only on packages
-             * of return shipments. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value):
-             * null.
-             */
-            "return_id"?: ((string) | (null));
-            /**
-             * Return line quantities allocated to this parcel. Present only on packages of return
-             * shipments. anyOf[1] (Value): Array of {@link
-             * ReturnHandoffRequirementLineItemPreviousAttributes}. Return line quantities
-             * allocated to this parcel. Present only on packages of return shipments. anyOf[1][]
-             * (Value): {@link ReturnHandoffRequirementLineItemPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "return_line_items"?: ((Array<ReturnHandoffRequirementLineItemPreviousAttributes>) | (null));
-            /**
-             * Carrier service used for the package. anyOf[1] (Value): string. Carrier service used
-             * for the package. anyOf[2] (Value): null.
-             */
-            "service_code"?: ((string) | (null));
-            /**
-             * Shipment carrying this package. anyOf[1] (Value): string. Shipment carrying this
-             * package. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". anyOf[2] (Value): null.
-             */
-            "shipment_id"?: ((string) | (null));
-            /**
-             * Package handoff timestamp. anyOf[1] (Value): string. Package handoff timestamp.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "shipped_at"?: ((string) | (null));
-            /**
-             * Current package lifecycle state. Package states are the source used to derive
-             * shipment status. - `created`: The package record exists but has not been packed or
-             * handed off. - `packed`: The package is packed and awaiting carrier handoff. -
-             * `shipped`: The package was handed to the carrier. - `in_transit`: The carrier is
-             * moving the package through its network. - `out_for_delivery`: The package is on its
-             * final delivery route. - `delivered`: The carrier reported successful delivery. -
-             * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow
-             * the carrier instructions before retrying delivery. - `exception`: A carrier
-             * exception is blocking normal progress. Resolve the carrier-reported issue. -
-             * `returned`: The package was returned toward or to its origin. - `voided`: The
-             * package was voided and will not continue through delivery. Value enum: "created",
-             * "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-             * "delivery_attempted", "exception", "returned", "voided". anyOf[1] (Value): string.
-             * Current package lifecycle state. Package states are the source used to derive
-             * shipment status. - `created`: The package record exists but has not been packed or
-             * handed off. - `packed`: The package is packed and awaiting carrier handoff. -
-             * `shipped`: The package was handed to the carrier. - `in_transit`: The carrier is
-             * moving the package through its network. - `out_for_delivery`: The package is on its
-             * final delivery route. - `delivered`: The carrier reported successful delivery. -
-             * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow
-             * the carrier instructions before retrying delivery. - `exception`: A carrier
-             * exception is blocking normal progress. Resolve the carrier-reported issue. -
-             * `returned`: The package was returned toward or to its origin. - `voided`: The
-             * package was voided and will not continue through delivery. Value enum: "created",
-             * "packed", "shipped", "in_transit", "out_for_delivery", "delivered",
-             * "delivery_attempted", "exception", "returned", "voided". anyOf[2] (Value): null.
-             */
-            "status"?: (("created"
-                | "packed"
-                | "shipped"
-                | "in_transit"
-                | "out_for_delivery"
-                | "delivered"
-                | "delivery_attempted"
-                | "exception"
-                | "returned"
-                | "voided"
-                | (string & {}))
-                | (null));
-            /**
-             * Additional explanation of the package's current status. anyOf[1] (Value): string.
-             * Additional explanation of the package's current status. anyOf[2] (Value): null.
-             */
-            "status_reason"?: ((string) | (null));
-            /**
-             * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to
-             * refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-             * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-             * "mark_returned", "mark_shipped", "void". anyOf[1] (Value): Array of string.
-             * Lifecycle actions Flint accepts now. mark_in_transit can repeat while in transit to
-             * refresh expected_delivery_at. [] enum: "mark_delivered", "mark_delivery_attempted",
-             * "mark_exception", "mark_in_transit", "mark_out_for_delivery", "mark_packed",
-             * "mark_returned", "mark_shipped", "void". anyOf[1][] (Value): string. Value enum:
-             * "mark_delivered", "mark_delivery_attempted", "mark_exception", "mark_in_transit",
-             * "mark_out_for_delivery", "mark_packed", "mark_returned", "mark_shipped", "void".
-             * anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"mark_delivered"
-                | "mark_delivery_attempted"
-                | "mark_exception"
-                | "mark_in_transit"
-                | "mark_out_for_delivery"
-                | "mark_packed"
-                | "mark_returned"
-                | "mark_shipped"
-                | "void"
-                | (string & {})>)
-                | (null));
-            /**
-             * Omitted for a checkout session credential that doesn't act for the customer the
-             * buyer verified. anyOf[1] (Value): string. Omitted for a checkout session credential
-             * that doesn't act for the customer the buyer verified. anyOf[2] (Value): null.
-             */
-            "tracking_number"?: ((string) | (null));
-            /**
-             * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Omitted
-             * for a checkout session credential that doesn't act for the customer the buyer
-             * verified. anyOf[1] (Value): string. Absolute HTTPS carrier tracking URL. Embedded
-             * URL credentials are rejected. Omitted for a checkout session credential that doesn't
-             * act for the customer the buyer verified. anyOf[2] (Value): null.
-             */
-            "tracking_url"?: ((string) | (null));
-            /**
-             * Last update timestamp. anyOf[1] (Value): string. Last update timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Monotonic package version for expected_version checks. anyOf[1] (Value): integer.
-             * Monotonic package version for expected_version checks. Format: uint64. minimum: 1.
-             * anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-            /**
-             * Physical weight of the package. anyOf[1] (Value): {@link WeightPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "weight"?: ((WeightPreviousAttributes) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "package.updated". */
-    "event_type"?: "package.updated";
-});
-export type PackagesCreateItemParams = (InputValue<CreatePackageItemRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};

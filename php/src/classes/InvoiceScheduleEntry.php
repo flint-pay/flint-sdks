@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read InvoiceScheduleEntryAmountSpecificationFixed|InvoiceScheduleEntryAmountSpecificationPercentage|InvoiceScheduleEntryAmountSpecificationRemainingBalance|\stdClass $amount_specification
+ * @property-read ?MoneyValue $collection_pending_money
  * @property-read MoneyValue $credited_money
  * @property-read InvoiceScheduleEntryDueAtIssue|InvoiceScheduleEntryDueDate|InvoiceScheduleEntryDueInvoiceDueDate|\stdClass $due
  * @property-read string $invoice_schedule_entry_id
@@ -14,13 +15,18 @@ namespace Flint;
  * @property-read MoneyValue $written_off_money
  * Presence-aware response; omitted optional fields return null. */
 final class InvoiceScheduleEntry extends Model {
-    /** @param array{'amount_specification': mixed, 'credited_money': mixed, 'due': mixed, 'invoice_schedule_entry_id': string, 'kind': string, 'outstanding_money': mixed, 'paid_money': mixed, 'status': string, 'total_money': mixed, 'written_off_money': mixed, ...}|object $values */
+    /** @param array{'amount_specification': mixed, 'collection_pending_money'?: mixed, 'credited_money': mixed, 'due': mixed, 'invoice_schedule_entry_id': string, 'kind': string, 'outstanding_money': mixed, 'paid_money': mixed, 'status': string, 'total_money': mixed, 'written_off_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceScheduleEntry')); }
     /** How the entry's amount is set: a fixed amount, a percent of the invoice total, or the remaining balance. How much a payment schedule entry collects: a fixed amount, a percentage of the invoice total, or the remaining balance.
      * @return InvoiceScheduleEntryAmountSpecificationFixed|InvoiceScheduleEntryAmountSpecificationPercentage|InvoiceScheduleEntryAmountSpecificationRemainingBalance|\stdClass
      */
     public function getAmountSpecification(): InvoiceScheduleEntryAmountSpecificationFixed|InvoiceScheduleEntryAmountSpecificationPercentage|InvoiceScheduleEntryAmountSpecificationRemainingBalance|\stdClass { return $this->get('amount_specification'); }
     public function hasAmountSpecification(): bool { return $this->has('amount_specification'); }
+    /** The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return ?MoneyValue
+     */
+    public function getCollectionPendingMoney(): ?MoneyValue { return $this->get('collection_pending_money'); }
+    public function hasCollectionPendingMoney(): bool { return $this->has('collection_pending_money'); }
     /** Credit note credit allocated to this entry, minus reversed allocations. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */

@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryInputConstraintPreviousAttributes to DeliveryPricingStrategyCallback
+# DeliveryFixedPricingStrategyRequestInput to DeliveryPricingRateRequestInput
 
+- [DeliveryFixedPricingStrategyRequestInput](DeliveryFixedPricingStrategyRequestInput.md)
+- [DeliveryFulfillmentDetails](DeliveryFulfillmentDetails.md)
+- [DeliveryFulfillmentDetailsPreviousAttributes](DeliveryFulfillmentDetailsPreviousAttributes.md)
+- [DeliveryInputConstraint](DeliveryInputConstraint.md)
 - [DeliveryInputConstraintPreviousAttributes](DeliveryInputConstraintPreviousAttributes.md)
 - [DeliveryInputRequirement](DeliveryInputRequirement.md)
 - [DeliveryInputRequirementPreviousAttributes](DeliveryInputRequirementPreviousAttributes.md)
@@ -98,8 +102,4 @@
 - [DeliveryPricingRatePreviousAttributes](DeliveryPricingRatePreviousAttributes.md)
 - [DeliveryPricingRateRequest](DeliveryPricingRateRequest.md)
 - [DeliveryPricingRateRequestInput](DeliveryPricingRateRequestInput.md)
-- [DeliveryPricingStrategy](DeliveryPricingStrategy.md)
-- [DeliveryPricingStrategyCalculated](DeliveryPricingStrategyCalculated.md)
-- [DeliveryPricingStrategyCalculatedPreviousAttributes](DeliveryPricingStrategyCalculatedPreviousAttributes.md)
-- [DeliveryPricingStrategyCallback](DeliveryPricingStrategyCallback.md)
 

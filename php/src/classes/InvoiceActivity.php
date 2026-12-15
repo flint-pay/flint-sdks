@@ -6,6 +6,7 @@ namespace Flint;
  * @property-read ?string $actor_id
  * @property-read ?string $actor_type
  * @property-read ?MoneyValue $amount_money
+ * @property-read ?string $cancellation_reason
  * @property-read ?string $channel
  * @property-read ?string $checkout_session_id
  * @property-read ?string $collection_block_reason
@@ -34,9 +35,9 @@ namespace Flint;
  * @property-read ?MoneyValue $written_off_money
  * Presence-aware response; omitted optional fields return null. */
 final class InvoiceActivity extends Model {
-    /** @param array{'activity_type': string, 'actor_id'?: string, 'actor_type'?: string, 'amount_money'?: mixed, 'channel'?: string, 'checkout_session_id'?: string, 'collection_block_reason'?: string, 'created_at': string, 'credit_note_allocation_id'?: string, 'credit_note_id'?: string, 'credit_note_number'?: string, 'credited_money'?: mixed, 'description': string, 'dispute_id'?: string, 'due_at'?: string, 'error_code'?: string, 'expected_amount_money'?: mixed, 'invoice_activity_id': string, 'invoice_delivery_attempt_id'?: string, 'invoice_id': string, 'invoice_late_fee_id'?: string, 'invoice_manual_payment_id'?: string, 'invoice_payment_attempt_id'?: string, 'invoice_schedule_entry_id'?: string, 'payment_failure_code'?: string, 'payment_intent_id'?: string, 'rail'?: string, 'refund_id'?: string, 'to_email'?: string, 'written_off_money'?: mixed, ...}|object $values */
+    /** @param array{'activity_type': string, 'actor_id'?: string, 'actor_type'?: string, 'amount_money'?: mixed, 'cancellation_reason'?: string, 'channel'?: string, 'checkout_session_id'?: string, 'collection_block_reason'?: string, 'created_at': string, 'credit_note_allocation_id'?: string, 'credit_note_id'?: string, 'credit_note_number'?: string, 'credited_money'?: mixed, 'description': string, 'dispute_id'?: string, 'due_at'?: string, 'error_code'?: string, 'expected_amount_money'?: mixed, 'invoice_activity_id': string, 'invoice_delivery_attempt_id'?: string, 'invoice_id': string, 'invoice_late_fee_id'?: string, 'invoice_manual_payment_id'?: string, 'invoice_payment_attempt_id'?: string, 'invoice_schedule_entry_id'?: string, 'payment_failure_code'?: string, 'payment_intent_id'?: string, 'rail'?: string, 'refund_id'?: string, 'to_email'?: string, 'written_off_money'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceActivity')); }
-    /** What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. Value enum: "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started", "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed", "other".
+    /** What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. Value enum: "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started", "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_canceled", "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed", "other".
      * @return string
      */
     public function getActivityType(): string { return $this->get('activity_type'); }
@@ -51,11 +52,16 @@ final class InvoiceActivity extends Model {
      */
     public function getActorType(): ?string { return $this->get('actor_type'); }
     public function hasActorType(): bool { return $this->has('actor_type'); }
-    /** Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_returned, credit_note_allocated, credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_canceled, payment_returned, credit_note_allocated, credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. On payment_canceled this is the attempted amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return ?MoneyValue
      */
     public function getAmountMoney(): ?MoneyValue { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
+    /** Why the attempt ended. Present on payment_canceled. The value is expired when the attempt reached its expiry, or payment_canceled when no specific reason was recorded. Value enum: "requested_by_customer", "duplicate", "fraudulent", "abandoned", "invoice_payment_failed", "invoice_voided", "order_closed", "payment_canceled", "payment_returned", "expired".
+     * @return ?string
+     */
+    public function getCancellationReason(): ?string { return $this->get('cancellation_reason'); }
+    public function hasCancellationReason(): bool { return $this->has('cancellation_reason'); }
     /** Delivery channel. Present on delivery_sent and reminder_sent. Value enum: "email".
      * @return ?string
      */
@@ -146,7 +152,7 @@ final class InvoiceActivity extends Model {
      */
     public function getInvoiceManualPaymentId(): ?string { return $this->get('invoice_manual_payment_id'); }
     public function hasInvoiceManualPaymentId(): bool { return $this->has('invoice_manual_payment_id'); }
-    /** The payment attempt. Present on payment_attempt_started, payment_processing, and payment_failed.
+    /** The payment attempt. Present on payment_attempt_started, payment_processing, payment_failed, and payment_canceled.
      * @return ?string
      */
     public function getInvoicePaymentAttemptId(): ?string { return $this->get('invoice_payment_attempt_id'); }
@@ -161,7 +167,7 @@ final class InvoiceActivity extends Model {
      */
     public function getPaymentFailureCode(): ?string { return $this->get('payment_failure_code'); }
     public function hasPaymentFailureCode(): bool { return $this->has('payment_failure_code'); }
-    /** Payment intent whose funds were applied or returned. Present on payment_applied and payment_returned.
+    /** Payment intent whose funds were applied or returned. Present on payment_applied and payment_returned, and on payment_canceled when an intent was linked.
      * @return ?string
      */
     public function getPaymentIntentId(): ?string { return $this->get('payment_intent_id'); }

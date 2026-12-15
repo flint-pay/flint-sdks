@@ -2,12 +2,19 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read list<OrderRefundPreviewLineAmountInput|array<array-key, mixed>|\stdClass> $line_items
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $original_gift_card_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $original_payment_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderRefundPreviewInput extends Model {
-    /** @param array{'original_gift_card_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'original_payment_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'line_items'?: list<OrderRefundPreviewLineAmountInput|array<array-key, mixed>|\stdClass>, 'original_gift_card_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'original_payment_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderRefundPreviewInput')); }
+    /** The amount for each line item in the request, in request order. Present when the request names line items. [] (Value): {@see OrderRefundPreviewLineAmountInput}. The current refund amount for one selected order line.
+     * @return list<OrderRefundPreviewLineAmountInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When line_items is omitted; use hasLineItems() or valueOrDefault().
+     */
+    public function getLineItems(): array { return $this->get('line_items'); }
+    public function hasLineItems(): bool { return $this->has('line_items'); }
     /** The total that would return to the original gift cards. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When original_gift_card_money is omitted; use hasOriginalGiftCardMoney() or valueOrDefault().

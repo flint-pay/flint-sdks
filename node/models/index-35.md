@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# RefundTenderAllocationPreviousAttributes to ReturnDecisionRecordedMerchantEvent
+# RefundSucceededMerchantEvent to ReturnActorPreviousAttributes
 
+- [RefundSucceededMerchantEvent](RefundSucceededMerchantEvent.md)
+- [RefundTaxBreakdownRefund](RefundTaxBreakdownRefund.md)
+- [RefundTaxBreakdownRefundIn](RefundTaxBreakdownRefundIn.md)
+- [RefundTaxBreakdownRefundInInput](RefundTaxBreakdownRefundInInput.md)
+- [RefundTaxBreakdownRefundPreviousAttributes](RefundTaxBreakdownRefundPreviousAttributes.md)
+- [RefundTenderAllocation](RefundTenderAllocation.md)
+- [RefundTenderAllocationInputGiftCardRedemption](RefundTenderAllocationInputGiftCardRedemption.md)
+- [RefundTenderAllocationInputGiftCardRedemptionInput](RefundTenderAllocationInputGiftCardRedemptionInput.md)
+- [RefundTenderAllocationInputPaymentIntent](RefundTenderAllocationInputPaymentIntent.md)
+- [RefundTenderAllocationInputPaymentIntentInput](RefundTenderAllocationInputPaymentIntentInput.md)
 - [RefundTenderAllocationPreviousAttributes](RefundTenderAllocationPreviousAttributes.md)
 - [RefundTenderAllocationRequest](RefundTenderAllocationRequest.md)
 - [RefundTenderAllocationRequestInput](RefundTenderAllocationRequestInput.md)
@@ -92,14 +102,4 @@
 - [ReturnActivity](ReturnActivity.md)
 - [ReturnActor](ReturnActor.md)
 - [ReturnActorPreviousAttributes](ReturnActorPreviousAttributes.md)
-- [ReturnCanceledInstalledMerchantsEvent](ReturnCanceledInstalledMerchantsEvent.md)
-- [ReturnCanceledMerchantEvent](ReturnCanceledMerchantEvent.md)
-- [ReturnCompletedInstalledMerchantsEvent](ReturnCompletedInstalledMerchantsEvent.md)
-- [ReturnCompletedMerchantEvent](ReturnCompletedMerchantEvent.md)
-- [ReturnCompletionBlocker](ReturnCompletionBlocker.md)
-- [ReturnCompletionBlockerPreviousAttributes](ReturnCompletionBlockerPreviousAttributes.md)
-- [ReturnCreatedInstalledMerchantsEvent](ReturnCreatedInstalledMerchantsEvent.md)
-- [ReturnCreatedMerchantEvent](ReturnCreatedMerchantEvent.md)
-- [ReturnDecisionRecordedInstalledMerchantsEvent](ReturnDecisionRecordedInstalledMerchantsEvent.md)
-- [ReturnDecisionRecordedMerchantEvent](ReturnDecisionRecordedMerchantEvent.md)
 

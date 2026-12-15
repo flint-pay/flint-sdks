@@ -23,7 +23,7 @@ final class SubscriptionsCancelParams extends Model {
      */
     public function getCancellationComment(): string { return $this->get('cancellation_comment'); }
     public function hasCancellationComment(): bool { return $this->has('cancellation_comment'); }
-    /** Optional. Why the subscription is being canceled. When the store lists customer_account.buyer_capabilities.cancellation_reasons, a reason a buyer sends must be one of them; merchant credentials may send any code. Recorded in cancellation_details.reason_code. Value enum: "too_expensive", "missing_features", "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
+    /** Optional. Why the subscription is being canceled. A buyer can choose a reason from customer_account.buyer_capabilities.cancellation_reasons and must omit this field if the list is empty. Merchant credentials can send any listed code. Recorded in cancellation_details.reason_code. Value enum: "too_expensive", "missing_features", "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
      * @return string
      * @throws SdkError When cancellation_reason_code is omitted; use hasCancellationReasonCode() or valueOrDefault().
      */

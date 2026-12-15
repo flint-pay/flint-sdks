@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# ManualDiscountRequest to ModifierSetGroup
+# LoyaltyTransactionCreatedMerchantEvent to ModifierSetArchivedInstalledMerchantsEvent
 
+- [LoyaltyTransactionCreatedMerchantEvent](LoyaltyTransactionCreatedMerchantEvent.md)
+- [LoyaltyTransactionEarning](LoyaltyTransactionEarning.md)
+- [LoyaltyTransactionListResponse](LoyaltyTransactionListResponse.md)
+- [LoyaltyTransactionResponse](LoyaltyTransactionResponse.md)
 - [ManualDiscountRequest](ManualDiscountRequest.md)
 - [ManualDiscountRequestInput](ManualDiscountRequestInput.md)
 - [MarketingConsent](MarketingConsent.md)
@@ -98,8 +102,4 @@
 - [ModifierRequestInput](ModifierRequestInput.md)
 - [ModifierSet](ModifierSet.md)
 - [ModifierSetArchivedInstalledMerchantsEvent](ModifierSetArchivedInstalledMerchantsEvent.md)
-- [ModifierSetArchivedMerchantEvent](ModifierSetArchivedMerchantEvent.md)
-- [ModifierSetCreatedInstalledMerchantsEvent](ModifierSetCreatedInstalledMerchantsEvent.md)
-- [ModifierSetCreatedMerchantEvent](ModifierSetCreatedMerchantEvent.md)
-- [ModifierSetGroup](ModifierSetGroup.md)
 

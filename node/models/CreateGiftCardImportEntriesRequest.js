@@ -1,14 +1,14 @@
-import { d314 as c0 } from '../descriptors/data/16.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9748 as c1, d9752 as c3, d9754 as c4 } from '../descriptors/data/448.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9705 as c2, d9693 as c25, d9694 as c26, d9695 as c27, d9696 as c28 } from '../descriptors/data/446.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9755 as c5, d9766 as c7, d9767 as c8 } from '../descriptors/data/449.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8505 as c6 } from '../descriptors/data/374.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9677 as c9, d9678 as c10, d9679 as c11, d9680 as c12, d9681 as c13, d9682 as c14, d9683 as c15, d9684 as c16, d9685 as c17, d9686 as c18, d9687 as c19, d9688 as c20, d9689 as c21, d9690 as c22, d9691 as c23, d9692 as c24 } from '../descriptors/data/445.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d314 as d314 } from '../descriptors/data/16.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d316 as c0 } from '../descriptors/data/16.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9783 as c1, d9787 as c3, d9789 as c4 } from '../descriptors/data/450.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9740 as c2, d9728 as c25, d9729 as c26, d9730 as c27, d9731 as c28 } from '../descriptors/data/448.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9790 as c5, d9801 as c7, d9802 as c8 } from '../descriptors/data/451.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8530 as c6 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9712 as c9, d9713 as c10, d9714 as c11, d9715 as c12, d9716 as c13, d9717 as c14, d9718 as c15, d9719 as c16, d9720 as c17, d9721 as c18, d9722 as c19, d9723 as c20, d9724 as c21, d9725 as c22, d9726 as c23, d9727 as c24 } from '../descriptors/data/447.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d316 as d316 } from '../descriptors/data/16.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d314;
+const read = d316;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CreateGiftCardImportEntriesRequest"]:c0(),["GiftCardImportEntryRequest"]:c1(),["GiftCardNotificationRecipient"]:c2(),["ImportEntryRejection"]:c3(),["ImportGiftCardFunding"]:c4(),["ImportGiftCardRequest"]:c5(),["MoneyValue"]:c6(),["SharedCodec1508"]:c7(),["SharedCodec1509"]:c8(),["SharedCodec452"]:c9(),["SharedCodec453"]:c10(),["SharedCodec455"]:c11(),["SharedCodec456"]:c12(),["SharedCodec457"]:c13(),["SharedCodec458"]:c14(),["SharedCodec459"]:c15(),["SharedCodec460"]:c16(),["SharedCodec461"]:c17(),["SharedCodec462"]:c18(),["SharedCodec463"]:c19(),["SharedCodec464"]:c20(),["SharedCodec465"]:c21(),["SharedCodec466"]:c22(),["SharedCodec467"]:c23(),["SharedCodec468"]:c24(),["SharedCodec469"]:c25(),["SharedCodec470"]:c26(),["SharedCodec471"]:c27(),["SharedCodec472"]:c28()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CreateGiftCardImportEntriesRequest"]:c0(),["GiftCardImportEntryRequest"]:c1(),["GiftCardNotificationRecipient"]:c2(),["ImportEntryRejection"]:c3(),["ImportGiftCardFunding"]:c4(),["ImportGiftCardRequest"]:c5(),["MoneyValue"]:c6(),["SharedCodec1520"]:c7(),["SharedCodec1521"]:c8(),["SharedCodec460"]:c9(),["SharedCodec461"]:c10(),["SharedCodec463"]:c11(),["SharedCodec464"]:c12(),["SharedCodec465"]:c13(),["SharedCodec466"]:c14(),["SharedCodec467"]:c15(),["SharedCodec468"]:c16(),["SharedCodec469"]:c17(),["SharedCodec470"]:c18(),["SharedCodec471"]:c19(),["SharedCodec472"]:c20(),["SharedCodec473"]:c21(),["SharedCodec474"]:c22(),["SharedCodec475"]:c23(),["SharedCodec476"]:c24(),["SharedCodec477"]:c25(),["SharedCodec478"]:c26(),["SharedCodec479"]:c27(),["SharedCodec480"]:c28()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreateGiftCardImportEntriesRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

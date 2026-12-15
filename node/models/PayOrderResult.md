@@ -15,7 +15,7 @@
 
 ### PayOrderResult variant 1
 
-anyOf variant 1: Declared schema CancelOrderPaymentAttemptResult. The order is the primary resource and expected_version target; order_payment_attempt is the canceled attempt..
+anyOf variant 1: Declared schema CancelOrderPaymentAttemptResult. The order is the primary resource and expected_version target. The order_payment_attempt shows the current attempt status..
 
 - Constraints for `order`: The order after the cancellation. Send its `version` as `expected_version` in your next change to the order.
 - Constraints for `order_payment_attempt`: The payment attempt after the cancellation request. Read its `status` for the outcome.

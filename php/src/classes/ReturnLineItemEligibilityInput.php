@@ -15,9 +15,10 @@ namespace Flint;
  * @property-read string $return_policy_revision_id
  * @property-read string|null $return_shipping_payer
  * @property-read string $status
+ * @property-read list<ReturnResolutionUnavailabilityInput|array<array-key, mixed>|\stdClass> $unavailable_resolution_types
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnLineItemEligibilityInput extends Model {
-    /** @param array{'allowed_resolution_types': list<string>, 'decision_proposal'?: ReturnLineItemDecisionProposalInput|array<array-key, mixed>|\stdClass, 'eligible_quantity': int, 'evaluated_at'?: string|\DateTimeInterface, 'expires_at'?: string|\DateTimeInterface, 'ineligibility_reason'?: string, 'policy_adjustment_proposals': list<ReturnPolicyAdjustmentProposalInput|array<array-key, mixed>|\stdClass>, 'reason': string, 'reason_message': string, 'return_policy_id'?: string, 'return_policy_revision_id'?: string, 'return_shipping_payer': string|null, 'status': string, ...}|object $values */
+    /** @param array{'allowed_resolution_types': list<string>, 'decision_proposal'?: ReturnLineItemDecisionProposalInput|array<array-key, mixed>|\stdClass, 'eligible_quantity': int, 'evaluated_at'?: string|\DateTimeInterface, 'expires_at'?: string|\DateTimeInterface, 'ineligibility_reason'?: string, 'policy_adjustment_proposals': list<ReturnPolicyAdjustmentProposalInput|array<array-key, mixed>|\stdClass>, 'reason': string, 'reason_message': string, 'return_policy_id'?: string, 'return_policy_revision_id'?: string, 'return_shipping_payer': string|null, 'status': string, 'unavailable_resolution_types'?: list<ReturnResolutionUnavailabilityInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnLineItemEligibilityInput')); }
     /** Resolution types the policy allows for this line. [] enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value): string.  Value enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
      * @return list<string>
@@ -97,4 +98,10 @@ final class ReturnLineItemEligibilityInput extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. [] (Value): {@see ReturnResolutionUnavailabilityInput}. One resolution type the order's current payments rule out.
+     * @return list<ReturnResolutionUnavailabilityInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When unavailable_resolution_types is omitted; use hasUnavailableResolutionTypes() or valueOrDefault().
+     */
+    public function getUnavailableResolutionTypes(): array { return $this->get('unavailable_resolution_types'); }
+    public function hasUnavailableResolutionTypes(): bool { return $this->has('unavailable_resolution_types'); }
 }

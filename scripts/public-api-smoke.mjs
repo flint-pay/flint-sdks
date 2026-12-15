@@ -5,6 +5,7 @@ import { Client, SdkError, errors } from "../node/index.js";
 
 const root = resolve(import.meta.dirname, "..");
 const baseUrl = "https://api.staging.withflintpay.com";
+const { api } = JSON.parse(await readFile(resolve(root, "sdk.lock.json"), "utf8"));
 const client = new Client({
   baseUrl,
   apiKey: "flint_test_invalid_sdk_smoke",
@@ -12,9 +13,10 @@ const client = new Client({
 });
 const results = [];
 try {
-  const response = await client.openapi.getSpec({ version: "2026-09-07" });
+  const response = await client.openapi.getSpec({ version: api.version });
   assert.equal(response.lastResponse.status, 200);
   assert.ok(response.data.openapi.startsWith("3."));
+  assert.equal(response.data["x-flint-api-version"], api.version);
   const ids = (spec) =>
     Object.values(spec.paths)
       .flatMap((path) =>

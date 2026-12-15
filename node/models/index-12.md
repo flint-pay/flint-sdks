@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CustomFieldAnswerCheckbox to DeliveryInputConstraint
+# CustomerVerificationListResponse to DeliveryFixedPricingStrategyPreviousAttributes
 
+- [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
+- [CustomerVerificationResponse](CustomerVerificationResponse.md)
+- [CustomField](CustomField.md)
+- [CustomFieldAnswer](CustomFieldAnswer.md)
 - [CustomFieldAnswerCheckbox](CustomFieldAnswerCheckbox.md)
 - [CustomFieldAnswerCheckboxPreviousAttributes](CustomFieldAnswerCheckboxPreviousAttributes.md)
 - [CustomFieldAnswerDropdown](CustomFieldAnswerDropdown.md)
@@ -98,8 +102,4 @@
 - [DeliveryExternalPricingStrategyPreviousAttributes](DeliveryExternalPricingStrategyPreviousAttributes.md)
 - [DeliveryFixedPricingStrategy](DeliveryFixedPricingStrategy.md)
 - [DeliveryFixedPricingStrategyPreviousAttributes](DeliveryFixedPricingStrategyPreviousAttributes.md)
-- [DeliveryFixedPricingStrategyRequestInput](DeliveryFixedPricingStrategyRequestInput.md)
-- [DeliveryFulfillmentDetails](DeliveryFulfillmentDetails.md)
-- [DeliveryFulfillmentDetailsPreviousAttributes](DeliveryFulfillmentDetailsPreviousAttributes.md)
-- [DeliveryInputConstraint](DeliveryInputConstraint.md)
 

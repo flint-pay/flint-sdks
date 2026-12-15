@@ -1,9 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { PublicShopListing, PublicShopListingResponse, PublicShopResponse, PublicShopResult } from '../declarations/types-64.js';
-import type { RequestOptions, ResolveShopResponse, ResolvedShopCheckout } from '../declarations/types-67.js';
-import type { Shop } from '../declarations/types-73.js';
+import type { PublicShopListing, PublicShopListingResponse, PublicShopResponse, PublicShopResult } from '../declarations/types-65.js';
+import type { RequestOptions, ResolveShopResponse } from '../declarations/types-67.js';
+import type { ResolvedShopCheckout } from '../declarations/types-68.js';
 import type {
+    Shop,
     ShopListResponse,
     ShopListing,
     ShopListingListResponse,
@@ -18,7 +19,7 @@ import type {
     ShopsResolveParams,
     ShopsUpdateParams
 } from '../declarations/types-74.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -35,6 +36,7 @@ export type {
 } from '../runtime.js';
 export type {
     ShopsCreateParams,
+    Shop,
     ShopResponse,
     ShopsDeleteParams,
     ShopsGetParams,
@@ -50,47 +52,27 @@ export type {
     ShopListingRequestInput,
     ShopListingInputProductInput,
     ShopListingInputBundleInput,
+    ShipmentFulfillmentDetails,
     ShopListingPatchRequestInput,
     ShopListingPatchInputProductInput,
     ShopListingPatchInputBundleInput,
     ShopPaymentPatchRequestInput
 } from '../declarations/types-74.js';
-export type {
-    RequestOptions,
-    ResolvedShopCheckout,
-    ResolveShopResponse,
-    ResourceReference,
-    ResolveShopRequestInput,
-    ResolveShopLineItemRequestInput
-} from '../declarations/types-67.js';
-export type {
-    Shop,
-    SelectedProductOption,
-    ServiceFulfillmentDetails,
-    ShipmentFulfillmentDetails,
-    SettlementAmounts
-} from '../declarations/types-73.js';
-export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-86.js';
+export type { RequestOptions, ResolveShopResponse, ResolveShopRequestInput, ResolveShopLineItemRequestInput } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     PublicShopListing,
     PublicShopListingResponse,
     PublicShopResult,
     PublicShopResponse,
-    PublicResolvedModifierGroup,
-    PublicResolvedModifierOption,
-    PublicCatalogVariant,
-    PublicResolvedBundleComponent,
-    PublicCatalogOption,
-    PublicCatalogOptionValue,
+    ReadinessMerchantAccountSession,
+    QuantityPriceBreak,
     PublicShopCategory,
     PublicShopListingSummary,
     PublicShop,
-    PublicCatalogModifierRequestInput,
-    PublicCatalogTextModifierRequestInput,
-    PublicCatalogModifierInputCatalogInput,
-    PublicCatalogModifierInputTextInput,
     PurchasedGiftCard
-} from '../declarations/types-64.js';
+} from '../declarations/types-65.js';
+export type { ResolvedShopCheckout, ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type {
     ClientOptions,
     CheckoutTaxConfigRequestInput,
@@ -123,8 +105,7 @@ export type {
     CheckoutMarketingOptInPatchRequestInput,
     CheckoutMarketingOptInPatchRequest
 } from '../declarations/types-6.js';
-export type { ImageRequestInput } from '../declarations/types-33.js';
-export type { ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment, Image, GiftCardPurchaseSnapshot } from '../declarations/types-32.js';
+export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput } from '../declarations/types-33.js';
 export type {
     InventoryRoutingSourceRequestInput,
     InventoryRoutingSourceInputFixedLocationInput,
@@ -132,14 +113,7 @@ export type {
     InventoryRoutingSourceInputPolicyRevisionInput,
     InventoryRoutingSource
 } from '../declarations/types-36.js';
-export type {
-    MetadataRequestInput,
-    MoneyValueInput,
-    MetadataMap,
-    MoneyValue,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type {
     CheckoutPaymentConfigRequestInput,
     CheckoutPromotionConfigRequestInput,
@@ -153,6 +127,7 @@ export type {
     CheckoutPrefill,
     CheckoutSessionTax
 } from '../declarations/types-7.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
 export type {
     AuthMode,
     BundleComponentVariantSummary,
@@ -162,20 +137,31 @@ export type {
     BundleComponent
 } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
+export type { ImageAttachment, Image, GiftCardPurchaseSnapshot } from '../declarations/types-32.js';
 export type { LegalSettings, LicenseKeyInventoryAvailability } from '../declarations/types-41.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction, OrderAuthorizationAmounts, OrderCalculatedChargeTax } from '../declarations/types-49.js';
-export type { ReadinessMerchantAccountSession, QuantityPriceBreak, RefundAdjustmentReason } from '../declarations/types-65.js';
+export type {
+    PublicResolvedModifierGroup,
+    PublicResolvedModifierOption,
+    PublicCatalogVariant,
+    PublicResolvedBundleComponent,
+    PublicCatalogOption,
+    PublicCatalogOptionValue,
+    PublicCatalogModifierRequestInput,
+    PublicCatalogTextModifierRequestInput,
+    PublicCatalogModifierInputCatalogInput,
+    PublicCatalogModifierInputTextInput
+} from '../declarations/types-64.js';
 export type {
     TextModifierConfigRequest,
     TextModifierRequest,
+    TaxReverseCharge,
     TicketedEvent,
-    TipPaymentIntentAllocation,
-    TipValueSettlementAllocation
+    TipPaymentIntentAllocation
 } from '../declarations/types-81.js';
 export type { InventoryAvailability } from '../declarations/types-34.js';
-export type { ProductPriceRange } from '../declarations/types-62.js';
-export type { PaymentLinkResolvePrefillRequestInput } from '../declarations/types-57.js';
+export type { SelectedProductOption, ServiceFulfillmentDetails, SettlementAmounts } from '../declarations/types-73.js';
+export type { ProductPriceRange, PricingAmounts } from '../declarations/types-62.js';
+export type { PaymentLinkResolvePrefillRequestInput, PaymentLinksGetPublicParams } from '../declarations/types-58.js';
 export type {
     BuyerOrderPaymentAttempt,
     BuyerPaymentErrorSummary,
@@ -195,12 +181,7 @@ export type {
     BuyerRefund,
     BuyerPaymentRefund
 } from '../declarations/types-3.js';
-export type {
-    PaymentAttemptGiftCardRedemption,
-    PaymentClientAction,
-    PaymentClientActionURL,
-    PaymentClientActionStripe
-} from '../declarations/types-55.js';
+export type { PaymentAttemptGiftCardRedemption } from '../declarations/types-55.js';
 export type {
     BuyerErrorRemediation,
     BuyerFulfillment,
@@ -215,7 +196,13 @@ export type {
     BuyerExpandedOrderSummary,
     BuyerExpandedPaymentIntentSummary
 } from '../declarations/types-2.js';
-export type { OrderPaymentAttemptPaymentMethodSave, OrderReturnCreditSettlement, OrderSettlementAmounts } from '../declarations/types-52.js';
+export type {
+    OrderPaymentAttemptPaymentMethodSave,
+    OrderLoyalty,
+    OrderReturnCreditSettlement,
+    OrderSettlementDetails,
+    OrderSettlementAmounts
+} from '../declarations/types-52.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
@@ -223,12 +210,22 @@ export type {
     PendingPaymentActionSetupPaymentSourceSubject,
     PickupFulfillmentDetails
 } from '../declarations/types-60.js';
+export type { PaymentClientAction, PaymentClientActionURL, PaymentClientActionStripe } from '../declarations/types-56.js';
 export type {
     StripePaymentClientAction,
     StripeSetupIntentClientAction,
     StripeTerminalPaymentIntentClientAction,
     SubscribedLine
 } from '../declarations/types-75.js';
+export type {
+    OrderAuthorizationAmounts,
+    OrderCalculatedChargeTax,
+    OrderDeliverySummary,
+    OrderDeliveryDestination,
+    OrderDeliveryDestinationRecipient,
+    OrderDiscount,
+    OrderCalculatedLineItemTax
+} from '../declarations/types-50.js';
 export type {
     OrderGiftCardSelection,
     OrderGiftCardEstimate,
@@ -240,8 +237,7 @@ export type {
     OrderLineItemFulfillmentProfile,
     OrderLineItemRefundable,
     OrderLineSubscriptionOfferSummary,
-    OrderLineSubscriptionOfferDiscount,
-    OrderLoyalty
+    OrderLineSubscriptionOfferDiscount
 } from '../declarations/types-51.js';
 export type {
     BuyerRetryPaymentActionOptions,
@@ -255,24 +251,17 @@ export type {
     DeliveryArrivalEstimate,
     CustomersListAddressesParams
 } from '../declarations/types-19.js';
-export type {
-    OrderDeliverySummary,
-    OrderDeliveryDestination,
-    OrderDeliveryDestinationRecipient,
-    OrderDiscount,
-    OrderCalculatedLineItemTax
-} from '../declarations/types-50.js';
 export type { DeliveryRecipientResource, DeliveryRecipientRequirement } from '../declarations/types-25.js';
 export type { Address } from '../declarations/types-0.js';
 export type { FulfillmentChargeLink, FulfillmentRecipient } from '../declarations/types-29.js';
 export type { GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-31.js';
 export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
 export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-42.js';
-export type { SubscriptionIntervalOption, SubscriptionEndAfterCycles, SubscriptionGiftRecipient } from '../declarations/types-76.js';
-export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-80.js';
+export type { SubscriptionIntervalOption, SubscriptionGiftRecipient } from '../declarations/types-77.js';
+export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction } from '../declarations/types-80.js';
 export type { Dimensions, DisputesAcceptParams } from '../declarations/types-27.js';
-export type { LoyaltyPointsName } from '../declarations/types-43.js';
-export type { PricingAmounts } from '../declarations/types-61.js';
+export type { Weight } from '../declarations/types-86.js';
+export type { LoyaltyPointsName } from '../declarations/types-44.js';
 export type {
     DeliveryChargeTaxCalculationRequest,
     DeliveryCandidateOutcomeResource,
@@ -293,6 +282,7 @@ export type {
 } from '../declarations/types-18.js';
 export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-79.js';
 export type { BuyerTip } from '../declarations/types-5.js';
+export type { TipValueSettlementAllocation } from '../declarations/types-82.js';
 export type { CustomField } from '../declarations/types-17.js';
 export type {
     DeliveryQuoteChoiceGroupResource,
@@ -307,6 +297,7 @@ export type {
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
     RefundLineItemAdjustment,
+    RefundAdjustmentReason,
     RefundLineItemAutomaticRefund,
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
@@ -318,14 +309,12 @@ export type {
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-59.js';
+export type { SubscriptionEndAfterCycles } from '../declarations/types-76.js';
 export type { UpdateShopRequestInput } from '../declarations/types-84.js';
-export type { PaymentLinksGetPublicParams } from '../declarations/types-58.js';
 export {
     makeCheckoutBuyerFieldsPatchRequest,
     makeCheckoutBuyerFieldsRequest,
-    makeCheckoutCustomTextWriteConfig
-} from '../declarations/types-87.js';
-export {
+    makeCheckoutCustomTextWriteConfig,
     makeCheckoutLegalConfigRequest,
     makeCheckoutMarketingOptIn,
     makeCheckoutMarketingOptInPatchRequest,
@@ -338,18 +327,16 @@ export {
 } from '../declarations/types-88.js';
 export { makeCreateShopRequest } from '../declarations/types-91.js';
 export { makeDeliveryWindowRequest } from '../declarations/types-93.js';
+export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-94.js';
 export {
-    makeImageInputFile,
-    makeImageInputSourceURL,
-    makeImageRequest,
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
     makeInventoryRoutingSourceRequest
-} from '../declarations/types-94.js';
+} from '../declarations/types-95.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makePaymentLinkResolvePrefillRequest } from '../declarations/types-97.js';
 export {
+    makePaymentLinkResolvePrefillRequest,
     makePublicCatalogModifierInputCatalog,
     makePublicCatalogModifierInputText,
     makePublicCatalogModifierRequest,
@@ -366,7 +353,7 @@ export {
     makeShopPaymentPatchRequest
 } from '../declarations/types-100.js';
 export { makeTextModifierConfigRequest, makeTextModifierRequest } from '../declarations/types-101.js';
-export { makeUpdateShopRequest } from '../declarations/types-102.js';
+export { makeUpdateShopRequest } from '../declarations/types-103.js';
 export interface ShopsResource {
     /**
  * Creates a shop for the selected environment.
@@ -481,8 +468,9 @@ export interface ShopsResource {
      */
     listItems(params?: ShopsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<Shop>;
     /**
- * Creates a hosted checkout session and its order from a cart. Reuse the same resolution context
- * and idempotency key to retry the same cart.
+ * Creates a hosted checkout session and its order from a cart. Send the same private cart_key to
+ * reuse the cart's open checkout across tabs. Without cart_key, retry with the original resolution
+ * context and idempotency key.
  *
  * `POST /v1/shops/{shop_id}/resolve`
  * @param shop_id Flint shop ID. Must be a valid ID with prefix shop_. Malformed IDs return 400

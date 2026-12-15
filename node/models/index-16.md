@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryWeightUnitPriceRequestInput to ExpandedPackageSummaryPreviousAttributes
+# DeliveryWeeklyIntervalPreviousAttributes to ExpandedInvoiceSummaryPreviousAttributes
 
+- [DeliveryWeeklyIntervalPreviousAttributes](DeliveryWeeklyIntervalPreviousAttributes.md)
+- [DeliveryWeeklyIntervalRequestInput](DeliveryWeeklyIntervalRequestInput.md)
+- [DeliveryWeightUnitPrice](DeliveryWeightUnitPrice.md)
+- [DeliveryWeightUnitPricePreviousAttributes](DeliveryWeightUnitPricePreviousAttributes.md)
 - [DeliveryWeightUnitPriceRequestInput](DeliveryWeightUnitPriceRequestInput.md)
 - [DeliveryWindowRequest](DeliveryWindowRequest.md)
 - [DeliveryWindowRequestInput](DeliveryWindowRequestInput.md)
@@ -98,8 +102,4 @@
 - [ExpandedCustomerSummaryPreviousAttributes](ExpandedCustomerSummaryPreviousAttributes.md)
 - [ExpandedInvoiceSummary](ExpandedInvoiceSummary.md)
 - [ExpandedInvoiceSummaryPreviousAttributes](ExpandedInvoiceSummaryPreviousAttributes.md)
-- [ExpandedOrderSummary](ExpandedOrderSummary.md)
-- [ExpandedOrderSummaryPreviousAttributes](ExpandedOrderSummaryPreviousAttributes.md)
-- [ExpandedPackageSummary](ExpandedPackageSummary.md)
-- [ExpandedPackageSummaryPreviousAttributes](ExpandedPackageSummaryPreviousAttributes.md)
 

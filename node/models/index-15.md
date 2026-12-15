@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackConfigurationPreviousAttributes to DeliveryWeightUnitPricePreviousAttributes
+# DeliveryRateCallbackArchivedMerchantEvent to DeliveryWeeklyInterval
 
+- [DeliveryRateCallbackArchivedMerchantEvent](DeliveryRateCallbackArchivedMerchantEvent.md)
+- [DeliveryRateCallbackConfiguration](DeliveryRateCallbackConfiguration.md)
+- [DeliveryRateCallbackConfigurationPatchRequest](DeliveryRateCallbackConfigurationPatchRequest.md)
+- [DeliveryRateCallbackConfigurationPatchRequestInput](DeliveryRateCallbackConfigurationPatchRequestInput.md)
 - [DeliveryRateCallbackConfigurationPreviousAttributes](DeliveryRateCallbackConfigurationPreviousAttributes.md)
 - [DeliveryRateCallbackConfigurationRequestInput](DeliveryRateCallbackConfigurationRequestInput.md)
 - [DeliveryRateCallbackConnectionCheck](DeliveryRateCallbackConnectionCheck.md)
@@ -98,8 +102,4 @@
 - [DeliveryTransitTimeRulePreviousAttributes](DeliveryTransitTimeRulePreviousAttributes.md)
 - [DeliveryTransitTimeRuleRequestInput](DeliveryTransitTimeRuleRequestInput.md)
 - [DeliveryWeeklyInterval](DeliveryWeeklyInterval.md)
-- [DeliveryWeeklyIntervalPreviousAttributes](DeliveryWeeklyIntervalPreviousAttributes.md)
-- [DeliveryWeeklyIntervalRequestInput](DeliveryWeeklyIntervalRequestInput.md)
-- [DeliveryWeightUnitPrice](DeliveryWeightUnitPrice.md)
-- [DeliveryWeightUnitPricePreviousAttributes](DeliveryWeightUnitPricePreviousAttributes.md)
 

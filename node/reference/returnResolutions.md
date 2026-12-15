@@ -223,6 +223,72 @@ const result = await client.returnResolutions.create({line_items: [{quantity: 1,
 
 [Complete runnable example](../examples/returnResolutions-create.mjs)
 
+### returnResolutions.createPaymentLink
+
+Creates a hosted payment link for the guest's balance on this return resolution's replacement order. Share it only with the buyer. The link expires after 30 days or at the return's earlier deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry with the same Idempotency-Key returns the original link with its original expiration.
+
+`POST /v1/return-resolutions/{return_resolution_id}/payment-link`
+
+Signature:
+
+```typescript
+createPaymentLink(return_resolution_id: InputValue<string>,
+ params?: ReturnResolutionsCreatePaymentLinkParams,
+ options?: RequestOptions<"merchant">)
+```
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `return_resolution_id` | Required | string | Flint return resolution ID. Must be a valid ID with prefix retres_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
+| `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
+| `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `body` | Optional | object | maxProperties: `0`. |
+
+Body shape: object.
+
+#### Response
+
+Returned payload: [ReturnBalancePaymentLink](../models/ReturnBalancePaymentLink.md#returnbalancepaymentlink).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
+
+Authentication modes: `merchant`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```typescript
+// Persist this key with the action before sending; reuse it for every resubmission.
+const idempotencyKey = crypto.randomUUID();
+
+const result = await client.returnResolutions.createPaymentLink("retres_01KEZF7C00C7RZJN31W9SGMEQ3", undefined, { idempotencyKey: idempotencyKey });
+```
+
+[Complete runnable example](../examples/returnResolutions-createPaymentLink.mjs)
+
 ### returnResolutions.get
 
 Retrieve one resolution with its amounts, adjustments, execution blockers, and linked refunds, payments, and replacement order. Supports expand for those links.

@@ -15,9 +15,10 @@ namespace Flint;
  * @property-read string|null $return_policy_revision_id
  * @property-read string|null $return_shipping_payer
  * @property-read string|null $status
+ * @property-read list<ReturnResolutionUnavailabilityPreviousAttributes>|null $unavailable_resolution_types
  * Presence-aware response; omitted optional fields return null. */
 final class ReturnLineItemEligibilityPreviousAttributes extends Model {
-    /** @param array{'allowed_resolution_types'?: mixed, 'decision_proposal'?: mixed, 'eligible_quantity'?: mixed, 'evaluated_at'?: mixed, 'expires_at'?: mixed, 'ineligibility_reason'?: mixed, 'policy_adjustment_proposals'?: mixed, 'reason'?: mixed, 'reason_message'?: mixed, 'return_policy_id'?: mixed, 'return_policy_revision_id'?: mixed, 'return_shipping_payer'?: mixed, 'status'?: mixed, ...}|object $values */
+    /** @param array{'allowed_resolution_types'?: mixed, 'decision_proposal'?: mixed, 'eligible_quantity'?: mixed, 'evaluated_at'?: mixed, 'expires_at'?: mixed, 'ineligibility_reason'?: mixed, 'policy_adjustment_proposals'?: mixed, 'reason'?: mixed, 'reason_message'?: mixed, 'return_policy_id'?: mixed, 'return_policy_revision_id'?: mixed, 'return_shipping_payer'?: mixed, 'status'?: mixed, 'unavailable_resolution_types'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnLineItemEligibilityPreviousAttributes')); }
     /** Resolution types the policy allows for this line. [] enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1] (Value): Array of string. Resolution types the policy allows for this line. [] enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1][] (Value): string.  Value enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[2] (Value): null.
      * @return list<string>|null
@@ -84,4 +85,9 @@ final class ReturnLineItemEligibilityPreviousAttributes extends Model {
      */
     public function getStatus(): string|null { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. anyOf[1] (Value): Array of {@see ReturnResolutionUnavailabilityPreviousAttributes}. Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. anyOf[1][] (Value): {@see ReturnResolutionUnavailabilityPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<ReturnResolutionUnavailabilityPreviousAttributes>|null
+     */
+    public function getUnavailableResolutionTypes(): array|null { return $this->get('unavailable_resolution_types'); }
+    public function hasUnavailableResolutionTypes(): bool { return $this->has('unavailable_resolution_types'); }
 }

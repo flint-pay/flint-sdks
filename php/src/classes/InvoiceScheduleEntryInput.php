@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read InvoiceScheduleAmountSpecificationInput|array<array-key, mixed>|\stdClass $amount_specification
+ * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $collection_pending_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $credited_money
  * @property-read InvoiceScheduleDueInput|array<array-key, mixed>|\stdClass $due
  * @property-read string $invoice_schedule_entry_id
@@ -14,7 +15,7 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $written_off_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class InvoiceScheduleEntryInput extends Model {
-    /** @param array{'amount_specification': InvoiceScheduleAmountSpecificationInput|array<array-key, mixed>|\stdClass, 'credited_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'due': InvoiceScheduleDueInput|array<array-key, mixed>|\stdClass, 'invoice_schedule_entry_id': string, 'kind': string, 'outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'paid_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'status': string, 'total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'written_off_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'amount_specification': InvoiceScheduleAmountSpecificationInput|array<array-key, mixed>|\stdClass, 'collection_pending_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'credited_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'due': InvoiceScheduleDueInput|array<array-key, mixed>|\stdClass, 'invoice_schedule_entry_id': string, 'kind': string, 'outstanding_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'paid_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'status': string, 'total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'written_off_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceScheduleEntryInput')); }
     /** How the entry's amount is set: a fixed amount, a percent of the invoice total, or the remaining balance. How much a payment schedule entry collects: a fixed amount, a percentage of the invoice total, or the remaining balance.
      * @return InvoiceScheduleAmountSpecificationInput|array<array-key, mixed>|\stdClass
@@ -22,6 +23,12 @@ final class InvoiceScheduleEntryInput extends Model {
      */
     public function getAmountSpecification(): mixed { return $this->get('amount_specification'); }
     public function hasAmountSpecification(): bool { return $this->has('amount_specification'); }
+    /** The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return MoneyValueInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When collection_pending_money is omitted; use hasCollectionPendingMoney() or valueOrDefault().
+     */
+    public function getCollectionPendingMoney(): mixed { return $this->get('collection_pending_money'); }
+    public function hasCollectionPendingMoney(): bool { return $this->has('collection_pending_money'); }
     /** Credit note credit allocated to this entry, minus reversed allocations. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When credited_money is omitted; use hasCreditedMoney() or valueOrDefault().

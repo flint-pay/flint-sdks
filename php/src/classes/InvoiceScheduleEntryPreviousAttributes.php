@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read \stdClass|null $amount_specification
+ * @property-read MoneyValuePreviousAttributes|null $collection_pending_money
  * @property-read MoneyValuePreviousAttributes|null $credited_money
  * @property-read \stdClass|null $due
  * @property-read string|null $invoice_schedule_entry_id
@@ -14,13 +15,18 @@ namespace Flint;
  * @property-read MoneyValuePreviousAttributes|null $written_off_money
  * Presence-aware response; omitted optional fields return null. */
 final class InvoiceScheduleEntryPreviousAttributes extends Model {
-    /** @param array{'amount_specification'?: mixed, 'credited_money'?: mixed, 'due'?: mixed, 'invoice_schedule_entry_id'?: mixed, 'kind'?: mixed, 'outstanding_money'?: mixed, 'paid_money'?: mixed, 'status'?: mixed, 'total_money'?: mixed, 'written_off_money'?: mixed, ...}|object $values */
+    /** @param array{'amount_specification'?: mixed, 'collection_pending_money'?: mixed, 'credited_money'?: mixed, 'due'?: mixed, 'invoice_schedule_entry_id'?: mixed, 'kind'?: mixed, 'outstanding_money'?: mixed, 'paid_money'?: mixed, 'status'?: mixed, 'total_money'?: mixed, 'written_off_money'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceScheduleEntryPreviousAttributes')); }
     /** How the entry's amount is set: a fixed amount, a percent of the invoice total, or the remaining balance. anyOf[1] (Value): {@see InvoiceScheduleAmountSpecificationPreviousAttributes}. anyOf[2] (Value): null.
      * @return \stdClass|null
      */
     public function getAmountSpecification(): \stdClass|null { return $this->get('amount_specification'); }
     public function hasAmountSpecification(): bool { return $this->has('amount_specification'); }
+    /** The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     * @return MoneyValuePreviousAttributes|null
+     */
+    public function getCollectionPendingMoney(): MoneyValuePreviousAttributes|null { return $this->get('collection_pending_money'); }
+    public function hasCollectionPendingMoney(): bool { return $this->has('collection_pending_money'); }
     /** Credit note credit allocated to this entry, minus reversed allocations. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */

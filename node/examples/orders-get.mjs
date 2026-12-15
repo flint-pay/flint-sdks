@@ -7,5 +7,4 @@ const client = new Client({
 const result = await client.orders.get(
   "ord_01KEZF7C0054GQKJ142A8X367A"
 );
-console.log(result.merchant_id);
-console.log(result.order_id);
+console.log(result);

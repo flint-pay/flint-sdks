@@ -12,6 +12,7 @@ const webhookOnly = new Set([
   "WebhookPaymentIntent",
   "WebhookProduct",
   "WebhookProductVariant",
+  "WebhookSubscription",
 ]);
 const historicalOptionalKeys = new Set([
   "Fulfillment",
@@ -32,6 +33,7 @@ const historicalOptionalKeys = new Set([
   "Subscription",
   "WebhookInvoice",
   "WebhookPaymentIntent",
+  "WebhookSubscription",
 ]);
 // Retained deliveries use the shape emitted before these fields were required.
 const historicalOptionalFields = {
@@ -154,6 +156,19 @@ export function projectWebhookSnapshots(schemas) {
 export function webhookConfigPath(root) {
   const api = JSON.parse(readFileSync(join(root, "spec/openapi.json"), "utf8"));
   const schemas = api.components.schemas;
+  // Express the refund dependencies with conditionals the generator accepts.
+  for (const name of ["CreateRefundRequestAmount", "CreateRefundRequestFull"]) {
+    const schema = schemas[name];
+    if (!schema?.dependentSchemas) continue;
+    const { dependentSchemas, ...rest } = schema;
+    schemas[name] = {
+      ...rest,
+      allOf: [...(rest.allOf ?? []), ...Object.entries(dependentSchemas).map(([property, condition]) => ({
+        if: { required: [property] },
+        then: condition,
+      }))],
+    };
+  }
   // Accept beta.15 payloads in both REST and webhooks while reusing the same model names.
   const beta16OptionalFields = {
     BuyerExpandedOrderSummary: "is_on_payment_terms",

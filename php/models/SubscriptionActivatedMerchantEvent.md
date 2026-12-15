@@ -30,7 +30,7 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. `actor`: [field definitions](../models/ApiKeyCreatedEvent.md#apikeycreatedeventdata-fields-1actor). |
-| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. `object`: [field definitions](../models/SubscriptionActivatedMerchantEvent.md#subscriptionactivatedmerchanteventdata-fields-1object). |
+| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. `object`: [field definitions](../models/SubscriptionActivatedMerchantEvent.md#subscriptionactivatedmerchanteventdata-fields-1object). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. `previous_attributes`: [field definitions](../models/SubscriptionActivatedMerchantEvent.md#subscriptionactivatedmerchanteventdata-fields-1previous_attributes). |
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.actor
@@ -41,7 +41,7 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields.
 
-Field definitions: [shared fields](SubscriptionActivatedMerchantEventDataObject.md#subscriptionactivatedmerchanteventdataobject).
+Field definitions: [shared fields](SubscriptionActivatedMerchantEventData.md#subscriptionactivatedmerchanteventdataobject-fields-1).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.billing_hold
 
@@ -50,6 +50,10 @@ Field definitions: [SubscriptionResponse.data.billing_hold](../models/Subscripti
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.cancellation_details
 
 Field definitions: [SubscriptionResponse.data.cancellation_details](../models/SubscriptionResponse.md#subscriptionresponsedatacancellation_details).
+
+### SubscriptionActivatedMerchantEvent.data fields 1.object.customer
+
+Declared alternatives: [DisputeResponse.data.customer](../models/DisputeResponse.md#disputeresponsedatacustomer).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.delivery
 
@@ -61,7 +65,11 @@ Field definitions: [SubscriptionResponse.data.delivery_hold](../models/Subscript
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.end_after
 
-Declared alternatives: [Subscription.end_after](../models/Subscription.md#subscriptionend_after).
+Declared alternatives: [SubscriptionResponse.data.end_after](../models/SubscriptionResponse.md#subscriptionresponsedataend_after).
+
+### SubscriptionActivatedMerchantEvent.data fields 1.object.gift_recipient
+
+Declared alternatives: [SubscriptionResponse.data.gift_recipient](../models/SubscriptionResponse.md#subscriptionresponsedatagift_recipient).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.inventory_wait
 
@@ -79,6 +87,10 @@ Field definitions: [SubscriptionResponse.data.line_items[]](../models/Subscripti
 
 Field definitions: [OrderResponse.data.charges[].metadata](../models/OrderResponse.md#orderresponsedatachargesmetadata).
 
+### SubscriptionActivatedMerchantEvent.data fields 1.object.payment_method
+
+Declared alternatives: [SubscriptionResponse.data.payment_method](../models/SubscriptionResponse.md#subscriptionresponsedatapayment_method).
+
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.platform_fee_rule
 
 Field definitions: [SubscriptionResponse.data.platform_fee_rule](../models/SubscriptionResponse.md#subscriptionresponsedataplatform_fee_rule).
@@ -87,6 +99,10 @@ Field definitions: [SubscriptionResponse.data.platform_fee_rule](../models/Subsc
 
 Field definitions: [SubscriptionResponse.data.promotions[]](../models/SubscriptionResponse.md#subscriptionresponsedatapromotions).
 
+### SubscriptionActivatedMerchantEvent.data fields 1.object.scheduled_plan_change
+
+Declared alternatives: [SubscriptionResponse.data.scheduled_plan_change](../models/SubscriptionResponse.md#subscriptionresponsedatascheduled_plan_change).
+
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.scheduled_promotions[]
 
 Field definitions: [SubscriptionResponse.data.promotions[]](../models/SubscriptionResponse.md#subscriptionresponsedatapromotions).
@@ -94,6 +110,10 @@ Field definitions: [SubscriptionResponse.data.promotions[]](../models/Subscripti
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.service_location
 
 Field definitions: [SubscriptionResponse.data.service_location](../models/SubscriptionResponse.md#subscriptionresponsedataservice_location).
+
+### SubscriptionActivatedMerchantEvent.data fields 1.object.subscription_plan
+
+Declared alternatives: [SubscriptionResponse.data.subscription_plan](../models/SubscriptionResponse.md#subscriptionresponsedatasubscription_plan).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.object.upcoming_delivery_hold
 
@@ -148,6 +168,14 @@ Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.cancellation_reason
 
 Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.cancellation_reason](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributescancellation_reason).
+
+### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.checkout_session_id
+
+Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.checkout_session_id](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributescheckout_session_id).
+
+### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.client_reference
+
+Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.client_reference](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesclient_reference).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.completed_cycles
 
@@ -216,6 +244,10 @@ Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attrib
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.gift_recipient
 
 Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.gift_recipient](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesgift_recipient).
+
+### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.has_replacement_renewal_card
+
+Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.has_replacement_renewal_card](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributeshas_replacement_renewal_card).
 
 ### SubscriptionActivatedMerchantEvent.data fields 1.previous_attributes.idempotency_key
 

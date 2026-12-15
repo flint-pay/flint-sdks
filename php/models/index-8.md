@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# CreateTaxCalculationCallbackRequestInput to CustomerResponseInput
+# CreateSubscriptionPreviewRequestQuantityChangeInput to CustomerReceivableBalancePreviousAttributesInput
 
+- [CreateSubscriptionPreviewRequestQuantityChangeInput](CreateSubscriptionPreviewRequestQuantityChangeInput.md)
+- [CreateSubscriptionRequestInput](CreateSubscriptionRequestInput.md)
+- [CreateTapToPayReaderRequestInput](CreateTapToPayReaderRequestInput.md)
 - [CreateTaxCalculationCallbackRequestInput](CreateTaxCalculationCallbackRequestInput.md)
 - [CreateTaxRegistrationRequestInput](CreateTaxRegistrationRequestInput.md)
 - [CreateTestClockRequestInput](CreateTestClockRequestInput.md)
@@ -99,7 +102,4 @@
 - [CustomerPurchasesPreviousAttributesInput](CustomerPurchasesPreviousAttributesInput.md)
 - [CustomerReceivableBalanceInput](CustomerReceivableBalanceInput.md)
 - [CustomerReceivableBalancePreviousAttributesInput](CustomerReceivableBalancePreviousAttributesInput.md)
-- [CustomerReceivablesInput](CustomerReceivablesInput.md)
-- [CustomerReceivablesPreviousAttributesInput](CustomerReceivablesPreviousAttributesInput.md)
-- [CustomerResponseInput](CustomerResponseInput.md)
 

@@ -1,0 +1,1 @@
+{"shared":"TicketLookupEvent","phpRepresentation":{"kind":"record","fields":{"event_at":{"kind":"value","type":"string"},"name":{"kind":"value","type":"string"},"timezone":{"kind":"value","type":"string"}}},"dependencies":["TicketLookupEvent"]}

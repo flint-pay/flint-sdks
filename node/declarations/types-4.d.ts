@@ -1,17 +1,20 @@
 import type { BuyerAction, BundleComponent } from './types-1.js';
-import type { ReturnFinancialSummary, ReturnEligibilitySelection, ReturnExchangeVariant, ResponseMeta } from './types-68.js';
-import type { Image } from './types-32.js';
-import type { ReturnReasonSummary, ReturnRefundTenderEstimate, ReturnReplacementLineItem } from './types-70.js';
-import type { SelectedProductOption } from './types-73.js';
-import type { Address } from './types-0.js';
 import type {
+    ReturnFinancialSummary,
+    ReturnEligibilitySelection,
+    ReturnExchangeVariant,
     ReturnHandoffRequirementLineItem,
     ReturnLineItemValue,
     ReturnLineItemDecisionProposal,
     ReturnPolicyAdjustmentProposal
 } from './types-69.js';
-import type { MoneyValue } from './types-48.js';
-import type { ReturnResolutionLineItem } from './types-71.js';
+import type { Image } from './types-32.js';
+import type { ReturnReasonSummary, ReturnRefundTenderEstimate } from './types-70.js';
+import type { SelectedProductOption } from './types-73.js';
+import type { Address } from './types-0.js';
+import type { MoneyValue } from './types-49.js';
+import type { ResponseMeta } from './types-68.js';
+import type { ReturnReplacementLineItem, ReturnResolutionLineItem } from './types-71.js';
 import type {
     BuyerPaymentMethodWithSetup,
     BuyerPaymentCollection,
@@ -22,14 +25,13 @@ import type {
     BuyerOrderPaymentAttempt
 } from './types-3.js';
 import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
-import type { SubscriptionDelivery } from './types-75.js';
+import type { SubscriptionDelivery, SubscriptionDeliveryHold, SubscriptionEndAfter } from './types-76.js';
 import type {
-    SubscriptionDeliveryHold,
-    SubscriptionEndAfter,
     SubscriptionGiftRecipient,
-    SubscriptionIntervalOption
-} from './types-76.js';
-import type { SubscriptionPausedDeliveryHold, SubscriptionPlanChangePreview } from './types-77.js';
+    SubscriptionIntervalOption,
+    SubscriptionPausedDeliveryHold,
+    SubscriptionPlanChangePreview
+} from './types-77.js';
 import type {
     SubscriptionPromotion,
     SubscriptionPlanSwapVariant,
@@ -70,8 +72,10 @@ export type BuyerRetryPaymentActionOptions = {
     /** The buyer limit per billing period. Currently 3. Format: int32. minimum: 1. */
     "max_retries": number;
     /**
-     * Retries left this billing period. Retries the store starts count too. The count starts again
-     * when a later billing period becomes past due. Format: int32. minimum: 0. maximum: 3.
+     * Retries left this billing period, including retries the store started. A failed retry
+     * without a payment intent, payment attempt, or recorded payment error does not count. The
+     * quota resets when a later billing period becomes past due. Format: int32. minimum: 0.
+     * maximum: 3.
      */
     "remaining_retries": number;
 };
@@ -2003,6 +2007,12 @@ export type BuyerSubscription = {
         | "signup_order_refunded"
         | (string & {});
     /**
+     * ID of the checkout session that created this subscription. Null when the subscription was
+     * created directly or before Flint recorded this link. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_id": string | null;
+    /**
      * Billing cycles charged so far, including cycles imported with
      * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this
      * number plus one. Format: uint64. minimum: 0.
@@ -2096,6 +2106,11 @@ export type BuyerSubscription = {
      */
     "gift_recipient": ((SubscriptionGiftRecipient) | (null));
     /**
+     * Present and true when a positive renewal balance remains and the latest failed payment used
+     * a different saved card from the one currently bound.
+     */
+    "has_replacement_renewal_card"?: boolean;
+    /**
      * The next renewal is waiting for an item to come back in stock. The buyer isn't charged until
      * it ships. Nothing is wrong with the card. Shows when a subscription renewal started waiting
      * for inventory.
@@ -2107,16 +2122,16 @@ export type BuyerSubscription = {
      */
     "is_awaiting_billing_schedule"?: boolean;
     /**
-     * Why the latest subscription renewal payment failed. Omits merchant remediation and sensitive
-     * decline signals. code (Required): string. Flint-normalized payment failure code. Unknown
-     * provider values are returned as payment_failed. Value enum: "card_declined",
-     * "card_details_outdated", "insufficient_funds", "bank_account_closed",
-     * "bank_account_not_found", "bank_debit_not_authorized", "bank_account_restricted",
-     * "bank_debit_limit_exceeded", "authentication_required", "payment_blocked", "expired_card",
-     * "incorrect_cvc", "processing_error", "payment_method_unavailable",
-     * "payment_method_declined", "payment_not_completed", "payment_action_expired",
-     * "payment_method_temporarily_unavailable", "incorrect_pin", "pin_try_exceeded",
-     * "pin_required", "confirmation_token_account_mismatch",
+     * Latest renewal payment failure while past_due. Omitted when the failed payment used a
+     * previous saved card. Omits merchant remediation and sensitive decline signals. code
+     * (Required): string. Flint-normalized payment failure code. Unknown provider values are
+     * returned as payment_failed. Value enum: "card_declined", "card_details_outdated",
+     * "insufficient_funds", "bank_account_closed", "bank_account_not_found",
+     * "bank_debit_not_authorized", "bank_account_restricted", "bank_debit_limit_exceeded",
+     * "authentication_required", "payment_blocked", "expired_card", "incorrect_cvc",
+     * "processing_error", "payment_method_unavailable", "payment_method_declined",
+     * "payment_not_completed", "payment_action_expired", "payment_method_temporarily_unavailable",
+     * "incorrect_pin", "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch",
      * "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed".
      * failed_at (Required): string. Time the payment attempt concluded in failure. Format:
      * date-time. Example: "2026-08-02T16:00:00Z". message (Required): string. Flint-authored
@@ -2300,8 +2315,9 @@ export type BuyerSubscription = {
      * deliveries_per_period minus one. When delivery_hold is present and this count is positive,
      * fixing delivery releases an already-paid delivery with shipping waived and no new charge. A
      * next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses
-     * consume none. Frozen on cancellation for manual refunds. Format: int32. minimum: 0. maximum:
-     * 23.
+     * consume none. Frozen on cancellation. An automatic refund after customer deletion can cover
+     * prepaid deliveries from a charge Flint was still recording when the subscription was
+     * canceled. Format: int32. minimum: 0. maximum: 23.
      */
     "remaining_prepaid_deliveries": number;
     /**

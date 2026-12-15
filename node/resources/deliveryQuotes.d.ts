@@ -9,7 +9,7 @@ import type {
     DeliveryQuotesListParams
 } from '../declarations/types-24.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,24 +36,15 @@ export type {
     DeliveryQuoteLineItemResource,
     DeliveryQuoteMethodResource
 } from '../declarations/types-24.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateCheckoutDeliveryQuoteRequestInput } from '../declarations/types-9.js';
 export type {
     DeliveryBuyerLocationRequestInput,
-    DeliveryAddressRequestInput,
-    DeliveryBuyerLocationInputAddressInput,
-    DeliveryBuyerLocationInputCoordinateInput,
+    DeliveryCoordinateRequestInput,
     DeliveryBuyerLocationResource,
     DeliveryBuyerLocationResourceAddress,
-    DeliveryAddressAdvisoryResource,
-    DeliveryArrivalEstimate,
-    DeliveryAddressRequest
-} from '../declarations/types-19.js';
-export type {
-    DeliveryCoordinateRequestInput,
-    DeliveryInventoryAssignmentRequestInput,
     DeliveryBuyerLocationResourceCoordinate,
     DeliveryCandidateOutcomeResource,
     DeliveryInputRequirement,
@@ -63,9 +54,22 @@ export type {
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
-    DeliveryEligibilityMismatch,
-    DeliveryInventoryAssignmentRequest
+    DeliveryEligibilityMismatch
 } from '../declarations/types-20.js';
+export type {
+    DeliveryAddressRequestInput,
+    DeliveryBuyerLocationInputAddressInput,
+    DeliveryBuyerLocationInputCoordinateInput,
+    DeliveryAddressAdvisoryResource,
+    DeliveryArrivalEstimate,
+    DeliveryAddressRequest
+} from '../declarations/types-19.js';
+export type {
+    DeliveryInventoryAssignmentRequestInput,
+    DeliveryLocationSummaryResource,
+    DeliveryMerchantDiagnostic,
+    DeliveryInventoryAssignmentRequest
+} from '../declarations/types-21.js';
 export type {
     CallerSuppliedDeliveryMethodResultRequestInput,
     CallerSuppliedDeliveryOutcomeRequestInput,
@@ -73,7 +77,7 @@ export type {
     CallerSuppliedDeliveryOutcomeRequestUnavailableInput,
     CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput
 } from '../declarations/types-5.js';
-export type { MoneyValueInput, MoneyValue } from '../declarations/types-48.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { DeliveryWindowRequestInput, DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-26.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -81,10 +85,8 @@ export type { Address } from '../declarations/types-0.js';
 export type { LocationCoordinate } from '../declarations/types-43.js';
 export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails, DeliveryPendingCallerRateRequest } from '../declarations/types-22.js';
 export type { BuyerInstructionsConfig } from '../declarations/types-2.js';
-export type { DeliveryLocationSummaryResource, DeliveryMerchantDiagnostic } from '../declarations/types-21.js';
 export type { DeliveryRecipientRequirement } from '../declarations/types-25.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export {

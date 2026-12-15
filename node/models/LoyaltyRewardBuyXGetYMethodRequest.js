@@ -1,11 +1,12 @@
-import { d1327 as c0 } from '../descriptors/data/66.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8505 as c1 } from '../descriptors/data/374.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d10188 as c2, d10189 as c3, d10190 as c4, d10192 as c5, d10193 as c6, d10194 as c7, d10195 as c8, d10196 as c9, d10197 as c10, d10198 as c11, d10199 as c12, d10200 as c13 } from '../descriptors/data/470.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d1327 as d1327 } from '../descriptors/data/66.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d1329 as c0 } from '../descriptors/data/66.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8530 as c1 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10223 as c2, d10224 as c3, d10225 as c4, d10227 as c5, d10228 as c6 } from '../descriptors/data/472.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10229 as c7, d10230 as c8, d10231 as c9, d10232 as c10, d10233 as c11, d10234 as c12, d10235 as c13 } from '../descriptors/data/473.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d1329 as d1329 } from '../descriptors/data/66.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1327;
+const read = d1329;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["LoyaltyRewardBuyXGetYMethodRequest"]:c0(),["MoneyValue"]:c1(),["PromotionRuleGroupRequest"]:c2(),["PromotionRuleRequest"]:c3(),["PromotionRuleValueRequest"]:c4(),["SharedCodec1929"]:c5(),["SharedCodec1930"]:c6(),["SharedCodec1931"]:c7(),["SharedCodec1932"]:c8(),["SharedCodec1933"]:c9(),["SharedCodec2716"]:c10(),["SharedCodec2717"]:c11(),["SharedCodec2718"]:c12(),["SharedCodec2719"]:c13()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["LoyaltyRewardBuyXGetYMethodRequest"]:c0(),["MoneyValue"]:c1(),["PromotionRuleGroupRequest"]:c2(),["PromotionRuleRequest"]:c3(),["PromotionRuleValueRequest"]:c4(),["SharedCodec1941"]:c5(),["SharedCodec1942"]:c6(),["SharedCodec1943"]:c7(),["SharedCodec1944"]:c8(),["SharedCodec1945"]:c9(),["SharedCodec2731"]:c10(),["SharedCodec2732"]:c11(),["SharedCodec2733"]:c12(),["SharedCodec2734"]:c13()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeLoyaltyRewardBuyXGetYMethodRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

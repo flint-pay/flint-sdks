@@ -1,1 +1,1 @@
-{"shared":"OrderTaxLocationRequest","dependencies":["OrderTaxLocationFullAddressRequest","OrderTaxLocationPostalAddressRequest","OrderTaxLocationRequest","SharedCodec2210","SharedCodec2211","SharedCodec2212","SharedCodec2215","SharedCodec2216"]}
+{"shared":"OrderTaxLocationRequest","dependencies":["OrderTaxLocationFullAddressRequest","OrderTaxLocationPostalAddressRequest","OrderTaxLocationRequest","SharedCodec2223","SharedCodec2224","SharedCodec2225","SharedCodec2228","SharedCodec2229"]}

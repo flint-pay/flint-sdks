@@ -4,13 +4,10 @@ import type {
     GiftCardFundingSourceFlintManualPaymentPreviousAttributes,
     GiftCardFundingSourceFlintPaymentPreviousAttributes,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryPreviousAttributes,
-    GiftCardFundingSourceGiftCardRefundPreviousAttributes,
     GiftCardFundingSourceAdjustmentRequestInput,
     GiftCardFundingSourceExternalPaymentRequestInput,
     GiftCardFundingSourceFlintManualPaymentRequestInput,
     GiftCardFundingSourceFlintPaymentRequestInput,
-    GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
-    GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCard,
     GiftCardFundingDispute,
     GiftCardFundingSource,
@@ -19,7 +16,8 @@ import type {
     GiftCardCustomAmountBoundsPreviousAttributes,
     GiftCardCustomAmountBoundsRequestInput
 } from './types-30.js';
-import type { MoneyValue, MerchantWebhookEnvelope, MoneyValuePreviousAttributes, MoneyValueInput } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
 import type {
@@ -29,20 +27,265 @@ import type {
     ImportGiftCardRequestInput
 } from './types-33.js';
 import type {
+    GiftCardPurchaseRefundAllocation,
     GiftCardPurchaseRefundValueHold,
     GiftCardPurchaseRestoration,
     GiftCardRefundProvenance,
+    GiftCardPurchaseRefundAllocationPreviousAttributes,
     GiftCardPurchaseRefundValueHoldPreviousAttributes,
     GiftCardPurchaseRestorationPreviousAttributes,
     GiftCardRefundProvenancePreviousAttributes,
-    GiftCardPurchaseRefundValueAllocation,
-    GiftCardPurchaseRefundRecoveryPreviousAttributes,
-    GiftCardPurchaseRefundValueAllocationPreviousAttributes
+    GiftCardPurchaseRecipientRequestInput
 } from './types-32.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { CreateGiftCardLoadRequestInput, CreateGiftCardNotificationRequestInput } from './types-11.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type { CancelGiftCardNotificationRequestInput } from './types-5.js';
+/** The `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "gift_card_purchase_refund_recovery". */
+    "funding_source_type": "gift_card_purchase_refund_recovery";
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: never;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: never;
+})
+    & (({
+    /** Where the value came from. Value enum: "gift_card_purchase_refund_recovery". */
+    "funding_source_type"?: ("gift_card_purchase_refund_recovery") & ("gift_card_purchase_refund_recovery");
+})
+    & (({
+    "payment_intent_id"?: never;
+}) & ({
+    "order_manual_payment_id"?: never;
+})));
+/** The `gift_card_refund` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceGiftCardRefund = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "gift_card_refund". */
+    "funding_source_type": "gift_card_refund" | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & (({
+    /** Where the value came from. Value enum: "gift_card_refund". */
+    "funding_source_type"?: unknown;
+}));
+export type GiftCardFundingSourceGiftCardRefundPreviousAttributes = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. anyOf[1] (Value): string. ID of the customer
+     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
+     * optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+     */
+    "customer_id"?: ((string) | (null));
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. anyOf[1] (Value): string. Your reference for the payment
+     * or import record that funded this value, such as a POS sale ID. Required; 1 to 255
+     * characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Where the value came from. Value enum: "gift_card_refund". anyOf[1] (Value): string. Where
+     * the value came from. Value enum: "gift_card_refund". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: (("gift_card_refund" | (string & {})) | (null));
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. anyOf[1] (Value): string.
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. anyOf[1] (Value): string. ID of the manual payment on the order that
+     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
+     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
+     */
+    "order_manual_payment_id"?: ((string) | (null));
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. anyOf[1] (Value): string. The original payment
+     * for flint_payment or store_credit value. For standalone paid funding, use a captured payment
+     * intent without an order_id. Order-linked payments fund purchased cards or store credit
+     * through their order. minLength: 1. maxLength: 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * anyOf[1] (Value): string. Refund that issued this value. Present only when
+     * funding_source_type is store_credit. minLength: 1. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
+     */
+    "refund_id"?: ((string) | (null));
+})
+    & ({
+    /**
+     * Where the value came from. Value enum: "gift_card_refund". anyOf[1] (Value): any. Where the
+     * value came from. Value enum: "gift_card_refund". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: ((unknown) | (null) | (unknown));
+});
+/** The `gift_card_refund` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceGiftCardRefundRequestInput = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "gift_card_refund". */
+    "funding_source_type": "gift_card_refund";
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: never;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: never;
+})
+    & (({
+    /** Where the value came from. Value enum: "gift_card_refund". */
+    "funding_source_type"?: ("gift_card_refund") & ("gift_card_refund");
+})
+    & ({
+    "payment_intent_id"?: never;
+}));
+/** The `import` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceImport = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "import". */
+    "funding_source_type": "import" | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & (({
+    /** Where the value came from. Value enum: "import". */
+    "funding_source_type"?: unknown;
+}));
 export type GiftCardFundingSourceImportPreviousAttributes = ({
     /**
      * ID of the customer the funding is attributed to. Required for `external_payment` and
@@ -3047,9 +3290,16 @@ export type GiftCardNotification = {
      * Why the notification has its current status. credential_rotated means code rotation canceled
      * an unsent notification for the previous code. merchant_not_ready means Flint canceled the
      * email because the merchant's account couldn't send live email to buyers when it was due.
-     * Null when no reason applies. Value enum: "credential_rotated", "merchant_not_ready", null.
+     * sandbox_daily_limit_reached means your sandboxes reached their shared daily limit of buyer
+     * email recipients outside your team. Null when no reason applies. Value enum:
+     * "credential_rotated", "merchant_not_ready", "sandbox_daily_limit_reached", null.
      */
-    "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+    "status_reason": "credential_rotated"
+        | "merchant_not_ready"
+        | "sandbox_daily_limit_reached"
+        | null
+        | (string & {})
+        | null;
     /**
      * Lifecycle actions accepted for this notification's stored state, independent of the caller's
      * credentials. Empty when none are available. [] enum: "cancel". [] (Value): string. Value
@@ -3076,7 +3326,12 @@ export type GiftCardNotificationCreatedEvent = ((((Exclude<MerchantWebhookEnvelo
             "resend_of_notification_id"?: string;
             "sent_at"?: string;
             "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             "supported_actions": Array<"cancel" | (string & {})>;
             "updated_at": string;
             "version": number;
@@ -3097,7 +3352,12 @@ export type GiftCardNotificationCreatedEvent = ((((Exclude<MerchantWebhookEnvelo
             "resend_of_notification_id"?: string;
             "sent_at"?: string;
             "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             "supported_actions": Array<"cancel" | (string & {})>;
             "updated_at": string;
             "version": number;
@@ -3145,14 +3405,16 @@ export type GiftCardNotificationCreatedInstalledMerchantsEvent = (Exclude<Partne
      * (Required): string or null. Why the notification has its current status. credential_rotated
      * means code rotation canceled an unsent notification for the previous code.
      * merchant_not_ready means Flint canceled the email because the merchant's account couldn't
-     * send live email to buyers when it was due. Null when no reason applies. Value enum:
-     * "credential_rotated", "merchant_not_ready", null. object.supported_actions (Required): Array
-     * of string. Lifecycle actions accepted for this notification's stored state, independent of
-     * the caller's credentials. Empty when none are available. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
+     * send live email to buyers when it was due. sandbox_daily_limit_reached means your sandboxes
+     * reached their shared daily limit of buyer email recipients outside your team. Null when no
+     * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+     * "sandbox_daily_limit_reached", null. object.supported_actions (Required): Array of string.
+     * Lifecycle actions accepted for this notification's stored state, independent of the caller's
+     * credentials. Empty when none are available. [] enum: "cancel". object.supported_actions[]
+     * (Value): string. Value enum: "cancel". object.updated_at (Required): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Current version of this resource's owned state. Send it as `expected_version` when
+     * changing the resource to reject a stale write. Format: int64.
      */
     "data"?: {
         /**
@@ -3178,8 +3440,10 @@ export type GiftCardNotificationCreatedInstalledMerchantsEvent = (Exclude<Partne
          * (Required): string or null. Why the notification has its current status.
          * credential_rotated means code rotation canceled an unsent notification for the previous
          * code. merchant_not_ready means Flint canceled the email because the merchant's account
-         * couldn't send live email to buyers when it was due. Null when no reason applies. Value
-         * enum: "credential_rotated", "merchant_not_ready", null. supported_actions (Required):
+         * couldn't send live email to buyers when it was due. sandbox_daily_limit_reached means
+         * your sandboxes reached their shared daily limit of buyer email recipients outside your
+         * team. Null when no reason applies. Value enum: "credential_rotated",
+         * "merchant_not_ready", "sandbox_daily_limit_reached", null. supported_actions (Required):
          * Array of string. Lifecycle actions accepted for this notification's stored state,
          * independent of the caller's credentials. Empty when none are available. [] enum:
          * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
@@ -3231,10 +3495,17 @@ export type GiftCardNotificationCreatedInstalledMerchantsEvent = (Exclude<Partne
              * Why the notification has its current status. credential_rotated means code rotation
              * canceled an unsent notification for the previous code. merchant_not_ready means
              * Flint canceled the email because the merchant's account couldn't send live email to
-             * buyers when it was due. Null when no reason applies. Value enum:
-             * "credential_rotated", "merchant_not_ready", null.
+             * buyers when it was due. sandbox_daily_limit_reached means your sandboxes reached
+             * their shared daily limit of buyer email recipients outside your team. Null when no
+             * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null.
              */
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             /**
              * Lifecycle actions accepted for this notification's stored state, independent of the
              * caller's credentials. Empty when none are available. [] enum: "cancel". [] (Value):
@@ -3318,14 +3589,16 @@ export type GiftCardNotificationCreatedMerchantEvent = (Exclude<MerchantWebhookE
      * (Required): string or null. Why the notification has its current status. credential_rotated
      * means code rotation canceled an unsent notification for the previous code.
      * merchant_not_ready means Flint canceled the email because the merchant's account couldn't
-     * send live email to buyers when it was due. Null when no reason applies. Value enum:
-     * "credential_rotated", "merchant_not_ready", null. object.supported_actions (Required): Array
-     * of string. Lifecycle actions accepted for this notification's stored state, independent of
-     * the caller's credentials. Empty when none are available. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
+     * send live email to buyers when it was due. sandbox_daily_limit_reached means your sandboxes
+     * reached their shared daily limit of buyer email recipients outside your team. Null when no
+     * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+     * "sandbox_daily_limit_reached", null. object.supported_actions (Required): Array of string.
+     * Lifecycle actions accepted for this notification's stored state, independent of the caller's
+     * credentials. Empty when none are available. [] enum: "cancel". object.supported_actions[]
+     * (Value): string. Value enum: "cancel". object.updated_at (Required): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Current version of this resource's owned state. Send it as `expected_version` when
+     * changing the resource to reject a stale write. Format: int64.
      */
     "data"?: {
         /**
@@ -3351,8 +3624,10 @@ export type GiftCardNotificationCreatedMerchantEvent = (Exclude<MerchantWebhookE
          * (Required): string or null. Why the notification has its current status.
          * credential_rotated means code rotation canceled an unsent notification for the previous
          * code. merchant_not_ready means Flint canceled the email because the merchant's account
-         * couldn't send live email to buyers when it was due. Null when no reason applies. Value
-         * enum: "credential_rotated", "merchant_not_ready", null. supported_actions (Required):
+         * couldn't send live email to buyers when it was due. sandbox_daily_limit_reached means
+         * your sandboxes reached their shared daily limit of buyer email recipients outside your
+         * team. Null when no reason applies. Value enum: "credential_rotated",
+         * "merchant_not_ready", "sandbox_daily_limit_reached", null. supported_actions (Required):
          * Array of string. Lifecycle actions accepted for this notification's stored state,
          * independent of the caller's credentials. Empty when none are available. [] enum:
          * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
@@ -3404,10 +3679,17 @@ export type GiftCardNotificationCreatedMerchantEvent = (Exclude<MerchantWebhookE
              * Why the notification has its current status. credential_rotated means code rotation
              * canceled an unsent notification for the previous code. merchant_not_ready means
              * Flint canceled the email because the merchant's account couldn't send live email to
-             * buyers when it was due. Null when no reason applies. Value enum:
-             * "credential_rotated", "merchant_not_ready", null.
+             * buyers when it was due. sandbox_daily_limit_reached means your sandboxes reached
+             * their shared daily limit of buyer email recipients outside your team. Null when no
+             * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null.
              */
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             /**
              * Lifecycle actions accepted for this notification's stored state, independent of the
              * caller's credentials. Empty when none are available. [] enum: "cancel". [] (Value):
@@ -3700,7 +3982,12 @@ export type GiftCardNotificationUpdatedEvent = ((((Exclude<MerchantWebhookEnvelo
             "resend_of_notification_id"?: string;
             "sent_at"?: string;
             "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             "supported_actions": Array<"cancel" | (string & {})>;
             "updated_at": string;
             "version": number;
@@ -3717,7 +4004,8 @@ export type GiftCardNotificationUpdatedEvent = ((((Exclude<MerchantWebhookEnvelo
             "resend_of_notification_id"?: ((string) | (null));
             "sent_at"?: ((string) | (null));
             "status"?: (("scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {})) | (null));
-            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | null | (string & {})) | (null));
+            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | "sandbox_daily_limit_reached" | null | (string & {}))
+                | (null));
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             "updated_at"?: ((string) | (null));
             "version"?: ((number) | (null));
@@ -3738,7 +4026,12 @@ export type GiftCardNotificationUpdatedEvent = ((((Exclude<MerchantWebhookEnvelo
             "resend_of_notification_id"?: string;
             "sent_at"?: string;
             "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             "supported_actions": Array<"cancel" | (string & {})>;
             "updated_at": string;
             "version": number;
@@ -3755,7 +4048,8 @@ export type GiftCardNotificationUpdatedEvent = ((((Exclude<MerchantWebhookEnvelo
             "resend_of_notification_id"?: ((string) | (null));
             "sent_at"?: ((string) | (null));
             "status"?: (("scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {})) | (null));
-            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | null | (string & {})) | (null));
+            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | "sandbox_daily_limit_reached" | null | (string & {}))
+                | (null));
             "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
             "updated_at"?: ((string) | (null));
             "version"?: ((number) | (null));
@@ -3803,30 +4097,32 @@ export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<Partne
      * (Required): string or null. Why the notification has its current status. credential_rotated
      * means code rotation canceled an unsent notification for the previous code.
      * merchant_not_ready means Flint canceled the email because the merchant's account couldn't
-     * send live email to buyers when it was due. Null when no reason applies. Value enum:
-     * "credential_rotated", "merchant_not_ready", null. object.supported_actions (Required): Array
-     * of string. Lifecycle actions accepted for this notification's stored state, independent of
-     * the caller's credentials. Empty when none are available. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.delivery (Optional): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes} or null. Included on notification retrieval.
-     * Contains the most recent sending attempts and delivery events, newest first. A failed
-     * attempt describes the send call; use notification.status to determine whether acceptance
-     * remains unconfirmed. previous_attributes.delivery.anyOf[1] (Value): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2]
-     * (Value): null. previous_attributes.gift_card_id (Optional): string or null. ID of the gift
-     * card the notification is about. previous_attributes.gift_card_id.anyOf[1] (Value): string.
-     * ID of the gift card the notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * send live email to buyers when it was due. sandbox_daily_limit_reached means your sandboxes
+     * reached their shared daily limit of buyer email recipients outside your team. Null when no
+     * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+     * "sandbox_daily_limit_reached", null. object.supported_actions (Required): Array of string.
+     * Lifecycle actions accepted for this notification's stored state, independent of the caller's
+     * credentials. Empty when none are available. [] enum: "cancel". object.supported_actions[]
+     * (Value): string. Value enum: "cancel". object.updated_at (Required): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Current version of this resource's owned state. Send it as `expected_version` when
+     * changing the resource to reject a stale write. Format: int64. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.created_at (Optional):
+     * string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.delivery
+     * (Optional): {@link GiftCardNotificationDeliveryPreviousAttributes} or null. Included on
+     * notification retrieval. Contains the most recent sending attempts and delivery events,
+     * newest first. A failed attempt describes the send call; use notification.status to determine
+     * whether acceptance remains unconfirmed. previous_attributes.delivery.anyOf[1] (Value):
+     * {@link GiftCardNotificationDeliveryPreviousAttributes}.
+     * previous_attributes.delivery.anyOf[2] (Value): null. previous_attributes.gift_card_id
+     * (Optional): string or null. ID of the gift card the notification is about.
+     * previous_attributes.gift_card_id.anyOf[1] (Value): string. ID of the gift card the
+     * notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
      * previous_attributes.gift_card_id.anyOf[2] (Value): null.
      * previous_attributes.gift_card_notification_id (Optional): string or null. Unique identifier
      * for this gift card notification, prefixed `gcn_`.
@@ -3854,17 +4150,20 @@ export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<Partne
      * (Value): null. previous_attributes.status_reason (Optional): string or null. Why the
      * notification has its current status. credential_rotated means code rotation canceled an
      * unsent notification for the previous code. merchant_not_ready means Flint canceled the email
-     * because the merchant's account couldn't send live email to buyers when it was due. Null when
-     * no reason applies. Value enum: "credential_rotated", "merchant_not_ready", null.
+     * because the merchant's account couldn't send live email to buyers when it was due.
+     * sandbox_daily_limit_reached means your sandboxes reached their shared daily limit of buyer
+     * email recipients outside your team. Null when no reason applies. Value enum:
+     * "credential_rotated", "merchant_not_ready", "sandbox_daily_limit_reached", null.
      * previous_attributes.status_reason.anyOf[1] (Value): string. Why the notification has its
      * current status. credential_rotated means code rotation canceled an unsent notification for
      * the previous code. merchant_not_ready means Flint canceled the email because the merchant's
-     * account couldn't send live email to buyers when it was due. Null when no reason applies.
-     * Value enum: "credential_rotated", "merchant_not_ready", null.
-     * previous_attributes.status_reason.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * accepted for this notification's stored state, independent of the caller's credentials.
-     * Empty when none are available. [] enum: "cancel".
+     * account couldn't send live email to buyers when it was due. sandbox_daily_limit_reached
+     * means your sandboxes reached their shared daily limit of buyer email recipients outside your
+     * team. Null when no reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+     * "sandbox_daily_limit_reached", null. previous_attributes.status_reason.anyOf[2] (Value):
+     * null. previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle
+     * actions accepted for this notification's stored state, independent of the caller's
+     * credentials. Empty when none are available. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
      * accepted for this notification's stored state, independent of the caller's credentials.
      * Empty when none are available. [] enum: "cancel".
@@ -3903,8 +4202,10 @@ export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<Partne
          * (Required): string or null. Why the notification has its current status.
          * credential_rotated means code rotation canceled an unsent notification for the previous
          * code. merchant_not_ready means Flint canceled the email because the merchant's account
-         * couldn't send live email to buyers when it was due. Null when no reason applies. Value
-         * enum: "credential_rotated", "merchant_not_ready", null. supported_actions (Required):
+         * couldn't send live email to buyers when it was due. sandbox_daily_limit_reached means
+         * your sandboxes reached their shared daily limit of buyer email recipients outside your
+         * team. Null when no reason applies. Value enum: "credential_rotated",
+         * "merchant_not_ready", "sandbox_daily_limit_reached", null. supported_actions (Required):
          * Array of string. Lifecycle actions accepted for this notification's stored state,
          * independent of the caller's credentials. Empty when none are available. [] enum:
          * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
@@ -3956,10 +4257,17 @@ export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<Partne
              * Why the notification has its current status. credential_rotated means code rotation
              * canceled an unsent notification for the previous code. merchant_not_ready means
              * Flint canceled the email because the merchant's account couldn't send live email to
-             * buyers when it was due. Null when no reason applies. Value enum:
-             * "credential_rotated", "merchant_not_ready", null.
+             * buyers when it was due. sandbox_daily_limit_reached means your sandboxes reached
+             * their shared daily limit of buyer email recipients outside your team. Null when no
+             * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null.
              */
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             /**
              * Lifecycle actions accepted for this notification's stored state, independent of the
              * caller's credentials. Empty when none are available. [] enum: "cancel". [] (Value):
@@ -4011,12 +4319,16 @@ export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<Partne
          * notification has its current status. credential_rotated means code rotation canceled an
          * unsent notification for the previous code. merchant_not_ready means Flint canceled the
          * email because the merchant's account couldn't send live email to buyers when it was due.
-         * Null when no reason applies. Value enum: "credential_rotated", "merchant_not_ready",
-         * null. status_reason.anyOf[1] (Value): string. Why the notification has its current
-         * status. credential_rotated means code rotation canceled an unsent notification for the
-         * previous code. merchant_not_ready means Flint canceled the email because the merchant's
-         * account couldn't send live email to buyers when it was due. Null when no reason applies.
-         * Value enum: "credential_rotated", "merchant_not_ready", null. status_reason.anyOf[2]
+         * sandbox_daily_limit_reached means your sandboxes reached their shared daily limit of
+         * buyer email recipients outside your team. Null when no reason applies. Value enum:
+         * "credential_rotated", "merchant_not_ready", "sandbox_daily_limit_reached", null.
+         * status_reason.anyOf[1] (Value): string. Why the notification has its current status.
+         * credential_rotated means code rotation canceled an unsent notification for the previous
+         * code. merchant_not_ready means Flint canceled the email because the merchant's account
+         * couldn't send live email to buyers when it was due. sandbox_daily_limit_reached means
+         * your sandboxes reached their shared daily limit of buyer email recipients outside your
+         * team. Null when no reason applies. Value enum: "credential_rotated",
+         * "merchant_not_ready", "sandbox_daily_limit_reached", null. status_reason.anyOf[2]
          * (Value): null. supported_actions (Optional): Array of string or null. Lifecycle actions
          * accepted for this notification's stored state, independent of the caller's credentials.
          * Empty when none are available. [] enum: "cancel". supported_actions.anyOf[1] (Value):
@@ -4090,15 +4402,20 @@ export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<Partne
              * Why the notification has its current status. credential_rotated means code rotation
              * canceled an unsent notification for the previous code. merchant_not_ready means
              * Flint canceled the email because the merchant's account couldn't send live email to
-             * buyers when it was due. Null when no reason applies. Value enum:
-             * "credential_rotated", "merchant_not_ready", null. anyOf[1] (Value): string. Why the
-             * notification has its current status. credential_rotated means code rotation canceled
-             * an unsent notification for the previous code. merchant_not_ready means Flint
-             * canceled the email because the merchant's account couldn't send live email to buyers
-             * when it was due. Null when no reason applies. Value enum: "credential_rotated",
-             * "merchant_not_ready", null. anyOf[2] (Value): null.
+             * buyers when it was due. sandbox_daily_limit_reached means your sandboxes reached
+             * their shared daily limit of buyer email recipients outside your team. Null when no
+             * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null. anyOf[1] (Value): string. Why the notification
+             * has its current status. credential_rotated means code rotation canceled an unsent
+             * notification for the previous code. merchant_not_ready means Flint canceled the
+             * email because the merchant's account couldn't send live email to buyers when it was
+             * due. sandbox_daily_limit_reached means your sandboxes reached their shared daily
+             * limit of buyer email recipients outside your team. Null when no reason applies.
+             * Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null. anyOf[2] (Value): null.
              */
-            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | null | (string & {})) | (null));
+            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | "sandbox_daily_limit_reached" | null | (string & {}))
+                | (null));
             /**
              * Lifecycle actions accepted for this notification's stored state, independent of the
              * caller's credentials. Empty when none are available. [] enum: "cancel". anyOf[1]
@@ -4190,30 +4507,32 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
      * (Required): string or null. Why the notification has its current status. credential_rotated
      * means code rotation canceled an unsent notification for the previous code.
      * merchant_not_ready means Flint canceled the email because the merchant's account couldn't
-     * send live email to buyers when it was due. Null when no reason applies. Value enum:
-     * "credential_rotated", "merchant_not_ready", null. object.supported_actions (Required): Array
-     * of string. Lifecycle actions accepted for this notification's stored state, independent of
-     * the caller's credentials. Empty when none are available. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.delivery (Optional): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes} or null. Included on notification retrieval.
-     * Contains the most recent sending attempts and delivery events, newest first. A failed
-     * attempt describes the send call; use notification.status to determine whether acceptance
-     * remains unconfirmed. previous_attributes.delivery.anyOf[1] (Value): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2]
-     * (Value): null. previous_attributes.gift_card_id (Optional): string or null. ID of the gift
-     * card the notification is about. previous_attributes.gift_card_id.anyOf[1] (Value): string.
-     * ID of the gift card the notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     * send live email to buyers when it was due. sandbox_daily_limit_reached means your sandboxes
+     * reached their shared daily limit of buyer email recipients outside your team. Null when no
+     * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+     * "sandbox_daily_limit_reached", null. object.supported_actions (Required): Array of string.
+     * Lifecycle actions accepted for this notification's stored state, independent of the caller's
+     * credentials. Empty when none are available. [] enum: "cancel". object.supported_actions[]
+     * (Value): string. Value enum: "cancel". object.updated_at (Required): string. RFC3339
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Current version of this resource's owned state. Send it as `expected_version` when
+     * changing the resource to reject a stale write. Format: int64. previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.created_at (Optional):
+     * string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.delivery
+     * (Optional): {@link GiftCardNotificationDeliveryPreviousAttributes} or null. Included on
+     * notification retrieval. Contains the most recent sending attempts and delivery events,
+     * newest first. A failed attempt describes the send call; use notification.status to determine
+     * whether acceptance remains unconfirmed. previous_attributes.delivery.anyOf[1] (Value):
+     * {@link GiftCardNotificationDeliveryPreviousAttributes}.
+     * previous_attributes.delivery.anyOf[2] (Value): null. previous_attributes.gift_card_id
+     * (Optional): string or null. ID of the gift card the notification is about.
+     * previous_attributes.gift_card_id.anyOf[1] (Value): string. ID of the gift card the
+     * notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
      * previous_attributes.gift_card_id.anyOf[2] (Value): null.
      * previous_attributes.gift_card_notification_id (Optional): string or null. Unique identifier
      * for this gift card notification, prefixed `gcn_`.
@@ -4241,17 +4560,20 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
      * (Value): null. previous_attributes.status_reason (Optional): string or null. Why the
      * notification has its current status. credential_rotated means code rotation canceled an
      * unsent notification for the previous code. merchant_not_ready means Flint canceled the email
-     * because the merchant's account couldn't send live email to buyers when it was due. Null when
-     * no reason applies. Value enum: "credential_rotated", "merchant_not_ready", null.
+     * because the merchant's account couldn't send live email to buyers when it was due.
+     * sandbox_daily_limit_reached means your sandboxes reached their shared daily limit of buyer
+     * email recipients outside your team. Null when no reason applies. Value enum:
+     * "credential_rotated", "merchant_not_ready", "sandbox_daily_limit_reached", null.
      * previous_attributes.status_reason.anyOf[1] (Value): string. Why the notification has its
      * current status. credential_rotated means code rotation canceled an unsent notification for
      * the previous code. merchant_not_ready means Flint canceled the email because the merchant's
-     * account couldn't send live email to buyers when it was due. Null when no reason applies.
-     * Value enum: "credential_rotated", "merchant_not_ready", null.
-     * previous_attributes.status_reason.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * accepted for this notification's stored state, independent of the caller's credentials.
-     * Empty when none are available. [] enum: "cancel".
+     * account couldn't send live email to buyers when it was due. sandbox_daily_limit_reached
+     * means your sandboxes reached their shared daily limit of buyer email recipients outside your
+     * team. Null when no reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+     * "sandbox_daily_limit_reached", null. previous_attributes.status_reason.anyOf[2] (Value):
+     * null. previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle
+     * actions accepted for this notification's stored state, independent of the caller's
+     * credentials. Empty when none are available. [] enum: "cancel".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
      * accepted for this notification's stored state, independent of the caller's credentials.
      * Empty when none are available. [] enum: "cancel".
@@ -4290,8 +4612,10 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
          * (Required): string or null. Why the notification has its current status.
          * credential_rotated means code rotation canceled an unsent notification for the previous
          * code. merchant_not_ready means Flint canceled the email because the merchant's account
-         * couldn't send live email to buyers when it was due. Null when no reason applies. Value
-         * enum: "credential_rotated", "merchant_not_ready", null. supported_actions (Required):
+         * couldn't send live email to buyers when it was due. sandbox_daily_limit_reached means
+         * your sandboxes reached their shared daily limit of buyer email recipients outside your
+         * team. Null when no reason applies. Value enum: "credential_rotated",
+         * "merchant_not_ready", "sandbox_daily_limit_reached", null. supported_actions (Required):
          * Array of string. Lifecycle actions accepted for this notification's stored state,
          * independent of the caller's credentials. Empty when none are available. [] enum:
          * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
@@ -4343,10 +4667,17 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
              * Why the notification has its current status. credential_rotated means code rotation
              * canceled an unsent notification for the previous code. merchant_not_ready means
              * Flint canceled the email because the merchant's account couldn't send live email to
-             * buyers when it was due. Null when no reason applies. Value enum:
-             * "credential_rotated", "merchant_not_ready", null.
+             * buyers when it was due. sandbox_daily_limit_reached means your sandboxes reached
+             * their shared daily limit of buyer email recipients outside your team. Null when no
+             * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null.
              */
-            "status_reason": "credential_rotated" | "merchant_not_ready" | null | (string & {}) | null;
+            "status_reason": "credential_rotated"
+                | "merchant_not_ready"
+                | "sandbox_daily_limit_reached"
+                | null
+                | (string & {})
+                | null;
             /**
              * Lifecycle actions accepted for this notification's stored state, independent of the
              * caller's credentials. Empty when none are available. [] enum: "cancel". [] (Value):
@@ -4398,12 +4729,16 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
          * notification has its current status. credential_rotated means code rotation canceled an
          * unsent notification for the previous code. merchant_not_ready means Flint canceled the
          * email because the merchant's account couldn't send live email to buyers when it was due.
-         * Null when no reason applies. Value enum: "credential_rotated", "merchant_not_ready",
-         * null. status_reason.anyOf[1] (Value): string. Why the notification has its current
-         * status. credential_rotated means code rotation canceled an unsent notification for the
-         * previous code. merchant_not_ready means Flint canceled the email because the merchant's
-         * account couldn't send live email to buyers when it was due. Null when no reason applies.
-         * Value enum: "credential_rotated", "merchant_not_ready", null. status_reason.anyOf[2]
+         * sandbox_daily_limit_reached means your sandboxes reached their shared daily limit of
+         * buyer email recipients outside your team. Null when no reason applies. Value enum:
+         * "credential_rotated", "merchant_not_ready", "sandbox_daily_limit_reached", null.
+         * status_reason.anyOf[1] (Value): string. Why the notification has its current status.
+         * credential_rotated means code rotation canceled an unsent notification for the previous
+         * code. merchant_not_ready means Flint canceled the email because the merchant's account
+         * couldn't send live email to buyers when it was due. sandbox_daily_limit_reached means
+         * your sandboxes reached their shared daily limit of buyer email recipients outside your
+         * team. Null when no reason applies. Value enum: "credential_rotated",
+         * "merchant_not_ready", "sandbox_daily_limit_reached", null. status_reason.anyOf[2]
          * (Value): null. supported_actions (Optional): Array of string or null. Lifecycle actions
          * accepted for this notification's stored state, independent of the caller's credentials.
          * Empty when none are available. [] enum: "cancel". supported_actions.anyOf[1] (Value):
@@ -4477,15 +4812,20 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
              * Why the notification has its current status. credential_rotated means code rotation
              * canceled an unsent notification for the previous code. merchant_not_ready means
              * Flint canceled the email because the merchant's account couldn't send live email to
-             * buyers when it was due. Null when no reason applies. Value enum:
-             * "credential_rotated", "merchant_not_ready", null. anyOf[1] (Value): string. Why the
-             * notification has its current status. credential_rotated means code rotation canceled
-             * an unsent notification for the previous code. merchant_not_ready means Flint
-             * canceled the email because the merchant's account couldn't send live email to buyers
-             * when it was due. Null when no reason applies. Value enum: "credential_rotated",
-             * "merchant_not_ready", null. anyOf[2] (Value): null.
+             * buyers when it was due. sandbox_daily_limit_reached means your sandboxes reached
+             * their shared daily limit of buyer email recipients outside your team. Null when no
+             * reason applies. Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null. anyOf[1] (Value): string. Why the notification
+             * has its current status. credential_rotated means code rotation canceled an unsent
+             * notification for the previous code. merchant_not_ready means Flint canceled the
+             * email because the merchant's account couldn't send live email to buyers when it was
+             * due. sandbox_daily_limit_reached means your sandboxes reached their shared daily
+             * limit of buyer email recipients outside your team. Null when no reason applies.
+             * Value enum: "credential_rotated", "merchant_not_ready",
+             * "sandbox_daily_limit_reached", null. anyOf[2] (Value): null.
              */
-            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | null | (string & {})) | (null));
+            "status_reason"?: (("credential_rotated" | "merchant_not_ready" | "sandbox_daily_limit_reached" | null | (string & {}))
+                | (null));
             /**
              * Lifecycle actions accepted for this notification's stored state, independent of the
              * caller's credentials. Empty when none are available. [] enum: "cancel". anyOf[1]
@@ -4810,189 +5150,4 @@ export type GiftCardPurchaseRecipientPreviousAttributes = {
      * (Value): null.
      */
     "sender_name"?: ((string) | (null));
-};
-/**
- * Recipient of a gift card purchase that you supply: `email`, optional `name` and `message`, and
- * an optional `send_at` time.
- */
-export type GiftCardPurchaseRecipientRequestInput = {
-    /**
-     * Email address the gift card is delivered to. The local part before @ must be at most 64
-     * octets (UTF-8 bytes). Format: email. minLength: 1. maxLength: 254. Example:
-     * "buyer@example.com".
-     */
-    "email": string;
-    /** Personal message included with the gift card. minLength: 1. maxLength: 200. */
-    "message"?: string;
-    /**
-     * Name of the person receiving the gift card. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Optional send time between now and 90 days from now. Omission requests immediate recipient
-     * notification after funding. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "send_at"?: string | globalThis.Date;
-    /**
-     * Name to show as the sender in the gift card email, when provided. minLength: 1. maxLength:
-     * 255.
-     */
-    "sender_name"?: string;
-};
-/** An entry in a gift card load's purchase refunds. */
-export type GiftCardPurchaseRefundAllocation = {
-    /**
-     * The part of the amount the buyer paid that this refund or reversal returns. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "consideration_money": MoneyValue;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * ID of the manual payment reversal. Set when this entry reverses a manual payment instead of
-     * refunding a payment. Example: "omp_01KEZF7C007J18203RBJKB9TYE".
-     */
-    "order_manual_reversal_id"?: string;
-    /**
-     * ID of this entry in the load's purchase refunds. Example:
-     * "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA".
-     */
-    "purchase_refund_allocation_id": string;
-    /**
-     * How the value was restored after the refund failed. `null` when no recovery happened.
-     * Records how value was recovered for a gift card purchase refund, on the original or a
-     * replacement card, with the destinations that received it.
-     */
-    "recovery"?: GiftCardPurchaseRefundRecovery;
-    /**
-     * ID of the refund. `null` when the entry reverses a manual payment, which has no refund.
-     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_id": string | null;
-    /**
-     * Whether the refund has succeeded, failed, or is still pending. Value enum: "pending",
-     * "succeeded", "failed".
-     */
-    "status": "pending" | "succeeded" | "failed" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Actual value lots reserved or reversed for this original cash refund. Omitted when all value
-     * remains on the original load. [] (Value): {@link GiftCardPurchaseRefundValueAllocation}. A
-     * gift card load and amount reserved or reversed for a gift card purchase refund.
-     */
-    "value_allocations"?: Array<GiftCardPurchaseRefundValueAllocation>;
-    /**
-     * The unspent face value this entry removes from the load. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "value_money": MoneyValue;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: int64.
-     */
-    "version": number;
-};
-export type GiftCardPurchaseRefundAllocationPreviousAttributes = {
-    /**
-     * The part of the amount the buyer paid that this refund or reversal returns. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "consideration_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * ID of the manual payment reversal. Set when this entry reverses a manual payment instead of
-     * refunding a payment. anyOf[1] (Value): string. ID of the manual payment reversal. Set when
-     * this entry reverses a manual payment instead of refunding a payment. Example:
-     * "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
-     */
-    "order_manual_reversal_id"?: ((string) | (null));
-    /**
-     * ID of this entry in the load's purchase refunds. anyOf[1] (Value): string. ID of this entry
-     * in the load's purchase refunds. Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA". anyOf[2]
-     * (Value): null.
-     */
-    "purchase_refund_allocation_id"?: ((string) | (null));
-    /**
-     * How the value was restored after the refund failed. `null` when no recovery happened.
-     * anyOf[1] (Value): {@link GiftCardPurchaseRefundRecoveryPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "recovery"?: ((GiftCardPurchaseRefundRecoveryPreviousAttributes) | (null));
-    /**
-     * ID of the refund. `null` when the entry reverses a manual payment, which has no refund.
-     * anyOf[1] (Value): string. ID of the refund. `null` when the entry reverses a manual payment,
-     * which has no refund. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
-     */
-    "refund_id"?: ((string) | (null));
-    /**
-     * Whether the refund has succeeded, failed, or is still pending. Value enum: "pending",
-     * "succeeded", "failed". anyOf[1] (Value): string. Whether the refund has succeeded, failed,
-     * or is still pending. Value enum: "pending", "succeeded", "failed". anyOf[2] (Value): null.
-     */
-    "status"?: (("pending" | "succeeded" | "failed" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Actual value lots reserved or reversed for this original cash refund. Omitted when all value
-     * remains on the original load. anyOf[1] (Value): Array of {@link
-     * GiftCardPurchaseRefundValueAllocationPreviousAttributes}. Actual value lots reserved or
-     * reversed for this original cash refund. Omitted when all value remains on the original load.
-     * anyOf[1][] (Value): {@link GiftCardPurchaseRefundValueAllocationPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "value_allocations"?: ((Array<GiftCardPurchaseRefundValueAllocationPreviousAttributes>) | (null));
-    /**
-     * The unspent face value this entry removes from the load. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "value_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. anyOf[2] (Value): null.
-     */
-    "version"?: ((number) | (null));
-};
-/**
- * Records how value was recovered for a gift card purchase refund, on the original or a
- * replacement card, with the destinations that received it.
- */
-export type GiftCardPurchaseRefundRecovery = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Where the restored value went. Value enum: "original", "replacement". */
-    "destination": "original" | "replacement" | (string & {});
-    /**
-     * The cards and loads that received the restored value. [] (Value): {@link
-     * GiftCardPurchaseRefundRecoveryDestination}. A gift card and load that received recovered
-     * value in a gift card purchase refund recovery, with the amount.
-     */
-    "destinations": Array<GiftCardPurchaseRefundRecoveryDestination>;
-};
-/**
- * A gift card and load that received recovered value in a gift card purchase refund recovery, with
- * the amount.
- */
-export type GiftCardPurchaseRefundRecoveryDestination = {
-    /** ID of the gift card that received the value. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
-    "gift_card_id": string;
-    /** ID of the load that holds the value. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC". */
-    "gift_card_load_id": string;
-    /**
-     * The value restored to the card. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "value_money": MoneyValue;
 };

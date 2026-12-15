@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read array{'address_autocomplete_enabled'?: bool, 'company_name_collection'?: string, 'marketing_opt_in'?: CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool}|object $buyer_fields
+ * @property-read string $client_reference
  * @property-read list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass> $custom_fields
  * @property-read CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass $custom_text
  * @property-read string $customer_id
@@ -29,7 +30,7 @@ namespace Flint;
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateCheckoutSessionSubscriptionPlanInput extends Model {
-    /** @param array{'buyer_fields'?: array{'address_autocomplete_enabled'?: bool, 'company_name_collection'?: string, 'marketing_opt_in'?: CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool}|object, 'custom_fields'?: list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass>, 'custom_text'?: CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass, 'customer_id'?: string, 'delivery_method_ids'?: list<string>, 'discounts'?: list<CreateCheckoutSessionDiscountInput|array<array-key, mixed>|\stdClass>, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'legal'?: CheckoutLegalConfigRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'page_origin'?: string, 'payment_return_url'?: string, 'payments'?: array{'enabled_payment_options'?: list<string>, 'on_account_enabled'?: bool, 'on_account_po_number_collection'?: string, 'payment_note'?: string}|object, 'platform_fee'?: PlatformFeeRequestInput|array<array-key, mixed>|\stdClass, 'platform_fee_rule'?: PlatformFeeRuleRequestInput|array<array-key, mixed>|\stdClass, 'prefill'?: CheckoutPrefillRequestInput|array<array-key, mixed>|\stdClass, 'promotion_config'?: CheckoutPromotionConfigRequestInput|array<array-key, mixed>|\stdClass, 'redirects'?: CheckoutRedirectsRequestInput|array<array-key, mixed>|\stdClass, 'subscription_plan_id': string, 'subscription_terms'?: CheckoutSubscriptionTermsRequestInput|array<array-key, mixed>|\stdClass, 'surface'?: string, 'tax'?: CheckoutTaxConfigRequestInput|array<array-key, mixed>|\stdClass, 'theme'?: ThemeConfigRequestInput|array<array-key, mixed>|\stdClass, 'tip'?: CheckoutTipConfigRequestInput|array<array-key, mixed>|\stdClass, 'type': string}|object $values */
+    /** @param array{'buyer_fields'?: array{'address_autocomplete_enabled'?: bool, 'company_name_collection'?: string, 'marketing_opt_in'?: CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool}|object, 'client_reference'?: string, 'custom_fields'?: list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass>, 'custom_text'?: CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass, 'customer_id'?: string, 'delivery_method_ids'?: list<string>, 'discounts'?: list<CreateCheckoutSessionDiscountInput|array<array-key, mixed>|\stdClass>, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'legal'?: CheckoutLegalConfigRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'page_origin'?: string, 'payment_return_url'?: string, 'payments'?: array{'enabled_payment_options'?: list<string>, 'on_account_enabled'?: bool, 'on_account_po_number_collection'?: string, 'payment_note'?: string}|object, 'platform_fee'?: PlatformFeeRequestInput|array<array-key, mixed>|\stdClass, 'platform_fee_rule'?: PlatformFeeRuleRequestInput|array<array-key, mixed>|\stdClass, 'prefill'?: CheckoutPrefillRequestInput|array<array-key, mixed>|\stdClass, 'promotion_config'?: CheckoutPromotionConfigRequestInput|array<array-key, mixed>|\stdClass, 'redirects'?: CheckoutRedirectsRequestInput|array<array-key, mixed>|\stdClass, 'subscription_plan_id': string, 'subscription_terms'?: CheckoutSubscriptionTermsRequestInput|array<array-key, mixed>|\stdClass, 'surface'?: string, 'tax'?: CheckoutTaxConfigRequestInput|array<array-key, mixed>|\stdClass, 'theme'?: ThemeConfigRequestInput|array<array-key, mixed>|\stdClass, 'tip'?: CheckoutTipConfigRequestInput|array<array-key, mixed>|\stdClass, 'type': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateCheckoutSessionSubscriptionPlanInput')); }
     /** What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here. address_autocomplete_enabled (Optional): boolean. Whether checkout offers address suggestions while the buyer enters an address. company_name_collection (Optional): string. Whether checkout asks for the buyer’s company name. Default: "off". Value enum: "off", "optional", "required". marketing_opt_in (Optional): {@see CheckoutMarketingOptInInput}. Whether checkout shows the buyer an optional marketing opt-in. Optional marketing checkbox shown below the buyer’s email. The buyer chooses whether to check it. require_billing_address (Optional): boolean. Whether checkout requires the buyer's billing address. require_email (Optional): boolean. Whether checkout requires the buyer's email address. Subscription plan sessions always require email, so only true is allowed with type: subscription_plan. Value enum: true. require_phone (Optional): boolean. Whether checkout requires the buyer's phone number.
      * @return array{'address_autocomplete_enabled'?: bool, 'company_name_collection'?: string, 'marketing_opt_in'?: CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool}|object
@@ -37,6 +38,12 @@ final class CreateCheckoutSessionSubscriptionPlanInput extends Model {
      */
     public function getBuyerFields(): mixed { return $this->get('buyer_fields'); }
     public function hasBuyerFields(): bool { return $this->has('buyer_fields'); }
+    /** Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to 255 characters without a NUL character. Flint preserves every character, and the reference cannot change after creation. Allowed with order, quick_pay, and subscription_plan. When Flint creates the order, it copies the reference and metadata from the session. An existing order keeps its own reference and metadata. minLength: 1. maxLength: 255.
+     * @return string
+     * @throws SdkError When client_reference is omitted; use hasClientReference() or valueOrDefault().
+     */
+    public function getClientReference(): string { return $this->get('client_reference'); }
+    public function hasClientReference(): bool { return $this->has('client_reference'); }
     /** Questions owned by this session, in display order. Keys must be unique. Allowed for order, quick_pay and subscription_plan sessions. Orders from payment links already have the link’s answers. To change an order session’s questions, replace the session. maxItems: 20. [] (Value): {@see CustomFieldRequestInput}. A question for the buyer during checkout. The key identifies the answer and the array determines display order.
      * @return list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When custom_fields is omitted; use hasCustomFields() or valueOrDefault().
@@ -91,13 +98,13 @@ final class CreateCheckoutSessionSubscriptionPlanInput extends Model {
      */
     public function getMetadata(): mixed { return $this->get('metadata'); }
     public function hasMetadata(): bool { return $this->has('metadata'); }
-    /** Origin of the page where you render this headless checkout, such as https://shop.example.com. Only this origin can show the checkout's gift card challenge and receive its result. It does not let the browser call the Flint API. Accepted only when surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query, fragment, or default port. In test mode, localhost, names ending in .localhost, and 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+    /** Origin of your checkout page, such as https://shop.example.com. Required for embedded checkout and optional for headless checkout. Embedded checkout sends messages and returns the buyer only to this origin. Headless checkout uses it for the gift card challenge. Use HTTPS and a lowercase ASCII DNS hostname without a path, query, fragment, or default port. Use Punycode for internationalized hostnames. For embedded checkout, use a different host from your Checkout custom domain. In test mode, localhost, names ending in .localhost, and 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
      * @return string
      * @throws SdkError When page_origin is omitted; use hasPageOrigin() or valueOrDefault().
      */
     public function getPageOrigin(): string { return $this->get('page_origin'); }
     public function hasPageOrigin(): bool { return $this->has('page_origin'); }
-    /** Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as Affirm, whatever the outcome; read the session there to show the result. Required when the session offers affirm. It can't contain credentials, a query string, or a fragment. Query strings are deliberately excluded so credentials and provider state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
+    /** Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is required when the session offers Affirm. For embedded checkout it is optional and must be on page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the session there to show the result. Use a URL without credentials, a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048 characters. Format: uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
      * @return string
      * @throws SdkError When payment_return_url is omitted; use hasPaymentReturnUrl() or valueOrDefault().
      */
@@ -133,7 +140,7 @@ final class CreateCheckoutSessionSubscriptionPlanInput extends Model {
      */
     public function getPromotionConfig(): mixed { return $this->get('promotion_config'); }
     public function hasPromotionConfig(): bool { return $this->has('promotion_config'); }
-    /** Where hosted checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
+    /** Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening page through events. For headless checkout, use payment_return_url. Where hosted checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
      * @return CheckoutRedirectsRequestInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When redirects is omitted; use hasRedirects() or valueOrDefault().
      */
@@ -151,7 +158,7 @@ final class CreateCheckoutSessionSubscriptionPlanInput extends Model {
      */
     public function getSubscriptionTerms(): mixed { return $this->get('subscription_terms'); }
     public function hasSubscriptionTerms(): bool { return $this->has('subscription_terms'); }
-    /** Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default: "hosted". Value enum: "hosted", "headless".
+    /** Defaults to hosted. Use headless for your own checkout UI. Embedded checkout opens Flint Checkout from your page and requires page_origin. Only order, quick_pay and subscription_plan support embedded, and writes require Flint to enable the surface. Default: "hosted". Value enum: "hosted", "headless", "embedded".
      * @return string
      * @throws SdkError When surface is omitted; use hasSurface() or valueOrDefault().
      */

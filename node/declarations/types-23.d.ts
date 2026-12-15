@@ -1,40 +1,348 @@
 import type {
-    DeliveryCalculatedPricingStrategy,
-    DeliveryExternalPricingStrategy,
-    DeliveryFixedPricingStrategy,
-    DeliveryCalculatedPricingStrategyPreviousAttributes,
-    DeliveryExternalPricingStrategyPreviousAttributes,
-    DeliveryFixedPricingStrategyPreviousAttributes,
-    DeliveryCallbackPricingStrategyRequest,
-    DeliveryCallerSuppliedPricingStrategyRequest,
     DeliveryCalculatedPricingStrategyRequestInput,
     DeliveryCallbackPricingStrategyRequestInput,
     DeliveryCallerSuppliedPricingStrategyRequestInput,
-    DeliveryFixedPricingStrategyRequestInput
+    DeliveryFixedPricingStrategyRequestInput,
+    DeliveryCalculatedPricingStrategy,
+    DeliveryCallbackPricingStrategyRequest,
+    DeliveryCallerSuppliedPricingStrategyRequest,
+    DeliveryFixedPricingStrategy,
+    DeliveryExternalPricingStrategy,
+    DeliveryCalculatedPricingStrategyPreviousAttributes,
+    DeliveryExternalPricingStrategyPreviousAttributes,
+    DeliveryFixedPricingStrategyPreviousAttributes
 } from './types-20.js';
 import type {
+    DeliveryRateTablePricingStrategyCreateRequestInput,
+    DeliveryRateTablePricingStrategyCreateRequest,
     DeliveryRateTablePricingStrategy,
     DeliveryRateTablePricingStrategyPreviousAttributes,
     DeliveryRateTablePricingStrategyRequest,
     DeliveryRateTablePricingStrategyRequestInput
 } from './types-25.js';
 import type {
+    DeliveryTieredPricingStrategyRequestInput,
     DeliveryTieredPricingStrategy,
-    DeliveryTieredPricingStrategyPreviousAttributes,
-    DeliveryTieredPricingStrategyRequestInput
+    DeliveryTieredPricingStrategyPreviousAttributes
 } from './types-26.js';
 import type {
+    DeliveryPricingStrategyCreateInputCalculated,
+    DeliveryPricingStrategyCreateInputCallback,
+    DeliveryPricingStrategyCreateInputCallerSupplied,
+    DeliveryPricingStrategyCreateInputFixed,
+    DeliveryPricingStrategyCreateInputRateTable,
+    DeliveryPricingStrategyCreateInputCalculatedInput,
+    DeliveryPricingStrategyCreateInputCallbackInput,
+    DeliveryPricingStrategyCreateInputCallerSuppliedInput,
+    DeliveryPricingStrategyCreateInputFixedInput,
     DeliveryPricingStrategyCalculatedPreviousAttributes,
     DeliveryPricingStrategyCallbackPreviousAttributes,
     DeliveryPricingStrategyCallerSuppliedPreviousAttributes
 } from './types-22.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput, MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookDeliveryProfile } from './types-85.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
-import type { AssignToUnconfiguredDeliveryProfileRequestInput } from './types-1.js';
-import type { CreateDeliveryProfileRequestInput } from './types-10.js';
+/** The `rate_table` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputRateTableInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table": DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategyRequestInput;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "rate_table".
+     */
+    "type": "rate_table";
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "rate_table".
+     */
+    "type": ("rate_table") & ("rate_table");
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table": DeliveryRateTablePricingStrategyCreateRequestInput;
+})
+    & (({
+    "calculated"?: never;
+})
+    & ({
+    "callback"?: never;
+})
+    & ({
+    "caller_supplied"?: never;
+})
+    & ({
+    "fixed"?: never;
+})
+    & ({
+    "tiered"?: never;
+})));
+/** The `tiered` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputTiered = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered": DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "tiered".
+     */
+    "type": "tiered" | (string & {});
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "tiered".
+     */
+    "type": unknown;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered": DeliveryTieredPricingStrategy;
+}));
+/** The `tiered` variant of `DeliveryPricingStrategyCreateInput`. */
+export type DeliveryPricingStrategyCreateInputTieredInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered": DeliveryTieredPricingStrategyRequestInput;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "tiered".
+     */
+    "type": "tiered";
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "tiered".
+     */
+    "type": ("tiered") & ("tiered");
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered": DeliveryTieredPricingStrategyRequestInput;
+})
+    & (({
+    "calculated"?: never;
+})
+    & ({
+    "callback"?: never;
+})
+    & ({
+    "caller_supplied"?: never;
+})
+    & ({
+    "fixed"?: never;
+})
+    & ({
+    "rate_table"?: never;
+})));
+/**
+ * The pricing strategy you supply when creating a delivery method. Set `type` and the matching
+ * property.
+ */
+export type DeliveryPricingStrategyCreateRequest = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequest;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequest;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequest;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "fixed",
+     * "rate_table", "tiered", "calculated", "callback", "caller_supplied".
+     */
+    "type": "fixed" | "rate_table" | "tiered" | "calculated" | "callback" | "caller_supplied" | (string & {});
+})
+    & ((Exclude<DeliveryPricingStrategyCreateInputCalculated & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputCallback & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputCallerSupplied & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputFixed & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputRateTable & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputTiered & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * The pricing strategy you supply when creating a delivery method. Set `type` and the matching
+ * property.
+ */
+export type DeliveryPricingStrategyCreateRequestInput = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Calculated delivery
+     * pricing you supply for a delivery method: base fee, distance and weight rates, per-item
+     * handling, and fee limits, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategyRequestInput;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing you
+     * supply that comes from a delivery rate callback (`delivery_rate_callback_id`), with minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryCallbackPricingStrategyRequestInput;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing where you supply the rate when creating a delivery quote, bounded by minimum and
+     * maximum fees by currency.
+     */
+    "caller_supplied"?: DeliveryCallerSuppliedPricingStrategyRequestInput;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price by currency,
+     * supplied for a delivery method.
+     */
+    "fixed"?: DeliveryFixedPricingStrategyRequestInput;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Rate table pricing
+     * strategy you supply when creating a delivery method: a list of prioritized rates, each with
+     * a condition and prices.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategyCreateRequestInput;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Tiered pricing strategy you
+     * supply for a delivery method: a `basis`, a list of bands with prices, and a weight `unit`
+     * when the basis is total weight.
+     */
+    "tiered"?: DeliveryTieredPricingStrategyRequestInput;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum: "fixed",
+     * "rate_table", "tiered", "calculated", "callback", "caller_supplied".
+     */
+    "type": "fixed" | "rate_table" | "tiered" | "calculated" | "callback" | "caller_supplied";
+})
+    & ((Exclude<DeliveryPricingStrategyCreateInputCalculatedInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputCallbackInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputCallerSuppliedInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputFixedInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputRateTableInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryPricingStrategyCreateInputTieredInput & object, readonly unknown[]>));
 /** The `fixed` variant of `DeliveryPricingStrategy`. */
 export type DeliveryPricingStrategyFixed = ({
     /**
@@ -2956,482 +3264,4 @@ export type DeliveryProfileUnconfiguredAssignment = {
      * "processing", "completed", "canceled", "failed".
      */
     "status": "processing" | "completed" | "canceled" | "failed" | (string & {});
-};
-export type DeliveryProfileUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookDeliveryProfile;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_profile_revision_id"?: ((string) | (null));
-            "delivery_profile_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "is_default"?: ((boolean) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "delivery_profile.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookDeliveryProfile;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_profile_revision_id"?: ((string) | (null));
-            "delivery_profile_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "is_default"?: ((boolean) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "delivery_profile.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "delivery_profile.updated";
-});
-/**
- * The `delivery_profile.updated` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
- */
-export type DeliveryProfileUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookDeliveryProfile}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `diagnostics`, `unconfigured_assignment`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.configuration (Optional): {@link
-     * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement and
-     * grouping policy. previous_attributes.configuration.anyOf[1] (Value): {@link
-     * DeliveryProfileConfigurationPreviousAttributes}. previous_attributes.configuration.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the profile
-     * was created. previous_attributes.created_at.anyOf[1] (Value): string. Time the profile was
-     * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.current_delivery_profile_revision_id (Optional): string or null.
-     * Immutable revision used for new line-item snapshots.
-     * previous_attributes.current_delivery_profile_revision_id.anyOf[1] (Value): string. Immutable
-     * revision used for new line-item snapshots. Example: "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F".
-     * previous_attributes.current_delivery_profile_revision_id.anyOf[2] (Value): null.
-     * previous_attributes.delivery_profile_id (Optional): string or null. Stable delivery profile
-     * ID. previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Stable delivery
-     * profile ID. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
-     * previous_attributes.delivery_profile_id.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.is_default (Optional): boolean or null. True only when this profile is
-     * the current physical catalog default. previous_attributes.is_default.anyOf[1] (Value):
-     * boolean. True only when this profile is the current physical catalog default.
-     * previous_attributes.is_default.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
-     * string or null. Merchant-facing profile name. previous_attributes.name.anyOf[1] (Value):
-     * string. Merchant-facing profile name. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Current profile lifecycle status.
-     * Value enum: "active", "archived". previous_attributes.status.anyOf[1] (Value): string.
-     * Current profile lifecycle status. Value enum: "active", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. Time the profile last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. Time the profile last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null.
-     * Optimistic-concurrency version for profile writes. previous_attributes.version.anyOf[1]
-     * (Value): integer. Optimistic-concurrency version for profile writes. Format: uint64.
-     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `diagnostics`,
-         * `unconfigured_assignment`.
-         */
-        "object": WebhookDeliveryProfile;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. configuration (Optional): {@link
-         * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement
-         * and grouping policy. configuration.anyOf[1] (Value): {@link
-         * DeliveryProfileConfigurationPreviousAttributes}. configuration.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. Time the profile was created. created_at.anyOf[1]
-         * (Value): string. Time the profile was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * current_delivery_profile_revision_id (Optional): string or null. Immutable revision used
-         * for new line-item snapshots. current_delivery_profile_revision_id.anyOf[1] (Value):
-         * string. Immutable revision used for new line-item snapshots. Example:
-         * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". current_delivery_profile_revision_id.anyOf[2]
-         * (Value): null. delivery_profile_id (Optional): string or null. Stable delivery profile
-         * ID. delivery_profile_id.anyOf[1] (Value): string. Stable delivery profile ID. Example:
-         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. is_default
-         * (Optional): boolean or null. True only when this profile is the current physical catalog
-         * default. is_default.anyOf[1] (Value): boolean. True only when this profile is the
-         * current physical catalog default. is_default.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string
-         * or null. Merchant-facing profile name. name.anyOf[1] (Value): string. Merchant-facing
-         * profile name. name.anyOf[2] (Value): null. status (Optional): string or null. Current
-         * profile lifecycle status. Value enum: "active", "archived". status.anyOf[1] (Value):
-         * string. Current profile lifecycle status. Value enum: "active", "archived".
-         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. Time the profile
-         * last changed. updated_at.anyOf[1] (Value): string. Time the profile last changed.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
-         * version (Optional): integer or null. Optimistic-concurrency version for profile writes.
-         * version.anyOf[1] (Value): integer. Optimistic-concurrency version for profile writes.
-         * Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Current delivery requirement and grouping policy. anyOf[1] (Value): {@link
-             * DeliveryProfileConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
-            /**
-             * Time the profile was created. anyOf[1] (Value): string. Time the profile was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Immutable revision used for new line-item snapshots. anyOf[1] (Value): string.
-             * Immutable revision used for new line-item snapshots. Example:
-             * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". anyOf[2] (Value): null.
-             */
-            "current_delivery_profile_revision_id"?: ((string) | (null));
-            /**
-             * Stable delivery profile ID. anyOf[1] (Value): string. Stable delivery profile ID.
-             * Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-             */
-            "delivery_profile_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * True only when this profile is the current physical catalog default. anyOf[1]
-             * (Value): boolean. True only when this profile is the current physical catalog
-             * default. anyOf[2] (Value): null.
-             */
-            "is_default"?: ((boolean) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Merchant-facing profile name. anyOf[1] (Value): string. Merchant-facing profile
-             * name. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Current profile lifecycle status. Value enum: "active", "archived". anyOf[1]
-             * (Value): string. Current profile lifecycle status. Value enum: "active", "archived".
-             * anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            /**
-             * Time the profile last changed. anyOf[1] (Value): string. Time the profile last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Optimistic-concurrency version for profile writes. anyOf[1] (Value): integer.
-             * Optimistic-concurrency version for profile writes. Format: uint64. minimum: 1.
-             * anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "delivery_profile.updated". */
-    "event_type"?: "delivery_profile.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `delivery_profile.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type DeliveryProfileUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookDeliveryProfile}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `diagnostics`, `unconfigured_assignment`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.configuration (Optional): {@link
-     * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement and
-     * grouping policy. previous_attributes.configuration.anyOf[1] (Value): {@link
-     * DeliveryProfileConfigurationPreviousAttributes}. previous_attributes.configuration.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the profile
-     * was created. previous_attributes.created_at.anyOf[1] (Value): string. Time the profile was
-     * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.current_delivery_profile_revision_id (Optional): string or null.
-     * Immutable revision used for new line-item snapshots.
-     * previous_attributes.current_delivery_profile_revision_id.anyOf[1] (Value): string. Immutable
-     * revision used for new line-item snapshots. Example: "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F".
-     * previous_attributes.current_delivery_profile_revision_id.anyOf[2] (Value): null.
-     * previous_attributes.delivery_profile_id (Optional): string or null. Stable delivery profile
-     * ID. previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Stable delivery
-     * profile ID. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
-     * previous_attributes.delivery_profile_id.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.is_default (Optional): boolean or null. True only when this profile is
-     * the current physical catalog default. previous_attributes.is_default.anyOf[1] (Value):
-     * boolean. True only when this profile is the current physical catalog default.
-     * previous_attributes.is_default.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
-     * string or null. Merchant-facing profile name. previous_attributes.name.anyOf[1] (Value):
-     * string. Merchant-facing profile name. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Current profile lifecycle status.
-     * Value enum: "active", "archived". previous_attributes.status.anyOf[1] (Value): string.
-     * Current profile lifecycle status. Value enum: "active", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. Time the profile last changed.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. Time the profile last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null.
-     * Optimistic-concurrency version for profile writes. previous_attributes.version.anyOf[1]
-     * (Value): integer. Optimistic-concurrency version for profile writes. Format: uint64.
-     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `diagnostics`,
-         * `unconfigured_assignment`.
-         */
-        "object": WebhookDeliveryProfile;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. configuration (Optional): {@link
-         * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement
-         * and grouping policy. configuration.anyOf[1] (Value): {@link
-         * DeliveryProfileConfigurationPreviousAttributes}. configuration.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. Time the profile was created. created_at.anyOf[1]
-         * (Value): string. Time the profile was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * current_delivery_profile_revision_id (Optional): string or null. Immutable revision used
-         * for new line-item snapshots. current_delivery_profile_revision_id.anyOf[1] (Value):
-         * string. Immutable revision used for new line-item snapshots. Example:
-         * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". current_delivery_profile_revision_id.anyOf[2]
-         * (Value): null. delivery_profile_id (Optional): string or null. Stable delivery profile
-         * ID. delivery_profile_id.anyOf[1] (Value): string. Stable delivery profile ID. Example:
-         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. is_default
-         * (Optional): boolean or null. True only when this profile is the current physical catalog
-         * default. is_default.anyOf[1] (Value): boolean. True only when this profile is the
-         * current physical catalog default. is_default.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
-         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string
-         * or null. Merchant-facing profile name. name.anyOf[1] (Value): string. Merchant-facing
-         * profile name. name.anyOf[2] (Value): null. status (Optional): string or null. Current
-         * profile lifecycle status. Value enum: "active", "archived". status.anyOf[1] (Value):
-         * string. Current profile lifecycle status. Value enum: "active", "archived".
-         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. Time the profile
-         * last changed. updated_at.anyOf[1] (Value): string. Time the profile last changed.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
-         * version (Optional): integer or null. Optimistic-concurrency version for profile writes.
-         * version.anyOf[1] (Value): integer. Optimistic-concurrency version for profile writes.
-         * Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Current delivery requirement and grouping policy. anyOf[1] (Value): {@link
-             * DeliveryProfileConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
-            /**
-             * Time the profile was created. anyOf[1] (Value): string. Time the profile was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Immutable revision used for new line-item snapshots. anyOf[1] (Value): string.
-             * Immutable revision used for new line-item snapshots. Example:
-             * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". anyOf[2] (Value): null.
-             */
-            "current_delivery_profile_revision_id"?: ((string) | (null));
-            /**
-             * Stable delivery profile ID. anyOf[1] (Value): string. Stable delivery profile ID.
-             * Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-             */
-            "delivery_profile_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * True only when this profile is the current physical catalog default. anyOf[1]
-             * (Value): boolean. True only when this profile is the current physical catalog
-             * default. anyOf[2] (Value): null.
-             */
-            "is_default"?: ((boolean) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Merchant-facing profile name. anyOf[1] (Value): string. Merchant-facing profile
-             * name. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Current profile lifecycle status. Value enum: "active", "archived". anyOf[1]
-             * (Value): string. Current profile lifecycle status. Value enum: "active", "archived".
-             * anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            /**
-             * Time the profile last changed. anyOf[1] (Value): string. Time the profile last
-             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Optimistic-concurrency version for profile writes. anyOf[1] (Value): integer.
-             * Optimistic-concurrency version for profile writes. Format: uint64. minimum: 1.
-             * anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "delivery_profile.updated". */
-    "event_type"?: "delivery_profile.updated";
-});
-export type DeliveryProfilesAssignToUnconfiguredParams = (InputValue<AssignToUnconfiguredDeliveryProfileRequestInput> | {
-    "expected_version"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type DeliveryProfilesCreateParams = (InputValue<CreateDeliveryProfileRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
 };

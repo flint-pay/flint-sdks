@@ -1,10 +1,10 @@
-import { d9309 as c0, d9304 as c2, d9310 as c3, d9305 as c4, d9306 as c5, d9301 as c6, d9302 as c7 } from '../descriptors/data/422.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9300 as c1 } from '../descriptors/data/421.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9300 as d9300 } from '../descriptors/data/421.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d9344 as c0, d9339 as c2, d9345 as c3, d9340 as c4, d9341 as c5, d9337 as c7 } from '../descriptors/data/424.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9335 as c1, d9336 as c6 } from '../descriptors/data/423.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9335 as d9335 } from '../descriptors/data/423.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9300;
+const read = d9335;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["DeliveryAddressRequest"]:c0(),["DeliveryBuyerLocationRequest"]:c1(),["DeliveryCoordinateRequest"]:c2(),["SharedCodec831"]:c3(),["SharedCodec837"]:c4(),["SharedCodec838"]:c5(),["SharedCodec839"]:c6(),["SharedCodec840"]:c7()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["DeliveryAddressRequest"]:c0(),["DeliveryBuyerLocationRequest"]:c1(),["DeliveryCoordinateRequest"]:c2(),["SharedCodec843"]:c3(),["SharedCodec849"]:c4(),["SharedCodec850"]:c5(),["SharedCodec851"]:c6(),["SharedCodec852"]:c7()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeDeliveryBuyerLocationRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

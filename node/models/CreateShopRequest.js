@@ -1,20 +1,18 @@
-import { d8811 as c0 } from '../descriptors/data/395.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8874 as c1 } from '../descriptors/data/398.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d443 as c2 } from '../descriptors/data/27.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8646 as c3, d8647 as c4 } from '../descriptors/data/384.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8635 as c5 } from '../descriptors/data/383.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8505 as c6 } from '../descriptors/data/374.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11743 as c7, d11744 as c8 } from '../descriptors/data/566.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11759 as c9, d11760 as c10, d11761 as c11, d11762 as c12, d11763 as c20, d11764 as c21, d11765 as c22, d11766 as c23, d11767 as c24 } from '../descriptors/data/567.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d10567 as c13, d10568 as c14 } from '../descriptors/data/495.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11680 as c15, d11681 as c16 } from '../descriptors/data/562.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9314 as c17, d9315 as c18, d9316 as c19 } from '../descriptors/data/422.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11768 as c25, d11769 as c26, d11770 as c27, d11771 as c28, d11772 as c29, d11773 as c30, d11774 as c31, d11778 as c32 } from '../descriptors/data/568.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d443 as d443 } from '../descriptors/data/27.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8847 as c0 } from '../descriptors/data/397.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8909 as c1 } from '../descriptors/data/400.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d445 as c2 } from '../descriptors/data/27.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8671 as c3, d8672 as c4, d8660 as c5 } from '../descriptors/data/385.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8530 as c6 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11795 as c7, d11796 as c8 } from '../descriptors/data/570.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11811 as c9, d11812 as c10, d11813 as c11, d11814 as c12, d11815 as c20, d11816 as c21, d11817 as c22, d11818 as c23, d11819 as c24, d11820 as c25, d11821 as c26, d11822 as c27, d11823 as c28, d11824 as c29, d11825 as c30, d11826 as c31, d11830 as c32 } from '../descriptors/data/571.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10605 as c13, d10606 as c14 } from '../descriptors/data/498.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11732 as c15, d11733 as c16 } from '../descriptors/data/566.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9349 as c17, d9350 as c18, d9351 as c19 } from '../descriptors/data/424.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d445 as d445 } from '../descriptors/data/27.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d443;
+const read = d445;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CheckoutMarketingOptIn"]:c0(),["CheckoutTaxCalculationRequest"]:c1(),["CreateShopRequest"]:c2(),["ImageInputFile"]:c3(),["ImageInputSourceURL"]:c4(),["MetadataRequest"]:c5(),["MoneyValue"]:c6(),["SharedCodec3071"]:c7(),["SharedCodec3072"]:c8(),["SharedCodec624"]:c9(),["SharedCodec625"]:c10(),["SharedCodec626"]:c11(),["SharedCodec627"]:c12(),["SharedCodec628"]:c13(),["SharedCodec629"]:c14(),["SharedCodec630"]:c15(),["SharedCodec631"]:c16(),["SharedCodec632"]:c17(),["SharedCodec633"]:c18(),["SharedCodec634"]:c19(),["SharedCodec635"]:c20(),["SharedCodec636"]:c21(),["SharedCodec637"]:c22(),["SharedCodec638"]:c23(),["SharedCodec639"]:c24(),["SharedCodec640"]:c25(),["SharedCodec641"]:c26(),["SharedCodec642"]:c27(),["SharedCodec643"]:c28(),["SharedCodec644"]:c29(),["SharedCodec645"]:c30(),["SharedCodec646"]:c31(),["ShopListingRequest"]:c32()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CheckoutMarketingOptIn"]:c0(),["CheckoutTaxCalculationRequest"]:c1(),["CreateShopRequest"]:c2(),["ImageInputFile"]:c3(),["ImageInputSourceURL"]:c4(),["MetadataRequest"]:c5(),["MoneyValue"]:c6(),["SharedCodec3090"]:c7(),["SharedCodec3091"]:c8(),["SharedCodec636"]:c9(),["SharedCodec637"]:c10(),["SharedCodec638"]:c11(),["SharedCodec639"]:c12(),["SharedCodec640"]:c13(),["SharedCodec641"]:c14(),["SharedCodec642"]:c15(),["SharedCodec643"]:c16(),["SharedCodec644"]:c17(),["SharedCodec645"]:c18(),["SharedCodec646"]:c19(),["SharedCodec647"]:c20(),["SharedCodec648"]:c21(),["SharedCodec649"]:c22(),["SharedCodec650"]:c23(),["SharedCodec651"]:c24(),["SharedCodec652"]:c25(),["SharedCodec653"]:c26(),["SharedCodec654"]:c27(),["SharedCodec655"]:c28(),["SharedCodec656"]:c29(),["SharedCodec657"]:c30(),["SharedCodec658"]:c31(),["ShopListingRequest"]:c32()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreateShopRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

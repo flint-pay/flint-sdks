@@ -1,5 +1,7 @@
-import type { MoneyValue, MoneyValueInput, MerchantWebhookEnvelope, MoneyValuePreviousAttributes, MetadataMap } from './types-48.js';
-import type { DeliveryRateEvaluationCandidate } from './types-24.js';
+import type { InputValue } from '../runtime.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdateDeliveryRateCallbackRequestInput } from './types-82.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
     DeliveryPricingRate,
     DeliveryPricingRateCreateRequest,
@@ -12,24 +14,22 @@ import type {
     DeliveryPickupDetailsPreviousAttributes,
     DeliveryPlanPreviousAttributes
 } from './types-22.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
-import type { CreateDeliveryRevocationRequestInput, CreateDeliverySelectionRequestInput } from './types-10.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { CreateDeliveryRevocationRequestInput } from './types-10.js';
 import type {
     DeliveryAvailability,
     DeliveryAvailabilityPreviousAttributes,
     DeliveryAvailabilityRequestInput,
-    DeliveryBuyerLocationResource,
     DeferredPromotion
 } from './types-19.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type {
+    DeliveryBuyerLocationResource,
     DeliveryInputRequirement,
     DeliveryBuyerLocationResourcePreviousAttributes,
-    DeliveryInputRequirementPreviousAttributes,
-    DeliveryInventoryReservationSummary
+    DeliveryInputRequirementPreviousAttributes
 } from './types-20.js';
 import type { DeliveryShipmentDetails, DeliveryShipmentDetailsPreviousAttributes } from './types-26.js';
 import type { BuyerAction } from './types-1.js';
@@ -43,22 +43,134 @@ import type {
 } from './types-28.js';
 import type { Fulfillment } from './types-29.js';
 import type { InventoryRoutingSource } from './types-36.js';
-import type { OrderAuthorizationAmounts } from './types-49.js';
-import type { OrderCharge, OrderDeliveryDestination, OrderDeliverySummary, OrderDiscount } from './types-50.js';
+import type {
+    OrderAuthorizationAmounts,
+    OrderCharge,
+    OrderDeliveryDestination,
+    OrderDeliverySummary,
+    OrderDiscount
+} from './types-50.js';
 import type {
     OrderGiftCardEstimate,
     OrderGiftCardSelection,
     OrderGiftCardSettlement,
     OrderHandover,
-    OrderLineItem,
-    OrderLoyalty
+    OrderLineItem
 } from './types-51.js';
-import type { OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
+import type { OrderLoyalty, OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
 import type { PaymentCollection } from './types-56.js';
-import type { PricingAmounts } from './types-61.js';
+import type { PricingAmounts } from './types-62.js';
 import type { SetupCollection } from './types-73.js';
 import type { TicketedEvent, Tip } from './types-81.js';
-import type { CheckoutSession } from './types-7.js';
+export type DeliveryRateCallbacksRotateSecretParams = DisputesAcceptParams;
+export type DeliveryRateCallbacksUpdateParams = (UpdateDeliveryRateCallbackRequestInput)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** Units of one order line that an execution leg ships. */
+export type DeliveryRateEvaluationAllocation = {
+    /**
+     * Delivery method IDs these units are limited to. Omitted when no method restriction applies.
+     * [] (Value): string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "allowed_delivery_method_ids"?: Array<string>;
+    /** Delivery method types these units allow. [] (Value): string. */
+    "allowed_types": Array<string>;
+    /**
+     * The bundle component these units are, for a line item that sells a bundle. Omitted
+     * otherwise. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     */
+    "bundle_component_id"?: string;
+    /**
+     * Flint's key for the demand these units fill, such as `line:` followed by the order line item
+     * ID.
+     */
+    "demand_key": string;
+    /**
+     * Keys of the inventory demands these units draw on. Omitted when they draw on none. []
+     * (Value): string.
+     */
+    "inventory_demand_keys"?: Array<string>;
+    /**
+     * Merchandise value of these units in the request's currency. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "merchandise_value_money": MoneyValue;
+    /** The order line item being shipped. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
+    "order_line_item_id": string;
+    /**
+     * Whole-number units of the line item in this leg; fractional quantities are not supported.
+     * Format: int64.
+     */
+    "quantity": number;
+};
+/** A delivery method revision to price in a delivery rate evaluation. */
+export type DeliveryRateEvaluationCandidate = {
+    /**
+     * The method being priced. It stays the same when the method is edited, so use it to choose a
+     * service or price list. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_id": string;
+    /**
+     * The exact method revision being priced. Echo it in the method's result. Example:
+     * "dmetr_01KEZF7C001ZF9D92DY1G51GV9".
+     */
+    "delivery_method_revision_id": string;
+    /**
+     * One entry per origin Location the items leave from. [] (Value): {@link
+     * DeliveryRateEvaluationExecutionLeg}. Items that leave from one origin Location in a delivery
+     * rate evaluation.
+     */
+    "execution_legs": Array<DeliveryRateEvaluationExecutionLeg>;
+    /**
+     * Totals for the choice group that a rate calculation reads. Totals for a choice group that a
+     * delivery rate calculation reads.
+     */
+    "pricing": DeliveryRateEvaluationPricing;
+};
+/** Items that leave from one origin Location in a delivery rate evaluation. */
+export type DeliveryRateEvaluationExecutionLeg = {
+    /**
+     * The order lines this leg ships, with their quantities and merchandise values. [] (Value):
+     * {@link DeliveryRateEvaluationAllocation}. Units of one order line that an execution leg
+     * ships.
+     */
+    "allocations": Array<DeliveryRateEvaluationAllocation>;
+    /**
+     * Flint's ID for this leg. It can differ between requests for the same plan; compare legs by
+     * fingerprint. Example: "dleg_01KEZF7C00VB59BKTRC8W4KR4M".
+     */
+    "delivery_execution_leg_id": string;
+    /**
+     * Opaque fingerprint of the leg's origin and allocations. Equal fingerprints mean the same
+     * leg.
+     */
+    "fingerprint": string;
+    /**
+     * The recorded geography version of origin_location_id that Flint used, as in a
+     * location_geography revocation target. Format: int64.
+     */
+    "origin_geography_version": number;
+    /** The Location the items leave from. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+    "origin_location_id": string;
+};
 /** The outcome for one candidate in a delivery rate evaluation response. */
 export type DeliveryRateEvaluationMethodOutcome = {
     /** The candidate's delivery_method_revision_id. Example: "dmetr_01KEZF7C001ZF9D92DY1G51GV9". */
@@ -4659,11 +4771,11 @@ export type DeliverySelectionOrder = {
      */
     "checkout_session_ids": Array<string>;
     /**
-     * The reference the payment link URL or resolve request carried, such as your user ID. `null`
-     * when none was sent or checkout did not start from a payment link. Returned only to merchant
-     * credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a
-     * claim, not proof of identity. Always present with merchant credentials. minLength: 1.
-     * maxLength: 255.
+     * Your server sets this reference when it creates the checkout session or order. For checkout
+     * started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied
+     * reference as a claim and verify it before using it to identify the buyer. `null` when no
+     * reference was set. Available only to merchant credentials and in webhooks. Always present
+     * with merchant credentials. minLength: 1. maxLength: 255.
      */
     "client_reference"?: string | null;
     /**
@@ -5143,99 +5255,4 @@ export type DeliverySelectionRecipientRequest = {
      * 16.
      */
     "phone"?: string | null;
-};
-/**
- * Recipient details you supply with a delivery selection or subscription delivery: optional
- * `name`, `email`, and `phone`.
- */
-export type DeliverySelectionRecipientRequestInput = DeliverySelectionRecipientRequest;
-/** A response containing `DeliverySelection` data. */
-export type DeliverySelectionResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The delivery choice
-     * selected for a checkout or order. Poll GET /v1/delivery-selections/{delivery_selection_id}
-     * or list delivery selections to read its current status.
-     */
-    "data": DeliverySelection;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Result of a checkout delivery selection request, returning the checkout session, order, delivery
- * selection, and any inventory reservation summary.
- */
-export type DeliverySelectionResult = {
-    /**
-     * The checkout session after the selection. A session in which a buyer completes an order's
-     * payment.
-     */
-    "checkout_session": CheckoutSession;
-    /**
-     * The selection now on the checkout. The delivery choice selected for a checkout or order.
-     * Poll GET /v1/delivery-selections/{delivery_selection_id} or list delivery selections to read
-     * its current status.
-     */
-    "delivery_selection": DeliverySelection;
-    /**
-     * The stock held for this selection for up to two minutes. If the hold expires before payment,
-     * Flint checks stock again. Omitted when the order holds no stock reservation, and for
-     * checkout credentials. The inventory reservation held for a delivery selection: its owner,
-     * status, and expiry.
-     */
-    "inventory_reservation"?: DeliveryInventoryReservationSummary;
-    /**
-     * The order after the selection, with delivery charges applied and tax recalculated. Render
-     * totals from it instead of reading the order again. When tax still needs input,
-     * order.tax.status says so. The complete order returned with a delivery selection.
-     * Credential-specific fields are omitted as annotated.
-     */
-    "order": DeliverySelectionOrder;
-};
-/** A response containing `DeliverySelectionResult` data. */
-export type DeliverySelectionResultResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Result of a checkout
-     * delivery selection request, returning the checkout session, order, delivery selection, and
-     * any inventory reservation summary.
-     */
-    "data": DeliverySelectionResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type DeliverySelectionsCreateParams = (InputValue<CreateDeliverySelectionRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
 };

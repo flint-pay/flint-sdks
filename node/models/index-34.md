@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PublicShop to RefundTenderAllocationInputPaymentIntentInput
+# PublicCatalogVariant to RefundSucceededInstalledMerchantsEvent
 
+- [PublicCatalogVariant](PublicCatalogVariant.md)
+- [PublicDownload](PublicDownload.md)
+- [PublicDownloadPreviousAttributes](PublicDownloadPreviousAttributes.md)
+- [PublicPaymentLink](PublicPaymentLink.md)
+- [PublicPaymentLinkResponse](PublicPaymentLinkResponse.md)
+- [PublicPaymentLinkResult](PublicPaymentLinkResult.md)
+- [PublicResolvedBundleComponent](PublicResolvedBundleComponent.md)
+- [PublicResolvedLineItemInfo](PublicResolvedLineItemInfo.md)
+- [PublicResolvedModifierGroup](PublicResolvedModifierGroup.md)
+- [PublicResolvedModifierOption](PublicResolvedModifierOption.md)
 - [PublicShop](PublicShop.md)
 - [PublicShopCategory](PublicShopCategory.md)
 - [PublicShopListing](PublicShopListing.md)
@@ -92,14 +102,4 @@
 - [RefundPreviousAttributes](RefundPreviousAttributes.md)
 - [RefundResponse](RefundResponse.md)
 - [RefundSucceededInstalledMerchantsEvent](RefundSucceededInstalledMerchantsEvent.md)
-- [RefundSucceededMerchantEvent](RefundSucceededMerchantEvent.md)
-- [RefundTaxBreakdownRefund](RefundTaxBreakdownRefund.md)
-- [RefundTaxBreakdownRefundIn](RefundTaxBreakdownRefundIn.md)
-- [RefundTaxBreakdownRefundInInput](RefundTaxBreakdownRefundInInput.md)
-- [RefundTaxBreakdownRefundPreviousAttributes](RefundTaxBreakdownRefundPreviousAttributes.md)
-- [RefundTenderAllocation](RefundTenderAllocation.md)
-- [RefundTenderAllocationInputGiftCardRedemption](RefundTenderAllocationInputGiftCardRedemption.md)
-- [RefundTenderAllocationInputGiftCardRedemptionInput](RefundTenderAllocationInputGiftCardRedemptionInput.md)
-- [RefundTenderAllocationInputPaymentIntent](RefundTenderAllocationInputPaymentIntent.md)
-- [RefundTenderAllocationInputPaymentIntentInput](RefundTenderAllocationInputPaymentIntentInput.md)
 

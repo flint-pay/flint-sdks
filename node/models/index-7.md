@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CreateDeliveryPreviewRequest to CreateInvoicePaymentTermRequest
+# CreateDeliveryOptionsPreviewRequest to CreateInvoiceIssueRequest
 
+- [CreateDeliveryOptionsPreviewRequest](CreateDeliveryOptionsPreviewRequest.md)
+- [CreateDeliveryOptionsPreviewRequestInput](CreateDeliveryOptionsPreviewRequestInput.md)
+- [CreateDeliveryPickupLocationsPreviewRequest](CreateDeliveryPickupLocationsPreviewRequest.md)
+- [CreateDeliveryPickupLocationsPreviewRequestInput](CreateDeliveryPickupLocationsPreviewRequestInput.md)
 - [CreateDeliveryPreviewRequest](CreateDeliveryPreviewRequest.md)
 - [CreateDeliveryPreviewRequestInput](CreateDeliveryPreviewRequestInput.md)
 - [CreateDeliveryProfileRequest](CreateDeliveryProfileRequest.md)
@@ -98,8 +102,4 @@
 - [CreateInventoryTransferRequest](CreateInventoryTransferRequest.md)
 - [CreateInventoryTransferRequestInput](CreateInventoryTransferRequestInput.md)
 - [CreateInvoiceIssueRequest](CreateInvoiceIssueRequest.md)
-- [CreateInvoiceIssueRequestInput](CreateInvoiceIssueRequestInput.md)
-- [CreateInvoiceManualPaymentRequest](CreateInvoiceManualPaymentRequest.md)
-- [CreateInvoiceManualPaymentRequestInput](CreateInvoiceManualPaymentRequestInput.md)
-- [CreateInvoicePaymentTermRequest](CreateInvoicePaymentTermRequest.md)
 

@@ -1,0 +1,1 @@
+{"shared":"PaymentDisputeOutcome","phpRepresentation":{"kind":"record","fields":{"amount_money":{"kind":"entity","name":"MoneyValue"},"opened_at":{"kind":"value","type":"string"},"reversed_money":{"kind":"entity","name":"MoneyValue"},"status":{"kind":"value","type":"string"}}},"dependencies":["MoneyValue","PaymentDisputeOutcome"]}

@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# GiftCardLoadCreatedMerchantEventInput to InventoryAdjustmentConditionChangeLineRequestInput
+# GiftCardListResponseInput to InventoryActionRequiredInput
 
+- [GiftCardListResponseInput](GiftCardListResponseInput.md)
+- [GiftCardLoadInput](GiftCardLoadInput.md)
+- [GiftCardLoadCreatedInstalledMerchantsEventInput](GiftCardLoadCreatedInstalledMerchantsEventInput.md)
 - [GiftCardLoadCreatedMerchantEventInput](GiftCardLoadCreatedMerchantEventInput.md)
 - [GiftCardLoadListResponseInput](GiftCardLoadListResponseInput.md)
 - [GiftCardLoadResponseInput](GiftCardLoadResponseInput.md)
@@ -99,7 +102,4 @@
 - [InitialGiftCardFundingInput](InitialGiftCardFundingInput.md)
 - [InlineModifierGroupRequestInput](InlineModifierGroupRequestInput.md)
 - [InventoryActionRequiredInput](InventoryActionRequiredInput.md)
-- [InventoryActionRequiredPreviousAttributesInput](InventoryActionRequiredPreviousAttributesInput.md)
-- [InventoryAdjustmentInput](InventoryAdjustmentInput.md)
-- [InventoryAdjustmentConditionChangeLineRequestInput](InventoryAdjustmentConditionChangeLineRequestInput.md)
 

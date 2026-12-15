@@ -1,3 +1,8 @@
+import type { InputValue } from '../runtime.js';
+import type { ReceiveInventoryTransferRequestInput } from './types-65.js';
+import type { ReportInventoryTransferLossRequestInput } from './types-67.js';
+import type { ReturnInventoryTransferToOriginRequestInput } from './types-69.js';
+import type { UpdateInventoryTransferRequestInput } from './types-82.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type {
     ExpandedCustomerSummary,
@@ -5,8 +10,8 @@ import type {
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedOrderSummaryPreviousAttributes
 } from './types-28.js';
-import type { InvoicePaymentDue, InvoiceLateFeePreviousAttributes, InvoiceLateFeePolicyPercentage } from './types-38.js';
 import type {
+    InvoicePaymentDue,
     InvoicePaymentTermsSnapshot,
     InvoicePaymentPolicy,
     InvoicePaymentPolicyPreviousAttributes,
@@ -22,12 +27,200 @@ import type {
     InvoiceSettlementAmountsPreviousAttributes,
     InvoiceSnapshotPreviousAttributes
 } from './types-40.js';
-import type { MetadataMap, MoneyValue, MerchantWebhookEnvelope, MoneyValuePreviousAttributes } from './types-48.js';
-import type { PlatformFeeRule, PricingAmounts, PlatformFeeRulePreviousAttributes } from './types-61.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-61.js';
+import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-62.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { ResponseMeta } from './types-68.js';
+import type { InvoiceLateFeePreviousAttributes, InvoiceLateFeePolicy } from './types-38.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { PricingAmountsPreviousAttributes } from './types-62.js';
-import type { WebhookInvoice } from './types-85.js';
+import type { WebhookInvoice } from './types-86.js';
+export type InventoryTransfersListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by inventory item. pattern: ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: InputValue<string>;
+    /**
+     * Filter by origin Location. pattern: ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id"?: InputValue<string>;
+    /**
+     * Filter by destination Location. pattern: ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id"?: InputValue<string>;
+    /**
+     * Filter by transfer status. Values are trimmed and deduplicated in first-seen order; empty or
+     * unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "draft", "in_transit", "partially_resolved", "closed". Value enum: "draft",
+     * "in_transit", "partially_resolved", "closed". anyOf[1] (Value): Array of string. minItems:
+     * 1. [] enum: "draft", "in_transit", "partially_resolved", "closed". anyOf[1][] (Value):
+     * string. Value enum: "draft", "in_transit", "partially_resolved", "closed". anyOf[2] (Value):
+     * string. Value enum: "draft", "in_transit", "partially_resolved", "closed".
+     */
+    "status"?: InputValue<("draft" | "in_transit" | "partially_resolved" | "closed")
+        | readonly ("draft" | "in_transit" | "partially_resolved" | "closed")[]>;
+    /**
+     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
+     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
+     * resources created before caller scoping under the original key. Returns current authorized
+     * resources, not the recorded response. A pending resource does not prove that the operation
+     * succeeded, and an empty list does not prove that it had no effect. A match can show
+     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
+     */
+    "idempotency_key"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive match on the caller-owned external reference ID. Must contain 1 to 255
+     * characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /** Search by inventory_transfer_id, external_reference_id, or note. maxLength: 255. */
+    "query"?: InputValue<string>;
+    /**
+     * Filter by how the transfer ended. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "received", "canceled", "received_with_cancellation", "returned",
+     * "lost", "mixed". Value enum: "received", "canceled", "received_with_cancellation",
+     * "returned", "lost", "mixed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed".
+     * anyOf[1][] (Value): string. Value enum: "received", "canceled",
+     * "received_with_cancellation", "returned", "lost", "mixed". anyOf[2] (Value): string. Value
+     * enum: "received", "canceled", "received_with_cancellation", "returned", "lost", "mixed".
+     */
+    "closed_reason"?: InputValue<("received" | "canceled" | "received_with_cancellation" | "returned" | "lost" | "mixed")
+        | readonly ("received" | "canceled" | "received_with_cancellation" | "returned" | "lost" | "mixed")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on departed_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "departed_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on departed_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "departed_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on received_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "received_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on received_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "received_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersReceiveParams = (InputValue<ReceiveInventoryTransferRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersReportLossParams = (InputValue<ReportInventoryTransferLossRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersReturnToOriginParams = (InputValue<ReturnInventoryTransferToOriginRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryTransfersUpdateParams = (InputValue<UpdateInventoryTransferRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 /** A bill issued to a customer. */
 export type Invoice = {
     /** Additional recipients copied on the invoice email and every reminder. [] (Value): string. */
@@ -52,6 +245,11 @@ export type Invoice = {
     "collection_block_status": "none" | "inventory_blocked" | "resolved" | (string & {});
     /** When the invoice was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
+    /**
+     * The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "currently_due_schedule_entry_id"?: string;
     /**
      * Summary of the billed customer. Returned only with expand=customer. Present only when
      * `expand` includes `customer`; `null` when expanded and there is no related customer.
@@ -333,8 +531,8 @@ export type InvoiceActivity = {
      * "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
      * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
      * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
-     * "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed",
-     * "other".
+     * "payment_canceled", "payment_returned", "reopened", "credit_note_allocated",
+     * "credit_note_allocation_reversed", "other".
      */
     "activity_type": "draft_created"
         | "issued"
@@ -362,6 +560,7 @@ export type InvoiceActivity = {
         | "late_fee_waived"
         | "credited"
         | "payment_failed"
+        | "payment_canceled"
         | "payment_returned"
         | "reopened"
         | "credit_note_allocated"
@@ -381,13 +580,30 @@ export type InvoiceActivity = {
     "actor_type"?: "merchant" | "buyer" | "system" | (string & {});
     /**
      * Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied,
-     * payment_failed, payment_returned, credit_note_allocated, credit_note_allocation_reversed,
-     * manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and
-     * late_fee_waived, and on updated when a card refund changed or a credit note refund was
-     * requested. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
+     * payment_failed, payment_canceled, payment_returned, credit_note_allocated,
+     * credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed,
+     * refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund
+     * changed or a credit note refund was requested. On payment_canceled this is the attempted
+     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
     "amount_money"?: MoneyValue;
+    /**
+     * Why the attempt ended. Present on payment_canceled. The value is expired when the attempt
+     * reached its expiry, or payment_canceled when no specific reason was recorded. Value enum:
+     * "requested_by_customer", "duplicate", "fraudulent", "abandoned", "invoice_payment_failed",
+     * "invoice_voided", "order_closed", "payment_canceled", "payment_returned", "expired".
+     */
+    "cancellation_reason"?: "requested_by_customer"
+        | "duplicate"
+        | "fraudulent"
+        | "abandoned"
+        | "invoice_payment_failed"
+        | "invoice_voided"
+        | "order_closed"
+        | "payment_canceled"
+        | "payment_returned"
+        | "expired"
+        | (string & {});
     /** Delivery channel. Present on delivery_sent and reminder_sent. Value enum: "email". */
     "channel"?: "email" | (string & {});
     /**
@@ -465,8 +681,8 @@ export type InvoiceActivity = {
      */
     "invoice_manual_payment_id"?: string;
     /**
-     * The payment attempt. Present on payment_attempt_started, payment_processing, and
-     * payment_failed. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
+     * The payment attempt. Present on payment_attempt_started, payment_processing, payment_failed,
+     * and payment_canceled. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
      */
     "invoice_payment_attempt_id"?: string;
     /**
@@ -479,7 +695,8 @@ export type InvoiceActivity = {
     "payment_failure_code"?: string;
     /**
      * Payment intent whose funds were applied or returned. Present on payment_applied and
-     * payment_returned. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * payment_returned, and on payment_canceled when an intent was linked. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
      */
     "payment_intent_id"?: string;
     /**
@@ -633,6 +850,7 @@ export type InvoiceCollectionBlockResolvedEvent = ((((Exclude<MerchantWebhookEnv
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -703,6 +921,7 @@ export type InvoiceCollectionBlockResolvedEvent = ((((Exclude<MerchantWebhookEnv
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -808,19 +1027,25 @@ export type InvoiceCollectionBlockResolvedInstalledMerchantsEvent = (Exclude<Par
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -1098,7 +1323,13 @@ export type InvoiceCollectionBlockResolvedInstalledMerchantsEvent = (Exclude<Par
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -1369,6 +1600,14 @@ export type InvoiceCollectionBlockResolvedInstalledMerchantsEvent = (Exclude<Par
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -1797,19 +2036,25 @@ export type InvoiceCollectionBlockResolvedMerchantEvent = (Exclude<MerchantWebho
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -2087,7 +2332,13 @@ export type InvoiceCollectionBlockResolvedMerchantEvent = (Exclude<MerchantWebho
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -2358,6 +2609,14 @@ export type InvoiceCollectionBlockResolvedMerchantEvent = (Exclude<MerchantWebho
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -2727,6 +2986,7 @@ export type InvoiceCollectionBlockedEvent = ((((Exclude<MerchantWebhookEnvelope 
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -2797,6 +3057,7 @@ export type InvoiceCollectionBlockedEvent = ((((Exclude<MerchantWebhookEnvelope 
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -2902,19 +3163,25 @@ export type InvoiceCollectionBlockedInstalledMerchantsEvent = (Exclude<PartnerWe
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -3192,7 +3459,13 @@ export type InvoiceCollectionBlockedInstalledMerchantsEvent = (Exclude<PartnerWe
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -3463,6 +3736,14 @@ export type InvoiceCollectionBlockedInstalledMerchantsEvent = (Exclude<PartnerWe
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -3891,19 +4172,25 @@ export type InvoiceCollectionBlockedMerchantEvent = (Exclude<MerchantWebhookEnve
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -4181,7 +4468,13 @@ export type InvoiceCollectionBlockedMerchantEvent = (Exclude<MerchantWebhookEnve
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -4452,6 +4745,14 @@ export type InvoiceCollectionBlockedMerchantEvent = (Exclude<MerchantWebhookEnve
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -5331,6 +5632,7 @@ export type InvoiceCreditedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -5401,6 +5703,7 @@ export type InvoiceCreditedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -5506,19 +5809,25 @@ export type InvoiceCreditedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -5796,7 +6105,13 @@ export type InvoiceCreditedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -6067,6 +6382,14 @@ export type InvoiceCreditedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -6495,19 +6818,25 @@ export type InvoiceCreditedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -6785,7 +7114,13 @@ export type InvoiceCreditedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -7056,6 +7391,14 @@ export type InvoiceCreditedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -9635,6 +9978,7 @@ export type InvoiceIssueFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -9705,6 +10049,7 @@ export type InvoiceIssueFailedEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -9810,19 +10155,25 @@ export type InvoiceIssueFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -10100,7 +10451,13 @@ export type InvoiceIssueFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -10371,6 +10728,14 @@ export type InvoiceIssueFailedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -10799,19 +11164,25 @@ export type InvoiceIssueFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -11089,7 +11460,13 @@ export type InvoiceIssueFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -11360,6 +11737,14 @@ export type InvoiceIssueFailedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -11729,6 +12114,7 @@ export type InvoiceIssuedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -11799,6 +12185,7 @@ export type InvoiceIssuedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -11904,19 +12291,25 @@ export type InvoiceIssuedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -12194,7 +12587,13 @@ export type InvoiceIssuedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -12465,6 +12864,14 @@ export type InvoiceIssuedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -12893,19 +13300,25 @@ export type InvoiceIssuedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -13183,7 +13596,13 @@ export type InvoiceIssuedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -13454,6 +13873,14 @@ export type InvoiceIssuedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -13890,6 +14317,7 @@ export type InvoiceLateFeeAssessedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -13960,6 +14388,7 @@ export type InvoiceLateFeeAssessedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -14065,19 +14494,25 @@ export type InvoiceLateFeeAssessedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -14355,7 +14790,13 @@ export type InvoiceLateFeeAssessedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -14626,6 +15067,14 @@ export type InvoiceLateFeeAssessedInstalledMerchantsEvent = (Exclude<PartnerWebh
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -15054,19 +15503,25 @@ export type InvoiceLateFeeAssessedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -15344,7 +15799,13 @@ export type InvoiceLateFeeAssessedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -15615,6 +16076,14 @@ export type InvoiceLateFeeAssessedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -15998,207 +16467,4 @@ export type InvoiceLateFeeDueEvent = ((((Exclude<MerchantWebhookEnvelope & objec
 })))
     & {
     "event_type": "invoice.late_fee_due";
-});
-/**
- * The `invoice.late_fee_due` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type InvoiceLateFeeDueInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  invoice_schedule_entry_id (Optional): string. The payment schedule entry this notice
-     * concerns. Omitted for invoices without a payment schedule. Example:
-     * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". object (Required): {@link WebhookInvoice}. The resource
-     * snapshot, without expansions. Webhooks omit these fields: `public_url`.
-     */
-    "data"?: {
-        /**
-         * The payment schedule entry this notice concerns. Omitted for invoices without a payment
-         * schedule. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         */
-        "invoice_schedule_entry_id"?: string;
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "invoice.late_fee_due". */
-    "event_type"?: "invoice.late_fee_due";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `invoice.late_fee_due` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type InvoiceLateFeeDueMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  invoice_schedule_entry_id (Optional): string. The payment schedule entry this notice
-     * concerns. Omitted for invoices without a payment schedule. Example:
-     * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". object (Required): {@link WebhookInvoice}. The resource
-     * snapshot, without expansions. Webhooks omit these fields: `public_url`.
-     */
-    "data"?: {
-        /**
-         * The payment schedule entry this notice concerns. Omitted for invoices without a payment
-         * schedule. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-         */
-        "invoice_schedule_entry_id"?: string;
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
-        "object": WebhookInvoice;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "invoice.late_fee_due". */
-    "event_type"?: "invoice.late_fee_due";
-});
-/**
- * A late fee for overdue invoices: a fixed amount or a percentage, a grace period in days, and
- * whether Flint applies it automatically.
- */
-export type InvoiceLateFeePolicy = ({
-    /**
-     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValue;
-    /**
-     * Whether Flint applies the one-time fee automatically after the grace period. Omission
-     * defaults to manual. Frozen when the invoice is issued. Default: "manual". Value enum:
-     * "manual", "automatic".
-     */
-    "application_mode"?: "manual" | "automatic" | (string & {});
-    /**
-     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
-     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
-     * at least 1 day. Format: int32. minimum: 0. maximum: 365.
-     */
-    "grace_period_days": number;
-    /**
-     * Percentage applied to the fee base_outstanding_money. maximum: 100. exclusiveMinimum: 0.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /** How the one-time late fee is calculated. Value enum: "fixed", "percentage". */
-    "type": "fixed" | "percentage" | (string & {});
-})
-    & ((Exclude<InvoiceLateFeePolicyFixed & object, readonly unknown[]>)
-    | (Exclude<InvoiceLateFeePolicyPercentage & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `fixed` variant of `InvoiceLateFeePolicy`. */
-export type InvoiceLateFeePolicyFixed = ({
-    /**
-     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Whether Flint applies the one-time fee automatically after the grace period. Omission
-     * defaults to manual. Frozen when the invoice is issued. Default: "manual". Value enum:
-     * "manual", "automatic".
-     */
-    "application_mode"?: "manual" | "automatic" | (string & {});
-    /**
-     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
-     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
-     * at least 1 day. Format: int32. minimum: 0. maximum: 365.
-     */
-    "grace_period_days": number;
-    /**
-     * Percentage applied to the fee base_outstanding_money. maximum: 100. exclusiveMinimum: 0.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /** How the one-time late fee is calculated. Value enum: "fixed". */
-    "type": "fixed" | (string & {});
-})
-    & (({
-    /** How the one-time late fee is calculated. Value enum: "fixed". */
-    "type": "fixed" | (string & {});
-    /**
-     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
-     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
-     * at least 1 day. Format: int32. minimum: 0. maximum: 365.
-     */
-    "grace_period_days": number;
-    /**
-     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-}));
-export type InvoiceLateFeePolicyFixedPreviousAttributes = ({
-    /**
-     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Whether Flint applies the one-time fee automatically after the grace period. Omission
-     * defaults to manual. Frozen when the invoice is issued. Value enum: "manual", "automatic".
-     * anyOf[1] (Value): string. Whether Flint applies the one-time fee automatically after the
-     * grace period. Omission defaults to manual. Frozen when the invoice is issued. Default:
-     * "manual". Value enum: "manual", "automatic". anyOf[2] (Value): null.
-     */
-    "application_mode"?: (("manual" | "automatic" | (string & {})) | (null));
-    /**
-     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
-     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
-     * at least 1 day. anyOf[1] (Value): integer. Calendar days from the start of due_date in the
-     * invoice timezone (UTC when absent) before a late fee is eligible. Never eligible before the
-     * due date ends. An on_receipt term requires at least 1 day. Format: int32. minimum: 0.
-     * maximum: 365. anyOf[2] (Value): null.
-     */
-    "grace_period_days"?: ((number) | (null));
-    /**
-     * Percentage applied to the fee base_outstanding_money. anyOf[1] (Value): number. Percentage
-     * applied to the fee base_outstanding_money. maximum: 100. exclusiveMinimum: 0. multipleOf:
-     * 0.0001. anyOf[2] (Value): null.
-     */
-    "percent"?: ((number) | (null));
-    /**
-     * How the one-time late fee is calculated. Value enum: "fixed". anyOf[1] (Value): string. How
-     * the one-time late fee is calculated. Value enum: "fixed". anyOf[2] (Value): null.
-     */
-    "type"?: (("fixed" | (string & {})) | (null));
-})
-    & ({
-    /**
-     * How the one-time late fee is calculated. Value enum: "fixed". anyOf[1] (Value): string. How
-     * the one-time late fee is calculated. Value enum: "fixed". anyOf[2] (Value): null.
-     */
-    "type"?: (("fixed" | (string & {})) | (null));
 });

@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PaymentReviewPaymentSummaryPreviousAttributesInput to PlatformFeeCanceledEventInput
+# PaymentProcessingFeeDetailInput to PendingPaymentActionSubjectPreviousAttributesInput
 
+- [PaymentProcessingFeeDetailInput](PaymentProcessingFeeDetailInput.md)
+- [PaymentRefundInput](PaymentRefundInput.md)
+- [PaymentRefundPreviousAttributesInput](PaymentRefundPreviousAttributesInput.md)
+- [PaymentReviewInput](PaymentReviewInput.md)
+- [PaymentReviewClosedInstalledMerchantsEventInput](PaymentReviewClosedInstalledMerchantsEventInput.md)
+- [PaymentReviewClosedMerchantEventInput](PaymentReviewClosedMerchantEventInput.md)
+- [PaymentReviewListResponseInput](PaymentReviewListResponseInput.md)
+- [PaymentReviewOpenedInstalledMerchantsEventInput](PaymentReviewOpenedInstalledMerchantsEventInput.md)
+- [PaymentReviewOpenedMerchantEventInput](PaymentReviewOpenedMerchantEventInput.md)
+- [PaymentReviewPaymentSummaryInput](PaymentReviewPaymentSummaryInput.md)
 - [PaymentReviewPaymentSummaryPreviousAttributesInput](PaymentReviewPaymentSummaryPreviousAttributesInput.md)
 - [PaymentReviewReopenedInstalledMerchantsEventInput](PaymentReviewReopenedInstalledMerchantsEventInput.md)
 - [PaymentReviewReopenedMerchantEventInput](PaymentReviewReopenedMerchantEventInput.md)
@@ -92,14 +102,4 @@
 - [PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributesInput](PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributesInput.md)
 - [PendingPaymentActionSubjectInput](PendingPaymentActionSubjectInput.md)
 - [PendingPaymentActionSubjectPreviousAttributesInput](PendingPaymentActionSubjectPreviousAttributesInput.md)
-- [PickupFulfillmentDetailsInput](PickupFulfillmentDetailsInput.md)
-- [PickupFulfillmentDetailsPreviousAttributesInput](PickupFulfillmentDetailsPreviousAttributesInput.md)
-- [PlaceCheckoutSessionOnAccountRequestInput](PlaceCheckoutSessionOnAccountRequestInput.md)
-- [PlatformFeeInput](PlatformFeeInput.md)
-- [PlatformFeeBalanceInput](PlatformFeeBalanceInput.md)
-- [PlatformFeeBalanceListResponseInput](PlatformFeeBalanceListResponseInput.md)
-- [PlatformFeeBalanceTransactionInput](PlatformFeeBalanceTransactionInput.md)
-- [PlatformFeeBalanceTransactionListResponseInput](PlatformFeeBalanceTransactionListResponseInput.md)
-- [PlatformFeeBalanceTransactionResponseInput](PlatformFeeBalanceTransactionResponseInput.md)
-- [PlatformFeeCanceledEventInput](PlatformFeeCanceledEventInput.md)
 

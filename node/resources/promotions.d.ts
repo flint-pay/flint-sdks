@@ -1,7 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Promotion } from '../declarations/types-62.js';
-import type { PromotionListResponse } from '../declarations/types-63.js';
+import type { Promotion, PromotionListResponse } from '../declarations/types-63.js';
 import type {
     PromotionResponse,
     PromotionsCreateParams,
@@ -11,7 +10,7 @@ import type {
     PromotionsUpdateParams
 } from '../declarations/types-64.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -33,37 +32,38 @@ export type {
     PromotionsGetParams,
     PromotionsListParams,
     PromotionsUpdateParams,
+    PromotionPercentOffMethodRequestInput,
     PromotionRuleGroupRequestInput,
     PromotionRuleRequestInput,
     PromotionRuleValueRequestInput,
     PromotionRecurrenceRequestInput,
+    PromotionRecurrenceOnceRequestInput,
     PromotionRecurrenceRepeatingRequestInput,
+    PromotionRecurrenceForeverRequestInput,
     PromotionScheduleRequestInput,
     PromotionRuleGroup,
     PromotionRule,
     PromotionRuleValue,
+    PromotionRecurrence,
+    PromotionRecurrenceOnce,
+    PromotionRecurrenceRepeating,
+    PromotionRecurrenceForever,
     PromotionSchedule,
     PromotionSchedulePatchInput
 } from '../declarations/types-64.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { Promotion, PromotionAmountOffMethodRequestInput, PromotionAmountOffMethod } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
+    Promotion,
     PromotionListResponse,
     PromotionApplicationMethodRequestInput,
-    PromotionPercentOffMethodRequestInput,
-    PromotionRecurrenceOnceRequestInput,
-    PromotionRecurrenceForeverRequestInput,
+    PromotionAmountOffMethodRequestInput,
     PromotionBuyXGetYMethodRequestInput,
     PromotionCodeRequestInput,
     PromotionCombinesWithRequestInput,
     PromotionExclusivityRequestInput,
     PromotionApplicationMethod,
     PromotionPercentOffMethod,
-    PromotionRecurrence,
-    PromotionRecurrenceOnce,
-    PromotionRecurrenceRepeating,
-    PromotionRecurrenceForever,
+    PromotionAmountOffMethod,
     PromotionBuyXGetYMethod,
     PromotionCode,
     PromotionCodesSummary,
@@ -76,22 +76,16 @@ export type {
     PromotionExclusivityRequest,
     PromotionExclusivityPatch
 } from '../declarations/types-63.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreatePromotionRequestInput } from '../declarations/types-14.js';
-export type {
-    MoneyValueInput,
-    MetadataRequestInput,
-    MoneyValue,
-    MetadataMap,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { UpdatePromotionRequestInput } from '../declarations/types-83.js';
+export type { UpdatePromotionRequestInput } from '../declarations/types-84.js';
 export type { CategoriesDeleteParams } from '../declarations/types-6.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreatePromotionRequest } from '../declarations/types-91.js';

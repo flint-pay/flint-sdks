@@ -1,7 +1,7 @@
-import { d325 as c0 } from '../descriptors/data/17.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d325 as d325 } from '../descriptors/data/17.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d327 as c0 } from '../descriptors/data/17.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d327 as d327 } from '../descriptors/data/17.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d325;
+const read = d327;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CreateImportRequest"]:c0()}); }
 export { codec as _validate };

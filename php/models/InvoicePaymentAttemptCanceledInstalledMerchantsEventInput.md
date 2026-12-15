@@ -54,6 +54,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `invoice_schedule_entry_id` | Optional | string or null | The schedule entry this attempt collects. Absent when the attempt collects the invoice balance. `invoice_schedule_entry_id`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributesinvoice_schedule_entry_id). |
 | `last_payment_error` | Optional | [PaymentErrorSummaryPreviousAttributesInput](../models/PaymentErrorSummaryPreviousAttributesInput.md#paymenterrorsummarypreviousattributesinput) or null | Why the payment failed. Present only when status is failed. |
 | `payment_intent_id` | Optional | string or null | The payment intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet. `payment_intent_id`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributespayment_intent_id). |
+| `payment_option` | Optional | string or null | The payment option for this attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail. Values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. `payment_option`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributespayment_option). |
 | `rail` | Optional | string or null | How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Values: `"card"`, `"ach_debit"`, `"gift_card"`. `rail`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributesrail). |
 | `settled_at` | Optional | string or null | When this attempt first settled successfully. Duplicate payment notifications preserve this timestamp. `settled_at`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributessettled_at). |
 | `started_at` | Optional | string or null | When the attempt was created. `started_at`: [declared alternatives](../models/InvoiceDeliveryAttemptFailedInstalledMerchantsEventInput.md#invoicedeliveryattemptfailedinstalledmerchantseventinputdataprevious_attributescreated_at). |
@@ -176,6 +177,20 @@ anyOf variant 1: The payment intent behind this attempt. Absent until payment st
 anyOf variant 2.
 
 - Value shape: null. The payment intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet. 
+
+### InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.data.previous_attributes.payment_option
+
+### InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.data.previous_attributes.payment_option variant 1
+
+anyOf variant 1: The payment option for this attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail..
+
+- Value shape: string. The payment option for this attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail. Values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`.
+
+### InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.data.previous_attributes.payment_option variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The payment option for this attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail. 
 
 ### InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.data.previous_attributes.rail
 

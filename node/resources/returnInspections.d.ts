@@ -12,7 +12,7 @@ import type {
     ReturnInspectionsGetParams,
     ReturnInspectionsListParams
 } from '../declarations/types-69.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,8 +36,8 @@ export type {
     ReturnInspectionLineItemRequestInput,
     ReturnInspectionLineItem
 } from '../declarations/types-69.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { CreateReturnInspectionResponse, CreateReturnInspectionRequestInput } from '../declarations/types-14.js';
 export type { DecideReturnInspectionLineItemResponse, DecideReturnInspectionLineItemRequestInput } from '../declarations/types-19.js';
 export type { GetReturnInspectionResponse } from '../declarations/types-30.js';
@@ -46,15 +46,16 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { ReturnSourceSystemRequestInput, ReturnSourceSystem } from '../declarations/types-71.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ReturnDisposition, ReturnActor, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { MetadataMap, MoneyValue } from '../declarations/types-48.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ReturnDisposition, ReturnActor, ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { MetadataMap } from '../declarations/types-48.js';
+export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateReturnInspectionRequest } from '../declarations/types-91.js';
 export { makeDecideReturnInspectionLineItemRequest } from '../declarations/types-92.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
-export { makeReturnInspectionLineItemRequest, makeReturnSourceSystemRequest } from '../declarations/types-99.js';
+export { makeReturnInspectionLineItemRequest } from '../declarations/types-99.js';
+export { makeReturnSourceSystemRequest } from '../declarations/types-100.js';
 export interface ReturnInspectionsResource {
     /**
  * Record an immutable inspection observation. Corrections supersede an earlier inspection instead

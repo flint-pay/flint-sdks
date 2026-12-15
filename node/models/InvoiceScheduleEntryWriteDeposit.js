@@ -1,13 +1,13 @@
-import { d9977 as c0, d9978 as c1 } from '../descriptors/data/460.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d1211 as c2 } from '../descriptors/data/62.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8505 as c3 } from '../descriptors/data/374.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8975 as c4, d8976 as c5, d8977 as c6, d8978 as c7, d8979 as c8, d8980 as c9, d8981 as c10 } from '../descriptors/data/404.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9997 as c11, d9998 as c12, d9999 as c13, d10000 as c14, d10001 as c15, d10003 as c16, d10004 as c17, d10005 as c18, d10006 as c19, d10007 as c20 } from '../descriptors/data/461.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d1211 as d1211 } from '../descriptors/data/62.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d10012 as c0, d10013 as c1 } from '../descriptors/data/462.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d1213 as c2 } from '../descriptors/data/62.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8530 as c3 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9010 as c4, d9011 as c5, d9012 as c6, d9013 as c7, d9014 as c8, d9015 as c9, d9016 as c10 } from '../descriptors/data/406.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10032 as c11, d10033 as c12, d10034 as c13, d10035 as c14, d10036 as c15, d10038 as c16, d10039 as c17, d10040 as c18, d10041 as c19, d10042 as c20 } from '../descriptors/data/463.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d1213 as d1213 } from '../descriptors/data/62.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1211;
+const read = d1213;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["InvoiceScheduleAmountSpecificationRequest"]:c0(),["InvoiceScheduleDueWrite"]:c1(),["InvoiceScheduleEntryWriteDeposit"]:c2(),["MoneyValue"]:c3(),["SharedCodec1796"]:c4(),["SharedCodec1797"]:c5(),["SharedCodec1798"]:c6(),["SharedCodec1799"]:c7(),["SharedCodec1800"]:c8(),["SharedCodec1801"]:c9(),["SharedCodec1802"]:c10(),["SharedCodec1817"]:c11(),["SharedCodec1818"]:c12(),["SharedCodec1819"]:c13(),["SharedCodec1820"]:c14(),["SharedCodec1821"]:c15(),["SharedCodec1827"]:c16(),["SharedCodec1828"]:c17(),["SharedCodec1829"]:c18(),["SharedCodec1830"]:c19(),["SharedCodec1831"]:c20()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["InvoiceScheduleAmountSpecificationRequest"]:c0(),["InvoiceScheduleDueWrite"]:c1(),["InvoiceScheduleEntryWriteDeposit"]:c2(),["MoneyValue"]:c3(),["SharedCodec1808"]:c4(),["SharedCodec1809"]:c5(),["SharedCodec1810"]:c6(),["SharedCodec1811"]:c7(),["SharedCodec1812"]:c8(),["SharedCodec1813"]:c9(),["SharedCodec1814"]:c10(),["SharedCodec1829"]:c11(),["SharedCodec1830"]:c12(),["SharedCodec1831"]:c13(),["SharedCodec1832"]:c14(),["SharedCodec1833"]:c15(),["SharedCodec1839"]:c16(),["SharedCodec1840"]:c17(),["SharedCodec1841"]:c18(),["SharedCodec1842"]:c19(),["SharedCodec1843"]:c20()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeInvoiceScheduleEntryWriteDeposit(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

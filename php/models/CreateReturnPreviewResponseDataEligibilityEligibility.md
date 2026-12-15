@@ -17,6 +17,7 @@ Response model.
 | `refund_estimate` | Required | [ReturnRefundEstimate](../models/ReturnRefundEstimate.md#returnrefundestimate) or null |  |
 | `selection` | Required | object and Alternative shapes (see declared variants) | The selection the preview was run for. Which order lines to check for return eligibility: all remaining fulfilled lines, or a specific list of lines. `selection`: [declared alternatives](../models/BuyerReturnPreviewResponseDataEligibilityEligibility.md#buyerreturnpreviewresponsedataeligibilityeligibilityselection). |
 | `status` | Required | string | Overall result for the selection. `review_required` when the lines differ. Values: `"eligible"`, `"ineligible"`, `"review_required"`. |
+| `unavailable_resolution_types` | Optional | Array of ([CreateReturnPreviewResponseDataEligibilityEligibilityUnavailableResolutionTypesItem](../models/CreateReturnPreviewResponseDataEligibilityEligibilityUnavailableResolutionTypesItem.md#createreturnpreviewresponsedataeligibilityeligibilityunavailableresolutiontypesitem) and [ReturnResolutionUnavailability](../models/ReturnResolutionUnavailability.md#returnresolutionunavailability)) | Resolutions the order's current payments cannot fund, regardless of return policy. Empty when payments allow every resolution type. A type excluded only by policy may still be available through a merchant_discretion override. |
 
 ### CreateReturnPreviewResponseDataEligibilityEligibility.policy_evaluation
 

@@ -3,8 +3,9 @@ import type { ClientOptions } from '../declarations/types-8.js';
 import type { CreateReturnPolicyResponse } from '../declarations/types-14.js';
 import type { DeleteReturnPolicyResponse } from '../declarations/types-19.js';
 import type { GetReturnPolicyResponse, GetReturnPolicyRevisionResponse } from '../declarations/types-30.js';
-import type { ListReturnPoliciesResponse, ListReturnPolicyRevisionsResponse } from '../declarations/types-42.js';
-import type { PublishReturnPolicyRevisionResponse } from '../declarations/types-64.js';
+import type { ListReturnPoliciesResponse } from '../declarations/types-42.js';
+import type { ListReturnPolicyRevisionsResponse } from '../declarations/types-43.js';
+import type { PublishReturnPolicyRevisionResponse } from '../declarations/types-65.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     ReturnPoliciesCreateParams,
@@ -15,11 +16,11 @@ import type {
     ReturnPoliciesListParams,
     ReturnPoliciesListRevisionsParams,
     ReturnPoliciesUpdateParams,
-    ReturnPolicy,
-    ReturnPolicyRevision
+    ReturnPolicy
 } from '../declarations/types-69.js';
-import type { UpdateReturnPolicyResponse } from '../declarations/types-83.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { ReturnPolicyRevision } from '../declarations/types-70.js';
+import type { UpdateReturnPolicyResponse } from '../declarations/types-84.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -41,10 +42,22 @@ export type {
     ReturnPoliciesDeleteParams,
     ReturnPoliciesGetParams,
     ReturnPoliciesGetRevisionParams,
-    ReturnPolicyRevision,
     ReturnPoliciesListParams,
     ReturnPoliciesListRevisionsParams,
-    ReturnPoliciesUpdateParams,
+    ReturnPoliciesUpdateParams
+} from '../declarations/types-69.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { CreateReturnPolicyResponse, CreateReturnPolicyRequestInput } from '../declarations/types-14.js';
+export type {
+    PublishReturnPolicyRevisionResponse,
+    PublishReturnPolicyRevisionRequestInput,
+    ReadinessMerchantAccountSession
+} from '../declarations/types-65.js';
+export type { DeleteReturnPolicyResponse } from '../declarations/types-19.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { GetReturnPolicyResponse, GetReturnPolicyRevisionResponse } from '../declarations/types-30.js';
+export type {
+    ReturnPolicyRevision,
     ReturnPolicyRevisionRequestInput,
     ReturnPolicyScopeRequestInput,
     ReturnPolicyScopeAllRequestInput,
@@ -54,24 +67,12 @@ export type {
     ReturnPolicyScope,
     ReturnPolicyScopeAll,
     ReturnPolicyScopeInclude
-} from '../declarations/types-69.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { CreateReturnPolicyResponse, CreateReturnPolicyRequestInput } from '../declarations/types-14.js';
-export type { PublishReturnPolicyRevisionResponse, PublishReturnPolicyRevisionRequestInput } from '../declarations/types-64.js';
-export type { DeleteReturnPolicyResponse } from '../declarations/types-19.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { GetReturnPolicyResponse, GetReturnPolicyRevisionResponse } from '../declarations/types-30.js';
-export type { ListReturnPoliciesResponse, ListReturnPolicyRevisionsResponse } from '../declarations/types-42.js';
-export type { UpdateReturnPolicyResponse, UpdateReturnPolicyRequestInput } from '../declarations/types-83.js';
+} from '../declarations/types-70.js';
+export type { ListReturnPoliciesResponse } from '../declarations/types-42.js';
+export type { ListReturnPolicyRevisionsResponse } from '../declarations/types-43.js';
+export type { UpdateReturnPolicyResponse, UpdateReturnPolicyRequestInput } from '../declarations/types-84.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type {
-    MetadataRequestInput,
-    MoneyValueInput,
-    MetadataMap,
-    MoneyValue,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type {
     ReturnRestockingFeePolicyRequestInput,
     ReturnShippingPolicyRequestInput,
@@ -80,11 +81,10 @@ export type {
     ReturnShippingPolicy,
     ReturnWindow
 } from '../declarations/types-71.js';
+export type { MoneyValueInput, NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateReturnPolicyRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
@@ -95,11 +95,9 @@ export {
     makeReturnPolicyRevisionRequest,
     makeReturnPolicyScopeAllRequest,
     makeReturnPolicyScopeIncludeRequest,
-    makeReturnPolicyScopeRequest,
-    makeReturnRestockingFeePolicyRequest,
-    makeReturnShippingPolicyRequest,
-    makeReturnWindowRequest
+    makeReturnPolicyScopeRequest
 } from '../declarations/types-99.js';
+export { makeReturnRestockingFeePolicyRequest, makeReturnShippingPolicyRequest, makeReturnWindowRequest } from '../declarations/types-100.js';
 export { makeUpdateReturnPolicyRequest } from '../declarations/types-102.js';
 export interface ReturnPoliciesResource {
     /**

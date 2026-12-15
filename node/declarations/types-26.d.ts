@@ -1,4 +1,9 @@
+import type { DeliverySelectionRecipientRequest, DeliverySelection, DeliverySelectionOrder } from './types-25.js';
+import type { ResponseMeta } from './types-68.js';
+import type { CheckoutSession } from './types-7.js';
+import type { DeliveryInventoryReservationSummary, DeliveryLocationSetsDeleteParams } from './types-21.js';
 import type { InputValue } from '../runtime.js';
+import type { CreateDeliverySelectionRequestInput, CreateDeliveryZoneRequestInput } from './types-10.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type {
     DeliveryPricingTierBand,
@@ -10,7 +15,8 @@ import type {
     DeliveryBusinessDayRangePreviousAttributes,
     DeliveryBusinessDayRangeRequestInput
 } from './types-19.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput, MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type {
     DeliveryPostalCodeCondition,
@@ -23,12 +29,102 @@ import type {
     DeliveryRadiusConditionRequestInput
 } from './types-24.js';
 import type { DeliveryCountryConditionRequestInput } from './types-20.js';
-import type { ResponseMeta } from './types-68.js';
-import type { CreateDeliveryZoneRequestInput, CreateDemoSessionRequestInput } from './types-10.js';
-import type { DeliveryLocationSetsDeleteParams } from './types-21.js';
 import type { UpdateDeliveryZoneRequestInput } from './types-82.js';
-import type { ResetDemoSessionRequestInput } from './types-67.js';
-import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
+/**
+ * Recipient details you supply with a delivery selection or subscription delivery: optional
+ * `name`, `email`, and `phone`.
+ */
+export type DeliverySelectionRecipientRequestInput = DeliverySelectionRecipientRequest;
+/** A response containing `DeliverySelection` data. */
+export type DeliverySelectionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The delivery choice
+     * selected for a checkout or order. Poll GET /v1/delivery-selections/{delivery_selection_id}
+     * or list delivery selections to read its current status.
+     */
+    "data": DeliverySelection;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Result of a checkout delivery selection request, returning the checkout session, order, delivery
+ * selection, and any inventory reservation summary.
+ */
+export type DeliverySelectionResult = {
+    /**
+     * The checkout session after the selection. A session in which a buyer completes an order's
+     * payment.
+     */
+    "checkout_session": CheckoutSession;
+    /**
+     * The selection now on the checkout. The delivery choice selected for a checkout or order.
+     * Poll GET /v1/delivery-selections/{delivery_selection_id} or list delivery selections to read
+     * its current status.
+     */
+    "delivery_selection": DeliverySelection;
+    /**
+     * The stock held for this selection for up to two minutes. If the hold expires before payment,
+     * Flint checks stock again. Omitted when the order holds no stock reservation, and for
+     * checkout credentials. The inventory reservation held for a delivery selection: its owner,
+     * status, and expiry.
+     */
+    "inventory_reservation"?: DeliveryInventoryReservationSummary;
+    /**
+     * The order after the selection, with delivery charges applied and tax recalculated. Render
+     * totals from it instead of reading the order again. When tax still needs input,
+     * order.tax.status says so. The complete order returned with a delivery selection.
+     * Credential-specific fields are omitted as annotated.
+     */
+    "order": DeliverySelectionOrder;
+};
+/** A response containing `DeliverySelectionResult` data. */
+export type DeliverySelectionResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of a checkout
+     * delivery selection request, returning the checkout session, order, delivery selection, and
+     * any inventory reservation summary.
+     */
+    "data": DeliverySelectionResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type DeliverySelectionsCreateParams = (InputValue<CreateDeliverySelectionRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type DeliverySelectionsGetParams = DisputesAcceptParams;
 export type DeliverySelectionsListParams = {
     /**
@@ -3275,127 +3371,4 @@ export type DemoSessionResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-export type DemoSessionsCreateParams = (InputValue<CreateDemoSessionRequestInput> | {
-    "template"?: never;
-})
-    & {
-    /**
-     * Challenge token from Flint's hosted bot check on the page that offers the demo. Flint
-     * identifies the demo client by its IP address.
-     */
-    "Flint-Challenge-Token": InputValue<string>;
-};
-export type DemoSessionsResetParams = (InputValue<ResetDemoSessionRequestInput> | {
-    "template"?: never;
-})
-    & {
-    /**
-     * Challenge token from Flint's hosted bot check on the page that offers the demo. Flint
-     * identifies the demo client by its IP address.
-     */
-    "Flint-Challenge-Token": InputValue<string>;
-};
-/** Takes stock off the origin location and puts it in transit. */
-export type DepartInventoryTransferRequest = {
-    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
-     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
-     * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_departed_quantity (Required): integer.
-     * Cumulative quantity that should have departed the origin. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. minimum: 0.
-     */
-    "lines": Array<{
-        /**
-         * Transfer line this action changes. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id": string;
-        /**
-         * Cumulative quantity that should have departed the origin. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_departed_quantity": number;
-    }>;
-    /**
-     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
-     * received the command as occurred_at and a null source_system. Where and when an inventory
-     * event happened: the source system, external actor, and time.
-     */
-    "provenance"?: InventoryProvenanceRequest;
-};
-/** Takes stock off the origin location and puts it in transit. */
-export type DepartInventoryTransferRequestInput = {
-    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
-     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
-     * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_departed_quantity (Required): integer.
-     * Cumulative quantity that should have departed the origin. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. minimum: 0.
-     */
-    "lines": Array<{
-        /**
-         * Transfer line this action changes. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id": string;
-        /**
-         * Cumulative quantity that should have departed the origin. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_departed_quantity": number;
-    }>;
-    /**
-     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
-     * received the command as occurred_at and a null source_system. Where and when an inventory
-     * event happened: the source system, external actor, and time.
-     */
-    "provenance"?: InventoryProvenanceRequestInput;
-};
-/**
- * A device registered to the merchant account by hardware fingerprint, optionally assigned to a
- * location. Registering a device doesn't take payments; a reader does.
- */
-export type Device = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Stable identifier of the device. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6". */
-    "device_id": string;
-    /**
-     * Identifier of the physical hardware, compared exactly. Only one active device can hold a
-     * fingerprint. Archiving the device releases it, so the field is omitted on archived devices
-     * and a new device can register the same hardware.
-     */
-    "hardware_fingerprint"?: string;
-    /**
-     * The Location the device is assigned to. Omitted when it has none. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** The merchant that owns the device. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /** Name you gave the device. */
-    "name": string;
-    /** Whether the device is in use or retired. Value enum: "active", "archived". */
-    "status": "active" | "archived" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Starts at 1 and goes up with each update and on archive. Send it as `expected_version` to
-     * apply an update only if nothing changed. Format: uint64. minimum: 1.
-     */
-    "version": number;
 };

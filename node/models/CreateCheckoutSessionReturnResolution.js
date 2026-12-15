@@ -1,14 +1,12 @@
-import { d8862 as c0 } from '../descriptors/data/398.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d272 as c1 } from '../descriptors/data/13.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8859 as c2, d8860 as c3, d8861 as c4 } from '../descriptors/data/397.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8695 as c5, d8696 as c6, d8697 as c7 } from '../descriptors/data/387.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8700 as c8, d8701 as c9 } from '../descriptors/data/388.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8713 as c10, d8714 as c11 } from '../descriptors/data/389.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d272 as d272 } from '../descriptors/data/13.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8897 as c0, d8895 as c9, d8896 as c10 } from '../descriptors/data/399.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d274 as c1 } from '../descriptors/data/13.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8724 as c2, d8725 as c3, d8726 as c4, d8727 as c5, d8728 as c6, d8729 as c7, d8730 as c8, d8731 as c11, d8732 as c12, d8733 as c13, d8737 as c14, d8738 as c15 } from '../descriptors/data/389.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8755 as c16, d8756 as c17 } from '../descriptors/data/391.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d274 as d274 } from '../descriptors/data/13.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d272;
+const read = d274;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CheckoutRedirectsRequest"]:c0(),["CreateCheckoutSessionReturnResolution"]:c1(),["SharedCodec377"]:c2(),["SharedCodec378"]:c3(),["SharedCodec379"]:c4(),["SharedCodec380"]:c5(),["SharedCodec381"]:c6(),["SharedCodec382"]:c7(),["SharedCodec385"]:c8(),["SharedCodec386"]:c9(),["SharedCodec397"]:c10(),["SharedCodec398"]:c11()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CheckoutRedirectsRequest"]:c0(),["CreateCheckoutSessionReturnResolution"]:c1(),["SharedCodec379"]:c2(),["SharedCodec380"]:c3(),["SharedCodec381"]:c4(),["SharedCodec382"]:c5(),["SharedCodec383"]:c6(),["SharedCodec384"]:c7(),["SharedCodec385"]:c8(),["SharedCodec386"]:c9(),["SharedCodec387"]:c10(),["SharedCodec388"]:c11(),["SharedCodec389"]:c12(),["SharedCodec390"]:c13(),["SharedCodec393"]:c14(),["SharedCodec394"]:c15(),["SharedCodec405"]:c16(),["SharedCodec406"]:c17()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreateCheckoutSessionReturnResolution(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

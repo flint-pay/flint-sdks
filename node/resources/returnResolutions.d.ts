@@ -3,15 +3,15 @@ import type { CancelReturnResolutionResponse } from '../declarations/types-5.js'
 import type { ClientOptions, ConfirmReturnResolutionResponse } from '../declarations/types-8.js';
 import type { CreateReturnResolutionResponse } from '../declarations/types-15.js';
 import type { GetReturnResolutionResponse } from '../declarations/types-30.js';
-import type { ListReturnResolutionsResponse } from '../declarations/types-42.js';
-import type { ReleaseReturnResolutionResponse } from '../declarations/types-66.js';
-import type { RequestOptions } from '../declarations/types-67.js';
-import type { RetryReturnResolutionResponse } from '../declarations/types-68.js';
-import type { ReturnResolution } from '../declarations/types-70.js';
+import type { ListReturnResolutionsResponse } from '../declarations/types-43.js';
+import type { ReleaseReturnResolutionResponse, RequestOptions } from '../declarations/types-67.js';
+import type { RetryReturnResolutionResponse, ReturnBalancePaymentLink, ReturnBalancePaymentLinkResponse } from '../declarations/types-68.js';
 import type {
+    ReturnResolution,
     ReturnResolutionsCancelParams,
     ReturnResolutionsConfirmParams,
     ReturnResolutionsCreateParams,
+    ReturnResolutionsCreatePaymentLinkParams,
     ReturnResolutionsGetParams,
     ReturnResolutionsListParams,
     ReturnResolutionsReleaseParams,
@@ -19,7 +19,7 @@ import type {
     ReturnResolutionsUpdateParams
 } from '../declarations/types-71.js';
 import type { UpdateReturnResolutionResponse } from '../declarations/types-84.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,8 +36,10 @@ export type {
 } from '../runtime.js';
 export type {
     ReturnResolutionsCancelParams,
+    ReturnResolution,
     ReturnResolutionsConfirmParams,
     ReturnResolutionsCreateParams,
+    ReturnResolutionsCreatePaymentLinkParams,
     ReturnResolutionsGetParams,
     ReturnResolutionsListParams,
     ReturnResolutionsReleaseParams,
@@ -46,20 +48,17 @@ export type {
     ReturnResolutionAdjustment,
     ReturnResolutionExecutionBlocker,
     ReturnResolutionLineItem,
+    ReturnReplacementLineItem,
     ReturnResolutionAdjustmentRequestInput,
     ReturnResolutionLineItemRequestInput,
-    ReturnResolutionLineItemRequest
-} from '../declarations/types-71.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type {
-    ReturnResolution,
-    ReturnReplacementLineItem,
     ReturnReplacementLineItemRequestInput,
     ReturnReplacementTaxRequestInput,
     ReturnReplacementLineItemInputVariantInput,
     ReturnReplacementLineItemInputBundleInput,
-    ReturnReplacementLineItemInputCustomInput
-} from '../declarations/types-70.js';
+    ReturnReplacementLineItemInputCustomInput,
+    ReturnResolutionLineItemRequest
+} from '../declarations/types-71.js';
+export type { RequestOptions, ReleaseReturnResolutionResponse, ReleaseReturnResolutionRequestInput } from '../declarations/types-67.js';
 export type { CancelReturnResolutionResponse, CancelReturnResolutionRequestInput, CancelReturnRequestInput } from '../declarations/types-5.js';
 export type { ConfirmReturnResolutionResponse, ClientOptions, ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
 export type {
@@ -68,32 +67,19 @@ export type {
     CreateReturnResolutionRequestStandardInput,
     CreateReturnResolutionRequestCorrectionInput
 } from '../declarations/types-15.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { GetReturnResolutionResponse } from '../declarations/types-30.js';
 export type {
-    ListReturnResolutionsResponse,
-    LineItemFulfillmentRequestModelInput,
-    LineItemFulfillmentOriginRequestModelInput
-} from '../declarations/types-42.js';
-export type {
-    ReleaseReturnResolutionResponse,
-    RefundLineItemAllocation,
-    RefundLineItemAdjustmentRefund,
-    RefundLineItemAdjustment,
-    RefundLineItemAutomaticRefund,
-    RefundLineItemModifierAllocation,
-    RefundTaxBreakdownRefund,
-    RefundTenderAllocation,
-    RefundUnissuedGiftCardRecovery,
-    ReleaseReturnResolutionRequestInput
-} from '../declarations/types-66.js';
-export type {
+    ReturnBalancePaymentLink,
+    ReturnBalancePaymentLinkResponse,
     RetryReturnResolutionResponse,
     ReturnActor,
+    ResourceReference,
     ResponseMeta,
     ResponseWarning,
     RetryReturnResolutionRequestInput
 } from '../declarations/types-68.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { GetReturnResolutionResponse } from '../declarations/types-30.js';
+export type { ListReturnResolutionsResponse } from '../declarations/types-43.js';
 export type {
     UpdateReturnResolutionResponse,
     UpdateReturnResolutionRequestInput,
@@ -101,19 +87,14 @@ export type {
     UpdateReturnResolutionLineItemRequestInput,
     UpdateReturnReplacementLineItemRequestInput,
     UpdateReturnReplacementLineItemInputVariantInput,
+    UpdateReturnReplacementLineItemInputBundleInput,
     UpdateReturnReplacementLineItemInputCustomInput,
     UpdateReturnResolutionLineItemRequest
 } from '../declarations/types-84.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type {
-    MoneyValue,
-    MetadataMap,
-    MoneyValueInput,
-    MetadataRequestInput,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MoneyValue, MoneyValueInput, NextAction } from '../declarations/types-49.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { ExpandedPaymentIntentSummary, ExpandedCustomerSummary, ExpandedOrderSummary } from '../declarations/types-28.js';
 export type {
     PaymentSourceSummary,
@@ -121,49 +102,60 @@ export type {
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-59.js';
-export type { Refund, RefundChargeAllocation, RefundAdjustmentReason, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { Refund, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type {
+    RefundChargeAllocation,
+    RefundLineItemAllocation,
+    RefundLineItemAdjustmentRefund,
+    RefundLineItemAdjustment,
+    RefundAdjustmentReason,
+    RefundLineItemAutomaticRefund,
+    RefundLineItemModifierAllocation,
+    RefundTaxBreakdownRefund,
+    RefundTenderAllocation,
+    RefundUnissuedGiftCardRecovery
+} from '../declarations/types-66.js';
 export type { CategoryReference, CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-73.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
-export type { PricingAmounts } from '../declarations/types-61.js';
+export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
 export type { PaymentRefund } from '../declarations/types-58.js';
-export type { SplitReversalReference } from '../declarations/types-74.js';
+export type { SplitReversalReference } from '../declarations/types-75.js';
 export type { OrderGiftCardAllocation } from '../declarations/types-51.js';
+export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-42.js';
 export type {
     OrderDraftLineItemTaxCalculationRequestModelInput,
     OrderDraftTaxComponentRequestModelInput,
     OrderDraftTaxJurisdictionRequestModelInput
 } from '../declarations/types-50.js';
-export type { NextAction } from '../declarations/types-49.js';
-export type { UpdateReturnReplacementLineItemInputBundleInput } from '../declarations/types-83.js';
-export { makeCancelReturnRequest, makeCancelReturnResolutionRequest } from '../declarations/types-87.js';
-export { makeConfirmReturnResolutionRequest } from '../declarations/types-88.js';
+export type { ImportsCancelParams } from '../declarations/types-33.js';
+export { makeCancelReturnRequest, makeCancelReturnResolutionRequest, makeConfirmReturnResolutionRequest } from '../declarations/types-88.js';
 export {
     makeCreateReturnResolutionRequest,
     makeCreateReturnResolutionRequestCorrection,
     makeCreateReturnResolutionRequestStandard
 } from '../declarations/types-91.js';
 export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel
-} from '../declarations/types-96.js';
-export { makeReleaseReturnResolutionRequest } from '../declarations/types-98.js';
+} from '../declarations/types-97.js';
 export {
+    makeReleaseReturnResolutionRequest,
     makeRetryReturnResolutionRequest,
     makeReturnReplacementLineItemInputBundle,
     makeReturnReplacementLineItemInputCustom,
-    makeReturnReplacementLineItemInputVariant,
+    makeReturnReplacementLineItemInputVariant
+} from '../declarations/types-99.js';
+export {
     makeReturnReplacementLineItemRequest,
     makeReturnReplacementTaxRequest,
     makeReturnResolutionAdjustmentRequest,
     makeReturnResolutionLineItemRequest
-} from '../declarations/types-99.js';
+} from '../declarations/types-100.js';
 export {
     makeUpdateReturnReplacementLineItemInputBundle,
     makeUpdateReturnReplacementLineItemInputCustom,
@@ -228,6 +220,26 @@ export interface ReturnResolutionsResource {
  * "ret_01ARZ3NDEKTSV4RRFFQ69G5FAV"}, { idempotencyKey: idempotencyKey })
  */
     create(params: ReturnResolutionsCreateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<ReturnResolution, CreateReturnResolutionResponse>>;
+    /**
+ * Creates a hosted payment link for the guest's balance on this return resolution's replacement
+ * order. Share it only with the buyer. The link expires after 30 days or at the return's earlier
+ * deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry
+ * with the same Idempotency-Key returns the original link with its original expiration.
+ *
+ * `POST /v1/return-resolutions/{return_resolution_id}/payment-link`
+ * @param return_resolution_id Flint return resolution ID. Must be a valid ID with prefix retres_.
+ * Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not
+ * exist return 404 RESOURCE_NOT_FOUND.
+ * @see
+ * https://developers.withflintpay.com/docs/api/return-resolutions#createReturnResolutionPaymentLink
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.returnResolutions.createPaymentLink("retres_01KEZF7C00C7RZJN31W9SGMEQ3", undefined, {
+ * idempotencyKey: idempotencyKey })
+ */
+    createPaymentLink(return_resolution_id: InputValue<string>, params?: ReturnResolutionsCreatePaymentLinkParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<ReturnBalancePaymentLink, ReturnBalancePaymentLinkResponse>>;
     /**
  * Retrieve one resolution with its amounts, adjustments, execution blockers, and linked refunds,
  * payments, and replacement order. Supports expand for those links.

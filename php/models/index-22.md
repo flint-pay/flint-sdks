@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# OAuthTokenResponseInput to OrderLineItemInput
+# OAuthTokenRequestDeviceCodeInput to OrderInventoryExceptionCreatedMerchantEventInput
 
+- [OAuthTokenRequestDeviceCodeInput](OAuthTokenRequestDeviceCodeInput.md)
+- [OAuthTokenRequestRefreshTokenInput](OAuthTokenRequestRefreshTokenInput.md)
+- [OAuthTokenRequestTokenExchangeInput](OAuthTokenRequestTokenExchangeInput.md)
 - [OAuthTokenResponseInput](OAuthTokenResponseInput.md)
 - [OnboardingAdvanceRequestInput](OnboardingAdvanceRequestInput.md)
 - [OnboardingProfileInput](OnboardingProfileInput.md)
@@ -99,7 +102,4 @@
 - [OrderHandoverRequestInput](OrderHandoverRequestInput.md)
 - [OrderInventoryExceptionCreatedInstalledMerchantsEventInput](OrderInventoryExceptionCreatedInstalledMerchantsEventInput.md)
 - [OrderInventoryExceptionCreatedMerchantEventInput](OrderInventoryExceptionCreatedMerchantEventInput.md)
-- [OrderInventoryExceptionResolvedInstalledMerchantsEventInput](OrderInventoryExceptionResolvedInstalledMerchantsEventInput.md)
-- [OrderInventoryExceptionResolvedMerchantEventInput](OrderInventoryExceptionResolvedMerchantEventInput.md)
-- [OrderLineItemInput](OrderLineItemInput.md)
 

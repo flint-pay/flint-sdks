@@ -1,23 +1,439 @@
-import type { InputValue } from '../runtime.js';
-import type { UpdateTaxCalculationCallbackRequestInput, UpdateTaxRegistrationRequestInput } from './types-84.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes, MerchantWebhookEnvelope } from './types-48.js';
-import type {
-    Address,
-    AddressPreviousAttributes,
-    AddressRequest,
-    AddressRequestInput,
-    AdvanceTestClockRequestInput
-} from './types-0.js';
-import type { ConnectTaxConnectionRequestInput } from './types-8.js';
-import type { CreateTaxRegistrationRequestInput, CreateTestClockRequestInput } from './types-16.js';
-import type {
-    DisconnectTaxConnectionRequestInput,
-    DocumentTaxID,
-    DocumentTaxIDRequestInput,
-    DocumentTaxIDPreviousAttributes
-} from './types-27.js';
 import type { ResponseMeta } from './types-68.js';
-import type { CustomerTaxID, CustomerTaxIDPreviousAttributes } from './types-18.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
+import type { TaxCalculationCallbackConfiguration, TaxCalculationCallback } from './types-79.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateTaxCalculationCallbackRequestInput, CreateTaxRegistrationRequestInput } from './types-16.js';
+import type { UpdateTaxCalculationCallbackRequestInput } from './types-84.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
+import type { ConnectTaxConnectionRequestInput } from './types-8.js';
+import type { DisconnectTaxConnectionRequestInput } from './types-27.js';
+import type { UpdateTaxRegistrationRequestInput } from './types-85.js';
+import type { DocumentTaxID, DocumentTaxIDRequestInput, DocumentTaxIDPreviousAttributes } from './types-28.js';
+export type TaxCalculationCallbackConfigurationPreviousAttributes = {
+    /**
+     * Largest request body Flint sends to your endpoint, in bytes, from 1 to 1048576. Defaults to
+     * 262144. anyOf[1] (Value): integer. Largest request body Flint sends to your endpoint, in
+     * bytes, from 1 to 1048576. Defaults to 262144. minimum: 1. maximum: 1048576. Default: 262144.
+     * anyOf[2] (Value): null.
+     */
+    "maximum_request_bytes"?: ((number) | (null));
+    /**
+     * Largest response body Flint accepts from your endpoint, in bytes, from 1 to 1048576.
+     * Defaults to 262144. anyOf[1] (Value): integer. Largest response body Flint accepts from your
+     * endpoint, in bytes, from 1 to 1048576. Defaults to 262144. minimum: 1. maximum: 1048576.
+     * Default: 262144. anyOf[2] (Value): null.
+     */
+    "maximum_response_bytes"?: ((number) | (null));
+    /**
+     * How Flint treats a redirect from your endpoint. Flint never follows redirects, so `reject`
+     * is the only value. Value enum: "reject". anyOf[1] (Value): string. How Flint treats a
+     * redirect from your endpoint. Flint never follows redirects, so `reject` is the only value.
+     * Default: "reject". Value enum: "reject". anyOf[2] (Value): null.
+     */
+    "redirect_policy"?: (("reject" | (string & {})) | (null));
+    /**
+     * How long Flint waits for each request to your endpoint, in seconds, from 0.1 to 10. Defaults
+     * to 3. anyOf[1] (Value): number. How long Flint waits for each request to your endpoint, in
+     * seconds, from 0.1 to 10. Defaults to 3. minimum: 0.1. maximum: 10. Default: 3. anyOf[2]
+     * (Value): null.
+     */
+    "request_timeout_seconds"?: ((number) | (null));
+    /**
+     * HTTPS endpoint that receives signed callback requests. anyOf[1] (Value): string. HTTPS
+     * endpoint that receives signed callback requests. Format: uri. minLength: 1. pattern:
+     * ^https://. Example: "https://example.com/receipt". anyOf[2] (Value): null.
+     */
+    "url"?: ((string) | (null));
+};
+/**
+ * Settings for a tax calculation callback: the endpoint `url` Flint calls, request timeout,
+ * request and response size limits, and redirect policy.
+ */
+export type TaxCalculationCallbackConfigurationRequestInput = {
+    /**
+     * Largest request body Flint sends to your endpoint, in bytes, from 1 to 1048576. Defaults to
+     * 262144. minimum: 1. maximum: 1048576. Default: 262144.
+     */
+    "maximum_request_bytes"?: number;
+    /**
+     * Largest response body Flint accepts from your endpoint, in bytes, from 1 to 1048576.
+     * Defaults to 262144. minimum: 1. maximum: 1048576. Default: 262144.
+     */
+    "maximum_response_bytes"?: number;
+    /**
+     * How Flint treats a redirect from your endpoint. Flint never follows redirects, so `reject`
+     * is the only value. Default: "reject". Value enum: "reject".
+     */
+    "redirect_policy"?: "reject";
+    /**
+     * How long Flint waits for each request to your endpoint, in seconds, from 0.1 to 10. Defaults
+     * to 3. minimum: 0.1. maximum: 10. Default: 3.
+     */
+    "request_timeout_seconds"?: number;
+    /**
+     * HTTPS endpoint that receives signed callback requests. Format: uri. minLength: 1. pattern:
+     * ^https://. Example: "https://example.com/receipt".
+     */
+    "url": string;
+};
+/**
+ * Result of checking the connection to a tax calculation callback endpoint, with its status,
+ * latency, HTTP status code, and failure category if it failed.
+ */
+export type TaxCalculationCallbackConnectionCheck = {
+    /** When Flint sent the connection check. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "checked_at": string;
+    /**
+     * Why the callback request failed and the action that can make the next one succeed. -
+     * `authentication_or_http_error`: Return a 2xx status after verifying the enabled signing
+     * methods. For a 401, check JWT verification with Flint's JWKS, issuer,
+     * tax_calculation_callback_id audience, expiration, and body_sha256 of the exact request
+     * bytes. For HMAC, check the shared secret and verify the raw body before parsing it. -
+     * `blocked_target`: Use a public HTTPS callback target allowed by Flint's outbound network
+     * policy. - `connection_error`: Restore network connectivity to the callback host, then test
+     * again. - `dns_error`: Fix the callback hostname or its DNS records, then test again. -
+     * `invalid_response`: Return a 2xx application/json response within maximum_response_bytes.
+     * For a test delivery, the body must also echo tax_calculation_evaluation_id with empty
+     * line_item_calculations and charge_calculations. Then test again. - `request_error`: Flint
+     * couldn't complete the request for another reason. Check the URL and your server logs, then
+     * test again. - `timeout`: Acknowledge the callback within its configured timeout, then test
+     * again. - `tls_error`: Fix the callback certificate and TLS configuration, then test again.
+     * Value enum: "authentication_or_http_error", "blocked_target", "connection_error",
+     * "dns_error", "invalid_response", "request_error", "timeout", "tls_error".
+     */
+    "failure_category"?: "authentication_or_http_error"
+        | "blocked_target"
+        | "connection_error"
+        | "dns_error"
+        | "invalid_response"
+        | "request_error"
+        | "timeout"
+        | "tls_error"
+        | (string & {});
+    /** HTTP status code your endpoint returned. Omitted when it returned no response. */
+    "http_status_code"?: number;
+    /**
+     * ID of the HMAC signing key that signed this request, as sent in the Flint-Signing-Key-Ids
+     * header. Empty for a JWT-only callback, which has no shared secret. Example:
+     * "cbkey_00112233445566778899aabb".
+     */
+    "key_id": string;
+    /** How long your endpoint took to answer, in milliseconds. Format: int64. */
+    "latency_milliseconds": number;
+    /**
+     * Whether your endpoint answered as the callback requires. - `succeeded`: Your endpoint
+     * answered as the request requires. - `failed`: The request failed. See `failure_category`.
+     * Value enum: "succeeded", "failed".
+     */
+    "status": "succeeded" | "failed" | (string & {});
+    /**
+     * ID of the callback that was called, beginning with `tcb_`. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "tax_calculation_callback_id": string;
+    /**
+     * ID of the callback revision that was called, beginning with `tcbr_`. Example:
+     * "tcbr_01KEZF7C00V2GHWCXVV2NCWX29".
+     */
+    "tax_calculation_callback_revision_id": string;
+};
+/** A response containing `TaxCalculationCallbackConnectionCheck` data. */
+export type TaxCalculationCallbackConnectionCheckResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of checking the
+     * connection to a tax calculation callback endpoint, with its status, latency, HTTP status
+     * code, and failure category if it failed.
+     */
+    "data": TaxCalculationCallbackConnectionCheck;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TaxCalculationCallbackCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": TaxCalculationCallbackConfiguration;
+            "created_at": string;
+            "current_tax_calculation_callback_revision_id": string;
+            "external_reference_id"?: string;
+            "key_id"?: string;
+            "name": string;
+            "secret"?: string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "inactive" | "active" | "archived" | (string & {});
+            "tax_calculation_callback_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_calculation_callback.created";
+})
+    & {
+    "event_type": "tax_calculation_callback.created";
+});
+export type TaxCalculationCallbackDeactivatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": TaxCalculationCallbackConfiguration;
+            "created_at": string;
+            "current_tax_calculation_callback_revision_id": string;
+            "external_reference_id"?: string;
+            "key_id"?: string;
+            "name": string;
+            "secret"?: string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "inactive" | "active" | "archived" | (string & {});
+            "tax_calculation_callback_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((TaxCalculationCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_tax_calculation_callback_revision_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "secret"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("inactive" | "active" | "archived" | (string & {})) | (null));
+            "tax_calculation_callback_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_calculation_callback.deactivated";
+})
+    & {
+    "event_type": "tax_calculation_callback.deactivated";
+});
+/** A page of `TaxCalculationCallback` objects. */
+export type TaxCalculationCallbackListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * TaxCalculationCallback}. An endpoint that supplies tax calculations.
+     */
+    "data": Array<TaxCalculationCallback>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `TaxCalculationCallback` data. */
+export type TaxCalculationCallbackResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. An endpoint that
+     * supplies tax calculations.
+     */
+    "data": TaxCalculationCallback;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Result of rotating a tax calculation callback's HMAC secret, including the new `key_id` and the
+ * new `secret`, which is returned only in this response.
+ */
+export type TaxCalculationCallbackSigningKey = {
+    /** ID of the new HMAC signing key. Example: "cbkey_00112233445566778899aabb". */
+    "key_id": string;
+    /**
+     * New HMAC shared secret. Returned only by this response. Returned only to the credential that
+     * created it, and omitted when another credential replays the request.
+     */
+    "secret"?: string;
+    /**
+     * ID of the callback whose secret was issued or rotated, beginning with `tcb_`. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "tax_calculation_callback_id": string;
+};
+/** A response containing `TaxCalculationCallbackSigningKey` data. */
+export type TaxCalculationCallbackSigningKeyRotationResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of rotating a tax
+     * calculation callback's HMAC secret, including the new `key_id` and the new `secret`, which
+     * is returned only in this response.
+     */
+    "data": TaxCalculationCallbackSigningKey;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Result of sending a test delivery to a tax calculation callback, with its status, latency, HTTP
+ * status code, and failure category if it failed.
+ */
+export type TaxCalculationCallbackTestDelivery = {
+    /**
+     * Why the callback request failed and the action that can make the next one succeed. -
+     * `authentication_or_http_error`: Return a 2xx status after verifying the enabled signing
+     * methods. For a 401, check JWT verification with Flint's JWKS, issuer,
+     * tax_calculation_callback_id audience, expiration, and body_sha256 of the exact request
+     * bytes. For HMAC, check the shared secret and verify the raw body before parsing it. -
+     * `blocked_target`: Use a public HTTPS callback target allowed by Flint's outbound network
+     * policy. - `connection_error`: Restore network connectivity to the callback host, then test
+     * again. - `dns_error`: Fix the callback hostname or its DNS records, then test again. -
+     * `invalid_response`: Return a 2xx application/json response within maximum_response_bytes.
+     * For a test delivery, the body must also echo tax_calculation_evaluation_id with empty
+     * line_item_calculations and charge_calculations. Then test again. - `request_error`: Flint
+     * couldn't complete the request for another reason. Check the URL and your server logs, then
+     * test again. - `timeout`: Acknowledge the callback within its configured timeout, then test
+     * again. - `tls_error`: Fix the callback certificate and TLS configuration, then test again.
+     * Value enum: "authentication_or_http_error", "blocked_target", "connection_error",
+     * "dns_error", "invalid_response", "request_error", "timeout", "tls_error".
+     */
+    "failure_category"?: "authentication_or_http_error"
+        | "blocked_target"
+        | "connection_error"
+        | "dns_error"
+        | "invalid_response"
+        | "request_error"
+        | "timeout"
+        | "tls_error"
+        | (string & {});
+    /** HTTP status code your endpoint returned. Omitted when it returned no response. */
+    "http_status_code"?: number;
+    /**
+     * ID of the HMAC signing key that signed this request, as sent in the Flint-Signing-Key-Ids
+     * header. Empty for a JWT-only callback, which has no shared secret. Example:
+     * "cbkey_00112233445566778899aabb".
+     */
+    "key_id": string;
+    /** How long your endpoint took to answer, in milliseconds. Format: int64. */
+    "latency_milliseconds": number;
+    /**
+     * Whether your endpoint answered as the callback requires. - `succeeded`: Your endpoint
+     * answered as the request requires. - `failed`: The request failed. See `failure_category`.
+     * Value enum: "succeeded", "failed".
+     */
+    "status": "succeeded" | "failed" | (string & {});
+    /**
+     * ID of the callback that was called, beginning with `tcb_`. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "tax_calculation_callback_id": string;
+    /**
+     * ID of the callback revision that was called, beginning with `tcbr_`. Example:
+     * "tcbr_01KEZF7C00V2GHWCXVV2NCWX29".
+     */
+    "tax_calculation_callback_revision_id": string;
+    /** When Flint sent the test delivery. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "tested_at": string;
+};
+/** A response containing `TaxCalculationCallbackTestDelivery` data. */
+export type TaxCalculationCallbackTestDeliveryResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of sending a test
+     * delivery to a tax calculation callback, with its status, latency, HTTP status code, and
+     * failure category if it failed.
+     */
+    "data": TaxCalculationCallbackTestDelivery;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TaxCalculationCallbackUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": TaxCalculationCallbackConfiguration;
+            "created_at": string;
+            "current_tax_calculation_callback_revision_id": string;
+            "external_reference_id"?: string;
+            "key_id"?: string;
+            "name": string;
+            "secret"?: string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "inactive" | "active" | "archived" | (string & {});
+            "tax_calculation_callback_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((TaxCalculationCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_tax_calculation_callback_revision_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "secret"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("inactive" | "active" | "archived" | (string & {})) | (null));
+            "tax_calculation_callback_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_calculation_callback.updated";
+})
+    & {
+    "event_type": "tax_calculation_callback.updated";
+});
+export type TaxCalculationCallbacksCheckConnectionParams = {};
+export type TaxCalculationCallbacksCreateParams = (InputValue<CreateTaxCalculationCallbackRequestInput>);
+export type TaxCalculationCallbacksCreateTestDeliveryParams = {};
 export type TaxCalculationCallbacksDeleteParams = {
     /** Current callback version. Format: uint64. minimum: 1. maximum: 9007199254740991. */
     "expected_version"?: InputValue<number>;
@@ -1219,500 +1635,4 @@ export type TaxRegistrationResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-/**
- * The buyer accounts for the tax under the reverse charge. Rows that carry it have
- * `taxability_reason` `reverse_charge` and no tax.
- */
-export type TaxReverseCharge = {
-    /**
-     * The customer's tax ID the reverse charge relied on. Frozen once the order is paid;
-     * recalculating tax before payment reads the customer's current tax IDs again. `null` when
-     * external tax sent a reverse charge and the customer has no tax ID for that country. anyOf[1]
-     * (Value): {@link CustomerTaxID}. A copy of one of the customer's `tax_identity.tax_ids`.
-     * Frozen once the order is paid; recalculating tax before payment reads the customer again.
-     * anyOf[2] (Value): null.
-     */
-    "customer_tax_id": ((CustomerTaxID) | (null));
-};
-export type TaxReverseChargePreviousAttributes = {
-    /**
-     * The customer's tax ID the reverse charge relied on. Frozen once the order is paid;
-     * recalculating tax before payment reads the customer's current tax IDs again. `null` when
-     * external tax sent a reverse charge and the customer has no tax ID for that country. anyOf[1]
-     * (Value): {@link CustomerTaxIDPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "customer_tax_id"?: ((CustomerTaxIDPreviousAttributes) | (null));
-};
-/**
- * Tax settings: whether tax is calculated by default and the default tax categories for line items
- * and delivery charges.
- */
-export type TaxSettings = {
-    /**
-     * The active tax calculation callback selected for this merchant and environment. Switching
-     * IDs is atomic. Omitted when no callback is selected. minLength: 1. Example:
-     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
-     */
-    "calculation_callback_id"?: string | null;
-    /**
-     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
-     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
-     * the orders of checkout sessions, payment links, and subscriptions that set none. A
-     * `provided` default applies only to orders you create; the orders Flint creates use automatic
-     * tax under it. Omitted when unset, which means automatic. The calculation an order uses when
-     * its request leaves `tax.calculation` unset.
-     */
-    "default_calculation"?: TaxDefaultCalculation;
-    /**
-     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
-     * default is set; the category then follows the method type: shipping for shipments, delivery
-     * for local delivery, and service_fee for pickup. Value enum: "service_fee", "shipping",
-     * "delivery", "handling", "surcharge", null.
-     */
-    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null | (string & {}) | null;
-    /**
-     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
-     * true.
-     */
-    "default_delivery_taxable"?: boolean;
-    /**
-     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
-     * individual line item or delivery charge is taxable. Turning it on, or changing the default
-     * calculation while it is on, needs what the default calculation uses: a selected tax
-     * calculation callback for an external `callback` default, and an active tax connection for
-     * any other, because the orders Flint creates use automatic tax under an automatic or
-     * `provided` default.
-     */
-    "default_enabled"?: boolean;
-    /**
-     * Flint line-item tax category. Effective settings return general when unset, matching the tax
-     * engine fallback. Value enum: "general", "physical_goods", "digital_goods", "software",
-     * "saas", "services", "professional_services", "food", "prepared_food", "clothing",
-     * "medical_goods", "admission".
-     */
-    "default_line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {});
-    /**
-     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
-     * when it is created, from a checkout session or payment link, or when tax is turned on later.
-     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
-     * price as including its tax. Subscription orders, including renewals, stay additive, and
-     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
-     */
-    "default_price_mode"?: "additive" | "inclusive" | (string & {});
-    /**
-     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
-     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
-     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
-     * and external tax are unchanged. Saved values take effect only when Flint enables this
-     * capability; until then the full charge is used. Open orders use the setting at their next
-     * calculation; committed tax keeps its basis. Value enum: "full_charge",
-     * "taxable_items_share".
-     */
-    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share" | (string & {});
-};
-/** Tax settings to change when updating settings. Send null for a category to clear it. */
-export type TaxSettingsRequest = {
-    /**
-     * The active tax calculation callback selected for this merchant and environment. Switching
-     * IDs is atomic. Omit to preserve the selection; send null to clear it. minLength: 1. Example:
-     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
-     */
-    "calculation_callback_id"?: string | null;
-    /**
-     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
-     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
-     * the orders of checkout sessions, payment links, and subscriptions that set none. A
-     * `provided` default applies only to orders you create; the orders Flint creates use automatic
-     * tax under it. Send null to clear it, which means automatic. While `default_enabled` is on, a
-     * `callback` default needs a selected tax calculation callback, and clearing
-     * `calculation_callback_id` is refused; any other default needs an active tax connection.
-     * anyOf[1] (Value): {@link TaxDefaultCalculation}. The calculation an order uses when its
-     * request leaves `tax.calculation` unset. anyOf[2] (Value): null.
-     */
-    "default_calculation"?: ((TaxDefaultCalculation) | (null));
-    /**
-     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
-     * default is set; the category then follows the method type: shipping for shipments, delivery
-     * for local delivery, and service_fee for pickup. Send null to clear it. Value enum:
-     * "service_fee", "shipping", "delivery", "handling", "surcharge", null.
-     */
-    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null | (string & {}) | null;
-    /**
-     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
-     * true.
-     */
-    "default_delivery_taxable"?: boolean;
-    /**
-     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
-     * individual line item or delivery charge is taxable. Turning it on, or changing the default
-     * calculation while it is on, needs what the default calculation uses: a selected tax
-     * calculation callback for an external `callback` default, and an active tax connection for
-     * any other, because the orders Flint creates use automatic tax under an automatic or
-     * `provided` default.
-     */
-    "default_enabled"?: boolean;
-    /**
-     * Flint line-item tax category. Effective settings return general when unset, matching the tax
-     * engine fallback. Send null to clear it. Value enum: "general", "physical_goods",
-     * "digital_goods", "software", "saas", "services", "professional_services", "food",
-     * "prepared_food", "clothing", "medical_goods", "admission", null.
-     */
-    "default_line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | null
-        | (string & {})
-        | null;
-    /**
-     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
-     * when it is created, from a checkout session or payment link, or when tax is turned on later.
-     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
-     * price as including its tax. Subscription orders, including renewals, stay additive, and
-     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
-     */
-    "default_price_mode"?: "additive" | "inclusive" | (string & {});
-    /**
-     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
-     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
-     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
-     * and external tax are unchanged. Saved values take effect only when Flint enables this
-     * capability; until then the full charge is used. Open orders use the setting at their next
-     * calculation; committed tax keeps its basis. Value enum: "full_charge",
-     * "taxable_items_share".
-     */
-    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share" | (string & {});
-};
-/** Tax settings to change when updating settings. Send null for a category to clear it. */
-export type TaxSettingsRequestInput = {
-    /**
-     * The active tax calculation callback selected for this merchant and environment. Switching
-     * IDs is atomic. Omit to preserve the selection; send null to clear it. minLength: 1. Example:
-     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
-     */
-    "calculation_callback_id"?: string | null;
-    /**
-     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
-     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
-     * the orders of checkout sessions, payment links, and subscriptions that set none. A
-     * `provided` default applies only to orders you create; the orders Flint creates use automatic
-     * tax under it. Send null to clear it, which means automatic. While `default_enabled` is on, a
-     * `callback` default needs a selected tax calculation callback, and clearing
-     * `calculation_callback_id` is refused; any other default needs an active tax connection.
-     * anyOf[1] (Value): {@link TaxDefaultCalculationRequestInput}. The calculation an order uses
-     * when its request leaves `tax.calculation` unset. anyOf[2] (Value): null.
-     */
-    "default_calculation"?: ((TaxDefaultCalculationRequestInput) | (null));
-    /**
-     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
-     * default is set; the category then follows the method type: shipping for shipments, delivery
-     * for local delivery, and service_fee for pickup. Send null to clear it. Value enum:
-     * "service_fee", "shipping", "delivery", "handling", "surcharge", null.
-     */
-    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null;
-    /**
-     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
-     * true.
-     */
-    "default_delivery_taxable"?: boolean;
-    /**
-     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
-     * individual line item or delivery charge is taxable. Turning it on, or changing the default
-     * calculation while it is on, needs what the default calculation uses: a selected tax
-     * calculation callback for an external `callback` default, and an active tax connection for
-     * any other, because the orders Flint creates use automatic tax under an automatic or
-     * `provided` default.
-     */
-    "default_enabled"?: boolean;
-    /**
-     * Flint line-item tax category. Effective settings return general when unset, matching the tax
-     * engine fallback. Send null to clear it. Value enum: "general", "physical_goods",
-     * "digital_goods", "software", "saas", "services", "professional_services", "food",
-     * "prepared_food", "clothing", "medical_goods", "admission", null.
-     */
-    "default_line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | null;
-    /**
-     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
-     * when it is created, from a checkout session or payment link, or when tax is turned on later.
-     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
-     * price as including its tax. Subscription orders, including renewals, stay additive, and
-     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
-     */
-    "default_price_mode"?: "additive" | "inclusive";
-    /**
-     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
-     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
-     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
-     * and external tax are unchanged. Saved values take effect only when Flint enables this
-     * capability; until then the full charge is used. Open orders use the setting at their next
-     * calculation; committed tax keeps its basis. Value enum: "full_charge",
-     * "taxable_items_share".
-     */
-    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share";
-};
-/**
- * A sandbox clock that customers created on it, and their subscriptions, read as the current time.
- */
-export type TestClock = {
-    /**
-     * When the test clock was created, in real time. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "created_at": string;
-    /**
-     * The time the test clock shows. Customers created on the clock, and their subscriptions,
-     * treat it as the current time. After you advance the clock, `frozen_at` is the time you
-     * advanced it to, while `status` is `advancing` and after. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "frozen_at": string;
-    /**
-     * Your label for the test clock. Omitted when you didn't set one. minLength: 1. maxLength:
-     * 255.
-     */
-    "name"?: string;
-    /**
-     * Where the test clock is in its lifecycle. Read it before advancing, and after an advance
-     * until it's `ready` or `failed`. Value enum: "ready", "advancing", "failed", "archived".
-     */
-    "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-    /** Unique identifier for the test clock. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". */
-    "test_clock_id": string;
-    /**
-     * When the test clock last changed, in real time. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-export type TestClockAdvancingEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "frozen_at"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.advancing";
-})
-    & {
-    "event_type": "test_clock.advancing";
-});
-export type TestClockArchivedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "frozen_at"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.archived";
-})
-    & {
-    "event_type": "test_clock.archived";
-});
-export type TestClockCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.created";
-})
-    & {
-    "event_type": "test_clock.created";
-});
-export type TestClockFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "frozen_at"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.failed";
-})
-    & {
-    "event_type": "test_clock.failed";
-});
-/** A page of `TestClock` objects. */
-export type TestClockListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * TestClock}. A sandbox clock that customers created on it, and their subscriptions, read as
-     * the current time.
-     */
-    "data": Array<TestClock>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type TestClockReadyEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "frozen_at"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.ready";
-})
-    & {
-    "event_type": "test_clock.ready";
-});
-/** A response containing `TestClock` data. */
-export type TestClockResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A sandbox clock that
-     * customers created on it, and their subscriptions, read as the current time.
-     */
-    "data": TestClock;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type TestClocksAdvanceParams = (InputValue<AdvanceTestClockRequestInput>);
-export type TestClocksCreateParams = (InputValue<CreateTestClockRequestInput>);
-export type TestClocksDeleteParams = {
-    /**
-     * Optional version most recently read. A stale value fails with `VERSION_CONFLICT` and the
-     * current version. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
 };

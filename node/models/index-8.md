@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CreateInvoicePaymentTermRequestInput to CreatePackageRequestCreatedInput
+# CreateInvoiceIssueRequestInput to CreatePackageItemRequestInput
 
+- [CreateInvoiceIssueRequestInput](CreateInvoiceIssueRequestInput.md)
+- [CreateInvoiceManualPaymentRequest](CreateInvoiceManualPaymentRequest.md)
+- [CreateInvoiceManualPaymentRequestInput](CreateInvoiceManualPaymentRequestInput.md)
+- [CreateInvoicePaymentTermRequest](CreateInvoicePaymentTermRequest.md)
 - [CreateInvoicePaymentTermRequestInput](CreateInvoicePaymentTermRequestInput.md)
 - [CreateInvoiceQuickPayRequest](CreateInvoiceQuickPayRequest.md)
 - [CreateInvoiceQuickPayRequestInput](CreateInvoiceQuickPayRequestInput.md)
@@ -98,8 +102,4 @@
 - [CreateOrderTipPercentInput](CreateOrderTipPercentInput.md)
 - [CreatePackageItemRequest](CreatePackageItemRequest.md)
 - [CreatePackageItemRequestInput](CreatePackageItemRequestInput.md)
-- [CreatePackageRequest](CreatePackageRequest.md)
-- [CreatePackageRequestInput](CreatePackageRequestInput.md)
-- [CreatePackageRequestCreated](CreatePackageRequestCreated.md)
-- [CreatePackageRequestCreatedInput](CreatePackageRequestCreatedInput.md)
 

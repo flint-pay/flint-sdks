@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# DeliveryDistanceInput to DeliveryPreviewInput
+# DeliveryCustomerBooleanConditionPreviousAttributesInput to DeliveryPostalCodeValueInput
 
+- [DeliveryCustomerBooleanConditionPreviousAttributesInput](DeliveryCustomerBooleanConditionPreviousAttributesInput.md)
+- [DeliveryCustomerSegmentConditionInput](DeliveryCustomerSegmentConditionInput.md)
+- [DeliveryCustomerSegmentConditionPreviousAttributesInput](DeliveryCustomerSegmentConditionPreviousAttributesInput.md)
 - [DeliveryDistanceInput](DeliveryDistanceInput.md)
 - [DeliveryDistancePreviousAttributesInput](DeliveryDistancePreviousAttributesInput.md)
 - [DeliveryDistanceRequestInput](DeliveryDistanceRequestInput.md)
@@ -99,7 +102,4 @@
 - [DeliveryPostalCodeConditionPreviousAttributesInput](DeliveryPostalCodeConditionPreviousAttributesInput.md)
 - [DeliveryPostalCodeConditionRequestInput](DeliveryPostalCodeConditionRequestInput.md)
 - [DeliveryPostalCodeValueInput](DeliveryPostalCodeValueInput.md)
-- [DeliveryPostalCodeValuePreviousAttributesInput](DeliveryPostalCodeValuePreviousAttributesInput.md)
-- [DeliveryPostalCodeValueRequestInput](DeliveryPostalCodeValueRequestInput.md)
-- [DeliveryPreviewInput](DeliveryPreviewInput.md)
 

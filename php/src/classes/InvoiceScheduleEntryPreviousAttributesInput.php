@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read InvoiceScheduleAmountSpecificationPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $amount_specification
+ * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $collection_pending_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $credited_money
  * @property-read InvoiceScheduleDuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $due
  * @property-read string|null $invoice_schedule_entry_id
@@ -14,7 +15,7 @@ namespace Flint;
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $written_off_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class InvoiceScheduleEntryPreviousAttributesInput extends Model {
-    /** @param array{'amount_specification'?: InvoiceScheduleAmountSpecificationPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'credited_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'due'?: InvoiceScheduleDuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'invoice_schedule_entry_id'?: string|null, 'kind'?: string|null, 'outstanding_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'paid_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'status'?: string|null, 'total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'written_off_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
+    /** @param array{'amount_specification'?: InvoiceScheduleAmountSpecificationPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'collection_pending_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'credited_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'due'?: InvoiceScheduleDuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'invoice_schedule_entry_id'?: string|null, 'kind'?: string|null, 'outstanding_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'paid_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'status'?: string|null, 'total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'written_off_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceScheduleEntryPreviousAttributesInput')); }
     /** How the entry's amount is set: a fixed amount, a percent of the invoice total, or the remaining balance. anyOf[1] (Value): {@see InvoiceScheduleAmountSpecificationPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return InvoiceScheduleAmountSpecificationPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -22,6 +23,12 @@ final class InvoiceScheduleEntryPreviousAttributesInput extends Model {
      */
     public function getAmountSpecification(): mixed { return $this->get('amount_specification'); }
     public function hasAmountSpecification(): bool { return $this->has('amount_specification'); }
+    /** The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+     * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
+     * @throws SdkError When collection_pending_money is omitted; use hasCollectionPendingMoney() or valueOrDefault().
+     */
+    public function getCollectionPendingMoney(): mixed { return $this->get('collection_pending_money'); }
+    public function hasCollectionPendingMoney(): bool { return $this->has('collection_pending_money'); }
     /** Credit note credit allocated to this entry, minus reversed allocations. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When credited_money is omitted; use hasCreditedMoney() or valueOrDefault().

@@ -6,7 +6,7 @@ namespace Flint;
  * @property-read ?string $bank_name
  * @property-read ?string $country
  * @property-read ?string $created_at
- * @property-read string $currency
+ * @property-read ?string $currency
  * @property-read bool $is_default_for_currency
  * @property-read ?string $last4
  * @property-read string $payout_destination_id
@@ -16,7 +16,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class ExpandedPayoutDestinationSummary extends Model {
-    /** @param array{'available_payout_methods': list<string>, 'bank_name'?: string, 'country'?: string, 'created_at'?: string, 'currency': string, 'is_default_for_currency': bool, 'last4'?: string, 'payout_destination_id': string, 'status': string, 'type': string, 'updated_at'?: string, 'version': int, ...}|object $values */
+    /** @param array{'available_payout_methods': list<string>, 'bank_name'?: string, 'country'?: string, 'created_at'?: string, 'currency'?: string, 'is_default_for_currency': bool, 'last4'?: string, 'payout_destination_id': string, 'status': string, 'type': string, 'updated_at'?: string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ExpandedPayoutDestinationSummary')); }
     /** Payout methods available through Flint for this destination. Only standard is currently available. [] enum: "standard". [] (Value): string.  Value enum: "standard".
      * @return list<string>
@@ -38,10 +38,10 @@ final class ExpandedPayoutDestinationSummary extends Model {
      */
     public function getCreatedAt(): ?string { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
-    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * @return string
+    /** Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * @return ?string
      */
-    public function getCurrency(): string { return $this->get('currency'); }
+    public function getCurrency(): ?string { return $this->get('currency'); }
     public function hasCurrency(): bool { return $this->has('currency'); }
     /** Whether this is the default destination for its currency. Scheduled payouts, and payouts created without payout_destination_id, go to the default, and only an active destination can be it.
      * @return bool

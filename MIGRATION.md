@@ -1,6 +1,6 @@
 # SDK 8.0.0
 
-This guide covers upgrading from `7.0.0` to the `8.0.0-beta.19` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.19` or `flintpay/flint:8.0.0-beta.19`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
+Install `@flintpay/node@8.0.0` or `flintpay/flint:8.0.0`. Both SDKs send `Flint-Version: 2026-12-14`. See [`sdk.lock.json`](sdk.lock.json) for the pinned Flint revision. When upgrading from `7.0.0`, apply the changes throughout this guide. When upgrading from an 8.0.0 prerelease, start with the changes that shipped after your installed version.
 
 TypeScript reports most of these changes as compile errors, so run `tsc` after upgrading and work through the output. PHP reports them when the call runs; use the search patterns in [Finding call sites](#finding-call-sites).
 
@@ -14,6 +14,12 @@ What changed, most common first:
 - [Results](#results-carry-lastresponse): results carry `lastResponse`, and the `*WithResponse` methods are removed.
 - [Credentials](#credentials): a credential option passed empty throws instead of falling back to the environment.
 - [Type names](#type-names), [examples](#examples-and-the-default-host), [packaging](#packaging) and [API contract changes](#api-contract-changes-in-800).
+
+## Changes in 8.0.0
+
+- Webhook endpoints keep their existing API version until you update them. Verify and decode test deliveries for the date each endpoint pins before upgrading its receiver.
+- Review the return types for `orders.get`, `paymentIntents.get`, and `tickets.lookup` before upgrading from beta.19. Update PHP class checks and replace imports of `PaymentIntentWithCollection` with the model returned by the operation you call.
+- Rebuild synthetic Checkout, Subscription, and gift card selection models against the stable type declarations. Handle absent `currency` on payout destinations and review dispatch on `ErrorDetail.current_resource`.
 
 ## Changes in 8.0.0-beta.19
 

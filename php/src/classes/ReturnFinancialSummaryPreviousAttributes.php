@@ -37,7 +37,7 @@ final class ReturnFinancialSummaryPreviousAttributes extends Model {
      */
     public function getDueFromBuyerMoney(): MoneyValuePreviousAttributes|null { return $this->get('due_from_buyer_money'); }
     public function hasDueFromBuyerMoney(): bool { return $this->has('due_from_buyer_money'); }
-    /** Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** Amount still owed on confirmed, non-canceled resolutions after successful refunds and dispute coverage. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getDueToBuyerMoney(): MoneyValuePreviousAttributes|null { return $this->get('due_to_buyer_money'); }

@@ -1,21 +1,25 @@
+import type { BundleComponent, BundleComponentPreviousAttributes } from './types-1.js';
+import type { Image } from './types-32.js';
+import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } from './types-51.js';
+import type { ReturnReasonSummary, ReturnReason, ReturnReasonPreviousAttributes, ReturnPolicyRevision } from './types-70.js';
+import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
 import type {
-    ReturnHandoffDestinationPreviousAttributes,
+    ReturnEligibilityLineItemRequest,
+    ReturnEligibilityLineItemRequestModelInput,
     ReturnDisposition,
     ReturnDispositionPreviousAttributes,
     ReturnActor,
     ReturnActorPreviousAttributes
 } from './types-68.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type {
     ReturnSourceSystem,
     ReturnSourceSystemPreviousAttributes,
-    ReturnRestockingFeePolicy,
-    ReturnShippingPolicy,
-    ReturnWindow,
-    ReturnRestockingFeePolicyRequestInput,
-    ReturnShippingPolicyRequestInput,
-    ReturnWindowRequestInput
+    ReturnResolutionUnavailability,
+    ReturnResolutionUnavailabilityPreviousAttributes
 } from './types-71.js';
-import type { MerchantWebhookEnvelope, MoneyValue, MoneyValuePreviousAttributes, MetadataMap } from './types-48.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookSnapshotReturnDisposition } from './types-86.js';
 import type { InputValue } from '../runtime.js';
@@ -23,15 +27,415 @@ import type { CreateReturnInspectionRequestInput, CreateReturnPolicyRequestInput
 import type { DecideReturnInspectionLineItemRequestInput } from './types-19.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
-import type { BundleComponent, BundleComponentPreviousAttributes } from './types-1.js';
 import type { Fulfillment, FulfillmentPreviousAttributes } from './types-29.js';
-import type { Image } from './types-32.js';
-import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } from './types-51.js';
-import type { ReturnReason, ReturnReasonPreviousAttributes } from './types-70.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
 import type { ImagePreviousAttributes } from './types-33.js';
-import type { PublishReturnPolicyRevisionRequestInput } from './types-64.js';
-import type { UpdateReturnPolicyRequestInput } from './types-83.js';
+import type { PublishReturnPolicyRevisionRequestInput } from './types-65.js';
+import type { UpdateReturnPolicyRequestInput } from './types-84.js';
+/**
+ * Return eligibility for one order line item, with the line's details, suggested return reasons,
+ * and whether self-service returns are enabled.
+ */
+export type ReturnEligibilityPreviewLineItem = {
+    /**
+     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
+     * item included in a bundle.
+     */
+    "bundle_components": Array<BundleComponent>;
+    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /**
+     * Whether the buyer can request this line themselves, through a customer session, right now.
+     * False when no policy covers the item, when it is not eligible, or when the store offers no
+     * reason for it. Read eligibility.reason and ineligibility_reason to say why.
+     */
+    "can_buyer_request": boolean;
+    /** Description of the item as sold. */
+    "description"?: string;
+    /**
+     * How the policy judged this line. Whether a return line is eligible under policy, with the
+     * eligible quantity, allowed resolution types, and any policy adjustments.
+     */
+    "eligibility": ReturnLineItemEligibility;
+    /**
+     * Available alternatives for an exchange of this product. Empty when alternatives were omitted
+     * from the request or none are available. [] (Value): {@link ReturnExchangeVariant}. One
+     * in-stock or untracked alternative variant of the returned product. Price and stock can
+     * change before resolution.
+     */
+    "exchange_variants": Array<ReturnExchangeVariant>;
+    /**
+     * ID of the fulfillment the units were delivered in. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id": string;
+    /** Image of the item as sold. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Modifiers selected on the order line, with their prices. [] (Value): {@link
+     * OrderLineItemModifier}. A modifier selected on an order line item.
+     */
+    "modifiers": Array<OrderLineItemModifier>;
+    /** Name of the item as sold. */
+    "name": string;
+    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
+    "order_line_item_id": string;
+    /**
+     * ID of the catalog product the item was sold from. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "requested_quantity"?: number;
+    /**
+     * Variant options selected for the item, such as size and color. [] (Value): {@link
+     * SelectedProductOption}. An option and value chosen for a product variant, such as size
+     * Large.
+     */
+    "selected_options": Array<SelectedProductOption>;
+    /** SKU of the item as sold. */
+    "sku"?: string;
+    /**
+     * Active reasons that apply to this item, up to 20. Category-scoped reasons come first, then
+     * reasons that apply to every item. Each group sorts by handle ascending, with
+     * return_reason_id ascending as the tiebreak. maxItems: 20. [] (Value): {@link
+     * ReturnReasonSummary}. A return reason a buyer can pick for a line, with its `handle` and
+     * whether a note is required.
+     */
+    "suggested_return_reasons": Array<ReturnReasonSummary>;
+    /**
+     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+};
+/**
+ * Which order lines to check for return eligibility: all remaining fulfilled lines, or a specific
+ * list of lines.
+ */
+export type ReturnEligibilitySelection = ({
+    /**
+     * The lines to check or return, each naming an order line item. [] (Value): {@link
+     * ReturnEligibilityLineItemRequest}. An order line and quantity to check. return_reason_id is
+     * optional here; when you send it, Flint checks that the reason is active and applies to the
+     * line.
+     */
+    "line_items"?: Array<ReturnEligibilityLineItemRequest>;
+    /** How the selection picks units. Value enum: "all_remaining_fulfilled", "line_items". */
+    "selection_type": "all_remaining_fulfilled" | "line_items" | (string & {});
+})
+    & ((Exclude<ReturnEligibilitySelectionAllRemainingFulfilled & object, readonly unknown[]>)
+    | (Exclude<ReturnEligibilitySelectionLineItems & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `all_remaining_fulfilled` variant of `ReturnEligibilitySelection`. */
+export type ReturnEligibilitySelectionAllRemainingFulfilled = ({
+    /**
+     * The lines to check or return, each naming an order line item. [] (Value): {@link
+     * ReturnEligibilityLineItemRequest}. An order line and quantity to check. return_reason_id is
+     * optional here; when you send it, Flint checks that the reason is active and applies to the
+     * line.
+     */
+    "line_items"?: Array<ReturnEligibilityLineItemRequest>;
+    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
+    "selection_type": "all_remaining_fulfilled" | (string & {});
+})
+    & (({
+    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
+    "selection_type": unknown;
+}));
+/** The `all_remaining_fulfilled` variant of `ReturnEligibilitySelection`. */
+export type ReturnEligibilitySelectionAllRemainingFulfilledRequestInput = ({
+    /**
+     * The lines to check or return, each naming an order line item. [] (Value): {@link
+     * ReturnEligibilityLineItemRequestModelInput}. An order line and quantity to check.
+     * return_reason_id is optional here; when you send it, Flint checks that the reason is active
+     * and applies to the line.
+     */
+    "line_items"?: Array<ReturnEligibilityLineItemRequestModelInput>;
+    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
+    "selection_type": "all_remaining_fulfilled";
+})
+    & (({
+    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
+    "selection_type": "all_remaining_fulfilled";
+})
+    & ({
+    "line_items"?: never;
+}));
+/** The `line_items` variant of `ReturnEligibilitySelection`. */
+export type ReturnEligibilitySelectionLineItems = ({
+    /**
+     * The lines to check or return, each naming an order line item. [] (Value): {@link
+     * ReturnEligibilityLineItemRequest}. An order line and quantity to check. return_reason_id is
+     * optional here; when you send it, Flint checks that the reason is active and applies to the
+     * line.
+     */
+    "line_items": Array<ReturnEligibilityLineItemRequest>;
+    /** How the selection picks units. Value enum: "line_items". */
+    "selection_type": "line_items" | (string & {});
+})
+    & ({
+    /** The lines to check or return, each naming an order line item. minItems: 1. */
+    "line_items": unknown;
+    /** How the selection picks units. Value enum: "line_items". */
+    "selection_type": unknown;
+});
+/** The `line_items` variant of `ReturnEligibilitySelection`. */
+export type ReturnEligibilitySelectionLineItemsRequestInput = ({
+    /**
+     * The lines to check or return, each naming an order line item. [] (Value): {@link
+     * ReturnEligibilityLineItemRequestModelInput}. An order line and quantity to check.
+     * return_reason_id is optional here; when you send it, Flint checks that the reason is active
+     * and applies to the line.
+     */
+    "line_items": Array<ReturnEligibilityLineItemRequestModelInput>;
+    /** How the selection picks units. Value enum: "line_items". */
+    "selection_type": "line_items";
+})
+    & ({
+    /** The lines to check or return, each naming an order line item. minItems: 1. */
+    "line_items": unknown;
+    /** How the selection picks units. Value enum: "line_items". */
+    "selection_type": "line_items";
+});
+/**
+ * Which order lines to check for return eligibility: all remaining fulfilled lines, or a specific
+ * list of lines.
+ */
+export type ReturnEligibilitySelectionRequestInput = ({
+    /**
+     * The lines to check or return, each naming an order line item. [] (Value): {@link
+     * ReturnEligibilityLineItemRequestModelInput}. An order line and quantity to check.
+     * return_reason_id is optional here; when you send it, Flint checks that the reason is active
+     * and applies to the line.
+     */
+    "line_items"?: Array<ReturnEligibilityLineItemRequestModelInput>;
+    /** How the selection picks units. Value enum: "all_remaining_fulfilled", "line_items". */
+    "selection_type": "all_remaining_fulfilled" | "line_items";
+})
+    & ((Exclude<ReturnEligibilitySelectionAllRemainingFulfilledRequestInput & object, readonly unknown[]>)
+    | (Exclude<ReturnEligibilitySelectionLineItemsRequestInput & object, readonly unknown[]>));
+/**
+ * One in-stock or untracked alternative variant of the returned product. Price and stock can
+ * change before resolution.
+ */
+export type ReturnExchangeVariant = {
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Capped at the eligible
+     * return quantity. Omitted when stock is not tracked. Format: int64.
+     */
+    "available_quantity"?: number;
+    /** Name of the alternative variant. */
+    "name": string;
+    /**
+     * Current unit price from the catalog. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /**
+     * Catalog variant ID to send as requested_variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+};
+/**
+ * The money for a return: returned value, deductions, credits, replacement total, and amounts due
+ * to or from the buyer.
+ */
+export type ReturnFinancialSummary = {
+    /**
+     * Balances collected from the buyer. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "collected_money": MoneyValue;
+    /**
+     * Credits added by confirmed, non-canceled resolutions. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "credit_adjustment_money": MoneyValue;
+    /**
+     * Fees withheld by confirmed, non-canceled resolutions. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "deduction_money": MoneyValue;
+    /**
+     * Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not
+     * succeeded. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "due_from_buyer_money": MoneyValue;
+    /**
+     * Amount still owed on confirmed, non-canceled resolutions after successful refunds and
+     * dispute coverage. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "due_to_buyer_money": MoneyValue;
+    /**
+     * Refund amounts that succeeded. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "refunded_money": MoneyValue;
+    /**
+     * Value of replacement merchandise on confirmed, non-canceled resolutions. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "replacement_total_money": MoneyValue;
+    /**
+     * Sum of return_value.discount_money across the Return's line items. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "returned_discount_money": MoneyValue;
+    /**
+     * Sum of return_value.subtotal_money across the Return's line items. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "returned_subtotal_money": MoneyValue;
+    /**
+     * Sum of return_value.tax_money across the Return's line items. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "returned_tax_money": MoneyValue;
+    /**
+     * Sum of return_value.total_money across the Return's line items. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code.
+     */
+    "returned_total_money": MoneyValue;
+};
+export type ReturnFinancialSummaryPreviousAttributes = {
+    /**
+     * Balances collected from the buyer. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "collected_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Credits added by confirmed, non-canceled resolutions. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "credit_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Fees withheld by confirmed, non-canceled resolutions. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "deduction_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not
+     * succeeded. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "due_from_buyer_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Amount still owed on confirmed, non-canceled resolutions after successful refunds and
+     * dispute coverage. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "due_to_buyer_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Refund amounts that succeeded. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Value of replacement merchandise on confirmed, non-canceled resolutions. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "replacement_total_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Sum of return_value.discount_money across the Return's line items. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "returned_discount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Sum of return_value.subtotal_money across the Return's line items. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "returned_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Sum of return_value.tax_money across the Return's line items. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "returned_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Sum of return_value.total_money across the Return's line items. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "returned_total_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/**
+ * Where the buyer sends returned merchandise: their own address, a merchant location, or an
+ * external location.
+ */
+export type ReturnHandoffDestination = {
+    /**
+     * Postal address the buyer sends the merchandise to. A postal address. Every address has
+     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
+     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
+     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
+     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
+     * was provided, such as postal_code and country.
+     */
+    "address"?: Address;
+    /**
+     * What kind of place the destination is. Value enum: "buyer_address", "location",
+     * "external_location".
+     */
+    "destination_type": "buyer_address" | "location" | "external_location" | (string & {});
+    /**
+     * ID of the Location that receives the merchandise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /** Name of the destination. */
+    "name"?: string;
+};
+export type ReturnHandoffDestinationPreviousAttributes = {
+    /**
+     * Postal address the buyer sends the merchandise to. anyOf[1] (Value): {@link
+     * AddressPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "address"?: ((AddressPreviousAttributes) | (null));
+    /**
+     * What kind of place the destination is. Value enum: "buyer_address", "location",
+     * "external_location". anyOf[1] (Value): string. What kind of place the destination is. Value
+     * enum: "buyer_address", "location", "external_location". anyOf[2] (Value): null.
+     */
+    "destination_type"?: (("buyer_address" | "location" | "external_location" | (string & {})) | (null));
+    /**
+     * ID of the Location that receives the merchandise. anyOf[1] (Value): string. ID of the
+     * Location that receives the merchandise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2]
+     * (Value): null.
+     */
+    "location_id"?: ((string) | (null));
+    /**
+     * Name of the destination. anyOf[1] (Value): string. Name of the destination. anyOf[2]
+     * (Value): null.
+     */
+    "name"?: ((string) | (null));
+};
+/**
+ * What the buyer must do to hand merchandise back: the destination, instructions, line items, and
+ * expiry.
+ */
+export type ReturnHandoffRequirement = {
+    /**
+     * Where the buyer sends the merchandise. Where the buyer sends returned merchandise: their own
+     * address, a merchant location, or an external location.
+     */
+    "destination": ReturnHandoffDestination;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /** Instructions for the buyer on sending the merchandise. */
+    "instructions"?: string;
+    /**
+     * Return lines and the quantities still expected. [] (Value): {@link
+     * ReturnHandoffRequirementLineItem}. A return line and the quantity the buyer must hand back.
+     */
+    "line_items": Array<ReturnHandoffRequirementLineItem>;
+    /** Reserved. Flint doesn't set it today, so it's always omitted. Format: int64. */
+    "shipment_count"?: number;
+    /**
+     * Whether the buyer has started sending merchandise back. A requirement leaves
+     * handoff_requirements entirely once it is satisfied, so there is no terminal status and an
+     * empty array means nothing is waiting on the buyer. Value enum: "pending", "in_progress".
+     */
+    "status": "pending" | "in_progress" | (string & {});
+};
 /** A return line and the quantity the buyer must hand back. */
 export type ReturnHandoffRequirementLineItem = {
     /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
@@ -4817,6 +5221,13 @@ export type ReturnLineItemEligibility = {
      * Value enum: "eligible", "ineligible", "review_required".
      */
     "status": "eligible" | "ineligible" | "review_required" | (string & {});
+    /**
+     * Resolutions the original order's current payments cannot fund, regardless of return policy.
+     * Computed on a merchant Return detail or line read. Empty when payments allow every
+     * resolution type. [] (Value): {@link ReturnResolutionUnavailability}. One resolution type the
+     * order's current payments rule out.
+     */
+    "unavailable_resolution_types"?: Array<ReturnResolutionUnavailability>;
 };
 export type ReturnLineItemEligibilityPreviousAttributes = {
     /**
@@ -4929,6 +5340,16 @@ export type ReturnLineItemEligibilityPreviousAttributes = {
      * enum: "eligible", "ineligible", "review_required". anyOf[2] (Value): null.
      */
     "status"?: (("eligible" | "ineligible" | "review_required" | (string & {})) | (null));
+    /**
+     * Resolutions the original order's current payments cannot fund, regardless of return policy.
+     * Computed on a merchant Return detail or line read. Empty when payments allow every
+     * resolution type. anyOf[1] (Value): Array of {@link
+     * ReturnResolutionUnavailabilityPreviousAttributes}. Resolutions the original order's current
+     * payments cannot fund, regardless of return policy. Computed on a merchant Return detail or
+     * line read. Empty when payments allow every resolution type. anyOf[1][] (Value): {@link
+     * ReturnResolutionUnavailabilityPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "unavailable_resolution_types"?: ((Array<ReturnResolutionUnavailabilityPreviousAttributes>) | (null));
 };
 export type ReturnLineItemPreviousAttributes = {
     /**
@@ -6308,1371 +6729,3 @@ export type ReturnPolicyEvaluationPreviousAttributes = {
      */
     "status"?: (("eligible" | "ineligible" | "review_required" | (string & {})) | (null));
 };
-/** A saved revision of a return policy. */
-export type ReturnPolicyRevision = {
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * When this revision started judging requests: when it became current on an active policy, or
-     * when its policy was first activated. Absent if it was never current while the policy was
-     * active. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "effective_at"?: string;
-    /**
-     * What the policy decides for items it covers. Value enum: "eligible", "ineligible",
-     * "review_required".
-     */
-    "eligibility_result": "eligible" | "ineligible" | "review_required" | (string & {});
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode": "automatic" | "manual" | (string & {});
-    /**
-     * ID of the Location buyers send the merchandise to. Required when merchandise has to come
-     * back. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Release gate for every resolution type, including exchanges and replacements. Released after
-     * the Return is approved. Released after the buyer hands back the required merchandise.
-     * Released after the required merchandise is received. Released after the required merchandise
-     * passes inspection. Held until a merchant calls POST /v1/return-resolutions/{id}/release.
-     * Value enum: "after_approval", "after_handoff", "after_receipt", "after_inspection",
-     * "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode"?: "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /** ID of the policy this revision belongs to. Example: "rpol_01KEZF7C00H8C042BEK6HBRANX". */
-    "return_policy_id": string;
-    /**
-     * Unique identifier for this return policy revision, prefixed `rpolv_`. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id": string;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-};
-/** The `ineligible` variant of `ReturnPolicyRevisionInput`. */
-export type ReturnPolicyRevisionInputIneligible = ({
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "ineligible".
-     */
-    "eligibility_result": "ineligible" | (string & {});
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required"?: boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "ineligible". */
-    "eligibility_result": unknown;
-    /** Omit this field or set it to `false`. Value enum: false. */
-    "is_merchandise_return_required"?: unknown;
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-}));
-/** The `ineligible` variant of `ReturnPolicyRevisionInput`. */
-export type ReturnPolicyRevisionInputIneligibleInput = ({
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode"?: "automatic" | "manual";
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action";
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "ineligible".
-     */
-    "eligibility_result": "ineligible";
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other";
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required"?: boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested";
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicyRequestInput;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicyRequestInput;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindowRequestInput;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScopeRequestInput;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "ineligible". */
-    "eligibility_result": "ineligible";
-    /** Omit this field or set it to `false`. Value enum: false. */
-    "is_merchandise_return_required"?: (false) & (false);
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other";
-})
-    & (({
-    "allowed_resolution_types"?: never;
-})
-    & ({
-    "resolution_mode"?: never;
-})
-    & ({
-    "release_timing"?: never;
-})
-    & ({
-    "completion_mode"?: never;
-})
-    & ({
-    "receiving_location_id"?: never;
-})));
-/**
- * The `eligible` variant of `ReturnPolicyRevisionInput`. The `review_required` variant of
- * `ReturnPolicyRevisionInput`.
- */
-export type ReturnPolicyRevisionInputReturnable = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic" | (string & {});
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "review_required".
-     */
-    "eligibility_result": "eligible" | "review_required" | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * ID of the Location buyers send merchandise to. Required on `eligible` and `review_required`
-     * revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision.
-     * A Location sent with a revision must exist. When the policy is active, that Location must
-     * also be active and have a postal address. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "eligible", "review_required". */
-    "eligibility_result": unknown;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic" | (string & {});
-})
-    & (((({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "manual".
-     */
-    "resolution_mode"?: unknown;
-}))
-    | ({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic".
-     */
-    "resolution_mode"?: unknown;
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode": "policy_default" | "buyer_requested" | (string & {});
-})
-    | (Record<string, unknown>)))
-    & ((({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: false.
-     */
-    "is_merchandise_return_required"?: unknown;
-})
-    | ({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: true.
-     */
-    "is_merchandise_return_required"?: unknown;
-    /**
-     * ID of the Location buyers send merchandise to. Required on `eligible` and `review_required`
-     * revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision.
-     * A Location sent with a revision must exist. When the policy is active, that Location must
-     * also be active and have a postal address. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id": string;
-})
-    | (Record<string, unknown>))));
-/**
- * The `eligible` variant of `ReturnPolicyRevisionInput`. The `review_required` variant of
- * `ReturnPolicyRevisionInput`.
- */
-export type ReturnPolicyRevisionInputReturnableInput = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual";
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action";
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic";
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "review_required".
-     */
-    "eligibility_result": "eligible" | "review_required";
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual";
-    /**
-     * ID of the Location buyers send merchandise to. Required on `eligible` and `review_required`
-     * revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision.
-     * A Location sent with a revision must exist. When the policy is active, that Location must
-     * also be active and have a postal address. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual";
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested";
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicyRequestInput;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicyRequestInput;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindowRequestInput;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScopeRequestInput;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "eligible", "review_required". */
-    "eligibility_result": "eligible" | "review_required";
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual";
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual";
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic";
-})
-    & (((({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "manual".
-     */
-    "resolution_mode"?: "manual";
-})
-    & (({
-    "resolution_selection_mode"?: never;
-}) & ({
-    "automatic_resolution_type"?: never;
-})))
-    | ({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic".
-     */
-    "resolution_mode"?: "automatic";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode": "policy_default" | "buyer_requested";
-})))
-    & ((({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: false.
-     */
-    "is_merchandise_return_required"?: false;
-})
-    | ({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: true.
-     */
-    "is_merchandise_return_required"?: true;
-    /**
-     * ID of the Location buyers send merchandise to. Required on `eligible` and `review_required`
-     * revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision.
-     * A Location sent with a revision must exist. When the policy is active, that Location must
-     * also be active and have a postal address. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id": string;
-})))
-    & (({
-    "ineligibility_reason"?: never;
-})));
-/**
- * The rules for a return policy revision: scope, eligibility, return window, approval and
- * resolution modes, shipping, and restocking fee.
- */
-export type ReturnPolicyRevisionRequest = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic" | (string & {});
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "ineligible", "review_required".
-     */
-    "eligibility_result": "eligible" | "ineligible" | "review_required" | (string & {});
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required"?: boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * ID of the Location buyers send merchandise to. Required on `eligible` and `review_required`
-     * revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision.
-     * A Location sent with a revision must exist. When the policy is active, that Location must
-     * also be active and have a postal address. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode"?: "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-})
-    & ((Exclude<ReturnPolicyRevisionInputIneligible & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyRevisionInputReturnable & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * The rules for a return policy revision: scope, eligibility, return window, approval and
- * resolution modes, shipping, and restocking fee.
- */
-export type ReturnPolicyRevisionRequestInput = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Required
-     * for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores
-     * `manual`. Value enum: "automatic", "manual".
-     */
-    "approval_mode"?: "automatic" | "manual";
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action";
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic";
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "ineligible", "review_required".
-     */
-    "eligibility_result": "eligible" | "ineligible" | "review_required";
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other";
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. Required for `eligible` and
-     * `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
-     */
-    "is_merchandise_return_required"?: boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual";
-    /**
-     * ID of the Location buyers send merchandise to. Required on `eligible` and `review_required`
-     * revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision.
-     * A Location sent with a revision must exist. When the policy is active, that Location must
-     * also be active and have a postal address. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual";
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode"?: "automatic" | "manual";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested";
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicyRequestInput;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicyRequestInput;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindowRequestInput;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScopeRequestInput;
-})
-    & ((Exclude<ReturnPolicyRevisionInputIneligibleInput & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyRevisionInputReturnableInput & object, readonly unknown[]>));
-/**
- * The products, variants, categories, channels, or locations a return policy revision applies to,
- * or all of them.
- */
-export type ReturnPolicyScope = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all", "include".
-     */
-    "match_type": "all" | "include" | (string & {});
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ((Exclude<ReturnPolicyScopeAll & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyScopeInclude & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `all` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeAll = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": "all" | (string & {});
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 0.
-     */
-    "category_handles"?: unknown;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 0.
-     */
-    "channel_types"?: unknown;
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 0. */
-    "location_ids"?: unknown;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": unknown;
-    /** IDs of the products the policy covers. Up to 100 values. maxItems: 0. */
-    "product_ids"?: unknown;
-    /** IDs of the variants the policy covers. Up to 100 values. maxItems: 0. */
-    "variant_ids"?: unknown;
-});
-/** The `all` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeAllRequestInput = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": "all";
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 0.
-     */
-    "category_handles"?: unknown;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 0.
-     */
-    "channel_types"?: unknown;
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 0. */
-    "location_ids"?: unknown;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": "all";
-    /** IDs of the products the policy covers. Up to 100 values. maxItems: 0. */
-    "product_ids"?: unknown;
-    /** IDs of the variants the policy covers. Up to 100 values. maxItems: 0. */
-    "variant_ids"?: unknown;
-});
-/** The `include` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeInclude = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": "include" | (string & {});
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": unknown;
-})
-    & (({
-    /** IDs of the products the policy covers. Up to 100 values. minItems: 1. */
-    "product_ids": unknown;
-})
-    | ({
-    /** IDs of the variants the policy covers. Up to 100 values. minItems: 1. */
-    "variant_ids": unknown;
-})
-    | ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. minItems: 1.
-     */
-    "category_handles": unknown;
-})
-    | ({
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. minItems: 1. */
-    "location_ids": unknown;
-})
-    | ({
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. minItems: 1.
-     */
-    "channel_types": unknown;
-})
-    | (Record<string, unknown>)));
-/** The `include` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeIncludeRequestInput = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": "include";
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": "include";
-})
-    & (({
-    /** IDs of the products the policy covers. Up to 100 values. minItems: 1. */
-    "product_ids": unknown;
-})
-    | ({
-    /** IDs of the variants the policy covers. Up to 100 values. minItems: 1. */
-    "variant_ids": unknown;
-})
-    | ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. minItems: 1.
-     */
-    "category_handles": unknown;
-})
-    | ({
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. minItems: 1. */
-    "location_ids": unknown;
-})
-    | ({
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. minItems: 1.
-     */
-    "channel_types": unknown;
-})));
-/**
- * The products, variants, categories, channels, or locations a return policy revision applies to,
- * or all of them.
- */
-export type ReturnPolicyScopeRequestInput = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all", "include".
-     */
-    "match_type": "all" | "include";
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ((Exclude<ReturnPolicyScopeAllRequestInput & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyScopeIncludeRequestInput & object, readonly unknown[]>));

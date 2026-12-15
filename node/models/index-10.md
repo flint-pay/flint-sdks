@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CreateReturnResolutionRequestCorrectionInput to CreditNoteIssueAllocationRequestInput
+# CreateReturnResolutionPreviewRequestStandardInput to CreditNoteCorrectionRequestQuantityRequestInput
 
+- [CreateReturnResolutionPreviewRequestStandardInput](CreateReturnResolutionPreviewRequestStandardInput.md)
+- [CreateReturnResolutionRequest](CreateReturnResolutionRequest.md)
+- [CreateReturnResolutionRequestInput](CreateReturnResolutionRequestInput.md)
+- [CreateReturnResolutionRequestCorrection](CreateReturnResolutionRequestCorrection.md)
 - [CreateReturnResolutionRequestCorrectionInput](CreateReturnResolutionRequestCorrectionInput.md)
 - [CreateReturnResolutionRequestStandard](CreateReturnResolutionRequestStandard.md)
 - [CreateReturnResolutionRequestStandardInput](CreateReturnResolutionRequestStandardInput.md)
@@ -98,8 +102,4 @@
 - [CreditNoteCorrectionRequestQuantity](CreditNoteCorrectionRequestQuantity.md)
 - [CreditNoteCorrectionRequestQuantityPreviousAttributes](CreditNoteCorrectionRequestQuantityPreviousAttributes.md)
 - [CreditNoteCorrectionRequestQuantityRequestInput](CreditNoteCorrectionRequestQuantityRequestInput.md)
-- [CreditNoteCreatedInstalledMerchantsEvent](CreditNoteCreatedInstalledMerchantsEvent.md)
-- [CreditNoteCreatedMerchantEvent](CreditNoteCreatedMerchantEvent.md)
-- [CreditNoteIssueAllocationRequest](CreditNoteIssueAllocationRequest.md)
-- [CreditNoteIssueAllocationRequestInput](CreditNoteIssueAllocationRequestInput.md)
 

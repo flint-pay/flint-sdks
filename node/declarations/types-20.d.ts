@@ -1,10 +1,15 @@
-import type { Address, AddressPreviousAttributes, AddRiskListItemsRequest } from './types-0.js';
-import type { LocationCoordinate } from './types-43.js';
 import type {
-    DeliveryBuyerLocationResourceAddressPreviousAttributes,
+    DeliveryAddressRequest,
+    DeliveryBuyerLocationInputAddress,
+    DeliveryBuyerLocationInputCoordinate,
+    DeliveryAddressRequestInput,
+    DeliveryBuyerLocationInputAddressInput,
+    DeliveryBuyerLocationInputCoordinateInput,
     DeliveryAddressAdvisoryResource,
     DeliveryAddressAdvisoryResourcePreviousAttributes
 } from './types-19.js';
+import type { LocationCoordinate } from './types-43.js';
+import type { Address, AddressPreviousAttributes, AddRiskListItemsRequest } from './types-0.js';
 import type {
     DeliveryWeightUnitPrice,
     DeliveryWeightUnitPricePreviousAttributes,
@@ -24,7 +29,7 @@ import type {
     DeliveryWindowRequest,
     DeliveryWindowResourcePreviousAttributes
 } from './types-26.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput, MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {
     DeliveryOptionProjection,
     DeliveryOptionProjectionPreviousAttributes,
@@ -43,8 +48,138 @@ import type {
     DeliveryScheduleWindowRulePreviousAttributes,
     DeliveryScheduleWindowRuleRequestInput
 } from './types-25.js';
-import type { DeliveryLocationSetConfiguration, DeliveryLocationSetConfigurationPreviousAttributes } from './types-21.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
+/**
+ * The buyer's location for pickup or local delivery, supplied as an address or a coordinate,
+ * chosen by `type`.
+ */
+export type DeliveryBuyerLocationRequest = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address"?: DeliveryAddressRequest;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate"?: LocationCoordinate;
+    /**
+     * Whether the buyer location is an address or a coordinate. Value enum: "address",
+     * "coordinate".
+     */
+    "type": "address" | "coordinate" | (string & {});
+})
+    & ((Exclude<DeliveryBuyerLocationInputAddress & object, readonly unknown[]>)
+    | (Exclude<DeliveryBuyerLocationInputCoordinate & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * The buyer's location for pickup or local delivery, supplied as an address or a coordinate,
+ * chosen by `type`.
+ */
+export type DeliveryBuyerLocationRequestInput = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A partial address for
+     * delivery quotes, previews, and buyer locations. Country is required when any member is
+     * present.
+     */
+    "address"?: DeliveryAddressRequestInput;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate"?: DeliveryCoordinateRequestInput;
+    /**
+     * Whether the buyer location is an address or a coordinate. Value enum: "address",
+     * "coordinate".
+     */
+    "type": "address" | "coordinate";
+})
+    & ((Exclude<DeliveryBuyerLocationInputAddressInput & object, readonly unknown[]>)
+    | (Exclude<DeliveryBuyerLocationInputCoordinateInput & object, readonly unknown[]>));
+/** The normalized buyer address or coordinate used for this quote. */
+export type DeliveryBuyerLocationResource = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country.
+     */
+    "address"?: Address;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate"?: LocationCoordinate;
+    /**
+     * Whether the buyer location is an address or a coordinate. Value enum: "address",
+     * "coordinate".
+     */
+    "type": "address" | "coordinate" | (string & {});
+})
+    & ((Exclude<DeliveryBuyerLocationResourceAddress & object, readonly unknown[]>)
+    | (Exclude<DeliveryBuyerLocationResourceCoordinate & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The normalized buyer address or coordinate used for this quote. */
+export type DeliveryBuyerLocationResourceAddress = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country.
+     */
+    "address": Address;
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. A latitude and
+     * longitude.
+     */
+    "coordinate"?: LocationCoordinate;
+    /** Whether the buyer location is an address or a coordinate. Value enum: "address". */
+    "type": "address" | (string & {});
+})
+    & (({
+    /** Whether the buyer location is an address or a coordinate. Value enum: "address". */
+    "type": unknown;
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country.
+     */
+    "address": Address;
+}));
+export type DeliveryBuyerLocationResourceAddressPreviousAttributes = ({
+    /**
+     * The buyer location as an address. Set only when `type` is `address`. anyOf[1] (Value):
+     * {@link AddressPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "address"?: ((AddressPreviousAttributes) | (null));
+    /**
+     * The buyer location as a coordinate. Set only when `type` is `coordinate`. anyOf[1] (Value):
+     * {@link DeliveryCoordinateRequestPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "coordinate"?: ((DeliveryCoordinateRequestPreviousAttributes) | (null));
+    /**
+     * Whether the buyer location is an address or a coordinate. Value enum: "address". anyOf[1]
+     * (Value): string. Whether the buyer location is an address or a coordinate. Value enum:
+     * "address". anyOf[2] (Value): null.
+     */
+    "type"?: (("address" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Whether the buyer location is an address or a coordinate. Value enum: "address". anyOf[1]
+     * (Value): any. Whether the buyer location is an address or a coordinate. Value enum:
+     * "address". anyOf[2] (Value): null.
+     */
+    "type"?: ((unknown) | (null) | (unknown));
+});
 /** The normalized buyer address or coordinate used for this quote. */
 export type DeliveryBuyerLocationResourceCoordinate = ({
     /**
@@ -4650,149 +4785,3 @@ export type DeliveryInputRequirementPreviousAttributes = {
      */
     "purpose"?: (("quote" | "selection" | "pickup_availability" | (string & {})) | (null));
 };
-/**
- * Assigns a quantity of an inventory item at a location to a demand when creating a delivery
- * quote.
- */
-export type DeliveryInventoryAssignmentRequest = {
-    /** Key of the inventory demand this assignment serves. minLength: 1. */
-    "demand_key": string;
-    /**
-     * ID of the inventory item assigned. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location the stock is assigned from. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-};
-/**
- * Assigns a quantity of an inventory item at a location to a demand when creating a delivery
- * quote.
- */
-export type DeliveryInventoryAssignmentRequestInput = DeliveryInventoryAssignmentRequest;
-/** The inventory reservation held for a delivery selection: its owner, status, and expiry. */
-export type DeliveryInventoryReservationSummary = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at": string;
-    /**
-     * ID of the inventory reservation holding stock for the selection. Example:
-     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     */
-    "inventory_reservation_id": string;
-    /** Which kind of owner holds the reservation. Value enum: "order". */
-    "owner_type": "order" | (string & {});
-    /** Whether the reservation is still holding stock. Value enum: "active", "closed". */
-    "status": "active" | "closed" | (string & {});
-};
-/** The locations available to a delivery method. */
-export type DeliveryLocationSet = {
-    /** Current member Locations. The location IDs in a delivery location set. */
-    "configuration": DeliveryLocationSetConfiguration;
-    /** Time the location set was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Immutable revision used for new quotes. Example: "dlsr_01KEZF7C00HN2NT80H5VNQSVFJ". */
-    "current_delivery_location_set_revision_id": string;
-    /** Stable delivery location set ID. Example: "dls_01KEZF7C00C4WWN7RYTRF55C4H". */
-    "delivery_location_set_id": string;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys starting with
-     * flint_ are reserved for Flint and are not returned. Writes follow the limits on
-     * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /** Merchant-facing location set name. */
-    "name": string;
-    /** Current location set lifecycle status. Value enum: "active", "archived". */
-    "status": "active" | "archived" | (string & {});
-    /** Time the location set last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /** Optimistic-concurrency version for location set writes. Format: uint64. minimum: 1. */
-    "version": number;
-};
-export type DeliveryLocationSetArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryLocationSetConfiguration;
-            "created_at": string;
-            "current_delivery_location_set_revision_id": string;
-            "delivery_location_set_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryLocationSetConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_location_set_revision_id"?: ((string) | (null));
-            "delivery_location_set_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "delivery_location_set.archived";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryLocationSetConfiguration;
-            "created_at": string;
-            "current_delivery_location_set_revision_id": string;
-            "delivery_location_set_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryLocationSetConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_location_set_revision_id"?: ((string) | (null));
-            "delivery_location_set_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "delivery_location_set.archived";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "delivery_location_set.archived";
-});

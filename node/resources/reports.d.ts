@@ -9,7 +9,7 @@ import type {
     ReportsListParams,
     RequestOptions
 } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -34,21 +34,19 @@ export type {
     ReportListResponse,
     ReportPending,
     ReportSucceeded,
-    ReportFailed,
-    ResourceReference
+    ReportFailed
 } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateReportRequestInput, CreateReceivablesAgingReportRequestInput } from '../declarations/types-14.js';
 export type { CreateIntervalReportRequestInput } from '../declarations/types-11.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { PublicDownload } from '../declarations/types-64.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { MoneyValue } from '../declarations/types-48.js';
-export { makeCreateIntervalReportRequest } from '../declarations/types-89.js';
+export { makeCreateIntervalReportRequest } from '../declarations/types-90.js';
 export { makeCreateReceivablesAgingReportRequest, makeCreateReportRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface ReportsResource {

@@ -1,4 +1,5 @@
-import type { MoneyValue, MoneyValuePreviousAttributes, MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValuePreviousAttributes, MoneyValue } from './types-49.js';
+import type { StripePaymentClientAction, StripePaymentClientActionPreviousAttributes } from './types-75.js';
 import type { SelectableOrderPaymentIntent, SelectableOrderPaymentIntentPreviousAttributes } from './types-73.js';
 import type {
     ErrorRemediation,
@@ -12,6 +13,7 @@ import type {
     ExpandedOrderSummaryPreviousAttributes,
     FailedPaymentAttemptPreviousAttributes
 } from './types-28.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PaymentAddOnFee, PaymentActivityActor, PartnerWebhookEnvelope } from './types-55.js';
 import type { PaymentProcessingFeeDetail } from './types-58.js';
 import type {
@@ -23,13 +25,281 @@ import type {
     PaymentSplitPreviousAttributes
 } from './types-59.js';
 import type { ResponseMeta } from './types-68.js';
-import type { WebhookPaymentIntent } from './types-85.js';
-import type { PendingPaymentAction } from './types-60.js';
-import type { InputValue } from '../runtime.js';
-import type { DisputesAcceptParams } from './types-27.js';
-import type { CancelPaymentIntentRequestInput, CapturePaymentIntentRequestInput } from './types-5.js';
-import type { ConfirmPaymentIntentRequestInput } from './types-8.js';
-import type { CreatePaymentIntentRequestInput } from './types-13.js';
+import type { WebhookPaymentIntent } from './types-86.js';
+import type { PaymentIntentWithCollection } from './types-57.js';
+export type PaymentAttemptGiftCardRedemptionPreviousAttributes = {
+    /**
+     * The amount reserved on the gift card for this attempt, in USD, including `tip_money`. It is
+     * taken from the card only if the attempt succeeds. A failed or canceled attempt releases it.
+     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the gift card redeemed. anyOf[1] (Value): string. ID of the gift card redeemed.
+     * Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". anyOf[2] (Value): null.
+     */
+    "gift_card_id"?: ((string) | (null));
+    /**
+     * ID of the redemption that holds this amount on the gift card. anyOf[1] (Value): string. ID
+     * of the redemption that holds this amount on the gift card. Example:
+     * "gcr_01KEZF7C002YD2G2J734RRZTWT". anyOf[2] (Value): null.
+     */
+    "gift_card_redemption_id"?: ((string) | (null));
+    /**
+     * Last four characters of the card's current code. anyOf[1] (Value): string. Last four
+     * characters of the card's current code. anyOf[2] (Value): null.
+     */
+    "last4"?: ((string) | (null));
+    /**
+     * The part of `amount_money` that is a tip. Zero when the redemption carries no tip. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tip_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/**
+ * A payment intent used as one leg of an order payment attempt, with its amount, status, tip, and
+ * latest error.
+ */
+export type PaymentAttemptPaymentIntent = {
+    /**
+     * The amount requested from the buyer, including any tip_money. Capturing doesn't change it:
+     * after a partial capture it still shows the requested amount, and captured_money shows what
+     * was collected. On a standalone payment intent, PATCH can change it only before the first
+     * confirmation attempt. An amount_money or tip_money change that leaves too little for stored
+     * splits returns LIMIT_EXCEEDED at the changed field with minimum_money. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
+     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
+     * while status is requires_capture. Omitted until a hold is placed. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "authorization_expires_at"?: string;
+    /**
+     * Payment intent's stored capturable amount. A positive amount does not override
+     * authorization_expires_at or the payment status. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "capturable_money"?: MoneyValue;
+    /**
+     * Money collected through this payment, once nothing more can be collected. Positive when
+     * money was collected, including a payment Flint couldn't accept and is refunding (the payment
+     * intent's cancellation_reason is payment_returned). Zero when nothing was collected, for
+     * example after a decline or a released authorization. Absent while the outcome can still
+     * change, such as an ACH debit that hasn't settled or an open hold. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "captured_money"?: MoneyValue;
+    /**
+     * The most recent payment error recorded on this payment, when it has a public error code.
+     * Absent when none is recorded. A summary of why a payment attempt failed, with a normalized
+     * error code, a message, the failure time, and remediation.
+     */
+    "last_payment_error"?: PaymentErrorSummary;
+    /** Flint payment intent ID. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
+    "payment_intent_id": string;
+    /**
+     * The reader the payment is or was last presented on. Set when Flint presents it and kept
+     * afterward. While processing or requires_action with a reader_id and no
+     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
+     * the payment can stay processing while Flint captures it. Example:
+     * "rdr_01KEZF7C007JA0G24M7SD6P46C".
+     */
+    "reader_id"?: string;
+    /**
+     * Payment option used by this leg, using the same values as
+     * PaymentIntent.selected_payment_option. Fixed when the attempt becomes terminal. Omitted when
+     * no payment option has been selected. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", "card_present".
+     */
+    "selected_payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | "card_present" | (string & {});
+    /**
+     * Lifecycle status. requires_payment_method covers both a new payment intent and one whose
+     * last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired
+     * are final. Refunds and disputes never change status. Value enum: "requires_payment_method",
+     * "requires_confirmation", "requires_action", "processing", "requires_capture", "canceled",
+     * "succeeded", "expired".
+     */
+    "status": "requires_payment_method"
+        | "requires_confirmation"
+        | "requires_action"
+        | "processing"
+        | "requires_capture"
+        | "canceled"
+        | "succeeded"
+        | "expired"
+        | (string & {});
+    /**
+     * The part of `amount_money` that is a tip. Zero when the payment carries no tip. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "tip_money": MoneyValue;
+};
+export type PaymentAttemptPaymentIntentPreviousAttributes = {
+    /**
+     * The amount requested from the buyer, including any tip_money. Capturing doesn't change it:
+     * after a partial capture it still shows the requested amount, and captured_money shows what
+     * was collected. On a standalone payment intent, PATCH can change it only before the first
+     * confirmation attempt. An amount_money or tip_money change that leaves too little for stored
+     * splits returns LIMIT_EXCEEDED at the changed field with minimum_money. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
+     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
+     * while status is requires_capture. Omitted until a hold is placed. anyOf[1] (Value): string.
+     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
+     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
+     * while status is requires_capture. Omitted until a hold is placed. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "authorization_expires_at"?: ((string) | (null));
+    /**
+     * Payment intent's stored capturable amount. A positive amount does not override
+     * authorization_expires_at or the payment status. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "capturable_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Money collected through this payment, once nothing more can be collected. Positive when
+     * money was collected, including a payment Flint couldn't accept and is refunding (the payment
+     * intent's cancellation_reason is payment_returned). Zero when nothing was collected, for
+     * example after a decline or a released authorization. Absent while the outcome can still
+     * change, such as an ACH debit that hasn't settled or an open hold. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The most recent payment error recorded on this payment, when it has a public error code.
+     * Absent when none is recorded. anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+    /**
+     * Flint payment intent ID. anyOf[1] (Value): string. Flint payment intent ID. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * The reader the payment is or was last presented on. Set when Flint presents it and kept
+     * afterward. While processing or requires_action with a reader_id and no
+     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
+     * the payment can stay processing while Flint captures it. anyOf[1] (Value): string. The
+     * reader the payment is or was last presented on. Set when Flint presents it and kept
+     * afterward. While processing or requires_action with a reader_id and no
+     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
+     * the payment can stay processing while Flint captures it. Example:
+     * "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
+     */
+    "reader_id"?: ((string) | (null));
+    /**
+     * Payment option used by this leg, using the same values as
+     * PaymentIntent.selected_payment_option. Fixed when the attempt becomes terminal. Omitted when
+     * no payment option has been selected. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", "card_present". anyOf[1] (Value): string. Payment option used by this
+     * leg, using the same values as PaymentIntent.selected_payment_option. Fixed when the attempt
+     * becomes terminal. Omitted when no payment option has been selected. Value enum: "card",
+     * "apple_pay", "google_pay", "affirm", "ach_debit", "card_present". anyOf[2] (Value): null.
+     */
+    "selected_payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | "card_present" | (string & {}))
+        | (null));
+    /**
+     * Lifecycle status. requires_payment_method covers both a new payment intent and one whose
+     * last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired
+     * are final. Refunds and disputes never change status. Value enum: "requires_payment_method",
+     * "requires_confirmation", "requires_action", "processing", "requires_capture", "canceled",
+     * "succeeded", "expired". anyOf[1] (Value): string. Lifecycle status. requires_payment_method
+     * covers both a new payment intent and one whose last attempt failed, so read
+     * last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes
+     * never change status. Value enum: "requires_payment_method", "requires_confirmation",
+     * "requires_action", "processing", "requires_capture", "canceled", "succeeded", "expired".
+     * anyOf[2] (Value): null.
+     */
+    "status"?: (("requires_payment_method"
+        | "requires_confirmation"
+        | "requires_action"
+        | "processing"
+        | "requires_capture"
+        | "canceled"
+        | "succeeded"
+        | "expired"
+        | (string & {}))
+        | (null));
+    /**
+     * The part of `amount_money` that is a tip. Zero when the payment carries no tip. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tip_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/**
+ * How to finish a payment step. Flint's API returns a Stripe client secret only for
+ * client_action_type stripe. With url, Stripe's authentication page receives what it needs to run
+ * the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a
+ * payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer,
+ * and the payment intent ends canceled with cancellation_reason payment_returned.
+ */
+export type PaymentClientAction = ((PaymentClientActionURL) | (PaymentClientActionStripe) | (Record<string, unknown>));
+/**
+ * How to finish a payment step. Flint's API returns a Stripe client secret only for
+ * client_action_type stripe. With url, Stripe's authentication page receives what it needs to run
+ * the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a
+ * payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer,
+ * and the payment intent ends canceled with cancellation_reason payment_returned.
+ */
+export type PaymentClientActionPreviousAttributes = (((PaymentClientActionURLPreviousAttributes)
+    | (PaymentClientActionStripePreviousAttributes)
+    | (unknown)));
+/** The `stripe` variant of `PaymentClientAction`. */
+export type PaymentClientActionStripe = {
+    /**
+     * Stripe.js initialization and a Stripe client secret returned by Flint's API for
+     * client_action_type stripe. Use the client secret only with handleNextAction; it can also
+     * confirm the underlying payment with another card. Stripe initialization context plus one
+     * flow-specific authority object. Exactly one of payment_intent, setup_intent, or
+     * terminal_payment_intent is present.
+     */
+    "stripe": StripePaymentClientAction;
+    /**
+     * Selects how to complete the step. The url type opens the authentication page; the stripe
+     * type returns a Stripe client secret for Stripe.js handleNextAction. Value enum: "stripe".
+     */
+    "type": "stripe" | (string & {});
+};
+export type PaymentClientActionStripePreviousAttributes = {
+    /**
+     * Stripe.js initialization and a Stripe client secret returned by Flint's API for
+     * client_action_type stripe. Use the client secret only with handleNextAction; it can also
+     * confirm the underlying payment with another card. anyOf[1] (Value): {@link
+     * StripePaymentClientActionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "stripe"?: ((StripePaymentClientActionPreviousAttributes) | (null));
+    /**
+     * Selects how to complete the step. The url type opens the authentication page; the stripe
+     * type returns a Stripe client secret for Stripe.js handleNextAction. Value enum: "stripe".
+     * anyOf[1] (Value): string. Selects how to complete the step. The url type opens the
+     * authentication page; the stripe type returns a Stripe client secret for Stripe.js
+     * handleNextAction. Value enum: "stripe". anyOf[2] (Value): null.
+     */
+    "type"?: (("stripe" | (string & {})) | (null));
+};
+/** The `url` variant of `PaymentClientAction`. */
+export type PaymentClientActionURL = {
+    /**
+     * Selects how to complete the step. The url type opens the authentication page; the stripe
+     * type returns a Stripe client secret for Stripe.js handleNextAction. Value enum: "url".
+     */
+    "type": "url" | (string & {});
+    /**
+     * Bearer URL on Flint's payment-return host. Open it as a redirect, popup, or iframe before
+     * expires_at. The Flint API response contains no Stripe client secret; Stripe's authentication
+     * page receives what it needs to run the challenge, including the client secret for hosted
+     * 3DS2. minLength: 1.
+     */
+    "url": string;
+};
 export type PaymentClientActionURLPreviousAttributes = {
     /**
      * Selects how to complete the step. The url type opens the authentication page; the stripe
@@ -292,6 +562,32 @@ export type PaymentCollectionStripePreviousAttributes = {
      * buyer returns to after a redirect payment step. anyOf[2] (Value): null.
      */
     "return_url"?: ((string) | (null));
+};
+/** A buyer-visible dispute or bank return on a payment. */
+export type PaymentDisputeOutcome = {
+    /**
+     * Principal disputed or returned in this case, in the case currency. Excludes fees. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * When the payment provider recorded the case, including any inquiry it escalated from.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "opened_at": string;
+    /**
+     * Confirmed net principal finally reversed in this case, after any reinstatement of principal.
+     * Excludes fees and refunds. Zero means the confirmed net reversal is zero. Omitted when the
+     * net amount is not yet known. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "reversed_money"?: MoneyValue;
+    /**
+     * The issuer's case status, independent of the amount reversed. New values may be added. Read
+     * reversed_money for any confirmed amount. Value enum: "open", "won", "lost", "bank_return",
+     * "prevented", "other".
+     */
+    "status": "open" | "won" | "lost" | "bank_return" | "prevented" | "other" | (string & {});
 };
 /**
  * A summary of why a payment attempt failed, with a normalized error code, a message, the failure
@@ -17298,6 +17594,54 @@ export type PaymentIntentProcessingMerchantEvent = (Exclude<MerchantWebhookEnvel
     /** Value enum: "payment_intent.processing". */
     "event_type"?: "payment_intent.processing";
 });
+/**
+ * One payment from a buyer, standalone or as a leg of an order. amount_money is the amount
+ * requested. Once the payment is authorized, authorized_money equals amount_money (on a payment
+ * intent canceled with cancellation_reason payment_returned, the authorization Flint released) and
+ * splits into captured_money (collected), capturable_money (still on hold), and released_money
+ * (returned without being charged), so authorized_money equals the sum of those three whenever the
+ * capture is at most the authorization. An overcapture (see request_overcapture) has
+ * capturable_money and released_money zero and captured_money above authorized_money. Reconcile
+ * revenue from captured_money.
+ */
+export type PaymentIntentRead = (Exclude<PaymentIntentWithCollection & object, readonly unknown[]>)
+    & ({
+    /**
+     * Disputes and bank returns recorded for this payment, oldest first. Empty when there are
+     * none. Read each entry's reversed_money for the confirmed net amount the bank finally
+     * reversed. A missing amount means it is not yet known. Treat refunds separately. The outcomes
+     * show the latest recorded state when you read the payment. They can change independently of
+     * the payment intent's version and updated_at. Payment intent event payloads omit this field.
+     * Returned to checkout session credentials. [] (Value): {@link PaymentDisputeOutcome}. A
+     * buyer-visible dispute or bank return on a payment.
+     */
+    "dispute_outcomes"?: Array<PaymentDisputeOutcome>;
+});
+/** A response containing `PaymentIntentRead` data. */
+export type PaymentIntentReadResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. One payment from a
+     * buyer, standalone or as a leg of an order. amount_money is the amount requested. Once the
+     * payment is authorized, authorized_money equals amount_money (on a payment intent canceled
+     * with cancellation_reason payment_returned, the authorization Flint released) and splits into
+     * captured_money (collected), capturable_money (still on hold), and released_money (returned
+     * without being charged), so authorized_money equals the sum of those three whenever the
+     * capture is at most the authorization. An overcapture (see request_overcapture) has
+     * capturable_money and released_money zero and captured_money above authorized_money.
+     * Reconcile revenue from captured_money.
+     */
+    "data": PaymentIntentRead;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 export type PaymentIntentRequiresActionEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -29979,317 +30323,3 @@ export type PaymentIntentUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope
     /** Value enum: "payment_intent.updated". */
     "event_type"?: "payment_intent.updated";
 });
-/**
- * One payment from a buyer, standalone or as a leg of an order. amount_money is the amount
- * requested. Once the payment is authorized, authorized_money equals amount_money (on a payment
- * intent canceled with cancellation_reason payment_returned, the authorization Flint released) and
- * splits into captured_money (collected), capturable_money (still on hold), and released_money
- * (returned without being charged), so authorized_money equals the sum of those three whenever the
- * capture is at most the authorization. An overcapture (see request_overcapture) has
- * capturable_money and released_money zero and captured_money above authorized_money. Reconcile
- * revenue from captured_money.
- */
-export type PaymentIntentWithAction = (Exclude<PaymentIntent & object, readonly unknown[]>)
-    & ({
-    /**
-     * Typed browser authority for this payment's current action, including an order leg. Complete
-     * it, then call the same confirm endpoint without payment_source. `null` when no buyer action
-     * is needed or Flint cannot produce the action yet. If status is requires_action and this is
-     * `null`, call confirm again without payment_source. anyOf[1] (Value): {@link
-     * PendingPaymentAction}. Client-side action required before continuing a payment. Resume an
-     * order through PayOrder with order_payment_attempt_id, or continue a standalone PaymentIntent
-     * through its confirm endpoint without a replacement credential. anyOf[2] (Value): null.
-     */
-    "current_payment_action": ((PendingPaymentAction) | (null));
-});
-/**
- * One payment from a buyer, standalone or as a leg of an order. amount_money is the amount
- * requested. Once the payment is authorized, authorized_money equals amount_money (on a payment
- * intent canceled with cancellation_reason payment_returned, the authorization Flint released) and
- * splits into captured_money (collected), capturable_money (still on hold), and released_money
- * (returned without being charged), so authorized_money equals the sum of those three whenever the
- * capture is at most the authorization. An overcapture (see request_overcapture) has
- * capturable_money and released_money zero and captured_money above authorized_money. Reconcile
- * revenue from captured_money.
- */
-export type PaymentIntentWithCollection = (Exclude<PaymentIntent & object, readonly unknown[]>)
-    & ({
-    /**
-     * Setup details your client uses to collect the buyer's payment details. Returned on both
-     * standalone and order-owned creates except card_present payments, which have no
-     * payment_collection. On GET, returned only for a standalone intent in requires_payment_method
-     * or requires_confirmation, and omitted for an intent owned by a checkout session when read
-     * with merchant credentials. Order-owned intents never include it on GET; use
-     * Order.payment_collection, whose selectable_payment_intents lists the staged payments.
-     * Client-side details for collecting payment from the buyer, such as the Stripe settings to
-     * initialize Stripe.js.
-     */
-    "payment_collection"?: PaymentCollection;
-});
-/** A response containing `PaymentIntentWithCollection` data. */
-export type PaymentIntentWithCollectionResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. One payment from a
-     * buyer, standalone or as a leg of an order. amount_money is the amount requested. Once the
-     * payment is authorized, authorized_money equals amount_money (on a payment intent canceled
-     * with cancellation_reason payment_returned, the authorization Flint released) and splits into
-     * captured_money (collected), capturable_money (still on hold), and released_money (returned
-     * without being charged), so authorized_money equals the sum of those three whenever the
-     * capture is at most the authorization. An overcapture (see request_overcapture) has
-     * capturable_money and released_money zero and captured_money above authorized_money.
-     * Reconcile revenue from captured_money.
-     */
-    "data": PaymentIntentWithCollection;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type PaymentIntentsBlockAttemptSignalsParams = DisputesAcceptParams;
-export type PaymentIntentsCancelParams = (InputValue<CancelPaymentIntentRequestInput>
-    | {
-    "cancellation_reason"?: never;
-    "expected_version"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PaymentIntentsCaptureParams = (InputValue<CapturePaymentIntentRequestInput>
-    | {
-    "amount_money"?: never;
-    "expected_version"?: never;
-    "final_amount_money"?: never;
-    "platform_fee"?: never;
-    "splits"?: never;
-    "tip_money"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PaymentIntentsConfirmParams = (InputValue<ConfirmPaymentIntentRequestInput>
-    | {
-    "buyer_ip_address"?: never;
-    "client_action_type"?: never;
-    "expected_version"?: never;
-    "payment_return_url"?: never;
-    "payment_source"?: never;
-    "save_payment_method"?: never;
-    "save_payment_method_consent_text"?: never;
-})
-    & {
-    /**
-     * An optional stable random device identifier, independent of the payment intent. Keep it for
-     * subsequent payments from the same device; it grants no access. pattern: ^[a-f0-9]{32}$.
-     */
-    "Flint-Buyer-Device"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PaymentIntentsCreateParams = (InputValue<CreatePaymentIntentRequestInput>
-    | {
-    "amount_money"?: never;
-    "capture_method"?: never;
-    "customer_id"?: never;
-    "expected_order_version"?: never;
-    "external_reference_id"?: never;
-    "metadata"?: never;
-    "order_id"?: never;
-    "payment_options"?: never;
-    "payment_return_url"?: never;
-    "payment_source_selection"?: never;
-    "platform_fee"?: never;
-    "receipt_email"?: never;
-    "request_overcapture"?: never;
-    "splits"?: never;
-    "tip_money"?: never;
-    "transaction_purpose"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PaymentIntentsCreateResponse = ({
-    "data"?: {
-        [key: string]: unknown;
-    };
-})
-    & (Exclude<PaymentIntentWithCollectionResponse & object, readonly unknown[]>);
-export type PaymentIntentsGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: customer, invoice, order.
-     * Expansion requires payments.payment_intents.read plus the read scope for each expanded
-     * resource. Limits: at most 10 unique expand paths per request. Checkout session credentials
-     * cannot use expand on this route. [] enum: "customer", "invoice", "order". Value enum:
-     * "customer", "invoice", "order". anyOf[1] (Value): Array of string. [] enum: "customer",
-     * "invoice", "order". anyOf[1][] (Value): string. Value enum: "customer", "invoice", "order".
-     * anyOf[2] (Value): string. Value enum: "customer", "invoice", "order".
-     */
-    "expand"?: InputValue<("customer" | "invoice" | "order") | readonly ("customer" | "invoice" | "order")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PaymentIntentsListActivitiesParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
-    /**
-     * Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or
-     * unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "created", "updated", "status_changed", "failed", "canceled", "expired",
-     * "refund_created", "refund_status_changed", "dispute_status_changed", "receipt_sent",
-     * "receipt_queued", "receipt_delivery_failed". Value enum: "created", "updated",
-     * "status_changed", "failed", "canceled", "expired", "refund_created",
-     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
-     * "receipt_delivery_failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
-     * "created", "updated", "status_changed", "failed", "canceled", "expired", "refund_created",
-     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
-     * "receipt_delivery_failed". anyOf[1][] (Value): string. Value enum: "created", "updated",
-     * "status_changed", "failed", "canceled", "expired", "refund_created",
-     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
-     * "receipt_delivery_failed". anyOf[2] (Value): string. Value enum: "created", "updated",
-     * "status_changed", "failed", "canceled", "expired", "refund_created",
-     * "refund_status_changed", "dispute_status_changed", "receipt_sent", "receipt_queued",
-     * "receipt_delivery_failed".
-     */
-    "activity_type"?: InputValue<("created"
-        | "updated"
-        | "status_changed"
-        | "failed"
-        | "canceled"
-        | "expired"
-        | "refund_created"
-        | "refund_status_changed"
-        | "dispute_status_changed"
-        | "receipt_sent"
-        | "receipt_queued"
-        | "receipt_delivery_failed")
-        | readonly ("created"
-        | "updated"
-        | "status_changed"
-        | "failed"
-        | "canceled"
-        | "expired"
-        | "refund_created"
-        | "refund_status_changed"
-        | "dispute_status_changed"
-        | "receipt_sent"
-        | "receipt_queued"
-        | "receipt_delivery_failed")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};

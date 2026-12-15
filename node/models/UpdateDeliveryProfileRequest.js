@@ -1,14 +1,14 @@
-import { d9352 as c0, d9355 as c1 } from '../descriptors/data/424.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9359 as c2, d9360 as c3, d9361 as c4, d9362 as c5, d9363 as c6, d9364 as c7, d9365 as c8, d9366 as c9, d9367 as c10, d9368 as c11, d9369 as c12, d9370 as c13, d9371 as c14, d9372 as c15 } from '../descriptors/data/425.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8636 as c16 } from '../descriptors/data/383.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8744 as c17 } from '../descriptors/data/391.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9099 as c18 } from '../descriptors/data/410.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8306 as c19 } from '../descriptors/data/350.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8306 as d8306 } from '../descriptors/data/350.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d9387 as c0, d9390 as c1 } from '../descriptors/data/426.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9394 as c2, d9395 as c3, d9396 as c4, d9397 as c5, d9398 as c6, d9399 as c7, d9400 as c8, d9401 as c9, d9402 as c10, d9403 as c11, d9404 as c12, d9405 as c13, d9406 as c14, d9407 as c15 } from '../descriptors/data/427.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8661 as c16 } from '../descriptors/data/385.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8780 as c17 } from '../descriptors/data/392.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9134 as c18 } from '../descriptors/data/412.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8331 as c19 } from '../descriptors/data/353.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8331 as d8331 } from '../descriptors/data/353.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8306;
+const read = d8331;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["DeliveryProfileConfigurationRequest"]:c0(),["DeliveryProfileOriginPolicyRequest"]:c1(),["SharedCodec1068"]:c2(),["SharedCodec1069"]:c3(),["SharedCodec1070"]:c4(),["SharedCodec1071"]:c5(),["SharedCodec1072"]:c6(),["SharedCodec1073"]:c7(),["SharedCodec1074"]:c8(),["SharedCodec1081"]:c9(),["SharedCodec1082"]:c10(),["SharedCodec1085"]:c11(),["SharedCodec1086"]:c12(),["SharedCodec1088"]:c13(),["SharedCodec1089"]:c14(),["SharedCodec1090"]:c15(),["SharedCodec3308"]:c16(),["SharedCodec3311"]:c17(),["SharedCodec3319"]:c18(),["UpdateDeliveryProfileRequest"]:c19()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["DeliveryProfileConfigurationRequest"]:c0(),["DeliveryProfileOriginPolicyRequest"]:c1(),["SharedCodec1080"]:c2(),["SharedCodec1081"]:c3(),["SharedCodec1082"]:c4(),["SharedCodec1083"]:c5(),["SharedCodec1084"]:c6(),["SharedCodec1085"]:c7(),["SharedCodec1086"]:c8(),["SharedCodec1093"]:c9(),["SharedCodec1094"]:c10(),["SharedCodec1097"]:c11(),["SharedCodec1098"]:c12(),["SharedCodec1100"]:c13(),["SharedCodec1101"]:c14(),["SharedCodec1102"]:c15(),["SharedCodec3326"]:c16(),["SharedCodec3329"]:c17(),["SharedCodec3337"]:c18(),["UpdateDeliveryProfileRequest"]:c19()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeUpdateDeliveryProfileRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

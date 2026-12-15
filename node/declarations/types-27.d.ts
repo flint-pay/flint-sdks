@@ -1,7 +1,9 @@
-import type { Device } from './types-26.js';
-import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateDeviceRequestInput } from './types-10.js';
+import type { CreateDemoSessionRequestInput, CreateDeviceRequestInput } from './types-10.js';
+import type { ResetDemoSessionRequestInput } from './types-67.js';
+import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { ResponseMeta } from './types-68.js';
 import type { UpdateDeviceRequestInput } from './types-82.js';
 import type { Settings } from './types-73.js';
 import type { TaxConnection } from './types-80.js';
@@ -16,9 +18,132 @@ import type {
     ExpandedOrderSummaryPreviousAttributes,
     ExpandedPaymentIntentSummaryPreviousAttributes
 } from './types-28.js';
-import type { MoneyValue, MerchantWebhookEnvelope, MoneyValuePreviousAttributes } from './types-48.js';
-import type { SplitReversalReference, SplitReversalReferencePreviousAttributes, SimulateDisputeRequestInput } from './types-74.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type { SplitReversalReference, SplitReversalReferencePreviousAttributes } from './types-75.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+export type DemoSessionsCreateParams = (InputValue<CreateDemoSessionRequestInput> | {
+    "template"?: never;
+})
+    & {
+    /**
+     * Challenge token from Flint's hosted bot check on the page that offers the demo. Flint
+     * identifies the demo client by its IP address.
+     */
+    "Flint-Challenge-Token": InputValue<string>;
+};
+export type DemoSessionsResetParams = (InputValue<ResetDemoSessionRequestInput> | {
+    "template"?: never;
+})
+    & {
+    /**
+     * Challenge token from Flint's hosted bot check on the page that offers the demo. Flint
+     * identifies the demo client by its IP address.
+     */
+    "Flint-Challenge-Token": InputValue<string>;
+};
+/** Takes stock off the origin location and puts it in transit. */
+export type DepartInventoryTransferRequest = {
+    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
+     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
+     * Transfer line this action changes. minLength: 1. Example:
+     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_departed_quantity (Required): integer.
+     * Cumulative quantity that should have departed the origin. Whole-number quantity; fractional
+     * quantities are not supported. Format: int64. minimum: 0.
+     */
+    "lines": Array<{
+        /**
+         * Transfer line this action changes. minLength: 1. Example:
+         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+         */
+        "inventory_transfer_line_id": string;
+        /**
+         * Cumulative quantity that should have departed the origin. Whole-number quantity;
+         * fractional quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_departed_quantity": number;
+    }>;
+    /**
+     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
+     * received the command as occurred_at and a null source_system. Where and when an inventory
+     * event happened: the source system, external actor, and time.
+     */
+    "provenance"?: InventoryProvenanceRequest;
+};
+/** Takes stock off the origin location and puts it in transit. */
+export type DepartInventoryTransferRequestInput = {
+    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
+     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
+     * Transfer line this action changes. minLength: 1. Example:
+     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_departed_quantity (Required): integer.
+     * Cumulative quantity that should have departed the origin. Whole-number quantity; fractional
+     * quantities are not supported. Format: int64. minimum: 0.
+     */
+    "lines": Array<{
+        /**
+         * Transfer line this action changes. minLength: 1. Example:
+         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
+         */
+        "inventory_transfer_line_id": string;
+        /**
+         * Cumulative quantity that should have departed the origin. Whole-number quantity;
+         * fractional quantities are not supported. Format: int64. minimum: 0.
+         */
+        "target_departed_quantity": number;
+    }>;
+    /**
+     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
+     * received the command as occurred_at and a null source_system. Where and when an inventory
+     * event happened: the source system, external actor, and time.
+     */
+    "provenance"?: InventoryProvenanceRequestInput;
+};
+/**
+ * A device registered to the merchant account by hardware fingerprint, optionally assigned to a
+ * location. Registering a device doesn't take payments; a reader does.
+ */
+export type Device = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Stable identifier of the device. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6". */
+    "device_id": string;
+    /**
+     * Identifier of the physical hardware, compared exactly. Only one active device can hold a
+     * fingerprint. Archiving the device releases it, so the field is omitted on archived devices
+     * and a new device can register the same hardware.
+     */
+    "hardware_fingerprint"?: string;
+    /**
+     * The Location the device is assigned to. Omitted when it has none. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /** The merchant that owns the device. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /** Name you gave the device. */
+    "name": string;
+    /** Whether the device is in use or retired. Value enum: "active", "archived". */
+    "status": "active" | "archived" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Starts at 1 and goes up with each update and on archive. Send it as `expected_version` to
+     * apply an update only if nothing changed. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
 /** A page of `Device` objects. */
 export type DeviceListResponse = {
     /**
@@ -18743,157 +18868,4 @@ export type DisputesListParams = {
      * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type DisputesSimulateParams = (InputValue<SimulateDisputeRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * A tax identifier printed on documents, with its country, optional region, identifier type, and
- * value. Flint does not verify the value.
- */
-export type DocumentTaxID = {
-    /**
-     * Two-letter ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$.
-     * Example: "US".
-     */
-    "country": string;
-    /**
-     * Server-generated identity of an existing entry. Omit when adding an entry. minLength: 1.
-     * pattern: ^dti_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dti_01KEZF7C00NS1FDK30F1BE6HPH".
-     */
-    "document_tax_id"?: string;
-    /**
-     * Provider-independent identifier type, for example vat, gst, or ein. This is an open
-     * vocabulary. minLength: 1. maxLength: 64. pattern: ^[a-z][a-z0-9_]*$.
-     */
-    "identifier_type": string;
-    /**
-     * State or province of the country, when the ID applies to one region only. Omitted for IDs
-     * that apply to the whole country. minLength: 1. maxLength: 64.
-     */
-    "region"?: string;
-    /**
-     * Full identifier printed on documents. Not verified by Flint. minLength: 1. maxLength: 255.
-     */
-    "value": string;
-};
-export type DocumentTaxIDPreviousAttributes = {
-    /**
-     * Two-letter ISO 3166-1 alpha-2 country code. anyOf[1] (Value): string. Two-letter ISO 3166-1
-     * alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
-     * anyOf[2] (Value): null.
-     */
-    "country"?: ((string) | (null));
-    /**
-     * Server-generated identity of an existing entry. Omit when adding an entry. anyOf[1] (Value):
-     * string. Server-generated identity of an existing entry. Omit when adding an entry.
-     * minLength: 1. pattern: ^dti_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "dti_01KEZF7C00NS1FDK30F1BE6HPH". anyOf[2] (Value): null.
-     */
-    "document_tax_id"?: ((string) | (null));
-    /**
-     * Provider-independent identifier type, for example vat, gst, or ein. This is an open
-     * vocabulary. anyOf[1] (Value): string. Provider-independent identifier type, for example vat,
-     * gst, or ein. This is an open vocabulary. minLength: 1. maxLength: 64. pattern:
-     * ^[a-z][a-z0-9_]*$. anyOf[2] (Value): null.
-     */
-    "identifier_type"?: ((string) | (null));
-    /**
-     * State or province of the country, when the ID applies to one region only. Omitted for IDs
-     * that apply to the whole country. anyOf[1] (Value): string. State or province of the country,
-     * when the ID applies to one region only. Omitted for IDs that apply to the whole country.
-     * minLength: 1. maxLength: 64. anyOf[2] (Value): null.
-     */
-    "region"?: ((string) | (null));
-    /**
-     * Full identifier printed on documents. Not verified by Flint. anyOf[1] (Value): string. Full
-     * identifier printed on documents. Not verified by Flint. minLength: 1. maxLength: 255.
-     * anyOf[2] (Value): null.
-     */
-    "value"?: ((string) | (null));
-};
-/**
- * A tax identifier printed on documents, with its country, optional region, identifier type, and
- * value. Flint does not verify the value.
- */
-export type DocumentTaxIDRequestInput = DocumentTaxID;
-/**
- * Nested child of Customer. A request to change this customer's sign-in email. Only one request
- * can be pending per customer.
- */
-export type EmailChangeRequest = {
-    /**
-     * When a person canceled this request or a newer request replaced it. Null when it has not
-     * been canceled or replaced. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "canceled_at": string | null;
-    /**
-     * When the customer email changed. Null when the request has not been confirmed. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "confirmed_at": string | null;
-    /** When Flint recorded the request. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Whether the customer must also confirm a code sent to their current address. False for
-     * requests started by store staff or integrations.
-     */
-    "current_email_confirmation_required": boolean;
-    /**
-     * Flint ID of the customer whose email would change. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /**
-     * Flint ID of this customer's email change request. Example:
-     * "cecr_01KEZF7C00B8VJX4M828K0430H".
-     */
-    "email_change_request_id": string;
-    /**
-     * When the request expires if it has not been confirmed or canceled. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Returned only by confirm, to customer sessions that can access cards saved with Flint after
-     * a live email-code sign-in at a Flint-hosted account. Omitted when the previous email had no
-     * saved cards. Never returned to merchant credentials. Value enum: "moved", "kept",
-     * "new_email_has_wallet".
-     */
-    "flint_wallet_outcome"?: "moved" | "kept" | "new_email_has_wallet" | (string & {});
-    /**
-     * The proposed email address. Null when the request is confirmed, canceled, or expired.
-     * Format: email. Example: "buyer@example.com".
-     */
-    "new_email": string | null;
-    /** Who started this email change request. Value enum: "buyer", "merchant", "integration". */
-    "requested_by": "buyer" | "merchant" | "integration" | (string & {});
-    /**
-     * The request's current confirmation state. Value enum: "pending", "confirmed", "canceled",
-     * "expired".
-     */
-    "status": "pending" | "confirmed" | "canceled" | "expired" | (string & {});
-    /**
-     * Actions available for this request in its current state. Empty when the request is final. []
-     * enum: "cancel". [] (Value): string. Value enum: "cancel".
-     */
-    "supported_actions": Array<"cancel" | (string & {})>;
 };

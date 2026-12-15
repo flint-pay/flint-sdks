@@ -44,7 +44,7 @@ final class OrderSettlementAmountsPreviousAttributesInput extends Model {
      */
     public function getNetCollectedMoney(): mixed { return $this->get('net_collected_money'); }
     public function hasNetCollectedMoney(): bool { return $this->has('net_collected_money'); }
-    /** Money collected beyond what the order is owed and not yet refunded. Write-offs do not create overpayments, and neither does value order edits removed: an edit's unrefunded_money reports what it still owes the buyer. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+    /** Money collected beyond what the order is owed and still held: not refunded and not taken back by a lost dispute or bank return. Write-offs do not create overpayments, and neither does value order edits removed: an edit's unrefunded_money reports what it still owes the buyer. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When overpaid_money is omitted; use hasOverpaidMoney() or valueOrDefault().
      */

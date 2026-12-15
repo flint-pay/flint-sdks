@@ -1,12 +1,22 @@
 import type { InputValue } from '../runtime.js';
-import type { CustomersListAddressesParams } from './types-19.js';
+import type {
+    DisputesAcceptParams,
+    DisputeCreatedEvent,
+    DisputeInquiryClosedEvent,
+    DisputeLostEvent,
+    DisputeNeedsResponseEvent,
+    DisputePreventedEvent,
+    DisputeUpdatedEvent,
+    DisputeWonEvent
+} from './types-27.js';
+import type { CustomersListAddressesParams, CustomerUpdatedEvent } from './types-19.js';
 import type {
     CreditNotesListAllocationsParams,
+    CreditNoteRefundRequestInput,
     CreditNoteUpdatedEvent,
     CreditNoteVoidedEvent,
     CustomDomainArchivedEvent,
-    CustomDomainUpdatedEvent,
-    CustomerCreatedEvent
+    CustomDomainUpdatedEvent
 } from './types-17.js';
 import type {
     ResourceVersionRequestInput,
@@ -20,23 +30,12 @@ import type {
     ReturnActor
 } from './types-68.js';
 import type { ReverseInvoiceManualPaymentRequestInput } from './types-72.js';
-import type {
-    DisputesAcceptParams,
-    DisputeCreatedEvent,
-    DisputeInquiryClosedEvent,
-    DisputeLostEvent,
-    DisputeNeedsResponseEvent,
-    DisputePreventedEvent,
-    DisputeUpdatedEvent,
-    DisputeWonEvent
-} from './types-27.js';
-import type { UpdateInvoiceRequestInput } from './types-82.js';
+import type { UpdateInvoiceRequestInput } from './types-83.js';
 import type { WaiveInvoiceLateFeeRequestInput } from './types-85.js';
 import type {
     CreditNoteIssueAllocationRequest,
     CreditNoteRefundRequest,
     CreditNoteIssueAllocationRequestInput,
-    CreditNoteRefundRequestInput,
     CreditNote,
     CreditNoteAllocation,
     CreditNoteAllocationCreatedEvent,
@@ -59,7 +58,7 @@ import type {
     InvoiceLateFeeAssessedEvent,
     InvoiceLateFeeDueEvent
 } from './types-37.js';
-import type { Refund, ReaderArchivedEvent, ReaderCreatedEvent, ReaderUpdatedEvent, RefundCreatedEvent } from './types-65.js';
+import type { Refund, ReaderArchivedEvent, ReaderCreatedEvent, ReaderUpdatedEvent } from './types-65.js';
 import type { ApiKeyCreatedEvent, ApiKeyRevokedEvent, ApiKeyUpdatedEvent } from './types-0.js';
 import type {
     BalanceTransactionCreatedEvent,
@@ -81,17 +80,17 @@ import type {
     CheckoutSessionUpdatedEvent
 } from './types-7.js';
 import type {
+    CustomerCreatedEvent,
     CustomerDeletedEvent,
     CustomerDeletionRequestCompletedEvent,
     CustomerDeletionRequestCreatedEvent,
     CustomerDeletionRequestFailedEvent,
     CustomerDeletionRequestProcessingEvent,
     CustomerDeletionRequestRejectedEvent,
-    CustomerEmailPreferencesUpdatedEvent,
-    CustomerUpdatedEvent
+    CustomerEmailPreferencesUpdatedEvent
 } from './types-18.js';
-import type { DeliveryLocationSetArchivedEvent } from './types-20.js';
 import type {
+    DeliveryLocationSetArchivedEvent,
     DeliveryLocationSetCreatedEvent,
     DeliveryLocationSetUpdatedEvent,
     DeliveryMethodActivatedEvent,
@@ -100,8 +99,9 @@ import type {
     DeliveryMethodDeactivatedEvent
 } from './types-21.js';
 import type { DeliveryMethodUpdatedEvent } from './types-22.js';
-import type { DeliveryProfileArchivedEvent, DeliveryProfileCreatedEvent, DeliveryProfileUpdatedEvent } from './types-23.js';
+import type { DeliveryProfileArchivedEvent, DeliveryProfileCreatedEvent } from './types-23.js';
 import type {
+    DeliveryProfileUpdatedEvent,
     DeliveryRateCallbackActivatedEvent,
     DeliveryRateCallbackArchivedEvent,
     DeliveryRateCallbackCreatedEvent,
@@ -115,13 +115,13 @@ import type {
     EnvironmentGrantRevokedEvent,
     EnvironmentGrantUpdatedEvent,
     FraudWarningCreatedEvent,
-    FraudWarningUpdatedEvent,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedOrderSummaryPreviousAttributes
 } from './types-28.js';
 import type {
+    FraudWarningUpdatedEvent,
     FulfillmentCanceledEvent,
     FulfillmentCompletedEvent,
     FulfillmentCreatedEvent,
@@ -168,10 +168,10 @@ import type {
     InventoryReservationConsumedEvent,
     InventoryReservationCreatedEvent,
     InventoryReservationHoldExpiredEvent,
-    InventoryReservationReleasedEvent,
-    InventoryReservationUpdatedEvent
+    InventoryReservationReleasedEvent
 } from './types-35.js';
 import type {
+    InventoryReservationUpdatedEvent,
     InventoryTransferClosedEvent,
     InventoryTransferDepartedEvent,
     InventoryTransferLostEvent,
@@ -199,12 +199,14 @@ import type {
 import type { InvoiceRefundedEvent, InvoiceReminderDueEvent, InvoiceReopenedEvent } from './types-39.js';
 import type { InvoiceSentEvent, InvoiceUpdatedEvent, InvoiceVoidedEvent } from './types-40.js';
 import type {
+    LicenseKeyPoolCreatedEvent,
     LicenseKeyPoolLowStockEvent,
     LicenseKeyPoolOutOfStockEvent,
     LicenseKeyPoolUpdatedEvent,
     LicenseKeyUpdatedEvent,
     LicenseKeyRestriction,
-    LicenseKeyRestrictionPreviousAttributes
+    LicenseKeyRestrictionPreviousAttributes,
+    LicenseKeyPoolKeyAddition
 } from './types-42.js';
 import type { LoyaltyAccountArchivedEvent, LoyaltyAccountCreatedEvent, LoyaltyAccountUpdatedEvent } from './types-43.js';
 import type {
@@ -220,10 +222,10 @@ import type {
     MerchantBillingBalanceUpdatedEvent,
     MerchantBillingInvoiceIssuedEvent,
     MerchantBillingInvoiceUpdatedEvent,
-    MerchantReadinessUpdatedEvent,
-    MerchantUpdatedEvent
+    MerchantReadinessUpdatedEvent
 } from './types-47.js';
 import type {
+    MerchantUpdatedEvent,
     ModifierGroupArchivedEvent,
     ModifierGroupCreatedEvent,
     ModifierGroupUpdatedEvent,
@@ -240,28 +242,29 @@ import type {
     OrderEditCompletedEvent,
     OrderEditCreatedEvent
 } from './types-50.js';
+import type { OrderEditUpdatedEvent, OrderInventoryExceptionCreatedEvent, OrderInventoryExceptionResolvedEvent } from './types-51.js';
 import type {
-    OrderEditUpdatedEvent,
-    OrderInventoryExceptionCreatedEvent,
-    OrderInventoryExceptionResolvedEvent,
-    OrderPaidEvent
-} from './types-51.js';
-import type {
+    OrderPaidEvent,
     OrderPartiallyPaidEvent,
     OrderPartiallyRefundedEvent,
     OrderPlacedOnAccountEvent,
     OrderRefundedEvent
 } from './types-52.js';
-import type { OrderUpdatedEvent, PackageCreatedEvent, PackageUpdatedEvent } from './types-53.js';
+import type { OrderUpdatedEvent, PackageCreatedEvent } from './types-53.js';
 import type {
+    PackageUpdatedEvent,
     PartnerAppInstallCreatedEvent,
     PartnerAppInstallPermissionsUpdatedEvent,
     PartnerAppInstallRevokedEvent,
     PartnerAppInstallUpdatedEvent,
-    PartnerAppPlatformApprovedEvent,
-    PartnerAppPlatformLimitedEvent
+    PartnerAppPlatformApprovedEvent
 } from './types-54.js';
-import type { PartnerAppPlatformRejectedEvent, PartnerAppUpdatedEvent, PartnerWebhookEnvelope } from './types-55.js';
+import type {
+    PartnerAppPlatformLimitedEvent,
+    PartnerAppPlatformRejectedEvent,
+    PartnerAppUpdatedEvent,
+    PartnerWebhookEnvelope
+} from './types-55.js';
 import type {
     PaymentIntentAuthorizationExpiringEvent,
     PaymentIntentCanceledEvent,
@@ -282,32 +285,32 @@ import type {
     PaymentMethodArchivedEvent,
     PaymentMethodFailedEvent,
     PaymentMethodUpdatedEvent,
-    PaymentReviewClosedEvent,
-    PaymentReviewOpenedEvent,
-    PaymentReviewReopenedEvent
+    PaymentReviewClosedEvent
 } from './types-58.js';
 import type {
+    PaymentReviewOpenedEvent,
+    PaymentReviewReopenedEvent,
     PaymentSplitCanceledEvent,
     PaymentSplitCreatedEvent,
     PaymentSplitFailedEvent,
     PaymentSplitSucceededEvent,
     PaymentSplitUpdatedEvent,
-    PayoutCanceledEvent,
-    PayoutCreatedEvent,
-    PayoutDestinationArchivedEvent,
-    PayoutDestinationCreatedEvent
+    PayoutCanceledEvent
 } from './types-59.js';
 import type {
+    PayoutCreatedEvent,
+    PayoutDestinationArchivedEvent,
+    PayoutDestinationCreatedEvent,
     PayoutDestinationDisabledEvent,
     PayoutDestinationUpdatedEvent,
     PayoutFailedEvent,
     PayoutReversedEvent,
     PayoutSettingsUpdatedEvent,
     PayoutSucceededEvent,
-    PayoutUpdatedEvent,
-    PlatformFeeCanceledEvent
+    PayoutUpdatedEvent
 } from './types-60.js';
 import type {
+    PlatformFeeCanceledEvent,
     PlatformFeeCreatedEvent,
     PlatformFeePayoutCreatedEvent,
     PlatformFeePayoutFailedEvent,
@@ -339,13 +342,13 @@ import type {
 } from './types-63.js';
 import type { PromotionUpdatedEvent } from './types-64.js';
 import type {
+    RefundCreatedEvent,
     RefundFailedEvent,
     RefundPartiallySucceededEvent,
     RefundSucceededEvent,
-    RefundUpdatedEvent,
-    ReleaseLicenseKeyActivationRequestInput
+    RefundUpdatedEvent
 } from './types-66.js';
-import type { ReportFailedEvent, ReportSucceededEvent } from './types-67.js';
+import type { ReportFailedEvent, ReportSucceededEvent, ReleaseLicenseKeyActivationRequestInput } from './types-67.js';
 import type {
     ReturnInspectionAcceptanceDecidedEvent,
     ReturnInspectionCreatedEvent,
@@ -358,54 +361,122 @@ import type {
     ReturnReopenedEvent
 } from './types-70.js';
 import type { ReturnResolutionCreatedEvent, ReturnResolutionUpdatedEvent, ReturnUpdatedEvent } from './types-71.js';
-import type { ShipmentCreatedEvent, ShipmentUpdatedEvent } from './types-73.js';
-import type { ShopArchivedEvent, ShopCreatedEvent, ShopUpdatedEvent } from './types-74.js';
 import type {
-    SubscriptionActivatedEvent,
-    SubscriptionCanceledEvent,
+    ShipmentCreatedEvent,
+    ShipmentUpdatedEvent,
+    ShopArchivedEvent,
+    ShopCreatedEvent,
+    ShopUpdatedEvent
+} from './types-74.js';
+import type { SubscriptionActivatedEvent, SubscriptionCanceledEvent } from './types-75.js';
+import type {
     SubscriptionCancellationScheduledEvent,
     SubscriptionCreatedEvent,
-    SubscriptionCycleSkippedEvent
-} from './types-75.js';
-import type {
+    SubscriptionCycleSkippedEvent,
     SubscriptionDeliveryActionRequiredEvent,
     SubscriptionDeliveryMigrationCompletedEvent,
     SubscriptionDeliveryPauseUpcomingEvent,
     SubscriptionDeliveryUpdatedEvent,
-    SubscriptionDunningExhaustedEvent,
-    SubscriptionEndUpcomingEvent
+    SubscriptionDunningExhaustedEvent
 } from './types-76.js';
 import type {
+    SubscriptionEndUpcomingEvent,
     SubscriptionPastDueEvent,
     SubscriptionPausedEvent,
     SubscriptionPaymentRetryCreatedEvent,
     SubscriptionPaymentRetryFailedEvent,
     SubscriptionPaymentRetrySucceededEvent,
     SubscriptionPaymentSucceededEvent,
-    SubscriptionPlanChangeCanceledEvent,
-    SubscriptionPlanChangeScheduledEvent,
-    SubscriptionPlanChangedEvent
+    SubscriptionPlanChangeCanceledEvent
 } from './types-77.js';
-import type { SubscriptionReactivatedEvent, SubscriptionRenewalUpcomingEvent, SubscriptionResumedEvent } from './types-78.js';
+import type {
+    SubscriptionPlanChangeScheduledEvent,
+    SubscriptionPlanChangedEvent,
+    SubscriptionReactivatedEvent,
+    SubscriptionRenewalUpcomingEvent,
+    SubscriptionResumedEvent
+} from './types-78.js';
 import type {
     SubscriptionTrialEndingEvent,
     SubscriptionUpdatedEvent,
     TaxCalculationCallbackActivatedEvent,
-    TaxCalculationCallbackArchivedEvent,
-    TaxCalculationCallbackCreatedEvent,
-    TaxCalculationCallbackDeactivatedEvent,
-    TaxCalculationCallbackUpdatedEvent
+    TaxCalculationCallbackArchivedEvent
 } from './types-79.js';
 import type {
-    TaxConnectionUpdatedEvent,
+    TaxCalculationCallbackCreatedEvent,
+    TaxCalculationCallbackDeactivatedEvent,
+    TaxCalculationCallbackUpdatedEvent,
+    TaxConnectionUpdatedEvent
+} from './types-80.js';
+import type {
     TestClockAdvancingEvent,
     TestClockArchivedEvent,
     TestClockCreatedEvent,
     TestClockFailedEvent,
-    TestClockReadyEvent
-} from './types-80.js';
-import type { TicketCheckedInEvent, TicketCreatedEvent, TicketUpdatedEvent, TicketVoidedEvent } from './types-81.js';
+    TestClockReadyEvent,
+    TicketCheckedInEvent,
+    TicketCreatedEvent,
+    TicketUpdatedEvent,
+    TicketVoidedEvent
+} from './types-81.js';
 import type { CreateLicenseKeyActivationRequestInput } from './types-12.js';
+export type InvoicesGetPDFParams = DisputesAcceptParams;
+export type InvoicesGetPDFResponse = Uint8Array;
+export type InvoicesGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: customer, order. Expansion
+     * requires commerce.invoices.read plus the read scope for each expanded resource. Limits: at
+     * most 10 unique expand paths per request. [] enum: "customer", "order". Value enum:
+     * "customer", "order". anyOf[1] (Value): Array of string. [] enum: "customer", "order".
+     * anyOf[1][] (Value): string. Value enum: "customer", "order". anyOf[2] (Value): string. Value
+     * enum: "customer", "order".
+     */
+    "expand"?: InputValue<("customer" | "order") | readonly ("customer" | "order")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesGetPaymentAttemptParams = DisputesAcceptParams;
+export type InvoicesIssueParams = (InputValue<IssueInvoiceRequestInput>
+    | {
+    "delivery_mode"?: never;
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type InvoicesListActivitiesParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
@@ -430,20 +501,21 @@ export type InvoicesListActivitiesParams = {
      * "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
      * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
      * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
-     * "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed".
-     * Value enum: "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed",
-     * "payment_attempt_started", "payment_applied", "manual_payment_recorded",
-     * "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated",
-     * "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible",
-     * "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due",
-     * "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_returned",
-     * "reopened", "credit_note_allocated", "credit_note_allocation_reversed". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "draft_created", "issued", "sent", "delivery_sent",
-     * "reminder_sent", "viewed", "payment_attempt_started", "payment_applied",
+     * "payment_canceled", "payment_returned", "reopened", "credit_note_allocated",
+     * "credit_note_allocation_reversed". Value enum: "draft_created", "issued", "sent",
+     * "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started", "payment_applied",
      * "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded", "voided",
      * "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
      * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
      * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
+     * "payment_canceled", "payment_returned", "reopened", "credit_note_allocated",
+     * "credit_note_allocation_reversed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed",
+     * "payment_attempt_started", "payment_applied", "manual_payment_recorded",
+     * "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated",
+     * "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible",
+     * "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due",
+     * "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_canceled",
      * "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed".
      * anyOf[1][] (Value): string. Value enum: "draft_created", "issued", "sent", "delivery_sent",
      * "reminder_sent", "viewed", "payment_attempt_started", "payment_applied",
@@ -451,14 +523,15 @@ export type InvoicesListActivitiesParams = {
      * "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
      * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
      * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
-     * "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed".
-     * anyOf[2] (Value): string. Value enum: "draft_created", "issued", "sent", "delivery_sent",
-     * "reminder_sent", "viewed", "payment_attempt_started", "payment_applied",
-     * "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded", "voided",
-     * "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
+     * "payment_canceled", "payment_returned", "reopened", "credit_note_allocated",
+     * "credit_note_allocation_reversed". anyOf[2] (Value): string. Value enum: "draft_created",
+     * "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started",
+     * "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded",
+     * "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
      * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
      * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
-     * "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed".
+     * "payment_canceled", "payment_returned", "reopened", "credit_note_allocated",
+     * "credit_note_allocation_reversed".
      */
     "activity_type"?: InputValue<("draft_created"
         | "issued"
@@ -486,6 +559,7 @@ export type InvoicesListActivitiesParams = {
         | "late_fee_waived"
         | "credited"
         | "payment_failed"
+        | "payment_canceled"
         | "payment_returned"
         | "reopened"
         | "credit_note_allocated"
@@ -516,6 +590,7 @@ export type InvoicesListActivitiesParams = {
         | "late_fee_waived"
         | "credited"
         | "payment_failed"
+        | "payment_canceled"
         | "payment_returned"
         | "reopened"
         | "credit_note_allocated"
@@ -7038,423 +7113,3 @@ export type LicenseKeyPoolArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelo
     /** Value enum: "license_key_pool.archived". */
     "event_type"?: "license_key_pool.archived";
 });
-export type LicenseKeyPoolCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "available_quantity": number;
-            "created_at": string;
-            "held_quantity": number;
-            "issued_quantity": number;
-            "license_key_pool_id": string;
-            "low_stock_threshold": number | null;
-            "metadata": MetadataMap;
-            "name": string;
-            "pending_quantity": number;
-            "public_validation_enabled": boolean;
-            "removed_quantity": number;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "license_key_pool.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "available_quantity": number;
-            "created_at": string;
-            "held_quantity": number;
-            "issued_quantity": number;
-            "license_key_pool_id": string;
-            "low_stock_threshold": number | null;
-            "metadata": MetadataMap;
-            "name": string;
-            "pending_quantity": number;
-            "public_validation_enabled": boolean;
-            "removed_quantity": number;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "license_key_pool.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "license_key_pool.created";
-});
-/**
- * The `license_key_pool.created` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
- */
-export type LicenseKeyPoolCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
-     * omit no additional fields. object.available_quantity (Required): integer. Count of keys
-     * still for sale, expressed as a whole number because fractional quantities are not supported.
-     * Format: int64. object.created_at (Required): string. When the pool was created. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.held_quantity (Required): integer. Count
-     * of keys reserved for payments in progress, expressed as a whole number because fractional
-     * quantities are not supported. Format: int64. object.issued_quantity (Required): integer.
-     * Count of keys assigned to licenses, expressed as a whole number because fractional
-     * quantities are not supported. Format: int64. object.license_key_pool_id (Required): string.
-     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". object.low_stock_threshold (Required): integer or null.
-     * Available quantity at or below which the pool is low on stock. Null when no threshold is
-     * set. Format: int64. minimum: 1. maximum: 9007199254740991. object.metadata (Required):
-     * {@link MetadataMap}. Merchant-defined key-value pairs. Caller-owned key-value data stored on
-     * a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. The name of the pool. minLength: 1.
-     * maxLength: 255. object.pending_quantity (Required): integer. Count of paid units waiting for
-     * a key, expressed as a whole number because fractional quantities are not supported. Format:
-     * int64. object.public_validation_enabled (Required): boolean. Whether the pool permits
-     * validation without a credential. All keys that have not been removed must have at least 16
-     * characters. object.removed_quantity (Required): integer. Count of keys withdrawn from stock,
-     * expressed as a whole number because fractional quantities are not supported. Format: int64.
-     * object.status (Required): string. Whether the pool is active or archived. Value enum:
-     * "active", "archived". object.updated_at (Required): string. When the pool's version last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * available_quantity (Required): integer. Count of keys still for sale, expressed as a
-         * whole number because fractional quantities are not supported. Format: int64. created_at
-         * (Required): string. When the pool was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". held_quantity (Required): integer. Count of keys reserved for
-         * payments in progress, expressed as a whole number because fractional quantities are not
-         * supported. Format: int64. issued_quantity (Required): integer. Count of keys assigned to
-         * licenses, expressed as a whole number because fractional quantities are not supported.
-         * Format: int64. license_key_pool_id (Required): string. The license key pool ID. pattern:
-         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-         * low_stock_threshold (Required): integer or null. Available quantity at or below which
-         * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
-         * maximum: 9007199254740991. metadata (Required): {@link MetadataMap}. Merchant-defined
-         * key-value pairs. Caller-owned key-value data stored on a resource. Keys starting with
-         * flint_ are reserved for Flint and are not returned. Writes follow the limits on
-         * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string. The name of the pool. minLength: 1. maxLength: 255.
-         * pending_quantity (Required): integer. Count of paid units waiting for a key, expressed
-         * as a whole number because fractional quantities are not supported. Format: int64.
-         * public_validation_enabled (Required): boolean. Whether the pool permits validation
-         * without a credential. All keys that have not been removed must have at least 16
-         * characters. removed_quantity (Required): integer. Count of keys withdrawn from stock,
-         * expressed as a whole number because fractional quantities are not supported. Format:
-         * int64. status (Required): string. Whether the pool is active or archived. Value enum:
-         * "active", "archived". updated_at (Required): string. When the pool's version last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Count of keys still for sale, expressed as a whole number because fractional
-             * quantities are not supported. Format: int64.
-             */
-            "available_quantity": number;
-            /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Count of keys reserved for payments in progress, expressed as a whole number because
-             * fractional quantities are not supported. Format: int64.
-             */
-            "held_quantity": number;
-            /**
-             * Count of keys assigned to licenses, expressed as a whole number because fractional
-             * quantities are not supported. Format: int64.
-             */
-            "issued_quantity": number;
-            /**
-             * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-             */
-            "license_key_pool_id": string;
-            /**
-             * Available quantity at or below which the pool is low on stock. Null when no
-             * threshold is set. Format: int64. minimum: 1. maximum: 9007199254740991.
-             */
-            "low_stock_threshold": number | null;
-            /**
-             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
-             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
-             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-             * may not satisfy them.
-             */
-            "metadata": MetadataMap;
-            /** The name of the pool. minLength: 1. maxLength: 255. */
-            "name": string;
-            /**
-             * Count of paid units waiting for a key, expressed as a whole number because
-             * fractional quantities are not supported. Format: int64.
-             */
-            "pending_quantity": number;
-            /**
-             * Whether the pool permits validation without a credential. All keys that have not
-             * been removed must have at least 16 characters.
-             */
-            "public_validation_enabled": boolean;
-            /**
-             * Count of keys withdrawn from stock, expressed as a whole number because fractional
-             * quantities are not supported. Format: int64.
-             */
-            "removed_quantity": number;
-            /** Whether the pool is active or archived. Value enum: "active", "archived". */
-            "status": "active" | "archived" | (string & {});
-            /**
-             * When the pool's version last changed. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "license_key_pool.created". */
-    "event_type"?: "license_key_pool.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `license_key_pool.created` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type LicenseKeyPoolCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
-     * omit no additional fields. object.available_quantity (Required): integer. Count of keys
-     * still for sale, expressed as a whole number because fractional quantities are not supported.
-     * Format: int64. object.created_at (Required): string. When the pool was created. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.held_quantity (Required): integer. Count
-     * of keys reserved for payments in progress, expressed as a whole number because fractional
-     * quantities are not supported. Format: int64. object.issued_quantity (Required): integer.
-     * Count of keys assigned to licenses, expressed as a whole number because fractional
-     * quantities are not supported. Format: int64. object.license_key_pool_id (Required): string.
-     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". object.low_stock_threshold (Required): integer or null.
-     * Available quantity at or below which the pool is low on stock. Null when no threshold is
-     * set. Format: int64. minimum: 1. maximum: 9007199254740991. object.metadata (Required):
-     * {@link MetadataMap}. Merchant-defined key-value pairs. Caller-owned key-value data stored on
-     * a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. The name of the pool. minLength: 1.
-     * maxLength: 255. object.pending_quantity (Required): integer. Count of paid units waiting for
-     * a key, expressed as a whole number because fractional quantities are not supported. Format:
-     * int64. object.public_validation_enabled (Required): boolean. Whether the pool permits
-     * validation without a credential. All keys that have not been removed must have at least 16
-     * characters. object.removed_quantity (Required): integer. Count of keys withdrawn from stock,
-     * expressed as a whole number because fractional quantities are not supported. Format: int64.
-     * object.status (Required): string. Whether the pool is active or archived. Value enum:
-     * "active", "archived". object.updated_at (Required): string. When the pool's version last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * available_quantity (Required): integer. Count of keys still for sale, expressed as a
-         * whole number because fractional quantities are not supported. Format: int64. created_at
-         * (Required): string. When the pool was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". held_quantity (Required): integer. Count of keys reserved for
-         * payments in progress, expressed as a whole number because fractional quantities are not
-         * supported. Format: int64. issued_quantity (Required): integer. Count of keys assigned to
-         * licenses, expressed as a whole number because fractional quantities are not supported.
-         * Format: int64. license_key_pool_id (Required): string. The license key pool ID. pattern:
-         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-         * low_stock_threshold (Required): integer or null. Available quantity at or below which
-         * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
-         * maximum: 9007199254740991. metadata (Required): {@link MetadataMap}. Merchant-defined
-         * key-value pairs. Caller-owned key-value data stored on a resource. Keys starting with
-         * flint_ are reserved for Flint and are not returned. Writes follow the limits on
-         * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string. The name of the pool. minLength: 1. maxLength: 255.
-         * pending_quantity (Required): integer. Count of paid units waiting for a key, expressed
-         * as a whole number because fractional quantities are not supported. Format: int64.
-         * public_validation_enabled (Required): boolean. Whether the pool permits validation
-         * without a credential. All keys that have not been removed must have at least 16
-         * characters. removed_quantity (Required): integer. Count of keys withdrawn from stock,
-         * expressed as a whole number because fractional quantities are not supported. Format:
-         * int64. status (Required): string. Whether the pool is active or archived. Value enum:
-         * "active", "archived". updated_at (Required): string. When the pool's version last
-         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Count of keys still for sale, expressed as a whole number because fractional
-             * quantities are not supported. Format: int64.
-             */
-            "available_quantity": number;
-            /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Count of keys reserved for payments in progress, expressed as a whole number because
-             * fractional quantities are not supported. Format: int64.
-             */
-            "held_quantity": number;
-            /**
-             * Count of keys assigned to licenses, expressed as a whole number because fractional
-             * quantities are not supported. Format: int64.
-             */
-            "issued_quantity": number;
-            /**
-             * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-             */
-            "license_key_pool_id": string;
-            /**
-             * Available quantity at or below which the pool is low on stock. Null when no
-             * threshold is set. Format: int64. minimum: 1. maximum: 9007199254740991.
-             */
-            "low_stock_threshold": number | null;
-            /**
-             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
-             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
-             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-             * may not satisfy them.
-             */
-            "metadata": MetadataMap;
-            /** The name of the pool. minLength: 1. maxLength: 255. */
-            "name": string;
-            /**
-             * Count of paid units waiting for a key, expressed as a whole number because
-             * fractional quantities are not supported. Format: int64.
-             */
-            "pending_quantity": number;
-            /**
-             * Whether the pool permits validation without a credential. All keys that have not
-             * been removed must have at least 16 characters.
-             */
-            "public_validation_enabled": boolean;
-            /**
-             * Count of keys withdrawn from stock, expressed as a whole number because fractional
-             * quantities are not supported. Format: int64.
-             */
-            "removed_quantity": number;
-            /** Whether the pool is active or archived. Value enum: "active", "archived". */
-            "status": "active" | "archived" | (string & {});
-            /**
-             * When the pool's version last changed. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "license_key_pool.created". */
-    "event_type"?: "license_key_pool.created";
-});
-/** An uploaded key represented by its display suffix. */
-export type LicenseKeyPoolKey = {
-    /** When the key was uploaded. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Last four characters of the uploaded key. */
-    "key_last4": string;
-    /**
-     * The assigned license ID. Null when the key has not been issued. Example:
-     * "lk_01KEZF7C000QD7VJ83G43V0NSN".
-     */
-    "license_key_id": string | null;
-    /**
-     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-     */
-    "license_key_pool_id": string;
-    /**
-     * The pool key ID. pattern: ^lkpk_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkpk_01KEZF7C004XWT0EAW2ZQGG93S".
-     */
-    "license_key_pool_key_id": string;
-    /** The disposition of the key. Value enum: "available", "held", "issued", "removed". */
-    "status": "available" | "held" | "issued" | "removed" | (string & {});
-};
-/** The result of submitting one key for upload. */
-export type LicenseKeyPoolKeyAddition = {
-    /**
-     * The key that was created or matched. Its pool may differ from the requested pool. An
-     * uploaded key represented by its display suffix.
-     */
-    "license_key_pool_key": LicenseKeyPoolKey;
-    /** Whether the key was added or already existed. Value enum: "created", "existing". */
-    "outcome": "created" | "existing" | (string & {});
-};

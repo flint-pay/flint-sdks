@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliveryLocationSet } from '../declarations/types-20.js';
 import type {
+    DeliveryLocationSet,
     DeliveryLocationSetListResponse,
     DeliveryLocationSetResponse,
     DeliveryLocationSetsCreateParams,
@@ -11,7 +11,7 @@ import type {
     DeliveryLocationSetsUpdateParams
 } from '../declarations/types-21.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -28,6 +28,7 @@ export type {
 } from '../runtime.js';
 export type {
     DeliveryLocationSetsCreateParams,
+    DeliveryLocationSet,
     DeliveryLocationSetResponse,
     DeliveryLocationSetsDeleteParams,
     DeliveryLocationSetsGetParams,
@@ -37,16 +38,15 @@ export type {
     DeliveryLocationSetConfigurationInput,
     DeliveryLocationSetConfiguration
 } from '../declarations/types-21.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { DeliveryLocationSet } from '../declarations/types-20.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateDeliveryLocationSetRequestInput } from '../declarations/types-10.js';
-export type { MetadataRequestInput, MetadataMap, MoneyValue, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateDeliveryLocationSetRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';

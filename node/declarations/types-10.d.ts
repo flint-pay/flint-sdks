@@ -1,5 +1,14 @@
-import type { CustomerTaxExemptionCoverage, CustomerTaxExemptionCoverageRequestInput } from './types-18.js';
+import type { CreateCustomerDeletionRequest, CreateCustomerAddressRequest, CreateCustomerAddressRequestInput } from './types-9.js';
+import type {
+    CustomerImportEntryRequest,
+    CustomerImportEntryRequestInput,
+    CustomerOnAccountRequest,
+    CustomerOnAccountRequestInput,
+    CustomerTaxExemptionCoverage,
+    CustomerTaxExemptionCoverageRequestInput
+} from './types-18.js';
 import type { MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { TaxIdentityPatch, TaxIdentityRequestInput } from './types-80.js';
 import type {
     DeliveryLocationSetConfiguration,
     DeliveryLocationSetConfigurationInput,
@@ -19,27 +28,33 @@ import type {
     CreatePickupFulfillmentDetails,
     CreatePickupFulfillmentDetailsInput
 } from './types-13.js';
-import type {
-    DeliveryAddressRequest,
-    DeliveryBuyerLocationRequest,
-    DeliveryAddressRequestInput,
-    DeliveryBuyerLocationRequestInput
-} from './types-19.js';
+import type { DeliveryAddressRequest, DeliveryAddressRequestInput } from './types-19.js';
+import type { DeliveryBuyerLocationRequest, DeliveryBuyerLocationRequestInput, DeliveryDistance } from './types-20.js';
 import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-36.js';
-import type { DeliveryDistance } from './types-20.js';
 import type { DeliveryProfileConfigurationRequest, DeliveryProfileConfigurationRequestInput } from './types-23.js';
 import type { DeliveryRateCallbackConfiguration, DeliveryRateCallbackConfigurationRequestInput } from './types-24.js';
-import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-85.js';
+import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-86.js';
 import type {
     DeliveryRevocationTarget,
     DeliverySelectionInstructionsRequest,
     DeliverySelectionInstructionsRequestInput,
-    DeliverySelectionRecipientRequest,
-    DeliverySelectionRecipientRequestInput
+    DeliverySelectionRecipientRequest
 } from './types-25.js';
 import type { AddressRequest, AddressRequestInput, APIKey } from './types-0.js';
-import type { DeliveryZoneConfigurationRequest, DeliveryZoneConfigurationRequestInput } from './types-26.js';
+import type {
+    DeliverySelectionRecipientRequestInput,
+    DeliveryZoneConfigurationRequest,
+    DeliveryZoneConfigurationRequestInput
+} from './types-26.js';
 import type { Sandbox } from './types-73.js';
+import type {
+    CreateFulfillmentRequestPickup,
+    CreateFulfillmentRequestService,
+    CreateFulfillmentRequestShipment,
+    CreateFulfillmentRequestPickupInput,
+    CreateFulfillmentRequestServiceInput,
+    CreateFulfillmentRequestShipmentInput
+} from './types-11.js';
 import type { CreateServiceFulfillmentDetails, CreateServiceFulfillmentDetailsInput } from './types-15.js';
 import type {
     FulfillmentLineItemRequest,
@@ -49,7 +64,266 @@ import type {
     FulfillmentPackagingRequestInput,
     FulfillmentRecipientRequestInput
 } from './types-29.js';
-import type { CreateFulfillmentRequestShipmentInput } from './types-11.js';
+/** The request body for: Request customer account deletion. */
+export type CreateCustomerDeletionRequestInput = CreateCustomerDeletionRequest;
+/** The `customers` variant of `CreateImportEntriesRequest`. */
+export type CreateCustomerImportEntriesRequest = {
+    /**
+     * The customer entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link CustomerImportEntryRequest}. A customer to import or a row the caller rejected.
+     */
+    "entries": Array<CustomerImportEntryRequest>;
+    /** The type of records in this batch. Must match the import. Value enum: "customers". */
+    "import_type": "customers" | (string & {});
+};
+/** The `customers` variant of `CreateImportEntriesRequest`. */
+export type CreateCustomerImportEntriesRequestInput = {
+    /**
+     * The customer entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link CustomerImportEntryRequestInput}. A customer to import or a row the caller rejected.
+     */
+    "entries": Array<CustomerImportEntryRequestInput>;
+    /** The type of records in this batch. Must match the import. Value enum: "customers". */
+    "import_type": ("customers") & ("customers");
+};
+/** The request body for: Create customer. */
+export type CreateCustomerRequest = ({
+    /**
+     * Initial saved addresses, created atomically with the customer. Each entry uses the
+     * address-book create shape. At most one entry may be the billing default and one the shipping
+     * default. Defaults populate billing_address and shipping_address. Omit or send [] for none.
+     * When on_email_conflict is return_existing, an existing customer and its addresses stay
+     * unchanged. [] (Value): {@link CreateCustomerAddressRequest}. The request body for: Create a
+     * customer address; Create an address for the current buyer.
+     */
+    "addresses"?: Array<CreateCustomerAddressRequest>;
+    /**
+     * When this person became your customer. Send an RFC 3339 timestamp at or before the current
+     * time. Flint stores the instant in UTC at second precision. Omit or send null to leave it
+     * unset. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "customer_since_at"?: string | null;
+    /**
+     * ID of the invoice payment term that applies to this customer's invoices created with
+     * `payment_due.type` set to `customer_default`. minLength: 1. Example:
+     * "ipt_01KEZF7C0064N1V301BBMQ37R4".
+     */
+    "default_invoice_payment_term_id"?: string;
+    /**
+     * Customer email, unique among the environment's customers. Required when `on_email_conflict`
+     * is `return_existing`. The local part before @ must be at most 64 octets (UTF-8 bytes).
+     * Format: email. minLength: 1. maxLength: 320. Example: "buyer@example.com".
+     */
+    "email"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Internal note about this customer. Not returned to customer sessions. Surrounding whitespace
+     * is trimmed before length validation. A supplied value cannot be blank; use null where
+     * clearing is supported. minLength: 1. maxLength: 1000.
+     */
+    "internal_note"?: string;
+    /**
+     * Flag you set on the customer, for example after checking ID in store. Promotion and delivery
+     * rules can match it. Flint does not set it; it is unrelated to customer verifications, which
+     * prove a buyer controls an email address.
+     */
+    "is_merchant_verified"?: boolean;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Customer name, up to 255 characters (Unicode code points) after trimming surrounding
+     * whitespace. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. Joiners and left-to-right and right-to-left
+     * marks are allowed. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Approval and an optional credit limit for orders placed on account. Patch object. Fields you
+     * send are applied. Fields you omit are unchanged.
+     */
+    "on_account"?: CustomerOnAccountRequest;
+    /**
+     * What to do when an active customer in this environment already has `email`. `error` returns
+     * `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged
+     * with `200` instead of creating one; it requires `email`. Emails match case-insensitively.
+     * Default: "error". Value enum: "error", "return_existing".
+     */
+    "on_email_conflict"?: "error" | "return_existing" | (string & {});
+    /**
+     * Customer phone number in E.164 format: a leading `+`, then the country code and number as
+     * digits only, such as `+14155551234`, matching `^\+[1-9][0-9]{1,14}$`. Flint trims
+     * surrounding whitespace but rejects spaces, hyphens, dots, and parentheses inside the number,
+     * so send `+14155550100`, not `+1 (415) 555-0100`. Leave out a national trunk prefix: send
+     * `+442079460958`, not `+4402079460958`. minLength: 1. Example: "+14155551234".
+     */
+    "phone"?: string;
+    /**
+     * ID of a wholesale price list in this merchant environment. An inactive list can be assigned
+     * but does not apply. An archived list returns 409 ACTION_NOT_ALLOWED; a missing list returns
+     * 404 RESOURCE_NOT_FOUND. Omit or send null for no direct list. minLength: 1. pattern:
+     * ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+     */
+    "price_list_id"?: string | null;
+    /**
+     * Free-form label you assign, such as wholesale, so promotion and delivery rules can match
+     * groups of customers. It is not an ID; Flint does not check it against any resource.
+     * minLength: 1.
+     */
+    "segment"?: string;
+    /**
+     * Whether Flint treats this customer as exempt from tax on their orders, so it skips tax
+     * calculation for them. Defaults to `false`.
+     */
+    "tax_exempt"?: boolean;
+    /**
+     * Legal name, registered address and tax IDs printed on this customer's invoices and credit
+     * notes. Merchant-provided legal identity displayed on invoices and credit notes. Flint does
+     * not verify IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ
+     * destination to its tax provider, which can apply a reverse charge; other IDs do not change
+     * tax treatment. Tax IDs are an owned collection in display order; replacing the array
+     * requires the parent's expected_version. Existing entries retain their document_tax_id; omit
+     * an entry to remove it, or omit its ID to add one.
+     */
+    "tax_identity"?: TaxIdentityPatch;
+    /**
+     * Sandbox only. ID of a test clock to create the customer on. The customer, and every
+     * subscription created for it, read the clock's time instead of real time. A customer can't be
+     * moved to another clock or taken off one. A live credential gets `403 FORBIDDEN` with reason
+     * `test_mode_required`. minLength: 1. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
+     */
+    "test_clock_id"?: string;
+});
+/** The request body for: Create customer. */
+export type CreateCustomerRequestInput = ({
+    /**
+     * Initial saved addresses, created atomically with the customer. Each entry uses the
+     * address-book create shape. At most one entry may be the billing default and one the shipping
+     * default. Defaults populate billing_address and shipping_address. Omit or send [] for none.
+     * When on_email_conflict is return_existing, an existing customer and its addresses stay
+     * unchanged. [] (Value): {@link CreateCustomerAddressRequestInput}. The request body for:
+     * Create a customer address; Create an address for the current buyer.
+     */
+    "addresses"?: Array<CreateCustomerAddressRequestInput>;
+    /**
+     * When this person became your customer. Send an RFC 3339 timestamp at or before the current
+     * time. Flint stores the instant in UTC at second precision. Omit or send null to leave it
+     * unset. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "customer_since_at"?: string | globalThis.Date | null;
+    /**
+     * ID of the invoice payment term that applies to this customer's invoices created with
+     * `payment_due.type` set to `customer_default`. minLength: 1. Example:
+     * "ipt_01KEZF7C0064N1V301BBMQ37R4".
+     */
+    "default_invoice_payment_term_id"?: string;
+    /**
+     * Customer email, unique among the environment's customers. Required when `on_email_conflict`
+     * is `return_existing`. The local part before @ must be at most 64 octets (UTF-8 bytes).
+     * Format: email. minLength: 1. maxLength: 320. Example: "buyer@example.com".
+     */
+    "email"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Internal note about this customer. Not returned to customer sessions. Surrounding whitespace
+     * is trimmed before length validation. A supplied value cannot be blank; use null where
+     * clearing is supported. minLength: 1. maxLength: 1000.
+     */
+    "internal_note"?: string;
+    /**
+     * Flag you set on the customer, for example after checking ID in store. Promotion and delivery
+     * rules can match it. Flint does not set it; it is unrelated to customer verifications, which
+     * prove a buyer controls an email address.
+     */
+    "is_merchant_verified"?: boolean;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Customer name, up to 255 characters (Unicode code points) after trimming surrounding
+     * whitespace. Use one line without line breaks, control characters, or Unicode bidirectional
+     * embedding, override, or isolate characters. Joiners and left-to-right and right-to-left
+     * marks are allowed. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Approval and an optional credit limit for orders placed on account. Patch object. Fields you
+     * send are applied. Fields you omit are unchanged.
+     */
+    "on_account"?: CustomerOnAccountRequestInput;
+    /**
+     * What to do when an active customer in this environment already has `email`. `error` returns
+     * `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged
+     * with `200` instead of creating one; it requires `email`. Emails match case-insensitively.
+     * Default: "error". Value enum: "error", "return_existing".
+     */
+    "on_email_conflict"?: "error" | "return_existing";
+    /**
+     * Customer phone number in E.164 format: a leading `+`, then the country code and number as
+     * digits only, such as `+14155551234`, matching `^\+[1-9][0-9]{1,14}$`. Flint trims
+     * surrounding whitespace but rejects spaces, hyphens, dots, and parentheses inside the number,
+     * so send `+14155550100`, not `+1 (415) 555-0100`. Leave out a national trunk prefix: send
+     * `+442079460958`, not `+4402079460958`. minLength: 1. Example: "+14155551234".
+     */
+    "phone"?: string;
+    /**
+     * ID of a wholesale price list in this merchant environment. An inactive list can be assigned
+     * but does not apply. An archived list returns 409 ACTION_NOT_ALLOWED; a missing list returns
+     * 404 RESOURCE_NOT_FOUND. Omit or send null for no direct list. minLength: 1. pattern:
+     * ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+     */
+    "price_list_id"?: string | null;
+    /**
+     * Free-form label you assign, such as wholesale, so promotion and delivery rules can match
+     * groups of customers. It is not an ID; Flint does not check it against any resource.
+     * minLength: 1.
+     */
+    "segment"?: string;
+    /**
+     * Whether Flint treats this customer as exempt from tax on their orders, so it skips tax
+     * calculation for them. Defaults to `false`.
+     */
+    "tax_exempt"?: boolean;
+    /**
+     * Legal name, registered address and tax IDs printed on this customer's invoices and credit
+     * notes. Merchant-provided legal identity displayed on invoices and credit notes. Flint does
+     * not verify IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ
+     * destination to its tax provider, which can apply a reverse charge; other IDs do not change
+     * tax treatment. Tax IDs are an owned collection in display order; replacing the array
+     * requires the parent's expected_version. Existing entries retain their document_tax_id; omit
+     * an entry to remove it, or omit its ID to add one.
+     */
+    "tax_identity"?: TaxIdentityRequestInput;
+    /**
+     * Sandbox only. ID of a test clock to create the customer on. The customer, and every
+     * subscription created for it, read the clock's time instead of real time. A customer can't be
+     * moved to another clock or taken off one. A live credential gets `403 FORBIDDEN` with reason
+     * `test_mode_required`. minLength: 1. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ".
+     */
+    "test_clock_id"?: string;
+});
 /** The request body for: Create a customer session. */
 export type CreateCustomerSessionRequest = {
     /**
@@ -3145,452 +3419,3 @@ export type CreateFulfillmentRequestLocalDeliveryInput = ({
     & (({
     "service_details"?: never;
 }));
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages.
- */
-export type CreateFulfillmentRequestPickup = ({
-    /**
-     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
-     * you supply when creating a fulfillment: the delivery URL.
-     */
-    "digital_details"?: CreateDigitalFulfillmentDetails;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
-     * (Value): {@link FulfillmentLineItemRequest}. An order line item and quantity to include when
-     * creating a fulfillment.
-     */
-    "line_items": Array<FulfillmentLineItemRequest>;
-    /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
-     * delivery details you supply when creating a fulfillment: courier, timing window,
-     * instructions, and tracking.
-     */
-    "local_delivery_details"?: CreateDeliveryFulfillmentDetails;
-    /**
-     * Merchant location responsible for this fulfillment. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
-     * the pickup address, location, window, instructions, and curbside details.
-     */
-    "pickup_details"?: CreatePickupFulfillmentDetails;
-    /**
-     * Who receives the fulfillment. Recipient details you supply when creating or updating a
-     * fulfillment: name, email, phone, address, and handling instructions.
-     */
-    "recipient"?: FulfillmentRecipientRequest;
-    /**
-     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
-     * the scheduled start and end, timezone, and notes.
-     */
-    "service_details"?: CreateServiceFulfillmentDetails;
-    /**
-     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
-     * single_package assigns every submitted line quantity to package; itemized requires explicit
-     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
-     * the same call. Creates an outbound shipment with one package using `packaging:
-     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
-     * External reference and metadata are optional.
-     */
-    "shipment"?: FulfillmentPackagingRequest;
-    /** The kind of fulfillment. Value enum: "pickup". */
-    "type": "pickup" | (string & {});
-});
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages.
- */
-export type CreateFulfillmentRequestPickupInput = ({
-    /**
-     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
-     * you supply when creating a fulfillment: the delivery URL.
-     */
-    "digital_details"?: CreateDigitalFulfillmentDetailsInput;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
-     * (Value): {@link FulfillmentLineItemRequestInput}. An order line item and quantity to include
-     * when creating a fulfillment.
-     */
-    "line_items": Array<FulfillmentLineItemRequestInput>;
-    /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
-     * delivery details you supply when creating a fulfillment: courier, timing window,
-     * instructions, and tracking.
-     */
-    "local_delivery_details"?: CreateDeliveryFulfillmentDetailsInput;
-    /**
-     * Merchant location responsible for this fulfillment. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
-     * the pickup address, location, window, instructions, and curbside details.
-     */
-    "pickup_details"?: CreatePickupFulfillmentDetailsInput;
-    /**
-     * Who receives the fulfillment. Recipient details you supply when creating or updating a
-     * fulfillment: name, email, phone, address, and handling instructions.
-     */
-    "recipient"?: FulfillmentRecipientRequestInput;
-    /**
-     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
-     * the scheduled start and end, timezone, and notes.
-     */
-    "service_details"?: CreateServiceFulfillmentDetailsInput;
-    /**
-     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
-     * single_package assigns every submitted line quantity to package; itemized requires explicit
-     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
-     * the same call. Creates an outbound shipment with one package using `packaging:
-     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
-     * External reference and metadata are optional.
-     */
-    "shipment"?: FulfillmentPackagingRequestInput;
-    /** The kind of fulfillment. Value enum: "pickup". */
-    "type": "pickup";
-})
-    & (({
-    "shipment"?: never;
-}))
-    & (({
-    "local_delivery_details"?: never;
-}))
-    & (({
-    "digital_details"?: never;
-}))
-    & (({
-    "service_details"?: never;
-}));
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages.
- */
-export type CreateFulfillmentRequestService = ({
-    /**
-     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
-     * you supply when creating a fulfillment: the delivery URL.
-     */
-    "digital_details"?: CreateDigitalFulfillmentDetails;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
-     * (Value): {@link FulfillmentLineItemRequest}. An order line item and quantity to include when
-     * creating a fulfillment.
-     */
-    "line_items": Array<FulfillmentLineItemRequest>;
-    /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
-     * delivery details you supply when creating a fulfillment: courier, timing window,
-     * instructions, and tracking.
-     */
-    "local_delivery_details"?: CreateDeliveryFulfillmentDetails;
-    /**
-     * Merchant location responsible for this fulfillment. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
-     * the pickup address, location, window, instructions, and curbside details.
-     */
-    "pickup_details"?: CreatePickupFulfillmentDetails;
-    /**
-     * Who receives the fulfillment. Recipient details you supply when creating or updating a
-     * fulfillment: name, email, phone, address, and handling instructions.
-     */
-    "recipient"?: FulfillmentRecipientRequest;
-    /**
-     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
-     * the scheduled start and end, timezone, and notes.
-     */
-    "service_details"?: CreateServiceFulfillmentDetails;
-    /**
-     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
-     * single_package assigns every submitted line quantity to package; itemized requires explicit
-     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
-     * the same call. Creates an outbound shipment with one package using `packaging:
-     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
-     * External reference and metadata are optional.
-     */
-    "shipment"?: FulfillmentPackagingRequest;
-    /** The kind of fulfillment. Value enum: "service". */
-    "type": "service" | (string & {});
-});
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages.
- */
-export type CreateFulfillmentRequestServiceInput = ({
-    /**
-     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
-     * you supply when creating a fulfillment: the delivery URL.
-     */
-    "digital_details"?: CreateDigitalFulfillmentDetailsInput;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
-     * (Value): {@link FulfillmentLineItemRequestInput}. An order line item and quantity to include
-     * when creating a fulfillment.
-     */
-    "line_items": Array<FulfillmentLineItemRequestInput>;
-    /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
-     * delivery details you supply when creating a fulfillment: courier, timing window,
-     * instructions, and tracking.
-     */
-    "local_delivery_details"?: CreateDeliveryFulfillmentDetailsInput;
-    /**
-     * Merchant location responsible for this fulfillment. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
-     * the pickup address, location, window, instructions, and curbside details.
-     */
-    "pickup_details"?: CreatePickupFulfillmentDetailsInput;
-    /**
-     * Who receives the fulfillment. Recipient details you supply when creating or updating a
-     * fulfillment: name, email, phone, address, and handling instructions.
-     */
-    "recipient"?: FulfillmentRecipientRequestInput;
-    /**
-     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
-     * the scheduled start and end, timezone, and notes.
-     */
-    "service_details"?: CreateServiceFulfillmentDetailsInput;
-    /**
-     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
-     * single_package assigns every submitted line quantity to package; itemized requires explicit
-     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
-     * the same call. Creates an outbound shipment with one package using `packaging:
-     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
-     * External reference and metadata are optional.
-     */
-    "shipment"?: FulfillmentPackagingRequestInput;
-    /** The kind of fulfillment. Value enum: "service". */
-    "type": "service";
-})
-    & (({
-    "shipment"?: never;
-}))
-    & (({
-    "pickup_details"?: never;
-}))
-    & (({
-    "local_delivery_details"?: never;
-}))
-    & (({
-    "digital_details"?: never;
-}));
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages.
- */
-export type CreateFulfillmentRequestShipment = ({
-    /**
-     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
-     */
-    "device_id"?: string;
-    /**
-     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
-     * you supply when creating a fulfillment: the delivery URL.
-     */
-    "digital_details"?: CreateDigitalFulfillmentDetails;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
-     * (Value): {@link FulfillmentLineItemRequest}. An order line item and quantity to include when
-     * creating a fulfillment.
-     */
-    "line_items": Array<FulfillmentLineItemRequest>;
-    /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
-     * delivery details you supply when creating a fulfillment: courier, timing window,
-     * instructions, and tracking.
-     */
-    "local_delivery_details"?: CreateDeliveryFulfillmentDetails;
-    /**
-     * Merchant location responsible for this fulfillment. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
-     * the pickup address, location, window, instructions, and curbside details.
-     */
-    "pickup_details"?: CreatePickupFulfillmentDetails;
-    /**
-     * Who receives the fulfillment. Recipient details you supply when creating or updating a
-     * fulfillment: name, email, phone, address, and handling instructions.
-     */
-    "recipient"?: FulfillmentRecipientRequest;
-    /**
-     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
-     * the scheduled start and end, timezone, and notes.
-     */
-    "service_details"?: CreateServiceFulfillmentDetails;
-    /**
-     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
-     * single_package assigns every submitted line quantity to package; itemized requires explicit
-     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
-     * the same call. Creates an outbound shipment with one package using `packaging:
-     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
-     * External reference and metadata are optional.
-     */
-    "shipment"?: FulfillmentPackagingRequest;
-    /** The kind of fulfillment. Value enum: "shipment". */
-    "type": "shipment" | (string & {});
-});

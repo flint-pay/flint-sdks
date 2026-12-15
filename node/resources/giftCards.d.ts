@@ -20,8 +20,8 @@ import type {
     GiftCardsUpdateParams
 } from '../declarations/types-32.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse } from '../declarations/types-72.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse } from '../declarations/types-73.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -50,14 +50,17 @@ export type {
     GiftCardsUnfreezeParams,
     GiftCardsUpdateParams,
     GiftCardPurchaseRefundValueHold,
+    GiftCardPurchaseRefundAllocation,
+    GiftCardPurchaseRefundRecovery,
+    GiftCardPurchaseRefundRecoveryDestination,
     GiftCardPurchaseRefundValueAllocation,
     GiftCardPurchaseRestoration,
     GiftCardRefundProvenance,
     GiftCardTransaction,
     GiftCardRestriction
 } from '../declarations/types-32.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     AdjustGiftCardBalanceResult,
     AdjustGiftCardBalanceResultResponse,
@@ -72,27 +75,24 @@ export type {
     GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceFlintPayment,
     GiftCardFundingSourceFlintManualPayment,
-    GiftCardFundingSourceImport,
     GiftCardFundingSourceAdjustment,
-    GiftCardFundingSourceGiftCardRefund,
     GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
     GiftCardFundingSourceExternalPaymentRequestInput,
     GiftCardFundingSourceFlintPaymentRequestInput,
     GiftCardFundingSourceFlintManualPaymentRequestInput,
-    GiftCardFundingSourceAdjustmentRequestInput,
-    GiftCardFundingSourceGiftCardRefundRequestInput,
-    GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput
+    GiftCardFundingSourceAdjustmentRequestInput
 } from '../declarations/types-30.js';
 export type { CreateGiftCardResult, CreateGiftCardResultResponse, CreateGiftCardRequestInput } from '../declarations/types-11.js';
 export type {
     GiftCardListResponse,
     GiftCardLoad,
-    GiftCardPurchaseRefundAllocation,
-    GiftCardPurchaseRefundRecovery,
-    GiftCardPurchaseRefundRecoveryDestination,
+    GiftCardFundingSourceImport,
+    GiftCardFundingSourceGiftCardRefund,
     GiftCardFundingSourceStoreCredit,
     GiftCardFundingSourceRequestInput,
     GiftCardFundingSourceImportRequestInput,
+    GiftCardFundingSourceGiftCardRefundRequestInput,
+    GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
     GiftCardFundingSourceStoreCreditRequestInput,
     GiftCardNotificationRecipientInput,
     GiftCardNotification,
@@ -101,26 +101,24 @@ export type {
     GiftCardNotificationDeliveryEvent,
     GiftCardNotificationRecipient
 } from '../declarations/types-31.js';
-export type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse, RotateGiftCardCodeRequestInput } from '../declarations/types-72.js';
+export type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse, RotateGiftCardCodeRequestInput } from '../declarations/types-73.js';
 export type { ClientOptions, CloseGiftCardRequestInput, CloseGiftCardRequest } from '../declarations/types-8.js';
 export type { SignedMoneyRequestInput } from '../declarations/types-74.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { MoneyValue, MoneyValueInput } from '../declarations/types-48.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
+export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { InitialGiftCardFundingInput } from '../declarations/types-33.js';
 export type { FreezeGiftCardRequestInput } from '../declarations/types-29.js';
 export type { LookupGiftCardRequestInput, LookupGiftCardRequest } from '../declarations/types-43.js';
-export type { UnfreezeGiftCardRequestInput } from '../declarations/types-81.js';
-export type { UpdateGiftCardRequestInput, UpdateGiftCardRequest } from '../declarations/types-82.js';
+export type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput, UpdateGiftCardRequest } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeAdjustGiftCardBalanceRequest, makeCashOutGiftCardRequest } from '../declarations/types-87.js';
-export { makeCloseGiftCardRequest } from '../declarations/types-88.js';
+export { makeAdjustGiftCardBalanceRequest } from '../declarations/types-87.js';
+export { makeCashOutGiftCardRequest, makeCloseGiftCardRequest } from '../declarations/types-88.js';
 export { makeCreateGiftCardRequest } from '../declarations/types-89.js';
-export { makeFreezeGiftCardRequest } from '../declarations/types-93.js';
 export {
+    makeFreezeGiftCardRequest,
     makeGiftCardFundingSourceAdjustmentRequest,
     makeGiftCardFundingSourceExternalPaymentRequest,
     makeGiftCardFundingSourceFlintManualPaymentRequest,
@@ -136,7 +134,8 @@ export {
 export { makeLookupGiftCardRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeRotateGiftCardCodeRequest, makeSignedMoneyRequest } from '../declarations/types-100.js';
-export { makeUnfreezeGiftCardRequest, makeUpdateGiftCardRequest } from '../declarations/types-101.js';
+export { makeUnfreezeGiftCardRequest } from '../declarations/types-101.js';
+export { makeUpdateGiftCardRequest } from '../declarations/types-102.js';
 export interface GiftCardsResource {
     /**
  * Posts a relative correction with a typed reason and separate administrative authority.

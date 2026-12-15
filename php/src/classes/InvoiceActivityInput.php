@@ -6,6 +6,7 @@ namespace Flint;
  * @property-read string $actor_id
  * @property-read string $actor_type
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $amount_money
+ * @property-read string $cancellation_reason
  * @property-read string $channel
  * @property-read string $checkout_session_id
  * @property-read string $collection_block_reason
@@ -34,9 +35,9 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $written_off_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class InvoiceActivityInput extends Model {
-    /** @param array{'activity_type': string, 'actor_id'?: string, 'actor_type'?: string, 'amount_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'channel'?: string, 'checkout_session_id'?: string, 'collection_block_reason'?: string, 'created_at': string|\DateTimeInterface, 'credit_note_allocation_id'?: string, 'credit_note_id'?: string, 'credit_note_number'?: string, 'credited_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'description': string, 'dispute_id'?: string, 'due_at'?: string|\DateTimeInterface, 'error_code'?: string, 'expected_amount_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'invoice_activity_id': string, 'invoice_delivery_attempt_id'?: string, 'invoice_id': string, 'invoice_late_fee_id'?: string, 'invoice_manual_payment_id'?: string, 'invoice_payment_attempt_id'?: string, 'invoice_schedule_entry_id'?: string, 'payment_failure_code'?: string, 'payment_intent_id'?: string, 'rail'?: string, 'refund_id'?: string, 'to_email'?: string, 'written_off_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'activity_type': string, 'actor_id'?: string, 'actor_type'?: string, 'amount_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'cancellation_reason'?: string, 'channel'?: string, 'checkout_session_id'?: string, 'collection_block_reason'?: string, 'created_at': string|\DateTimeInterface, 'credit_note_allocation_id'?: string, 'credit_note_id'?: string, 'credit_note_number'?: string, 'credited_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'description': string, 'dispute_id'?: string, 'due_at'?: string|\DateTimeInterface, 'error_code'?: string, 'expected_amount_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'invoice_activity_id': string, 'invoice_delivery_attempt_id'?: string, 'invoice_id': string, 'invoice_late_fee_id'?: string, 'invoice_manual_payment_id'?: string, 'invoice_payment_attempt_id'?: string, 'invoice_schedule_entry_id'?: string, 'payment_failure_code'?: string, 'payment_intent_id'?: string, 'rail'?: string, 'refund_id'?: string, 'to_email'?: string, 'written_off_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceActivityInput')); }
-    /** What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. Value enum: "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started", "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed", "other".
+    /** What happened. other means an activity this API version doesn't describe yet. New values may be added; treat an unrecognized value like `other`. Value enum: "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started", "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_canceled", "payment_returned", "reopened", "credit_note_allocated", "credit_note_allocation_reversed", "other".
      * @return string
      * @throws SdkError When activity_type is omitted; use hasActivityType() or valueOrDefault().
      */
@@ -54,12 +55,18 @@ final class InvoiceActivityInput extends Model {
      */
     public function getActorType(): string { return $this->get('actor_type'); }
     public function hasActorType(): bool { return $this->has('actor_type'); }
-    /** Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_returned, credit_note_allocated, credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Amount of the payment, credit allocation, refund, or late fee. Present on payment_applied, payment_failed, payment_canceled, payment_returned, credit_note_allocated, credit_note_allocation_reversed, manual_payment_recorded, manual_payment_reversed, refund_succeeded, late_fee_assessed, and late_fee_waived, and on updated when a card refund changed or a credit note refund was requested. On payment_canceled this is the attempted amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When amount_money is omitted; use hasAmountMoney() or valueOrDefault().
      */
     public function getAmountMoney(): mixed { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
+    /** Why the attempt ended. Present on payment_canceled. The value is expired when the attempt reached its expiry, or payment_canceled when no specific reason was recorded. Value enum: "requested_by_customer", "duplicate", "fraudulent", "abandoned", "invoice_payment_failed", "invoice_voided", "order_closed", "payment_canceled", "payment_returned", "expired".
+     * @return string
+     * @throws SdkError When cancellation_reason is omitted; use hasCancellationReason() or valueOrDefault().
+     */
+    public function getCancellationReason(): string { return $this->get('cancellation_reason'); }
+    public function hasCancellationReason(): bool { return $this->has('cancellation_reason'); }
     /** Delivery channel. Present on delivery_sent and reminder_sent. Value enum: "email".
      * @return string
      * @throws SdkError When channel is omitted; use hasChannel() or valueOrDefault().
@@ -168,7 +175,7 @@ final class InvoiceActivityInput extends Model {
      */
     public function getInvoiceManualPaymentId(): string { return $this->get('invoice_manual_payment_id'); }
     public function hasInvoiceManualPaymentId(): bool { return $this->has('invoice_manual_payment_id'); }
-    /** The payment attempt. Present on payment_attempt_started, payment_processing, and payment_failed. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
+    /** The payment attempt. Present on payment_attempt_started, payment_processing, payment_failed, and payment_canceled. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
      * @return string
      * @throws SdkError When invoice_payment_attempt_id is omitted; use hasInvoicePaymentAttemptId() or valueOrDefault().
      */
@@ -186,7 +193,7 @@ final class InvoiceActivityInput extends Model {
      */
     public function getPaymentFailureCode(): string { return $this->get('payment_failure_code'); }
     public function hasPaymentFailureCode(): bool { return $this->has('payment_failure_code'); }
-    /** Payment intent whose funds were applied or returned. Present on payment_applied and payment_returned. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+    /** Payment intent whose funds were applied or returned. Present on payment_applied and payment_returned, and on payment_canceled when an intent was linked. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
      * @return string
      * @throws SdkError When payment_intent_id is omitted; use hasPaymentIntentId() or valueOrDefault().
      */

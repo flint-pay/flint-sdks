@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# InventoryAdjustmentLineInput to InventorySettingsInput
+# InventoryActionRequiredPreviousAttributesInput to InventoryRoutingSourceInputPolicyRevisionInput
 
+- [InventoryActionRequiredPreviousAttributesInput](InventoryActionRequiredPreviousAttributesInput.md)
+- [InventoryAdjustmentInput](InventoryAdjustmentInput.md)
+- [InventoryAdjustmentConditionChangeLineRequestInput](InventoryAdjustmentConditionChangeLineRequestInput.md)
 - [InventoryAdjustmentLineInput](InventoryAdjustmentLineInput.md)
 - [InventoryAdjustmentListResponseInput](InventoryAdjustmentListResponseInput.md)
 - [InventoryAdjustmentQuantityLineRequestInput](InventoryAdjustmentQuantityLineRequestInput.md)
@@ -99,7 +102,4 @@
 - [InventoryRoutingSourceInputFixedLocationInput](InventoryRoutingSourceInputFixedLocationInput.md)
 - [InventoryRoutingSourceInputPolicyInput](InventoryRoutingSourceInputPolicyInput.md)
 - [InventoryRoutingSourceInputPolicyRevisionInput](InventoryRoutingSourceInputPolicyRevisionInput.md)
-- [InventoryRoutingSourcePreviousAttributesInput](InventoryRoutingSourcePreviousAttributesInput.md)
-- [InventoryRoutingSourceRequestInput](InventoryRoutingSourceRequestInput.md)
-- [InventorySettingsInput](InventorySettingsInput.md)
 

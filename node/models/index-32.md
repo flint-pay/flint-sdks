@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PlatformFeeBalance to PromotionApplicationMethod
+# PendingPaymentActionPreviousAttributes to ProductVariantResponse
 
+- [PendingPaymentActionPreviousAttributes](PendingPaymentActionPreviousAttributes.md)
+- [PendingPaymentActionSetupPaymentSourceSubject](PendingPaymentActionSetupPaymentSourceSubject.md)
+- [PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes](PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes.md)
+- [PendingPaymentActionSubject](PendingPaymentActionSubject.md)
+- [PendingPaymentActionSubjectPreviousAttributes](PendingPaymentActionSubjectPreviousAttributes.md)
+- [PickupFulfillmentDetails](PickupFulfillmentDetails.md)
+- [PickupFulfillmentDetailsPreviousAttributes](PickupFulfillmentDetailsPreviousAttributes.md)
+- [PlaceCheckoutSessionOnAccountRequest](PlaceCheckoutSessionOnAccountRequest.md)
+- [PlaceCheckoutSessionOnAccountRequestInput](PlaceCheckoutSessionOnAccountRequestInput.md)
+- [PlatformFee](PlatformFee.md)
 - [PlatformFeeBalance](PlatformFeeBalance.md)
 - [PlatformFeeBalanceListResponse](PlatformFeeBalanceListResponse.md)
 - [PlatformFeeBalanceTransaction](PlatformFeeBalanceTransaction.md)
@@ -92,14 +102,4 @@
 - [ProductVariantRequest](ProductVariantRequest.md)
 - [ProductVariantRequestInput](ProductVariantRequestInput.md)
 - [ProductVariantResponse](ProductVariantResponse.md)
-- [ProductVariantSelectedOptionRequest](ProductVariantSelectedOptionRequest.md)
-- [ProductVariantSelectedOptionRequestInput](ProductVariantSelectedOptionRequestInput.md)
-- [ProductVariantUpdatedInstalledMerchantsEvent](ProductVariantUpdatedInstalledMerchantsEvent.md)
-- [ProductVariantUpdatedMerchantEvent](ProductVariantUpdatedMerchantEvent.md)
-- [Promotion](Promotion.md)
-- [PromotionAmountOffMethod](PromotionAmountOffMethod.md)
-- [PromotionAmountOffMethodPreviousAttributes](PromotionAmountOffMethodPreviousAttributes.md)
-- [PromotionAmountOffMethodRequest](PromotionAmountOffMethodRequest.md)
-- [PromotionAmountOffMethodRequestInput](PromotionAmountOffMethodRequestInput.md)
-- [PromotionApplicationMethod](PromotionApplicationMethod.md)
 

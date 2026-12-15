@@ -184,7 +184,7 @@ $result = $client->tickets->list([], new RequestOptions());
 
 ### tickets.lookup
 
-Looks up an admission code in the authenticated merchant and environment, including voided tickets. ASCII lowercase, spaces and hyphens are accepted; O maps to 0 and I/L to 1. Malformed codes return 400 INVALID_REQUEST with detail INVALID_VALUE; an unknown or foreign code returns 404 RESOURCE_NOT_FOUND at admission_code. The code is never returned.
+Looks up an admission code in the authenticated merchant and environment, including voided tickets. ASCII lowercase, spaces and hyphens are accepted; O maps to 0 and I/L to 1. Malformed codes return 400 INVALID_REQUEST with detail INVALID_VALUE; an unknown or foreign code returns 404 RESOURCE_NOT_FOUND at admission_code. The code is never returned. Dashboard check-in staff also receive the event's name, date and time zone when available.
 
 `POST /v1/tickets/lookup`
 
@@ -209,7 +209,7 @@ Body model: [LookupTicketRequestInput](../models/LookupTicketRequestInput.md#loo
 
 #### Response
 
-Returned payload: [Ticket](../models/Ticket.md#ticket).
+Returned payload: [TicketLookup](../models/TicketLookup.md#ticketlookup).
 
 #### Errors
 
