@@ -1,7 +1,7 @@
 {
   "generator": {
     "repository": "https://github.com/flint-pay/sdk-generator.git",
-    "revision": "9771b8e4213739e8b5223e858ef64d46086e5e9b"
+    "revision": "9dacf3ee49bf2763c963d1f46b7952f4b2c879ab"
   },
   "api": {
     "repository": "https://github.com/flint-pay/flint",
