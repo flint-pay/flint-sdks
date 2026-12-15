@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read list<RefundChargeInput|array<array-key, mixed>|\stdClass> $charges
  * @property-read RefundDestinationsInput|array<array-key, mixed>|\stdClass $destinations
+ * @property-read list<string> $expected_refund_ids
  * @property-read string $external_reference_id
  * @property-read list<RefundLineItemInput|array<array-key, mixed>|\stdClass> $line_items
  * @property-read MetadataRequestInput|array<array-key, mixed>|\stdClass $metadata
@@ -19,7 +20,7 @@ namespace Flint;
 final class CreateRefundRequestTargetsInput extends Model {
     /** @param mixed $values */
     public function __construct(mixed $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateRefundRequestTargetsInput')); }
-    /** Named order charges to refund. Allowed with refund_type amount or targets. In amount mode their value must fit within amount_money; Flint allocates the rest. [] (Value): {@see RefundChargeInput}. An order charge to refund when creating a refund, with an optional amount to refund.
+    /** Named order charges to refund. Allowed with refund_type amount or targets. In amount mode the value of all named targets must add up to amount_money. [] (Value): {@see RefundChargeInput}. An order charge to refund when creating a refund, with an optional amount to refund.
      * @return list<RefundChargeInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When charges is omitted; use hasCharges() or valueOrDefault().
      */
@@ -31,13 +32,19 @@ final class CreateRefundRequestTargetsInput extends Model {
      */
     public function getDestinations(): mixed { return $this->get('destinations'); }
     public function hasDestinations(): bool { return $this->has('destinations'); }
+    /** The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For a payment without an order, send payment_intent_id and use all refund IDs from GET /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund. uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     * @return list<string>
+     * @throws SdkError When expected_refund_ids is omitted; use hasExpectedRefundIds() or valueOrDefault().
+     */
+    public function getExpectedRefundIds(): array { return $this->get('expected_refund_ids'); }
+    public function hasExpectedRefundIds(): bool { return $this->has('expected_refund_ids'); }
     /** Caller-owned identifier for this resource in an external system. minLength: 1. maxLength: 255. Example: "warehouse-1842".
      * @return string
      * @throws SdkError When external_reference_id is omitted; use hasExternalReferenceId() or valueOrDefault().
      */
     public function getExternalReferenceId(): string { return $this->get('external_reference_id'); }
     public function hasExternalReferenceId(): bool { return $this->has('external_reference_id'); }
-    /** Named order line items to refund. Allowed with refund_type amount or targets. In amount mode their resolved value must fit within amount_money; Flint allocates the rest. [] (Value): {@see RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax handling, and any adjustments such as a restocking fee.
+    /** Named order line items to refund. Allowed with refund_type amount or targets. Flint prices each quantity from the line's current refundable value. In amount mode Flint compares the total of all named targets with amount_money. [] (Value): {@see RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax handling, and any adjustments such as a restocking fee.
      * @return list<RefundLineItemInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When line_items is omitted; use hasLineItems() or valueOrDefault().
      */
@@ -79,7 +86,7 @@ final class CreateRefundRequestTargetsInput extends Model {
      */
     public function getRefundPlatformFee(): bool { return $this->get('refund_platform_fee'); }
     public function hasRefundPlatformFee(): bool { return $this->has('refund_platform_fee'); }
-    /** What to refund and how much: credit_note returns a credit note's available credit; full refunds the full remaining amount; amount requires amount_money and permits named targets and tender_allocations within that amount; targets refunds named line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not accept tender_allocations. Gift card loads support full and amount only. Value enum: "targets".
+    /** What to refund and how much: credit_note returns a credit note's available credit; full refunds the full remaining amount; amount requires amount_money and permits named targets that total exactly that amount and tender_allocations that cover it; targets refunds named line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not accept tender_allocations. Gift card loads support full and amount only. Value enum: "targets".
      * @return string
      * @throws SdkError When refund_type is omitted; use hasRefundType() or valueOrDefault().
      */
@@ -91,7 +98,7 @@ final class CreateRefundRequestTargetsInput extends Model {
      */
     public function getSplitReversals(): array { return $this->get('split_reversals'); }
     public function hasSplitReversals(): bool { return $this->has('split_reversals'); }
-    /** Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount mode their value must fit within amount_money; Flint allocates the rest. Requires commerce.refunds.tax_overrides.write. [] (Value): {@see RefundTaxBreakdownRefundInInput}. The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax refunds explicitly.
+    /** Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount mode the value of all named targets must add up to amount_money. Requires commerce.refunds.tax_overrides.write. [] (Value): {@see RefundTaxBreakdownRefundInInput}. The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax refunds explicitly.
      * @return list<RefundTaxBreakdownRefundInInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When tax_breakdown_refunds is omitted; use hasTaxBreakdownRefunds() or valueOrDefault().
      */

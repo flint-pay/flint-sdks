@@ -13,6 +13,7 @@ namespace Flint;
  * @property-read string|null $invoice_schedule_entry_id
  * @property-read PaymentErrorSummaryPreviousAttributes|null $last_payment_error
  * @property-read string|null $payment_intent_id
+ * @property-read string|null $payment_option
  * @property-read string|null $rail
  * @property-read string|null $settled_at
  * @property-read string|null $started_at
@@ -21,7 +22,7 @@ namespace Flint;
  * @property-read string|null $updated_at
  * Presence-aware response; omitted optional fields return null. */
 final class InvoicePaymentAttemptSucceededMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'canceled_at'?: mixed, 'cancellation_requested_at'?: mixed, 'checkout_session_id'?: mixed, 'expected_amount_money'?: mixed, 'expires_at'?: mixed, 'idempotency_key'?: mixed, 'invoice_id'?: mixed, 'invoice_payment_attempt_id'?: mixed, 'invoice_schedule_entry_id'?: mixed, 'last_payment_error'?: mixed, 'payment_intent_id'?: mixed, 'rail'?: mixed, 'settled_at'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'updated_at'?: mixed, ...}|object $values */
+    /** @param array{'canceled_at'?: mixed, 'cancellation_requested_at'?: mixed, 'checkout_session_id'?: mixed, 'expected_amount_money'?: mixed, 'expires_at'?: mixed, 'idempotency_key'?: mixed, 'invoice_id'?: mixed, 'invoice_payment_attempt_id'?: mixed, 'invoice_schedule_entry_id'?: mixed, 'last_payment_error'?: mixed, 'payment_intent_id'?: mixed, 'payment_option'?: mixed, 'rail'?: mixed, 'settled_at'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'updated_at'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoicePaymentAttemptSucceededMerchantEventDataPreviousAttributes')); }
     /** When the attempt was canceled. An attempt canceled with its checkout session before payment started may not have it. anyOf[1] (Value): string. When the attempt was canceled. An attempt canceled with its checkout session before payment started may not have it. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -78,6 +79,11 @@ final class InvoicePaymentAttemptSucceededMerchantEventDataPreviousAttributes ex
      */
     public function getPaymentIntentId(): string|null { return $this->get('payment_intent_id'); }
     public function hasPaymentIntentId(): bool { return $this->has('payment_intent_id'); }
+    /** The payment option for this attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option for this attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getPaymentOption(): string|null { return $this->get('payment_option'); }
+    public function hasPaymentOption(): bool { return $this->has('payment_option'); }
     /** How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card". anyOf[2] (Value): null.
      * @return string|null
      */

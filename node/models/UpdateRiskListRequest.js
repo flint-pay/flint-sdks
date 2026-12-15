@@ -1,7 +1,7 @@
-import { d8367 as c0 } from '../descriptors/data/355.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8367 as d8367 } from '../descriptors/data/355.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8392 as c0 } from '../descriptors/data/357.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8392 as d8392 } from '../descriptors/data/357.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8367;
+const read = d8392;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["UpdateRiskListRequest"]:c0()}); }
 export { codec as _validate };

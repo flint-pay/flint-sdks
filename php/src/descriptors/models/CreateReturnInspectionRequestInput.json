@@ -1,1 +1,1 @@
-{"shared":"CreateReturnInspectionRequest","dependencies":["CreateReturnInspectionRequest","ReturnInspectionLineItemRequest","ReturnSourceSystemRequest","SharedCodec2905","SharedCodec2906","SharedCodec2907","SharedCodec2924","SharedCodec2925","SharedCodec2926","SharedCodec487"]}
+{"shared":"CreateReturnInspectionRequest","dependencies":["CreateReturnInspectionRequest","ReturnInspectionLineItemRequest","ReturnSourceSystemRequest","SharedCodec2921","SharedCodec2922","SharedCodec2923","SharedCodec2940","SharedCodec2941","SharedCodec2942","SharedCodec495"]}

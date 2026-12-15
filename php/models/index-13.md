@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# DeviceListResponseInput to FulfillmentInput
+# DemoSessionResponseInput to FraudWarningUpdatedInstalledMerchantsEventInput
 
+- [DemoSessionResponseInput](DemoSessionResponseInput.md)
+- [DepartInventoryTransferRequestInput](DepartInventoryTransferRequestInput.md)
+- [DeviceInput](DeviceInput.md)
 - [DeviceListResponseInput](DeviceListResponseInput.md)
 - [DeviceResponseInput](DeviceResponseInput.md)
 - [DigitalFulfillmentDetailsInput](DigitalFulfillmentDetailsInput.md)
@@ -99,7 +102,4 @@
 - [FraudWarningPaymentSummaryPreviousAttributesInput](FraudWarningPaymentSummaryPreviousAttributesInput.md)
 - [FraudWarningResponseInput](FraudWarningResponseInput.md)
 - [FraudWarningUpdatedInstalledMerchantsEventInput](FraudWarningUpdatedInstalledMerchantsEventInput.md)
-- [FraudWarningUpdatedMerchantEventInput](FraudWarningUpdatedMerchantEventInput.md)
-- [FreezeGiftCardRequestInput](FreezeGiftCardRequestInput.md)
-- [FulfillmentInput](FulfillmentInput.md)
 

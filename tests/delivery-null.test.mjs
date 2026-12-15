@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { execFile } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -11,6 +12,7 @@ const root = resolve(
   process.env.FLINT_SDK_TEST_ROOT ?? resolve(import.meta.dirname, ".."),
 );
 const { Client, errors } = await import(pathToFileURL(resolve(root, "node/index.js")));
+const apiVersion = JSON.parse(readFileSync(new URL("../sdk.lock.json", import.meta.url), "utf8")).api.version;
 const categories = {
   explicit: "service_fee",
   inherited: null,
@@ -82,7 +84,7 @@ function verifyRequests(requests) {
   for (const req of requests) {
     assert.equal(req.method, "GET");
     assert.equal(req.auth, "Bearer delivery-null-test");
-    assert.equal(req.version, "2026-09-07");
+    assert.equal(req.version, apiVersion);
   }
 }
 

@@ -1,23 +1,11 @@
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {
-    TaxCalculationRequest,
     TaxCalculationRequestPreviousAttributes,
     TaxCalculationRequestRequestInput,
+    TaxCalculationRequest,
     TaxCalculationRequestModelInput
 } from './types-80.js';
-import type {
-    MetadataMap,
-    MoneyValue,
-    MetadataRequestInput,
-    MoneyValueInput,
-    MoneyValuePreviousAttributes,
-    MerchantWebhookEnvelope
-} from './types-48.js';
-import type {
-    OrderCalculatedChargeTax,
-    OrderCalculatedChargeTaxRequestInput,
-    OrderCalculatedChargeTaxPreviousAttributes,
-    OrderAuthorizationAmountsPreviousAttributes
-} from './types-49.js';
+import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
 import type { ResponseMeta } from './types-68.js';
 import type { CheckoutBillingContactPreviousAttributes, CheckoutBuyerContactPreviousAttributes } from './types-6.js';
 import type { CustomFieldAnswerPreviousAttributes } from './types-17.js';
@@ -35,28 +23,149 @@ import type {
     OrderGiftCardSelectionPreviousAttributes,
     OrderGiftCardSettlementPreviousAttributes,
     OrderHandoverPreviousAttributes,
-    OrderEditRemovalRequestInput
+    OrderEditRemoval,
+    OrderEditRemovalRequest
 } from './types-51.js';
 import type { OrderReturnCreditSettlementPreviousAttributes, OrderSettlementAmountsPreviousAttributes } from './types-52.js';
 import type { OrderTaxPreviousAttributes } from './types-53.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
-import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-81.js';
-import type { WebhookOrder, WebhookOrderEdit } from './types-85.js';
-import type { WebhookSnapshotOrderDiscountPreviousAttributes, WebhookSnapshotOrderLineItemPreviousAttributes } from './types-86.js';
+import type { TicketedEventPreviousAttributes } from './types-81.js';
+import type { TipPreviousAttributes } from './types-82.js';
+import type {
+    WebhookOrder,
+    WebhookSnapshotOrderDiscountPreviousAttributes,
+    WebhookSnapshotOrderLineItemPreviousAttributes,
+    WebhookOrderEdit
+} from './types-86.js';
 import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
 import type {
     DeliverySelectionRecipientRequest,
-    DeliverySelectionRecipientRequestInput,
     DeliveryRecipientResource,
     DeliveryRecipientResourcePreviousAttributes
 } from './types-25.js';
-import type { SubscriptionServiceLocationRequest } from './types-78.js';
+import type { SubscriptionServiceLocationRequest } from './types-79.js';
+import type { DeliverySelectionRecipientRequestInput } from './types-26.js';
 import type { SubscriptionDeliveryDestinationRequestInput } from './types-76.js';
-import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-13.js';
-import type { RefundCharge, RefundChargeInput } from './types-65.js';
-import type { RefundDestinations, RefundDestinationsInput } from './types-66.js';
-import type { InputValue } from '../runtime.js';
+import type { CreateOrderLineItemRequest } from './types-13.js';
+import type { RefundCharge, RefundDestinations } from './types-66.js';
+/**
+ * The amounts authorized and still capturable on an order's payments, with the authorization
+ * expiry.
+ */
+export type OrderAuthorizationAmounts = {
+    /**
+     * The amount authorized on the order's payments. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "authorized_money": MoneyValue;
+    /**
+     * The part of the authorized amount that can still be captured. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "capturable_money": MoneyValue;
+    /**
+     * Earliest effective Flint capture deadline among the order's active authorizations. Each
+     * authorization is bounded by its provider capture deadline and any resource guarantee.
+     * Omitted when no active authorization has a deadline. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+};
+export type OrderAuthorizationAmountsPreviousAttributes = {
+    /**
+     * The amount authorized on the order's payments. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "authorized_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The part of the authorized amount that can still be captured. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "capturable_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Earliest effective Flint capture deadline among the order's active authorizations. Each
+     * authorization is bounded by its provider capture deadline and any resource guarantee.
+     * Omitted when no active authorization has a deadline. anyOf[1] (Value): string. Earliest
+     * effective Flint capture deadline among the order's active authorizations. Each authorization
+     * is bounded by its provider capture deadline and any resource guarantee. Omitted when no
+     * active authorization has a deadline. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "expires_at"?: ((string) | (null));
+};
+/**
+ * Tax settings for an order charge calculated by Flint or supplied by you, including the charge's
+ * tax category and whether it is taxable.
+ */
+export type OrderCalculatedChargeTax = {
+    /**
+     * Tax category of the charge, which decides its automatic tax: service_fee, shipping,
+     * delivery, handling, and surcharge are taxed at the general rate at the charge location,
+     * including the store for pickup. A taxable charge without a category fails with
+     * `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge takes
+     * delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee, and
+     * handling from handling_fee; other types take none. The default follows type and is not
+     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
+     */
+    "charge_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | (string & {});
+    /** Whether the charge is subject to tax. */
+    "taxable"?: boolean;
+};
+export type OrderCalculatedChargeTaxPreviousAttributes = {
+    /**
+     * The tax you supply for this charge. Used when the order's tax `mode` is `external`. anyOf[1]
+     * (Value): {@link TaxCalculationRequestPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "calculation"?: ((TaxCalculationRequestPreviousAttributes) | (null));
+    /**
+     * Tax category of the charge, which decides its automatic tax: service_fee, shipping,
+     * delivery, handling, and surcharge are taxed at the general rate at the charge location,
+     * including the store for pickup. A taxable charge without a category fails with
+     * `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge takes
+     * delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee, and
+     * handling from handling_fee; other types take none. The default follows type and is not
+     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
+     * anyOf[1] (Value): string. Tax category of the charge, which decides its automatic tax:
+     * service_fee, shipping, delivery, handling, and surcharge are taxed at the general rate at
+     * the charge location, including the store for pickup. A taxable charge without a category
+     * fails with `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge
+     * takes delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee,
+     * and handling from handling_fee; other types take none. The default follows type and is not
+     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
+     * anyOf[2] (Value): null.
+     */
+    "charge_tax_category"?: (("service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | (string & {})) | (null));
+    /**
+     * Whether the charge is subject to tax. anyOf[1] (Value): boolean. Whether the charge is
+     * subject to tax. anyOf[2] (Value): null.
+     */
+    "taxable"?: ((boolean) | (null));
+};
+/**
+ * Tax settings for an order charge calculated by Flint or supplied by you, including the charge's
+ * tax category and whether it is taxable.
+ */
+export type OrderCalculatedChargeTaxRequestInput = {
+    /**
+     * The tax you supply for this charge. Used when the order's tax `mode` is `external`. Tax you
+     * calculated yourself for a line or charge: whether prices include tax, and the tax
+     * components.
+     */
+    "calculation"?: TaxCalculationRequestRequestInput;
+    /**
+     * Tax category of the charge, which decides its automatic tax: service_fee, shipping,
+     * delivery, handling, and surcharge are taxed at the general rate at the charge location,
+     * including the store for pickup. A taxable charge without a category fails with
+     * `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge takes
+     * delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee, and
+     * handling from handling_fee; other types take none. The default follows type and is not
+     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
+     */
+    "charge_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge";
+    /** Whether the charge is subject to tax. */
+    "taxable"?: boolean;
+};
 /**
  * Tax settings for an order line item calculated by Flint or supplied by you, including the line
  * item tax category and whether it is taxable.
@@ -1285,25 +1394,25 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * (Value): Array of string. IDs of the checkout sessions opened for this order.
      * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null. previous_attributes.closed_at
-     * (Optional): string or null. When the order last closed. Present exactly when status is
-     * closed. previous_attributes.closed_at.anyOf[1] (Value): string. When the order last closed.
-     * Present exactly when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.closed_at.anyOf[2] (Value): null. previous_attributes.closed_reason
-     * (Optional): string or null. Why the order closed. Present exactly when status is closed.
-     * Flint returns other for an unrecognized reason and may add new values. Value enum:
-     * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-     * "superseded", "return_resolution_canceled", "other".
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.closed_at (Optional): string or null. When the order last closed.
+     * Present exactly when status is closed. previous_attributes.closed_at.anyOf[1] (Value):
+     * string. When the order last closed. Present exactly when status is closed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. Why the order closed.
+     * Present exactly when status is closed. Flint returns other for an unrecognized reason and
+     * may add new values. Value enum: "invoice_voided", "paid", "closed_by_merchant",
+     * "checkout_expired", "written_off", "superseded", "return_resolution_canceled", "other".
      * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the order closed. Present
      * exactly when status is closed. Flint returns other for an unrecognized reason and may add
      * new values. Value enum: "invoice_voided", "paid", "closed_by_merchant", "checkout_expired",
@@ -1815,18 +1924,19 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
          * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
          * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. The reference the payment
-         * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-         * checkout did not start from a payment link. Returned only to merchant credentials;
-         * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not
-         * proof of identity. Always present with merchant credentials. client_reference.anyOf[1]
-         * (Value): string. The reference the payment link URL or resolve request carried, such as
-         * your user ID. `null` when none was sent or checkout did not start from a payment link.
-         * Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-         * browser, so treat it as a claim, not proof of identity. Always present with merchant
-         * credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the order last closed. Present exactly when
-         * status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
+         * (Value): null. client_reference (Optional): string or null. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
+         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
+         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
          * Present exactly when status is closed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
          * string or null. Why the order closed. Present exactly when status is closed. Flint
@@ -2303,15 +2413,16 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              */
             "checkout_session_ids"?: ((Array<string>) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -3042,25 +3153,25 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * (Value): Array of string. IDs of the checkout sessions opened for this order.
      * previous_attributes.checkout_session_ids.anyOf[1][] (Value): string. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_ids.anyOf[2] (Value):
-     * null. previous_attributes.client_reference (Optional): string or null. The reference the
-     * payment link URL or resolve request carried, such as your user ID. `null` when none was sent
-     * or checkout did not start from a payment link. Returned only to merchant credentials;
-     * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof
-     * of identity. Always present with merchant credentials.
-     * previous_attributes.client_reference.anyOf[1] (Value): string. The reference the payment
-     * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-     * checkout did not start from a payment link. Returned only to merchant credentials; omitted
-     * for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-     * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
-     * previous_attributes.client_reference.anyOf[2] (Value): null. previous_attributes.closed_at
-     * (Optional): string or null. When the order last closed. Present exactly when status is
-     * closed. previous_attributes.closed_at.anyOf[1] (Value): string. When the order last closed.
-     * Present exactly when status is closed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.closed_at.anyOf[2] (Value): null. previous_attributes.closed_reason
-     * (Optional): string or null. Why the order closed. Present exactly when status is closed.
-     * Flint returns other for an unrecognized reason and may add new values. Value enum:
-     * "invoice_voided", "paid", "closed_by_merchant", "checkout_expired", "written_off",
-     * "superseded", "return_resolution_canceled", "other".
+     * null. previous_attributes.client_reference (Optional): string or null. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * previous_attributes.client_reference.anyOf[1] (Value): string. Your server sets this
+     * reference when it creates the checkout session or order. For checkout started from a payment
+     * link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and
+     * verify it before using it to identify the buyer. `null` when no reference was set. Available
+     * only to merchant credentials and in webhooks. Always present with merchant credentials.
+     * minLength: 1. maxLength: 255. previous_attributes.client_reference.anyOf[2] (Value): null.
+     * previous_attributes.closed_at (Optional): string or null. When the order last closed.
+     * Present exactly when status is closed. previous_attributes.closed_at.anyOf[1] (Value):
+     * string. When the order last closed. Present exactly when status is closed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.closed_reason (Optional): string or null. Why the order closed.
+     * Present exactly when status is closed. Flint returns other for an unrecognized reason and
+     * may add new values. Value enum: "invoice_voided", "paid", "closed_by_merchant",
+     * "checkout_expired", "written_off", "superseded", "return_resolution_canceled", "other".
      * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the order closed. Present
      * exactly when status is closed. Flint returns other for an unrecognized reason and may add
      * new values. Value enum: "invoice_voided", "paid", "closed_by_merchant", "checkout_expired",
@@ -3572,18 +3683,19 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * sessions opened for this order. checkout_session_ids.anyOf[1] (Value): Array of string.
          * IDs of the checkout sessions opened for this order. checkout_session_ids.anyOf[1][]
          * (Value): string. Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_ids.anyOf[2]
-         * (Value): null. client_reference (Optional): string or null. The reference the payment
-         * link URL or resolve request carried, such as your user ID. `null` when none was sent or
-         * checkout did not start from a payment link. Returned only to merchant credentials;
-         * omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not
-         * proof of identity. Always present with merchant credentials. client_reference.anyOf[1]
-         * (Value): string. The reference the payment link URL or resolve request carried, such as
-         * your user ID. `null` when none was sent or checkout did not start from a payment link.
-         * Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-         * browser, so treat it as a claim, not proof of identity. Always present with merchant
-         * credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value): null.
-         * closed_at (Optional): string or null. When the order last closed. Present exactly when
-         * status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
+         * (Value): null. client_reference (Optional): string or null. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. client_reference.anyOf[1] (Value): string. Your server sets this
+         * reference when it creates the checkout session or order. For checkout started from a
+         * payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as
+         * a claim and verify it before using it to identify the buyer. `null` when no reference
+         * was set. Available only to merchant credentials and in webhooks. Always present with
+         * merchant credentials. minLength: 1. maxLength: 255. client_reference.anyOf[2] (Value):
+         * null. closed_at (Optional): string or null. When the order last closed. Present exactly
+         * when status is closed. closed_at.anyOf[1] (Value): string. When the order last closed.
          * Present exactly when status is closed. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. closed_reason (Optional):
          * string or null. Why the order closed. Present exactly when status is closed. Flint
@@ -4060,15 +4172,16 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              */
             "checkout_session_ids"?: ((Array<string>) | (null));
             /**
-             * The reference the payment link URL or resolve request carried, such as your user ID.
-             * `null` when none was sent or checkout did not start from a payment link. Returned
-             * only to merchant credentials; omitted for buyer credentials. Set by the buyer's
-             * browser, so treat it as a claim, not proof of identity. Always present with merchant
-             * credentials. anyOf[1] (Value): string. The reference the payment link URL or resolve
-             * request carried, such as your user ID. `null` when none was sent or checkout did not
-             * start from a payment link. Returned only to merchant credentials; omitted for buyer
-             * credentials. Set by the buyer's browser, so treat it as a claim, not proof of
-             * identity. Always present with merchant credentials. minLength: 1. maxLength: 255.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. anyOf[1] (Value): string.
+             * Your server sets this reference when it creates the checkout session or order. For
+             * checkout started from a payment link or shop, the buyer's browser sets it. Treat a
+             * browser-supplied reference as a claim and verify it before using it to identify the
+             * buyer. `null` when no reference was set. Available only to merchant credentials and
+             * in webhooks. Always present with merchant credentials. minLength: 1. maxLength: 255.
              * anyOf[2] (Value): null.
              */
             "client_reference"?: ((string) | (null));
@@ -8007,137 +8120,4 @@ export type OrderEditPreviewRequest = {
      * OrderEditRemovalRequest}. An order line and the whole units to take off it.
      */
     "remove_line_items"?: Array<OrderEditRemovalRequest>;
-};
-/** Compute a paid-order removal without reserving quantities or refund capacity. */
-export type OrderEditPreviewRequestInput = {
-    /**
-     * Lines to add after the removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only lines Flint can fulfill can be added: variant, bundle, and custom lines with a delivery
-     * requirement. Added lines are priced and taxed as usual, without promotions, and don't join
-     * the order's delivery selection. minItems: 1. maxItems: 100. [] (Value): {@link
-     * CreateOrderLineItemRequestInput}. A line item to add to an order: a catalog variant, a
-     * bundle, or a custom item with a name and unit price.
-     */
-    "add_line_items"?: Array<CreateOrderLineItemRequestInput>;
-    /**
-     * Charges to release. Omitting amount_money releases the charge's remaining refundable amount.
-     * Charges you don't list are unchanged. [] (Value): {@link RefundChargeInput}. An order charge
-     * to refund when creating a refund, with an optional amount to refund.
-     */
-    "charge_refunds"?: Array<RefundChargeInput>;
-    /**
-     * Where each original payment is refunded to, with the same defaults as a refund. Default
-     * refund destinations for payment intent and gift card redemption allocations planned by
-     * Flint. Each tender type defaults to original when omitted.
-     */
-    "destinations"?: RefundDestinationsInput;
-    /**
-     * The paid order to edit. minLength: 1. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Reason for removing the items. Value enum: "duplicate", "fraudulent",
-     * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-     * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-     * "accidental_order", "other", "out_of_stock".
-     */
-    "reason"?: "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock";
-    /**
-     * Original line units to remove. Each line can appear only once. Send remove_line_items,
-     * add_line_items, or both. minItems: 1. maxItems: 100. [] (Value): {@link
-     * OrderEditRemovalRequestInput}. An order line and the whole units to take off it.
-     */
-    "remove_line_items"?: Array<OrderEditRemovalRequestInput>;
-};
-/** The result of an order edit preview. */
-export type OrderEditPreviewResponse = {
-    /**
-     * The calculated removal and its refund. A calculation against an order version. Previewing
-     * does not create an order edit.
-     */
-    "data": OrderEditPreview;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type OrderEditPreviewsCreateParams = (InputValue<OrderEditPreviewRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The units of one order line that the preview would remove, with their refund. */
-export type OrderEditRemoval = {
-    /** The order line the units come off. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Whole line units requested
-     * for removal, including all components of a bundle unit. Format: int64.
-     */
-    "quantity": number;
-    /**
-     * The part of total_money that would be refunded to the buyer. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "refund_money": MoneyValue;
-    /**
-     * Line units available to remove before this edit, in whole units because fractional
-     * quantities are not supported. Includes unassigned units and units in pending fulfillments
-     * with no active shipment. Every component must be available for a bundle unit. Format: int64.
-     */
-    "removable_quantity": number;
-    /**
-     * The value of these units at the price the buyer paid, including their share of discounts and
-     * tax. Original quantity and pricing remain unchanged. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "total_money": MoneyValue;
-};
-/** An order line and the whole units to take off it. */
-export type OrderEditRemovalRequest = {
-    /**
-     * An existing line on this order. minLength: 1. pattern: ^li_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Whole line units to remove,
-     * including all components of a bundle unit. Format: int64. minimum: 1.
-     */
-    "quantity": number;
 };

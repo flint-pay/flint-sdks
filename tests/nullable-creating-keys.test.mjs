@@ -53,7 +53,7 @@ const fixtures = {
 test("historical creating-key projection is confined to webhook snapshot schemas", () => {
   const schemas = api.components.schemas;
   const projected = projectWebhookSnapshots(schemas);
-  for (const name of ["Refund", "OrderPaymentAttempt", "RefundWithGiftCardCodes"]) {
+  for (const name of ["Refund", "OrderPaymentAttempt", "RefundWithGiftCardCodes", "Subscription"]) {
     assert.ok(schemas[name].required.includes("idempotency_key"));
     assert.equal(projected[name], schemas[name]);
   }
@@ -61,6 +61,7 @@ test("historical creating-key projection is confined to webhook snapshot schemas
   assert.deepEqual(refund.required, schemas.Refund.required.filter((field) => !["idempotency_key", "origin"].includes(field)));
   assert.deepEqual(refund.properties, schemas.Refund.properties);
   assert.ok(!projected.WebhookSnapshotOrderPaymentAttempt.required.includes("idempotency_key"));
+  assert.ok(!projected.WebhookSubscription.required.includes("idempotency_key"));
   assert.match(JSON.stringify(projected.WebhookCheckoutSession), /#\/components\/schemas\/WebhookSnapshotOrderPaymentAttempt/);
   assert.equal(projected.Webhook_refund_succeeded_merchant.allOf[1].properties.data.properties.object.allOf[0].$ref,
     "#/components/schemas/WebhookSnapshotRefund");

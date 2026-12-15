@@ -19,7 +19,7 @@ import type {
     RiskListsListRiskListItemsParams,
     RiskListsUpdateParams
 } from '../declarations/types-72.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -52,25 +52,24 @@ export type {
     RiskListsUpdateParams,
     RiskListItemAddition
 } from '../declarations/types-72.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     AddRiskListItemsResult,
     AddRiskListItemsResponse,
     AddRiskListItemsRequestInput,
     AddRiskListItemsRequest
 } from '../declarations/types-0.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateRiskListRequestInput } from '../declarations/types-15.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { MoneyValue } from '../declarations/types-48.js';
 export type { UpdateRiskListRequestInput, UpdateRiskListRequest } from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeAddRiskListItemsRequest } from '../declarations/types-86.js';
+export { makeAddRiskListItemsRequest } from '../declarations/types-87.js';
 export { makeCreateRiskListRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateRiskListRequest } from '../declarations/types-102.js';

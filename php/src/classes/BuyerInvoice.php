@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read ?BuyerInvoicePaymentAttempt $active_payment_attempt
+ * @property-read ?string $autopay_failure_reason
  * @property-read ?list<InvoiceDocumentRow> $balance_rows
  * @property-read list<BuyerAction> $buyer_actions
  * @property-read list<string> $cc_emails
@@ -10,6 +11,7 @@ namespace Flint;
  * @property-read string $collection_block_status
  * @property-read ?string $collection_mode
  * @property-read string $created_at
+ * @property-read ?string $currently_due_schedule_entry_id
  * @property-read ?string $customer_id
  * @property-read ?string $due_date
  * @property-read string|null $footer
@@ -52,13 +54,18 @@ namespace Flint;
  * @property-read ?string $voided_at
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerInvoice extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'balance_rows'?: list<mixed>, 'buyer_actions': list<mixed>, 'cc_emails': list<string>, 'closed_at'?: string, 'collection_block_status': string, 'collection_mode'?: string, 'created_at': string, 'customer_id'?: string, 'due_date'?: string, 'footer': string|null, 'invoice_id': string, 'invoice_number'?: string, 'is_overdue': bool, 'issue_rows'?: list<mixed>, 'issued_at'?: string, 'late_fees': list<mixed>, 'memo': string|null, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_support'?: mixed, 'order_id': string, 'paid_at'?: string, 'payment_option_cost_comparison'?: mixed, 'payment_options'?: list<string>, 'payment_terms_snapshot'?: mixed, 'placing_checkout_session_id': string|null, 'po_number': string|null, 'pricing_amounts': mixed, 'recipient_email': string|null, 'reference': string|null, 'refund_status': string, 'remit_to_address'?: mixed, 'schedule_entries': list<mixed>, 'scheduled_issue_at': string|null, 'service_date': string|null, 'settlement_amounts': mixed, 'show_flint_mark'?: bool, 'snapshot'?: mixed, 'status': string, 'subscription_id': string|null, 'theme'?: mixed, 'timezone'?: string, 'updated_at': string, 'version': int, 'viewed_at'?: string, 'voided_at'?: string, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'autopay_failure_reason'?: string, 'balance_rows'?: list<mixed>, 'buyer_actions': list<mixed>, 'cc_emails': list<string>, 'closed_at'?: string, 'collection_block_status': string, 'collection_mode'?: string, 'created_at': string, 'currently_due_schedule_entry_id'?: string, 'customer_id'?: string, 'due_date'?: string, 'footer': string|null, 'invoice_id': string, 'invoice_number'?: string, 'is_overdue': bool, 'issue_rows'?: list<mixed>, 'issued_at'?: string, 'late_fees': list<mixed>, 'memo': string|null, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_support'?: mixed, 'order_id': string, 'paid_at'?: string, 'payment_option_cost_comparison'?: mixed, 'payment_options'?: list<string>, 'payment_terms_snapshot'?: mixed, 'placing_checkout_session_id': string|null, 'po_number': string|null, 'pricing_amounts': mixed, 'recipient_email': string|null, 'reference': string|null, 'refund_status': string, 'remit_to_address'?: mixed, 'schedule_entries': list<mixed>, 'scheduled_issue_at': string|null, 'service_date': string|null, 'settlement_amounts': mixed, 'show_flint_mark'?: bool, 'snapshot'?: mixed, 'status': string, 'subscription_id': string|null, 'theme'?: mixed, 'timezone'?: string, 'updated_at': string, 'version': int, 'viewed_at'?: string, 'voided_at'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerInvoice')); }
     /** The payment attempt in progress for this invoice, such as a bank debit still processing. Omitted when none is open. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. An attempt to collect payment for an invoice.
      * @return ?BuyerInvoicePaymentAttempt
      */
     public function getActivePaymentAttempt(): ?BuyerInvoicePaymentAttempt { return $this->get('active_payment_attempt'); }
     public function hasActivePaymentAttempt(): bool { return $this->has('active_payment_attempt'); }
+    /** Why the latest automatic card payment for the current invoice balance or installment failed. Omitted while another payment is resolving, when the payment is no longer due, or when a later attempt supersedes the failure. Returned by `GET /v1/me/invoices/{invoice_id}`. Value enum: "card_declined", "authentication_required".
+     * @return ?string
+     */
+    public function getAutopayFailureReason(): ?string { return $this->get('autopay_failure_reason'); }
+    public function hasAutopayFailureReason(): bool { return $this->has('autopay_failure_reason'); }
     /** What changed after the invoice was issued, in display order, such as late fees, payments, credit notes, and write-offs. When present, rows where `is_informational` is `false` sum to `settlement_amounts.outstanding_money`. The opening `total` row contributes to the sum; the closing `amount_due` row is informational and states it. `[]` when nothing changed or the invoice is voided. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. [] (Value): {@see InvoiceDocumentRow}. One row of an invoice document, such as a subtotal, discount, tax, late fee, payment, or amount due, with its amount.
      * @return ?list<InvoiceDocumentRow>
      */
@@ -94,6 +101,11 @@ final class BuyerInvoice extends Model {
      */
     public function getCreatedAt(): string { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
+    /** The schedule entry that the next online payment applies to. Omitted when there is no schedule or no eligible entry due now.
+     * @return ?string
+     */
+    public function getCurrentlyDueScheduleEntryId(): ?string { return $this->get('currently_due_schedule_entry_id'); }
+    public function hasCurrentlyDueScheduleEntryId(): bool { return $this->has('currently_due_schedule_entry_id'); }
     /** Customer billed by this invoice. Absent when the invoice has no customer.
      * @return ?string
      */

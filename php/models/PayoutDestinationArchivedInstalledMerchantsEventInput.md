@@ -41,7 +41,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `bank_name` | Optional | string | Name of the bank, when your processor reports it. |
 | `country` | Optional | string | ISO 3166-1 alpha-2 country code. minLength: `2`. maxLength: `2`. pattern: `^[A-Z]{2}$`. Example: `"US"`. |
 | `created_at` | Required | string | When the destination was added. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `currency` | Required | string | ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
+| `currency` | Optional | string | Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
 | `disabled_at` | Optional | string | When the destination was last disabled or archived. Absent if it never was. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `disabled_reason` | Optional | string | Flint-normalized reason the payout destination cannot currently be used. Unknown provider/backend values are returned as destination_unavailable. Values: [7 declared values](#payoutdestinationarchivedinstalledmerchantseventinputdataobject-disabled_reason-values). |
 | `is_default_for_currency` | Required | boolean | Whether this is the default destination for its currency. Scheduled payouts, and payouts created without payout_destination_id, go to the default, and only an active destination can be it. |
@@ -75,7 +75,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `bank_name` | Optional | string or null | Name of the bank, when your processor reports it. `bank_name`: [declared alternatives](../models/ExpandedPayoutDestinationSummaryPreviousAttributesInput.md#expandedpayoutdestinationsummarypreviousattributesinputbank_name). |
 | `country` | Optional | string or null | ISO 3166-1 alpha-2 country code. `country`: [declared alternatives](../models/AddressPreviousAttributesInput.md#addresspreviousattributesinputcountry). |
 | `created_at` | Optional | string or null | When the destination was added. `created_at`: [declared alternatives](../models/PayoutDestinationArchivedInstalledMerchantsEventInput.md#payoutdestinationarchivedinstalledmerchantseventinputdataprevious_attributescreated_at). |
-| `currency` | Optional | string or null | ISO 4217 currency code. `currency`: [declared alternatives](../models/BalanceTransactionUpdatedInstalledMerchantsEventInput.md#balancetransactionupdatedinstalledmerchantseventinputdataprevious_attributescurrency). |
+| `currency` | Optional | string or null | Currency of the destination, when known. Uses ISO 4217 currency codes. `currency`: [declared alternatives](../models/ExpandedPayoutDestinationSummaryPreviousAttributesInput.md#expandedpayoutdestinationsummarypreviousattributesinputcurrency). |
 | `disabled_at` | Optional | string or null | When the destination was last disabled or archived. Absent if it never was. `disabled_at`: [declared alternatives](../models/PayoutDestinationArchivedInstalledMerchantsEventInput.md#payoutdestinationarchivedinstalledmerchantseventinputdataprevious_attributesdisabled_at). |
 | `disabled_reason` | Optional | string or null | Flint-normalized reason the payout destination cannot currently be used. Unknown provider/backend values are returned as destination_unavailable. Values: [7 declared values](#payoutdestinationarchivedinstalledmerchantseventinputdataprevious_attributes-disabled_reason-values). `disabled_reason`: [declared alternatives](../models/PayoutDestinationArchivedInstalledMerchantsEventInput.md#payoutdestinationarchivedinstalledmerchantseventinputdataprevious_attributesdisabled_reason). |
 | `is_default_for_currency` | Optional | boolean or null | Whether this is the default destination for its currency. Scheduled payouts, and payouts created without payout_destination_id, go to the default, and only an active destination can be it. `is_default_for_currency`: [declared alternatives](../models/ExpandedPayoutDestinationSummaryPreviousAttributesInput.md#expandedpayoutdestinationsummarypreviousattributesinputis_default_for_currency). |
@@ -127,7 +127,7 @@ anyOf variant 2.
 
 ### PayoutDestinationArchivedInstalledMerchantsEventInput.data.previous_attributes.currency
 
-Declared alternatives: [BalanceTransactionUpdatedInstalledMerchantsEventInput.data.previous_attributes.currency](../models/BalanceTransactionUpdatedInstalledMerchantsEventInput.md#balancetransactionupdatedinstalledmerchantseventinputdataprevious_attributescurrency).
+Declared alternatives: [ExpandedPayoutDestinationSummaryPreviousAttributesInput.currency](../models/ExpandedPayoutDestinationSummaryPreviousAttributesInput.md#expandedpayoutdestinationsummarypreviousattributesinputcurrency).
 
 ### PayoutDestinationArchivedInstalledMerchantsEventInput.data.previous_attributes.disabled_at
 

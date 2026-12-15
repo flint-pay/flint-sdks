@@ -1,6 +1,6 @@
-import type { EmailChangeRequest, DisputesAcceptParams, Dispute, DisputePreviousAttributes } from './types-27.js';
-import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
+import type { SimulateDisputeRequestInput } from './types-74.js';
+import type { ResponseMeta } from './types-68.js';
 import type { LookupEmailPreferencesRequestInput } from './types-43.js';
 import type {
     PartnerAppMerchantReadiness,
@@ -13,30 +13,182 @@ import type {
     PartnerWebhookEnvelope,
     PartnerEnvironmentGrantPaymentSplitsPreviousAttributes
 } from './types-55.js';
-import type { PlatformFeeCap } from './types-60.js';
-import type { PlatformFeeCapPreviousAttributes, PricingAmounts } from './types-61.js';
+import type { PlatformFeeCap, PlatformFeeCapPreviousAttributes } from './types-61.js';
 import type { CustomDomain } from './types-17.js';
 import type { DeliveryRevocation } from './types-25.js';
-import type { Fulfillment } from './types-29.js';
+import type { Fulfillment, FraudWarningPaymentSummary } from './types-29.js';
 import type { GiftCardRestriction } from './types-32.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue, NextAction, NextActionPreviousAttributes, MoneyValuePreviousAttributes } from './types-49.js';
 import type { Package } from './types-53.js';
 import type { QuotaDetails } from './types-65.js';
 import type { ScopeRequirement, SelectableErrorResource, Shipment } from './types-73.js';
-import type { NextAction, NextActionPreviousAttributes } from './types-49.js';
 import type { InvoiceSettlementAmounts, InvoiceSettlementAmountsPreviousAttributes } from './types-40.js';
-import type { PricingAmountsPreviousAttributes } from './types-62.js';
+import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-62.js';
 import type { CheckoutBuyerContact, CheckoutBuyerContactPreviousAttributes } from './types-6.js';
 import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './types-19.js';
 import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-52.js';
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-59.js';
 import type { CardDetails, CardDetailsPreviousAttributes } from './types-5.js';
-import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-76.js';
-import type { SubscriptionPlanLineItem } from './types-77.js';
-import type { SubscriptionPlanLineItemPreviousAttributes } from './types-78.js';
+import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-77.js';
+import type { SubscriptionPlanLineItem, SubscriptionPlanLineItemPreviousAttributes } from './types-78.js';
 import type { ImportsCancelParams } from './types-33.js';
 import type { CreateFileRequestInput } from './types-10.js';
+import type { DisputesAcceptParams, Dispute } from './types-27.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { WebhookSnapshotDispute } from './types-86.js';
+export type DisputesSimulateParams = (InputValue<SimulateDisputeRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * A tax identifier printed on documents, with its country, optional region, identifier type, and
+ * value. Flint does not verify the value.
+ */
+export type DocumentTaxID = {
+    /**
+     * Two-letter ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$.
+     * Example: "US".
+     */
+    "country": string;
+    /**
+     * Server-generated identity of an existing entry. Omit when adding an entry. minLength: 1.
+     * pattern: ^dti_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dti_01KEZF7C00NS1FDK30F1BE6HPH".
+     */
+    "document_tax_id"?: string;
+    /**
+     * Provider-independent identifier type, for example vat, gst, or ein. This is an open
+     * vocabulary. minLength: 1. maxLength: 64. pattern: ^[a-z][a-z0-9_]*$.
+     */
+    "identifier_type": string;
+    /**
+     * State or province of the country, when the ID applies to one region only. Omitted for IDs
+     * that apply to the whole country. minLength: 1. maxLength: 64.
+     */
+    "region"?: string;
+    /**
+     * Full identifier printed on documents. Not verified by Flint. minLength: 1. maxLength: 255.
+     */
+    "value": string;
+};
+export type DocumentTaxIDPreviousAttributes = {
+    /**
+     * Two-letter ISO 3166-1 alpha-2 country code. anyOf[1] (Value): string. Two-letter ISO 3166-1
+     * alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+     * anyOf[2] (Value): null.
+     */
+    "country"?: ((string) | (null));
+    /**
+     * Server-generated identity of an existing entry. Omit when adding an entry. anyOf[1] (Value):
+     * string. Server-generated identity of an existing entry. Omit when adding an entry.
+     * minLength: 1. pattern: ^dti_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "dti_01KEZF7C00NS1FDK30F1BE6HPH". anyOf[2] (Value): null.
+     */
+    "document_tax_id"?: ((string) | (null));
+    /**
+     * Provider-independent identifier type, for example vat, gst, or ein. This is an open
+     * vocabulary. anyOf[1] (Value): string. Provider-independent identifier type, for example vat,
+     * gst, or ein. This is an open vocabulary. minLength: 1. maxLength: 64. pattern:
+     * ^[a-z][a-z0-9_]*$. anyOf[2] (Value): null.
+     */
+    "identifier_type"?: ((string) | (null));
+    /**
+     * State or province of the country, when the ID applies to one region only. Omitted for IDs
+     * that apply to the whole country. anyOf[1] (Value): string. State or province of the country,
+     * when the ID applies to one region only. Omitted for IDs that apply to the whole country.
+     * minLength: 1. maxLength: 64. anyOf[2] (Value): null.
+     */
+    "region"?: ((string) | (null));
+    /**
+     * Full identifier printed on documents. Not verified by Flint. anyOf[1] (Value): string. Full
+     * identifier printed on documents. Not verified by Flint. minLength: 1. maxLength: 255.
+     * anyOf[2] (Value): null.
+     */
+    "value"?: ((string) | (null));
+};
+/**
+ * A tax identifier printed on documents, with its country, optional region, identifier type, and
+ * value. Flint does not verify the value.
+ */
+export type DocumentTaxIDRequestInput = DocumentTaxID;
+/**
+ * Nested child of Customer. A request to change this customer's sign-in email. Only one request
+ * can be pending per customer.
+ */
+export type EmailChangeRequest = {
+    /**
+     * When a person canceled this request or a newer request replaced it. Null when it has not
+     * been canceled or replaced. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "canceled_at": string | null;
+    /**
+     * When the customer email changed. Null when the request has not been confirmed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "confirmed_at": string | null;
+    /** When Flint recorded the request. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Whether the customer must also confirm a code sent to their current address. False for
+     * requests started by store staff or integrations.
+     */
+    "current_email_confirmation_required": boolean;
+    /**
+     * Flint ID of the customer whose email would change. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Flint ID of this customer's email change request. Example:
+     * "cecr_01KEZF7C00B8VJX4M828K0430H".
+     */
+    "email_change_request_id": string;
+    /**
+     * When the request expires if it has not been confirmed or canceled. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * Returned only by confirm, to customer sessions that can access cards saved with Flint after
+     * a live email-code sign-in at a Flint-hosted account. Omitted when the previous email had no
+     * saved cards. Never returned to merchant credentials. Value enum: "moved", "kept",
+     * "new_email_has_wallet".
+     */
+    "flint_wallet_outcome"?: "moved" | "kept" | "new_email_has_wallet" | (string & {});
+    /**
+     * The proposed email address. Null when the request is confirmed, canceled, or expired.
+     * Format: email. Example: "buyer@example.com".
+     */
+    "new_email": string | null;
+    /** Who started this email change request. Value enum: "buyer", "merchant", "integration". */
+    "requested_by": "buyer" | "merchant" | "integration" | (string & {});
+    /**
+     * The request's current confirmation state. Value enum: "pending", "confirmed", "canceled",
+     * "expired".
+     */
+    "status": "pending" | "confirmed" | "canceled" | "expired" | (string & {});
+    /**
+     * Actions available for this request in its current state. Empty when the request is final. []
+     * enum: "cancel". [] (Value): string. Value enum: "cancel".
+     */
+    "supported_actions": Array<"cancel" | (string & {})>;
+};
 /** A page of `EmailChangeRequest` objects. */
 export type EmailChangeRequestListResponse = {
     /**
@@ -300,11 +452,13 @@ export type ErrorDetail = {
      * "workload_identity", "partner_app", "onboarding_session", "checkout_session",
      * "checkout_launch", "customer_session", "invoice_access", "assistant_refresh",
      * "assistant_code", "cli_refresh", "customer_refresh", "cli_device_code",
-     * "checkout_stored_secret", "payment_link_resolution". [] (Value): string. Value enum:
-     * "api_key", "assistant_connection", "cli_login", "workload_identity", "partner_app",
+     * "checkout_stored_secret", "checkout_mount_secret", "checkout_mount_token",
+     * "checkout_mount_path", "payment_link_resolution". [] (Value): string. Value enum: "api_key",
+     * "assistant_connection", "cli_login", "workload_identity", "partner_app",
      * "onboarding_session", "checkout_session", "checkout_launch", "customer_session",
      * "invoice_access", "assistant_refresh", "assistant_code", "cli_refresh", "customer_refresh",
-     * "cli_device_code", "checkout_stored_secret", "payment_link_resolution".
+     * "cli_device_code", "checkout_stored_secret", "checkout_mount_secret",
+     * "checkout_mount_token", "checkout_mount_path", "payment_link_resolution".
      */
     "accepted_auth_types"?: Array<"api_key"
         | "assistant_connection"
@@ -322,6 +476,9 @@ export type ErrorDetail = {
         | "customer_refresh"
         | "cli_device_code"
         | "checkout_stored_secret"
+        | "checkout_mount_secret"
+        | "checkout_mount_token"
+        | "checkout_mount_path"
         | "payment_link_resolution"
         | (string & {})>;
     /**
@@ -335,7 +492,8 @@ export type ErrorDetail = {
      * Value enum: "api_key", "assistant_connection", "cli_login", "workload_identity",
      * "partner_app", "onboarding_session", "checkout_session", "checkout_launch",
      * "customer_session", "invoice_access", "assistant_refresh", "assistant_code", "cli_refresh",
-     * "customer_refresh", "cli_device_code", "checkout_stored_secret", "payment_link_resolution".
+     * "customer_refresh", "cli_device_code", "checkout_stored_secret", "checkout_mount_secret",
+     * "checkout_mount_token", "checkout_mount_path", "payment_link_resolution".
      */
     "auth_type"?: "api_key"
         | "assistant_connection"
@@ -353,6 +511,9 @@ export type ErrorDetail = {
         | "customer_refresh"
         | "cli_device_code"
         | "checkout_stored_secret"
+        | "checkout_mount_secret"
+        | "checkout_mount_token"
+        | "checkout_mount_path"
         | "payment_link_resolution"
         | (string & {});
     /**
@@ -581,11 +742,12 @@ export type ErrorDetail = {
     /**
      * Current money amount counted toward the threshold, when the error is threshold-based. On
      * VERSION_CONFLICT for expected_outstanding_money, the amount the payment would collect,
-     * including any gift card share. For a scheduled invoice, this can be one installment. On
-     * ACTION_NOT_ALLOWED with reason already_applied after a capture amount mismatch, the amount
-     * already captured. On an order total floor refusal, the resulting order total. Retained
-     * errors keep their captured values. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
+     * including any gift card share. For a scheduled invoice, this can be one installment. On a
+     * refund line's expected_amount_money conflict, the amount now refundable for the requested
+     * quantity after tax and adjustments. On ACTION_NOT_ALLOWED with reason already_applied after
+     * a capture amount mismatch, the amount already captured. On an order total floor refusal, the
+     * resulting order total. Retained errors keep their captured values. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
      */
     "current_money"?: MoneyValue;
     /**
@@ -593,6 +755,12 @@ export type ErrorDetail = {
      * resource version in current_version. Format: int64. minimum: 0.
      */
     "current_physical_version"?: number;
+    /**
+     * The order or standalone payment's current refund IDs on VERSION_CONFLICT for
+     * expected_refund_ids. An empty array means there are no refunds. [] (Value): string. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "current_refund_ids"?: Array<string>;
     /**
      * The existing resource reference, custom domain, or delivery revocation on ALREADY_EXISTS. On
      * VERSION_CONFLICT when replace_checkout_session_id is stale, the current checkout session
@@ -1218,31 +1386,32 @@ export type ErrorDetail = {
      * customer_verification_required, delivery_frozen, delivery_hold,
      * delivery_requirement_changes, dependency_revoked, derived_from_packages,
      * destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached,
-     * environment_not_granted, existing_order_checkout, external_billing_schedule, field_locked,
-     * final_sale, first_period_unpaid, frozen_at_not_later, funded_by_exchange,
-     * gift_card_tender_ineligible, holds_refunded_units, image_ingestion_restart_required,
-     * import_type_not_removable, in_progress, inventory_wait, invoice_collection_unavailable,
-     * invoice_finalized, invoice_line_unpaid, jwt_signing_not_enabled, managed_by_owner,
-     * managed_externally, merchant_hosted_customer_accounts, merchant_managed_email,
-     * method_unavailable, minimum_charge, mixed_tax_treatment, no_balance_due,
-     * non_returnable_item, not_enrolled, not_itemized, not_offered, not_paused, nothing_to_remove,
-     * offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict,
-     * package_empty, paid_period_required, payload_expired, payment_attempts_exhausted,
-     * payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required,
-     * payment_not_started, payment_required, payment_split_consent_required,
-     * payout_contents_need_review, payout_defaults_managed_externally, period_end_unavailable,
-     * plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required,
-     * platform_onboarding_required, platform_pending_review, platform_rejected,
-     * prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported,
-     * quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported,
-     * reader_unavailable, reconciliation_required, redemption_disabled, refund_created,
-     * refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned,
-     * return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued,
-     * seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk,
-     * store_credit_unavailable, subscription_owned, subscription_terms_locked,
-     * tax_destination_committed, tax_destination_unsupported, terminal_status, test_event,
-     * trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code
-     * is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists,
+     * environment_not_granted, evidence_deadline_passed, existing_order_checkout,
+     * external_billing_schedule, field_locked, final_sale, first_period_unpaid,
+     * frozen_at_not_later, funded_by_exchange, gift_card_tender_ineligible, holds_refunded_units,
+     * image_ingestion_restart_required, import_type_not_removable, in_progress, inventory_wait,
+     * invoice_collection_unavailable, invoice_finalized, invoice_line_unpaid,
+     * jwt_signing_not_enabled, managed_by_owner, managed_externally,
+     * merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable,
+     * minimum_charge, mixed_tax_treatment, no_balance_due, non_returnable_item, not_enrolled,
+     * not_itemized, not_offered, not_paused, nothing_to_remove, offer_subscription, on_hold,
+     * order_edit_pending, out_of_order, owner_identity_conflict, package_empty,
+     * paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected,
+     * payment_disputed, payment_method_not_reusable, payment_method_required, payment_not_started,
+     * payment_required, payment_split_consent_required, payout_contents_need_review,
+     * payout_defaults_managed_externally, period_end_unavailable, plan_change_scheduled,
+     * platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required,
+     * platform_pending_review, platform_rejected, prepaid_deliveries_remaining,
+     * previous_refund_failed, provider_action_unsupported, quantity_not_carried,
+     * quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable,
+     * reconciliation_required, redemption_disabled, refund_created, refund_unavailable,
+     * refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch,
+     * sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready,
+     * simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable,
+     * subscription_owned, subscription_terms_locked, tax_destination_committed,
+     * tax_destination_unsupported, terminal_status, test_event, trial_in_progress,
+     * unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS,
+     * one of: dashboard_sign_in_required, device_reader_already_exists,
      * hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of:
      * credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of:
      * address_unpriced, calculation_expired, caller_rates_required, destination_changed,
@@ -1264,28 +1433,28 @@ export type ErrorDetail = {
      * IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of:
      * install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR,
      * one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch,
-     * expired, malformed, mode_mismatch, revoked, session_ended, unknown, wrong_credential_type.
-     * When code is INVALID_REQUEST, one of: automatic_tax_category_unsupported,
-     * image_fetch_failed, image_format_unsupported, image_source_not_public, image_too_large,
-     * image_url_invalid, tax_destination_unsupported. When code is INVENTORY_INSUFFICIENT, one of:
-     * backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED,
-     * one of: buyer_daily, card_balance, card_daily, credit_limit, insufficient_available_value,
-     * merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due,
-     * rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers,
-     * checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions,
-     * daily_gift_card_purchases, delivery_selection_replacements, enabled_risk_rules,
-     * external_paid_orders, image_storage, license_key_activations, loyalty_rewards,
-     * loyalty_rewards_per_order, merchant_signups, monthly_tax_calculations,
-     * notification_contact_confirmations, notification_contacts, owned_merchants,
-     * partner_app_credentials, partner_app_install_links, payment_intents_per_order,
-     * payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices,
-     * product_variants, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients,
-     * saved_card_codes, shops, test_clock_subscriptions, verification_attempts,
-     * verification_codes, webhook_event_streams, webhook_listener_signatures_daily,
-     * workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected,
-     * account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable,
-     * billing_suspended, business_address_required, capability_blocked, capability_not_active,
-     * capability_not_requested, capability_pending, capability_unavailable,
+     * expired, malformed, mode_mismatch, revoked, session_ended, superseded, unknown,
+     * wrong_credential_type. When code is INVALID_REQUEST, one of:
+     * automatic_tax_category_unsupported, image_fetch_failed, image_format_unsupported,
+     * image_source_not_public, image_too_large, image_url_invalid, tax_destination_unsupported.
+     * When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible,
+     * location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily,
+     * credit_limit, insufficient_available_value, merchant_adjustments_daily,
+     * merchant_imports_daily, order_edit_balance_due, rejected_entries. When code is
+     * LIMIT_REACHED, one of: active_imports, active_readers, checkout_tax_calculations,
+     * consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases,
+     * delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage,
+     * license_key_activations, loyalty_rewards, loyalty_rewards_per_order, merchant_signups,
+     * monthly_tax_calculations, notification_contact_confirmations, notification_contacts,
+     * owned_merchants, partner_app_credentials, partner_app_install_links,
+     * payment_intents_per_order, payment_link_completions, payment_retries_per_period,
+     * pending_reports, price_list_prices, product_variants, reader_declines_per_payment,
+     * receipt_recipients, sandbox_email_recipients, saved_card_codes, shops,
+     * test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams,
+     * webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one
+     * of: account_rejected, account_sessions_unavailable, account_setup_repair_required,
+     * account_setup_unavailable, billing_suspended, business_address_required, capability_blocked,
+     * capability_not_active, capability_not_requested, capability_pending, capability_unavailable,
      * default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy,
      * merchant_account_action_required, merchant_payments_disabled, onboarding_required,
      * payment_account_context_invalid, payment_account_disconnected,
@@ -1345,16 +1514,17 @@ export type ErrorDetail = {
      * "device_reader_already_exists", "direct_owner_required", "disabled_by_merchant_settings",
      * "disabled_by_platform_policy", "disclosure_changed", "dispute_payment_unavailable",
      * "email_missing", "enabled_risk_rules", "end_after_reached", "environment_grant_required",
-     * "environment_mismatch", "environment_not_granted", "exhausted", "existing_order_checkout",
-     * "expansion_not_permitted", "expired", "external_billing_schedule", "external_paid_orders",
-     * "field_locked", "final_sale", "first_period_unpaid", "frozen_at_not_later",
-     * "full_access_required", "funded_by_exchange", "gift_card_tender_ineligible",
-     * "hardware_fingerprint_already_exists", "holds_refunded_units", "image_fetch_failed",
-     * "image_format_unsupported", "image_ingestion_restart_required", "image_source_not_public",
-     * "image_storage", "image_too_large", "image_url_invalid", "import_type_not_removable",
-     * "in_progress", "inactive", "input_required", "install_scope_not_granted",
-     * "insufficient_available_value", "inventory_wait", "invoice_collection_unavailable",
-     * "invoice_finalized", "invoice_line_unpaid", "issuer_unavailable", "jwt_signing_not_enabled",
+     * "environment_mismatch", "environment_not_granted", "evidence_deadline_passed", "exhausted",
+     * "existing_order_checkout", "expansion_not_permitted", "expired",
+     * "external_billing_schedule", "external_paid_orders", "field_locked", "final_sale",
+     * "first_period_unpaid", "frozen_at_not_later", "full_access_required", "funded_by_exchange",
+     * "gift_card_tender_ineligible", "hardware_fingerprint_already_exists",
+     * "holds_refunded_units", "image_fetch_failed", "image_format_unsupported",
+     * "image_ingestion_restart_required", "image_source_not_public", "image_storage",
+     * "image_too_large", "image_url_invalid", "import_type_not_removable", "in_progress",
+     * "inactive", "input_required", "install_scope_not_granted", "insufficient_available_value",
+     * "inventory_wait", "invoice_collection_unavailable", "invoice_finalized",
+     * "invoice_line_unpaid", "issuer_unavailable", "jwt_signing_not_enabled",
      * "license_key_activations", "linked_key_not_allowed", "live_mode_required",
      * "location_ineligible", "location_limit", "loyalty_rewards", "loyalty_rewards_per_order",
      * "malformed", "managed_by_owner", "managed_externally", "max_promotions_reached",
@@ -1502,6 +1672,7 @@ export type ErrorDetail = {
         | "environment_grant_required"
         | "environment_mismatch"
         | "environment_not_granted"
+        | "evidence_deadline_passed"
         | "exhausted"
         | "existing_order_checkout"
         | "expansion_not_permitted"
@@ -3411,8 +3582,11 @@ export type ExpandedPayoutDestinationSummary = {
     "country"?: string;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at"?: string;
-    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
-    "currency": string;
+    /**
+     * Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency"?: string;
     /**
      * Whether this is the default destination for its currency. Scheduled payouts, and payouts
      * created without payout_destination_id, go to the default, and only an active destination can
@@ -3468,7 +3642,8 @@ export type ExpandedPayoutDestinationSummaryPreviousAttributes = {
      */
     "created_at"?: ((string) | (null));
     /**
-     * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+     * Currency of the destination, when known. Uses ISO 4217 currency codes. anyOf[1] (Value):
+     * string. Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: 3.
      * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
      */
     "currency"?: ((string) | (null));
@@ -4955,541 +5130,3 @@ export type FraudWarningListResponse = {
      */
     "request_id": string;
 };
-/**
- * Payment details shown on a public fraud warning: amount, buyer email, card brand, and last four
- * digits.
- */
-export type FraudWarningPaymentSummary = {
-    /**
-     * The payment amount. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "amount_money": MoneyValue;
-    /** Email address the buyer gave for the payment. */
-    "email": string;
-    /** Last four digits of the card. */
-    "last4": string;
-    /**
-     * The card network. Value enum: "amex", "discover", "diners", "jcb", "mastercard", "unionpay",
-     * "visa", "unknown".
-     */
-    "payment_method_brand": "amex"
-        | "discover"
-        | "diners"
-        | "jcb"
-        | "mastercard"
-        | "unionpay"
-        | "visa"
-        | "unknown"
-        | (string & {});
-};
-export type FraudWarningPaymentSummaryPreviousAttributes = {
-    /**
-     * The payment amount. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Email address the buyer gave for the payment. anyOf[1] (Value): string. Email address the
-     * buyer gave for the payment. anyOf[2] (Value): null.
-     */
-    "email"?: ((string) | (null));
-    /**
-     * Last four digits of the card. anyOf[1] (Value): string. Last four digits of the card.
-     * anyOf[2] (Value): null.
-     */
-    "last4"?: ((string) | (null));
-    /**
-     * The card network. Value enum: "amex", "discover", "diners", "jcb", "mastercard", "unionpay",
-     * "visa", "unknown". anyOf[1] (Value): string. The card network. Value enum: "amex",
-     * "discover", "diners", "jcb", "mastercard", "unionpay", "visa", "unknown". anyOf[2] (Value):
-     * null.
-     */
-    "payment_method_brand"?: (("amex"
-        | "discover"
-        | "diners"
-        | "jcb"
-        | "mastercard"
-        | "unionpay"
-        | "visa"
-        | "unknown"
-        | (string & {}))
-        | (null));
-};
-/** A response containing `FraudWarning` data. */
-export type FraudWarningResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A notice that a payment
-     * may be fraudulent.
-     */
-    "data": FraudWarning;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type FraudWarningUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            "dispute_id": string | null;
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            "fraud_warning_id": string;
-            "is_actionable": boolean;
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            "payment_intent_id": string;
-            "payment_summary": FraudWarningPaymentSummary;
-            "reported_at": string;
-            "updated_at": string;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "dispute"?: ((DisputePreviousAttributes) | (null));
-            "dispute_id"?: ((string) | (null));
-            "fraud_type"?: (("card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {}))
-                | (null));
-            "fraud_warning_id"?: ((string) | (null));
-            "is_actionable"?: ((boolean) | (null));
-            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
-            "payment_intent_id"?: ((string) | (null));
-            "payment_summary"?: ((FraudWarningPaymentSummaryPreviousAttributes) | (null));
-            "reported_at"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "fraud_warning.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            "dispute_id": string | null;
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            "fraud_warning_id": string;
-            "is_actionable": boolean;
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            "payment_intent_id": string;
-            "payment_summary": FraudWarningPaymentSummary;
-            "reported_at": string;
-            "updated_at": string;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "dispute"?: ((DisputePreviousAttributes) | (null));
-            "dispute_id"?: ((string) | (null));
-            "fraud_type"?: (("card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {}))
-                | (null));
-            "fraud_warning_id"?: ((string) | (null));
-            "is_actionable"?: ((boolean) | (null));
-            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
-            "payment_intent_id"?: ((string) | (null));
-            "payment_summary"?: ((FraudWarningPaymentSummaryPreviousAttributes) | (null));
-            "reported_at"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "fraud_warning.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "fraud_warning.updated";
-});
-/**
- * The `fraud_warning.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type FraudWarningUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.dispute (Optional): {@link
-     * WebhookSnapshotDispute} or null. Present only when `expand` includes `dispute`; `null` when
-     * expanded and there is no related dispute. object.dispute.anyOf[1] (Value): {@link
-     * WebhookSnapshotDispute}. A challenge to a collected payment. object.dispute.anyOf[2]
-     * (Value): null. object.dispute_id (Required): string or null. The dispute that opened on this
-     * payment after the warning. `null` when no dispute has opened. Example:
-     * "du_01KEZF7C00DEJSF1KTXRT4BBQD". object.fraud_type (Required): string. The kind of fraud the
-     * card network reported. Value enum: "card_never_received", "fraudulent_card_application",
-     * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
-     * "unauthorized_use_of_card", "other". object.fraud_warning_id (Required): string. Unique
-     * identifier for this fraud warning, prefixed `frw_`. Example:
-     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.is_actionable (Required): boolean. true until the
-     * payment is refunded in full, a dispute opens on it, or the card network marks the warning
-     * resolved; after that it stays false. A partial refund doesn't change it.
-     * object.payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
-     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-     * payment intent. object.payment_intent.anyOf[1] (Value): {@link
-     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
-     * and capture method, returned when the payment intent is expanded.
-     * object.payment_intent.anyOf[2] (Value): null. object.payment_intent_id (Required): string.
-     * ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * object.payment_summary (Required): {@link FraudWarningPaymentSummary}. The payment's amount,
-     * buyer email, and card, for recognizing it. Payment details shown on a public fraud warning:
-     * amount, buyer email, card brand, and last four digits. object.reported_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.dispute (Optional): {@link DisputePreviousAttributes} or null.
-     * Present only when `expand` includes `dispute`; `null` when expanded and there is no related
-     * dispute. previous_attributes.dispute.anyOf[1] (Value): {@link DisputePreviousAttributes}.
-     * previous_attributes.dispute.anyOf[2] (Value): null. previous_attributes.dispute_id
-     * (Optional): string or null. The dispute that opened on this payment after the warning.
-     * `null` when no dispute has opened. previous_attributes.dispute_id.anyOf[1] (Value): string.
-     * The dispute that opened on this payment after the warning. `null` when no dispute has
-     * opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". previous_attributes.dispute_id.anyOf[2]
-     * (Value): null. previous_attributes.fraud_type (Optional): string or null. The kind of fraud
-     * the card network reported. Value enum: "card_never_received", "fraudulent_card_application",
-     * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
-     * "unauthorized_use_of_card", "other". previous_attributes.fraud_type.anyOf[1] (Value):
-     * string. The kind of fraud the card network reported. Value enum: "card_never_received",
-     * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-     * "made_with_stolen_card", "unauthorized_use_of_card", "other".
-     * previous_attributes.fraud_type.anyOf[2] (Value): null. previous_attributes.fraud_warning_id
-     * (Optional): string or null. Unique identifier for this fraud warning, prefixed `frw_`.
-     * previous_attributes.fraud_warning_id.anyOf[1] (Value): string. Unique identifier for this
-     * fraud warning, prefixed `frw_`. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
-     * previous_attributes.fraud_warning_id.anyOf[2] (Value): null.
-     * previous_attributes.is_actionable (Optional): boolean or null. true until the payment is
-     * refunded in full, a dispute opens on it, or the card network marks the warning resolved;
-     * after that it stays false. A partial refund doesn't change it.
-     * previous_attributes.is_actionable.anyOf[1] (Value): boolean. true until the payment is
-     * refunded in full, a dispute opens on it, or the card network marks the warning resolved;
-     * after that it stays false. A partial refund doesn't change it.
-     * previous_attributes.is_actionable.anyOf[2] (Value): null. previous_attributes.payment_intent
-     * (Optional): {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only
-     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-     * payment intent. previous_attributes.payment_intent.anyOf[1] (Value): {@link
-     * ExpandedPaymentIntentSummaryPreviousAttributes}. previous_attributes.payment_intent.anyOf[2]
-     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. ID of the
-     * payment the warning is about. previous_attributes.payment_intent_id.anyOf[1] (Value):
-     * string. ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
-     * previous_attributes.payment_summary (Optional): {@link
-     * FraudWarningPaymentSummaryPreviousAttributes} or null. The payment's amount, buyer email,
-     * and card, for recognizing it. previous_attributes.payment_summary.anyOf[1] (Value): {@link
-     * FraudWarningPaymentSummaryPreviousAttributes}. previous_attributes.payment_summary.anyOf[2]
-     * (Value): null. previous_attributes.reported_at (Optional): string or null. RFC3339
-     * timestamp. previous_attributes.reported_at.anyOf[1] (Value): string. RFC3339 timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.reported_at.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". dispute (Optional): {@link WebhookSnapshotDispute} or null.
-         * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-         * related dispute. dispute.anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge
-         * to a collected payment. dispute.anyOf[2] (Value): null. dispute_id (Required): string or
-         * null. The dispute that opened on this payment after the warning. `null` when no dispute
-         * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". fraud_type (Required): string. The
-         * kind of fraud the card network reported. Value enum: "card_never_received",
-         * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-         * "made_with_stolen_card", "unauthorized_use_of_card", "other". fraud_warning_id
-         * (Required): string. Unique identifier for this fraud warning, prefixed `frw_`. Example:
-         * "frw_01KEZF7C00WD6W4TAFS0FH851W". is_actionable (Required): boolean. true until the
-         * payment is refunded in full, a dispute opens on it, or the card network marks the
-         * warning resolved; after that it stays false. A partial refund doesn't change it.
-         * payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
-         * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-         * payment intent. payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A
-         * payment intent's summary fields, including amount, status, and capture method, returned
-         * when the payment intent is expanded. payment_intent.anyOf[2] (Value): null.
-         * payment_intent_id (Required): string. ID of the payment the warning is about. Example:
-         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_summary (Required): {@link
-         * FraudWarningPaymentSummary}. The payment's amount, buyer email, and card, for
-         * recognizing it. Payment details shown on a public fraud warning: amount, buyer email,
-         * card brand, and last four digits. reported_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at (Required): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         */
-        "object": {
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-             * related dispute. anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge to a
-             * collected payment. anyOf[2] (Value): null.
-             */
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            /**
-             * The dispute that opened on this payment after the warning. `null` when no dispute
-             * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
-             */
-            "dispute_id": string | null;
-            /**
-             * The kind of fraud the card network reported. Value enum: "card_never_received",
-             * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-             * "made_with_stolen_card", "unauthorized_use_of_card", "other".
-             */
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            /**
-             * Unique identifier for this fraud warning, prefixed `frw_`. Example:
-             * "frw_01KEZF7C00WD6W4TAFS0FH851W".
-             */
-            "fraud_warning_id": string;
-            /**
-             * true until the payment is refunded in full, a dispute opens on it, or the card
-             * network marks the warning resolved; after that it stays false. A partial refund
-             * doesn't change it.
-             */
-            "is_actionable": boolean;
-            /**
-             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
-             * is no related payment intent. anyOf[1] (Value): {@link
-             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
-             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            /** ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-            "payment_intent_id": string;
-            /**
-             * The payment's amount, buyer email, and card, for recognizing it. Payment details
-             * shown on a public fraud warning: amount, buyer email, card brand, and last four
-             * digits.
-             */
-            "payment_summary": FraudWarningPaymentSummary;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "reported_at": string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. RFC3339
-         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. dispute (Optional):
-         * {@link DisputePreviousAttributes} or null. Present only when `expand` includes
-         * `dispute`; `null` when expanded and there is no related dispute. dispute.anyOf[1]
-         * (Value): {@link DisputePreviousAttributes}. dispute.anyOf[2] (Value): null. dispute_id
-         * (Optional): string or null. The dispute that opened on this payment after the warning.
-         * `null` when no dispute has opened. dispute_id.anyOf[1] (Value): string. The dispute that
-         * opened on this payment after the warning. `null` when no dispute has opened. Example:
-         * "du_01KEZF7C00DEJSF1KTXRT4BBQD". dispute_id.anyOf[2] (Value): null. fraud_type
-         * (Optional): string or null. The kind of fraud the card network reported. Value enum:
-         * "card_never_received", "fraudulent_card_application", "made_with_counterfeit_card",
-         * "made_with_lost_card", "made_with_stolen_card", "unauthorized_use_of_card", "other".
-         * fraud_type.anyOf[1] (Value): string. The kind of fraud the card network reported. Value
-         * enum: "card_never_received", "fraudulent_card_application",
-         * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
-         * "unauthorized_use_of_card", "other". fraud_type.anyOf[2] (Value): null. fraud_warning_id
-         * (Optional): string or null. Unique identifier for this fraud warning, prefixed `frw_`.
-         * fraud_warning_id.anyOf[1] (Value): string. Unique identifier for this fraud warning,
-         * prefixed `frw_`. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W". fraud_warning_id.anyOf[2]
-         * (Value): null. is_actionable (Optional): boolean or null. true until the payment is
-         * refunded in full, a dispute opens on it, or the card network marks the warning resolved;
-         * after that it stays false. A partial refund doesn't change it. is_actionable.anyOf[1]
-         * (Value): boolean. true until the payment is refunded in full, a dispute opens on it, or
-         * the card network marks the warning resolved; after that it stays false. A partial refund
-         * doesn't change it. is_actionable.anyOf[2] (Value): null. payment_intent (Optional):
-         * {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only when
-         * `expand` includes `payment_intent`; `null` when expanded and there is no related payment
-         * intent. payment_intent.anyOf[1] (Value): {@link
-         * ExpandedPaymentIntentSummaryPreviousAttributes}. payment_intent.anyOf[2] (Value): null.
-         * payment_intent_id (Optional): string or null. ID of the payment the warning is about.
-         * payment_intent_id.anyOf[1] (Value): string. ID of the payment the warning is about.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
-         * payment_summary (Optional): {@link FraudWarningPaymentSummaryPreviousAttributes} or
-         * null. The payment's amount, buyer email, and card, for recognizing it.
-         * payment_summary.anyOf[1] (Value): {@link FraudWarningPaymentSummaryPreviousAttributes}.
-         * payment_summary.anyOf[2] (Value): null. reported_at (Optional): string or null. RFC3339
-         * timestamp. reported_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". reported_at.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-             * related dispute. anyOf[1] (Value): {@link DisputePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "dispute"?: ((DisputePreviousAttributes) | (null));
-            /**
-             * The dispute that opened on this payment after the warning. `null` when no dispute
-             * has opened. anyOf[1] (Value): string. The dispute that opened on this payment after
-             * the warning. `null` when no dispute has opened. Example:
-             * "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
-             */
-            "dispute_id"?: ((string) | (null));
-            /**
-             * The kind of fraud the card network reported. Value enum: "card_never_received",
-             * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-             * "made_with_stolen_card", "unauthorized_use_of_card", "other". anyOf[1] (Value):
-             * string. The kind of fraud the card network reported. Value enum:
-             * "card_never_received", "fraudulent_card_application", "made_with_counterfeit_card",
-             * "made_with_lost_card", "made_with_stolen_card", "unauthorized_use_of_card", "other".
-             * anyOf[2] (Value): null.
-             */
-            "fraud_type"?: (("card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {}))
-                | (null));
-            /**
-             * Unique identifier for this fraud warning, prefixed `frw_`. anyOf[1] (Value): string.
-             * Unique identifier for this fraud warning, prefixed `frw_`. Example:
-             * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
-             */
-            "fraud_warning_id"?: ((string) | (null));
-            /**
-             * true until the payment is refunded in full, a dispute opens on it, or the card
-             * network marks the warning resolved; after that it stays false. A partial refund
-             * doesn't change it. anyOf[1] (Value): boolean. true until the payment is refunded in
-             * full, a dispute opens on it, or the card network marks the warning resolved; after
-             * that it stays false. A partial refund doesn't change it. anyOf[2] (Value): null.
-             */
-            "is_actionable"?: ((boolean) | (null));
-            /**
-             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
-             * is no related payment intent. anyOf[1] (Value): {@link
-             * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
-            /**
-             * ID of the payment the warning is about. anyOf[1] (Value): string. ID of the payment
-             * the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value):
-             * null.
-             */
-            "payment_intent_id"?: ((string) | (null));
-            /**
-             * The payment's amount, buyer email, and card, for recognizing it. anyOf[1] (Value):
-             * {@link FraudWarningPaymentSummaryPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payment_summary"?: ((FraudWarningPaymentSummaryPreviousAttributes) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "reported_at"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "fraud_warning.updated". */
-    "event_type"?: "fraud_warning.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});

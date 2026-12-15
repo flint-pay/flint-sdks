@@ -1,9 +1,31 @@
-import type { ResourceTimeline, ResourceReference, ResourceTimelineFieldChange } from './types-67.js';
+import type { BuyerCheckoutSessionWithSecret, BuyerCheckoutProblemResource } from './types-2.js';
+import type { BuyerOrder, BuyerOrderPaymentAttempt, BuyerPaymentCollection, BuyerRefund } from './types-3.js';
+import type { BuyerSetupCollection } from './types-4.js';
+import type {
+    CheckoutBuyerContact,
+    CheckoutBuyerFields,
+    CheckoutCustomTextConfig,
+    CheckoutCustomerPrefill,
+    CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge
+} from './types-6.js';
+import type {
+    CheckoutMerchantSupport,
+    CheckoutOnAccountTerms,
+    CheckoutPaymentConfig,
+    CheckoutPaymentMethodSave,
+    CheckoutPrefill,
+    CheckoutPromotionConfig,
+    CheckoutRedirects,
+    CheckoutSessionTax
+} from './types-7.js';
+import type { CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig, ConfirmReturnResolutionRequestInput } from './types-8.js';
+import type { CustomField } from './types-17.js';
+import type { Image } from './types-32.js';
+import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-41.js';
+import type { MoneyValue, NextAction } from './types-49.js';
 import type { PaymentActivityActor, PartnerWebhookEnvelope } from './types-55.js';
 import type { InputValue } from '../runtime.js';
-import type { ConfirmReturnResolutionRequestInput } from './types-8.js';
-import type { MoneyValue, MerchantWebhookEnvelope, MetadataMap, MoneyValuePreviousAttributes } from './types-48.js';
-import type { NextAction } from './types-49.js';
 import type { RefundDestinations, RefundDestinationsInput } from './types-66.js';
 import type { OrderEdit } from './types-50.js';
 import type { Refund } from './types-65.js';
@@ -16,17 +38,21 @@ import type {
     ExpandedShipmentSummary,
     ExpandedShipmentSummaryPreviousAttributes
 } from './types-28.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type {
+    ReturnFinancialSummary,
+    ReturnFinancialSummaryPreviousAttributes,
+    ReturnHandoffRequirement,
     ReturnHandoffRequirementPreviousAttributes,
     ReturnInspectionPreviousAttributes,
     ReturnLineItemPreviousAttributes,
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationPreviousAttributes,
-    ReturnLineItemEligibility,
-    ReturnHandoffRequirementLineItem
+    ReturnEligibilityPreviewLineItem,
+    ReturnEligibilitySelection
 } from './types-69.js';
-import type { ReturnReceiptPreviousAttributes, ReturnRefundEstimate, ReturnReasonSummary } from './types-70.js';
-import type { ReturnResolutionPreviousAttributes } from './types-71.js';
+import type { ReturnReceiptPreviousAttributes, ReturnRefundEstimate } from './types-70.js';
+import type { ReturnResolutionPreviousAttributes, ReturnResolutionUnavailability } from './types-71.js';
 import type {
     WebhookSnapshotReturnDisposition,
     WebhookSnapshotReturnInspection,
@@ -37,11 +63,1460 @@ import type {
 import type { CancelReturnDispositionRequestInput } from './types-5.js';
 import type { CreateReturnDispositionRequestInput } from './types-14.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { BundleComponent } from './types-1.js';
-import type { Image } from './types-32.js';
-import type { OrderLineItemModifier } from './types-51.js';
-import type { SelectedProductOption } from './types-73.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
+/**
+ * The buyer checkout session created from the payment link, with its launch credential and
+ * optional buyer order. The checkout session with any newly issued checkout credential. Hosted
+ * launches return url without checkout_auth_token. Headless launches return checkout_auth_token
+ * without url. Customer binding confirmation returns its newly issued credential for either
+ * surface. A session in which a buyer completes an order's payment.
+ */
+export type ResolvedPaymentLinkCheckout = (Exclude<BuyerCheckoutSessionWithSecret & object, readonly unknown[]>)
+    & ({
+    /**
+     * The buyer order included when a payment link creates a new hosted checkout with
+     * include_checkout=true. A customer's purchase and its payment and fulfillment progress.
+     */
+    "checkout_order"?: BuyerOrder;
+});
+/** The hosted checkout launch with optional buyer checkout details and order. */
+export type ResolvedShopCheckout = {
+    /**
+     * The payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them. An attempt to pay an order.
+     */
+    "active_payment_attempt"?: BuyerOrderPaymentAttempt;
+    /**
+     * Contact the buyer entered in checkout before paying, saved with the session's checkout
+     * credential. Separate from merchant-supplied prefill and customer_prefill from the customer
+     * record. Omitted until the buyer saves or clears a field. When a checkout session payment
+     * omits buyer_contact.email or buyer_contact.phone, Flint uses these values. Flint clears the
+     * contact 30 days after the session ends, and when a customer linked to the session is
+     * deleted. Buyer contact supplied with payment or saved during checkout.
+     */
+    "buyer_contact"?: CheckoutBuyerContact;
+    /**
+     * What checkout asks the buyer for. Address and contact requirements use your checkout
+     * settings when omitted. Company name collection and marketing opt-in are off unless
+     * configured here.
+     */
+    "buyer_fields"?: CheckoutBuyerFields;
+    /**
+     * Whether the order is eligible for repricing and the merchant has an active price list with
+     * at least one price. This flag is independent of the buyer's email. Returned only to the
+     * checkout credential. Returned only to the checkout credential; never in webhook payloads.
+     */
+    "can_apply_customer_prices"?: boolean;
+    /**
+     * Whether to offer promotion-code entry now. True only while the session is open, is not in
+     * recovery, and merchant promotion policy allows codes. An explicit
+     * promotion_config.codes_enabled wins; null offers entry only when this merchant has an active
+     * code promotion whose schedule includes now, in the session's environment. Recomputed on each
+     * read. This hint does not change code admission: checkout lifecycle, promotion_config, and
+     * merchant policy still apply.
+     */
+    "can_apply_promotion_code"?: boolean;
+    /**
+     * Whether this open checkout can request an identify_customer email code. The order and the
+     * calling credential have no customer, and email verification is available. Returned only to
+     * the checkout credential. Returned only to the checkout credential; never in webhook
+     * payloads.
+     */
+    "can_identify_customer"?: boolean;
+    /**
+     * Whether the buyer is eligible to order on account with this credential. The order is ready
+     * to place on account now when supported_actions includes place_on_account. Present when
+     * payments.on_account_enabled is true. Returned only to the checkout credential; never in
+     * webhook payloads.
+     */
+    "can_place_on_account"?: boolean;
+    /**
+     * Whether checkout offers the buyer the option to save the card they type for faster checkout
+     * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
+     * collected card. False when the merchant turned checkout.saved_payment_details off, customer
+     * accounts are merchant hosted, card is not an available payment option, the checkout collects
+     * an invoice, a subscription, or a return, or the checkout acts for no customer and Flint
+     * cannot email the buyer a verification code. Returned only to the checkout credential; never
+     * in webhook payloads.
+     */
+    "can_save_payment_method"?: boolean;
+    /**
+     * Whether the buyer can save the card they type by giving a US or Canadian mobile phone number
+     * with the payment, in save_payment_method_phone on POST /v1/orders/{order_id}/pay, and
+     * confirming it with a texted code after paying. True while Flint can send texts and either
+     * save_payment_method_requires_verification is true, so the number replaces confirming an
+     * email before paying, or the checkout acts for the customer whose email the buyer confirmed
+     * with this credential, so the number joins that customer's saved details once the buyer
+     * confirms it. Returned only to the checkout credential; never in webhook payloads.
+     */
+    "can_save_payment_method_with_phone"?: boolean;
+    /**
+     * The buyer order included when the shop creates a new hosted checkout with
+     * include_checkout=true. A customer's purchase and its payment and fulfillment progress.
+     */
+    "checkout_order"?: BuyerOrder;
+    /** Checkout session ID. Example: "cs_01KEZF7C004JRWFW43H037MQRN". */
+    "checkout_session_id": string;
+    /**
+     * The buyer's outcome, derived from the session status and its active payment attempt. Null
+     * when the buyer has not finished or the session ended without payment.
+     * payment_intent.processing and payment_intent.payment_failed signal changes while a payment
+     * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
+     * "placed_on_account", "processing", null.
+     */
+    "completion_outcome"?: "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at"?: string;
+    /**
+     * Questions defined for this session, in display order. Returns an empty list when there are
+     * no session questions. Older stored responses and webhook payloads may omit this field.
+     * maxItems: 20. [] (Value): {@link CustomField}. A question for the buyer during checkout. The
+     * key identifies the answer and the array determines display order.
+     */
+    "custom_fields"?: Array<CustomField>;
+    /**
+     * The custom text this session shows in checkout. Custom text shown in checkout: an order
+     * summary message and a shipping address label.
+     */
+    "custom_text"?: CheckoutCustomTextConfig;
+    /**
+     * The store's customer account, where the buyer can see this purchase and manage a
+     * subscription it starts. A stable link that opens the account wherever the merchant's
+     * `customer_account` settings put it; the buyer signs in there if needed. Pass it as Apple
+     * Pay's `managementURL` for a subscription. Omitted from webhooks, and when the account can't
+     * be resolved. Format: uri. Example: "https://example.com/receipt".
+     */
+    "customer_account_url"?: string;
+    /**
+     * The customer of the session's order. Omitted when the order has none. A checkout credential
+     * issued for this session acts for this customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Contact and default addresses of the customer the checkout acts for, with the recipient name
+     * on its default shipping address: the customer the merchant created the session for, or the
+     * customer whose email the buyer confirmed in it. Present on GET and PATCH responses while the
+     * session is open and acts for a customer. Separate from merchant-supplied prefill and
+     * buyer_contact saved by the buyer. Returned only to the checkout credential; never in webhook
+     * payloads. Details the buyer's checkout can prefill from the customer it acts for.
+     */
+    "customer_prefill"?: CheckoutCustomerPrefill;
+    /**
+     * Current delivery choices for Flint-owned pricing. External pricing reports
+     * requires_explicit_quote; reading this field does not request a delivery quote. Omitted when
+     * the session is not open, has no order, or Flint cannot read its delivery. The delivery
+     * options Flint derived for a checkout as a buyer sees them: choice groups, input
+     * requirements, and evaluation status.
+     */
+    "delivery"?: CheckoutDerivedDeliveryResource;
+    /**
+     * Immutable delivery method assignment captured when the checkout was created. [] (Value):
+     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids"?: Array<string>;
+    /**
+     * Whether the order has at least one remaining quote-resolved fulfillment choice that must be
+     * selected before payment.
+     */
+    "delivery_selection_required"?: boolean;
+    /** Session expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at": string;
+    /**
+     * The lifetime the session got. expires_at is its deadline. Omitted for invoice sessions,
+     * which take their deadline from the invoice. Format: int64.
+     */
+    "expires_in_seconds"?: number;
+    /**
+     * Where the buyer completes a gift card challenge for this checkout. Returned on
+     * single-session reads, session create and update responses, checkout launch results, and
+     * customer verification confirmation results while the session is open and can show the
+     * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection results.
+     * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
+     */
+    "gift_card_challenge"?: CheckoutGiftCardChallenge;
+    /**
+     * Stock for order lines that use imported license keys. Returned when reading an open or
+     * partially paid checkout session or launching an open session, while the order remains open
+     * and has not been paid in full. Keys held for the order count as available. For each pool,
+     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
+     * Components of a bundle that use the same pool count together. Flint checks each pool against
+     * the order's total demand. It reports the pool with the fewest purchase units within the
+     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
+     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
+     * no pool stock limit.
+     */
+    "inventory_availability"?: LicenseKeyInventoryAvailability;
+    /**
+     * ID of the invoice a session of type invoice collects payment for. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Whether the checkout is in its payment recovery window after its deadline. The checkout
+     * credential can recover only an attempt it started. Merchant reads can also report a
+     * merchant-started attempt.
+     */
+    "is_in_recovery"?: boolean;
+    /**
+     * The terms and policy links this session shows the buyer, and whether the buyer must accept
+     * the terms. Legal settings for a checkout: whether buyers must accept terms, and links to the
+     * terms, refund policy, shipping policy, and contract.
+     */
+    "legal"?: LegalSettings;
+    /**
+     * The merchant's square icon, shown in browser tabs and compact headers. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}` when the merchant has one; other responses and
+     * webhooks omit it. An image with its URL, size, and alt text.
+     */
+    "merchant_icon"?: Image;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id"?: string;
+    /**
+     * The merchant's logo. Returned by `GET /v1/checkout-sessions/{checkout_session_id}` when the
+     * merchant has one; other responses and webhooks omit it. An image with its URL, size, and alt
+     * text.
+     */
+    "merchant_logo"?: Image;
+    /**
+     * The merchant's business name, which hosted checkout shows when `theme.title` is unset. Reads
+     * `Merchant` when the merchant has not set a business name. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
+     */
+    "merchant_name"?: string;
+    /**
+     * How the buyer can reach the merchant for help: the support email, phone, and URL the
+     * merchant set. Present on GET and PATCH responses when the merchant set at least one of them.
+     * Show it where your checkout tells the buyer to contact the merchant, such as an expired or
+     * closed checkout, or your receipt. Returned only to the checkout credential; never in webhook
+     * payloads. The merchant's support contact. Each field is omitted when the merchant has not
+     * set it.
+     */
+    "merchant_support"?: CheckoutMerchantSupport;
+    /**
+     * ID of the invoice Flint issued when the buyer placed the order on account. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "on_account_invoice_id"?: string;
+    /**
+     * The invoice terms shown to the buyer. Present when can_place_on_account is true, or after
+     * placement when the credential acts for the customer and the terms are available. If the
+     * placement response omits them, read the placed checkout session to retrieve them. Returned
+     * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
+     * on-account order.
+     */
+    "on_account_terms"?: CheckoutOnAccountTerms;
+    /**
+     * The first reason this credential cannot place the order on account. Null when
+     * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
+     * only to the checkout credential; never in webhook payloads. Value enum:
+     * "verification_required", "customer_not_approved", "payment_terms_missing",
+     * "customer_email_missing", "order_not_eligible", "gift_card_applied",
+     * "currency_not_supported", "credit_limit_exceeded", "payment_in_progress", null.
+     */
+    "on_account_unavailable_reason"?: "verification_required"
+        | "customer_not_approved"
+        | "payment_terms_missing"
+        | "customer_email_missing"
+        | "order_not_eligible"
+        | "gift_card_applied"
+        | "currency_not_supported"
+        | "credit_limit_exceeded"
+        | "payment_in_progress"
+        | null
+        | (string & {})
+        | null;
+    /** ID of the order created from the cart. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /**
+     * Whether at least one saved card this checkout lists would be refused for the current
+     * delivery destination because the paying credential last confirmed a code more than 15
+     * minutes ago. Request a code with purpose pay_to_new_address, without email or channel, and
+     * confirm it with this credential before paying. A Flint wallet card can still pay to an
+     * address in that wallet while this is true for a store saved card. Pickup and orders that
+     * ship nothing never require this verification. Returned only to the checkout credential.
+     * Returned only to the checkout credential; never in webhook payloads.
+     */
+    "pay_to_new_address_requires_verification"?: boolean;
+    /**
+     * Guidance for collecting a payment source. Checkout-credential reads include it only while
+     * the session is open. Returned only to the checkout credential; never in webhook payloads.
+     * What a client needs to collect payment for a buyer's order. The `stripe` field holds the
+     * Stripe values.
+     */
+    "payment_collection"?: BuyerPaymentCollection;
+    /**
+     * IDs of the payment intents for the session's order. Absent when the order has none. []
+     * (Value): string. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_ids"?: Array<string>;
+    /**
+     * ID of the payment link that started this session. Omitted from buyer reads when the session
+     * has ended after a failed bank payment. Also absent for sessions created without a payment
+     * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * The current image of the payment link that opened this session. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}` when that link has an image; other responses
+     * and webhooks omit it. An image with its URL, size, and alt text.
+     */
+    "payment_link_image"?: Image;
+    /**
+     * The card the buyer saved pending with this checkout's payment, and whether they confirmed
+     * it. Present on GET and PATCH responses after a payment that paid the order in full, or that
+     * was approved for the merchant to capture later, and saved a card this way. Without a number,
+     * confirmation requires an emailed code. A checkout whose payment is approved stays open until
+     * the capture. Returned only to the checkout credential; never in webhook payloads. A card the
+     * buyer saved with this checkout's payment that waits for a code. It works for nothing until
+     * the buyer confirms it with a code: request one with POST
+     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
+     * confirm_saved_payment_method.
+     */
+    "payment_method_save"?: CheckoutPaymentMethodSave;
+    /**
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Configured payment options for merchant credentials; currently available payment options for
+     * the checkout credential. Payment settings for a checkout: the enabled payment options and a
+     * note shown with payment.
+     */
+    "payments"?: CheckoutPaymentConfig;
+    /**
+     * Contact details and addresses to fill in for the buyer, who can change them. For a customer
+     * with saved addresses, Flint fills in any address you leave out, and reads include it. With
+     * quick_pay or subscription_plan and automatic tax on, a prefilled address sets the order's
+     * tax location. Not changed by what the buyer types; for that, read buyer_contact.
+     * customer_prefill is what the checkout credential reads from the customer record.
+     */
+    "prefill"?: CheckoutPrefill;
+    /**
+     * Named conditions that affect checkout completion. Follow each problem's remediation action
+     * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
+     * another payment for the order must finish before this checkout can complete. When Flint
+     * cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. [] (Value): {@link
+     * BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it
+     * blocks completion and how to resolve it.
+     */
+    "problems"?: Array<BuyerCheckoutProblemResource>;
+    /**
+     * Whether automatic promotions apply to this session and whether the buyer can enter promotion
+     * codes. Promotion settings for a checkout: whether automatic promotions apply and whether the
+     * buyer can apply promotion codes.
+     */
+    "promotion_config"?: CheckoutPromotionConfig;
+    /**
+     * When the restricted payment-attempt recovery window ends. `null` when the session has no
+     * recovery window. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "recovery_expires_at"?: string | null;
+    /**
+     * The payment attempt in the recovery window. Only merchant reads report a merchant-started
+     * attempt. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+     */
+    "recovery_payment_attempt_id"?: string;
+    /**
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
+     */
+    "redirects"?: CheckoutRedirects;
+    /**
+     * All buyer-visible refunds on this session’s order, including refunds made by the store. Uses
+     * the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an
+     * array, with [] when there are none, and omitted from other responses and webhooks. A failed
+     * refund with failure_reason refund_abandoned could not be completed: tell the buyer to
+     * contact the store to get their money back. [] (Value): {@link BuyerRefund}. Money returned
+     * against a collected payment.
+     */
+    "refunds"?: Array<BuyerRefund>;
+    /**
+     * Whether saving a new card or using saved cards needs the buyer to confirm their email with a
+     * code. A new card can be saved pending with the payment and confirmed on the receipt; using
+     * saved cards still needs the code before paying. True when can_save_payment_method is true
+     * and the checkout acts for no customer for this credential: the merchant created it without
+     * one, and either the buyer has not confirmed an email with this credential, or the customer
+     * whose email they confirmed has since changed that email or been deleted. A credential other
+     * than the one a confirmation returned, such as the hosted checkout link opened on another
+     * device, reads true. Send the code with POST
+     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications. False while the checkout
+     * acts for a customer, and whenever can_save_payment_method is false. Returned only to the
+     * checkout credential; never in webhook payloads.
+     */
+    "save_payment_method_requires_verification"?: boolean;
+    /**
+     * What save_payment_method keeps, present when can_save_payment_method is true: card, a card
+     * the buyer types into checkout. Show the save option with that payment method only. A pay
+     * request that sends save_payment_method: true with Apple Pay, Google Pay, a bank account, or
+     * Affirm, through a confirmation token created with setup_future_usage none, still pays, and
+     * its payment attempt's payment_method_save reports not_saved. The values can grow. Returned
+     * only to the checkout credential; never in webhook payloads. [] enum: "card". [] (Value):
+     * string. Value enum: "card".
+     */
+    "save_payment_method_types"?: Array<"card" | (string & {})>;
+    /**
+     * Guidance for collecting a payment method to save. Checkout-credential reads include it only
+     * while the session is open. Returned only to the checkout credential; never in webhook
+     * payloads. Client guidance for saving a payment method on the merchant's connected account.
+     */
+    "setup_collection"?: BuyerSetupCollection;
+    /** ID of the shop. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id": string;
+    /**
+     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
+     * the merchant's agreement with Flint removes it. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
+     */
+    "show_flint_mark"?: boolean;
+    /**
+     * Checkout session status. Resolve succeeds only while the session is open. Value enum:
+     * "open", "paid", "partially_paid", "expired", "closed", "invalidated", "placed".
+     */
+    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
+    /**
+     * IDs of subscriptions created by this session. Empty until provisioning finishes and for
+     * sessions paid before Flint recorded this link. This list can change without a session event
+     * or version change. Subscribe to subscription.created for new links. [] (Value): string.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_ids"?: Array<string>;
+    /**
+     * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
+     * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: string;
+    /**
+     * Renewal terms a subscription checkout commits the buyer to. Frozen when the session's order
+     * was created, so later plan changes do not alter them. Absent when the checkout starts no
+     * subscription. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+     * session's order was created, so later plan changes do not alter them.
+     */
+    "subscription_terms"?: CheckoutSubscriptionTerms;
+    /**
+     * ID of the session that replaced this one. Present when `terminal_reason` is `superseded`.
+     * Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "superseding_checkout_session_id"?: string;
+    /**
+     * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+     * session opens Flint Checkout from your page. A headless session uses your own checkout UI.
+     * Value enum: "hosted", "headless", "embedded".
+     */
+    "surface"?: "hosted" | "headless" | "embedded" | (string & {});
+    /**
+     * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
+     * session: whether it collects tax and any tax location the merchant fixed.
+     */
+    "tax"?: CheckoutSessionTax;
+    /**
+     * Why the session ended. The checkout credential can still read its own closed, expired, or
+     * placed session. placed_on_account means the buyer placed the order and Flint issued its
+     * invoice. order_paid_elsewhere applies only to invalidated sessions when payment succeeds or
+     * partially succeeds outside the session. order_mutated applies when an edit closes or
+     * completes its order, or ends an invoice, return-resolution, or subscription-plan session.
+     * Other merchant edits keep hosted and headless sessions open. A session already past
+     * expires_at ends with expired before the edit is applied. Value enum: "payment_succeeded",
+     * "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated",
+     * "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided",
+     * "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
+     */
+    "terminal_reason"?: "payment_succeeded"
+        | "payment_partially_succeeded"
+        | "expired"
+        | "closed_by_merchant"
+        | "order_mutated"
+        | "superseded"
+        | "order_paid_elsewhere"
+        | "invoice_paid_elsewhere"
+        | "invoice_voided"
+        | "invoice_uncollectible"
+        | "invoice_balance_changed"
+        | "placed_on_account"
+        | (string & {});
+    /**
+     * The theme checkout renders with: your branding settings, with the session's `title`,
+     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
+     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
+     * radius, font family, and title that style a checkout, taken from the session or link theme
+     * or the merchant's branding settings.
+     */
+    "theme"?: CheckoutTheme;
+    /**
+     * The tip options this session offers the buyer. Tip settings for a checkout: whether tips are
+     * enabled, the percent or fixed amount options, the default tip, and custom tips.
+     */
+    "tip"?: CheckoutTipConfig;
+    /**
+     * How checkout started. Value enum: "order", "quick_pay", "subscription_plan", "invoice",
+     * "payment_link", "shop".
+     */
+    "type": "order" | "quick_pay" | "subscription_plan" | "invoice" | "payment_link" | "shop" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at"?: string;
+    /**
+     * Hosted checkout launch URL containing a private token. Format: uri. Example:
+     * "https://example.com/receipt".
+     */
+    "url": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version"?: number;
+};
+/** A reference to another resource by `resource_type` and `resource_id`. */
+export type ResourceReference = {
+    /** Public Flint ID of the referenced resource. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "resource_id": string;
+    /**
+     * Public resource kind identified by resource_id, such as payment_intent for a payment.
+     * Example: "order". Value enum: "api_key", "api_request_log", "balance",
+     * "balance_transaction", "bundle", "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity".
+     */
+    "resource_type": "api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
+        | (string & {});
+};
+export type ResourceReferencePreviousAttributes = {
+    /**
+     * Public Flint ID of the referenced resource. anyOf[1] (Value): string. Public Flint ID of the
+     * referenced resource. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "resource_id"?: ((string) | (null));
+    /**
+     * Public resource kind identified by resource_id, such as payment_intent for a payment. Value
+     * enum: "api_key", "api_request_log", "balance", "balance_transaction", "bundle",
+     * "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity". anyOf[1] (Value): string. Public resource kind
+     * identified by resource_id, such as payment_intent for a payment. Example: "order". Value
+     * enum: "api_key", "api_request_log", "balance", "balance_transaction", "bundle",
+     * "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity". anyOf[2] (Value): null.
+     */
+    "resource_type"?: (("api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
+        | (string & {}))
+        | (null));
+};
+/**
+ * The activity timeline for one resource, such as API requests, webhook events and deliveries, and
+ * image changes. Request entries include the resource itself and one level of directly owned
+ * resources, resolved when the timeline is read: orders include their payment intents, public
+ * refunds, fulfillments, returns, invoices, and disputes; payment intents include their public
+ * refunds and disputes. Included requests require the caller's read access to each owned resource
+ * type. Types the caller cannot read are excluded before pagination. Ownership follows the child
+ * resource's order_id or payment_intent_id. Other resource types include only directly attributed
+ * requests. Internal payment-refund children are excluded. attributed_resource always names the
+ * resource the request log is attributed to. Webhook and image entries remain scoped to the
+ * timeline resource. Page sizes and ordering are unchanged.
+ */
+export type ResourceTimeline = {
+    /**
+     * Timeline entries for the resource, each tagged by `entry_type`. Narrowed by `include`,
+     * `occurred_after`, and `occurred_before`. [] (Value): {@link ResourceTimelineEntry}. One
+     * entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
+     * image fields are present.
+     */
+    "entries": Array<ResourceTimelineEntry>;
+    /**
+     * Seller authorizations on this page, present for license key pools when any confirmations
+     * match the selected filters. [] (Value): {@link ResourceTimelinePoolAttestationEntry}. A
+     * recorded confirmation of the seller's authorization to sell an uploaded batch of license
+     * keys.
+     */
+    "license_key_pool_attestations"?: Array<ResourceTimelinePoolAttestationEntry>;
+    /**
+     * Restriction changes on this page. Present for license keys when the include filter selects
+     * restriction changes. [] (Value): {@link ResourceTimelineLicenseKeyRestrictionChangeEntry}.
+     * One restriction taking effect or being lifted on a license key.
+     */
+    "license_key_restriction_changes"?: Array<ResourceTimelineLicenseKeyRestrictionChangeEntry>;
+    /** ID of the resource this timeline is for. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "resource_id": string;
+    /**
+     * Type of the resource this timeline is for. Example: "order". Value enum: "api_key",
+     * "api_request_log", "balance", "balance_transaction", "bundle", "bundle_component",
+     * "category", "checkout_session", "checkout_session_customer_verification", "credit_note",
+     * "credit_note_allocation", "custom_domain", "customer", "customer_address",
+     * "customer_deletion_request", "customer_email_preferences", "customer_session",
+     * "customer_tax_exemption", "customer_verification", "delivery_choice_group",
+     * "delivery_location_set", "delivery_method", "delivery_profile", "delivery_quote",
+     * "delivery_rate", "delivery_rate_callback", "delivery_revocation", "delivery_selection",
+     * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "loyalty_account", "loyalty_earning_rule", "loyalty_program", "loyalty_reward",
+     * "loyalty_transaction", "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity".
+     */
+    "resource_type": "api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "loyalty_account"
+        | "loyalty_earning_rule"
+        | "loyalty_program"
+        | "loyalty_reward"
+        | "loyalty_transaction"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
+        | (string & {});
+    /** `true` when the timeline is for test mode data and `false` for live data. */
+    "test": boolean;
+};
+/** An API request recorded in this resource's timeline. */
+export type ResourceTimelineAPIRequestEntry = {
+    /** Stable identifier of this log entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "api_request_log_id": string;
+    /**
+     * The resource this request log is attributed to. Always present: the timeline resource for a
+     * direct request, or its directly owned resource for an included request. A reference to
+     * another resource by `resource_type` and `resource_id`.
+     */
+    "attributed_resource": ResourceReference;
+    /**
+     * Who made this request. An API key, workload token, or partner app token records that API
+     * key, workload identity, or partner app installation. A Dashboard write, CLI login, or
+     * onboarding session records the user. A buyer checkout request records the checkout session.
+     * A buyer account request records the customer session. A request made with invoice access
+     * records the invoice. Absent when Flint cannot attribute the request. A reference to another
+     * resource by `resource_type` and `resource_id`.
+     */
+    "caller"?: ResourceReference;
+    /**
+     * The caller's X-Request-Id, matched exactly and case-sensitively. Absent when the caller sent
+     * none. minLength: 1. maxLength: 128. pattern: ^[\x21-\x7E]+$. Example: "checkout-1842".
+     */
+    "client_request_id"?: string;
+    /**
+     * The trace ID from a valid W3C traceparent, for correlation with the caller's tracing. Flint
+     * starts its own trace. Absent when no valid traceparent was sent. pattern: ^[0-9a-f]{32}$.
+     * Example: "0123456789abcdef0123456789abcdef".
+     */
+    "client_trace_id"?: string;
+    /** Always `api_request` for this kind of entry. Value enum: "api_request". */
+    "entry_type": "api_request" | (string & {});
+    /** The response's top-level error `code`. Absent for successful requests. */
+    "error_code"?: string;
+    /** A short explanation of why the request failed. Absent for successful requests. */
+    "error_summary"?: string;
+    /**
+     * The error envelope's `type` for this response. Value enum: "authentication_error",
+     * "authorization_error", "validation_error", "not_found_error", "conflict_error",
+     * "rate_limit_error", "external_service_error", "timeout_error", "unavailable_error",
+     * "internal_error", "protocol_error".
+     */
+    "error_type"?: "authentication_error"
+        | "authorization_error"
+        | "validation_error"
+        | "not_found_error"
+        | "conflict_error"
+        | "rate_limit_error"
+        | "external_service_error"
+        | "timeout_error"
+        | "unavailable_error"
+        | "internal_error"
+        | "protocol_error"
+        | (string & {});
+    /** HTTP method of the request. */
+    "http_method": string;
+    /** Time Flint spent handling the request, in milliseconds. Format: int64. */
+    "latency_milliseconds": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** Request path as sent, with real IDs, such as /v1/orders/ord_123. */
+    "path": string;
+    /** The next action to resolve the failure. Absent when no action applies. */
+    "recommended_action"?: string;
+    /**
+     * Full URL of the Flint guide that explains this failure. Absent when no guide applies.
+     * Format: uri. Example: "https://example.com/receipt".
+     */
+    "reference_url"?: string;
+    /**
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+    /** ID of this timeline entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "resource_timeline_entry_id": string;
+    /**
+     * Whether sending this request again can succeed, and how. It depends only on code and
+     * details[0].reason; the errors reference lists the value for each. Value enum:
+     * "same_request", "after_refresh", "none".
+     */
+    "retry"?: "same_request" | "after_refresh" | "none" | (string & {});
+    /** The matched route as a method and path template, such as `POST /v1/orders`. */
+    "route_pattern": string;
+    /** HTTP status Flint returned. Format: int32. */
+    "status_code": number;
+};
+/**
+ * One entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
+ * image fields are present.
+ */
+export type ResourceTimelineEntry = ((ResourceTimelineAPIRequestEntry)
+    | (ResourceTimelineWebhookEventEntry)
+    | (ResourceTimelineWebhookDeliveryAttemptEntry)
+    | (ResourceTimelineImageMutationEntry)
+    | (Record<string, unknown>));
+/** The recorded before and after values of one field. */
+export type ResourceTimelineFieldChange = {
+    /**
+     * Value after the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
+     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "after": ((null) | (string) | (MoneyValue) | (unknown));
+    /**
+     * Value before the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
+     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "before": ((null) | (string) | (MoneyValue) | (unknown));
+    /** Dot-separated field path on the resource described by this event. */
+    "field": string;
+};
+/** A change to this resource's image attachments recorded in its timeline. */
+export type ResourceTimelineImageMutationEntry = {
+    /** Always `image_mutation` for this kind of entry. Value enum: "image_mutation". */
+    "entry_type": "image_mutation" | (string & {});
+    /** Version of the resource's image attachments after this change. Format: int64. */
+    "image_version": number;
+    /** The change made to the resource's images. Value enum: "replaced". */
+    "mutation_kind": "replaced" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id"?: string;
+    /** ID of this timeline entry. Example: "iomevt_01KEZF7C00D4JSSDP6AB68EFF2". */
+    "resource_timeline_entry_id": string;
+};
+/** One restriction taking effect or being lifted on a license key. */
+export type ResourceTimelineLicenseKeyRestrictionChangeEntry = {
+    /** How this restriction changed. Value enum: "added", "lifted". */
+    "action": "added" | "lifted" | (string & {});
+    /**
+     * The dispute that caused this restriction, when applicable. Example:
+     * "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     */
+    "dispute_id"?: string;
+    /**
+     * Always license_key_restriction_change for this kind of entry. Value enum:
+     * "license_key_restriction_change".
+     */
+    "entry_type": "license_key_restriction_change" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * The refund that caused this restriction, when applicable. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+    /** Stable ID of this restriction change. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "resource_timeline_entry_id": string;
+    /**
+     * The exchange or replacement resolution that restricted the key. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * The subscription that caused this restriction, when applicable. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
+    /**
+     * What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription",
+     * "payment_reversal", "return".
+     */
+    "type": "merchant" | "refund" | "dispute" | "subscription" | "payment_reversal" | "return" | (string & {});
+};
+/**
+ * A recorded confirmation of the seller's authorization to sell an uploaded batch of license keys.
+ */
+export type ResourceTimelinePoolAttestationEntry = {
+    /**
+     * ID of the credential or user that confirmed authorization. Example:
+     * "usr_01KEZF7C00YC8757ZYP9727JM0".
+     */
+    "actor_id": string;
+    /** Type of credential or user that confirmed authorization. Example: "user". */
+    "actor_type": string;
+    /**
+     * Always license_key_pool_attestation for this kind of entry. Value enum:
+     * "license_key_pool_attestation".
+     */
+    "entry_type": "license_key_pool_attestation" | (string & {});
+    /**
+     * Number of submitted keys in the batch, including keys already present. As with all key
+     * counts, fractional quantities are not supported. Format: int32.
+     */
+    "key_quantity": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * ID of the upload request. Records created before server-minted request IDs keep their
+     * original ID. maxLength: 128. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+    /** ID of the seller authorization entry. Example: "lkpa_01KEZF7C00GD0ZHTK6ZA4BHC0M". */
+    "resource_timeline_entry_id": string;
+    /** Version of the authorization statement the caller confirmed. */
+    "statement_version": string;
+};
 /** A response containing `ResourceTimeline` data. */
 export type ResourceTimelineResponse = {
     /**
@@ -1936,6 +3411,34 @@ export type ReturnActorPreviousAttributes = {
      * "merchant", "integration", "system". anyOf[2] (Value): null.
      */
     "actor_type"?: (("buyer" | "merchant" | "integration" | "system" | (string & {})) | (null));
+};
+/** A hosted link to collect the current balance on a guest exchange. */
+export type ReturnBalancePaymentLink = {
+    /** When the link expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at": string;
+    /**
+     * The hosted exchange payment link to share with the buyer. Format: uri. Example:
+     * "https://example.com/receipt".
+     */
+    "url": string;
+};
+/** A response containing `ReturnBalancePaymentLink` data. */
+export type ReturnBalancePaymentLinkResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A hosted link to collect
+     * the current balance on a guest exchange.
+     */
+    "data": ReturnBalancePaymentLink;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
 };
 export type ReturnCanceledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
@@ -16479,407 +17982,11 @@ export type ReturnEligibilityPreview = {
      * "eligible", "ineligible", "review_required".
      */
     "status": "eligible" | "ineligible" | "review_required" | (string & {});
-};
-/**
- * Return eligibility for one order line item, with the line's details, suggested return reasons,
- * and whether self-service returns are enabled.
- */
-export type ReturnEligibilityPreviewLineItem = {
     /**
-     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
-     * item included in a bundle.
+     * Resolutions the order's current payments cannot fund, regardless of return policy. Empty
+     * when payments allow every resolution type. A type excluded only by policy may still be
+     * available through a merchant_discretion override. [] (Value): {@link
+     * ReturnResolutionUnavailability}. One resolution type the order's current payments rule out.
      */
-    "bundle_components": Array<BundleComponent>;
-    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /**
-     * Whether the buyer can request this line themselves, through a customer session, right now.
-     * False when no policy covers the item, when it is not eligible, or when the store offers no
-     * reason for it. Read eligibility.reason and ineligibility_reason to say why.
-     */
-    "can_buyer_request": boolean;
-    /** Description of the item as sold. */
-    "description"?: string;
-    /**
-     * How the policy judged this line. Whether a return line is eligible under policy, with the
-     * eligible quantity, allowed resolution types, and any policy adjustments.
-     */
-    "eligibility": ReturnLineItemEligibility;
-    /**
-     * Available alternatives for an exchange of this product. Empty when alternatives were omitted
-     * from the request or none are available. [] (Value): {@link ReturnExchangeVariant}. One
-     * in-stock or untracked alternative variant of the returned product. Price and stock can
-     * change before resolution.
-     */
-    "exchange_variants": Array<ReturnExchangeVariant>;
-    /**
-     * ID of the fulfillment the units were delivered in. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id": string;
-    /** Image of the item as sold. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /**
-     * Modifiers selected on the order line, with their prices. [] (Value): {@link
-     * OrderLineItemModifier}. A modifier selected on an order line item.
-     */
-    "modifiers": Array<OrderLineItemModifier>;
-    /** Name of the item as sold. */
-    "name": string;
-    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /**
-     * ID of the catalog product the item was sold from. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "requested_quantity"?: number;
-    /**
-     * Variant options selected for the item, such as size and color. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** SKU of the item as sold. */
-    "sku"?: string;
-    /**
-     * Active reasons that apply to this item, up to 20. Category-scoped reasons come first, then
-     * reasons that apply to every item. Each group sorts by handle ascending, with
-     * return_reason_id ascending as the tiebreak. maxItems: 20. [] (Value): {@link
-     * ReturnReasonSummary}. A return reason a buyer can pick for a line, with its `handle` and
-     * whether a note is required.
-     */
-    "suggested_return_reasons": Array<ReturnReasonSummary>;
-    /**
-     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-};
-/**
- * Which order lines to check for return eligibility: all remaining fulfilled lines, or a specific
- * list of lines.
- */
-export type ReturnEligibilitySelection = ({
-    /**
-     * The lines to check or return, each naming an order line item. [] (Value): {@link
-     * ReturnEligibilityLineItemRequest}. An order line and quantity to check. return_reason_id is
-     * optional here; when you send it, Flint checks that the reason is active and applies to the
-     * line.
-     */
-    "line_items"?: Array<ReturnEligibilityLineItemRequest>;
-    /** How the selection picks units. Value enum: "all_remaining_fulfilled", "line_items". */
-    "selection_type": "all_remaining_fulfilled" | "line_items" | (string & {});
-})
-    & ((Exclude<ReturnEligibilitySelectionAllRemainingFulfilled & object, readonly unknown[]>)
-    | (Exclude<ReturnEligibilitySelectionLineItems & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `all_remaining_fulfilled` variant of `ReturnEligibilitySelection`. */
-export type ReturnEligibilitySelectionAllRemainingFulfilled = ({
-    /**
-     * The lines to check or return, each naming an order line item. [] (Value): {@link
-     * ReturnEligibilityLineItemRequest}. An order line and quantity to check. return_reason_id is
-     * optional here; when you send it, Flint checks that the reason is active and applies to the
-     * line.
-     */
-    "line_items"?: Array<ReturnEligibilityLineItemRequest>;
-    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
-    "selection_type": "all_remaining_fulfilled" | (string & {});
-})
-    & (({
-    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
-    "selection_type": unknown;
-}));
-/** The `all_remaining_fulfilled` variant of `ReturnEligibilitySelection`. */
-export type ReturnEligibilitySelectionAllRemainingFulfilledRequestInput = ({
-    /**
-     * The lines to check or return, each naming an order line item. [] (Value): {@link
-     * ReturnEligibilityLineItemRequestModelInput}. An order line and quantity to check.
-     * return_reason_id is optional here; when you send it, Flint checks that the reason is active
-     * and applies to the line.
-     */
-    "line_items"?: Array<ReturnEligibilityLineItemRequestModelInput>;
-    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
-    "selection_type": "all_remaining_fulfilled";
-})
-    & (({
-    /** How the selection picks units. Value enum: "all_remaining_fulfilled". */
-    "selection_type": "all_remaining_fulfilled";
-})
-    & ({
-    "line_items"?: never;
-}));
-/** The `line_items` variant of `ReturnEligibilitySelection`. */
-export type ReturnEligibilitySelectionLineItems = ({
-    /**
-     * The lines to check or return, each naming an order line item. [] (Value): {@link
-     * ReturnEligibilityLineItemRequest}. An order line and quantity to check. return_reason_id is
-     * optional here; when you send it, Flint checks that the reason is active and applies to the
-     * line.
-     */
-    "line_items": Array<ReturnEligibilityLineItemRequest>;
-    /** How the selection picks units. Value enum: "line_items". */
-    "selection_type": "line_items" | (string & {});
-})
-    & ({
-    /** The lines to check or return, each naming an order line item. minItems: 1. */
-    "line_items": unknown;
-    /** How the selection picks units. Value enum: "line_items". */
-    "selection_type": unknown;
-});
-/** The `line_items` variant of `ReturnEligibilitySelection`. */
-export type ReturnEligibilitySelectionLineItemsRequestInput = ({
-    /**
-     * The lines to check or return, each naming an order line item. [] (Value): {@link
-     * ReturnEligibilityLineItemRequestModelInput}. An order line and quantity to check.
-     * return_reason_id is optional here; when you send it, Flint checks that the reason is active
-     * and applies to the line.
-     */
-    "line_items": Array<ReturnEligibilityLineItemRequestModelInput>;
-    /** How the selection picks units. Value enum: "line_items". */
-    "selection_type": "line_items";
-})
-    & ({
-    /** The lines to check or return, each naming an order line item. minItems: 1. */
-    "line_items": unknown;
-    /** How the selection picks units. Value enum: "line_items". */
-    "selection_type": "line_items";
-});
-/**
- * Which order lines to check for return eligibility: all remaining fulfilled lines, or a specific
- * list of lines.
- */
-export type ReturnEligibilitySelectionRequestInput = ({
-    /**
-     * The lines to check or return, each naming an order line item. [] (Value): {@link
-     * ReturnEligibilityLineItemRequestModelInput}. An order line and quantity to check.
-     * return_reason_id is optional here; when you send it, Flint checks that the reason is active
-     * and applies to the line.
-     */
-    "line_items"?: Array<ReturnEligibilityLineItemRequestModelInput>;
-    /** How the selection picks units. Value enum: "all_remaining_fulfilled", "line_items". */
-    "selection_type": "all_remaining_fulfilled" | "line_items";
-})
-    & ((Exclude<ReturnEligibilitySelectionAllRemainingFulfilledRequestInput & object, readonly unknown[]>)
-    | (Exclude<ReturnEligibilitySelectionLineItemsRequestInput & object, readonly unknown[]>));
-/**
- * One in-stock or untracked alternative variant of the returned product. Price and stock can
- * change before resolution.
- */
-export type ReturnExchangeVariant = {
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Capped at the eligible
-     * return quantity. Omitted when stock is not tracked. Format: int64.
-     */
-    "available_quantity"?: number;
-    /** Name of the alternative variant. */
-    "name": string;
-    /**
-     * Current unit price from the catalog. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Catalog variant ID to send as requested_variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/**
- * The money for a return: returned value, deductions, credits, replacement total, and amounts due
- * to or from the buyer.
- */
-export type ReturnFinancialSummary = {
-    /**
-     * Balances collected from the buyer. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "collected_money": MoneyValue;
-    /**
-     * Credits added by confirmed, non-canceled resolutions. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "credit_adjustment_money": MoneyValue;
-    /**
-     * Fees withheld by confirmed, non-canceled resolutions. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "deduction_money": MoneyValue;
-    /**
-     * Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not
-     * succeeded. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "due_from_buyer_money": MoneyValue;
-    /**
-     * Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "due_to_buyer_money": MoneyValue;
-    /**
-     * Refund amounts that succeeded. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "refunded_money": MoneyValue;
-    /**
-     * Value of replacement merchandise on confirmed, non-canceled resolutions. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "replacement_total_money": MoneyValue;
-    /**
-     * Sum of return_value.discount_money across the Return's line items. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_discount_money": MoneyValue;
-    /**
-     * Sum of return_value.subtotal_money across the Return's line items. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_subtotal_money": MoneyValue;
-    /**
-     * Sum of return_value.tax_money across the Return's line items. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_tax_money": MoneyValue;
-    /**
-     * Sum of return_value.total_money across the Return's line items. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_total_money": MoneyValue;
-};
-export type ReturnFinancialSummaryPreviousAttributes = {
-    /**
-     * Balances collected from the buyer. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "collected_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Credits added by confirmed, non-canceled resolutions. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "credit_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Fees withheld by confirmed, non-canceled resolutions. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "deduction_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not
-     * succeeded. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "due_from_buyer_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded.
-     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "due_to_buyer_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Refund amounts that succeeded. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Value of replacement merchandise on confirmed, non-canceled resolutions. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "replacement_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.discount_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.subtotal_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.tax_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.total_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/**
- * Where the buyer sends returned merchandise: their own address, a merchant location, or an
- * external location.
- */
-export type ReturnHandoffDestination = {
-    /**
-     * Postal address the buyer sends the merchandise to. A postal address. Every address has
-     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
-     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
-     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
-     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
-     * was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /**
-     * What kind of place the destination is. Value enum: "buyer_address", "location",
-     * "external_location".
-     */
-    "destination_type": "buyer_address" | "location" | "external_location" | (string & {});
-    /**
-     * ID of the Location that receives the merchandise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Name of the destination. */
-    "name"?: string;
-};
-export type ReturnHandoffDestinationPreviousAttributes = {
-    /**
-     * Postal address the buyer sends the merchandise to. anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * What kind of place the destination is. Value enum: "buyer_address", "location",
-     * "external_location". anyOf[1] (Value): string. What kind of place the destination is. Value
-     * enum: "buyer_address", "location", "external_location". anyOf[2] (Value): null.
-     */
-    "destination_type"?: (("buyer_address" | "location" | "external_location" | (string & {})) | (null));
-    /**
-     * ID of the Location that receives the merchandise. anyOf[1] (Value): string. ID of the
-     * Location that receives the merchandise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2]
-     * (Value): null.
-     */
-    "location_id"?: ((string) | (null));
-    /**
-     * Name of the destination. anyOf[1] (Value): string. Name of the destination. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-};
-/**
- * What the buyer must do to hand merchandise back: the destination, instructions, line items, and
- * expiry.
- */
-export type ReturnHandoffRequirement = {
-    /**
-     * Where the buyer sends the merchandise. Where the buyer sends returned merchandise: their own
-     * address, a merchant location, or an external location.
-     */
-    "destination": ReturnHandoffDestination;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /** Instructions for the buyer on sending the merchandise. */
-    "instructions"?: string;
-    /**
-     * Return lines and the quantities still expected. [] (Value): {@link
-     * ReturnHandoffRequirementLineItem}. A return line and the quantity the buyer must hand back.
-     */
-    "line_items": Array<ReturnHandoffRequirementLineItem>;
-    /** Reserved. Flint doesn't set it today, so it's always omitted. Format: int64. */
-    "shipment_count"?: number;
-    /**
-     * Whether the buyer has started sending merchandise back. A requirement leaves
-     * handoff_requirements entirely once it is satisfied, so there is no terminal status and an
-     * empty array means nothing is waiting on the buyer. Value enum: "pending", "in_progress".
-     */
-    "status": "pending" | "in_progress" | (string & {});
+    "unavailable_resolution_types"?: Array<ReturnResolutionUnavailability>;
 };

@@ -743,7 +743,12 @@ Body model: [SaveMePaymentMethodRequestInput](../models/SaveMePaymentMethodReque
 
 #### me.createPaymentMethod body fields
 
-Field definitions: [shared fields](../models/SaveMePaymentMethodRequest.md#savemepaymentmethodrequest).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `bind_subscription_id` | Optional | string | The buyer's past-due subscription to attach the collected card to after setup succeeds. Flint skips binding if the subscription is not past due when requested, is canceled before binding, has a newer card choice, or the confirmed card is unavailable for renewals. Starting a payment retry is a separate request. minLength: `1`. |
+| `return_url` | Optional | string | HTTPS URL to return the buyer to after issuer authentication. minLength: `1`. |
+| `stripe_payment_method` | Optional | string | A card PaymentMethod collected on the merchant's Stripe account. Omit to prepare the Stripe.js collection configuration. minLength: `1`. |
+| `type` | Optional | string | Kind of payment method to save. card is the only value and the default. Values: `"card"`. |
 
 #### Response
 
@@ -988,7 +993,7 @@ const result = await client.me.createReturnPreview({eligibility: {order_id: "ord
 
 ### me.createSubscriptionPaymentRetry
 
-Uses the customer identity fixed by the customer session. Starts one manual collection attempt on a past-due subscription. Send no body, or an empty object. Poll the returned retry for the outcome. While cancellation is scheduled, a new buyer retry fails with `ACTION_NOT_ALLOWED` and reason `cancellation_scheduled`, with `current_status` `past_due`. First use PATCH /v1/me/subscriptions/{subscription_id} with cancel_at_period_end false to keep the subscription; retry_payment becomes available again if the other retry conditions allow it. Only one retry may be in progress at a time. Buyers can start a retry while fewer than 3 retries have been created for the current billing period, counting the store's retries too. subscription_card_update email-link sessions can start retries. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. Starts one manual collection attempt on a past-due subscription. Send no body, or an empty object. Poll the returned retry for the outcome. While cancellation is scheduled, a new buyer retry fails with `ACTION_NOT_ALLOWED` and reason `cancellation_scheduled`, with `current_status` `past_due`. First use PATCH /v1/me/subscriptions/{subscription_id} with cancel_at_period_end false to keep the subscription; retry_payment becomes available again if the other retry conditions allow it. Only one retry may be in progress at a time. Buyers have a quota of 3 retries per billing period, including retries the store starts. A failed retry without a payment intent, payment attempt, or recorded payment error does not count. subscription_card_update email-link sessions can start retries. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/subscriptions/{subscription_id}/payment-retries`
 

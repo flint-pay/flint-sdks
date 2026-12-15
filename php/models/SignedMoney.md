@@ -6,5 +6,5 @@ Signed monetary amount represented as integer minor units plus an ISO 4217 curre
 
 Response model.
 
-Fields, types, descriptions and enum values: [SignedMoneyInput](../models/SignedMoneyInput.md#signedmoneyinput).
+Fields, types, descriptions and enum values: [OrderReadSettlementAmountsNetCollectedMoney](../models/OrderReadSettlementAmountsNetCollectedMoney.md#orderreadsettlementamountsnetcollectedmoney).
 

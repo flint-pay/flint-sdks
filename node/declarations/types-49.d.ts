@@ -1,10 +1,9 @@
+import type { ResponseWarning, ResourceReference, ResourceReferencePreviousAttributes, ResponseMeta } from './types-68.js';
 import type {
     ReadinessMerchantAccountSession,
     ReadinessMerchantAccountSessionPreviousAttributes,
     ReadinessAction
 } from './types-65.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-67.js';
-import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateNotificationContactRequestInput, CreateOnboardingAccessLinkRequestInput } from './types-12.js';
 import type { DisputesAcceptParams } from './types-27.js';
@@ -12,8 +11,8 @@ import type { SendNotificationContactConfirmationRequestInput, SetupCollection }
 import type { UpdateNotificationContactRequestInput } from './types-83.js';
 import type { CLIDeviceRequestInput, CLIContextsRequestInput, CLIReauthorizeRequestInput } from './types-5.js';
 import type { Merchant } from './types-47.js';
-import type { User } from './types-84.js';
-import type { WebhookPreviousAttributes } from './types-85.js';
+import type { User } from './types-85.js';
+import type { WebhookPreviousAttributes } from './types-86.js';
 import type { BuyerAction } from './types-1.js';
 import type { CheckoutBillingContact, CheckoutBuyerContact } from './types-6.js';
 import type { CustomFieldAnswer } from './types-17.js';
@@ -27,22 +26,110 @@ import type {
 } from './types-28.js';
 import type { Fulfillment } from './types-29.js';
 import type { InventoryRoutingSource } from './types-36.js';
-import type { MetadataMap, MoneyValue, MoneyValuePreviousAttributes } from './types-48.js';
-import type { OrderCharge, OrderDeliveryDestination, OrderDeliverySummary, OrderDiscount } from './types-50.js';
+import type { MetadataMap } from './types-48.js';
+import type {
+    OrderAuthorizationAmounts,
+    OrderCharge,
+    OrderDeliveryDestination,
+    OrderDeliverySummary,
+    OrderDiscount
+} from './types-50.js';
 import type {
     OrderGiftCardEstimate,
     OrderGiftCardSelection,
     OrderGiftCardSettlement,
     OrderHandover,
-    OrderLineItem,
-    OrderLoyalty
+    OrderLineItem
 } from './types-51.js';
-import type { OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
+import type { OrderLoyalty, OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
 import type { PaymentCollection } from './types-56.js';
-import type { PricingAmounts } from './types-61.js';
+import type { PricingAmounts } from './types-62.js';
 import type { TicketedEvent, Tip } from './types-81.js';
 import type { PaymentActivityActor } from './types-55.js';
-import type { TaxCalculationRequestPreviousAttributes, TaxCalculationRequestRequestInput } from './types-80.js';
+/** How complete the history in a money movement list is and when it was last reconciled. */
+export type MoneyMovementHistoryMeta = {
+    /**
+     * When Flint last finished reconciling this list's history with your processor. Absent until a
+     * reconciliation finishes. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "latest_reconciled_at"?: string;
+    /**
+     * Why the history may be incomplete: backfilling while Flint is still importing older history
+     * from your processor, partial when Flint has records from your processor but hasn't imported
+     * its full history, and unavailable when Flint can't say, such as before any import or after
+     * one fails. The list still returns every record Flint has. Value enum: "backfilling",
+     * "partial", "unavailable".
+     */
+    "status": "backfilling" | "partial" | "unavailable" | (string & {});
+};
+/**
+ * Response metadata for money movement lists, including request and trace IDs, warnings, and the
+ * state of the available history.
+ */
+export type MoneyMovementListMeta = {
+    /** API version used to produce this response. */
+    "api_version"?: string;
+    /**
+     * How complete Flint's history for this list is. history is omitted when Flint's history for
+     * this list is complete. How complete the history in a money movement list is and when it was
+     * last reconciled.
+     */
+    "history"?: MoneyMovementHistoryMeta;
+    /** Whether this response replays a stored result for the supplied Idempotency-Key. */
+    "idempotency_replayed"?: boolean;
+    /**
+     * Trace identifier to include when contacting Flint about this request. Example:
+     * "0123456789abcdef0123456789abcdef".
+     */
+    "trace_id"?: string;
+    /**
+     * Conditions that need attention even though the request succeeded. [] (Value): {@link
+     * ResponseWarning}. A non-blocking condition reported with a response. The `code` identifies
+     * the condition and `severity` says how urgent it is.
+     */
+    "warnings"?: Array<ResponseWarning>;
+};
+/** Monetary amount represented as integer minor units plus an ISO 4217 currency code. */
+export type MoneyValue = {
+    /**
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0.
+     */
+    "amount": `${bigint}`;
+    /**
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "currency": string;
+};
+/** Monetary amount represented as integer minor units plus an ISO 4217 currency code. */
+export type MoneyValueInput = {
+    /**
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0.
+     */
+    "amount": `${bigint}` | bigint;
+    /**
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "currency": string;
+};
+export type MoneyValuePreviousAttributes = {
+    /**
+     * Amount in the currency's minor unit, such as cents for USD. anyOf[1] (Value): integer
+     * string. Amount in the currency's minor unit, such as cents for USD. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 0. anyOf[2] (Value):
+     * null.
+     */
+    "amount"?: ((`${bigint}`) | (null));
+    /**
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. anyOf[1]
+     * (Value): string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value): null.
+     */
+    "currency"?: ((string) | (null));
+};
 /**
  * A follow-up action. When target_resource is present, send its resource_id in the target request
  * field named {resource_type}_id.
@@ -3090,11 +3177,11 @@ export type Order = {
      */
     "checkout_session_ids": Array<string>;
     /**
-     * The reference the payment link URL or resolve request carried, such as your user ID. `null`
-     * when none was sent or checkout did not start from a payment link. Returned only to merchant
-     * credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a
-     * claim, not proof of identity. Always present with merchant credentials. minLength: 1.
-     * maxLength: 255.
+     * Your server sets this reference when it creates the checkout session or order. For checkout
+     * started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied
+     * reference as a claim and verify it before using it to identify the buyer. `null` when no
+     * reference was set. Available only to merchant credentials and in webhooks. Always present
+     * with merchant credentials. minLength: 1. maxLength: 255.
      */
     "client_reference"?: string | null;
     /**
@@ -3757,121 +3844,4 @@ export type OrderActivityListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-/**
- * The amounts authorized and still capturable on an order's payments, with the authorization
- * expiry.
- */
-export type OrderAuthorizationAmounts = {
-    /**
-     * The amount authorized on the order's payments. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "authorized_money": MoneyValue;
-    /**
-     * The part of the authorized amount that can still be captured. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "capturable_money": MoneyValue;
-    /**
-     * Earliest effective Flint capture deadline among the order's active authorizations. Each
-     * authorization is bounded by its provider capture deadline and any resource guarantee.
-     * Omitted when no active authorization has a deadline. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-};
-export type OrderAuthorizationAmountsPreviousAttributes = {
-    /**
-     * The amount authorized on the order's payments. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "authorized_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * The part of the authorized amount that can still be captured. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "capturable_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Earliest effective Flint capture deadline among the order's active authorizations. Each
-     * authorization is bounded by its provider capture deadline and any resource guarantee.
-     * Omitted when no active authorization has a deadline. anyOf[1] (Value): string. Earliest
-     * effective Flint capture deadline among the order's active authorizations. Each authorization
-     * is bounded by its provider capture deadline and any resource guarantee. Omitted when no
-     * active authorization has a deadline. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-};
-/**
- * Tax settings for an order charge calculated by Flint or supplied by you, including the charge's
- * tax category and whether it is taxable.
- */
-export type OrderCalculatedChargeTax = {
-    /**
-     * Tax category of the charge, which decides its automatic tax: service_fee, shipping,
-     * delivery, handling, and surcharge are taxed at the general rate at the charge location,
-     * including the store for pickup. A taxable charge without a category fails with
-     * `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge takes
-     * delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee, and
-     * handling from handling_fee; other types take none. The default follows type and is not
-     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
-     */
-    "charge_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | (string & {});
-    /** Whether the charge is subject to tax. */
-    "taxable"?: boolean;
-};
-export type OrderCalculatedChargeTaxPreviousAttributes = {
-    /**
-     * The tax you supply for this charge. Used when the order's tax `mode` is `external`. anyOf[1]
-     * (Value): {@link TaxCalculationRequestPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "calculation"?: ((TaxCalculationRequestPreviousAttributes) | (null));
-    /**
-     * Tax category of the charge, which decides its automatic tax: service_fee, shipping,
-     * delivery, handling, and surcharge are taxed at the general rate at the charge location,
-     * including the store for pickup. A taxable charge without a category fails with
-     * `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge takes
-     * delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee, and
-     * handling from handling_fee; other types take none. The default follows type and is not
-     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
-     * anyOf[1] (Value): string. Tax category of the charge, which decides its automatic tax:
-     * service_fee, shipping, delivery, handling, and surcharge are taxed at the general rate at
-     * the charge location, including the store for pickup. A taxable charge without a category
-     * fails with `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge
-     * takes delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee,
-     * and handling from handling_fee; other types take none. The default follows type and is not
-     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
-     * anyOf[2] (Value): null.
-     */
-    "charge_tax_category"?: (("service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | (string & {})) | (null));
-    /**
-     * Whether the charge is subject to tax. anyOf[1] (Value): boolean. Whether the charge is
-     * subject to tax. anyOf[2] (Value): null.
-     */
-    "taxable"?: ((boolean) | (null));
-};
-/**
- * Tax settings for an order charge calculated by Flint or supplied by you, including the charge's
- * tax category and whether it is taxable.
- */
-export type OrderCalculatedChargeTaxRequestInput = {
-    /**
-     * The tax you supply for this charge. Used when the order's tax `mode` is `external`. Tax you
-     * calculated yourself for a line or charge: whether prices include tax, and the tax
-     * components.
-     */
-    "calculation"?: TaxCalculationRequestRequestInput;
-    /**
-     * Tax category of the charge, which decides its automatic tax: service_fee, shipping,
-     * delivery, handling, and surcharge are taxed at the general rate at the charge location,
-     * including the store for pickup. A taxable charge without a category fails with
-     * `INVALID_REQUEST` and a `NOT_ALLOWED` detail on the charge. Omitted, the charge takes
-     * delivery from delivery_fee, shipping from shipping_fee, service_fee from service_fee, and
-     * handling from handling_fee; other types take none. The default follows type and is not
-     * returned. Value enum: "service_fee", "shipping", "delivery", "handling", "surcharge".
-     */
-    "charge_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge";
-    /** Whether the charge is subject to tax. */
-    "taxable"?: boolean;
 };

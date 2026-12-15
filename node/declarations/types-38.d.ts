@@ -1,27 +1,18 @@
-import type { MoneyValueInput, MoneyValue, MoneyValuePreviousAttributes, MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
-import type {
-    InvoiceLateFeePolicyFixedPreviousAttributes,
-    InvoiceCollectionPreviousAttributes,
-    InvoiceLateFee,
-    Invoice
-} from './types-37.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { WebhookInvoice } from './types-86.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { AddressPreviousAttributes } from './types-0.js';
 import type { ExpandedCustomerSummaryPreviousAttributes, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
-import type {
-    InvoicePaymentDuePreviousAttributes,
-    InvoicePaymentTermsSnapshotPreviousAttributes,
-    InvoicePaymentDueNone,
-    InvoicePaymentDuePaymentTerms
-} from './types-39.js';
+import type { InvoiceCollectionPreviousAttributes, InvoiceLateFee, Invoice } from './types-37.js';
+import type { InvoicePaymentDuePreviousAttributes, InvoicePaymentTermsSnapshotPreviousAttributes } from './types-39.js';
 import type {
     InvoiceScheduleEntryPreviousAttributes,
     InvoiceSettlementAmountsPreviousAttributes,
     InvoiceSnapshotPreviousAttributes
 } from './types-40.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { PlatformFeeRulePreviousAttributes } from './types-61.js';
 import type { PricingAmountsPreviousAttributes } from './types-62.js';
-import type { WebhookInvoice } from './types-85.js';
 import type { ResponseMeta } from './types-68.js';
 import type { BundleComponent, BundleComponentPreviousAttributes } from './types-1.js';
 import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-6.js';
@@ -34,10 +25,213 @@ import type {
     CreateOrderDiscountPromotion,
     CreateOrderDiscountManualInput,
     CreateOrderDiscountPromotionInput
-} from './types-12.js';
+} from './types-13.js';
 import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-45.js';
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-56.js';
+/**
+ * The `invoice.late_fee_due` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type InvoiceLateFeeDueInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  invoice_schedule_entry_id (Optional): string. The payment schedule entry this notice
+     * concerns. Omitted for invoices without a payment schedule. Example:
+     * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". object (Required): {@link WebhookInvoice}. The resource
+     * snapshot, without expansions. Webhooks omit these fields: `public_url`.
+     */
+    "data"?: {
+        /**
+         * The payment schedule entry this notice concerns. Omitted for invoices without a payment
+         * schedule. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         */
+        "invoice_schedule_entry_id"?: string;
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+        "object": WebhookInvoice;
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "invoice.late_fee_due". */
+    "event_type"?: "invoice.late_fee_due";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `invoice.late_fee_due` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type InvoiceLateFeeDueMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  invoice_schedule_entry_id (Optional): string. The payment schedule entry this notice
+     * concerns. Omitted for invoices without a payment schedule. Example:
+     * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". object (Required): {@link WebhookInvoice}. The resource
+     * snapshot, without expansions. Webhooks omit these fields: `public_url`.
+     */
+    "data"?: {
+        /**
+         * The payment schedule entry this notice concerns. Omitted for invoices without a payment
+         * schedule. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         */
+        "invoice_schedule_entry_id"?: string;
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+        "object": WebhookInvoice;
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "invoice.late_fee_due". */
+    "event_type"?: "invoice.late_fee_due";
+});
+/**
+ * A late fee for overdue invoices: a fixed amount or a percentage, a grace period in days, and
+ * whether Flint applies it automatically.
+ */
+export type InvoiceLateFeePolicy = ({
+    /**
+     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money"?: MoneyValue;
+    /**
+     * Whether Flint applies the one-time fee automatically after the grace period. Omission
+     * defaults to manual. Frozen when the invoice is issued. Default: "manual". Value enum:
+     * "manual", "automatic".
+     */
+    "application_mode"?: "manual" | "automatic" | (string & {});
+    /**
+     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
+     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
+     * at least 1 day. Format: int32. minimum: 0. maximum: 365.
+     */
+    "grace_period_days": number;
+    /**
+     * Percentage applied to the fee base_outstanding_money. maximum: 100. exclusiveMinimum: 0.
+     * multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /** How the one-time late fee is calculated. Value enum: "fixed", "percentage". */
+    "type": "fixed" | "percentage" | (string & {});
+})
+    & ((Exclude<InvoiceLateFeePolicyFixed & object, readonly unknown[]>)
+    | (Exclude<InvoiceLateFeePolicyPercentage & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `fixed` variant of `InvoiceLateFeePolicy`. */
+export type InvoiceLateFeePolicyFixed = ({
+    /**
+     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Whether Flint applies the one-time fee automatically after the grace period. Omission
+     * defaults to manual. Frozen when the invoice is issued. Default: "manual". Value enum:
+     * "manual", "automatic".
+     */
+    "application_mode"?: "manual" | "automatic" | (string & {});
+    /**
+     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
+     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
+     * at least 1 day. Format: int32. minimum: 0. maximum: 365.
+     */
+    "grace_period_days": number;
+    /**
+     * Percentage applied to the fee base_outstanding_money. maximum: 100. exclusiveMinimum: 0.
+     * multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /** How the one-time late fee is calculated. Value enum: "fixed". */
+    "type": "fixed" | (string & {});
+})
+    & (({
+    /** How the one-time late fee is calculated. Value enum: "fixed". */
+    "type": "fixed" | (string & {});
+    /**
+     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
+     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
+     * at least 1 day. Format: int32. minimum: 0. maximum: 365.
+     */
+    "grace_period_days": number;
+    /**
+     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+}));
+export type InvoiceLateFeePolicyFixedPreviousAttributes = ({
+    /**
+     * Fixed fee in the invoice currency. Required for fixed and omitted for percentage. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Whether Flint applies the one-time fee automatically after the grace period. Omission
+     * defaults to manual. Frozen when the invoice is issued. Value enum: "manual", "automatic".
+     * anyOf[1] (Value): string. Whether Flint applies the one-time fee automatically after the
+     * grace period. Omission defaults to manual. Frozen when the invoice is issued. Default:
+     * "manual". Value enum: "manual", "automatic". anyOf[2] (Value): null.
+     */
+    "application_mode"?: (("manual" | "automatic" | (string & {})) | (null));
+    /**
+     * Calendar days from the start of due_date in the invoice timezone (UTC when absent) before a
+     * late fee is eligible. Never eligible before the due date ends. An on_receipt term requires
+     * at least 1 day. anyOf[1] (Value): integer. Calendar days from the start of due_date in the
+     * invoice timezone (UTC when absent) before a late fee is eligible. Never eligible before the
+     * due date ends. An on_receipt term requires at least 1 day. Format: int32. minimum: 0.
+     * maximum: 365. anyOf[2] (Value): null.
+     */
+    "grace_period_days"?: ((number) | (null));
+    /**
+     * Percentage applied to the fee base_outstanding_money. anyOf[1] (Value): number. Percentage
+     * applied to the fee base_outstanding_money. maximum: 100. exclusiveMinimum: 0. multipleOf:
+     * 0.0001. anyOf[2] (Value): null.
+     */
+    "percent"?: ((number) | (null));
+    /**
+     * How the one-time late fee is calculated. Value enum: "fixed". anyOf[1] (Value): string. How
+     * the one-time late fee is calculated. Value enum: "fixed". anyOf[2] (Value): null.
+     */
+    "type"?: (("fixed" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * How the one-time late fee is calculated. Value enum: "fixed". anyOf[1] (Value): string. How
+     * the one-time late fee is calculated. Value enum: "fixed". anyOf[2] (Value): null.
+     */
+    "type"?: (("fixed" | (string & {})) | (null));
+});
 /** The `fixed` variant of `InvoiceLateFeePolicy`. */
 export type InvoiceLateFeePolicyFixedRequestInput = ({
     /**
@@ -384,6 +578,7 @@ export type InvoiceLateFeeWaivedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -454,6 +649,7 @@ export type InvoiceLateFeeWaivedEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -559,19 +755,25 @@ export type InvoiceLateFeeWaivedInstalledMerchantsEvent = (Exclude<PartnerWebhoo
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -849,7 +1051,13 @@ export type InvoiceLateFeeWaivedInstalledMerchantsEvent = (Exclude<PartnerWebhoo
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -1120,6 +1328,14 @@ export type InvoiceLateFeeWaivedInstalledMerchantsEvent = (Exclude<PartnerWebhoo
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -1548,19 +1764,25 @@ export type InvoiceLateFeeWaivedMerchantEvent = (Exclude<MerchantWebhookEnvelope
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -1838,7 +2060,13 @@ export type InvoiceLateFeeWaivedMerchantEvent = (Exclude<MerchantWebhookEnvelope
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -2109,6 +2337,14 @@ export type InvoiceLateFeeWaivedMerchantEvent = (Exclude<MerchantWebhookEnvelope
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -4107,6 +4343,7 @@ export type InvoiceMarkedUncollectibleEvent = ((((Exclude<MerchantWebhookEnvelop
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -4177,6 +4414,7 @@ export type InvoiceMarkedUncollectibleEvent = ((((Exclude<MerchantWebhookEnvelop
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -4282,19 +4520,25 @@ export type InvoiceMarkedUncollectibleInstalledMerchantsEvent = (Exclude<Partner
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -4572,7 +4816,13 @@ export type InvoiceMarkedUncollectibleInstalledMerchantsEvent = (Exclude<Partner
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -4843,6 +5093,14 @@ export type InvoiceMarkedUncollectibleInstalledMerchantsEvent = (Exclude<Partner
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -5271,19 +5529,25 @@ export type InvoiceMarkedUncollectibleMerchantEvent = (Exclude<MerchantWebhookEn
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -5561,7 +5825,13 @@ export type InvoiceMarkedUncollectibleMerchantEvent = (Exclude<MerchantWebhookEn
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -5832,6 +6102,14 @@ export type InvoiceMarkedUncollectibleMerchantEvent = (Exclude<MerchantWebhookEn
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -6346,6 +6624,7 @@ export type InvoicePaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, rea
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -6416,6 +6695,7 @@ export type InvoicePaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, rea
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -6521,19 +6801,25 @@ export type InvoicePaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -6811,7 +7097,13 @@ export type InvoicePaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -7082,6 +7374,14 @@ export type InvoicePaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -7510,19 +7810,25 @@ export type InvoicePaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -7800,7 +8106,13 @@ export type InvoicePaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -8071,6 +8383,14 @@ export type InvoicePaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -8440,6 +8760,7 @@ export type InvoicePartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -8510,6 +8831,7 @@ export type InvoicePartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & ob
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -8615,19 +8937,25 @@ export type InvoicePartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhoo
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -8905,7 +9233,13 @@ export type InvoicePartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhoo
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -9176,6 +9510,14 @@ export type InvoicePartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhoo
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -9604,19 +9946,25 @@ export type InvoicePartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -9894,7 +10242,13 @@ export type InvoicePartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -10165,6 +10519,14 @@ export type InvoicePartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -10534,6 +10896,7 @@ export type InvoicePartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope 
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -10604,6 +10967,7 @@ export type InvoicePartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope 
             "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
             "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
             "created_at"?: ((string) | (null));
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             "customer_id"?: ((string) | (null));
             "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
@@ -10709,19 +11073,25 @@ export type InvoicePartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWe
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -10999,7 +11369,13 @@ export type InvoicePartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWe
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -11270,6 +11646,14 @@ export type InvoicePartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWe
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -11698,19 +12082,25 @@ export type InvoicePartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnve
      * previous_attributes.created_at (Optional): string or null. When the invoice was created.
      * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
-     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
-     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
-     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
-     * by this invoice. Absent when the invoice has no customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
-     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
-     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
-     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
-     * delivered the invoice. Value enum: "email", "caller_managed".
+     * (Value): null. previous_attributes.currently_due_schedule_entry_id (Optional): string or
+     * null. The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now.
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule
+     * entry that the next online payment applies to. Omitted when there is no schedule or no
+     * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     * previous_attributes.currently_due_schedule_entry_id.anyOf[2] (Value): null.
+     * previous_attributes.customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes}
+     * or null. Summary of the billed customer. Returned only with expand=customer. Present only
+     * when `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. Customer billed by this
+     * invoice. Absent when the invoice has no customer. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. Customer billed by this invoice. Absent when the invoice has no customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.delivery_mode (Optional): string or null. How issue delivered the
+     * invoice. Value enum: "email", "caller_managed". previous_attributes.delivery_mode.anyOf[1]
+     * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
      * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
      * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
      * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
@@ -11988,7 +12378,13 @@ export type InvoicePartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnve
          * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
          * (Value): string. When the invoice was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * currently_due_schedule_entry_id (Optional): string or null. The schedule entry that the
+         * next online payment applies to. Omitted when there is no schedule or no eligible entry
+         * due now. currently_due_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
+         * that the next online payment applies to. Omitted when there is no schedule or no
+         * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+         * currently_due_schedule_entry_id.anyOf[2] (Value): null. customer (Optional): {@link
          * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
          * Returned only with expand=customer. Present only when `expand` includes `customer`;
          * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
@@ -12259,6 +12655,14 @@ export type InvoicePartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnve
              * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
+            /**
+             * The schedule entry that the next online payment applies to. Omitted when there is no
+             * schedule or no eligible entry due now. anyOf[1] (Value): string. The schedule entry
+             * that the next online payment applies to. Omitted when there is no schedule or no
+             * eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2]
+             * (Value): null.
+             */
+            "currently_due_schedule_entry_id"?: ((string) | (null));
             /**
              * Summary of the billed customer. Returned only with expand=customer. Present only
              * when `expand` includes `customer`; `null` when expanded and there is no related
@@ -12674,6 +13078,12 @@ export type InvoicePaymentAttempt = {
      */
     "payment_intent_id"?: string;
     /**
+     * The payment option for this attempt, present when Flint can identify it. For older ACH debit
+     * attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit".
+     */
+    "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
+    /**
      * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
      * Value enum: "card", "ach_debit", "gift_card".
      */
@@ -12718,6 +13128,7 @@ export type InvoicePaymentAttemptCanceledEvent = ((((Exclude<MerchantWebhookEnve
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -12740,6 +13151,7 @@ export type InvoicePaymentAttemptCanceledEvent = ((((Exclude<MerchantWebhookEnve
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -12766,6 +13178,7 @@ export type InvoicePaymentAttemptCanceledEvent = ((((Exclude<MerchantWebhookEnve
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -12788,6 +13201,7 @@ export type InvoicePaymentAttemptCanceledEvent = ((((Exclude<MerchantWebhookEnve
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -12847,14 +13261,17 @@ export type InvoicePaymentAttemptCanceledInstalledMerchantsEvent = (Exclude<Part
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -12932,7 +13349,14 @@ export type InvoicePaymentAttemptCanceledInstalledMerchantsEvent = (Exclude<Part
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -13002,22 +13426,24 @@ export type InvoicePaymentAttemptCanceledInstalledMerchantsEvent = (Exclude<Part
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -13078,6 +13504,12 @@ export type InvoicePaymentAttemptCanceledInstalledMerchantsEvent = (Exclude<Part
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -13173,25 +13605,32 @@ export type InvoicePaymentAttemptCanceledInstalledMerchantsEvent = (Exclude<Part
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -13295,6 +13734,15 @@ export type InvoicePaymentAttemptCanceledInstalledMerchantsEvent = (Exclude<Part
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -13420,14 +13868,17 @@ export type InvoicePaymentAttemptCanceledMerchantEvent = (Exclude<MerchantWebhoo
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -13505,7 +13956,14 @@ export type InvoicePaymentAttemptCanceledMerchantEvent = (Exclude<MerchantWebhoo
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -13575,22 +14033,24 @@ export type InvoicePaymentAttemptCanceledMerchantEvent = (Exclude<MerchantWebhoo
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -13651,6 +14111,12 @@ export type InvoicePaymentAttemptCanceledMerchantEvent = (Exclude<MerchantWebhoo
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -13746,25 +14212,32 @@ export type InvoicePaymentAttemptCanceledMerchantEvent = (Exclude<MerchantWebhoo
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -13868,6 +14341,15 @@ export type InvoicePaymentAttemptCanceledMerchantEvent = (Exclude<MerchantWebhoo
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -13936,6 +14418,7 @@ export type InvoicePaymentAttemptExpiredEvent = ((((Exclude<MerchantWebhookEnvel
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -13958,6 +14441,7 @@ export type InvoicePaymentAttemptExpiredEvent = ((((Exclude<MerchantWebhookEnvel
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -13984,6 +14468,7 @@ export type InvoicePaymentAttemptExpiredEvent = ((((Exclude<MerchantWebhookEnvel
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -14006,6 +14491,7 @@ export type InvoicePaymentAttemptExpiredEvent = ((((Exclude<MerchantWebhookEnvel
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -14065,14 +14551,17 @@ export type InvoicePaymentAttemptExpiredInstalledMerchantsEvent = (Exclude<Partn
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -14150,7 +14639,14 @@ export type InvoicePaymentAttemptExpiredInstalledMerchantsEvent = (Exclude<Partn
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -14220,22 +14716,24 @@ export type InvoicePaymentAttemptExpiredInstalledMerchantsEvent = (Exclude<Partn
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -14296,6 +14794,12 @@ export type InvoicePaymentAttemptExpiredInstalledMerchantsEvent = (Exclude<Partn
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -14391,25 +14895,32 @@ export type InvoicePaymentAttemptExpiredInstalledMerchantsEvent = (Exclude<Partn
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -14513,6 +15024,15 @@ export type InvoicePaymentAttemptExpiredInstalledMerchantsEvent = (Exclude<Partn
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -14638,14 +15158,17 @@ export type InvoicePaymentAttemptExpiredMerchantEvent = (Exclude<MerchantWebhook
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -14723,7 +15246,14 @@ export type InvoicePaymentAttemptExpiredMerchantEvent = (Exclude<MerchantWebhook
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -14793,22 +15323,24 @@ export type InvoicePaymentAttemptExpiredMerchantEvent = (Exclude<MerchantWebhook
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -14869,6 +15401,12 @@ export type InvoicePaymentAttemptExpiredMerchantEvent = (Exclude<MerchantWebhook
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -14964,25 +15502,32 @@ export type InvoicePaymentAttemptExpiredMerchantEvent = (Exclude<MerchantWebhook
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -15086,6 +15631,15 @@ export type InvoicePaymentAttemptExpiredMerchantEvent = (Exclude<MerchantWebhook
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -15154,6 +15708,7 @@ export type InvoicePaymentAttemptFailedEvent = ((((Exclude<MerchantWebhookEnvelo
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -15176,6 +15731,7 @@ export type InvoicePaymentAttemptFailedEvent = ((((Exclude<MerchantWebhookEnvelo
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -15202,6 +15758,7 @@ export type InvoicePaymentAttemptFailedEvent = ((((Exclude<MerchantWebhookEnvelo
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -15224,6 +15781,7 @@ export type InvoicePaymentAttemptFailedEvent = ((((Exclude<MerchantWebhookEnvelo
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -15283,14 +15841,17 @@ export type InvoicePaymentAttemptFailedInstalledMerchantsEvent = (Exclude<Partne
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -15368,7 +15929,14 @@ export type InvoicePaymentAttemptFailedInstalledMerchantsEvent = (Exclude<Partne
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -15438,22 +16006,24 @@ export type InvoicePaymentAttemptFailedInstalledMerchantsEvent = (Exclude<Partne
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -15514,6 +16084,12 @@ export type InvoicePaymentAttemptFailedInstalledMerchantsEvent = (Exclude<Partne
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -15609,25 +16185,32 @@ export type InvoicePaymentAttemptFailedInstalledMerchantsEvent = (Exclude<Partne
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -15731,6 +16314,15 @@ export type InvoicePaymentAttemptFailedInstalledMerchantsEvent = (Exclude<Partne
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -15856,14 +16448,17 @@ export type InvoicePaymentAttemptFailedMerchantEvent = (Exclude<MerchantWebhookE
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -15941,7 +16536,14 @@ export type InvoicePaymentAttemptFailedMerchantEvent = (Exclude<MerchantWebhookE
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -16011,22 +16613,24 @@ export type InvoicePaymentAttemptFailedMerchantEvent = (Exclude<MerchantWebhookE
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -16087,6 +16691,12 @@ export type InvoicePaymentAttemptFailedMerchantEvent = (Exclude<MerchantWebhookE
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -16182,25 +16792,32 @@ export type InvoicePaymentAttemptFailedMerchantEvent = (Exclude<MerchantWebhookE
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -16304,6 +16921,15 @@ export type InvoicePaymentAttemptFailedMerchantEvent = (Exclude<MerchantWebhookE
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -16395,6 +17021,7 @@ export type InvoicePaymentAttemptProcessingEvent = ((((Exclude<MerchantWebhookEn
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -16417,6 +17044,7 @@ export type InvoicePaymentAttemptProcessingEvent = ((((Exclude<MerchantWebhookEn
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -16443,6 +17071,7 @@ export type InvoicePaymentAttemptProcessingEvent = ((((Exclude<MerchantWebhookEn
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -16465,6 +17094,7 @@ export type InvoicePaymentAttemptProcessingEvent = ((((Exclude<MerchantWebhookEn
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -16524,14 +17154,17 @@ export type InvoicePaymentAttemptProcessingInstalledMerchantsEvent = (Exclude<Pa
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -16609,7 +17242,14 @@ export type InvoicePaymentAttemptProcessingInstalledMerchantsEvent = (Exclude<Pa
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -16679,22 +17319,24 @@ export type InvoicePaymentAttemptProcessingInstalledMerchantsEvent = (Exclude<Pa
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -16755,6 +17397,12 @@ export type InvoicePaymentAttemptProcessingInstalledMerchantsEvent = (Exclude<Pa
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -16850,25 +17498,32 @@ export type InvoicePaymentAttemptProcessingInstalledMerchantsEvent = (Exclude<Pa
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -16972,6 +17627,15 @@ export type InvoicePaymentAttemptProcessingInstalledMerchantsEvent = (Exclude<Pa
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -17097,14 +17761,17 @@ export type InvoicePaymentAttemptProcessingMerchantEvent = (Exclude<MerchantWebh
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -17182,7 +17849,14 @@ export type InvoicePaymentAttemptProcessingMerchantEvent = (Exclude<MerchantWebh
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -17252,22 +17926,24 @@ export type InvoicePaymentAttemptProcessingMerchantEvent = (Exclude<MerchantWebh
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -17328,6 +18004,12 @@ export type InvoicePaymentAttemptProcessingMerchantEvent = (Exclude<MerchantWebh
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -17423,25 +18105,32 @@ export type InvoicePaymentAttemptProcessingMerchantEvent = (Exclude<MerchantWebh
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -17545,6 +18234,15 @@ export type InvoicePaymentAttemptProcessingMerchantEvent = (Exclude<MerchantWebh
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -17631,6 +18329,7 @@ export type InvoicePaymentAttemptSucceededEvent = ((((Exclude<MerchantWebhookEnv
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -17653,6 +18352,7 @@ export type InvoicePaymentAttemptSucceededEvent = ((((Exclude<MerchantWebhookEnv
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -17679,6 +18379,7 @@ export type InvoicePaymentAttemptSucceededEvent = ((((Exclude<MerchantWebhookEnv
             "invoice_schedule_entry_id"?: string;
             "last_payment_error"?: PaymentErrorSummary;
             "payment_intent_id"?: string;
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             "rail": "card" | "ach_debit" | "gift_card" | (string & {});
             "settled_at"?: string;
             "started_at"?: string;
@@ -17701,6 +18402,7 @@ export type InvoicePaymentAttemptSucceededEvent = ((((Exclude<MerchantWebhookEnv
             "invoice_schedule_entry_id"?: ((string) | (null));
             "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
             "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
             "settled_at"?: ((string) | (null));
             "started_at"?: ((string) | (null));
@@ -17760,14 +18462,17 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
      * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
      * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
+     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Optional):
+     * string. The payment option for this attempt, present when Flint can identify it. For older
+     * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit". object.rail (Required): string. How the attempt
+     * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+     * "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When this attempt
+     * first settled successfully. Duplicate payment notifications preserve this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional): string. When the
+     * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". object.status
+     * (Required): string. Current payment attempt status. succeeded means this attempt completed
+     * successfully, even if the invoice still has an outstanding balance.
      * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
      * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
      * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
@@ -17845,7 +18550,14 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
      * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
      * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
      * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[1] (Value): string. The payment option for this
+     * attempt, present when Flint can identify it. For older ACH debit attempts, Flint uses the
+     * recorded rail. Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     * previous_attributes.payment_option.anyOf[2] (Value): null. previous_attributes.rail
      * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
      * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
@@ -17915,22 +18627,24 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
          * summary of why a payment attempt failed, with a normalized error code, a message, the
          * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
          * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
+         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Optional):
+         * string. The payment option for this attempt, present when Flint can identify it. For
+         * older ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit". rail (Required): string. How the attempt collects:
+         * card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card",
+         * "ach_debit", "gift_card". settled_at (Optional): string. When this attempt first settled
+         * successfully. Duplicate payment notifications preserve this timestamp. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional): string. When the
+         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". status
+         * (Required): string. Current payment attempt status. succeeded means this attempt
+         * completed successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". supported_actions
+         * (Required): Array of string. Lifecycle actions accepted now. An open or processing
+         * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
+         * "cancel". supported_actions[] (Value): string. Value enum: "cancel". updated_at
+         * (Required): string. When this attempt last changed. Duplicate payment notifications
+         * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
          */
         "object": {
             /**
@@ -17991,6 +18705,12 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
              * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
              */
             "payment_intent_id"?: string;
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit".
+             */
+            "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card".
@@ -18086,25 +18806,32 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
          * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
          * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_option (Optional): string or null. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[1] (Value): string. The payment option for this attempt, present
+         * when Flint can identify it. For older ACH debit attempts, Flint uses the recorded rail.
+         * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+         * payment_option.anyOf[2] (Value): null. rail (Optional): string or null. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[1] (Value): string. How the attempt
+         * collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum:
+         * "card", "ach_debit", "gift_card". rail.anyOf[2] (Value): null. settled_at (Optional):
+         * string or null. When this attempt first settled successfully. Duplicate payment
+         * notifications preserve this timestamp. settled_at.anyOf[1] (Value): string. When this
+         * attempt first settled successfully. Duplicate payment notifications preserve this
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". settled_at.anyOf[2]
+         * (Value): null. started_at (Optional): string or null. When the attempt was created.
+         * started_at.anyOf[1] (Value): string. When the attempt was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". started_at.anyOf[2] (Value): null. status (Optional):
+         * string or null. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
+         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[1] (Value):
+         * string. Current payment attempt status. succeeded means this attempt completed
+         * successfully, even if the invoice still has an outstanding balance.
+         * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
          * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
          * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
          * now. An open or processing attempt can be canceled; the payment processor can still
@@ -18208,6 +18935,15 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
              * (Value): null.
              */
             "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment option for this attempt, present when Flint can identify it. For older
+             * ACH debit attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay",
+             * "google_pay", "affirm", "ach_debit". anyOf[1] (Value): string. The payment option
+             * for this attempt, present when Flint can identify it. For older ACH debit attempts,
+             * Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+             * "affirm", "ach_debit". anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})) | (null));
             /**
              * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
              * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
@@ -18295,644 +19031,3 @@ export type InvoicePaymentAttemptSucceededInstalledMerchantsEvent = (Exclude<Par
         "sandbox_id"?: string;
     });
 });
-/**
- * The `invoice_payment_attempt.succeeded` webhook payload for the `merchant` event source. Fields
- * shared by merchant webhook payloads.
- */
-export type InvoicePaymentAttemptSucceededMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.canceled_at (Optional): string. When the attempt was canceled. An
-     * attempt canceled with its checkout session before payment started may not have it. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.cancellation_requested_at (Optional):
-     * string. When cancellation of this attempt was last requested. It stays set when the payment
-     * processor refuses the cancellation or the payment settles first, so read status and
-     * canceled_at for the outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.checkout_session_id (Optional): string. The hosted or headless checkout session the
-     * buyer pays through. Absent for automatic charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     * object.expected_amount_money (Required): {@link MoneyValue}. The amount this attempt
-     * collects: the outstanding balance, or the targeted schedule entry's outstanding amount.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     * object.expires_at (Optional): string. When a checkout attempt expires, matching its checkout
-     * session. Absent for automatic charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-     * created this resource. `null` when that request sent no key, Flint created the resource, the
-     * reader isn't the caller that created it (another app install, a buyer, or the merchant
-     * reading an app's or buyer's record), or the caller that created an older record is unknown.
-     * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
-     * responses and webhook events, can return `null`. To find a key that a replay returns as
-     * `null`, read the resource. Buyer sessions on routes shared with merchants get `null`.
-     * `/v1/me` responses do not include this field. object.invoice_id (Required): string. The
-     * invoice this attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     * object.invoice_payment_attempt_id (Required): string. Flint invoice payment attempt ID.
-     * Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". object.invoice_schedule_entry_id (Optional):
-     * string. The schedule entry this attempt collects. Absent when the attempt collects the
-     * invoice balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". object.last_payment_error
-     * (Optional): {@link PaymentErrorSummary}. Why the payment failed. Present only when status is
-     * failed. A summary of why a payment attempt failed, with a normalized error code, a message,
-     * the failure time, and remediation. object.payment_intent_id (Optional): string. The payment
-     * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.rail (Required): string.
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card". object.settled_at (Optional): string. When
-     * this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.started_at (Optional):
-     * string. When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.status (Required): string. Current payment attempt status. succeeded means this
-     * attempt completed successfully, even if the invoice still has an outstanding balance.
-     * invoice_payment_attempt.succeeded reports that completion. Value enum: "open", "succeeded",
-     * "failed", "canceled", "expired", "processing". object.supported_actions (Required): Array of
-     * string. Lifecycle actions accepted now. An open or processing attempt can be canceled; the
-     * payment processor can still refuse cancellation. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. When this attempt last changed. Duplicate payment notifications preserve
-     * this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes
-     * (Optional): object. Previous values of changed top-level fields in data.object, at this
-     * delivery's API version. Nested changes include the whole previous top-level value. A value
-     * is null when the field was absent before the change. Omitted when Flint did not record the
-     * previous state, including synthetic test events. previous_attributes.canceled_at (Optional):
-     * string or null. When the attempt was canceled. An attempt canceled with its checkout session
-     * before payment started may not have it. previous_attributes.canceled_at.anyOf[1] (Value):
-     * string. When the attempt was canceled. An attempt canceled with its checkout session before
-     * payment started may not have it. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.canceled_at.anyOf[2] (Value): null.
-     * previous_attributes.cancellation_requested_at (Optional): string or null. When cancellation
-     * of this attempt was last requested. It stays set when the payment processor refuses the
-     * cancellation or the payment settles first, so read status and canceled_at for the outcome.
-     * previous_attributes.cancellation_requested_at.anyOf[1] (Value): string. When cancellation of
-     * this attempt was last requested. It stays set when the payment processor refuses the
-     * cancellation or the payment settles first, so read status and canceled_at for the outcome.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.cancellation_requested_at.anyOf[2] (Value): null.
-     * previous_attributes.checkout_session_id (Optional): string or null. The hosted or headless
-     * checkout session the buyer pays through. Absent for automatic charges.
-     * previous_attributes.checkout_session_id.anyOf[1] (Value): string. The hosted or headless
-     * checkout session the buyer pays through. Absent for automatic charges. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
-     * null. previous_attributes.expected_amount_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. The amount this attempt collects: the outstanding
-     * balance, or the targeted schedule entry's outstanding amount.
-     * previous_attributes.expected_amount_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.expected_amount_money.anyOf[2] (Value):
-     * null. previous_attributes.expires_at (Optional): string or null. When a checkout attempt
-     * expires, matching its checkout session. Absent for automatic charges.
-     * previous_attributes.expires_at.anyOf[1] (Value): string. When a checkout attempt expires,
-     * matching its checkout session. Absent for automatic charges. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
-     * (Optional): string or null. The invoice this attempt collects.
-     * previous_attributes.invoice_id.anyOf[1] (Value): string. The invoice this attempt collects.
-     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value):
-     * null. previous_attributes.invoice_payment_attempt_id (Optional): string or null. Flint
-     * invoice payment attempt ID. previous_attributes.invoice_payment_attempt_id.anyOf[1] (Value):
-     * string. Flint invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
-     * previous_attributes.invoice_payment_attempt_id.anyOf[2] (Value): null.
-     * previous_attributes.invoice_schedule_entry_id (Optional): string or null. The schedule entry
-     * this attempt collects. Absent when the attempt collects the invoice balance.
-     * previous_attributes.invoice_schedule_entry_id.anyOf[1] (Value): string. The schedule entry
-     * this attempt collects. Absent when the attempt collects the invoice balance. Example:
-     * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". previous_attributes.invoice_schedule_entry_id.anyOf[2]
-     * (Value): null. previous_attributes.last_payment_error (Optional): {@link
-     * PaymentErrorSummaryPreviousAttributes} or null. Why the payment failed. Present only when
-     * status is failed. previous_attributes.last_payment_error.anyOf[1] (Value): {@link
-     * PaymentErrorSummaryPreviousAttributes}. previous_attributes.last_payment_error.anyOf[2]
-     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. The payment
-     * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment
-     * intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-     * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * previous_attributes.payment_intent_id.anyOf[2] (Value): null. previous_attributes.rail
-     * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google Pay,
-     * and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-     * previous_attributes.rail.anyOf[1] (Value): string. How the attempt collects: card, including
-     * Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit",
-     * "gift_card". previous_attributes.rail.anyOf[2] (Value): null. previous_attributes.settled_at
-     * (Optional): string or null. When this attempt first settled successfully. Duplicate payment
-     * notifications preserve this timestamp. previous_attributes.settled_at.anyOf[1] (Value):
-     * string. When this attempt first settled successfully. Duplicate payment notifications
-     * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.settled_at.anyOf[2] (Value): null. previous_attributes.started_at
-     * (Optional): string or null. When the attempt was created.
-     * previous_attributes.started_at.anyOf[1] (Value): string. When the attempt was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.started_at.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Current payment
-     * attempt status. succeeded means this attempt completed successfully, even if the invoice
-     * still has an outstanding balance. invoice_payment_attempt.succeeded reports that completion.
-     * Value enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-     * previous_attributes.status.anyOf[1] (Value): string. Current payment attempt status.
-     * succeeded means this attempt completed successfully, even if the invoice still has an
-     * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value enum:
-     * "open", "succeeded", "failed", "canceled", "expired", "processing".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Lifecycle actions accepted now. An open or processing
-     * attempt can be canceled; the payment processor can still refuse cancellation. [] enum:
-     * "cancel". previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle
-     * actions accepted now. An open or processing attempt can be canceled; the payment processor
-     * can still refuse cancellation. [] enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this attempt last changed. Duplicate payment notifications
-     * preserve this timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
-     * attempt last changed. Duplicate payment notifications preserve this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * canceled_at (Optional): string. When the attempt was canceled. An attempt canceled with
-         * its checkout session before payment started may not have it. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". cancellation_requested_at (Optional): string. When cancellation
-         * of this attempt was last requested. It stays set when the payment processor refuses the
-         * cancellation or the payment settles first, so read status and canceled_at for the
-         * outcome. Format: date-time. Example: "2026-08-02T16:00:00Z". checkout_session_id
-         * (Optional): string. The hosted or headless checkout session the buyer pays through.
-         * Absent for automatic charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-         * expected_amount_money (Required): {@link MoneyValue}. The amount this attempt collects:
-         * the outstanding balance, or the targeted schedule entry's outstanding amount. Monetary
-         * amount represented as integer minor units plus an ISO 4217 currency code. expires_at
-         * (Optional): string. When a checkout attempt expires, matching its checkout session.
-         * Absent for automatic charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field. invoice_id
-         * (Required): string. The invoice this attempt collects. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_payment_attempt_id (Required): string. Flint
-         * invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
-         * invoice_schedule_entry_id (Optional): string. The schedule entry this attempt collects.
-         * Absent when the attempt collects the invoice balance. Example:
-         * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". last_payment_error (Optional): {@link
-         * PaymentErrorSummary}. Why the payment failed. Present only when status is failed. A
-         * summary of why a payment attempt failed, with a normalized error code, a message, the
-         * failure time, and remediation. payment_intent_id (Optional): string. The payment intent
-         * behind this attempt. Absent until payment starts, such as a hosted attempt the buyer
-         * hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". rail (Required): string. How
-         * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-         * Value enum: "card", "ach_debit", "gift_card". settled_at (Optional): string. When this
-         * attempt first settled successfully. Duplicate payment notifications preserve this
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". started_at (Optional):
-         * string. When the attempt was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Current payment attempt status.
-         * succeeded means this attempt completed successfully, even if the invoice still has an
-         * outstanding balance. invoice_payment_attempt.succeeded reports that completion. Value
-         * enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-         * supported_actions (Required): Array of string. Lifecycle actions accepted now. An open
-         * or processing attempt can be canceled; the payment processor can still refuse
-         * cancellation. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. When this attempt last changed. Duplicate
-         * payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z".
-         */
-        "object": {
-            /**
-             * When the attempt was canceled. An attempt canceled with its checkout session before
-             * payment started may not have it. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "canceled_at"?: string;
-            /**
-             * When cancellation of this attempt was last requested. It stays set when the payment
-             * processor refuses the cancellation or the payment settles first, so read status and
-             * canceled_at for the outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "cancellation_requested_at"?: string;
-            /**
-             * The hosted or headless checkout session the buyer pays through. Absent for automatic
-             * charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-             */
-            "checkout_session_id"?: string;
-            /**
-             * The amount this attempt collects: the outstanding balance, or the targeted schedule
-             * entry's outstanding amount. Monetary amount represented as integer minor units plus
-             * an ISO 4217 currency code.
-             */
-            "expected_amount_money": MoneyValue;
-            /**
-             * When a checkout attempt expires, matching its checkout session. Absent for automatic
-             * charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "expires_at"?: string;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field.
-             */
-            "idempotency_key"?: string | null;
-            /** The invoice this attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-            "invoice_id": string;
-            /** Flint invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". */
-            "invoice_payment_attempt_id": string;
-            /**
-             * The schedule entry this attempt collects. Absent when the attempt collects the
-             * invoice balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-             */
-            "invoice_schedule_entry_id"?: string;
-            /**
-             * Why the payment failed. Present only when status is failed. A summary of why a
-             * payment attempt failed, with a normalized error code, a message, the failure time,
-             * and remediation.
-             */
-            "last_payment_error"?: PaymentErrorSummary;
-            /**
-             * The payment intent behind this attempt. Absent until payment starts, such as a
-             * hosted attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-             */
-            "payment_intent_id"?: string;
-            /**
-             * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
-             * debit. Value enum: "card", "ach_debit", "gift_card".
-             */
-            "rail": "card" | "ach_debit" | "gift_card" | (string & {});
-            /**
-             * When this attempt first settled successfully. Duplicate payment notifications
-             * preserve this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "settled_at"?: string;
-            /** When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "started_at"?: string;
-            /**
-             * Current payment attempt status. succeeded means this attempt completed successfully,
-             * even if the invoice still has an outstanding balance.
-             * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
-             * "succeeded", "failed", "canceled", "expired", "processing".
-             */
-            "status": "open" | "succeeded" | "failed" | "canceled" | "expired" | "processing" | (string & {});
-            /**
-             * Lifecycle actions accepted now. An open or processing attempt can be canceled; the
-             * payment processor can still refuse cancellation. [] enum: "cancel". [] (Value):
-             * string. Value enum: "cancel".
-             */
-            "supported_actions": Array<"cancel" | (string & {})>;
-            /**
-             * When this attempt last changed. Duplicate payment notifications preserve this
-             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. canceled_at (Optional): string or null. When the
-         * attempt was canceled. An attempt canceled with its checkout session before payment
-         * started may not have it. canceled_at.anyOf[1] (Value): string. When the attempt was
-         * canceled. An attempt canceled with its checkout session before payment started may not
-         * have it. Format: date-time. Example: "2026-08-02T16:00:00Z". canceled_at.anyOf[2]
-         * (Value): null. cancellation_requested_at (Optional): string or null. When cancellation
-         * of this attempt was last requested. It stays set when the payment processor refuses the
-         * cancellation or the payment settles first, so read status and canceled_at for the
-         * outcome. cancellation_requested_at.anyOf[1] (Value): string. When cancellation of this
-         * attempt was last requested. It stays set when the payment processor refuses the
-         * cancellation or the payment settles first, so read status and canceled_at for the
-         * outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * cancellation_requested_at.anyOf[2] (Value): null. checkout_session_id (Optional): string
-         * or null. The hosted or headless checkout session the buyer pays through. Absent for
-         * automatic charges. checkout_session_id.anyOf[1] (Value): string. The hosted or headless
-         * checkout session the buyer pays through. Absent for automatic charges. Example:
-         * "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_id.anyOf[2] (Value): null.
-         * expected_amount_money (Optional): {@link MoneyValuePreviousAttributes} or null. The
-         * amount this attempt collects: the outstanding balance, or the targeted schedule entry's
-         * outstanding amount. expected_amount_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. expected_amount_money.anyOf[2] (Value): null. expires_at
-         * (Optional): string or null. When a checkout attempt expires, matching its checkout
-         * session. Absent for automatic charges. expires_at.anyOf[1] (Value): string. When a
-         * checkout attempt expires, matching its checkout session. Absent for automatic charges.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null.
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
-         * merchants get `null`. `/v1/me` responses do not include this field.
-         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. The
-         * invoice this attempt collects. invoice_id.anyOf[1] (Value): string. The invoice this
-         * attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2]
-         * (Value): null. invoice_payment_attempt_id (Optional): string or null. Flint invoice
-         * payment attempt ID. invoice_payment_attempt_id.anyOf[1] (Value): string. Flint invoice
-         * payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX".
-         * invoice_payment_attempt_id.anyOf[2] (Value): null. invoice_schedule_entry_id (Optional):
-         * string or null. The schedule entry this attempt collects. Absent when the attempt
-         * collects the invoice balance. invoice_schedule_entry_id.anyOf[1] (Value): string. The
-         * schedule entry this attempt collects. Absent when the attempt collects the invoice
-         * balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R". invoice_schedule_entry_id.anyOf[2]
-         * (Value): null. last_payment_error (Optional): {@link
-         * PaymentErrorSummaryPreviousAttributes} or null. Why the payment failed. Present only
-         * when status is failed. last_payment_error.anyOf[1] (Value): {@link
-         * PaymentErrorSummaryPreviousAttributes}. last_payment_error.anyOf[2] (Value): null.
-         * payment_intent_id (Optional): string or null. The payment intent behind this attempt.
-         * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * payment_intent_id.anyOf[1] (Value): string. The payment intent behind this attempt.
-         * Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet.
-         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null. rail
-         * (Optional): string or null. How the attempt collects: card, including Apple Pay, Google
-         * Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[1] (Value): string. How the attempt collects: card, including Apple Pay,
-         * Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
-         * rail.anyOf[2] (Value): null. settled_at (Optional): string or null. When this attempt
-         * first settled successfully. Duplicate payment notifications preserve this timestamp.
-         * settled_at.anyOf[1] (Value): string. When this attempt first settled successfully.
-         * Duplicate payment notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". settled_at.anyOf[2] (Value): null. started_at (Optional): string
-         * or null. When the attempt was created. started_at.anyOf[1] (Value): string. When the
-         * attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * started_at.anyOf[2] (Value): null. status (Optional): string or null. Current payment
-         * attempt status. succeeded means this attempt completed successfully, even if the invoice
-         * still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-         * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired",
-         * "processing". status.anyOf[1] (Value): string. Current payment attempt status. succeeded
-         * means this attempt completed successfully, even if the invoice still has an outstanding
-         * balance. invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
-         * "succeeded", "failed", "canceled", "expired", "processing". status.anyOf[2] (Value):
-         * null. supported_actions (Optional): Array of string or null. Lifecycle actions accepted
-         * now. An open or processing attempt can be canceled; the payment processor can still
-         * refuse cancellation. [] enum: "cancel". supported_actions.anyOf[1] (Value): Array of
-         * string. Lifecycle actions accepted now. An open or processing attempt can be canceled;
-         * the payment processor can still refuse cancellation. [] enum: "cancel".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. When
-         * this attempt last changed. Duplicate payment notifications preserve this timestamp.
-         * updated_at.anyOf[1] (Value): string. When this attempt last changed. Duplicate payment
-         * notifications preserve this timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the attempt was canceled. An attempt canceled with its checkout session before
-             * payment started may not have it. anyOf[1] (Value): string. When the attempt was
-             * canceled. An attempt canceled with its checkout session before payment started may
-             * not have it. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-             * null.
-             */
-            "canceled_at"?: ((string) | (null));
-            /**
-             * When cancellation of this attempt was last requested. It stays set when the payment
-             * processor refuses the cancellation or the payment settles first, so read status and
-             * canceled_at for the outcome. anyOf[1] (Value): string. When cancellation of this
-             * attempt was last requested. It stays set when the payment processor refuses the
-             * cancellation or the payment settles first, so read status and canceled_at for the
-             * outcome. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "cancellation_requested_at"?: ((string) | (null));
-            /**
-             * The hosted or headless checkout session the buyer pays through. Absent for automatic
-             * charges. anyOf[1] (Value): string. The hosted or headless checkout session the buyer
-             * pays through. Absent for automatic charges. Example:
-             * "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
-             */
-            "checkout_session_id"?: ((string) | (null));
-            /**
-             * The amount this attempt collects: the outstanding balance, or the targeted schedule
-             * entry's outstanding amount. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "expected_amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When a checkout attempt expires, matching its checkout session. Absent for automatic
-             * charges. anyOf[1] (Value): string. When a checkout attempt expires, matching its
-             * checkout session. Absent for automatic charges. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "expires_at"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * The invoice this attempt collects. anyOf[1] (Value): string. The invoice this
-             * attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-             */
-            "invoice_id"?: ((string) | (null));
-            /**
-             * Flint invoice payment attempt ID. anyOf[1] (Value): string. Flint invoice payment
-             * attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". anyOf[2] (Value): null.
-             */
-            "invoice_payment_attempt_id"?: ((string) | (null));
-            /**
-             * The schedule entry this attempt collects. Absent when the attempt collects the
-             * invoice balance. anyOf[1] (Value): string. The schedule entry this attempt collects.
-             * Absent when the attempt collects the invoice balance. Example:
-             * "invse_01KEZF7C006JCPQBD8VZ0RNT6R". anyOf[2] (Value): null.
-             */
-            "invoice_schedule_entry_id"?: ((string) | (null));
-            /**
-             * Why the payment failed. Present only when status is failed. anyOf[1] (Value): {@link
-             * PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
-            /**
-             * The payment intent behind this attempt. Absent until payment starts, such as a
-             * hosted attempt the buyer hasn't paid yet. anyOf[1] (Value): string. The payment
-             * intent behind this attempt. Absent until payment starts, such as a hosted attempt
-             * the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent_id"?: ((string) | (null));
-            /**
-             * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
-             * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[1] (Value): string. How
-             * the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH
-             * debit. Value enum: "card", "ach_debit", "gift_card". anyOf[2] (Value): null.
-             */
-            "rail"?: (("card" | "ach_debit" | "gift_card" | (string & {})) | (null));
-            /**
-             * When this attempt first settled successfully. Duplicate payment notifications
-             * preserve this timestamp. anyOf[1] (Value): string. When this attempt first settled
-             * successfully. Duplicate payment notifications preserve this timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "settled_at"?: ((string) | (null));
-            /**
-             * When the attempt was created. anyOf[1] (Value): string. When the attempt was
-             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "started_at"?: ((string) | (null));
-            /**
-             * Current payment attempt status. succeeded means this attempt completed successfully,
-             * even if the invoice still has an outstanding balance.
-             * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
-             * "succeeded", "failed", "canceled", "expired", "processing". anyOf[1] (Value):
-             * string. Current payment attempt status. succeeded means this attempt completed
-             * successfully, even if the invoice still has an outstanding balance.
-             * invoice_payment_attempt.succeeded reports that completion. Value enum: "open",
-             * "succeeded", "failed", "canceled", "expired", "processing". anyOf[2] (Value): null.
-             */
-            "status"?: (("open" | "succeeded" | "failed" | "canceled" | "expired" | "processing" | (string & {})) | (null));
-            /**
-             * Lifecycle actions accepted now. An open or processing attempt can be canceled; the
-             * payment processor can still refuse cancellation. [] enum: "cancel". anyOf[1]
-             * (Value): Array of string. Lifecycle actions accepted now. An open or processing
-             * attempt can be canceled; the payment processor can still refuse cancellation. []
-             * enum: "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value):
-             * null.
-             */
-            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
-            /**
-             * When this attempt last changed. Duplicate payment notifications preserve this
-             * timestamp. anyOf[1] (Value): string. When this attempt last changed. Duplicate
-             * payment notifications preserve this timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "invoice_payment_attempt.succeeded". */
-    "event_type"?: "invoice_payment_attempt.succeeded";
-});
-/**
- * The invoice due-date policy resolved at write time. The object can be sent back when updating a
- * draft.
- */
-export type InvoicePaymentDue = ({
-    /**
-     * Calendar due date in YYYY-MM-DD format, interpreted in the invoice timezone (UTC when
-     * absent). Present only with date. The top-level due_date is the effective due date for every
-     * type. Format: date. Example: "2026-08-02".
-     */
-    "due_date"?: string;
-    /**
-     * The payment term applied, captured in payment_terms_snapshot. Present only with
-     * payment_terms. Example: "ipt_01KEZF7C0064N1V301BBMQ37R4".
-     */
-    "invoice_payment_term_id"?: string;
-    /** How the due date was set. Value enum: "none", "date", "payment_terms". */
-    "type": "none" | "date" | "payment_terms" | (string & {});
-})
-    & ((Exclude<InvoicePaymentDueNone & object, readonly unknown[]>)
-    | (Exclude<InvoicePaymentDueDate & object, readonly unknown[]>)
-    | (Exclude<InvoicePaymentDuePaymentTerms & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `date` variant of `InvoicePaymentDue`. */
-export type InvoicePaymentDueDate = ({
-    /**
-     * Calendar due date in YYYY-MM-DD format, interpreted in the invoice timezone (UTC when
-     * absent). Present only with date. The top-level due_date is the effective due date for every
-     * type. Format: date. Example: "2026-08-02".
-     */
-    "due_date": string;
-    /**
-     * The payment term applied, captured in payment_terms_snapshot. Present only with
-     * payment_terms. Example: "ipt_01KEZF7C0064N1V301BBMQ37R4".
-     */
-    "invoice_payment_term_id"?: string;
-    /** How the due date was set. Value enum: "date". */
-    "type": "date" | (string & {});
-})
-    & (({
-    /** Value enum: "date". */
-    "type"?: "date" | (string & {});
-    /**
-     * Calendar due date in YYYY-MM-DD format, interpreted in the invoice timezone (UTC when
-     * absent). Present only with date. The top-level due_date is the effective due date for every
-     * type. Format: date. Example: "2026-08-02".
-     */
-    "due_date": string;
-}));
-export type InvoicePaymentDueDatePreviousAttributes = ({
-    /**
-     * Calendar due date in YYYY-MM-DD format, interpreted in the invoice timezone (UTC when
-     * absent). Present only with date. The top-level due_date is the effective due date for every
-     * type. anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in the
-     * invoice timezone (UTC when absent). Present only with date. The top-level due_date is the
-     * effective due date for every type. Format: date. Example: "2026-08-02". anyOf[2] (Value):
-     * null.
-     */
-    "due_date"?: ((string) | (null));
-    /**
-     * The payment term applied, captured in payment_terms_snapshot. Present only with
-     * payment_terms. anyOf[1] (Value): string. The payment term applied, captured in
-     * payment_terms_snapshot. Present only with payment_terms. Example:
-     * "ipt_01KEZF7C0064N1V301BBMQ37R4". anyOf[2] (Value): null.
-     */
-    "invoice_payment_term_id"?: ((string) | (null));
-    /**
-     * How the due date was set. Value enum: "date". anyOf[1] (Value): string. How the due date was
-     * set. Value enum: "date". anyOf[2] (Value): null.
-     */
-    "type"?: (("date" | (string & {})) | (null));
-})
-    & ({
-    /**
-     * Value enum: "date". anyOf[1] (Value): string. Value enum: "date". anyOf[2] (Value): null.
-     */
-    "type"?: (("date" | (string & {})) | (null));
-});
-/** The `customer_default` variant of `InvoicePaymentDueInput`. */
-export type InvoicePaymentDueInputCustomerDefault = ({
-    /**
-     * Calendar due date in YYYY-MM-DD format, interpreted in the invoice timezone (UTC when
-     * absent). Required with date and not accepted with any other type. The date must be today or
-     * later when creating or updating a draft. Format: date. minLength: 1. Example: "2026-08-02".
-     */
-    "due_date"?: string;
-    /**
-     * The active payment term to apply. Required with payment_terms and not accepted with any
-     * other type. minLength: 1. Example: "ipt_01KEZF7C0064N1V301BBMQ37R4".
-     */
-    "invoice_payment_term_id"?: string;
-    /**
-     * How the due date is set. customer_default and merchant_default resolve when the draft is
-     * written, and reads return the resolved type. Sending payment_terms on a draft captures the
-     * term's current revision again. Value enum: "customer_default".
-     */
-    "type": "customer_default" | (string & {});
-})
-    & (({
-    /** Value enum: "customer_default". */
-    "type"?: "customer_default" | (string & {});
-}));

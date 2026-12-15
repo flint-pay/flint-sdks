@@ -1,1 +1,1 @@
-{"shared":"BuyerReturnRefundEstimate","dependencies":["BuyerReturnRefundEstimate","MoneyValue","ReturnRefundTenderEstimate","SharedCodec3000","SharedCodec3001","SharedCodec3002","SharedCodec3003"]}
+{"shared":"BuyerReturnRefundEstimate","dependencies":["BuyerReturnRefundEstimate","MoneyValue","ReturnRefundTenderEstimate","SharedCodec3017","SharedCodec3018","SharedCodec3019","SharedCodec3020"]}

@@ -1,10 +1,10 @@
-import { d11090 as c0, d11093 as c1, d11100 as c2, d11101 as c3 } from '../descriptors/data/527.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9336 as c4, d9337 as c5, d9338 as c6 } from '../descriptors/data/423.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11090 as d11090 } from '../descriptors/data/527.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d11134 as c0, d11137 as c1, d11144 as c2, d11145 as c3 } from '../descriptors/data/530.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9371 as c4, d9372 as c5, d9373 as c6 } from '../descriptors/data/425.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11134 as d11134 } from '../descriptors/data/530.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11090;
+const read = d11134;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["PublicCatalogModifierRequest"]:c0(),["PublicCatalogTextModifierRequest"]:c1(),["SharedCodec2725"]:c2(),["SharedCodec2726"]:c3(),["SharedCodec526"]:c4(),["SharedCodec528"]:c5(),["SharedCodec529"]:c6()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["PublicCatalogModifierRequest"]:c0(),["PublicCatalogTextModifierRequest"]:c1(),["SharedCodec2740"]:c2(),["SharedCodec2741"]:c3(),["SharedCodec535"]:c4(),["SharedCodec537"]:c5(),["SharedCodec538"]:c6()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makePublicCatalogModifierRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

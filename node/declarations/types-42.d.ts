@@ -1,12 +1,12 @@
-import type { LicenseKeyPoolKey, LicenseKeyPool, LicenseKey, LicenseKeyActivation } from './types-41.js';
-import type { ResponseMeta, ReturnActor, ReturnActivity, ReturnDisposition } from './types-68.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { ReturnActor, ResponseMeta, ReturnActivity, ReturnDisposition } from './types-68.js';
+import type { LicenseKeyPool, LicenseKey, LicenseKeyActivation } from './types-41.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateLicenseKeyPoolKeysRequestInput, CreateLicenseKeyPoolRequestInput } from './types-12.js';
 import type { DisputesAcceptParams, DisableLicenseKeyRequestInput } from './types-27.js';
 import type { RemoveLicenseKeyPoolKeysRequestInput, ResendLicenseKeyRequestInput } from './types-67.js';
-import type { UpdateLicenseKeyPoolRequestInput, UpdateLicenseKeyRequestInput } from './types-82.js';
+import type { UpdateLicenseKeyPoolRequestInput, UpdateLicenseKeyRequestInput } from './types-83.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedCustomerSummaryPreviousAttributes,
@@ -14,10 +14,429 @@ import type {
     ExpandedOrderSummaryPreviousAttributes
 } from './types-28.js';
 import type { LookupLicenseKeyRequestInput } from './types-43.js';
-import type { RevealLicenseKeyRequestInput, ReturnResource } from './types-71.js';
-import type { ValidateLicenseKeyRequestInput } from './types-84.js';
-import type { ReturnInspection, ReturnLineItem, ReturnPolicy, ReturnPolicyRevision } from './types-69.js';
-import type { ReturnReason, ReturnReceipt, ReturnResolution } from './types-70.js';
+import type { RevealLicenseKeyRequestInput } from './types-72.js';
+import type { ValidateLicenseKeyRequestInput } from './types-85.js';
+import type { ReturnInspection, ReturnLineItem, ReturnPolicy } from './types-69.js';
+export type LicenseKeyPoolCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "available_quantity": number;
+            "created_at": string;
+            "held_quantity": number;
+            "issued_quantity": number;
+            "license_key_pool_id": string;
+            "low_stock_threshold": number | null;
+            "metadata": MetadataMap;
+            "name": string;
+            "pending_quantity": number;
+            "public_validation_enabled": boolean;
+            "removed_quantity": number;
+            "status": "active" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key_pool.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "available_quantity": number;
+            "created_at": string;
+            "held_quantity": number;
+            "issued_quantity": number;
+            "license_key_pool_id": string;
+            "low_stock_threshold": number | null;
+            "metadata": MetadataMap;
+            "name": string;
+            "pending_quantity": number;
+            "public_validation_enabled": boolean;
+            "removed_quantity": number;
+            "status": "active" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key_pool.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key_pool.created";
+});
+/**
+ * The `license_key_pool.created` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type LicenseKeyPoolCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
+     * omit no additional fields. object.available_quantity (Required): integer. Count of keys
+     * still for sale, expressed as a whole number because fractional quantities are not supported.
+     * Format: int64. object.created_at (Required): string. When the pool was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.held_quantity (Required): integer. Count
+     * of keys reserved for payments in progress, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.issued_quantity (Required): integer.
+     * Count of keys assigned to licenses, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.license_key_pool_id (Required): string.
+     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". object.low_stock_threshold (Required): integer or null.
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991. object.metadata (Required):
+     * {@link MetadataMap}. Merchant-defined key-value pairs. Caller-owned key-value data stored on
+     * a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. The name of the pool. minLength: 1.
+     * maxLength: 255. object.pending_quantity (Required): integer. Count of paid units waiting for
+     * a key, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. object.public_validation_enabled (Required): boolean. Whether the pool permits
+     * validation without a credential. All keys that have not been removed must have at least 16
+     * characters. object.removed_quantity (Required): integer. Count of keys withdrawn from stock,
+     * expressed as a whole number because fractional quantities are not supported. Format: int64.
+     * object.status (Required): string. Whether the pool is active or archived. Value enum:
+     * "active", "archived". object.updated_at (Required): string. When the pool's version last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_quantity (Required): integer. Count of keys still for sale, expressed as a
+         * whole number because fractional quantities are not supported. Format: int64. created_at
+         * (Required): string. When the pool was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". held_quantity (Required): integer. Count of keys reserved for
+         * payments in progress, expressed as a whole number because fractional quantities are not
+         * supported. Format: int64. issued_quantity (Required): integer. Count of keys assigned to
+         * licenses, expressed as a whole number because fractional quantities are not supported.
+         * Format: int64. license_key_pool_id (Required): string. The license key pool ID. pattern:
+         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+         * low_stock_threshold (Required): integer or null. Available quantity at or below which
+         * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
+         * maximum: 9007199254740991. metadata (Required): {@link MetadataMap}. Merchant-defined
+         * key-value pairs. Caller-owned key-value data stored on a resource. Keys starting with
+         * flint_ are reserved for Flint and are not returned. Writes follow the limits on
+         * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+         * them. name (Required): string. The name of the pool. minLength: 1. maxLength: 255.
+         * pending_quantity (Required): integer. Count of paid units waiting for a key, expressed
+         * as a whole number because fractional quantities are not supported. Format: int64.
+         * public_validation_enabled (Required): boolean. Whether the pool permits validation
+         * without a credential. All keys that have not been removed must have at least 16
+         * characters. removed_quantity (Required): integer. Count of keys withdrawn from stock,
+         * expressed as a whole number because fractional quantities are not supported. Format:
+         * int64. status (Required): string. Whether the pool is active or archived. Value enum:
+         * "active", "archived". updated_at (Required): string. When the pool's version last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Count of keys still for sale, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "available_quantity": number;
+            /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Count of keys reserved for payments in progress, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "held_quantity": number;
+            /**
+             * Count of keys assigned to licenses, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "issued_quantity": number;
+            /**
+             * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string;
+            /**
+             * Available quantity at or below which the pool is low on stock. Null when no
+             * threshold is set. Format: int64. minimum: 1. maximum: 9007199254740991.
+             */
+            "low_stock_threshold": number | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /** The name of the pool. minLength: 1. maxLength: 255. */
+            "name": string;
+            /**
+             * Count of paid units waiting for a key, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "pending_quantity": number;
+            /**
+             * Whether the pool permits validation without a credential. All keys that have not
+             * been removed must have at least 16 characters.
+             */
+            "public_validation_enabled": boolean;
+            /**
+             * Count of keys withdrawn from stock, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "removed_quantity": number;
+            /** Whether the pool is active or archived. Value enum: "active", "archived". */
+            "status": "active" | "archived" | (string & {});
+            /**
+             * When the pool's version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key_pool.created". */
+    "event_type"?: "license_key_pool.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `license_key_pool.created` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type LicenseKeyPoolCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): object. The resource snapshot, without expansions. Webhooks
+     * omit no additional fields. object.available_quantity (Required): integer. Count of keys
+     * still for sale, expressed as a whole number because fractional quantities are not supported.
+     * Format: int64. object.created_at (Required): string. When the pool was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.held_quantity (Required): integer. Count
+     * of keys reserved for payments in progress, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.issued_quantity (Required): integer.
+     * Count of keys assigned to licenses, expressed as a whole number because fractional
+     * quantities are not supported. Format: int64. object.license_key_pool_id (Required): string.
+     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". object.low_stock_threshold (Required): integer or null.
+     * Available quantity at or below which the pool is low on stock. Null when no threshold is
+     * set. Format: int64. minimum: 1. maximum: 9007199254740991. object.metadata (Required):
+     * {@link MetadataMap}. Merchant-defined key-value pairs. Caller-owned key-value data stored on
+     * a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them. object.name (Required): string. The name of the pool. minLength: 1.
+     * maxLength: 255. object.pending_quantity (Required): integer. Count of paid units waiting for
+     * a key, expressed as a whole number because fractional quantities are not supported. Format:
+     * int64. object.public_validation_enabled (Required): boolean. Whether the pool permits
+     * validation without a credential. All keys that have not been removed must have at least 16
+     * characters. object.removed_quantity (Required): integer. Count of keys withdrawn from stock,
+     * expressed as a whole number because fractional quantities are not supported. Format: int64.
+     * object.status (Required): string. Whether the pool is active or archived. Value enum:
+     * "active", "archived". object.updated_at (Required): string. When the pool's version last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
+     * integer. Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_quantity (Required): integer. Count of keys still for sale, expressed as a
+         * whole number because fractional quantities are not supported. Format: int64. created_at
+         * (Required): string. When the pool was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". held_quantity (Required): integer. Count of keys reserved for
+         * payments in progress, expressed as a whole number because fractional quantities are not
+         * supported. Format: int64. issued_quantity (Required): integer. Count of keys assigned to
+         * licenses, expressed as a whole number because fractional quantities are not supported.
+         * Format: int64. license_key_pool_id (Required): string. The license key pool ID. pattern:
+         * ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+         * low_stock_threshold (Required): integer or null. Available quantity at or below which
+         * the pool is low on stock. Null when no threshold is set. Format: int64. minimum: 1.
+         * maximum: 9007199254740991. metadata (Required): {@link MetadataMap}. Merchant-defined
+         * key-value pairs. Caller-owned key-value data stored on a resource. Keys starting with
+         * flint_ are reserved for Flint and are not returned. Writes follow the limits on
+         * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+         * them. name (Required): string. The name of the pool. minLength: 1. maxLength: 255.
+         * pending_quantity (Required): integer. Count of paid units waiting for a key, expressed
+         * as a whole number because fractional quantities are not supported. Format: int64.
+         * public_validation_enabled (Required): boolean. Whether the pool permits validation
+         * without a credential. All keys that have not been removed must have at least 16
+         * characters. removed_quantity (Required): integer. Count of keys withdrawn from stock,
+         * expressed as a whole number because fractional quantities are not supported. Format:
+         * int64. status (Required): string. Whether the pool is active or archived. Value enum:
+         * "active", "archived". updated_at (Required): string. When the pool's version last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Count of keys still for sale, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "available_quantity": number;
+            /** When the pool was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Count of keys reserved for payments in progress, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "held_quantity": number;
+            /**
+             * Count of keys assigned to licenses, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "issued_quantity": number;
+            /**
+             * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string;
+            /**
+             * Available quantity at or below which the pool is low on stock. Null when no
+             * threshold is set. Format: int64. minimum: 1. maximum: 9007199254740991.
+             */
+            "low_stock_threshold": number | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /** The name of the pool. minLength: 1. maxLength: 255. */
+            "name": string;
+            /**
+             * Count of paid units waiting for a key, expressed as a whole number because
+             * fractional quantities are not supported. Format: int64.
+             */
+            "pending_quantity": number;
+            /**
+             * Whether the pool permits validation without a credential. All keys that have not
+             * been removed must have at least 16 characters.
+             */
+            "public_validation_enabled": boolean;
+            /**
+             * Count of keys withdrawn from stock, expressed as a whole number because fractional
+             * quantities are not supported. Format: int64.
+             */
+            "removed_quantity": number;
+            /** Whether the pool is active or archived. Value enum: "active", "archived". */
+            "status": "active" | "archived" | (string & {});
+            /**
+             * When the pool's version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key_pool.created". */
+    "event_type"?: "license_key_pool.created";
+});
+/** An uploaded key represented by its display suffix. */
+export type LicenseKeyPoolKey = {
+    /** When the key was uploaded. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Last four characters of the uploaded key. */
+    "key_last4": string;
+    /**
+     * The assigned license ID. Null when the key has not been issued. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     */
+    "license_key_id": string | null;
+    /**
+     * The license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id": string;
+    /**
+     * The pool key ID. pattern: ^lkpk_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkpk_01KEZF7C004XWT0EAW2ZQGG93S".
+     */
+    "license_key_pool_key_id": string;
+    /** The disposition of the key. Value enum: "available", "held", "issued", "removed". */
+    "status": "available" | "held" | "issued" | "removed" | (string & {});
+};
+/** The result of submitting one key for upload. */
+export type LicenseKeyPoolKeyAddition = {
+    /**
+     * The key that was created or matched. Its pool may differ from the requested pool. An
+     * uploaded key represented by its display suffix.
+     */
+    "license_key_pool_key": LicenseKeyPoolKey;
+    /** Whether the key was added or already existed. Value enum: "created", "existing". */
+    "outcome": "created" | "existing" | (string & {});
+};
 /** A page of `LicenseKeyPoolKey` objects. */
 export type LicenseKeyPoolKeyListResponse = {
     /**
@@ -4084,121 +4503,6 @@ export type ListReturnPoliciesResponse = {
      * ReturnPolicy}. Rules governing whether and how purchased items can be returned.
      */
     "data": Array<ReturnPolicy>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnPolicyRevision` objects. */
-export type ListReturnPolicyRevisionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnPolicyRevision}. A saved revision of a return policy.
-     */
-    "data": Array<ReturnPolicyRevision>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnReason` objects. */
-export type ListReturnReasonsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnReason}. A reason customers can select when requesting a return.
-     */
-    "data": Array<ReturnReason>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnReceipt` objects. */
-export type ListReturnReceiptsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnReceipt}. A record of returned items arriving at a location.
-     */
-    "data": Array<ReturnReceipt>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnResolution` objects. */
-export type ListReturnResolutionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnResolution}. The refund, exchange, or other outcome of a return.
-     */
-    "data": Array<ReturnResolution>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `Return` objects. */
-export type ListReturnsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnResource}. A request to send purchased items back.
-     */
-    "data": Array<ReturnResource>;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.

@@ -1,13 +1,15 @@
+import type { DeliveryProfileConfigurationPreviousAttributes } from './types-23.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { WebhookDeliveryProfile } from './types-85.js';
 import type { InputValue } from '../runtime.js';
+import type { AssignToUnconfiguredDeliveryProfileRequestInput } from './types-1.js';
+import type { CreateDeliveryProfileRequestInput, CreateDeliveryRateCallbackRequestInput } from './types-10.js';
 import type { DeliveryLocationSetsDeleteParams, DeliveryMerchantDiagnostic } from './types-21.js';
-import type { UpdateDeliveryProfileRequestInput, UpdateDeliveryRateCallbackRequestInput } from './types-82.js';
+import type { UpdateDeliveryProfileRequestInput } from './types-82.js';
 import type { Address } from './types-0.js';
 import type {
     DeliveryBuyerLocationResource,
-    DeliveryAddressAdvisoryResource,
-    DeliveryAddressAdvisoryResourcePreviousAttributes
-} from './types-19.js';
-import type {
     DeliveryInputRequirement,
     DeliveryCandidateOutcomeResource,
     DeliveryCandidateOutcomeResourcePreviousAttributes,
@@ -23,13 +25,489 @@ import type {
     DeliveryOptionProjectionPreviousAttributes
 } from './types-22.js';
 import type { BuyerInstructionsConfig } from './types-2.js';
-import type { MoneyValue, MerchantWebhookEnvelope } from './types-48.js';
+import type { DeliveryAddressAdvisoryResource, DeliveryAddressAdvisoryResourcePreviousAttributes } from './types-19.js';
+import type { MoneyValue } from './types-49.js';
 import type { ResponseMeta } from './types-68.js';
 import type { CreateCheckoutDeliveryQuoteRequestInput } from './types-9.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { CreateDeliveryRateCallbackRequestInput } from './types-10.js';
-import type { DeliveryRateEvaluationPricing } from './types-25.js';
+export type DeliveryProfileUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookDeliveryProfile;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_delivery_profile_revision_id"?: ((string) | (null));
+            "delivery_profile_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "is_default"?: ((boolean) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "delivery_profile.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": WebhookDeliveryProfile;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_delivery_profile_revision_id"?: ((string) | (null));
+            "delivery_profile_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "is_default"?: ((boolean) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "delivery_profile.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "delivery_profile.updated";
+});
+/**
+ * The `delivery_profile.updated` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type DeliveryProfileUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookDeliveryProfile}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `diagnostics`, `unconfigured_assignment`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.configuration (Optional): {@link
+     * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement and
+     * grouping policy. previous_attributes.configuration.anyOf[1] (Value): {@link
+     * DeliveryProfileConfigurationPreviousAttributes}. previous_attributes.configuration.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the profile
+     * was created. previous_attributes.created_at.anyOf[1] (Value): string. Time the profile was
+     * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.current_delivery_profile_revision_id (Optional): string or null.
+     * Immutable revision used for new line-item snapshots.
+     * previous_attributes.current_delivery_profile_revision_id.anyOf[1] (Value): string. Immutable
+     * revision used for new line-item snapshots. Example: "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F".
+     * previous_attributes.current_delivery_profile_revision_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_profile_id (Optional): string or null. Stable delivery profile
+     * ID. previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Stable delivery
+     * profile ID. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
+     * previous_attributes.delivery_profile_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.is_default (Optional): boolean or null. True only when this profile is
+     * the current physical catalog default. previous_attributes.is_default.anyOf[1] (Value):
+     * boolean. True only when this profile is the current physical catalog default.
+     * previous_attributes.is_default.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. Merchant-facing profile name. previous_attributes.name.anyOf[1] (Value):
+     * string. Merchant-facing profile name. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Current profile lifecycle status.
+     * Value enum: "active", "archived". previous_attributes.status.anyOf[1] (Value): string.
+     * Current profile lifecycle status. Value enum: "active", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. Time the profile last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. Time the profile last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null.
+     * Optimistic-concurrency version for profile writes. previous_attributes.version.anyOf[1]
+     * (Value): integer. Optimistic-concurrency version for profile writes. Format: uint64.
+     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `diagnostics`,
+         * `unconfigured_assignment`.
+         */
+        "object": WebhookDeliveryProfile;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. configuration (Optional): {@link
+         * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement
+         * and grouping policy. configuration.anyOf[1] (Value): {@link
+         * DeliveryProfileConfigurationPreviousAttributes}. configuration.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. Time the profile was created. created_at.anyOf[1]
+         * (Value): string. Time the profile was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * current_delivery_profile_revision_id (Optional): string or null. Immutable revision used
+         * for new line-item snapshots. current_delivery_profile_revision_id.anyOf[1] (Value):
+         * string. Immutable revision used for new line-item snapshots. Example:
+         * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". current_delivery_profile_revision_id.anyOf[2]
+         * (Value): null. delivery_profile_id (Optional): string or null. Stable delivery profile
+         * ID. delivery_profile_id.anyOf[1] (Value): string. Stable delivery profile ID. Example:
+         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. is_default
+         * (Optional): boolean or null. True only when this profile is the current physical catalog
+         * default. is_default.anyOf[1] (Value): boolean. True only when this profile is the
+         * current physical catalog default. is_default.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
+         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string
+         * or null. Merchant-facing profile name. name.anyOf[1] (Value): string. Merchant-facing
+         * profile name. name.anyOf[2] (Value): null. status (Optional): string or null. Current
+         * profile lifecycle status. Value enum: "active", "archived". status.anyOf[1] (Value):
+         * string. Current profile lifecycle status. Value enum: "active", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. Time the profile
+         * last changed. updated_at.anyOf[1] (Value): string. Time the profile last changed.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         * version (Optional): integer or null. Optimistic-concurrency version for profile writes.
+         * version.anyOf[1] (Value): integer. Optimistic-concurrency version for profile writes.
+         * Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Current delivery requirement and grouping policy. anyOf[1] (Value): {@link
+             * DeliveryProfileConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
+            /**
+             * Time the profile was created. anyOf[1] (Value): string. Time the profile was
+             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Immutable revision used for new line-item snapshots. anyOf[1] (Value): string.
+             * Immutable revision used for new line-item snapshots. Example:
+             * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". anyOf[2] (Value): null.
+             */
+            "current_delivery_profile_revision_id"?: ((string) | (null));
+            /**
+             * Stable delivery profile ID. anyOf[1] (Value): string. Stable delivery profile ID.
+             * Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+             */
+            "delivery_profile_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * True only when this profile is the current physical catalog default. anyOf[1]
+             * (Value): boolean. True only when this profile is the current physical catalog
+             * default. anyOf[2] (Value): null.
+             */
+            "is_default"?: ((boolean) | (null));
+            /**
+             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
+             * null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Merchant-facing profile name. anyOf[1] (Value): string. Merchant-facing profile
+             * name. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Current profile lifecycle status. Value enum: "active", "archived". anyOf[1]
+             * (Value): string. Current profile lifecycle status. Value enum: "active", "archived".
+             * anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            /**
+             * Time the profile last changed. anyOf[1] (Value): string. Time the profile last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Optimistic-concurrency version for profile writes. anyOf[1] (Value): integer.
+             * Optimistic-concurrency version for profile writes. Format: uint64. minimum: 1.
+             * anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "delivery_profile.updated". */
+    "event_type"?: "delivery_profile.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `delivery_profile.updated` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type DeliveryProfileUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookDeliveryProfile}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `diagnostics`, `unconfigured_assignment`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.configuration (Optional): {@link
+     * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement and
+     * grouping policy. previous_attributes.configuration.anyOf[1] (Value): {@link
+     * DeliveryProfileConfigurationPreviousAttributes}. previous_attributes.configuration.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the profile
+     * was created. previous_attributes.created_at.anyOf[1] (Value): string. Time the profile was
+     * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.current_delivery_profile_revision_id (Optional): string or null.
+     * Immutable revision used for new line-item snapshots.
+     * previous_attributes.current_delivery_profile_revision_id.anyOf[1] (Value): string. Immutable
+     * revision used for new line-item snapshots. Example: "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F".
+     * previous_attributes.current_delivery_profile_revision_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_profile_id (Optional): string or null. Stable delivery profile
+     * ID. previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Stable delivery
+     * profile ID. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
+     * previous_attributes.delivery_profile_id.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.is_default (Optional): boolean or null. True only when this profile is
+     * the current physical catalog default. previous_attributes.is_default.anyOf[1] (Value):
+     * boolean. True only when this profile is the current physical catalog default.
+     * previous_attributes.is_default.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. Merchant-facing profile name. previous_attributes.name.anyOf[1] (Value):
+     * string. Merchant-facing profile name. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Current profile lifecycle status.
+     * Value enum: "active", "archived". previous_attributes.status.anyOf[1] (Value): string.
+     * Current profile lifecycle status. Value enum: "active", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. Time the profile last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. Time the profile last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null.
+     * Optimistic-concurrency version for profile writes. previous_attributes.version.anyOf[1]
+     * (Value): integer. Optimistic-concurrency version for profile writes. Format: uint64.
+     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `diagnostics`,
+         * `unconfigured_assignment`.
+         */
+        "object": WebhookDeliveryProfile;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. configuration (Optional): {@link
+         * DeliveryProfileConfigurationPreviousAttributes} or null. Current delivery requirement
+         * and grouping policy. configuration.anyOf[1] (Value): {@link
+         * DeliveryProfileConfigurationPreviousAttributes}. configuration.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. Time the profile was created. created_at.anyOf[1]
+         * (Value): string. Time the profile was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * current_delivery_profile_revision_id (Optional): string or null. Immutable revision used
+         * for new line-item snapshots. current_delivery_profile_revision_id.anyOf[1] (Value):
+         * string. Immutable revision used for new line-item snapshots. Example:
+         * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". current_delivery_profile_revision_id.anyOf[2]
+         * (Value): null. delivery_profile_id (Optional): string or null. Stable delivery profile
+         * ID. delivery_profile_id.anyOf[1] (Value): string. Stable delivery profile ID. Example:
+         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. is_default
+         * (Optional): boolean or null. True only when this profile is the current physical catalog
+         * default. is_default.anyOf[1] (Value): boolean. True only when this profile is the
+         * current physical catalog default. is_default.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
+         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string
+         * or null. Merchant-facing profile name. name.anyOf[1] (Value): string. Merchant-facing
+         * profile name. name.anyOf[2] (Value): null. status (Optional): string or null. Current
+         * profile lifecycle status. Value enum: "active", "archived". status.anyOf[1] (Value):
+         * string. Current profile lifecycle status. Value enum: "active", "archived".
+         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. Time the profile
+         * last changed. updated_at.anyOf[1] (Value): string. Time the profile last changed.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         * version (Optional): integer or null. Optimistic-concurrency version for profile writes.
+         * version.anyOf[1] (Value): integer. Optimistic-concurrency version for profile writes.
+         * Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Current delivery requirement and grouping policy. anyOf[1] (Value): {@link
+             * DeliveryProfileConfigurationPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "configuration"?: ((DeliveryProfileConfigurationPreviousAttributes) | (null));
+            /**
+             * Time the profile was created. anyOf[1] (Value): string. Time the profile was
+             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Immutable revision used for new line-item snapshots. anyOf[1] (Value): string.
+             * Immutable revision used for new line-item snapshots. Example:
+             * "dprofr_01KEZF7C00K1P3FXGHCF46YQ1F". anyOf[2] (Value): null.
+             */
+            "current_delivery_profile_revision_id"?: ((string) | (null));
+            /**
+             * Stable delivery profile ID. anyOf[1] (Value): string. Stable delivery profile ID.
+             * Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
+             */
+            "delivery_profile_id"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * True only when this profile is the current physical catalog default. anyOf[1]
+             * (Value): boolean. True only when this profile is the current physical catalog
+             * default. anyOf[2] (Value): null.
+             */
+            "is_default"?: ((boolean) | (null));
+            /**
+             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
+             * null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Merchant-facing profile name. anyOf[1] (Value): string. Merchant-facing profile
+             * name. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Current profile lifecycle status. Value enum: "active", "archived". anyOf[1]
+             * (Value): string. Current profile lifecycle status. Value enum: "active", "archived".
+             * anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "archived" | (string & {})) | (null));
+            /**
+             * Time the profile last changed. anyOf[1] (Value): string. Time the profile last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Optimistic-concurrency version for profile writes. anyOf[1] (Value): integer.
+             * Optimistic-concurrency version for profile writes. Format: uint64. minimum: 1.
+             * anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "delivery_profile.updated". */
+    "event_type"?: "delivery_profile.updated";
+});
+export type DeliveryProfilesAssignToUnconfiguredParams = (InputValue<AssignToUnconfiguredDeliveryProfileRequestInput> | {
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type DeliveryProfilesCreateParams = (InputValue<CreateDeliveryProfileRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type DeliveryProfilesDeleteParams = DeliveryLocationSetsDeleteParams;
 export type DeliveryProfilesGetParams = {
     /** Compute catalog and delivery-configuration diagnostics for this profile. Default: false. */
@@ -5479,113 +5957,4 @@ export type DeliveryRateCallbacksListParams = {
      * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type DeliveryRateCallbacksRotateSecretParams = DisputesAcceptParams;
-export type DeliveryRateCallbacksUpdateParams = (UpdateDeliveryRateCallbackRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** Units of one order line that an execution leg ships. */
-export type DeliveryRateEvaluationAllocation = {
-    /**
-     * Delivery method IDs these units are limited to. Omitted when no method restriction applies.
-     * [] (Value): string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "allowed_delivery_method_ids"?: Array<string>;
-    /** Delivery method types these units allow. [] (Value): string. */
-    "allowed_types": Array<string>;
-    /**
-     * The bundle component these units are, for a line item that sells a bundle. Omitted
-     * otherwise. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string;
-    /**
-     * Flint's key for the demand these units fill, such as `line:` followed by the order line item
-     * ID.
-     */
-    "demand_key": string;
-    /**
-     * Keys of the inventory demands these units draw on. Omitted when they draw on none. []
-     * (Value): string.
-     */
-    "inventory_demand_keys"?: Array<string>;
-    /**
-     * Merchandise value of these units in the request's currency. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "merchandise_value_money": MoneyValue;
-    /** The order line item being shipped. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /**
-     * Whole-number units of the line item in this leg; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "quantity": number;
-};
-/** A delivery method revision to price in a delivery rate evaluation. */
-export type DeliveryRateEvaluationCandidate = {
-    /**
-     * The method being priced. It stays the same when the method is edited, so use it to choose a
-     * service or price list. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_id": string;
-    /**
-     * The exact method revision being priced. Echo it in the method's result. Example:
-     * "dmetr_01KEZF7C001ZF9D92DY1G51GV9".
-     */
-    "delivery_method_revision_id": string;
-    /**
-     * One entry per origin Location the items leave from. [] (Value): {@link
-     * DeliveryRateEvaluationExecutionLeg}. Items that leave from one origin Location in a delivery
-     * rate evaluation.
-     */
-    "execution_legs": Array<DeliveryRateEvaluationExecutionLeg>;
-    /**
-     * Totals for the choice group that a rate calculation reads. Totals for a choice group that a
-     * delivery rate calculation reads.
-     */
-    "pricing": DeliveryRateEvaluationPricing;
-};
-/** Items that leave from one origin Location in a delivery rate evaluation. */
-export type DeliveryRateEvaluationExecutionLeg = {
-    /**
-     * The order lines this leg ships, with their quantities and merchandise values. [] (Value):
-     * {@link DeliveryRateEvaluationAllocation}. Units of one order line that an execution leg
-     * ships.
-     */
-    "allocations": Array<DeliveryRateEvaluationAllocation>;
-    /**
-     * Flint's ID for this leg. It can differ between requests for the same plan; compare legs by
-     * fingerprint. Example: "dleg_01KEZF7C00VB59BKTRC8W4KR4M".
-     */
-    "delivery_execution_leg_id": string;
-    /**
-     * Opaque fingerprint of the leg's origin and allocations. Equal fingerprints mean the same
-     * leg.
-     */
-    "fingerprint": string;
-    /**
-     * The recorded geography version of origin_location_id that Flint used, as in a
-     * location_geography revocation target. Format: int64.
-     */
-    "origin_geography_version": number;
-    /** The Location the items leave from. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "origin_location_id": string;
 };

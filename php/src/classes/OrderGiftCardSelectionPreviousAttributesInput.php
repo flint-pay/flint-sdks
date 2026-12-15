@@ -4,11 +4,12 @@ namespace Flint;
 /**
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $available_money
  * @property-read string|null $gift_card_id
+ * @property-read bool|null $is_frozen
  * @property-read string|null $last4
  * @property-read bool|null $requires_authorization
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderGiftCardSelectionPreviousAttributesInput extends Model {
-    /** @param array{'available_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gift_card_id'?: string|null, 'last4'?: string|null, 'requires_authorization'?: bool|null, ...}|object $values */
+    /** @param array{'available_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gift_card_id'?: string|null, 'is_frozen'?: bool|null, 'last4'?: string|null, 'requires_authorization'?: bool|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelectionPreviousAttributesInput')); }
     /** The card's available balance. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -22,7 +23,13 @@ final class OrderGiftCardSelectionPreviousAttributesInput extends Model {
      */
     public function getGiftCardId(): mixed { return $this->get('gift_card_id'); }
     public function hasGiftCardId(): bool { return $this->has('gift_card_id'); }
-    /** Last four characters of the card's current code. anyOf[1] (Value): string. Last four characters of the card's current code. anyOf[2] (Value): null.
+    /** Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. anyOf[1] (Value): boolean. Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Example: false. anyOf[2] (Value): null.
+     * @return bool|null
+     * @throws SdkError When is_frozen is omitted; use hasIsFrozen() or valueOrDefault().
+     */
+    public function getIsFrozen(): mixed { return $this->get('is_frozen'); }
+    public function hasIsFrozen(): bool { return $this->has('is_frozen'); }
+    /** Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. anyOf[1] (Value): string. Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When last4 is omitted; use hasLast4() or valueOrDefault().
      */

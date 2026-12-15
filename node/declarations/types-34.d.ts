@@ -1,14 +1,17 @@
 import type { InputValue } from '../runtime.js';
+import type {
+    CreateInventoryAllocationPolicyRequestInput,
+    CreateInventoryCountRequestInput,
+    CreateInventoryItemRequestInput
+} from './types-11.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type {
     UpdateInventoryAllocationPolicyRequestInput,
     UpdateInventoryCountRequestInput,
-    UpdateInventoryItemRequestInput,
-    UpdateInventoryLevelRequestInput
+    UpdateInventoryItemRequestInput
 } from './types-82.js';
 import type { MetadataMap, MerchantWebhookEnvelope, MetadataRequestInput } from './types-48.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InventoryAllocationConfigurationValue, InventoryAllocationPoliciesDeleteParams } from './types-33.js';
 import type {
     InventoryRoutingSource,
     InventoryRoutingSourcePreviousAttributes,
@@ -18,9 +21,172 @@ import type {
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ApplyInventoryCountRequestInput } from './types-0.js';
 import type { CancelInventoryCountRequestInput } from './types-5.js';
-import type { CreateInventoryCountRequestInput, CreateInventoryItemRequestInput } from './types-11.js';
 import type { BackorderPolicy, BackorderPolicyPreviousAttributes } from './types-1.js';
-import type { ResourceReference } from './types-67.js';
+export type InventoryAdjustmentsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by inventory item. pattern: ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id"?: InputValue<string>;
+    /**
+     * Filter by Location. pattern: ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: InputValue<string>;
+    /**
+     * Filter by adjustment reason. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "received", "returned", "sold", "theft", "loss", "condition_changed",
+     * "counted", "correction". Value enum: "received", "returned", "sold", "theft", "loss",
+     * "condition_changed", "counted", "correction". anyOf[1] (Value): Array of string. minItems:
+     * 1. [] enum: "received", "returned", "sold", "theft", "loss", "condition_changed", "counted",
+     * "correction". anyOf[1][] (Value): string. Value enum: "received", "returned", "sold",
+     * "theft", "loss", "condition_changed", "counted", "correction". anyOf[2] (Value): string.
+     * Value enum: "received", "returned", "sold", "theft", "loss", "condition_changed", "counted",
+     * "correction".
+     */
+    "reason"?: InputValue<("received" | "returned" | "sold" | "theft" | "loss" | "condition_changed" | "counted" | "correction")
+        | readonly ("received" | "returned" | "sold" | "theft" | "loss" | "condition_changed" | "counted" | "correction")[]>;
+    /**
+     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
+     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
+     * resources created before caller scoping under the original key. Returns current authorized
+     * resources, not the recorded response. A pending resource does not prove that the operation
+     * succeeded, and an empty list does not prove that it had no effect. A match can show
+     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
+     */
+    "idempotency_key"?: InputValue<string>;
+    /**
+     * Filter by source-system type. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "manual", "pos", "wms", "erp", "flint", "other". Value enum: "manual",
+     * "pos", "wms", "erp", "flint", "other". anyOf[1] (Value): Array of string. minItems: 1. []
+     * enum: "manual", "pos", "wms", "erp", "flint", "other". anyOf[1][] (Value): string. Value
+     * enum: "manual", "pos", "wms", "erp", "flint", "other". anyOf[2] (Value): string. Value enum:
+     * "manual", "pos", "wms", "erp", "flint", "other".
+     */
+    "source_system_type"?: InputValue<("manual" | "pos" | "wms" | "erp" | "flint" | "other")
+        | readonly ("manual" | "pos" | "wms" | "erp" | "flint" | "other")[]>;
+    /** Filter by external source ID. Example: "warehouse-1842". */
+    "external_source_id"?: InputValue<string>;
+    /** Filter by external actor ID. Example: "warehouse-1842". */
+    "external_actor_id"?: InputValue<string>;
+    /** Inclusive lower bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "occurred_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "occurred_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * Routing rules for an inventory allocation policy: ranked groups of Locations, whether demand can
+ * be split, and how many Locations one assignment may use.
+ */
+export type InventoryAllocationConfigurationValue = {
+    /**
+     * Locations ranked into priority groups. Routing prefers the lowest group priority, then the
+     * lowest location ID. minItems: 1. maxItems: 25. [] (Value): {@link
+     * InventoryAllocationPolicyLocation}. A Location in an inventory allocation policy and the
+     * priority group it belongs to.
+     */
+    "location_groups": Array<InventoryAllocationPolicyLocation>;
+    /**
+     * Upper bound on how many Locations one assignment may use. Defaults to 1 for single_location
+     * and 10 for split_when_required. single_location requires 1 when sent. Format: int32.
+     * minimum: 1. maximum: 10.
+     */
+    "maximum_locations_per_assignment"?: number;
+    /**
+     * single_location fails rather than splitting demand across Locations; split_when_required
+     * allows a split when no single Location can serve the whole request. Value enum:
+     * "single_location", "split_when_required".
+     */
+    "splitting_behavior": "single_location" | "split_when_required" | (string & {});
+    /**
+     * Tie-break inside a priority group. Ascending location ID keeps assignments reproducible.
+     * Default: "location_id_ascending". Value enum: "location_id_ascending".
+     */
+    "within_group_order"?: "location_id_ascending" | (string & {});
+};
+export type InventoryAllocationPoliciesCreateParams = (InputValue<CreateInventoryAllocationPolicyRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryAllocationPoliciesDeleteParams = {
+    /** Current resource version used as a concurrency fence. Format: uint64. minimum: 1. */
+    "expected_version"?: InputValue<number>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryAllocationPoliciesGetParams = DisputesAcceptParams;
 export type InventoryAllocationPoliciesGetRevisionParams = DisputesAcceptParams;
 export type InventoryAllocationPoliciesListParams = {
     /**
@@ -5113,866 +5279,3 @@ export type InventoryLevelUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebho
         "sandbox_id"?: string;
     });
 });
-/**
- * The `inventory_level.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type InventoryLevelUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.available_quantity (Required): integer. Derived and never written:
-     * on_hand minus unavailable, held, committed, and safety stock, never below 0. See
-     * shortage_quantity for the excess. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64. object.backordered_quantity (Required): integer. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     * object.claim_version (Required): integer. Advances only when held or committed quantities
-     * change. Format: int64. minimum: 0. object.committed_quantity (Required): integer. Units
-     * promised to accepted orders. Still physically present until fulfillment consumes them.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64.
-     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.damaged_quantity (Required): integer. On-hand units known to
-     * be damaged. Not sellable. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64. object.held_quantity (Required): integer. Units claimed by an open
-     * reservation that has not been committed. Whole-number quantity; fractional quantities are
-     * not supported. Format: int64. object.incoming_quantity (Required): integer. Units recorded
-     * as inbound but not yet on hand. Does not count toward availability. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. object.inventory_item (Optional):
-     * {@link InventoryItem}. The inventory item this level belongs to. Present only when the list
-     * request asked for expand=inventory_item. A stock-keeping unit that inventory quantities are
-     * tracked against. Catalog variants reference an inventory item rather than carrying their own
-     * counter. object.inventory_item_id (Required): string. ID of the inventory item the stock is
-     * for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". object.inventory_level_id (Required):
-     * string. Unique identifier for this inventory level, prefixed `invl_`. Example:
-     * "invl_01KEZF7C00H201XZXKRX5KMDDE". object.location_id (Required): string. ID of the Location
-     * that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.on_hand_quantity
-     * (Required): integer. Units physically present at the Location, in any condition.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64.
-     * object.physical_version (Required): integer. Advances only when on-hand or condition
-     * quantities change. Format: int64. minimum: 0. object.quality_control_quantity (Required):
-     * integer. On-hand units awaiting inspection. Not sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. object.quarantined_quantity (Required):
-     * integer. On-hand units isolated for review. Not sellable. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. object.safety_stock_quantity (Required):
-     * integer. Buffer withheld from allocation. Change it with PATCH
-     * /v1/inventory-levels/{inventory_level_id}. Whole-number quantity; fractional quantities are
-     * not supported. Format: int64. object.shortage_quantity (Required): integer. Derived: claims
-     * exceeding sellable physical stock. Positive only after stock is lost, damaged, or corrected
-     * down. Whole-number quantity; fractional quantities are not supported. Format: int64.
-     * object.unavailable_on_hand_quantity (Required): integer. Derived: quality_control + damaged
-     * + quarantined. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.version (Required): integer. Changes on every quantity or
-     * claim change at this level, including holds and commits. Read it immediately before a PATCH.
-     * A level that a counted adjustment creates without a quantity change starts at version 0.
-     * Format: int64. minimum: 0. previous_attributes (Optional): object. Previous values of
-     * changed top-level fields in data.object, at this delivery's API version. Nested changes
-     * include the whole previous top-level value. A value is null when the field was absent before
-     * the change. Omitted when Flint did not record the previous state, including synthetic test
-     * events. previous_attributes.available_quantity (Optional): integer or null. Derived and
-     * never written: on_hand minus unavailable, held, committed, and safety stock, never below 0.
-     * See shortage_quantity for the excess. Whole-number quantity; fractional quantities are not
-     * supported. previous_attributes.available_quantity.anyOf[1] (Value): integer. Derived and
-     * never written: on_hand minus unavailable, held, committed, and safety stock, never below 0.
-     * See shortage_quantity for the excess. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64. previous_attributes.available_quantity.anyOf[2] (Value): null.
-     * previous_attributes.backordered_quantity (Optional): integer or null. Whole-number quantity;
-     * fractional quantities are not supported. previous_attributes.backordered_quantity.anyOf[1]
-     * (Value): integer. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64. minimum: 0. previous_attributes.backordered_quantity.anyOf[2] (Value): null.
-     * previous_attributes.claim_version (Optional): integer or null. Advances only when held or
-     * committed quantities change. previous_attributes.claim_version.anyOf[1] (Value): integer.
-     * Advances only when held or committed quantities change. Format: int64. minimum: 0.
-     * previous_attributes.claim_version.anyOf[2] (Value): null.
-     * previous_attributes.committed_quantity (Optional): integer or null. Units promised to
-     * accepted orders. Still physically present until fulfillment consumes them. Whole-number
-     * quantity; fractional quantities are not supported.
-     * previous_attributes.committed_quantity.anyOf[1] (Value): integer. Units promised to accepted
-     * orders. Still physically present until fulfillment consumes them. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64.
-     * previous_attributes.committed_quantity.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.damaged_quantity (Optional): integer or null. On-hand units known
-     * to be damaged. Not sellable. Whole-number quantity; fractional quantities are not supported.
-     * previous_attributes.damaged_quantity.anyOf[1] (Value): integer. On-hand units known to be
-     * damaged. Not sellable. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64. previous_attributes.damaged_quantity.anyOf[2] (Value): null.
-     * previous_attributes.held_quantity (Optional): integer or null. Units claimed by an open
-     * reservation that has not been committed. Whole-number quantity; fractional quantities are
-     * not supported. previous_attributes.held_quantity.anyOf[1] (Value): integer. Units claimed by
-     * an open reservation that has not been committed. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. previous_attributes.held_quantity.anyOf[2]
-     * (Value): null. previous_attributes.incoming_quantity (Optional): integer or null. Units
-     * recorded as inbound but not yet on hand. Does not count toward availability. Whole-number
-     * quantity; fractional quantities are not supported.
-     * previous_attributes.incoming_quantity.anyOf[1] (Value): integer. Units recorded as inbound
-     * but not yet on hand. Does not count toward availability. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. previous_attributes.incoming_quantity.anyOf[2]
-     * (Value): null. previous_attributes.inventory_item (Optional): {@link
-     * InventoryItemPreviousAttributes} or null. The inventory item this level belongs to. Present
-     * only when the list request asked for expand=inventory_item.
-     * previous_attributes.inventory_item.anyOf[1] (Value): {@link
-     * InventoryItemPreviousAttributes}. previous_attributes.inventory_item.anyOf[2] (Value): null.
-     * previous_attributes.inventory_item_id (Optional): string or null. ID of the inventory item
-     * the stock is for. previous_attributes.inventory_item_id.anyOf[1] (Value): string. ID of the
-     * inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * previous_attributes.inventory_item_id.anyOf[2] (Value): null.
-     * previous_attributes.inventory_level_id (Optional): string or null. Unique identifier for
-     * this inventory level, prefixed `invl_`. previous_attributes.inventory_level_id.anyOf[1]
-     * (Value): string. Unique identifier for this inventory level, prefixed `invl_`. Example:
-     * "invl_01KEZF7C00H201XZXKRX5KMDDE". previous_attributes.inventory_level_id.anyOf[2] (Value):
-     * null. previous_attributes.location_id (Optional): string or null. ID of the Location that
-     * holds the stock. previous_attributes.location_id.anyOf[1] (Value): string. ID of the
-     * Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * previous_attributes.location_id.anyOf[2] (Value): null. previous_attributes.on_hand_quantity
-     * (Optional): integer or null. Units physically present at the Location, in any condition.
-     * Whole-number quantity; fractional quantities are not supported.
-     * previous_attributes.on_hand_quantity.anyOf[1] (Value): integer. Units physically present at
-     * the Location, in any condition. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64. previous_attributes.on_hand_quantity.anyOf[2] (Value): null.
-     * previous_attributes.physical_version (Optional): integer or null. Advances only when on-hand
-     * or condition quantities change. previous_attributes.physical_version.anyOf[1] (Value):
-     * integer. Advances only when on-hand or condition quantities change. Format: int64. minimum:
-     * 0. previous_attributes.physical_version.anyOf[2] (Value): null.
-     * previous_attributes.quality_control_quantity (Optional): integer or null. On-hand units
-     * awaiting inspection. Not sellable. Whole-number quantity; fractional quantities are not
-     * supported. previous_attributes.quality_control_quantity.anyOf[1] (Value): integer. On-hand
-     * units awaiting inspection. Not sellable. Whole-number quantity; fractional quantities are
-     * not supported. Format: int64. previous_attributes.quality_control_quantity.anyOf[2] (Value):
-     * null. previous_attributes.quarantined_quantity (Optional): integer or null. On-hand units
-     * isolated for review. Not sellable. Whole-number quantity; fractional quantities are not
-     * supported. previous_attributes.quarantined_quantity.anyOf[1] (Value): integer. On-hand units
-     * isolated for review. Not sellable. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64. previous_attributes.quarantined_quantity.anyOf[2] (Value): null.
-     * previous_attributes.safety_stock_quantity (Optional): integer or null. Buffer withheld from
-     * allocation. Change it with PATCH /v1/inventory-levels/{inventory_level_id}. Whole-number
-     * quantity; fractional quantities are not supported.
-     * previous_attributes.safety_stock_quantity.anyOf[1] (Value): integer. Buffer withheld from
-     * allocation. Change it with PATCH /v1/inventory-levels/{inventory_level_id}. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64.
-     * previous_attributes.safety_stock_quantity.anyOf[2] (Value): null.
-     * previous_attributes.shortage_quantity (Optional): integer or null. Derived: claims exceeding
-     * sellable physical stock. Positive only after stock is lost, damaged, or corrected down.
-     * Whole-number quantity; fractional quantities are not supported.
-     * previous_attributes.shortage_quantity.anyOf[1] (Value): integer. Derived: claims exceeding
-     * sellable physical stock. Positive only after stock is lost, damaged, or corrected down.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64.
-     * previous_attributes.shortage_quantity.anyOf[2] (Value): null.
-     * previous_attributes.unavailable_on_hand_quantity (Optional): integer or null. Derived:
-     * quality_control + damaged + quarantined. Whole-number quantity; fractional quantities are
-     * not supported. previous_attributes.unavailable_on_hand_quantity.anyOf[1] (Value): integer.
-     * Derived: quality_control + damaged + quarantined. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     * previous_attributes.unavailable_on_hand_quantity.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Changes on every quantity or
-     * claim change at this level, including holds and commits. Read it immediately before a PATCH.
-     * A level that a counted adjustment creates without a quantity change starts at version 0.
-     * previous_attributes.version.anyOf[1] (Value): integer. Changes on every quantity or claim
-     * change at this level, including holds and commits. Read it immediately before a PATCH. A
-     * level that a counted adjustment creates without a quantity change starts at version 0.
-     * Format: int64. minimum: 0. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * available_quantity (Required): integer. Derived and never written: on_hand minus
-         * unavailable, held, committed, and safety stock, never below 0. See shortage_quantity for
-         * the excess. Whole-number quantity; fractional quantities are not supported. Format:
-         * int64. backordered_quantity (Required): integer. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. minimum: 0. claim_version (Required):
-         * integer. Advances only when held or committed quantities change. Format: int64. minimum:
-         * 0. committed_quantity (Required): integer. Units promised to accepted orders. Still
-         * physically present until fulfillment consumes them. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. created_at (Required): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". damaged_quantity
-         * (Required): integer. On-hand units known to be damaged. Not sellable. Whole-number
-         * quantity; fractional quantities are not supported. Format: int64. held_quantity
-         * (Required): integer. Units claimed by an open reservation that has not been committed.
-         * Whole-number quantity; fractional quantities are not supported. Format: int64.
-         * incoming_quantity (Required): integer. Units recorded as inbound but not yet on hand.
-         * Does not count toward availability. Whole-number quantity; fractional quantities are not
-         * supported. Format: int64. inventory_item (Optional): {@link InventoryItem}. The
-         * inventory item this level belongs to. Present only when the list request asked for
-         * expand=inventory_item. A stock-keeping unit that inventory quantities are tracked
-         * against. Catalog variants reference an inventory item rather than carrying their own
-         * counter. inventory_item_id (Required): string. ID of the inventory item the stock is
-         * for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". inventory_level_id (Required): string.
-         * Unique identifier for this inventory level, prefixed `invl_`. Example:
-         * "invl_01KEZF7C00H201XZXKRX5KMDDE". location_id (Required): string. ID of the Location
-         * that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". on_hand_quantity
-         * (Required): integer. Units physically present at the Location, in any condition.
-         * Whole-number quantity; fractional quantities are not supported. Format: int64.
-         * physical_version (Required): integer. Advances only when on-hand or condition quantities
-         * change. Format: int64. minimum: 0. quality_control_quantity (Required): integer. On-hand
-         * units awaiting inspection. Not sellable. Whole-number quantity; fractional quantities
-         * are not supported. Format: int64. quarantined_quantity (Required): integer. On-hand
-         * units isolated for review. Not sellable. Whole-number quantity; fractional quantities
-         * are not supported. Format: int64. safety_stock_quantity (Required): integer. Buffer
-         * withheld from allocation. Change it with PATCH
-         * /v1/inventory-levels/{inventory_level_id}. Whole-number quantity; fractional quantities
-         * are not supported. Format: int64. shortage_quantity (Required): integer. Derived: claims
-         * exceeding sellable physical stock. Positive only after stock is lost, damaged, or
-         * corrected down. Whole-number quantity; fractional quantities are not supported. Format:
-         * int64. unavailable_on_hand_quantity (Required): integer. Derived: quality_control +
-         * damaged + quarantined. Whole-number quantity; fractional quantities are not supported.
-         * Format: int64. updated_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". version (Required): integer. Changes on every quantity
-         * or claim change at this level, including holds and commits. Read it immediately before a
-         * PATCH. A level that a counted adjustment creates without a quantity change starts at
-         * version 0. Format: int64. minimum: 0.
-         */
-        "object": {
-            /**
-             * Derived and never written: on_hand minus unavailable, held, committed, and safety
-             * stock, never below 0. See shortage_quantity for the excess. Whole-number quantity;
-             * fractional quantities are not supported. Format: int64.
-             */
-            "available_quantity": number;
-            /**
-             * Whole-number quantity; fractional quantities are not supported. Format: int64.
-             * minimum: 0.
-             */
-            "backordered_quantity": number;
-            /**
-             * Advances only when held or committed quantities change. Format: int64. minimum: 0.
-             */
-            "claim_version": number;
-            /**
-             * Units promised to accepted orders. Still physically present until fulfillment
-             * consumes them. Whole-number quantity; fractional quantities are not supported.
-             * Format: int64.
-             */
-            "committed_quantity": number;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * On-hand units known to be damaged. Not sellable. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64.
-             */
-            "damaged_quantity": number;
-            /**
-             * Units claimed by an open reservation that has not been committed. Whole-number
-             * quantity; fractional quantities are not supported. Format: int64.
-             */
-            "held_quantity": number;
-            /**
-             * Units recorded as inbound but not yet on hand. Does not count toward availability.
-             * Whole-number quantity; fractional quantities are not supported. Format: int64.
-             */
-            "incoming_quantity": number;
-            /**
-             * The inventory item this level belongs to. Present only when the list request asked
-             * for expand=inventory_item. A stock-keeping unit that inventory quantities are
-             * tracked against. Catalog variants reference an inventory item rather than carrying
-             * their own counter.
-             */
-            "inventory_item"?: InventoryItem;
-            /**
-             * ID of the inventory item the stock is for. Example:
-             * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-             */
-            "inventory_item_id": string;
-            /**
-             * Unique identifier for this inventory level, prefixed `invl_`. Example:
-             * "invl_01KEZF7C00H201XZXKRX5KMDDE".
-             */
-            "inventory_level_id": string;
-            /**
-             * ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "location_id": string;
-            /**
-             * Units physically present at the Location, in any condition. Whole-number quantity;
-             * fractional quantities are not supported. Format: int64.
-             */
-            "on_hand_quantity": number;
-            /**
-             * Advances only when on-hand or condition quantities change. Format: int64. minimum:
-             * 0.
-             */
-            "physical_version": number;
-            /**
-             * On-hand units awaiting inspection. Not sellable. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64.
-             */
-            "quality_control_quantity": number;
-            /**
-             * On-hand units isolated for review. Not sellable. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64.
-             */
-            "quarantined_quantity": number;
-            /**
-             * Buffer withheld from allocation. Change it with PATCH
-             * /v1/inventory-levels/{inventory_level_id}. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64.
-             */
-            "safety_stock_quantity": number;
-            /**
-             * Derived: claims exceeding sellable physical stock. Positive only after stock is
-             * lost, damaged, or corrected down. Whole-number quantity; fractional quantities are
-             * not supported. Format: int64.
-             */
-            "shortage_quantity": number;
-            /**
-             * Derived: quality_control + damaged + quarantined. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64.
-             */
-            "unavailable_on_hand_quantity": number;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Changes on every quantity or claim change at this level, including holds and
-             * commits. Read it immediately before a PATCH. A level that a counted adjustment
-             * creates without a quantity change starts at version 0. Format: int64. minimum: 0.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. available_quantity (Optional): integer or null.
-         * Derived and never written: on_hand minus unavailable, held, committed, and safety stock,
-         * never below 0. See shortage_quantity for the excess. Whole-number quantity; fractional
-         * quantities are not supported. available_quantity.anyOf[1] (Value): integer. Derived and
-         * never written: on_hand minus unavailable, held, committed, and safety stock, never below
-         * 0. See shortage_quantity for the excess. Whole-number quantity; fractional quantities
-         * are not supported. Format: int64. available_quantity.anyOf[2] (Value): null.
-         * backordered_quantity (Optional): integer or null. Whole-number quantity; fractional
-         * quantities are not supported. backordered_quantity.anyOf[1] (Value): integer.
-         * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum:
-         * 0. backordered_quantity.anyOf[2] (Value): null. claim_version (Optional): integer or
-         * null. Advances only when held or committed quantities change. claim_version.anyOf[1]
-         * (Value): integer. Advances only when held or committed quantities change. Format: int64.
-         * minimum: 0. claim_version.anyOf[2] (Value): null. committed_quantity (Optional): integer
-         * or null. Units promised to accepted orders. Still physically present until fulfillment
-         * consumes them. Whole-number quantity; fractional quantities are not supported.
-         * committed_quantity.anyOf[1] (Value): integer. Units promised to accepted orders. Still
-         * physically present until fulfillment consumes them. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. committed_quantity.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * created_at.anyOf[2] (Value): null. damaged_quantity (Optional): integer or null. On-hand
-         * units known to be damaged. Not sellable. Whole-number quantity; fractional quantities
-         * are not supported. damaged_quantity.anyOf[1] (Value): integer. On-hand units known to be
-         * damaged. Not sellable. Whole-number quantity; fractional quantities are not supported.
-         * Format: int64. damaged_quantity.anyOf[2] (Value): null. held_quantity (Optional):
-         * integer or null. Units claimed by an open reservation that has not been committed.
-         * Whole-number quantity; fractional quantities are not supported. held_quantity.anyOf[1]
-         * (Value): integer. Units claimed by an open reservation that has not been committed.
-         * Whole-number quantity; fractional quantities are not supported. Format: int64.
-         * held_quantity.anyOf[2] (Value): null. incoming_quantity (Optional): integer or null.
-         * Units recorded as inbound but not yet on hand. Does not count toward availability.
-         * Whole-number quantity; fractional quantities are not supported.
-         * incoming_quantity.anyOf[1] (Value): integer. Units recorded as inbound but not yet on
-         * hand. Does not count toward availability. Whole-number quantity; fractional quantities
-         * are not supported. Format: int64. incoming_quantity.anyOf[2] (Value): null.
-         * inventory_item (Optional): {@link InventoryItemPreviousAttributes} or null. The
-         * inventory item this level belongs to. Present only when the list request asked for
-         * expand=inventory_item. inventory_item.anyOf[1] (Value): {@link
-         * InventoryItemPreviousAttributes}. inventory_item.anyOf[2] (Value): null.
-         * inventory_item_id (Optional): string or null. ID of the inventory item the stock is for.
-         * inventory_item_id.anyOf[1] (Value): string. ID of the inventory item the stock is for.
-         * Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". inventory_item_id.anyOf[2] (Value): null.
-         * inventory_level_id (Optional): string or null. Unique identifier for this inventory
-         * level, prefixed `invl_`. inventory_level_id.anyOf[1] (Value): string. Unique identifier
-         * for this inventory level, prefixed `invl_`. Example: "invl_01KEZF7C00H201XZXKRX5KMDDE".
-         * inventory_level_id.anyOf[2] (Value): null. location_id (Optional): string or null. ID of
-         * the Location that holds the stock. location_id.anyOf[1] (Value): string. ID of the
-         * Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-         * location_id.anyOf[2] (Value): null. on_hand_quantity (Optional): integer or null. Units
-         * physically present at the Location, in any condition. Whole-number quantity; fractional
-         * quantities are not supported. on_hand_quantity.anyOf[1] (Value): integer. Units
-         * physically present at the Location, in any condition. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. on_hand_quantity.anyOf[2] (Value): null.
-         * physical_version (Optional): integer or null. Advances only when on-hand or condition
-         * quantities change. physical_version.anyOf[1] (Value): integer. Advances only when
-         * on-hand or condition quantities change. Format: int64. minimum: 0.
-         * physical_version.anyOf[2] (Value): null. quality_control_quantity (Optional): integer or
-         * null. On-hand units awaiting inspection. Not sellable. Whole-number quantity; fractional
-         * quantities are not supported. quality_control_quantity.anyOf[1] (Value): integer.
-         * On-hand units awaiting inspection. Not sellable. Whole-number quantity; fractional
-         * quantities are not supported. Format: int64. quality_control_quantity.anyOf[2] (Value):
-         * null. quarantined_quantity (Optional): integer or null. On-hand units isolated for
-         * review. Not sellable. Whole-number quantity; fractional quantities are not supported.
-         * quarantined_quantity.anyOf[1] (Value): integer. On-hand units isolated for review. Not
-         * sellable. Whole-number quantity; fractional quantities are not supported. Format: int64.
-         * quarantined_quantity.anyOf[2] (Value): null. safety_stock_quantity (Optional): integer
-         * or null. Buffer withheld from allocation. Change it with PATCH
-         * /v1/inventory-levels/{inventory_level_id}. Whole-number quantity; fractional quantities
-         * are not supported. safety_stock_quantity.anyOf[1] (Value): integer. Buffer withheld from
-         * allocation. Change it with PATCH /v1/inventory-levels/{inventory_level_id}. Whole-number
-         * quantity; fractional quantities are not supported. Format: int64.
-         * safety_stock_quantity.anyOf[2] (Value): null. shortage_quantity (Optional): integer or
-         * null. Derived: claims exceeding sellable physical stock. Positive only after stock is
-         * lost, damaged, or corrected down. Whole-number quantity; fractional quantities are not
-         * supported. shortage_quantity.anyOf[1] (Value): integer. Derived: claims exceeding
-         * sellable physical stock. Positive only after stock is lost, damaged, or corrected down.
-         * Whole-number quantity; fractional quantities are not supported. Format: int64.
-         * shortage_quantity.anyOf[2] (Value): null. unavailable_on_hand_quantity (Optional):
-         * integer or null. Derived: quality_control + damaged + quarantined. Whole-number
-         * quantity; fractional quantities are not supported. unavailable_on_hand_quantity.anyOf[1]
-         * (Value): integer. Derived: quality_control + damaged + quarantined. Whole-number
-         * quantity; fractional quantities are not supported. Format: int64.
-         * unavailable_on_hand_quantity.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Changes on every quantity or claim change at this level,
-         * including holds and commits. Read it immediately before a PATCH. A level that a counted
-         * adjustment creates without a quantity change starts at version 0. version.anyOf[1]
-         * (Value): integer. Changes on every quantity or claim change at this level, including
-         * holds and commits. Read it immediately before a PATCH. A level that a counted adjustment
-         * creates without a quantity change starts at version 0. Format: int64. minimum: 0.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Derived and never written: on_hand minus unavailable, held, committed, and safety
-             * stock, never below 0. See shortage_quantity for the excess. Whole-number quantity;
-             * fractional quantities are not supported. anyOf[1] (Value): integer. Derived and
-             * never written: on_hand minus unavailable, held, committed, and safety stock, never
-             * below 0. See shortage_quantity for the excess. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "available_quantity"?: ((number) | (null));
-            /**
-             * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value):
-             * integer. Whole-number quantity; fractional quantities are not supported. Format:
-             * int64. minimum: 0. anyOf[2] (Value): null.
-             */
-            "backordered_quantity"?: ((number) | (null));
-            /**
-             * Advances only when held or committed quantities change. anyOf[1] (Value): integer.
-             * Advances only when held or committed quantities change. Format: int64. minimum: 0.
-             * anyOf[2] (Value): null.
-             */
-            "claim_version"?: ((number) | (null));
-            /**
-             * Units promised to accepted orders. Still physically present until fulfillment
-             * consumes them. Whole-number quantity; fractional quantities are not supported.
-             * anyOf[1] (Value): integer. Units promised to accepted orders. Still physically
-             * present until fulfillment consumes them. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "committed_quantity"?: ((number) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * On-hand units known to be damaged. Not sellable. Whole-number quantity; fractional
-             * quantities are not supported. anyOf[1] (Value): integer. On-hand units known to be
-             * damaged. Not sellable. Whole-number quantity; fractional quantities are not
-             * supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "damaged_quantity"?: ((number) | (null));
-            /**
-             * Units claimed by an open reservation that has not been committed. Whole-number
-             * quantity; fractional quantities are not supported. anyOf[1] (Value): integer. Units
-             * claimed by an open reservation that has not been committed. Whole-number quantity;
-             * fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "held_quantity"?: ((number) | (null));
-            /**
-             * Units recorded as inbound but not yet on hand. Does not count toward availability.
-             * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value):
-             * integer. Units recorded as inbound but not yet on hand. Does not count toward
-             * availability. Whole-number quantity; fractional quantities are not supported.
-             * Format: int64. anyOf[2] (Value): null.
-             */
-            "incoming_quantity"?: ((number) | (null));
-            /**
-             * The inventory item this level belongs to. Present only when the list request asked
-             * for expand=inventory_item. anyOf[1] (Value): {@link
-             * InventoryItemPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "inventory_item"?: ((InventoryItemPreviousAttributes) | (null));
-            /**
-             * ID of the inventory item the stock is for. anyOf[1] (Value): string. ID of the
-             * inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-             * anyOf[2] (Value): null.
-             */
-            "inventory_item_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this inventory level, prefixed `invl_`. anyOf[1] (Value):
-             * string. Unique identifier for this inventory level, prefixed `invl_`. Example:
-             * "invl_01KEZF7C00H201XZXKRX5KMDDE". anyOf[2] (Value): null.
-             */
-            "inventory_level_id"?: ((string) | (null));
-            /**
-             * ID of the Location that holds the stock. anyOf[1] (Value): string. ID of the
-             * Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2]
-             * (Value): null.
-             */
-            "location_id"?: ((string) | (null));
-            /**
-             * Units physically present at the Location, in any condition. Whole-number quantity;
-             * fractional quantities are not supported. anyOf[1] (Value): integer. Units physically
-             * present at the Location, in any condition. Whole-number quantity; fractional
-             * quantities are not supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "on_hand_quantity"?: ((number) | (null));
-            /**
-             * Advances only when on-hand or condition quantities change. anyOf[1] (Value):
-             * integer. Advances only when on-hand or condition quantities change. Format: int64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "physical_version"?: ((number) | (null));
-            /**
-             * On-hand units awaiting inspection. Not sellable. Whole-number quantity; fractional
-             * quantities are not supported. anyOf[1] (Value): integer. On-hand units awaiting
-             * inspection. Not sellable. Whole-number quantity; fractional quantities are not
-             * supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "quality_control_quantity"?: ((number) | (null));
-            /**
-             * On-hand units isolated for review. Not sellable. Whole-number quantity; fractional
-             * quantities are not supported. anyOf[1] (Value): integer. On-hand units isolated for
-             * review. Not sellable. Whole-number quantity; fractional quantities are not
-             * supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "quarantined_quantity"?: ((number) | (null));
-            /**
-             * Buffer withheld from allocation. Change it with PATCH
-             * /v1/inventory-levels/{inventory_level_id}. Whole-number quantity; fractional
-             * quantities are not supported. anyOf[1] (Value): integer. Buffer withheld from
-             * allocation. Change it with PATCH /v1/inventory-levels/{inventory_level_id}.
-             * Whole-number quantity; fractional quantities are not supported. Format: int64.
-             * anyOf[2] (Value): null.
-             */
-            "safety_stock_quantity"?: ((number) | (null));
-            /**
-             * Derived: claims exceeding sellable physical stock. Positive only after stock is
-             * lost, damaged, or corrected down. Whole-number quantity; fractional quantities are
-             * not supported. anyOf[1] (Value): integer. Derived: claims exceeding sellable
-             * physical stock. Positive only after stock is lost, damaged, or corrected down.
-             * Whole-number quantity; fractional quantities are not supported. Format: int64.
-             * anyOf[2] (Value): null.
-             */
-            "shortage_quantity"?: ((number) | (null));
-            /**
-             * Derived: quality_control + damaged + quarantined. Whole-number quantity; fractional
-             * quantities are not supported. anyOf[1] (Value): integer. Derived: quality_control +
-             * damaged + quarantined. Whole-number quantity; fractional quantities are not
-             * supported. Format: int64. anyOf[2] (Value): null.
-             */
-            "unavailable_on_hand_quantity"?: ((number) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Changes on every quantity or claim change at this level, including holds and
-             * commits. Read it immediately before a PATCH. A level that a counted adjustment
-             * creates without a quantity change starts at version 0. anyOf[1] (Value): integer.
-             * Changes on every quantity or claim change at this level, including holds and
-             * commits. Read it immediately before a PATCH. A level that a counted adjustment
-             * creates without a quantity change starts at version 0. Format: int64. minimum: 0.
-             * anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "inventory_level.updated". */
-    "event_type"?: "inventory_level.updated";
-});
-export type InventoryLevelsGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: inventory_item. Include the
-     * full inventory item with expand=inventory_item. Requires commerce.inventory.read. Limits: at
-     * most 10 unique expand paths per request. [] enum: "inventory_item". Value enum:
-     * "inventory_item". anyOf[1] (Value): Array of string. [] enum: "inventory_item". anyOf[1][]
-     * (Value): string. Value enum: "inventory_item". anyOf[2] (Value): string. Value enum:
-     * "inventory_item".
-     */
-    "expand"?: InputValue<("inventory_item") | readonly ("inventory_item")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryLevelsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by inventory item. pattern: ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: InputValue<string>;
-    /**
-     * Filter by inventory items linked to the product's non-deleted variants. An item shared by
-     * several variants returns one level per Location. pattern:
-     * ^prod_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: InputValue<string>;
-    /**
-     * Filter by Location. pattern: ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: InputValue<string>;
-    /**
-     * Filter by the status of the inventory item the level belongs to. Only active items can be
-     * routed or reserved. Values are trimmed and deduplicated in first-seen order; empty or
-     * unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "active", "inactive", "archived". Value enum: "active", "inactive",
-     * "archived". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "active", "inactive",
-     * "archived". anyOf[1][] (Value): string. Value enum: "active", "inactive", "archived".
-     * anyOf[2] (Value): string. Value enum: "active", "inactive", "archived".
-     */
-    "inventory_item_status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * True selects levels with available quantity; false selects levels with zero available
-     * quantity. Omit for all levels.
-     */
-    "has_available_quantity"?: InputValue<boolean>;
-    /**
-     * True selects levels with unavailable physical stock; false selects levels with none. Omit
-     * for all levels.
-     */
-    "has_unavailable_condition"?: InputValue<boolean>;
-    /** True selects levels with a shortage; false selects levels with none. Omit for all levels. */
-    "has_shortage"?: InputValue<boolean>;
-    /**
-     * Search inventory item ID, name, SKU, or barcode. Case-insensitive substring match.
-     * maxLength: 255.
-     */
-    "query"?: InputValue<string>;
-    /** Inclusive lower bound on available_quantity. Format: int64. minimum: 0. */
-    "min_available_quantity"?: InputValue<number>;
-    /** Inclusive upper bound on available_quantity. Format: int64. minimum: 0. */
-    "max_available_quantity"?: InputValue<number>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Include related objects in the response. Supported expansions: inventory_item. The expansion
-     * resolves with one batched lookup per page. Expansion requires commerce.inventory.read.
-     * Limits: at most 10 unique expand paths per request. [] enum: "inventory_item". Value enum:
-     * "inventory_item". anyOf[1] (Value): Array of string. [] enum: "inventory_item". anyOf[1][]
-     * (Value): string. Value enum: "inventory_item". anyOf[2] (Value): string. Value enum:
-     * "inventory_item".
-     */
-    "expand"?: InputValue<("inventory_item") | readonly ("inventory_item")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryLevelsUpdateParams = (InputValue<UpdateInventoryLevelRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** An immutable record of a single quantity change, including the level state it produced. */
-export type InventoryMovement = {
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "backordered_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "committed_quantity_delta": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The credential that recorded this movement. `null` when Flint recorded it on its own, such
-     * as an expired hold or a fulfillment handoff. anyOf[1] (Value): {@link ResourceReference}. A
-     * reference to another resource by `resource_type` and `resource_id`. anyOf[2] (Value): null.
-     */
-    "created_by": ((ResourceReference) | (null));
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "damaged_quantity_delta": number;
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "held_quantity_delta": number;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     */
-    "idempotency_key": string | null;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "incoming_quantity_delta": number;
-    /**
-     * The inventory item this movement is about. Present only when the list request asked for
-     * expand=inventory_item. A stock-keeping unit that inventory quantities are tracked against.
-     * Catalog variants reference an inventory item rather than carrying their own counter.
-     */
-    "inventory_item"?: InventoryItem;
-    /** ID of the inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
-    "inventory_item_id": string;
-    /**
-     * Claim version of the inventory level after this movement. Advances when held or committed
-     * quantities change. Format: int64. minimum: 0.
-     */
-    "inventory_level_claim_version": number;
-    /**
-     * ID of the inventory level this movement changed. Example: "invl_01KEZF7C00H201XZXKRX5KMDDE".
-     */
-    "inventory_level_id": string;
-    /**
-     * Physical version of the inventory level after this movement. Advances when on-hand or
-     * condition quantities change. Format: int64. minimum: 0.
-     */
-    "inventory_level_physical_version": number;
-    /** Version of the inventory level after this movement. Format: int64. minimum: 1. */
-    "inventory_level_version": number;
-    /**
-     * Unique identifier for this inventory movement, prefixed `invm_`. Example:
-     * "invm_01KEZF7C00DYPFT9PS0NZY805Z".
-     */
-    "inventory_movement_id": string;
-    /** ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id": string;
-    /** Note recorded with the command that wrote this movement. Absent when it had none. */
-    "note"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "on_hand_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quality_control_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quarantined_quantity_delta": number;
-    /**
-     * The adjustment's reason. Present only on adjustment movements; other movement types already
-     * describe what happened. Value enum: "received", "returned", "sold", "theft", "loss",
-     * "condition_changed", "counted", "correction".
-     */
-    "reason"?: "received"
-        | "returned"
-        | "sold"
-        | "theft"
-        | "loss"
-        | "condition_changed"
-        | "counted"
-        | "correction"
-        | (string & {});
-    /**
-     * The inventory level as it stood after this movement. The quantity state of one inventory
-     * item at one Location.
-     */
-    "resulting_inventory_level": InventoryLevel;
-    /**
-     * ID of the Return disposition whose receipt wrote this movement. Absent on other movements.
-     * Example: "retdsp_01KEZF7C007H87J66PH2EEK1VW".
-     */
-    "return_disposition_id"?: string;
-    /**
-     * ID of the Return whose receipt wrote this movement. Absent on other movements. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "safety_stock_quantity_delta": number;
-    /** Format: int64. minimum: 0. */
-    "source_observation_sequence"?: number;
-    /**
-     * The GET-able resource whose write recorded this movement. A reference to another resource by
-     * `resource_type` and `resource_id`.
-     */
-    "source_reference": ResourceReference;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. `null` when the
-     * request named no source system. anyOf[1] (Value): {@link InventorySourceSystem}. The system
-     * an inventory event came from, such as manual entry, a point of sale, a warehouse system, or
-     * Flint, with your source identifier when it applies. anyOf[2] (Value): null.
-     */
-    "source_system": ((InventorySourceSystem) | (null));
-    /**
-     * What caused this movement. Value enum: "adjustment", "count_applied",
-     * "reservation_consumed", "reservation_committed", "reservation_commitment_released",
-     * "reservation_expired", "reservation_held", "reservation_hold_released",
-     * "reservation_reallocated_in", "reservation_reallocated_out", "return_received",
-     * "safety_stock_change", "transfer_departed", "transfer_received", "transfer_returned",
-     * "transfer_lost".
-     */
-    "type": "adjustment"
-        | "count_applied"
-        | "reservation_consumed"
-        | "reservation_committed"
-        | "reservation_commitment_released"
-        | "reservation_expired"
-        | "reservation_held"
-        | "reservation_hold_released"
-        | "reservation_reallocated_in"
-        | "reservation_reallocated_out"
-        | "return_received"
-        | "safety_stock_change"
-        | "transfer_departed"
-        | "transfer_received"
-        | "transfer_returned"
-        | "transfer_lost"
-        | (string & {});
-};

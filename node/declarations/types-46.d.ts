@@ -4,14 +4,12 @@ import type { PauseSubscriptionRequestInput } from './types-55.js';
 import type { RenewSubscriptionRequestInput } from './types-67.js';
 import type { ResourceVersionRequestInput } from './types-68.js';
 import type { SaveMeGiftCardRequestInput } from './types-73.js';
-import type { SkipMeSubscriptionCycleRequestInput } from './types-74.js';
-import type {
-    UpdateCustomerAddressRequestInput,
-    UpdateCustomerEmailPreferencesRequestInput,
-    UpdateMeRequestInput,
-    UpdateMeSubscriptionLineItemRequestInput
-} from './types-82.js';
-import type { UpdateMeSubscriptionRequestInput } from './types-83.js';
+import type { SkipMeSubscriptionCycleRequestInput } from './types-75.js';
+export type MeGetAddressParams = {};
+export type MeGetCreditNotePDFParams = {};
+export type MeGetCreditNotePDFResponse = Uint8Array;
+export type MeGetCreditNoteParams = {};
+export type MeGetDeletionRequestParams = {};
 export type MeGetEmailChangeRequestParams = {};
 export type MeGetEmailPreferencesParams = {};
 export type MeGetFulfillmentParams = {};
@@ -1381,8 +1379,3 @@ export type MeRevokeSessionParams = {};
 export type MeSaveGiftCardParams = (SaveMeGiftCardRequestInput);
 export type MeSendOrderReceiptParams = {};
 export type MeSkipSubscriptionCycleParams = (InputValue<SkipMeSubscriptionCycleRequestInput>);
-export type MeUpdateAddressParams = (InputValue<UpdateCustomerAddressRequestInput>);
-export type MeUpdateEmailPreferencesParams = (InputValue<UpdateCustomerEmailPreferencesRequestInput>);
-export type MeUpdateParams = (InputValue<UpdateMeRequestInput>);
-export type MeUpdateSubscriptionLineItemParams = (InputValue<UpdateMeSubscriptionLineItemRequestInput>);
-export type MeUpdateSubscriptionParams = (InputValue<UpdateMeSubscriptionRequestInput>);

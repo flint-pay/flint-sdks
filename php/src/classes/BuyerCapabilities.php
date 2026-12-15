@@ -17,7 +17,7 @@ final class BuyerCapabilities extends Model {
      */
     public function getCanUpdateDelivery(): ?bool { return $this->get('can_update_delivery'); }
     public function hasCanUpdateDelivery(): bool { return $this->has('can_update_delivery'); }
-    /** Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive", "missing_features", "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other". [] (Value): string.  Value enum: "too_expensive", "missing_features", "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
+    /** Reasons a buyer can choose from when canceling, in the order shown. A buyer must omit cancellation_reason_code when the list is empty. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive", "missing_features", "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other". [] (Value): string.  Value enum: "too_expensive", "missing_features", "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
      * @return ?list<string>
      */
     public function getCancellationReasons(): ?array { return $this->get('cancellation_reasons'); }

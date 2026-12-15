@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PaymentReviewRiskPreviousAttributes to PlatformFee
+# PaymentReviewOpenedInstalledMerchantsEvent to PendingPaymentActionPaymentIntentSubjectPreviousAttributes
 
+- [PaymentReviewOpenedInstalledMerchantsEvent](PaymentReviewOpenedInstalledMerchantsEvent.md)
+- [PaymentReviewOpenedMerchantEvent](PaymentReviewOpenedMerchantEvent.md)
+- [PaymentReviewPaymentSummary](PaymentReviewPaymentSummary.md)
+- [PaymentReviewPaymentSummaryPreviousAttributes](PaymentReviewPaymentSummaryPreviousAttributes.md)
+- [PaymentReviewReopenedInstalledMerchantsEvent](PaymentReviewReopenedInstalledMerchantsEvent.md)
+- [PaymentReviewReopenedMerchantEvent](PaymentReviewReopenedMerchantEvent.md)
+- [PaymentReviewResolutionFailure](PaymentReviewResolutionFailure.md)
+- [PaymentReviewResolutionFailurePreviousAttributes](PaymentReviewResolutionFailurePreviousAttributes.md)
+- [PaymentReviewResponse](PaymentReviewResponse.md)
+- [PaymentReviewRisk](PaymentReviewRisk.md)
 - [PaymentReviewRiskPreviousAttributes](PaymentReviewRiskPreviousAttributes.md)
 - [PaymentRisk](PaymentRisk.md)
 - [PaymentRiskPreviousAttributes](PaymentRiskPreviousAttributes.md)
@@ -92,14 +102,4 @@
 - [PendingPaymentAction](PendingPaymentAction.md)
 - [PendingPaymentActionPaymentIntentSubject](PendingPaymentActionPaymentIntentSubject.md)
 - [PendingPaymentActionPaymentIntentSubjectPreviousAttributes](PendingPaymentActionPaymentIntentSubjectPreviousAttributes.md)
-- [PendingPaymentActionPreviousAttributes](PendingPaymentActionPreviousAttributes.md)
-- [PendingPaymentActionSetupPaymentSourceSubject](PendingPaymentActionSetupPaymentSourceSubject.md)
-- [PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes](PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes.md)
-- [PendingPaymentActionSubject](PendingPaymentActionSubject.md)
-- [PendingPaymentActionSubjectPreviousAttributes](PendingPaymentActionSubjectPreviousAttributes.md)
-- [PickupFulfillmentDetails](PickupFulfillmentDetails.md)
-- [PickupFulfillmentDetailsPreviousAttributes](PickupFulfillmentDetailsPreviousAttributes.md)
-- [PlaceCheckoutSessionOnAccountRequest](PlaceCheckoutSessionOnAccountRequest.md)
-- [PlaceCheckoutSessionOnAccountRequestInput](PlaceCheckoutSessionOnAccountRequestInput.md)
-- [PlatformFee](PlatformFee.md)
 

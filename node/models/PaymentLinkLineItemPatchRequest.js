@@ -1,15 +1,15 @@
-import { d8505 as c0 } from '../descriptors/data/374.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8875 as c1 } from '../descriptors/data/398.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11027 as c2 } from '../descriptors/data/521.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8857 as c3 } from '../descriptors/data/397.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11044 as c4 } from '../descriptors/data/522.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11049 as c5, d11050 as c6, d11053 as c7, d11054 as c8, d11055 as c9, d11056 as c10, d11057 as c11 } from '../descriptors/data/523.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11058 as c12, d11059 as c13, d11060 as c14, d11061 as c15 } from '../descriptors/data/524.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11027 as d11027 } from '../descriptors/data/521.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8530 as c0 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8910 as c1 } from '../descriptors/data/400.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11071 as c2 } from '../descriptors/data/524.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8893 as c3 } from '../descriptors/data/399.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11088 as c4 } from '../descriptors/data/525.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11093 as c5, d11094 as c6, d11097 as c7, d11098 as c8, d11099 as c9, d11100 as c10, d11101 as c11 } from '../descriptors/data/526.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11102 as c12, d11103 as c13, d11104 as c14, d11105 as c15 } from '../descriptors/data/527.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11071 as d11071 } from '../descriptors/data/524.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11027;
+const read = d11071;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["OrderLineItemTaxRequest"]:c1(),["PaymentLinkLineItemPatchRequest"]:c2(),["PlatformFeeMoney"]:c3(),["SharedCodec2373"]:c4(),["SharedCodec2378"]:c5(),["SharedCodec2379"]:c6(),["SharedCodec2398"]:c7(),["SharedCodec2399"]:c8(),["SharedCodec2400"]:c9(),["SharedCodec2401"]:c10(),["SharedCodec2402"]:c11(),["SharedCodec2403"]:c12(),["SharedCodec2404"]:c13(),["SharedCodec2405"]:c14(),["SharedCodec2406"]:c15()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["OrderLineItemTaxRequest"]:c1(),["PaymentLinkLineItemPatchRequest"]:c2(),["PlatformFeeMoney"]:c3(),["SharedCodec2388"]:c4(),["SharedCodec2393"]:c5(),["SharedCodec2394"]:c6(),["SharedCodec2413"]:c7(),["SharedCodec2414"]:c8(),["SharedCodec2415"]:c9(),["SharedCodec2416"]:c10(),["SharedCodec2417"]:c11(),["SharedCodec2418"]:c12(),["SharedCodec2419"]:c13(),["SharedCodec2420"]:c14(),["SharedCodec2421"]:c15()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makePaymentLinkLineItemPatchRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

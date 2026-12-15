@@ -553,7 +553,7 @@ $result = $client->subscriptions->createLineItem('sub_01ARZ3NDEKTSV4RRFFQ69G5FAV
 
 ### subscriptions.createPaymentRetry
 
-Starts one manual collection attempt on a past-due subscription. Send no body, or an empty object. Poll the returned retry for the outcome.
+Retries collection on a past-due subscription or wakes an incomplete subscription whose first payment is waiting to retry. Send no body, or an empty object. Poll the returned retry for the outcome.
 
 `POST /v1/subscriptions/{subscription_id}/payment-retries`
 

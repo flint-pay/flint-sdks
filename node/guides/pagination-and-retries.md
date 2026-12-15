@@ -1,4 +1,4 @@
-<!-- Package 8.0.0-beta.19; API 2026-09-07 -->
+<!-- Package 8.0.0; API 2026-12-14 -->
 
 # Pagination and retries
 

@@ -9,7 +9,7 @@ namespace Flint;
 final class OrderRefundPreviewResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderRefundPreviewResponse')); }
-    /** Resource, collection, or operation result returned by this request. The estimated amounts an order refund would return to the original tenders.
+    /** Resource, collection, or operation result returned by this request. The estimated refund amounts by original tender and by selected order line.
      * @return OrderRefundPreview
      */
     public function getData(): OrderRefundPreview { return $this->get('data'); }

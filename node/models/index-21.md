@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# InventoryTransferUpdatedInstalledMerchantsEvent to InvoicePaymentAttemptResponse
+# InventoryTransferResult to InvoicePaymentAttemptFailedMerchantEvent
 
+- [InventoryTransferResult](InventoryTransferResult.md)
+- [InventoryTransferResultResponse](InventoryTransferResultResponse.md)
+- [InventoryTransferReturnedInstalledMerchantsEvent](InventoryTransferReturnedInstalledMerchantsEvent.md)
+- [InventoryTransferReturnedMerchantEvent](InventoryTransferReturnedMerchantEvent.md)
 - [InventoryTransferUpdatedInstalledMerchantsEvent](InventoryTransferUpdatedInstalledMerchantsEvent.md)
 - [InventoryTransferUpdatedMerchantEvent](InventoryTransferUpdatedMerchantEvent.md)
 - [Invoice](Invoice.md)
@@ -98,8 +102,4 @@
 - [InvoicePaymentAttemptExpiredMerchantEvent](InvoicePaymentAttemptExpiredMerchantEvent.md)
 - [InvoicePaymentAttemptFailedInstalledMerchantsEvent](InvoicePaymentAttemptFailedInstalledMerchantsEvent.md)
 - [InvoicePaymentAttemptFailedMerchantEvent](InvoicePaymentAttemptFailedMerchantEvent.md)
-- [InvoicePaymentAttemptListResponse](InvoicePaymentAttemptListResponse.md)
-- [InvoicePaymentAttemptProcessingInstalledMerchantsEvent](InvoicePaymentAttemptProcessingInstalledMerchantsEvent.md)
-- [InvoicePaymentAttemptProcessingMerchantEvent](InvoicePaymentAttemptProcessingMerchantEvent.md)
-- [InvoicePaymentAttemptResponse](InvoicePaymentAttemptResponse.md)
 

@@ -25,7 +25,7 @@ import type {
     OnboardingVerifyEmailResult
 } from '../declarations/types-49.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -62,11 +62,12 @@ export type {
     OnboardingStartRequestInput,
     OnboardingVerifyEmailRequest,
     OnboardingVerifyEmailRequestInput,
-    NextAction
+    NextAction,
+    MoneyValue
 } from '../declarations/types-49.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -78,14 +79,14 @@ export type {
     ReadinessAxis,
     ReadinessRecommendation
 } from '../declarations/types-65.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { MoneyValue, MetadataMap } from '../declarations/types-48.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { CreateOnboardingAccessLinkRequestInput, CreateOnboardingAccessLinkRequest } from '../declarations/types-12.js';
 export type { Merchant, MerchantReadiness } from '../declarations/types-47.js';
 export type { ImageAttachment } from '../declarations/types-32.js';
+export type { MetadataMap } from '../declarations/types-48.js';
 export type { PaymentsAccount } from '../declarations/types-59.js';
 export type { CapabilityReadiness } from '../declarations/types-5.js';
-export type { User } from '../declarations/types-84.js';
+export type { User } from '../declarations/types-85.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-90.js';
 export {

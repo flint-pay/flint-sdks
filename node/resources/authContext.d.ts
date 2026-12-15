@@ -2,7 +2,7 @@ import type { WithResponseInfo } from '../runtime.js';
 import type { AuthContext, AuthContextGetParams, AuthContextResponse } from '../declarations/types-1.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -18,17 +18,16 @@ export type {
     WorkloadIdentitySource
 } from '../runtime.js';
 export type { AuthContextGetParams, AuthContext, AuthContextResponse, AuthMode, AssistantConnectionAuthContext } from '../declarations/types-1.js';
-export type { _SdkWithoutIdempotency, WorkloadIdentityAuthContext } from '../declarations/types-86.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency, WorkloadIdentityAuthContext } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { APIKeyAuthContext } from '../declarations/types-0.js';
 export type { CLILoginAuthContext } from '../declarations/types-5.js';
 export type { PartnerAppAuthContext } from '../declarations/types-54.js';
-export type { OnboardingSessionAuthContext, NextAction } from '../declarations/types-49.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { OnboardingSessionAuthContext, NextAction, MoneyValue } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { MoneyValue } from '../declarations/types-48.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface AuthContextResource {

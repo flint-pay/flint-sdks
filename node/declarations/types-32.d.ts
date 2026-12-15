@@ -1,4 +1,4 @@
-import type { MoneyValuePreviousAttributes, MoneyValue, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
     GiftCardPurchaseRecipient,
     GiftCardProductConfiguration,
@@ -6,21 +6,205 @@ import type {
     GiftCardPurchaseRecipientPreviousAttributes,
     GiftCardFundingSourcePreviousAttributes
 } from './types-31.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ResponseMeta } from './types-68.js';
+import type { ResponseMeta, ResourceReference } from './types-68.js';
 import type { GiftCard, GiftCardFundingSource } from './types-30.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateGiftCardRedemptionRequestInput, CreateGiftCardRequestInput } from './types-11.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { ResourceReference } from './types-67.js';
 import type { AdjustGiftCardBalanceRequestInput } from './types-0.js';
 import type { CashOutGiftCardRequestInput } from './types-5.js';
 import type { CloseGiftCardRequestInput } from './types-8.js';
 import type { FreezeGiftCardRequestInput } from './types-29.js';
 import type { LookupGiftCardRequestInput } from './types-43.js';
-import type { RotateGiftCardCodeRequestInput } from './types-72.js';
-import type { UnfreezeGiftCardRequestInput } from './types-81.js';
-import type { UpdateGiftCardRequestInput } from './types-82.js';
+import type { RotateGiftCardCodeRequestInput } from './types-73.js';
+import type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput } from './types-82.js';
+/**
+ * Recipient of a gift card purchase that you supply: `email`, optional `name` and `message`, and
+ * an optional `send_at` time.
+ */
+export type GiftCardPurchaseRecipientRequestInput = {
+    /**
+     * Email address the gift card is delivered to. The local part before @ must be at most 64
+     * octets (UTF-8 bytes). Format: email. minLength: 1. maxLength: 254. Example:
+     * "buyer@example.com".
+     */
+    "email": string;
+    /** Personal message included with the gift card. minLength: 1. maxLength: 200. */
+    "message"?: string;
+    /**
+     * Name of the person receiving the gift card. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Optional send time between now and 90 days from now. Omission requests immediate recipient
+     * notification after funding. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "send_at"?: string | globalThis.Date;
+    /**
+     * Name to show as the sender in the gift card email, when provided. minLength: 1. maxLength:
+     * 255.
+     */
+    "sender_name"?: string;
+};
+/** An entry in a gift card load's purchase refunds. */
+export type GiftCardPurchaseRefundAllocation = {
+    /**
+     * The part of the amount the buyer paid that this refund or reversal returns. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "consideration_money": MoneyValue;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * ID of the manual payment reversal. Set when this entry reverses a manual payment instead of
+     * refunding a payment. Example: "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_reversal_id"?: string;
+    /**
+     * ID of this entry in the load's purchase refunds. Example:
+     * "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA".
+     */
+    "purchase_refund_allocation_id": string;
+    /**
+     * How the value was restored after the refund failed. `null` when no recovery happened.
+     * Records how value was recovered for a gift card purchase refund, on the original or a
+     * replacement card, with the destinations that received it.
+     */
+    "recovery"?: GiftCardPurchaseRefundRecovery;
+    /**
+     * ID of the refund. `null` when the entry reverses a manual payment, which has no refund.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id": string | null;
+    /**
+     * Whether the refund has succeeded, failed, or is still pending. Value enum: "pending",
+     * "succeeded", "failed".
+     */
+    "status": "pending" | "succeeded" | "failed" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Actual value lots reserved or reversed for this original cash refund. Omitted when all value
+     * remains on the original load. [] (Value): {@link GiftCardPurchaseRefundValueAllocation}. A
+     * gift card load and amount reserved or reversed for a gift card purchase refund.
+     */
+    "value_allocations"?: Array<GiftCardPurchaseRefundValueAllocation>;
+    /**
+     * The unspent face value this entry removes from the load. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "value_money": MoneyValue;
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: int64.
+     */
+    "version": number;
+};
+export type GiftCardPurchaseRefundAllocationPreviousAttributes = {
+    /**
+     * The part of the amount the buyer paid that this refund or reversal returns. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "consideration_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * ID of the manual payment reversal. Set when this entry reverses a manual payment instead of
+     * refunding a payment. anyOf[1] (Value): string. ID of the manual payment reversal. Set when
+     * this entry reverses a manual payment instead of refunding a payment. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
+     */
+    "order_manual_reversal_id"?: ((string) | (null));
+    /**
+     * ID of this entry in the load's purchase refunds. anyOf[1] (Value): string. ID of this entry
+     * in the load's purchase refunds. Example: "gcpra_01KEZF7C00HJZ2YP6AENMZK5KA". anyOf[2]
+     * (Value): null.
+     */
+    "purchase_refund_allocation_id"?: ((string) | (null));
+    /**
+     * How the value was restored after the refund failed. `null` when no recovery happened.
+     * anyOf[1] (Value): {@link GiftCardPurchaseRefundRecoveryPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "recovery"?: ((GiftCardPurchaseRefundRecoveryPreviousAttributes) | (null));
+    /**
+     * ID of the refund. `null` when the entry reverses a manual payment, which has no refund.
+     * anyOf[1] (Value): string. ID of the refund. `null` when the entry reverses a manual payment,
+     * which has no refund. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
+     */
+    "refund_id"?: ((string) | (null));
+    /**
+     * Whether the refund has succeeded, failed, or is still pending. Value enum: "pending",
+     * "succeeded", "failed". anyOf[1] (Value): string. Whether the refund has succeeded, failed,
+     * or is still pending. Value enum: "pending", "succeeded", "failed". anyOf[2] (Value): null.
+     */
+    "status"?: (("pending" | "succeeded" | "failed" | (string & {})) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Actual value lots reserved or reversed for this original cash refund. Omitted when all value
+     * remains on the original load. anyOf[1] (Value): Array of {@link
+     * GiftCardPurchaseRefundValueAllocationPreviousAttributes}. Actual value lots reserved or
+     * reversed for this original cash refund. Omitted when all value remains on the original load.
+     * anyOf[1][] (Value): {@link GiftCardPurchaseRefundValueAllocationPreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "value_allocations"?: ((Array<GiftCardPurchaseRefundValueAllocationPreviousAttributes>) | (null));
+    /**
+     * The unspent face value this entry removes from the load. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "value_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. anyOf[1] (Value): integer. Current version of this
+     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
+     * stale write. Format: int64. anyOf[2] (Value): null.
+     */
+    "version"?: ((number) | (null));
+};
+/**
+ * Records how value was recovered for a gift card purchase refund, on the original or a
+ * replacement card, with the destinations that received it.
+ */
+export type GiftCardPurchaseRefundRecovery = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Where the restored value went. Value enum: "original", "replacement". */
+    "destination": "original" | "replacement" | (string & {});
+    /**
+     * The cards and loads that received the restored value. [] (Value): {@link
+     * GiftCardPurchaseRefundRecoveryDestination}. A gift card and load that received recovered
+     * value in a gift card purchase refund recovery, with the amount.
+     */
+    "destinations": Array<GiftCardPurchaseRefundRecoveryDestination>;
+};
+/**
+ * A gift card and load that received recovered value in a gift card purchase refund recovery, with
+ * the amount.
+ */
+export type GiftCardPurchaseRefundRecoveryDestination = {
+    /** ID of the gift card that received the value. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
+    "gift_card_id": string;
+    /** ID of the load that holds the value. Example: "gcl_01KEZF7C00YJED2857SE0J6KWC". */
+    "gift_card_load_id": string;
+    /**
+     * The value restored to the card. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "value_money": MoneyValue;
+};
 export type GiftCardPurchaseRefundRecoveryDestinationPreviousAttributes = {
     /**
      * ID of the gift card that received the value. anyOf[1] (Value): string. ID of the gift card
@@ -5270,132 +5454,3 @@ export type ImageAttachment = {
     /** Image width in pixels, when known. Format: int32. */
     "width": number;
 };
-export type ImageAttachmentPreviousAttributes = {
-    /**
-     * Alternative text describing the image for accessibility. anyOf[1] (Value): string.
-     * Alternative text describing the image for accessibility. anyOf[2] (Value): null.
-     */
-    "alt"?: ((string) | (null));
-    /**
-     * Identifier of the file attached as this image. anyOf[1] (Value): string. Identifier of the
-     * file attached as this image. Example: "file_01KEZF7C00BZ179303GY9R0P03". anyOf[2] (Value):
-     * null.
-     */
-    "file_id"?: ((string) | (null));
-    /**
-     * Image height in pixels, when known. anyOf[1] (Value): integer. Image height in pixels, when
-     * known. Format: int32. anyOf[2] (Value): null.
-     */
-    "height"?: ((number) | (null));
-    /**
-     * Caller-owned reference identifying this attachment within its gallery. anyOf[1] (Value):
-     * string. Caller-owned reference identifying this attachment within its gallery. minLength: 1.
-     * maxLength: 255. anyOf[2] (Value): null.
-     */
-    "source_reference"?: ((string) | (null));
-    /** URL of the image. anyOf[1] (Value): string. URL of the image. anyOf[2] (Value): null. */
-    "url"?: ((string) | (null));
-    /**
-     * Image width in pixels, when known. anyOf[1] (Value): integer. Image width in pixels, when
-     * known. Format: int32. anyOf[2] (Value): null.
-     */
-    "width"?: ((number) | (null));
-};
-/** The `File` variant of `ImageInput`. */
-export type ImageInputFile = ({
-    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
-    "alt"?: string;
-    /**
-     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
-     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id": string;
-    /**
-     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
-     * preserved. minLength: 1. maxLength: 255.
-     */
-    "source_reference"?: string;
-    /**
-     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
-     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
-     * another fetch. Flint doesn't download a source_url again while the image it produced is
-     * still in this field. minLength: 1. maxLength: 8192.
-     */
-    "source_url"?: string;
-});
-/** The `File` variant of `ImageInput`. */
-export type ImageInputFileInput = ({
-    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
-    "alt"?: string;
-    /**
-     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
-     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id": string;
-    /**
-     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
-     * preserved. minLength: 1. maxLength: 255.
-     */
-    "source_reference"?: string;
-    /**
-     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
-     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
-     * another fetch. Flint doesn't download a source_url again while the image it produced is
-     * still in this field. minLength: 1. maxLength: 8192.
-     */
-    "source_url"?: string;
-})
-    & (({
-    "source_url"?: never;
-}));
-/** The `Source URL` variant of `ImageInput`. */
-export type ImageInputSourceURL = ({
-    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
-    "alt"?: string;
-    /**
-     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
-     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id"?: string;
-    /**
-     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
-     * preserved. minLength: 1. maxLength: 255.
-     */
-    "source_reference"?: string;
-    /**
-     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
-     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
-     * another fetch. Flint doesn't download a source_url again while the image it produced is
-     * still in this field. minLength: 1. maxLength: 8192.
-     */
-    "source_url": string;
-});
-/** The `Source URL` variant of `ImageInput`. */
-export type ImageInputSourceURLInput = ({
-    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
-    "alt"?: string;
-    /**
-     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
-     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id"?: string;
-    /**
-     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
-     * preserved. minLength: 1. maxLength: 255.
-     */
-    "source_reference"?: string;
-    /**
-     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
-     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
-     * another fetch. Flint doesn't download a source_url again while the image it produced is
-     * still in this field. minLength: 1. maxLength: 8192.
-     */
-    "source_url": string;
-})
-    & (({
-    "file_id"?: never;
-}));

@@ -1,1 +1,1 @@
-{"shared":"OrderRefundPreview","dependencies":["MoneyValue","OrderRefundPreview"]}
+{"shared":"OrderRefundPreview","dependencies":["MoneyValue","OrderRefundPreview","OrderRefundPreviewLineAmount"]}

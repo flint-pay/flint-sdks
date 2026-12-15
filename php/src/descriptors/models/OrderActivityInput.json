@@ -1,1 +1,1 @@
-{"shared":"OrderActivity","dependencies":["MoneyValue","OrderActivity","PaymentActivityActor","ResourceType","SharedCodec2103","SignedMoney"]}
+{"shared":"OrderActivity","dependencies":["MoneyValue","OrderActivity","PaymentActivityActor","ResourceType","SharedCodec2115","SignedMoney"]}

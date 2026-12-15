@@ -53,6 +53,7 @@ The eligibility check. Present when `mode` is `eligibility`. The result of check
 | `refund_estimate` | Required | [ReturnRefundEstimate](../models/ReturnRefundEstimate.md#returnrefundestimate) or null | Estimate for selected eligible quantities requested as refund, or with no requested resolution when refund is allowed. Also includes explicitly requested eligible store credit. Null when no selected line qualifies for refund or store credit. The store's inspection and its final decision can change the refund. Nothing is reserved. |
 | `selection` | Required | object and Alternative shapes (see declared variants) | The selection the preview was run for. Which order lines to check for return eligibility: all remaining fulfilled lines, or a specific list of lines. `selection`: [declared alternatives](../models/BuyerReturnPreviewResponse.md#buyerreturnpreviewresponsedataeligibility-fields-1selection). |
 | `status` | Required | string | Overall result for the selection. `review_required` when the lines differ. Values: `"eligible"`, `"ineligible"`, `"review_required"`. |
+| `unavailable_resolution_types` | Optional | Array of [ReturnResolutionUnavailability](../models/ReturnResolutionUnavailability.md#returnresolutionunavailability) | Resolutions the order's current payments cannot fund, regardless of return policy. Empty when payments allow every resolution type. A type excluded only by policy may still be available through a merchant_discretion override. |
 
 ### CreateReturnPreviewResponse.data.eligibility fields 1.line_items[]
 
@@ -102,6 +103,7 @@ How the policy judged this line. Whether a return line is eligible under policy,
 | `return_policy_revision_id` | Optional | string | ID of the policy revision that judged the line. Absent when none matched. Example: `"rpolv_01KEZF7C007AWH6P4QC14Q25TC"`. |
 | `return_shipping_payer` | Required | string or null | Who pays return shipping under the policy. Null when the line is not eligible, requires no merchandise return, or the policy does not specify a payer. This field does not promise a prepaid label. Values: `"merchant"`, `"buyer"`, `null`. |
 | `status` | Required | string | Whether the policy lets the buyer return this. `review_required` means the merchant decides. Values: `"eligible"`, `"ineligible"`, `"review_required"`. |
+| `unavailable_resolution_types` | Optional | Array of [ReturnResolutionUnavailability](../models/ReturnResolutionUnavailability.md#returnresolutionunavailability) | Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. |
 
 #### CreateReturnPreviewResponse.data.eligibility fields 1.line_items[].eligibility reason values
 

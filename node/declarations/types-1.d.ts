@@ -1,31 +1,24 @@
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
 import type { APIKeyAuthContext } from './types-0.js';
 import type { CLILoginAuthContext } from './types-5.js';
-import type { OnboardingSessionAuthContext } from './types-49.js';
+import type { OnboardingSessionAuthContext, MoneyValue, MoneyMovementListMeta, MoneyValuePreviousAttributes } from './types-49.js';
 import type { PartnerAppAuthContext } from './types-54.js';
-import type { WorkloadIdentityAuthContext } from './types-86.js';
+import type { WorkloadIdentityAuthContext } from './types-87.js';
 import type { InputValue } from '../runtime.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { ResponseMeta, ReturnActor } from './types-68.js';
+import type { ResponseMeta, ResourceReference, ResourceReferencePreviousAttributes, ReturnActor } from './types-68.js';
 import type { Credentials } from './types-16.js';
-import type {
-    MoneyValue,
-    MoneyMovementListMeta,
-    MerchantWebhookEnvelope,
-    MoneyValuePreviousAttributes,
-    MetadataMap,
-    ModifierSet
-} from './types-48.js';
 import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-67.js';
+import type { MerchantWebhookEnvelope, MetadataMap, ModifierSet } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-6.js';
-import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
+import type { ImageAttachment } from './types-32.js';
 import type { InventoryAvailability } from './types-34.js';
+import type { ImageAttachmentPreviousAttributes } from './types-33.js';
 import type { WebhookBundle } from './types-85.js';
 import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
 import type { CreateBundleRequestInput } from './types-9.js';
-import type { UpdateBundleRequestInput } from './types-81.js';
+import type { UpdateBundleRequestInput } from './types-82.js';
 import type { BuyerPauseActionOptions, BuyerPayBalanceActionOptions } from './types-3.js';
 import type { BuyerRetryPaymentActionOptions } from './types-4.js';
 /** The request body for: Apply subscription promotion. */

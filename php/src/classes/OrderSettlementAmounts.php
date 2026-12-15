@@ -40,7 +40,7 @@ final class OrderSettlementAmounts extends Model {
      */
     public function getNetCollectedMoney(): SignedMoney { return $this->get('net_collected_money'); }
     public function hasNetCollectedMoney(): bool { return $this->has('net_collected_money'); }
-    /** Money collected beyond what the order is owed and not yet refunded. Write-offs do not create overpayments, and neither does value order edits removed: an edit's unrefunded_money reports what it still owes the buyer. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Money collected beyond what the order is owed and still held: not refunded and not taken back by a lost dispute or bank return. Write-offs do not create overpayments, and neither does value order edits removed: an edit's unrefunded_money reports what it still owes the buyer. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getOverpaidMoney(): MoneyValue { return $this->get('overpaid_money'); }

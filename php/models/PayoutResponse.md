@@ -105,7 +105,7 @@ The payout destination, inlined when you request expand=payout_destination. null
 | `bank_name` | Conditional | string | Name of the bank, when your processor reports it. |
 | `country` | Conditional | string | ISO 3166-1 alpha-2 country code. minLength: `2`. maxLength: `2`. pattern: `^[A-Z]{2}$`. Example: `"US"`. |
 | `created_at` | Conditional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `currency` | Conditional | string | ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
+| `currency` | Conditional | string | Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
 | `is_default_for_currency` | Conditional | boolean | Whether this is the default destination for its currency. Scheduled payouts, and payouts created without payout_destination_id, go to the default, and only an active destination can be it. |
 | `last4` | Conditional | string | Last four digits of the account or card number. |
 | `payout_destination_id` | Conditional | string | Unique identifier for this payout destination, prefixed `pdest_`. Example: `"pdest_01KEZF7C00M55HZDZXZP6YVE6B"`. |
@@ -118,8 +118,8 @@ The payout destination, inlined when you request expand=payout_destination. null
 
 anyOf ExpandedPayoutDestinationSummary: A payout destination's summary fields, such as type, bank name, last four digits, and status, returned when the destination is expanded..
 
-- Required: `available_payout_methods`, `currency`, `is_default_for_currency`, `payout_destination_id`, `status`, `type`, `version`.
-- Optional: `bank_name`, `country`, `created_at`, `last4`, `updated_at`.
+- Required: `available_payout_methods`, `is_default_for_currency`, `payout_destination_id`, `status`, `type`, `version`.
+- Optional: `bank_name`, `country`, `created_at`, `currency`, `last4`, `updated_at`.
 
 ### PayoutResponse.data.payout_destination variant 2
 

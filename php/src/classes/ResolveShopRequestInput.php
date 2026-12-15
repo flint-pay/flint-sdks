@@ -2,14 +2,21 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read string $cart_key
  * @property-read string $client_reference
  * @property-read list<ResolveShopLineItemRequestInput|array<array-key, mixed>|\stdClass> $line_items
  * @property-read PaymentLinkResolvePrefillRequestInput|array<array-key, mixed>|\stdClass $prefill
  * @property-read string $resolution_context
  * Presence-aware input; omitted fields throw when accessed. */
 final class ResolveShopRequestInput extends Model {
-    /** @param array{'client_reference'?: string, 'line_items': list<ResolveShopLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'prefill'?: PaymentLinkResolvePrefillRequestInput|array<array-key, mixed>|\stdClass, 'resolution_context': string}|object $values */
+    /** @param array{'cart_key'?: string, 'client_reference'?: string, 'line_items': list<ResolveShopLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'prefill'?: PaymentLinkResolvePrefillRequestInput|array<array-key, mixed>|\stdClass, 'resolution_context': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ResolveShopRequestInput')); }
+    /** Private random UUID version 4 shared by all checkout starts for one cart. Later resolves with the same lines reuse its open checkout across resolution contexts and idempotency keys. Changing the lines replaces the checkout only when its previous order can safely close unpaid. Use a fresh key for a new cart after the order is paid or placed. Format: uuid. minLength: 1.
+     * @return string
+     * @throws SdkError When cart_key is omitted; use hasCartKey() or valueOrDefault().
+     */
+    public function getCartKey(): string { return $this->get('cart_key'); }
+    public function hasCartKey(): bool { return $this->has('cart_key'); }
     /** Buyer or cart reference copied to the order and checkout session. minLength: 1. maxLength: 255.
      * @return string
      * @throws SdkError When client_reference is omitted; use hasClientReference() or valueOrDefault().

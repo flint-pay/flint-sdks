@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# CustomerSessionInput to DeliveryCustomerSegmentConditionPreviousAttributesInput
+# CustomerReceivablesInput to DeliveryCustomerBooleanConditionInput
 
+- [CustomerReceivablesInput](CustomerReceivablesInput.md)
+- [CustomerReceivablesPreviousAttributesInput](CustomerReceivablesPreviousAttributesInput.md)
+- [CustomerResponseInput](CustomerResponseInput.md)
 - [CustomerSessionInput](CustomerSessionInput.md)
 - [CustomerSessionResponseInput](CustomerSessionResponseInput.md)
 - [CustomerSessionsRevocationInput](CustomerSessionsRevocationInput.md)
@@ -99,7 +102,4 @@
 - [DeliveryCountryConditionPreviousAttributesInput](DeliveryCountryConditionPreviousAttributesInput.md)
 - [DeliveryCountryConditionRequestInput](DeliveryCountryConditionRequestInput.md)
 - [DeliveryCustomerBooleanConditionInput](DeliveryCustomerBooleanConditionInput.md)
-- [DeliveryCustomerBooleanConditionPreviousAttributesInput](DeliveryCustomerBooleanConditionPreviousAttributesInput.md)
-- [DeliveryCustomerSegmentConditionInput](DeliveryCustomerSegmentConditionInput.md)
-- [DeliveryCustomerSegmentConditionPreviousAttributesInput](DeliveryCustomerSegmentConditionPreviousAttributesInput.md)
 

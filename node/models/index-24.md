@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# LookupGiftCardRequest to LoyaltyTransactionResponse
+# LocationListResponse to LoyaltyTransactionCreatedInstalledMerchantsEvent
 
+- [LocationListResponse](LocationListResponse.md)
+- [LocationResponse](LocationResponse.md)
+- [LookupEmailPreferencesRequest](LookupEmailPreferencesRequest.md)
+- [LookupEmailPreferencesRequestInput](LookupEmailPreferencesRequestInput.md)
 - [LookupGiftCardRequest](LookupGiftCardRequest.md)
 - [LookupGiftCardRequestInput](LookupGiftCardRequestInput.md)
 - [LookupLicenseKeyRequest](LookupLicenseKeyRequest.md)
@@ -98,8 +102,4 @@
 - [LoyaltySpendEarningRuleUpdateRequestInput](LoyaltySpendEarningRuleUpdateRequestInput.md)
 - [LoyaltyTransaction](LoyaltyTransaction.md)
 - [LoyaltyTransactionCreatedInstalledMerchantsEvent](LoyaltyTransactionCreatedInstalledMerchantsEvent.md)
-- [LoyaltyTransactionCreatedMerchantEvent](LoyaltyTransactionCreatedMerchantEvent.md)
-- [LoyaltyTransactionEarning](LoyaltyTransactionEarning.md)
-- [LoyaltyTransactionListResponse](LoyaltyTransactionListResponse.md)
-- [LoyaltyTransactionResponse](LoyaltyTransactionResponse.md)
 

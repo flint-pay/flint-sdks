@@ -4,6 +4,8 @@ import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     Ticket,
     TicketListResponse,
+    TicketLookup,
+    TicketLookupResponse,
     TicketResponse,
     TicketWithAdmissionCode,
     TicketWithAdmissionCodeResponse,
@@ -16,7 +18,7 @@ import type {
     TicketsUpdateParams,
     TicketsVoidParams
 } from '../declarations/types-81.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -39,36 +41,38 @@ export type {
     TicketsListParams,
     TicketListResponse,
     TicketsLookupParams,
+    TicketLookup,
+    TicketLookupResponse,
     TicketsRotateCodeParams,
     TicketWithAdmissionCode,
     TicketWithAdmissionCodeResponse,
     TicketsUndoCheckInParams,
     TicketsUpdateParams,
     TicketsVoidParams,
+    TicketLookupEvent,
     TicketVersionRequestInput
 } from '../declarations/types-81.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CheckInTicketRequestInput, CheckoutBuyerContact, CheckInTicketRequest } from '../declarations/types-6.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ExpandedOrderSummary } from '../declarations/types-28.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
-export type { PricingAmounts } from '../declarations/types-61.js';
-export type { MoneyValue } from '../declarations/types-48.js';
+export type { PricingAmounts } from '../declarations/types-62.js';
+export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
 export type { SettlementAmounts } from '../declarations/types-73.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { LookupTicketRequestInput, LookupTicketRequest } from '../declarations/types-43.js';
-export type { UpdateTicketRequestInput, UpdateTicketRequest } from '../declarations/types-84.js';
-export { makeCheckInTicketRequest } from '../declarations/types-87.js';
+export type { UpdateTicketRequestInput, UpdateTicketRequest } from '../declarations/types-85.js';
+export { makeCheckInTicketRequest } from '../declarations/types-88.js';
 export { makeLookupTicketRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeTicketVersionRequest } from '../declarations/types-101.js';
-export { makeUpdateTicketRequest } from '../declarations/types-102.js';
+export { makeUpdateTicketRequest } from '../declarations/types-103.js';
 export interface TicketsResource {
     /**
  * Admits an issued ticket. Concurrent check-ins of one ticket admit it once: the others return 409
@@ -137,7 +141,8 @@ export interface TicketsResource {
  * Looks up an admission code in the authenticated merchant and environment, including voided
  * tickets. ASCII lowercase, spaces and hyphens are accepted; O maps to 0 and I/L to 1. Malformed
  * codes return 400 INVALID_REQUEST with detail INVALID_VALUE; an unknown or foreign code returns
- * 404 RESOURCE_NOT_FOUND at admission_code. The code is never returned.
+ * 404 RESOURCE_NOT_FOUND at admission_code. The code is never returned. Dashboard check-in staff
+ * also receive the event's name, date and time zone when available.
  *
  * `POST /v1/tickets/lookup`
  * @see https://developers.withflintpay.com/docs/api/tickets#lookupTicket
@@ -145,7 +150,7 @@ export interface TicketsResource {
  * @example
  * client.tickets.lookup({admission_code: "0123456789AB1234"})
  */
-    lookup(params: TicketsLookupParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<Ticket, TicketResponse>>;
+    lookup(params: TicketsLookupParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<TicketLookup, TicketLookupResponse>>;
     /**
  * Replaces the ticket's admission code and returns the new code once, in admission_code. The old
  * code stops working immediately. Use it to deliver tickets yourself with send_ticket_emails

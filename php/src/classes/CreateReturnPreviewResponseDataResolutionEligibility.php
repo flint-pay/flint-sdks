@@ -9,9 +9,10 @@ namespace Flint;
  * @property-read ReturnRefundEstimate|null $refund_estimate
  * @property-read CreateReturnPreviewResponseDataResolutionEligibilitySelectionAllRemainingFulfilled|CreateReturnPreviewResponseDataResolutionEligibilitySelectionLineItems|\stdClass $selection
  * @property-read string $status
+ * @property-read ?list<CreateReturnPreviewResponseDataResolutionEligibilityUnavailableResolutionTypesItem> $unavailable_resolution_types
  * Presence-aware response; omitted optional fields return null. */
 final class CreateReturnPreviewResponseDataResolutionEligibility extends Model {
-    /** @param array{'evaluated_at': string, 'line_items': list<mixed>, 'order_id': string, 'policy_evaluation': mixed, 'refund_estimate': mixed, 'selection': mixed, 'status': string, ...}|object $values */
+    /** @param array{'evaluated_at': string, 'line_items': list<mixed>, 'order_id': string, 'policy_evaluation': mixed, 'refund_estimate': mixed, 'selection': mixed, 'status': string, 'unavailable_resolution_types'?: list<mixed>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateReturnPreviewResponseDataResolutionEligibility')); }
     /** RFC3339 timestamp. Format: date-time.
      * @return string
@@ -48,4 +49,9 @@ final class CreateReturnPreviewResponseDataResolutionEligibility extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Resolutions the order's current payments cannot fund, regardless of return policy. Empty when payments allow every resolution type. A type excluded only by policy may still be available through a merchant_discretion override. [] (Value): {@see CreateReturnPreviewResponseDataResolutionEligibilityUnavailableResolutionTypesItem}. One resolution type the order's current payments rule out.
+     * @return ?list<CreateReturnPreviewResponseDataResolutionEligibilityUnavailableResolutionTypesItem>
+     */
+    public function getUnavailableResolutionTypes(): ?array { return $this->get('unavailable_resolution_types'); }
+    public function hasUnavailableResolutionTypes(): bool { return $this->has('unavailable_resolution_types'); }
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/flint-pay/sdk-generator/4e727e1e3027cc354518aee1332545b9b968f05f/sdk-config.schema.json",
-  "version": "8.0.0-beta.19",
+  "version": "8.0.0",
   "npm": {
     "name": "@flintpay/node",
     "access": "public"
@@ -673,6 +673,7 @@
   },
   "models": {
     "Money": "MoneyValue",
+    "OrderReadSettlementAmounts": "OrderSettlementDetails",
     "Return": "ReturnResource",
     "DeliveryCalculatedPricingStrategyInput": "DeliveryCalculatedPricingStrategyRequest",
     "DeliveryDistanceUnitPriceInput": "DeliveryDistanceUnitPriceRequest",
@@ -888,7 +889,7 @@
   },
   "apiVersion": {
     "header": "Flint-Version",
-    "value": "2026-09-07"
+    "value": "2026-12-14"
   },
   "documentation": {
     "overview": "The client sends requests to `https://api.withflintpay.com`, which serves sandbox and live mode: a `flint_test_` key runs in your sandbox, a `flint_live_` key in live mode. See the [Flint SDK guide](https://developers.withflintpay.com/docs/guides/sdks) for setup and integration guides, and the [changelog](https://github.com/flint-pay/flint-sdks/blob/main/CHANGELOG.md) for release history.\n\nGenerated with [Flint's SDK generator](https://github.com/flint-pay/sdk-generator).",
@@ -9642,6 +9643,26 @@
         "payloadPath": null
       },
       "idempotency": false,
+      "retry": {
+        "maxAttempts": 3
+      }
+    },
+    "createCheckoutSessionMountToken": {
+      "pagination": false,
+      "idempotency": {
+        "auto": true,
+        "autoKeyPrefix": "flint-sdk-"
+      },
+      "retry": {
+        "maxAttempts": 3
+      }
+    },
+    "createReturnResolutionPaymentLink": {
+      "pagination": false,
+      "idempotency": {
+        "auto": true,
+        "autoKeyPrefix": "flint-sdk-"
+      },
       "retry": {
         "maxAttempts": 3
       }

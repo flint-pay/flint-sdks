@@ -2,7 +2,7 @@ import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { Settings, SettingsGetEffectiveParams, SettingsGetParams, SettingsResponse, SettingsUpdateParams } from '../declarations/types-73.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -18,8 +18,8 @@ export type {
     WorkloadIdentitySource
 } from '../runtime.js';
 export type { SettingsGetEffectiveParams, Settings, SettingsResponse, SettingsGetParams, SettingsUpdateParams } from '../declarations/types-73.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions, CheckoutSettings, CheckoutSettingsRequestInput } from '../declarations/types-8.js';
 export type {
     AuthMode,
@@ -78,12 +78,13 @@ export type {
     InvoiceReminderPolicyInput,
     InvoiceReminderRuleInput
 } from '../declarations/types-39.js';
-export type { MoneyValue, MetadataMap, MoneyValueInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
 export type { Address, AddressRequestInput, AddressRequest } from '../declarations/types-0.js';
 export type { LegalSettings, LegalSettingsRequestInput, LegalSettingsRequest } from '../declarations/types-41.js';
+export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { PaymentLimitSettings, PaymentLimitSettingsPatchInput } from '../declarations/types-57.js';
 export type { PaymentSettings, PaymentSettingsPatchInput, PaymentSettingsPatch } from '../declarations/types-59.js';
-export type { StatementDescriptorStatus } from '../declarations/types-74.js';
+export type { StatementDescriptorStatus } from '../declarations/types-75.js';
 export type { PromotionSettings, PromotionSettingsRequestInput } from '../declarations/types-64.js';
 export type {
     ReceiptSettings,
@@ -91,20 +92,14 @@ export type {
     ReceiptSettingsPatchInput,
     ReceiptSettingsPatch
 } from '../declarations/types-65.js';
-export type { SubscriptionSettings, SubscriptionSettingsRequestInput } from '../declarations/types-78.js';
-export type {
-    TaxSettings,
-    TaxDefaultCalculation,
-    TaxIdentity,
-    TaxSettingsRequestInput,
-    TaxDefaultCalculationRequestInput,
-    TaxIdentityPatchInput
-} from '../declarations/types-80.js';
-export type { DocumentTaxID, DocumentTaxIDRequestInput, DisputesAcceptParams } from '../declarations/types-27.js';
-export type { TippingSettings, TippingSettingsPatchInput } from '../declarations/types-81.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { SubscriptionSettings, SubscriptionSettingsRequestInput } from '../declarations/types-79.js';
+export type { TaxSettings, TaxSettingsRequestInput } from '../declarations/types-81.js';
+export type { TaxDefaultCalculation, TaxIdentity, TaxDefaultCalculationRequestInput, TaxIdentityPatchInput } from '../declarations/types-80.js';
+export type { DocumentTaxID, DocumentTaxIDRequestInput } from '../declarations/types-28.js';
+export type { TippingSettings, TippingSettingsPatchInput } from '../declarations/types-82.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { UpdateSettingsRequestInput } from '../declarations/types-84.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export {
     makeAddressRequest,
     makeAutomaticShipmentCompletionSettingsRequest,
@@ -112,11 +107,11 @@ export {
     makeBuyerCapabilitiesRequest,
     makeBuyerPauseCapability,
     makeBuyerRetentionOfferRequest,
-    makeBuyerSkipCapability,
-    makeCheckoutDefaultDeliveryMethodsAllActiveRequest,
-    makeCheckoutDefaultDeliveryMethodsListedRequest
+    makeBuyerSkipCapability
 } from '../declarations/types-87.js';
 export {
+    makeCheckoutDefaultDeliveryMethodsAllActiveRequest,
+    makeCheckoutDefaultDeliveryMethodsListedRequest,
     makeCheckoutDefaultDeliveryMethodsRequest,
     makeCheckoutRecoveryEmailSettingsRequest,
     makeCheckoutSavedPaymentDetailsSettingsRequest,
@@ -128,17 +123,14 @@ export {
     makeCustomerAccountSettingsRequest,
     makeCustomerEmailDeliverySettingsRequest
 } from '../declarations/types-92.js';
-export { makeDocumentTaxIDRequest, makeFulfillmentSettingsRequest } from '../declarations/types-93.js';
+export { makeDocumentTaxIDRequest, makeFulfillmentSettingsRequest, makeInventoryOriginPolicyRequest } from '../declarations/types-94.js';
 export {
-    makeInventoryOriginPolicyRequest,
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
     makeInventoryRoutingSourceRequest,
     makeInventorySettingsRequest,
-    makeInvoiceAutopayRetryPolicy
-} from '../declarations/types-94.js';
-export {
+    makeInvoiceAutopayRetryPolicy,
     makeInvoicePaymentOptionLimitRequest,
     makeInvoicePaymentPolicyRequest,
     makeInvoiceReminderPolicy,
@@ -147,8 +139,8 @@ export {
     makeLegalSettingsRequest
 } from '../declarations/types-95.js';
 export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makePaymentLimitSettingsPatch, makePaymentSettingsPatch } from '../declarations/types-97.js';
-export { makePromotionSettingsRequest, makeReceiptSettingsPatch } from '../declarations/types-98.js';
+export { makePaymentLimitSettingsPatch } from '../declarations/types-97.js';
+export { makePaymentSettingsPatch, makePromotionSettingsRequest, makeReceiptSettingsPatch } from '../declarations/types-98.js';
 export {
     makeSubscriptionSettingsRequest,
     makeTaxDefaultCalculationRequest,

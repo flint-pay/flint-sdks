@@ -1,1 +1,1 @@
-{"shared":"GiftCardTransaction","dependencies":["GiftCardTransaction","MoneyValue","ResourceType","SharedCodec1475","SharedCodec1476","SignedMoney"]}
+{"shared":"GiftCardTransaction","dependencies":["GiftCardTransaction","MoneyValue","ResourceType","SharedCodec1487","SharedCodec1488","SignedMoney"]}

@@ -15,9 +15,10 @@ namespace Flint;
  * @property-read string|null $return_policy_revision_id
  * @property-read string|null $return_shipping_payer
  * @property-read string|null $status
+ * @property-read list<ReturnResolutionUnavailabilityPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null $unavailable_resolution_types
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnLineItemEligibilityPreviousAttributesInput extends Model {
-    /** @param array{'allowed_resolution_types'?: list<string>|null, 'decision_proposal'?: ReturnLineItemDecisionProposalPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'eligible_quantity'?: int|null, 'evaluated_at'?: string|\DateTimeInterface|null, 'expires_at'?: string|\DateTimeInterface|null, 'ineligibility_reason'?: string|null, 'policy_adjustment_proposals'?: list<ReturnPolicyAdjustmentProposalPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'reason'?: string|null, 'reason_message'?: string|null, 'return_policy_id'?: string|null, 'return_policy_revision_id'?: string|null, 'return_shipping_payer'?: string|null, 'status'?: string|null, ...}|object $values */
+    /** @param array{'allowed_resolution_types'?: list<string>|null, 'decision_proposal'?: ReturnLineItemDecisionProposalPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'eligible_quantity'?: int|null, 'evaluated_at'?: string|\DateTimeInterface|null, 'expires_at'?: string|\DateTimeInterface|null, 'ineligibility_reason'?: string|null, 'policy_adjustment_proposals'?: list<ReturnPolicyAdjustmentProposalPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'reason'?: string|null, 'reason_message'?: string|null, 'return_policy_id'?: string|null, 'return_policy_revision_id'?: string|null, 'return_shipping_payer'?: string|null, 'status'?: string|null, 'unavailable_resolution_types'?: list<ReturnResolutionUnavailabilityPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnLineItemEligibilityPreviousAttributesInput')); }
     /** Resolution types the policy allows for this line. [] enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1] (Value): Array of string. Resolution types the policy allows for this line. [] enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1][] (Value): string.  Value enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[2] (Value): null.
      * @return list<string>|null
@@ -97,4 +98,10 @@ final class ReturnLineItemEligibilityPreviousAttributesInput extends Model {
      */
     public function getStatus(): mixed { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. anyOf[1] (Value): Array of {@see ReturnResolutionUnavailabilityPreviousAttributesInput}. Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. anyOf[1][] (Value): {@see ReturnResolutionUnavailabilityPreviousAttributesInput}. anyOf[2] (Value): null.
+     * @return list<ReturnResolutionUnavailabilityPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null
+     * @throws SdkError When unavailable_resolution_types is omitted; use hasUnavailableResolutionTypes() or valueOrDefault().
+     */
+    public function getUnavailableResolutionTypes(): mixed { return $this->get('unavailable_resolution_types'); }
+    public function hasUnavailableResolutionTypes(): bool { return $this->has('unavailable_resolution_types'); }
 }

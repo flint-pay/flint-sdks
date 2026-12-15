@@ -1,5 +1,31 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    InventoryRoutingSourceInputFixedLocationInput,
+    InventoryRoutingSourceInputPolicyInput,
+    InventoryRoutingSourceInputPolicyRevisionInput,
+    InventoryRoutingSourceRequestInput,
+    InventorySettingsRequestInput,
+    InventorySourceSystemRequestInput,
+    InventoryTransferLineRequestInput
+} from './types-36.js';
+import type {
+    InvoiceAutopayRetryPolicyInput,
+    InvoiceCollectionInputAutomaticInput,
+    InvoiceCollectionInputBuyerInitiatedInput,
+    InvoiceCollectionInputExternalInput,
+    InvoiceCollectionInputMerchantDefaultInput,
+    InvoiceCollectionRequestInput
+} from './types-37.js';
+import type {
+    InvoiceLateFeePolicyFixedRequestInput,
+    InvoiceLateFeePolicyPercentageRequestInput,
+    InvoiceLateFeePolicyRequestInput,
+    InvoiceOrderDiscountInput
+} from './types-38.js';
+import type {
+    InvoicePaymentDueInputCustomerDefaultInput,
+    InvoicePaymentDueInputDateInput,
+    InvoicePaymentDueInputMerchantDefaultInput,
     InvoicePaymentDueInputNoneInput,
     InvoicePaymentDueInputPaymentTermsInput,
     InvoicePaymentDueRequestInput,
@@ -51,32 +77,29 @@ import type {
     LoyaltyEarningRuleUpdateRequestInput,
     LoyaltyEarningScheduleRequestInput,
     LoyaltyEnrollmentEarningRuleCreateRequestInput,
-    LoyaltyEnrollmentEarningRuleUpdateRequestInput,
-    LoyaltyItemEarningRuleCreateRequestInput,
-    LoyaltyItemEarningRuleUpdateRequestInput,
-    LoyaltyOrderEarningRuleCreateRequestInput,
-    LoyaltyOrderEarningRuleUpdateRequestInput,
-    LoyaltyPointsNameRequestInput
+    LoyaltyEnrollmentEarningRuleUpdateRequestInput
 } from './types-43.js';
-import type {
-    LoyaltyRewardAmountOffMethodRequestInput,
-    LoyaltyRewardApplicationMethodRequestInput,
-    LoyaltyRewardBuyXGetYMethodRequestInput,
-    LoyaltyRewardDiscountRequestInput,
-    LoyaltyRewardPercentOffMethodRequestInput,
-    LoyaltyRewardPreviewRequestInput,
-    LoyaltyRewardRefRequestInput,
-    LoyaltySpendEarningRuleCreateRequestInput
-} from './types-44.js';
-import type {
-    LoyaltySpendEarningRuleUpdateRequestInput,
-    ManualDiscountRequestInput,
-    MarkFulfillmentNoShowRequestInput,
-    MarkFulfillmentPackedRequestInput,
-    MarkFulfillmentPickedRequestInput,
-    MarkFulfillmentPreparingRequestInput,
-    MarkFulfillmentReadyRequestInput
-} from './types-45.js';
+export declare function makeInventoryRoutingSourceInputFixedLocation(value: InputValue<InventoryRoutingSourceInputFixedLocationInput>): Model<InventoryRoutingSourceInputFixedLocationInput>;
+export declare function makeInventoryRoutingSourceInputPolicy(value: InputValue<InventoryRoutingSourceInputPolicyInput>): Model<InventoryRoutingSourceInputPolicyInput>;
+export declare function makeInventoryRoutingSourceInputPolicyRevision(value: InputValue<InventoryRoutingSourceInputPolicyRevisionInput>): Model<InventoryRoutingSourceInputPolicyRevisionInput>;
+export declare function makeInventoryRoutingSourceRequest(value: InputValue<Exclude<InventoryRoutingSourceRequestInput & object, readonly unknown[]>>): Model<Exclude<InventoryRoutingSourceRequestInput & object, readonly unknown[]>>;
+export declare function makeInventoryRoutingSourceRequest(value: InputValue<InventoryRoutingSourceRequestInput>): Model<InventoryRoutingSourceRequestInput>;
+export declare function makeInventorySettingsRequest(value: InputValue<InventorySettingsRequestInput>): Model<InventorySettingsRequestInput>;
+export declare function makeInventorySourceSystemRequest(value: InputValue<InventorySourceSystemRequestInput>): Model<InventorySourceSystemRequestInput>;
+export declare function makeInventoryTransferLineRequest(value: InputValue<InventoryTransferLineRequestInput>): Model<InventoryTransferLineRequestInput>;
+export declare function makeInvoiceAutopayRetryPolicy(value: InputValue<InvoiceAutopayRetryPolicyInput>): Model<InvoiceAutopayRetryPolicyInput>;
+export declare function makeInvoiceCollectionInputAutomatic(value: InputValue<InvoiceCollectionInputAutomaticInput>): Model<InvoiceCollectionInputAutomaticInput>;
+export declare function makeInvoiceCollectionInputBuyerInitiated(value: InputValue<InvoiceCollectionInputBuyerInitiatedInput>): Model<InvoiceCollectionInputBuyerInitiatedInput>;
+export declare function makeInvoiceCollectionInputExternal(value: InputValue<InvoiceCollectionInputExternalInput>): Model<InvoiceCollectionInputExternalInput>;
+export declare function makeInvoiceCollectionInputMerchantDefault(value: InputValue<InvoiceCollectionInputMerchantDefaultInput>): Model<InvoiceCollectionInputMerchantDefaultInput>;
+export declare function makeInvoiceCollectionRequest(value: InputValue<InvoiceCollectionRequestInput>): Model<InvoiceCollectionRequestInput>;
+export declare function makeInvoiceLateFeePolicyFixedRequest(value: InputValue<InvoiceLateFeePolicyFixedRequestInput>): Model<InvoiceLateFeePolicyFixedRequestInput>;
+export declare function makeInvoiceLateFeePolicyPercentageRequest(value: InputValue<InvoiceLateFeePolicyPercentageRequestInput>): Model<InvoiceLateFeePolicyPercentageRequestInput>;
+export declare function makeInvoiceLateFeePolicyRequest(value: InputValue<InvoiceLateFeePolicyRequestInput>): Model<InvoiceLateFeePolicyRequestInput>;
+export declare function makeInvoiceOrderDiscount(value: InputValue<InvoiceOrderDiscountInput>): Model<InvoiceOrderDiscountInput>;
+export declare function makeInvoicePaymentDueInputCustomerDefault(value: InputValue<InvoicePaymentDueInputCustomerDefaultInput>): Model<InvoicePaymentDueInputCustomerDefaultInput>;
+export declare function makeInvoicePaymentDueInputDate(value: InputValue<InvoicePaymentDueInputDateInput>): Model<InvoicePaymentDueInputDateInput>;
+export declare function makeInvoicePaymentDueInputMerchantDefault(value: InputValue<InvoicePaymentDueInputMerchantDefaultInput>): Model<InvoicePaymentDueInputMerchantDefaultInput>;
 export declare function makeInvoicePaymentDueInputNone(value: InputValue<InvoicePaymentDueInputNoneInput>): Model<InvoicePaymentDueInputNoneInput>;
 export declare function makeInvoicePaymentDueInputPaymentTerms(value: InputValue<InvoicePaymentDueInputPaymentTermsInput>): Model<InvoicePaymentDueInputPaymentTermsInput>;
 export declare function makeInvoicePaymentDueRequest(value: InputValue<InvoicePaymentDueRequestInput>): Model<InvoicePaymentDueRequestInput>;
@@ -123,24 +146,3 @@ export declare function makeLoyaltyEarningRuleUpdateRequest(value: InputValue<Lo
 export declare function makeLoyaltyEarningScheduleRequest(value: InputValue<LoyaltyEarningScheduleRequestInput>): Model<LoyaltyEarningScheduleRequestInput>;
 export declare function makeLoyaltyEnrollmentEarningRuleCreateRequest(value: InputValue<LoyaltyEnrollmentEarningRuleCreateRequestInput>): Model<LoyaltyEnrollmentEarningRuleCreateRequestInput>;
 export declare function makeLoyaltyEnrollmentEarningRuleUpdateRequest(value: InputValue<LoyaltyEnrollmentEarningRuleUpdateRequestInput>): Model<LoyaltyEnrollmentEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyItemEarningRuleCreateRequest(value: InputValue<LoyaltyItemEarningRuleCreateRequestInput>): Model<LoyaltyItemEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyItemEarningRuleUpdateRequest(value: InputValue<LoyaltyItemEarningRuleUpdateRequestInput>): Model<LoyaltyItemEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyOrderEarningRuleCreateRequest(value: InputValue<LoyaltyOrderEarningRuleCreateRequestInput>): Model<LoyaltyOrderEarningRuleCreateRequestInput>;
-export declare function makeLoyaltyOrderEarningRuleUpdateRequest(value: InputValue<LoyaltyOrderEarningRuleUpdateRequestInput>): Model<LoyaltyOrderEarningRuleUpdateRequestInput>;
-export declare function makeLoyaltyPointsNameRequest(value: InputValue<LoyaltyPointsNameRequestInput>): Model<LoyaltyPointsNameRequestInput>;
-export declare function makeLoyaltyRewardAmountOffMethodRequest(value: InputValue<LoyaltyRewardAmountOffMethodRequestInput>): Model<LoyaltyRewardAmountOffMethodRequestInput>;
-export declare function makeLoyaltyRewardApplicationMethodRequest(value: InputValue<Exclude<LoyaltyRewardApplicationMethodRequestInput & object, readonly unknown[]>>): Model<Exclude<LoyaltyRewardApplicationMethodRequestInput & object, readonly unknown[]>>;
-export declare function makeLoyaltyRewardApplicationMethodRequest(value: InputValue<LoyaltyRewardApplicationMethodRequestInput>): Model<LoyaltyRewardApplicationMethodRequestInput>;
-export declare function makeLoyaltyRewardBuyXGetYMethodRequest(value: InputValue<LoyaltyRewardBuyXGetYMethodRequestInput>): Model<LoyaltyRewardBuyXGetYMethodRequestInput>;
-export declare function makeLoyaltyRewardDiscountRequest(value: InputValue<LoyaltyRewardDiscountRequestInput>): Model<LoyaltyRewardDiscountRequestInput>;
-export declare function makeLoyaltyRewardPercentOffMethodRequest(value: InputValue<LoyaltyRewardPercentOffMethodRequestInput>): Model<LoyaltyRewardPercentOffMethodRequestInput>;
-export declare function makeLoyaltyRewardPreviewRequest(value: InputValue<LoyaltyRewardPreviewRequestInput>): Model<LoyaltyRewardPreviewRequestInput>;
-export declare function makeLoyaltyRewardRefRequest(value: InputValue<LoyaltyRewardRefRequestInput>): Model<LoyaltyRewardRefRequestInput>;
-export declare function makeLoyaltySpendEarningRuleCreateRequest(value: InputValue<LoyaltySpendEarningRuleCreateRequestInput>): Model<LoyaltySpendEarningRuleCreateRequestInput>;
-export declare function makeLoyaltySpendEarningRuleUpdateRequest(value: InputValue<LoyaltySpendEarningRuleUpdateRequestInput>): Model<LoyaltySpendEarningRuleUpdateRequestInput>;
-export declare function makeManualDiscountRequest(value: InputValue<ManualDiscountRequestInput>): Model<ManualDiscountRequestInput>;
-export declare function makeMarkFulfillmentNoShowRequest(value: InputValue<MarkFulfillmentNoShowRequestInput>): Model<MarkFulfillmentNoShowRequestInput>;
-export declare function makeMarkFulfillmentPackedRequest(value: InputValue<MarkFulfillmentPackedRequestInput>): Model<MarkFulfillmentPackedRequestInput>;
-export declare function makeMarkFulfillmentPickedRequest(value: InputValue<MarkFulfillmentPickedRequestInput>): Model<MarkFulfillmentPickedRequestInput>;
-export declare function makeMarkFulfillmentPreparingRequest(value: InputValue<MarkFulfillmentPreparingRequestInput>): Model<MarkFulfillmentPreparingRequestInput>;
-export declare function makeMarkFulfillmentReadyRequest(value: InputValue<MarkFulfillmentReadyRequestInput>): Model<MarkFulfillmentReadyRequestInput>;

@@ -21,7 +21,7 @@ final class BuyerRetryPaymentActionOptionsInput extends Model {
      */
     public function getMaxRetries(): int { return $this->get('max_retries'); }
     public function hasMaxRetries(): bool { return $this->has('max_retries'); }
-    /** Retries left this billing period. Retries the store starts count too. The count starts again when a later billing period becomes past due. Format: int32. minimum: 0. maximum: 3.
+    /** Retries left this billing period, including retries the store started. A failed retry without a payment intent, payment attempt, or recorded payment error does not count. The quota resets when a later billing period becomes past due. Format: int32. minimum: 0. maximum: 3.
      * @return int
      * @throws SdkError When remaining_retries is omitted; use hasRemainingRetries() or valueOrDefault().
      */

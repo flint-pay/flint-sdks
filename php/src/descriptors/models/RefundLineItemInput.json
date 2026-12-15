@@ -1,1 +1,1 @@
-{"shared":"RefundLineItem","dependencies":["MoneyValue","RefundAdjustmentAudit","RefundAdjustmentReasonRequest","RefundLineItem","RefundLineItemAdjustmentIn","RefundLineItemAdjustmentRefundIn","RefundTaxBreakdownRefundIn"]}
+{"shared":"RefundLineItem","dependencies":["MoneyValue","RefundAdjustmentAudit","RefundAdjustmentReasonRequest","RefundLineItem","RefundLineItemAdjustmentIn","RefundLineItemAdjustmentRefundIn","RefundTaxBreakdownRefundIn","SharedCodec229","SharedCodec2795"]}

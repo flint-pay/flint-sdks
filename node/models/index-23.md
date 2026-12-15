@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# InvoiceSettingsPatch to LookupEmailPreferencesRequestInput
+# InvoiceScheduleEntryWriteInstallmentInput to LocationCoordinateRequestInput
 
+- [InvoiceScheduleEntryWriteInstallmentInput](InvoiceScheduleEntryWriteInstallmentInput.md)
+- [InvoiceSentInstalledMerchantsEvent](InvoiceSentInstalledMerchantsEvent.md)
+- [InvoiceSentMerchantEvent](InvoiceSentMerchantEvent.md)
+- [InvoiceSettings](InvoiceSettings.md)
 - [InvoiceSettingsPatch](InvoiceSettingsPatch.md)
 - [InvoiceSettingsPatchInput](InvoiceSettingsPatchInput.md)
 - [InvoiceSettlementAmounts](InvoiceSettlementAmounts.md)
@@ -98,8 +102,4 @@
 - [Location](Location.md)
 - [LocationCoordinate](LocationCoordinate.md)
 - [LocationCoordinateRequestInput](LocationCoordinateRequestInput.md)
-- [LocationListResponse](LocationListResponse.md)
-- [LocationResponse](LocationResponse.md)
-- [LookupEmailPreferencesRequest](LookupEmailPreferencesRequest.md)
-- [LookupEmailPreferencesRequestInput](LookupEmailPreferencesRequestInput.md)
 

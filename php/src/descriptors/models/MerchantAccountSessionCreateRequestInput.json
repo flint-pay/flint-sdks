@@ -1,1 +1,1 @@
-{"shared":"MerchantAccountSessionCreateRequest","dependencies":["MerchantAccountSessionCreateRequest","SharedCodec2010","SharedCodec2011"]}
+{"shared":"MerchantAccountSessionCreateRequest","dependencies":["MerchantAccountSessionCreateRequest","SharedCodec2022","SharedCodec2023"]}

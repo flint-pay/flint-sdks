@@ -16,6 +16,5 @@ $client = new Client(new ClientOptions(
 $result = $client->tickets->lookup([
   'admission_code' => '0123456789AB1234',
 ]);
-echo $result->order_id . PHP_EOL;
-echo $result->order_line_item_id . PHP_EOL;
+echo json_encode($result, JSON_THROW_ON_ERROR) . PHP_EOL;
 $client->close();

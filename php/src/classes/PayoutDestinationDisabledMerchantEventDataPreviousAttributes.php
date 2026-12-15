@@ -43,7 +43,7 @@ final class PayoutDestinationDisabledMerchantEventDataPreviousAttributes extends
      */
     public function getCreatedAt(): string|null { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
-    /** ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value): null.
+    /** Currency of the destination, when known. Uses ISO 4217 currency codes. anyOf[1] (Value): string. Currency of the destination, when known. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getCurrency(): string|null { return $this->get('currency'); }

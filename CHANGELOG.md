@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.0.0
+
+This stable release targets Flint API version `2026-12-14`. The Node and PHP SDKs send that date on requests. Webhook endpoints keep their own API version pin. Review the [migration guide](MIGRATION.md#changes-in-800) if you use SDK 7.x or an 8.0.0 prerelease.
+
 ## 8.0.0-beta.19
 
 Node and PHP target API date `2026-09-07` with Flint commit `b7824430a3f2e0ac30a8b468b1ab21108121d449` and SDK generator commit `4c0f152c9201d790231d2ff72aae8e2bf6763f30`. Install this prerelease from npm `next` or request `8.0.0-beta.19` in Composer.

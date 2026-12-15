@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# GiftCardFundingDispute to GiftCardRestriction
+# GiftCardCustomAmountBoundsRequestInput to GiftCardRedemptionUpdatedMerchantEvent
 
+- [GiftCardCustomAmountBoundsRequestInput](GiftCardCustomAmountBoundsRequestInput.md)
+- [GiftCardFundingDisposition](GiftCardFundingDisposition.md)
+- [GiftCardFundingDispositionListResponse](GiftCardFundingDispositionListResponse.md)
+- [GiftCardFundingDispositionResponse](GiftCardFundingDispositionResponse.md)
 - [GiftCardFundingDispute](GiftCardFundingDispute.md)
 - [GiftCardFundingDisputePreviousAttributes](GiftCardFundingDisputePreviousAttributes.md)
 - [GiftCardFundingLossResolution](GiftCardFundingLossResolution.md)
@@ -98,8 +102,4 @@
 - [GiftCardRedemptionResultResponse](GiftCardRedemptionResultResponse.md)
 - [GiftCardRedemptionUpdatedInstalledMerchantsEvent](GiftCardRedemptionUpdatedInstalledMerchantsEvent.md)
 - [GiftCardRedemptionUpdatedMerchantEvent](GiftCardRedemptionUpdatedMerchantEvent.md)
-- [GiftCardRefundProvenance](GiftCardRefundProvenance.md)
-- [GiftCardRefundProvenancePreviousAttributes](GiftCardRefundProvenancePreviousAttributes.md)
-- [GiftCardResponse](GiftCardResponse.md)
-- [GiftCardRestriction](GiftCardRestriction.md)
 

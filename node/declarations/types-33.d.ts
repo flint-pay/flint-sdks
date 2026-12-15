@@ -1,17 +1,13 @@
-import type { ImageInputFile, ImageInputSourceURL, ImageInputFileInput, ImageInputSourceURLInput } from './types-32.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {
-    MoneyValue,
     MerchantWebhookEnvelope,
-    MoneyValuePreviousAttributes,
-    MoneyValueInput,
     MetadataMap,
     MetadataRequestInput,
     ModifierRequest,
     ModifierRequestInput
 } from './types-48.js';
-import type { ResourceReference } from './types-67.js';
+import type { ResourceReference, ResponseMeta } from './types-68.js';
 import type { ErrorDetail } from './types-28.js';
-import type { ResponseMeta } from './types-68.js';
 import type { GiftCardFundingSource } from './types-30.js';
 import type {
     GiftCardFundingSourceRequestInput,
@@ -20,27 +16,146 @@ import type {
     GiftCardProductConfiguration,
     GiftCardProductConfigurationRequestInput
 } from './types-31.js';
-import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-13.js';
+import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-14.js';
 import type { Dimensions, DimensionsRequestInput, DisputesAcceptParams } from './types-27.js';
-import type {
-    InventoryItemCreateRequest,
-    InventoryItemCreateRequestInput,
-    InventoryLevel,
-    InventoryAllocationPolicyLocation
-} from './types-34.js';
+import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput, InventoryLevel } from './types-34.js';
 import type { LicenseKeyConfigurationRequest, LicenseKeyConfigurationRequestInput } from './types-41.js';
 import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-62.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
 import type { Weight, WeightRequestInput } from './types-86.js';
 import type { InputValue } from '../runtime.js';
-import type {
-    CreateImportEntriesRequestInput,
-    CreateImportRequestInput,
-    CreateInventoryAdjustmentRequestInput,
-    CreateInventoryAllocationPolicyRequestInput
-} from './types-11.js';
+import type { CreateImportEntriesRequestInput, CreateImportRequestInput, CreateInventoryAdjustmentRequestInput } from './types-11.js';
 import type { TextModifierConfigRequest, TextModifierConfigRequestInput } from './types-81.js';
 import type { InventorySourceSystem } from './types-36.js';
+export type ImageAttachmentPreviousAttributes = {
+    /**
+     * Alternative text describing the image for accessibility. anyOf[1] (Value): string.
+     * Alternative text describing the image for accessibility. anyOf[2] (Value): null.
+     */
+    "alt"?: ((string) | (null));
+    /**
+     * Identifier of the file attached as this image. anyOf[1] (Value): string. Identifier of the
+     * file attached as this image. Example: "file_01KEZF7C00BZ179303GY9R0P03". anyOf[2] (Value):
+     * null.
+     */
+    "file_id"?: ((string) | (null));
+    /**
+     * Image height in pixels, when known. anyOf[1] (Value): integer. Image height in pixels, when
+     * known. Format: int32. anyOf[2] (Value): null.
+     */
+    "height"?: ((number) | (null));
+    /**
+     * Caller-owned reference identifying this attachment within its gallery. anyOf[1] (Value):
+     * string. Caller-owned reference identifying this attachment within its gallery. minLength: 1.
+     * maxLength: 255. anyOf[2] (Value): null.
+     */
+    "source_reference"?: ((string) | (null));
+    /** URL of the image. anyOf[1] (Value): string. URL of the image. anyOf[2] (Value): null. */
+    "url"?: ((string) | (null));
+    /**
+     * Image width in pixels, when known. anyOf[1] (Value): integer. Image width in pixels, when
+     * known. Format: int32. anyOf[2] (Value): null.
+     */
+    "width"?: ((number) | (null));
+};
+/** The `File` variant of `ImageInput`. */
+export type ImageInputFile = ({
+    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
+    "alt"?: string;
+    /**
+     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
+     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "file_01KEZF7C00BZ179303GY9R0P03".
+     */
+    "file_id": string;
+    /**
+     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
+     * preserved. minLength: 1. maxLength: 255.
+     */
+    "source_reference"?: string;
+    /**
+     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
+     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
+     * another fetch. Flint doesn't download a source_url again while the image it produced is
+     * still in this field. minLength: 1. maxLength: 8192.
+     */
+    "source_url"?: string;
+});
+/** The `File` variant of `ImageInput`. */
+export type ImageInputFileInput = ({
+    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
+    "alt"?: string;
+    /**
+     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
+     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "file_01KEZF7C00BZ179303GY9R0P03".
+     */
+    "file_id": string;
+    /**
+     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
+     * preserved. minLength: 1. maxLength: 255.
+     */
+    "source_reference"?: string;
+    /**
+     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
+     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
+     * another fetch. Flint doesn't download a source_url again while the image it produced is
+     * still in this field. minLength: 1. maxLength: 8192.
+     */
+    "source_url"?: string;
+})
+    & (({
+    "source_url"?: never;
+}));
+/** The `Source URL` variant of `ImageInput`. */
+export type ImageInputSourceURL = ({
+    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
+    "alt"?: string;
+    /**
+     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
+     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "file_01KEZF7C00BZ179303GY9R0P03".
+     */
+    "file_id"?: string;
+    /**
+     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
+     * preserved. minLength: 1. maxLength: 255.
+     */
+    "source_reference"?: string;
+    /**
+     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
+     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
+     * another fetch. Flint doesn't download a source_url again while the image it produced is
+     * still in this field. minLength: 1. maxLength: 8192.
+     */
+    "source_url": string;
+});
+/** The `Source URL` variant of `ImageInput`. */
+export type ImageInputSourceURLInput = ({
+    /** Alternative text describing the image for accessibility. minLength: 1. maxLength: 512. */
+    "alt"?: string;
+    /**
+     * The ID of a ready file uploaded with POST /v1/files. Send exactly one of source_url or
+     * file_id. minLength: 1. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "file_01KEZF7C00BZ179303GY9R0P03".
+     */
+    "file_id"?: string;
+    /**
+     * An opaque reference for this attachment, unique within its gallery. Whitespace and case are
+     * preserved. minLength: 1. maxLength: 255.
+     */
+    "source_reference"?: string;
+    /**
+     * A public image URL for Flint to fetch, or an untransformed canonical image.url returned by
+     * Flint. Send exactly one of source_url or file_id. Canonical Flint URLs attach without
+     * another fetch. Flint doesn't download a source_url again while the image it produced is
+     * still in this field. minLength: 1. maxLength: 8192.
+     */
+    "source_url": string;
+})
+    & (({
+    "file_id"?: never;
+}));
 export type ImagePreviousAttributes = {
     /**
      * Alternative text describing the image for accessibility. anyOf[1] (Value): string.
@@ -2734,168 +2849,3 @@ export type InventoryAdjustmentsCreateParams = (CreateInventoryAdjustmentRequest
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 export type InventoryAdjustmentsGetParams = DisputesAcceptParams;
-export type InventoryAdjustmentsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by inventory item. pattern: ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: InputValue<string>;
-    /**
-     * Filter by Location. pattern: ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: InputValue<string>;
-    /**
-     * Filter by adjustment reason. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "received", "returned", "sold", "theft", "loss", "condition_changed",
-     * "counted", "correction". Value enum: "received", "returned", "sold", "theft", "loss",
-     * "condition_changed", "counted", "correction". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "received", "returned", "sold", "theft", "loss", "condition_changed", "counted",
-     * "correction". anyOf[1][] (Value): string. Value enum: "received", "returned", "sold",
-     * "theft", "loss", "condition_changed", "counted", "correction". anyOf[2] (Value): string.
-     * Value enum: "received", "returned", "sold", "theft", "loss", "condition_changed", "counted",
-     * "correction".
-     */
-    "reason"?: InputValue<("received" | "returned" | "sold" | "theft" | "loss" | "condition_changed" | "counted" | "correction")
-        | readonly ("received" | "returned" | "sold" | "theft" | "loss" | "condition_changed" | "counted" | "correction")[]>;
-    /**
-     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
-     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
-     * resources created before caller scoping under the original key. Returns current authorized
-     * resources, not the recorded response. A pending resource does not prove that the operation
-     * succeeded, and an empty list does not prove that it had no effect. A match can show
-     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
-     * reader isn't the caller that created it (another app install, a buyer, or the merchant
-     * reading an app's or buyer's record), or the caller that created an older record is unknown.
-     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /**
-     * Filter by source-system type. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "manual", "pos", "wms", "erp", "flint", "other". Value enum: "manual",
-     * "pos", "wms", "erp", "flint", "other". anyOf[1] (Value): Array of string. minItems: 1. []
-     * enum: "manual", "pos", "wms", "erp", "flint", "other". anyOf[1][] (Value): string. Value
-     * enum: "manual", "pos", "wms", "erp", "flint", "other". anyOf[2] (Value): string. Value enum:
-     * "manual", "pos", "wms", "erp", "flint", "other".
-     */
-    "source_system_type"?: InputValue<("manual" | "pos" | "wms" | "erp" | "flint" | "other")
-        | readonly ("manual" | "pos" | "wms" | "erp" | "flint" | "other")[]>;
-    /** Filter by external source ID. Example: "warehouse-1842". */
-    "external_source_id"?: InputValue<string>;
-    /** Filter by external actor ID. Example: "warehouse-1842". */
-    "external_actor_id"?: InputValue<string>;
-    /** Inclusive lower bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "occurred_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "occurred_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * Routing rules for an inventory allocation policy: ranked groups of Locations, whether demand can
- * be split, and how many Locations one assignment may use.
- */
-export type InventoryAllocationConfigurationValue = {
-    /**
-     * Locations ranked into priority groups. Routing prefers the lowest group priority, then the
-     * lowest location ID. minItems: 1. maxItems: 25. [] (Value): {@link
-     * InventoryAllocationPolicyLocation}. A Location in an inventory allocation policy and the
-     * priority group it belongs to.
-     */
-    "location_groups": Array<InventoryAllocationPolicyLocation>;
-    /**
-     * Upper bound on how many Locations one assignment may use. Defaults to 1 for single_location
-     * and 10 for split_when_required. single_location requires 1 when sent. Format: int32.
-     * minimum: 1. maximum: 10.
-     */
-    "maximum_locations_per_assignment"?: number;
-    /**
-     * single_location fails rather than splitting demand across Locations; split_when_required
-     * allows a split when no single Location can serve the whole request. Value enum:
-     * "single_location", "split_when_required".
-     */
-    "splitting_behavior": "single_location" | "split_when_required" | (string & {});
-    /**
-     * Tie-break inside a priority group. Ascending location ID keeps assignments reproducible.
-     * Default: "location_id_ascending". Value enum: "location_id_ascending".
-     */
-    "within_group_order"?: "location_id_ascending" | (string & {});
-};
-export type InventoryAllocationPoliciesCreateParams = (InputValue<CreateInventoryAllocationPolicyRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryAllocationPoliciesDeleteParams = {
-    /** Current resource version used as a concurrency fence. Format: uint64. minimum: 1. */
-    "expected_version"?: InputValue<number>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryAllocationPoliciesGetParams = DisputesAcceptParams;

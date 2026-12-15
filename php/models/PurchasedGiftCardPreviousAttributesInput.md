@@ -9,7 +9,7 @@ Request input.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `gift_card_id` | Optional | string or null | ID of the gift card issued for the purchased unit. `gift_card_id`: [declared alternatives](../models/PurchasedGiftCardPreviousAttributesInput.md#purchasedgiftcardpreviousattributesinputgift_card_id). |
-| `last4` | Optional | string or null | Last four characters of the card's current code. `last4`: [declared alternatives](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputlast4). |
+| `last4` | Optional | string or null | Last four characters of the card's current code. `last4`: [declared alternatives](../models/PaymentAttemptGiftCardRedemptionPreviousAttributesInput.md#paymentattemptgiftcardredemptionpreviousattributesinputlast4). |
 | `original_gift_card_id` | Optional | string or null | ID of the card that this card replaces. Set when restoring reversed value needed a replacement card. `original_gift_card_id`: [declared alternatives](../models/PurchasedGiftCardPreviousAttributesInput.md#purchasedgiftcardpreviousattributesinputoriginal_gift_card_id). |
 | `restoration_reason` | Optional | string or null | What restored the reversed value onto a replacement card. Values: `"manual_recollection"`, `"processor_recollection"`. `restoration_reason`: [declared alternatives](../models/PurchasedGiftCardPreviousAttributesInput.md#purchasedgiftcardpreviousattributesinputrestoration_reason). |
 | `unit_ordinal` | Optional | integer or null | Which unit of the line item's quantity this card was issued for, starting at 1. `unit_ordinal`: [declared alternatives](../models/PurchasedGiftCardPreviousAttributesInput.md#purchasedgiftcardpreviousattributesinputunit_ordinal). |
@@ -30,7 +30,7 @@ anyOf variant 2.
 
 ### PurchasedGiftCardPreviousAttributesInput.last4
 
-Declared alternatives: [OrderGiftCardSelectionPreviousAttributesInput.last4](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinputlast4).
+Declared alternatives: [PaymentAttemptGiftCardRedemptionPreviousAttributesInput.last4](../models/PaymentAttemptGiftCardRedemptionPreviousAttributesInput.md#paymentattemptgiftcardredemptionpreviousattributesinputlast4).
 
 ### PurchasedGiftCardPreviousAttributesInput.original_gift_card_id
 

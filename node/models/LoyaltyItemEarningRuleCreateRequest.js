@@ -1,12 +1,13 @@
-import { d1303 as c0 } from '../descriptors/data/65.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8505 as c1 } from '../descriptors/data/374.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d10188 as c2, d10189 as c3, d10190 as c4, d10191 as c5, d10192 as c6, d10193 as c7, d10194 as c8, d10195 as c9, d10196 as c10, d10197 as c13, d10198 as c14, d10199 as c15, d10200 as c16 } from '../descriptors/data/470.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d10161 as c11, d10162 as c12 } from '../descriptors/data/469.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d1303 as d1303 } from '../descriptors/data/65.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d1305 as c0 } from '../descriptors/data/65.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8530 as c1 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10223 as c2, d10224 as c3, d10225 as c4, d10226 as c5, d10227 as c6, d10228 as c7 } from '../descriptors/data/472.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10229 as c8, d10230 as c9, d10231 as c10, d10232 as c13, d10233 as c14, d10234 as c15, d10235 as c16 } from '../descriptors/data/473.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10196 as c11, d10197 as c12 } from '../descriptors/data/471.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d1305 as d1305 } from '../descriptors/data/65.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1303;
+const read = d1305;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["LoyaltyItemEarningRuleCreateRequest"]:c0(),["MoneyValue"]:c1(),["PromotionRuleGroupRequest"]:c2(),["PromotionRuleRequest"]:c3(),["PromotionRuleValueRequest"]:c4(),["SharedCodec1928"]:c5(),["SharedCodec1929"]:c6(),["SharedCodec1930"]:c7(),["SharedCodec1931"]:c8(),["SharedCodec1932"]:c9(),["SharedCodec1933"]:c10(),["SharedCodec1934"]:c11(),["SharedCodec1935"]:c12(),["SharedCodec2716"]:c13(),["SharedCodec2717"]:c14(),["SharedCodec2718"]:c15(),["SharedCodec2719"]:c16()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["LoyaltyItemEarningRuleCreateRequest"]:c0(),["MoneyValue"]:c1(),["PromotionRuleGroupRequest"]:c2(),["PromotionRuleRequest"]:c3(),["PromotionRuleValueRequest"]:c4(),["SharedCodec1940"]:c5(),["SharedCodec1941"]:c6(),["SharedCodec1942"]:c7(),["SharedCodec1943"]:c8(),["SharedCodec1944"]:c9(),["SharedCodec1945"]:c10(),["SharedCodec1946"]:c11(),["SharedCodec1947"]:c12(),["SharedCodec2731"]:c13(),["SharedCodec2732"]:c14(),["SharedCodec2733"]:c15(),["SharedCodec2734"]:c16()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeLoyaltyItemEarningRuleCreateRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

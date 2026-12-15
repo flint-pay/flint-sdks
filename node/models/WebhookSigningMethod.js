@@ -1,7 +1,7 @@
-import { d9422 as c0 } from '../descriptors/data/428.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9422 as d9422 } from '../descriptors/data/428.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d9457 as c0 } from '../descriptors/data/430.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9457 as d9457 } from '../descriptors/data/430.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9422;
+const read = d9457;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["WebhookSigningMethod"]:c0()}); }
 export { codec as _validate };

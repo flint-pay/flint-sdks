@@ -9,7 +9,7 @@ namespace Flint;
 final class BuyerPaymentIntentResponseInput extends Model {
     /** @param array{'data': BuyerPaymentIntentInput|array<array-key, mixed>|\stdClass, 'meta'?: ResponseMetaInput|array<array-key, mixed>|\stdClass, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentIntentResponseInput')); }
-    /** Resource, collection, or operation result returned by this request. A payment as the buyer sees it. Omits the store's fees, net, risk assessment, and dispute state.
+    /** Resource, collection, or operation result returned by this request. A payment as the buyer sees it, including outcomes of disputes and bank returns on the payment.
      * @return BuyerPaymentIntentInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When data is omitted; use hasData() or valueOrDefault().
      */

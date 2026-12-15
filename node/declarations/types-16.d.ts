@@ -1,19 +1,20 @@
+import type { SubscriptionDeliveryRequestInput, SubscriptionDeliveryRequest } from './types-76.js';
 import type {
-    SubscriptionQuantityChangeLineItemRequest,
     SubscriptionQuantityChangeLineItemRequestInput,
+    SubscriptionQuantityChangeLineItemRequest,
     SubscriptionPromotionRequest,
-    SubscriptionServiceLocationRequest,
-    SubscriptionPromotionRequestInput,
-    SubscriptionServiceLocationRequestInput
+    SubscriptionPromotionRequestInput
 } from './types-78.js';
 import type {
-    MetadataMap,
-    MetadataRequestInput,
-    MoneyValue,
-    MerchantWebhookEnvelope,
-    MoneyValuePreviousAttributes,
-    MoneyValueInput
-} from './types-48.js';
+    SubscriptionPlanChangeLineItemRequest,
+    SubscriptionPlanChangeLineItemRequestInput,
+    SubscriptionEndAfterRequest,
+    SubscriptionGiftRecipientRequest,
+    SubscriptionEndAfterRequestInput,
+    SubscriptionGiftRecipientRequestInput
+} from './types-77.js';
+import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
+import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-48.js';
 import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-61.js';
 import type {
     SubscriptionBillingScheduleRequest,
@@ -22,37 +23,215 @@ import type {
     SubscriptionBillingStartRequestInput
 } from './types-75.js';
 import type {
-    SubscriptionDeliveryRequest,
-    SubscriptionEndAfterRequest,
-    SubscriptionGiftRecipientRequest,
-    SubscriptionDeliveryRequestInput,
-    SubscriptionEndAfterRequestInput,
-    SubscriptionGiftRecipientRequestInput
-} from './types-76.js';
-import type {
+    SubscriptionServiceLocationRequest,
     SubscriptionTaxRequest,
     SubscriptionTermsRequest,
+    SubscriptionServiceLocationRequestInput,
     SubscriptionTaxRequestInput,
     SubscriptionTermsRequestInput,
-    TaxCalculationCallbackConfiguration,
-    TaxCalculationCallbackConfigurationRequestInput
+    TaxCalculationCallbackConfiguration
 } from './types-79.js';
-import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-85.js';
-import type { WorkloadIdentityClaimConditionRequest, WorkloadIdentityClaimConditionRequestInput } from './types-86.js';
-import type { CredentialProvider } from '../runtime.js';
-import type { ExpandedInvoiceSummary, ExpandedInvoiceSummaryPreviousAttributes } from './types-28.js';
+import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-86.js';
 import type {
+    TaxCalculationCallbackConfigurationRequestInput,
     TaxCurrencyConversion,
     TaxIdentity,
     TaxCurrencyConversionPreviousAttributes,
-    TaxIdentityPreviousAttributes,
-    TaxJurisdiction,
-    TaxJurisdictionPreviousAttributes
+    TaxIdentityPreviousAttributes
 } from './types-80.js';
+import type { WorkloadIdentityClaimConditionRequest, WorkloadIdentityClaimConditionRequestInput } from './types-87.js';
+import type { CredentialProvider } from '../runtime.js';
+import type { CreditNoteTaxBreakdown, CreditNoteTaxBreakdownPreviousAttributes } from './types-17.js';
+import type { ExpandedInvoiceSummary, ExpandedInvoiceSummaryPreviousAttributes } from './types-28.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
 import type { Invoice } from './types-37.js';
-import type { CreditNoteTaxBreakdownPreviousAttributes, CreditNoteTaxBreakdownPercentage } from './types-17.js';
+/** The `next_renewal` variant of `CreateSubscriptionPreviewRequest`. */
+export type CreateSubscriptionPreviewRequestNextRenewalInput = ({
+    /**
+     * Proposed complete delivery preference, as accepted by subscription PATCH. Prices the next
+     * paid renewal as if this delivery were saved. A held delivery with
+     * remaining_prepaid_deliveries greater than zero is already paid: fixing it charges nothing,
+     * while this preview still prices the next paid cycle. Nothing is saved, no stock is reserved,
+     * and no rate is guaranteed. Refusals match PATCH. The delivery preference to set on a
+     * subscription: delivery method, type, destination, and recipient.
+     */
+    "delivery"?: SubscriptionDeliveryRequestInput;
+    /**
+     * Reject the quantity estimate if the subscription version has changed. Requires line_items.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Proposed quantities at the next renewal. Send line_items as in change-quantity. Omitted
+     * lines keep their quantities. minItems: 1. maxItems: 50. [] (Value): {@link
+     * SubscriptionQuantityChangeLineItemRequestInput}. Quantity for an existing subscription line.
+     */
+    "line_items"?: Array<SubscriptionQuantityChangeLineItemRequestInput>;
+    /** Selects the next renewal preview. Value enum: "next_renewal". */
+    "mode": "next_renewal";
+    /**
+     * ID of the subscription to preview the next renewal for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+})
+    & (({
+    "delivery"?: never;
+} | {
+    "line_items"?: never;
+}));
+/** The `plan_change` variant of `CreateSubscriptionPreviewRequest`. */
+export type CreateSubscriptionPreviewRequestPlanChange = ({
+    /**
+     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
+     * current interval if the target offers that pair, otherwise use the target plan's default
+     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /**
+     * Required when billing_interval is sent; billing_interval is required when this field is
+     * sent. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * now bills a new period with credit for unused paid item time. next_renewal changes the plan
+     * immediately and keeps the current paid period and next billing date. period_end keeps the
+     * current plan until the next charged renewal, then applies and bills the scheduled terms.
+     * prorated_now charges the new terms for the rest of the current period, less unused paid item
+     * credit, and keeps the billing period and anchor. Value enum: "now", "next_renewal",
+     * "period_end", "prorated_now".
+     */
+    "billing_starts": "now" | "next_renewal" | "period_end" | "prorated_now" | (string & {});
+    /**
+     * Optional quantities for target plan lines, with no duplicate IDs. Omitted lines carry their
+     * paired current line's quantity, or use the target line's quantity when unpaired. If an
+     * adjusted current quantity cannot be paired, send a quantity for every target line. []
+     * (Value): {@link SubscriptionPlanChangeLineItemRequest}. Quantity override for a line in the
+     * target subscription plan.
+     */
+    "line_items"?: Array<SubscriptionPlanChangeLineItemRequest>;
+    /** Selects the plan change preview. Value enum: "plan_change". */
+    "mode": "plan_change" | (string & {});
+    /**
+     * ID of the subscription to preview a plan change for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id": string;
+});
+/** The `plan_change` variant of `CreateSubscriptionPreviewRequest`. */
+export type CreateSubscriptionPreviewRequestPlanChangeInput = ({
+    /**
+     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
+     * current interval if the target offers that pair, otherwise use the target plan's default
+     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
+    /**
+     * Required when billing_interval is sent; billing_interval is required when this field is
+     * sent. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * now bills a new period with credit for unused paid item time. next_renewal changes the plan
+     * immediately and keeps the current paid period and next billing date. period_end keeps the
+     * current plan until the next charged renewal, then applies and bills the scheduled terms.
+     * prorated_now charges the new terms for the rest of the current period, less unused paid item
+     * credit, and keeps the billing period and anchor. Value enum: "now", "next_renewal",
+     * "period_end", "prorated_now".
+     */
+    "billing_starts": "now" | "next_renewal" | "period_end" | "prorated_now";
+    /**
+     * Optional quantities for target plan lines, with no duplicate IDs. Omitted lines carry their
+     * paired current line's quantity, or use the target line's quantity when unpaired. If an
+     * adjusted current quantity cannot be paired, send a quantity for every target line. []
+     * (Value): {@link SubscriptionPlanChangeLineItemRequestInput}. Quantity override for a line in
+     * the target subscription plan.
+     */
+    "line_items"?: Array<SubscriptionPlanChangeLineItemRequestInput>;
+    /** Selects the plan change preview. Value enum: "plan_change". */
+    "mode": "plan_change";
+    /**
+     * ID of the subscription to preview a plan change for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id": string;
+});
+/** The `promotion_apply` variant of `CreateSubscriptionPreviewRequest`. */
+export type CreateSubscriptionPreviewRequestPromotionApply = {
+    /**
+     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
+     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
+     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
+     * price. Format: uint64. minimum: 1.
+     */
+    "first_cycle"?: number;
+    /**
+     * Preview applying a promotion to an existing subscription without saving changes. Value enum:
+     * "promotion_apply".
+     */
+    "mode": "promotion_apply" | (string & {});
+    /**
+     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
+     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
+     */
+    "promotion": PromotionRefRequest;
+    /**
+     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
+     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
+     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "replace_promotion_id"?: string;
+    /**
+     * ID of the subscription to preview. minLength: 1. pattern: ^sub_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+};
+/** The `promotion_apply` variant of `CreateSubscriptionPreviewRequest`. */
+export type CreateSubscriptionPreviewRequestPromotionApplyInput = {
+    /**
+     * First charged cycle eligible for this promotion. Defaults to the next cycle without a
+     * renewal order, which is also the minimum: completed_cycles + 1, or completed_cycles + 2
+     * while past_due. The maximum is completed_cycles + 120. The unpaid past_due order keeps its
+     * price. Format: uint64. minimum: 1.
+     */
+    "first_cycle"?: number;
+    /**
+     * Preview applying a promotion to an existing subscription without saving changes. Value enum:
+     * "promotion_apply".
+     */
+    "mode": "promotion_apply";
+    /**
+     * Promotion to attach. Reattaching a removed promotion freezes its current terms and keeps its
+     * consumed cycles. Identifies the promotion to apply, by promotion code or by promotion ID.
+     */
+    "promotion": PromotionRefRequestInput;
+    /**
+     * Active or scheduled promotion to replace. It stops applying from first_cycle and continues
+     * to apply to earlier cycles. Must differ from the new promotion. An offer's own promotion
+     * cannot be replaced. minLength: 1. pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "replace_promotion_id"?: string;
+    /**
+     * ID of the subscription to preview. minLength: 1. pattern: ^sub_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+};
 /** The `quantity_change` variant of `CreateSubscriptionPreviewRequest`. */
 export type CreateSubscriptionPreviewRequestQuantityChange = {
     /**
@@ -8207,322 +8386,3 @@ export type CreditNoteRefundRequest = {
      */
     "reason_message"?: string;
 };
-/**
- * Refund details you supply when issuing a credit note: the reason, an optional message, and an
- * optional amount.
- */
-export type CreditNoteRefundRequestInput = {
-    /**
-     * Credit to refund. Omit to refund all available credit, which Flint resolves once when it
-     * accepts the request. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "amount_money"?: MoneyValueInput;
-    /**
-     * Why the refund is being made. Omit to record no reason. Value enum: "duplicate",
-     * "fraudulent", "requested_by_customer", "defective_product", "wrong_item_shipped",
-     * "never_received", "not_as_described", "arrived_too_late", "customer_changed_mind",
-     * "better_price_found", "accidental_order", "other", "out_of_stock".
-     */
-    "reason"?: "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock";
-    /**
-     * Optional note explaining the refund, up to 1,024 characters. minLength: 1. maxLength: 1024.
-     */
-    "reason_message"?: string;
-};
-/** A response containing `CreditNote` data. */
-export type CreditNoteResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A correction against an
-     * issued invoice. Credit notes reduce what is owed; refunds return what was already collected.
-     */
-    "data": CreditNote;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The credited share of a frozen invoice tax row on a credit note line. */
-export type CreditNoteTaxBreakdown = ({
-    /**
-     * How the invoice calculated this tax, using a percentage rate or a fixed amount. Value enum:
-     * "percentage", "flat_amount".
-     */
-    "calculation_type": "percentage" | "flat_amount" | (string & {});
-    /**
-     * The corrected line in this credit note's line_items. Example:
-     * "cnli_01KEZF7C006N101PGMWKNHFD1J".
-     */
-    "credit_note_line_item_id": string;
-    /**
-     * The flat rate on the source invoice. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "flat_money"?: MoneyValue;
-    /**
-     * The source tax_breakdown_id in the invoice snapshot. Example:
-     * "txb_01KEZF7C00SHMN8QWCA8PT1HSB".
-     */
-    "invoice_tax_breakdown_id": string;
-    /**
-     * The taxing authority that collected the tax on the invoice. A taxing jurisdiction with its
-     * level, such as state or city, name, state, and country.
-     */
-    "jurisdiction": TaxJurisdiction;
-    /**
-     * The original tax rate in percentage points, with up to four decimal places. Present on
-     * percentage rows. minimum: 0. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /** Whether the invoice price already included the tax. Value enum: "additive", "inclusive". */
-    "price_mode": "additive" | "inclusive" | (string & {});
-    /**
-     * The tax amount credited by this row in the invoice currency. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * The kind of tax credited by this row. Value enum: "sales_tax", "use_tax",
-     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
-     */
-    "tax_type": "sales_tax"
-        | "use_tax"
-        | "retail_delivery_fee"
-        | "vat"
-        | "gst"
-        | "hst"
-        | "pst"
-        | "qst"
-        | "none"
-        | (string & {});
-    /**
-     * Why the source invoice charged tax at this rate or charged no tax. Value enum:
-     * "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required",
-     * "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported",
-     * "not_subject_to_tax".
-     */
-    "taxability_reason": "standard_rated"
-        | "not_taxable"
-        | "customer_exempt"
-        | "tax_disabled"
-        | "location_required"
-        | "calculation_incomplete"
-        | "reverse_charge"
-        | "not_collecting"
-        | "not_supported"
-        | "not_subject_to_tax"
-        | (string & {});
-    /**
-     * The taxable amount credited by this row in the invoice currency. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "taxable_money": MoneyValue;
-})
-    & ((Exclude<CreditNoteTaxBreakdownPercentage & object, readonly unknown[]>)
-    | (Exclude<CreditNoteTaxBreakdownFlatAmount & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The credited share of a frozen invoice tax row on a credit note line. */
-export type CreditNoteTaxBreakdownFlatAmount = ({
-    /**
-     * How the invoice calculated this tax, using a percentage rate or a fixed amount. Value enum:
-     * "flat_amount".
-     */
-    "calculation_type": "flat_amount" | (string & {});
-    /**
-     * The corrected line in this credit note's line_items. Example:
-     * "cnli_01KEZF7C006N101PGMWKNHFD1J".
-     */
-    "credit_note_line_item_id": string;
-    /**
-     * The flat rate on the source invoice. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "flat_money": MoneyValue;
-    /**
-     * The source tax_breakdown_id in the invoice snapshot. Example:
-     * "txb_01KEZF7C00SHMN8QWCA8PT1HSB".
-     */
-    "invoice_tax_breakdown_id": string;
-    /**
-     * The taxing authority that collected the tax on the invoice. A taxing jurisdiction with its
-     * level, such as state or city, name, state, and country.
-     */
-    "jurisdiction": TaxJurisdiction;
-    /**
-     * The original tax rate in percentage points, with up to four decimal places. Present on
-     * percentage rows. minimum: 0. maximum: 100. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /** Whether the invoice price already included the tax. Value enum: "additive", "inclusive". */
-    "price_mode": "additive" | "inclusive" | (string & {});
-    /**
-     * The tax amount credited by this row in the invoice currency. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * The kind of tax credited by this row. Value enum: "sales_tax", "use_tax",
-     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none".
-     */
-    "tax_type": "sales_tax"
-        | "use_tax"
-        | "retail_delivery_fee"
-        | "vat"
-        | "gst"
-        | "hst"
-        | "pst"
-        | "qst"
-        | "none"
-        | (string & {});
-    /**
-     * Why the source invoice charged tax at this rate or charged no tax. Value enum:
-     * "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required",
-     * "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported",
-     * "not_subject_to_tax".
-     */
-    "taxability_reason": "standard_rated"
-        | "not_taxable"
-        | "customer_exempt"
-        | "tax_disabled"
-        | "location_required"
-        | "calculation_incomplete"
-        | "reverse_charge"
-        | "not_collecting"
-        | "not_supported"
-        | "not_subject_to_tax"
-        | (string & {});
-    /**
-     * The taxable amount credited by this row in the invoice currency. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "taxable_money": MoneyValue;
-})
-    & (({
-    /**
-     * How the invoice calculated this tax, using a percentage rate or a fixed amount. Value enum:
-     * "flat_amount".
-     */
-    "calculation_type"?: "flat_amount" | (string & {});
-    /**
-     * The flat rate on the source invoice. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "flat_money": MoneyValue;
-}));
-export type CreditNoteTaxBreakdownFlatAmountPreviousAttributes = ({
-    /**
-     * How the invoice calculated this tax, using a percentage rate or a fixed amount. Value enum:
-     * "flat_amount". anyOf[1] (Value): string. How the invoice calculated this tax, using a
-     * percentage rate or a fixed amount. Value enum: "flat_amount". anyOf[2] (Value): null.
-     */
-    "calculation_type"?: (("flat_amount" | (string & {})) | (null));
-    /**
-     * The corrected line in this credit note's line_items. anyOf[1] (Value): string. The corrected
-     * line in this credit note's line_items. Example: "cnli_01KEZF7C006N101PGMWKNHFD1J". anyOf[2]
-     * (Value): null.
-     */
-    "credit_note_line_item_id"?: ((string) | (null));
-    /**
-     * The flat rate on the source invoice. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "flat_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * The source tax_breakdown_id in the invoice snapshot. anyOf[1] (Value): string. The source
-     * tax_breakdown_id in the invoice snapshot. Example: "txb_01KEZF7C00SHMN8QWCA8PT1HSB".
-     * anyOf[2] (Value): null.
-     */
-    "invoice_tax_breakdown_id"?: ((string) | (null));
-    /**
-     * The taxing authority that collected the tax on the invoice. anyOf[1] (Value): {@link
-     * TaxJurisdictionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "jurisdiction"?: ((TaxJurisdictionPreviousAttributes) | (null));
-    /**
-     * The original tax rate in percentage points, with up to four decimal places. Present on
-     * percentage rows. anyOf[1] (Value): number. The original tax rate in percentage points, with
-     * up to four decimal places. Present on percentage rows. minimum: 0. maximum: 100. multipleOf:
-     * 0.0001. anyOf[2] (Value): null.
-     */
-    "percent"?: ((number) | (null));
-    /**
-     * Whether the invoice price already included the tax. Value enum: "additive", "inclusive".
-     * anyOf[1] (Value): string. Whether the invoice price already included the tax. Value enum:
-     * "additive", "inclusive". anyOf[2] (Value): null.
-     */
-    "price_mode"?: (("additive" | "inclusive" | (string & {})) | (null));
-    /**
-     * The tax amount credited by this row in the invoice currency. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * The kind of tax credited by this row. Value enum: "sales_tax", "use_tax",
-     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[1] (Value): string.
-     * The kind of tax credited by this row. Value enum: "sales_tax", "use_tax",
-     * "retail_delivery_fee", "vat", "gst", "hst", "pst", "qst", "none". anyOf[2] (Value): null.
-     */
-    "tax_type"?: (("sales_tax"
-        | "use_tax"
-        | "retail_delivery_fee"
-        | "vat"
-        | "gst"
-        | "hst"
-        | "pst"
-        | "qst"
-        | "none"
-        | (string & {}))
-        | (null));
-    /**
-     * Why the source invoice charged tax at this rate or charged no tax. Value enum:
-     * "standard_rated", "not_taxable", "customer_exempt", "tax_disabled", "location_required",
-     * "calculation_incomplete", "reverse_charge", "not_collecting", "not_supported",
-     * "not_subject_to_tax". anyOf[1] (Value): string. Why the source invoice charged tax at this
-     * rate or charged no tax. Value enum: "standard_rated", "not_taxable", "customer_exempt",
-     * "tax_disabled", "location_required", "calculation_incomplete", "reverse_charge",
-     * "not_collecting", "not_supported", "not_subject_to_tax". anyOf[2] (Value): null.
-     */
-    "taxability_reason"?: (("standard_rated"
-        | "not_taxable"
-        | "customer_exempt"
-        | "tax_disabled"
-        | "location_required"
-        | "calculation_incomplete"
-        | "reverse_charge"
-        | "not_collecting"
-        | "not_supported"
-        | "not_subject_to_tax"
-        | (string & {}))
-        | (null));
-    /**
-     * The taxable amount credited by this row in the invoice currency. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "taxable_money"?: ((MoneyValuePreviousAttributes) | (null));
-})
-    & ({
-    /**
-     * How the invoice calculated this tax, using a percentage rate or a fixed amount. Value enum:
-     * "flat_amount". anyOf[1] (Value): string. How the invoice calculated this tax, using a
-     * percentage rate or a fixed amount. Value enum: "flat_amount". anyOf[2] (Value): null.
-     */
-    "calculation_type"?: (("flat_amount" | (string & {})) | (null));
-});

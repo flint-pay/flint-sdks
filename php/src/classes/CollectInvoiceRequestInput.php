@@ -8,7 +8,7 @@ namespace Flint;
 final class CollectInvoiceRequestInput extends Model {
     /** @param array{'invoice_schedule_entry_id'?: string, 'payment_method_id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CollectInvoiceRequestInput')); }
-    /** Optional. The schedule entry to collect. Only the earliest entry that is due and still has an outstanding balance can be collected; omit it to collect that entry. Not allowed on an invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+    /** Optional. The schedule entry to collect. Use currently_due_schedule_entry_id to identify the selected entry. Omit this field to collect that entry. Not allowed on an invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
      * @return string
      * @throws SdkError When invoice_schedule_entry_id is omitted; use hasInvoiceScheduleEntryId() or valueOrDefault().
      */

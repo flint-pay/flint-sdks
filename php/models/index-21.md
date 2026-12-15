@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# MarkPackageReturnedRequestInput to OAuthTokenRequestTokenExchangeInput
+# MarkPackageInTransitRequestInput to OAuthTokenRequestClientCredentialsInput
 
+- [MarkPackageInTransitRequestInput](MarkPackageInTransitRequestInput.md)
+- [MarkPackageOutForDeliveryRequestInput](MarkPackageOutForDeliveryRequestInput.md)
+- [MarkPackagePackedRequestInput](MarkPackagePackedRequestInput.md)
 - [MarkPackageReturnedRequestInput](MarkPackageReturnedRequestInput.md)
 - [MarkPackageShippedRequestInput](MarkPackageShippedRequestInput.md)
 - [MerchantInput](MerchantInput.md)
@@ -99,7 +102,4 @@
 - [OAuthTokenRequestInput](OAuthTokenRequestInput.md)
 - [OAuthTokenRequestAuthorizationCodeInput](OAuthTokenRequestAuthorizationCodeInput.md)
 - [OAuthTokenRequestClientCredentialsInput](OAuthTokenRequestClientCredentialsInput.md)
-- [OAuthTokenRequestDeviceCodeInput](OAuthTokenRequestDeviceCodeInput.md)
-- [OAuthTokenRequestRefreshTokenInput](OAuthTokenRequestRefreshTokenInput.md)
-- [OAuthTokenRequestTokenExchangeInput](OAuthTokenRequestTokenExchangeInput.md)
 

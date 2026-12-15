@@ -1,14 +1,494 @@
-import type { MoneyValuePreviousAttributes, MoneyValueInput, MerchantWebhookEnvelope, MoneyValue, MetadataMap } from './types-48.js';
-import type { PlatformFee } from './types-60.js';
-import type { ResponseMeta } from './types-68.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { ResponseMeta, ResourceReference } from './types-68.js';
 import type { InputValue } from '../runtime.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
-import type { CreatePriceListRequestInput, CreatePriceListPricesRequestInput, CreatePricePreviewRequestInput } from './types-13.js';
+import type { CreatePriceListRequestInput, CreatePriceListPricesRequestInput } from './types-13.js';
 import type { LoyaltyAccountsDeleteParams } from './types-43.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdatePriceListRequestInput, UpdatePriceListPriceRequestInput } from './types-83.js';
-import type { CatalogPricing } from './types-5.js';
+/**
+ * A platform fee your partner app charged, or asked to charge, on a payment it created for an
+ * installed merchant. Owned by the merchant that owns the partner app.
+ */
+export type PlatformFee = {
+    /**
+     * The fee Flint will charge until the payment succeeds, then the fee charged. Flint lowers it
+     * at confirm and capture to fit the merchant's cap and Flint's own fees; 0 once canceled.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Why Flint collected no fee. Present only when status is canceled. Can gain values. Value
+     * enum: "payment_not_completed", "install_revoked", "install_revoked_by_app",
+     * "platform_capability_inactive", "uncollectible".
+     */
+    "canceled_reason"?: "payment_not_completed"
+        | "install_revoked"
+        | "install_revoked_by_app"
+        | "platform_capability_inactive"
+        | "uncollectible"
+        | (string & {});
+    /**
+     * The checkout session the payment came from. Absent when the fee was sent with the payment
+     * itself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_id"?: string;
+    /**
+     * When Flint collected the fee with the payment. Absent unless status is succeeded. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "collected_at"?: string;
+    /**
+     * When the payment's create recorded the fee. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /** The invoice the payment collected. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
+    "invoice_id"?: string;
+    /**
+     * The installed merchant charged the fee, as on the install. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id": string;
+    /** The partner app that charged the fee. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
+    "partner_app_id": string;
+    /**
+     * The install whose partner app token created the payment. Example:
+     * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id": string;
+    /**
+     * The payment the fee rides on, owned by the installed merchant. After that merchant resets
+     * the sandbox the payment was in, the ID no longer resolves. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id": string;
+    /**
+     * The payment link whose checkout made the payment. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * Unique identifier for the platform fee, the payment intent's platform_fee.platform_fee_id.
+     * Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
+     */
+    "platform_fee_id": string;
+    /**
+     * The rule that priced this fee, as it stood when the payment was created. The rule that sets
+     * the platform fee for each payment.
+     */
+    "platform_fee_rule"?: PlatformFeeRule;
+    /**
+     * The fee debited from the platform for returns so far, including opted-in payment refunds and
+     * returns of the whole application fee. Matches the platform ledger, including returns
+     * awaiting completion; reversals reduce the total. 0 when nothing has been debited. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "refunded_money": MoneyValue;
+    /**
+     * The amount sent in platform_fee or, for a fee priced by a rule, the latest positive amount
+     * the rule calculated before applying the merchant's cap and Flint's fees. The rule can
+     * recalculate this amount at confirmation and capture. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "requested_amount_money": MoneyValue;
+    /**
+     * The scheduled release time of the held share. In test mode, this is the later of one day
+     * after the collection day ends in UTC and the time the fee funds become available. Absent
+     * until the fee posts, when nothing was held, or in test mode until the funds availability
+     * time is known. Flint sends platform_fee.updated when the date appears. Refunds can release
+     * their proportional share early. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "reserve_available_at"?: string;
+    /**
+     * The share of the fee Flint held in your reserve when it posted the fee to your ledger.
+     * Absent until then. The original collection snapshot: refunds release their proportional
+     * share early, and loss coverage draws on the reserve as a whole. Read
+     * PlatformFeeBalance.reserve_money for what is held now. Setting it sends no event. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "reserve_hold_money"?: MoneyValue;
+    /** Where the fee stands. canceled is final. Value enum: "pending", "succeeded", "canceled". */
+    "status": "pending" | "succeeded" | "canceled" | (string & {});
+    /** The subscription associated with the payment. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". */
+    "subscription_id"?: string;
+    /** When the fee last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** One partner app's platform fee balance in one currency. */
+export type PlatformFeeBalance = {
+    /**
+     * Fees Flint holds as available funds, net of the reserve. It can be negative after a refund
+     * when the fee was paid out or its reserve was spent covering losses. Your next fees repay it.
+     * available_money plus pending_money equals the sum of amount_money over the app's balance
+     * transactions in this currency. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "available_money": MoneyValue;
+    /**
+     * ISO 4217 currency code of every amount on the balance. minLength: 3. maxLength: 3. pattern:
+     * ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * The next scheduled payout run. Absent until scheduled. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "next_payout_at"?: string;
+    /** The partner app the balance belongs to. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
+    "partner_app_id": string;
+    /**
+     * Why payouts wait. Present only when payouts_enabled is false. Can gain values. Value enum:
+     * "platform_paused", "merchant_payouts_unavailable".
+     */
+    "payouts_disabled_reason"?: "platform_paused" | "merchant_payouts_unavailable" | (string & {});
+    /**
+     * Whether your platform and merchant account can receive payouts. Flint deferring a run for
+     * cash safety doesn't disable payouts.
+     */
+    "payouts_enabled": boolean;
+    /**
+     * Fees Flint hasn't received as available funds yet, net of their reserve holds. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "pending_money": MoneyValue;
+    /** Unique identifier for the balance. Example: "pfbal_01KEZF7C005QNZBGFAR0NNPEQ4". */
+    "platform_fee_balance_id": string;
+    /**
+     * What Flint holds in your reserve now: reserve holds minus releases. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "reserve_money": MoneyValue;
+    /** When the balance last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+};
+/** A page of `PlatformFeeBalance` objects. */
+export type PlatformFeeBalanceListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * PlatformFeeBalance}. One partner app's platform fee balance in one currency.
+     */
+    "data": Array<PlatformFeeBalance>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * One entry of a partner app's platform fee ledger. Entries keep their amounts; status,
+ * available_at and the payout link can be filled later.
+ */
+export type PlatformFeeBalanceTransaction = {
+    /**
+     * The signed effect on available_money plus pending_money: positive for money in, negative for
+     * money out. Signed monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * When the entry becomes, or became, available. Absent while Flint hasn't verified the
+     * application fee that carries it. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "available_at"?: string;
+    /** When Flint recorded the entry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Display text, not for matching. */
+    "description"?: string;
+    /** When the movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** The partner app the entry belongs to. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
+    "partner_app_id": string;
+    /**
+     * Unique identifier for the balance transaction. Example: "pfbt_01KEZF7C0079KPKMAHC7C60G1T".
+     */
+    "platform_fee_balance_transaction_id": string;
+    /**
+     * The fee the entry concerns, when it concerns one. Example:
+     * "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
+     */
+    "platform_fee_id"?: string;
+    /**
+     * The payout that carried the entry. Set once when a payout is prepared, and never changed.
+     * Example: "pfpo_01KEZF7C00H58B147FK286D4A4".
+     */
+    "platform_fee_payout_id"?: string;
+    /**
+     * Earlier entries this one is linked to. Empty when none. [] (Value): string. Example:
+     * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ".
+     */
+    "related_balance_transaction_ids": Array<string>;
+    /**
+     * The Flint resource behind the entry, when it has one other than the fee. A reference to
+     * another resource by `resource_type` and `resource_id`.
+     */
+    "related_resource"?: ResourceReference;
+    /** Whether the amount counts toward available_money yet. Value enum: "pending", "available". */
+    "status": "pending" | "available" | (string & {});
+    /**
+     * What the entry records. Can gain values; treat an unknown value as other. Value enum:
+     * "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal", "other".
+     */
+    "type": "platform_fee"
+        | "reserve_hold"
+        | "reserve_release"
+        | "loss_coverage"
+        | "loss_coverage_reversal"
+        | "platform_fee_refund"
+        | "platform_fee_refund_reversal"
+        | "platform_fee_payout"
+        | "platform_fee_payout_reversal"
+        | "other"
+        | (string & {});
+};
+/** A page of `PlatformFeeBalanceTransaction` objects. */
+export type PlatformFeeBalanceTransactionListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * PlatformFeeBalanceTransaction}. One entry of a partner app's platform fee ledger. Entries
+     * keep their amounts; status, available_at and the payout link can be filled later.
+     */
+    "data": Array<PlatformFeeBalanceTransaction>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `PlatformFeeBalanceTransaction` data. */
+export type PlatformFeeBalanceTransactionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. One entry of a partner
+     * app's platform fee ledger. Entries keep their amounts; status, available_at and the payout
+     * link can be filled later.
+     */
+    "data": PlatformFeeBalanceTransaction;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type PlatformFeeBalanceTransactionsGetParams = {};
+export type PlatformFeeBalanceTransactionsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact match on the partner app. minLength: 1. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /**
+     * Exact match on the fee the entry concerns. minLength: 1. pattern:
+     * ^pfee_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
+     */
+    "platform_fee_id"?: InputValue<string>;
+    /**
+     * Exact match on the payout that carried the entry. minLength: 1. pattern:
+     * ^pfpo_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pfpo_01KEZF7C00H58B147FK286D4A4".
+     */
+    "platform_fee_payout_id"?: InputValue<string>;
+    /**
+     * Types to include. Omit it to list every type. Values are trimmed and deduplicated in
+     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
+     * separate filters are ANDed. [] enum: "platform_fee", "reserve_hold", "reserve_release",
+     * "loss_coverage", "loss_coverage_reversal", "platform_fee_refund",
+     * "platform_fee_refund_reversal", "platform_fee_payout", "platform_fee_payout_reversal". Value
+     * enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[1][] (Value): string. Value
+     * enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[2] (Value): string. Value enum:
+     * "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal".
+     */
+    "type"?: InputValue<("platform_fee"
+        | "reserve_hold"
+        | "reserve_release"
+        | "loss_coverage"
+        | "loss_coverage_reversal"
+        | "platform_fee_refund"
+        | "platform_fee_refund_reversal"
+        | "platform_fee_payout"
+        | "platform_fee_payout_reversal")
+        | readonly ("platform_fee"
+        | "reserve_hold"
+        | "reserve_release"
+        | "loss_coverage"
+        | "loss_coverage_reversal"
+        | "platform_fee_refund"
+        | "platform_fee_refund_reversal"
+        | "platform_fee_payout"
+        | "platform_fee_payout_reversal")[]>;
+    /** Inclusive lower bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "occurred_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "occurred_before"?: InputValue<string | globalThis.Date>;
+};
+export type PlatformFeeBalancesListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact match on the partner app. minLength: 1. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency"?: InputValue<string>;
+};
+export type PlatformFeeCanceledEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed"
+                | "install_revoked"
+                | "install_revoked_by_app"
+                | "platform_capability_inactive"
+                | "uncollectible"
+                | (string & {});
+            "checkout_session_id"?: string;
+            "collected_at"?: string;
+            "created_at": string;
+            "invoice_id"?: string;
+            "merchant_id": string;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_link_id"?: string;
+            "platform_fee_id": string;
+            "platform_fee_rule"?: PlatformFeeRule;
+            "refunded_money": MoneyValue;
+            "requested_amount_money": MoneyValue;
+            "reserve_available_at"?: string;
+            "reserve_hold_money"?: MoneyValue;
+            "status": "pending" | "succeeded" | "canceled" | (string & {});
+            "subscription_id"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed"
+                | "install_revoked"
+                | "install_revoked_by_app"
+                | "platform_capability_inactive"
+                | "uncollectible"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "collected_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "invoice_id"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "platform_fee_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "requested_amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "reserve_available_at"?: ((string) | (null));
+            "reserve_hold_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "succeeded" | "canceled" | (string & {})) | (null));
+            "subscription_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "platform_fee.canceled";
+})
+    & {
+    "event_type": "platform_fee.canceled";
+});
+/**
+ * The most a platform fee can take from one payment. The largest platform fee on a payment is
+ * percent of the amount it collects, rounded half up to the minor unit, plus the currency's fixed
+ * part if it has one, and never more than the currency's maximum: a cap of 1% + 0.30 USD with a
+ * 5.00 USD maximum allows up to 1.30 USD on a 100.00 USD payment. A currency without a maximum
+ * can't carry a platform fee.
+ */
+export type PlatformFeeCap = {
+    /**
+     * The fixed part of the cap per payment, keyed by currency code, added to the percentage part.
+     * Omitted when no currency has one. Only USD today. * (Value): {@link MoneyValue}. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "fixed_fee_currency_options"?: Record<string, MoneyValue>;
+    /**
+     * The maximum fee on one payment, keyed by currency code. Only USD today. * (Value): {@link
+     * MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "maximum_fee_currency_options": Record<string, MoneyValue>;
+    /**
+     * The percentage part of the cap, in percent: 2.5 means 2.5%. 0 when the cap is a fixed part
+     * alone. minimum: 0. maximum: 25. multipleOf: 0.0001.
+     */
+    "percent": number;
+};
 export type PlatformFeeCapPreviousAttributes = {
     /**
      * The fixed part of the cap per payment, keyed by currency code, added to the percentage part.
@@ -3236,263 +3716,4 @@ export type PriceListsListParams = {
      * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PriceListsListPricesParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Exact match on the priced variant ID. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: InputValue<string>;
-    /**
-     * Exact match on the product owning the priced variant. pattern:
-     * ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: InputValue<string>;
-    /**
-     * Field to sort by. Defaults to created_at; ties are broken by price_list_price_id. Default:
-     * "created_at". Value enum: "created_at", "updated_at".
-     */
-    "sort_by"?: InputValue<"created_at" | "updated_at">;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PriceListsUpdateParams = (InputValue<UpdatePriceListRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PriceListsUpdatePriceParams = (InputValue<UpdatePriceListPriceRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The requested catalog lines and their prices. */
-export type PricePreview = {
-    /**
-     * The requested customer ID. Null when the request omits it. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-    /**
-     * The priced lines in request order. [] (Value): {@link PricePreviewLine}. The price and
-     * source for one catalog line.
-     */
-    "line_items": Array<PricePreviewLine>;
-};
-/** The price and source for one catalog line. */
-export type PricePreviewLine = {
-    /**
-     * The source of the selected schedule and the applied quantity break. The source of a catalog
-     * variant line's selected net unit price.
-     */
-    "catalog_pricing": CatalogPricing;
-    /**
-     * Base price and quantity breaks used to select this unit price. The schedule used to select
-     * the line's net unit price.
-     */
-    "price_schedule": PricePreviewSchedule;
-    /**
-     * The requested whole-number quantity, since fractional quantities are not supported. Format:
-     * int64.
-     */
-    "quantity": number;
-    /**
-     * Net unit price for the requested quantity, before modifiers, promotions, tax, and delivery.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /** The requested variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-};
-/** One variant and quantity to price. */
-export type PricePreviewLineRequest = {
-    /**
-     * The quantity to price on this line must be a whole number because fractional quantities are
-     * not supported. Format: int64. minimum: 1. maximum: 9999.
-     */
-    "quantity": number;
-    /**
-     * Flint catalog variant ID. Gift card variants are refused. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/** One variant and quantity to price. */
-export type PricePreviewLineRequestInput = PricePreviewLineRequest;
-/** The result of a catalog price preview. */
-export type PricePreviewResponse = {
-    /** The previewed prices. The requested catalog lines and their prices. */
-    "data": PricePreview;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The schedule used to select the line's net unit price. */
-export type PricePreviewSchedule = {
-    /**
-     * Quantity breaks from smallest to largest minimum. An empty array means the base price
-     * applies at every quantity. [] (Value): {@link QuantityPriceBreak}. A net unit price that
-     * applies when one catalog line reaches minimum_quantity.
-     */
-    "quantity_price_breaks": Array<QuantityPriceBreak>;
-    /**
-     * Base net unit price, in the currency's smallest unit. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-};
-export type PricePreviewsCreateParams = (InputValue<CreatePricePreviewRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * The money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and
- * total.
- */
-export type PricingAmounts = {
-    /**
-     * Tax added on top of prices, included in total_money. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "additive_tax_money": MoneyValue;
-    /**
-     * Total of the order's service charges after service-charge discounts. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "charge_money": MoneyValue;
-    /**
-     * Total of order and line-item discounts. Service-charge discounts, such as free shipping, are
-     * not included; they reduce charge_money. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code.
-     */
-    "discount_money": MoneyValue;
-    /**
-     * Tax already included in subtotal_money and charge_money. Informational; it is not added
-     * again to total_money. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "inclusive_tax_money": MoneyValue;
-    /**
-     * Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder
-     * responses, and order webhook snapshots. Omitted when there is no fee. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "invoice_late_fee_money"?: MoneyValue;
-    /**
-     * Tip money included in the price. After payment, it includes the original settled tip. Each
-     * tip reports any refund in its refunded_money field. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "requested_tip_money": MoneyValue;
-    /**
-     * Sum of the line items' subtotal_money: prices with modifiers, before discounts. Lines with
-     * tax-inclusive prices include their tax here. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "subtotal_money": MoneyValue;
-    /**
-     * Total tax, equal to additive_tax_money + inclusive_tax_money. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money,
-     * floored at zero, plus any invoice_late_fee_money. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "total_money": MoneyValue;
 };

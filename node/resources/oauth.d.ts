@@ -13,7 +13,7 @@ import type {
 } from '../declarations/types-49.js';
 import type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse } from '../declarations/types-55.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -43,11 +43,12 @@ export type {
     OAuthTokenRequestRefreshTokenInput,
     OAuthTokenRequestDeviceCodeInput,
     OAuthTokenRequestTokenExchangeInput,
+    MoneyValue,
     NextAction,
     OAuthRevokeRequestInput
 } from '../declarations/types-49.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     CLIDeviceResponse,
     CLIContextsResponse,
@@ -55,14 +56,13 @@ export type {
     CLIContextsRequestInput,
     CLIReauthorizeRequestInput
 } from '../declarations/types-5.js';
-export type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse } from '../declarations/types-55.js';
+export type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse, PartnerAppPlatformContact } from '../declarations/types-55.js';
 export type { ClientOptions, ContextSummary } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { PartnerAppPaymentSplits, PartnerAppPlatformContact, PartnerAppPermissionManifestEntry } from '../declarations/types-54.js';
-export type { PlatformFeeCap } from '../declarations/types-60.js';
-export type { MoneyValue } from '../declarations/types-48.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { PartnerAppPaymentSplits, PartnerAppPermissionManifestEntry } from '../declarations/types-54.js';
+export type { PlatformFeeCap } from '../declarations/types-61.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export { makeCLIContextsRequest, makeCLIDeviceRequest, makeCLIReauthorizeRequest } from '../declarations/types-87.js';
 export {

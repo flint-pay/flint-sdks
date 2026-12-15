@@ -14,13 +14,11 @@ import type {
     PriceListsDeletePriceParams,
     PriceListsGetParams,
     PriceListsGetPriceParams,
-    PriceListsListParams,
-    PriceListsListPricesParams,
-    PriceListsUpdateParams,
-    PriceListsUpdatePriceParams
+    PriceListsListParams
 } from '../declarations/types-61.js';
+import type { PriceListsListPricesParams, PriceListsUpdateParams, PriceListsUpdatePriceParams } from '../declarations/types-62.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -46,41 +44,32 @@ export type {
     PriceListsGetPriceParams,
     PriceListPrice,
     PriceListPriceResponse,
-    PriceListsListPricesParams,
     PriceListPriceListResponse,
     PriceListsListParams,
     PriceListListResponse,
-    PriceListsUpdateParams,
-    PriceListsUpdatePriceParams,
     PriceListPriceRequestInput,
     PriceListPriceAddition
 } from '../declarations/types-61.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     CreatePriceListPricesResult,
     CreatePriceListPricesResponse,
     CreatePriceListRequestInput,
     CreatePriceListPricesRequestInput
 } from '../declarations/types-13.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { PriceListsListPricesParams, PriceListsUpdateParams, PriceListsUpdatePriceParams } from '../declarations/types-62.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type {
-    MetadataRequestInput,
-    MetadataMap,
-    MoneyValue,
-    MoneyValueInput,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession, QuantityPriceBreakRequestInput, QuantityPriceBreak } from '../declarations/types-65.js';
 export type { UpdatePriceListRequestInput, UpdatePriceListPriceRequestInput } from '../declarations/types-83.js';
 export type { LoyaltyAccountsDeleteParams } from '../declarations/types-43.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreatePriceListPricesRequest, makeCreatePriceListRequest } from '../declarations/types-90.js';
+export { makeCreatePriceListPricesRequest, makeCreatePriceListRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makePriceListPriceRequest, makeQuantityPriceBreakRequest } from '../declarations/types-98.js';
 export { makeUpdatePriceListPriceRequest, makeUpdatePriceListRequest } from '../declarations/types-102.js';

@@ -7,6 +7,7 @@ namespace Flint;
  * @property-read string $credit_note_id
  * @property-read RefundDestinationsInput|array<array-key, mixed>|\stdClass $destinations
  * @property-read int $expected_credit_note_version
+ * @property-read list<string> $expected_refund_ids
  * @property-read string $external_reference_id
  * @property-read string $gift_card_load_id
  * @property-read list<RefundLineItemInput|array<array-key, mixed>|\stdClass> $line_items
@@ -27,13 +28,13 @@ namespace Flint;
 final class RefundsCreateParams extends Model {
     /** @param mixed $values */
     public function __construct(mixed $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('RefundsCreateParams')); }
-    /** Required for refund_type amount and optional for credit_note; omit it on credit_note to refund all available credit, resolved once when Flint accepts the request. With processed_by merchant, the default is capped by the invoice's manually recorded money not already returned. Forbidden for full and targets. Total to refund, including named targets and any value Flint allocates to the remaining components. Tender allocations must sum to this amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Required for refund_type amount and optional for credit_note; omit it on credit_note to refund all available credit, resolved once when Flint accepts the request. With processed_by merchant, the default is capped by the invoice's manually recorded money not already returned. Forbidden for full and targets. Total to refund. When you name line items, charges, or flat taxes, their refundable values must add up to this amount. Tender allocations must also sum to this amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When amount_money is omitted; use hasAmountMoney() or valueOrDefault().
      */
     public function getAmountMoney(): mixed { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
-    /** Named order charges to refund. Allowed with refund_type amount or targets. In amount mode their value must fit within amount_money; Flint allocates the rest. [] (Value): {@see RefundChargeInput}. An order charge to refund when creating a refund, with an optional amount to refund.
+    /** Named order charges to refund. Allowed with refund_type amount or targets. In amount mode the value of all named targets must add up to amount_money. [] (Value): {@see RefundChargeInput}. An order charge to refund when creating a refund, with an optional amount to refund.
      * @return list<RefundChargeInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When charges is omitted; use hasCharges() or valueOrDefault().
      */
@@ -57,6 +58,12 @@ final class RefundsCreateParams extends Model {
      */
     public function getExpectedCreditNoteVersion(): int { return $this->get('expected_credit_note_version'); }
     public function hasExpectedCreditNoteVersion(): bool { return $this->has('expected_credit_note_version'); }
+    /** The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For a payment without an order, send payment_intent_id and use all refund IDs from GET /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund. uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     * @return list<string>
+     * @throws SdkError When expected_refund_ids is omitted; use hasExpectedRefundIds() or valueOrDefault().
+     */
+    public function getExpectedRefundIds(): array { return $this->get('expected_refund_ids'); }
+    public function hasExpectedRefundIds(): bool { return $this->has('expected_refund_ids'); }
     /** Caller-owned identifier for this resource in an external system. minLength: 1. maxLength: 255. Example: "warehouse-1842".
      * @return string
      * @throws SdkError When external_reference_id is omitted; use hasExternalReferenceId() or valueOrDefault().
@@ -69,7 +76,7 @@ final class RefundsCreateParams extends Model {
      */
     public function getGiftCardLoadId(): string { return $this->get('gift_card_load_id'); }
     public function hasGiftCardLoadId(): bool { return $this->has('gift_card_load_id'); }
-    /** Named order line items to refund. Allowed with refund_type amount or targets. In amount mode their resolved value must fit within amount_money; Flint allocates the rest. [] (Value): {@see RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax handling, and any adjustments such as a restocking fee.
+    /** Named order line items to refund. Allowed with refund_type amount or targets. Flint prices each quantity from the line's current refundable value. In amount mode Flint compares the total of all named targets with amount_money. [] (Value): {@see RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax handling, and any adjustments such as a restocking fee.
      * @return list<RefundLineItemInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When line_items is omitted; use hasLineItems() or valueOrDefault().
      */
@@ -123,7 +130,7 @@ final class RefundsCreateParams extends Model {
      */
     public function getRefundReference(): string { return $this->get('refund_reference'); }
     public function hasRefundReference(): bool { return $this->has('refund_reference'); }
-    /** What to refund and how much: credit_note returns a credit note's available credit; full refunds the full remaining amount; amount requires amount_money and permits named targets and tender_allocations within that amount; targets refunds named line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not accept tender_allocations. Gift card loads support full and amount only. Value enum: "full", "amount", "targets", "credit_note".
+    /** What to refund and how much: credit_note returns a credit note's available credit; full refunds the full remaining amount; amount requires amount_money and permits named targets that total exactly that amount and tender_allocations that cover it; targets refunds named line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not accept tender_allocations. Gift card loads support full and amount only. Value enum: "full", "amount", "targets", "credit_note".
      * @return string
      * @throws SdkError When refund_type is omitted; use hasRefundType() or valueOrDefault().
      */
@@ -141,13 +148,13 @@ final class RefundsCreateParams extends Model {
      */
     public function getSplitReversals(): array { return $this->get('split_reversals'); }
     public function hasSplitReversals(): bool { return $this->has('split_reversals'); }
-    /** Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount mode their value must fit within amount_money; Flint allocates the rest. Requires commerce.refunds.tax_overrides.write. [] (Value): {@see RefundTaxBreakdownRefundInInput}. The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax refunds explicitly.
+    /** Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount mode the value of all named targets must add up to amount_money. Requires commerce.refunds.tax_overrides.write. [] (Value): {@see RefundTaxBreakdownRefundInInput}. The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax refunds explicitly.
      * @return list<RefundTaxBreakdownRefundInInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When tax_breakdown_refunds is omitted; use hasTaxBreakdownRefunds() or valueOrDefault().
      */
     public function getTaxBreakdownRefunds(): array { return $this->get('tax_breakdown_refunds'); }
     public function hasTaxBreakdownRefunds(): bool { return $this->has('tax_breakdown_refunds'); }
-    /** Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts must sum to the required amount_money. Selected line-item, charge and flat-tax components must be covered by their original tenders. Additional untargeted value follows the default tender order. Destinations default to original. Select new_gift_card when the original card is closed or cannot accept the full credit within its balance cap. For gift card redemptions made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value): {@see RefundTenderAllocationRequestInput}. Where part of a refund goes: back to a payment intent or to a gift card redemption, with the amount.
+    /** Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts must sum to the required amount_money. When the request names line items, charges, or flat taxes, each tender allocation must match the value of the named targets it funds. Destinations default to original. Select new_gift_card when the original card is closed or cannot accept the full credit within its balance cap. For gift card redemptions made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value): {@see RefundTenderAllocationRequestInput}. Where part of a refund goes: back to a payment intent or to a gift card redemption, with the amount.
      * @return list<RefundTenderAllocationRequestInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When tender_allocations is omitted; use hasTenderAllocations() or valueOrDefault().
      */

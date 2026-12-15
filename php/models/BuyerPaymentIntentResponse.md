@@ -8,13 +8,13 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `data` | Required | [BuyerPaymentIntent](../models/BuyerPaymentIntent.md#buyerpaymentintent) | Resource, collection, or operation result returned by this request. A payment as the buyer sees it. Omits the store's fees, net, risk assessment, and dispute state. `data`: [field definitions](../models/BuyerPaymentIntentResponse.md#buyerpaymentintentresponsedata). |
+| `data` | Required | [BuyerPaymentIntent](../models/BuyerPaymentIntent.md#buyerpaymentintent) | Resource, collection, or operation result returned by this request. A payment as the buyer sees it, including outcomes of disputes and bank returns on the payment. `data`: [field definitions](../models/BuyerPaymentIntentResponse.md#buyerpaymentintentresponsedata). |
 | `meta` | Optional | [ResponseMeta](../models/ResponseMeta.md#responsemeta) | Additional information about this response. Metadata returned with a response: the `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings. `meta`: [field definitions](../models/DisputeResponse.md#disputeresponsemeta). |
 | `request_id` | Required | string | Identifier of this API request, used to correlate logs and support requests. maxLength: `128`. pattern: `^req_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 ### BuyerPaymentIntentResponse.data
 
-Resource, collection, or operation result returned by this request. A payment as the buyer sees it. Omits the store's fees, net, risk assessment, and dispute state.
+Resource, collection, or operation result returned by this request. A payment as the buyer sees it, including outcomes of disputes and bank returns on the payment.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ Resource, collection, or operation result returned by this request. A payment as
 | `created_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `customer_id` | Optional | string | Customer linked to this payment intent. Example: `"cus_01KEZF7C006X9JK6NZNA2SM9XD"`. |
 | `customer_presence` | Required | string | Whether you took part in the latest charge. absent means the store charged your saved card while you weren't there, such as for a renewal or a fee. Each payment attempt sets it again. Values: `"present"`, `"absent"`. |
+| `dispute_outcomes` | Required | Array of [PaymentDisputeOutcome](../models/PaymentDisputeOutcome.md#paymentdisputeoutcome) | Disputes and bank returns recorded for this payment, oldest first. Empty when there are none. Read each entry's reversed_money for the confirmed net amount the bank finally reversed. A missing amount means it is not yet known. Treat refunds separately. The outcomes show the latest recorded state when you read the payment. They can change independently of the payment intent's version and updated_at. Payment intent event payloads omit this field. `dispute_outcomes[]`: [field definitions](../models/BuyerPaymentIntentResponse.md#buyerpaymentintentresponsedatadispute_outcomes). |
 | `fulfillment_hold` | Optional | [PaymentFulfillmentHold](../models/PaymentFulfillmentHold.md#paymentfulfillmenthold) | Present when a payment provider asked Flint to pause fulfillment for this payment. While its status is active, open fulfillments are on hold. A hold on fulfillment tied to a payment, with the reason, the action required, and whether the hold is active or released. `fulfillment_hold`: [field definitions](../models/BuyerPaymentIntentResponse.md#buyerpaymentintentresponsedatafulfillment_hold). |
 | `invoice_id` | Optional | string | Bill this payment collects, when it pays a bill. Example: `"inv_01KEZF7C00A5GEBMWHEAJFSAR4"`. |
 | `invoice_schedule_entry_id` | Optional | string | The bill installment this payment collects. Example: `"invse_01KEZF7C006JCPQBD8VZ0RNT6R"`. |
@@ -71,6 +72,17 @@ Resource, collection, or operation result returned by this request. A payment as
 - `"order_closed"`
 - `"payment_canceled"`
 - `"payment_returned"`
+
+### BuyerPaymentIntentResponse.data.dispute_outcomes[]
+
+A buyer-visible dispute or bank return on a payment.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `amount_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Principal disputed or returned in this case, in the case currency. Excludes fees. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `opened_at` | Required | string | When the payment provider recorded the case, including any inquiry it escalated from. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `reversed_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Confirmed net principal finally reversed in this case, after any reinstatement of principal. Excludes fees and refunds. Zero means the confirmed net reversal is zero. Omitted when the net amount is not yet known. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `status` | Required | string | The issuer's case status, independent of the amount reversed. New values may be added. Read reversed_money for any confirmed amount. Values: `"open"`, `"won"`, `"lost"`, `"bank_return"`, `"prevented"`, `"other"`. |
 
 ### BuyerPaymentIntentResponse.data.fulfillment_hold
 

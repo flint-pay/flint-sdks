@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# CheckoutSessionResponseInput to CreateDeliveryRateCallbackRequestInput
+# CheckoutSessionResponseInput to CreateDeliveryPickupLocationsPreviewRequestInput
 
 - [CheckoutSessionResponseInput](CheckoutSessionResponseInput.md)
 - [CheckoutSessionTaxInput](CheckoutSessionTaxInput.md)
@@ -70,6 +70,9 @@
 - [CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput](CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput.md)
 - [CreateCheckoutSessionIdentifyCustomerVerificationRequestInput](CreateCheckoutSessionIdentifyCustomerVerificationRequestInput.md)
 - [CreateCheckoutSessionInvoiceInput](CreateCheckoutSessionInvoiceInput.md)
+- [CreateCheckoutSessionMountTokenRequestInput](CreateCheckoutSessionMountTokenRequestInput.md)
+- [CreateCheckoutSessionMountTokenResponseInput](CreateCheckoutSessionMountTokenResponseInput.md)
+- [CreateCheckoutSessionMountTokenResultInput](CreateCheckoutSessionMountTokenResultInput.md)
 - [CreateCheckoutSessionOrderInput](CreateCheckoutSessionOrderInput.md)
 - [CreateCheckoutSessionPayToNewAddressVerificationRequestInput](CreateCheckoutSessionPayToNewAddressVerificationRequestInput.md)
 - [CreateCheckoutSessionQuickPayInput](CreateCheckoutSessionQuickPayInput.md)
@@ -99,7 +102,4 @@
 - [CreateDeliveryMethodRequestShipmentInput](CreateDeliveryMethodRequestShipmentInput.md)
 - [CreateDeliveryOptionsPreviewRequestInput](CreateDeliveryOptionsPreviewRequestInput.md)
 - [CreateDeliveryPickupLocationsPreviewRequestInput](CreateDeliveryPickupLocationsPreviewRequestInput.md)
-- [CreateDeliveryPreviewRequestInput](CreateDeliveryPreviewRequestInput.md)
-- [CreateDeliveryProfileRequestInput](CreateDeliveryProfileRequestInput.md)
-- [CreateDeliveryRateCallbackRequestInput](CreateDeliveryRateCallbackRequestInput.md)
 

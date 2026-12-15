@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# ExpandedPaymentIntentSummary to GiftCardFundingDispositionResponse
+# ExpandedOrderSummary to GiftCardCustomAmountBoundsPreviousAttributes
 
+- [ExpandedOrderSummary](ExpandedOrderSummary.md)
+- [ExpandedOrderSummaryPreviousAttributes](ExpandedOrderSummaryPreviousAttributes.md)
+- [ExpandedPackageSummary](ExpandedPackageSummary.md)
+- [ExpandedPackageSummaryPreviousAttributes](ExpandedPackageSummaryPreviousAttributes.md)
 - [ExpandedPaymentIntentSummary](ExpandedPaymentIntentSummary.md)
 - [ExpandedPaymentIntentSummaryPreviousAttributes](ExpandedPaymentIntentSummaryPreviousAttributes.md)
 - [ExpandedPaymentLinkSummary](ExpandedPaymentLinkSummary.md)
@@ -98,8 +102,4 @@
 - [GiftCardCreatedMerchantEvent](GiftCardCreatedMerchantEvent.md)
 - [GiftCardCustomAmountBounds](GiftCardCustomAmountBounds.md)
 - [GiftCardCustomAmountBoundsPreviousAttributes](GiftCardCustomAmountBoundsPreviousAttributes.md)
-- [GiftCardCustomAmountBoundsRequestInput](GiftCardCustomAmountBoundsRequestInput.md)
-- [GiftCardFundingDisposition](GiftCardFundingDisposition.md)
-- [GiftCardFundingDispositionListResponse](GiftCardFundingDispositionListResponse.md)
-- [GiftCardFundingDispositionResponse](GiftCardFundingDispositionResponse.md)
 

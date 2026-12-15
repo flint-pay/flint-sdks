@@ -1,14 +1,14 @@
 {
   "generator": {
     "repository": "https://github.com/flint-pay/sdk-generator.git",
-    "revision": "4c0f152c9201d790231d2ff72aae8e2bf6763f30"
+    "revision": "9dacf3ee49bf2763c963d1f46b7952f4b2c879ab"
   },
   "api": {
     "repository": "https://github.com/flint-pay/flint",
-    "revision": "b7824430a3f2e0ac30a8b468b1ab21108121d449",
+    "revision": "fec5cd42c91a95958c08fa9ed9ea4cb305bdd9f0",
     "path": "web/apps/developers/src/generated/openapi.json",
-    "sha256": "fd29ebe8a1bb208be8a24b0abca0b868cfe12a92ec2bacbab8cdc151e0e3998b",
-    "version": "2026-09-07"
+    "sha256": "ba40cb0e960c619fea50b9a2799e7f83c91f28fc7c90d6d6dce4c599e83a3792",
+    "version": "2026-12-14"
   },
   "js": {
     "repository": "https://github.com/flint-pay/flint",

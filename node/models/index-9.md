@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CreatePackageRequestShipped to CreateReturnResolutionRequestCorrection
+# CreatePackageRequest to CreateReturnResolutionPreviewRequestStandard
 
+- [CreatePackageRequest](CreatePackageRequest.md)
+- [CreatePackageRequestInput](CreatePackageRequestInput.md)
+- [CreatePackageRequestCreated](CreatePackageRequestCreated.md)
+- [CreatePackageRequestCreatedInput](CreatePackageRequestCreatedInput.md)
 - [CreatePackageRequestShipped](CreatePackageRequestShipped.md)
 - [CreatePackageRequestShippedInput](CreatePackageRequestShippedInput.md)
 - [CreatePartnerAppCredentialJWKSURLRequest](CreatePartnerAppCredentialJWKSURLRequest.md)
@@ -98,8 +102,4 @@
 - [CreateReturnResolutionPreviewRequestCorrection](CreateReturnResolutionPreviewRequestCorrection.md)
 - [CreateReturnResolutionPreviewRequestCorrectionInput](CreateReturnResolutionPreviewRequestCorrectionInput.md)
 - [CreateReturnResolutionPreviewRequestStandard](CreateReturnResolutionPreviewRequestStandard.md)
-- [CreateReturnResolutionPreviewRequestStandardInput](CreateReturnResolutionPreviewRequestStandardInput.md)
-- [CreateReturnResolutionRequest](CreateReturnResolutionRequest.md)
-- [CreateReturnResolutionRequestInput](CreateReturnResolutionRequestInput.md)
-- [CreateReturnResolutionRequestCorrection](CreateReturnResolutionRequestCorrection.md)
 

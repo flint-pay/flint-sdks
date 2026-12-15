@@ -11,6 +11,7 @@ One payment on an invoice's payment schedule, such as a deposit, installment, or
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_specification` | Required | [InvoiceScheduleAmountSpecification](../models/InvoiceScheduleAmountSpecification.md#invoicescheduleamountspecification) | How the entry's amount is set: a fixed amount, a percent of the invoice total, or the remaining balance. How much a payment schedule entry collects: a fixed amount, a percentage of the invoice total, or the remaining balance. `amount_specification`: [declared alternatives](../models/InvoiceScheduleEntry.md#invoicescheduleentryamount_specification). |
+| `collection_pending_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `collection_pending_money`: [field definitions](../models/InvoiceScheduleEntry.md#invoicescheduleentrycollection_pending_money). |
 | `credited_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Credit note credit allocated to this entry, minus reversed allocations. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `credited_money`: [field definitions](../models/InvoiceScheduleEntry.md#invoicescheduleentrycredited_money). |
 | `due` | Required | [InvoiceScheduleDue](../models/InvoiceScheduleDue.md#invoicescheduledue) | When the entry is due. When a payment schedule entry on an invoice is due: at issue, on a set date, or on the invoice due date. |
 | `invoice_schedule_entry_id` | Required | string | Flint invoice schedule entry ID. Kept across draft edits that send it back with the entry. Example: `"invse_01KEZF7C006JCPQBD8VZ0RNT6R"`. |
@@ -56,6 +57,12 @@ oneOf with type: "remaining_balance": The `remaining_balance` variant of `Invoic
 ### InvoiceScheduleEntry.amount_specification.amount_money
 
 Field definitions: [InvoiceScheduleAmountSpecification.amount_money](../models/InvoiceScheduleAmountSpecification.md#invoicescheduleamountspecificationamount_money).
+
+### InvoiceScheduleEntry.collection_pending_money
+
+The part of outstanding_money that Flint is verifying from an earlier collection request. This amount is unavailable for another online payment while verification is pending. Omitted when nothing is under verification. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+
+Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
 
 ### InvoiceScheduleEntry.credited_money
 

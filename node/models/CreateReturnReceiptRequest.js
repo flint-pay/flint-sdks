@@ -1,14 +1,13 @@
-import { d424 as c0 } from '../descriptors/data/25.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11476 as c1, d11477 as c7, d11478 as c8, d11479 as c9, d11480 as c10, d11481 as c11, d11482 as c12 } from '../descriptors/data/552.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11382 as c2 } from '../descriptors/data/545.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11492 as c3 } from '../descriptors/data/553.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d11385 as c4, d11386 as c5, d11387 as c6 } from '../descriptors/data/546.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d9830 as c13 } from '../descriptors/data/453.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d424 as d424 } from '../descriptors/data/25.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d426 as c0 } from '../descriptors/data/25.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11526 as c1, d11527 as c7, d11528 as c8, d11529 as c9, d11530 as c10, d11531 as c11, d11532 as c12 } from '../descriptors/data/555.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11431 as c2, d11434 as c4, d11435 as c5, d11436 as c6 } from '../descriptors/data/549.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11542 as c3 } from '../descriptors/data/556.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9865 as c13 } from '../descriptors/data/455.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d426 as d426 } from '../descriptors/data/25.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d424;
+const read = d426;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CreateReturnReceiptRequest"]:c0(),["ReturnReceiptLineItemRequest"]:c1(),["ReturnSourceSystemRequest"]:c2(),["ReturnUnverifiedItem"]:c3(),["SharedCodec2905"]:c4(),["SharedCodec2906"]:c5(),["SharedCodec2907"]:c6(),["SharedCodec2983"]:c7(),["SharedCodec2984"]:c8(),["SharedCodec2985"]:c9(),["SharedCodec2990"]:c10(),["SharedCodec2991"]:c11(),["SharedCodec2992"]:c12(),["SharedCodec487"]:c13()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CreateReturnReceiptRequest"]:c0(),["ReturnReceiptLineItemRequest"]:c1(),["ReturnSourceSystemRequest"]:c2(),["ReturnUnverifiedItem"]:c3(),["SharedCodec2921"]:c4(),["SharedCodec2922"]:c5(),["SharedCodec2923"]:c6(),["SharedCodec3000"]:c7(),["SharedCodec3001"]:c8(),["SharedCodec3002"]:c9(),["SharedCodec3007"]:c10(),["SharedCodec3008"]:c11(),["SharedCodec3009"]:c12(),["SharedCodec495"]:c13()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreateReturnReceiptRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

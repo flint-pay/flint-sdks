@@ -1,7 +1,17 @@
 [Model index](../MODELS.md)
 
-# PromotionApplicationMethodPatch to PublicResolvedModifierOption
+# ProductVariantSelectedOptionRequest to PublicCatalogTextModifierRequestInput
 
+- [ProductVariantSelectedOptionRequest](ProductVariantSelectedOptionRequest.md)
+- [ProductVariantSelectedOptionRequestInput](ProductVariantSelectedOptionRequestInput.md)
+- [ProductVariantUpdatedInstalledMerchantsEvent](ProductVariantUpdatedInstalledMerchantsEvent.md)
+- [ProductVariantUpdatedMerchantEvent](ProductVariantUpdatedMerchantEvent.md)
+- [Promotion](Promotion.md)
+- [PromotionAmountOffMethod](PromotionAmountOffMethod.md)
+- [PromotionAmountOffMethodPreviousAttributes](PromotionAmountOffMethodPreviousAttributes.md)
+- [PromotionAmountOffMethodRequest](PromotionAmountOffMethodRequest.md)
+- [PromotionAmountOffMethodRequestInput](PromotionAmountOffMethodRequestInput.md)
+- [PromotionApplicationMethod](PromotionApplicationMethod.md)
 - [PromotionApplicationMethodPatch](PromotionApplicationMethodPatch.md)
 - [PromotionApplicationMethodPatchInput](PromotionApplicationMethodPatchInput.md)
 - [PromotionApplicationMethodPreviousAttributes](PromotionApplicationMethodPreviousAttributes.md)
@@ -92,14 +102,4 @@
 - [PublicCatalogOption](PublicCatalogOption.md)
 - [PublicCatalogOptionValue](PublicCatalogOptionValue.md)
 - [PublicCatalogTextModifierRequestInput](PublicCatalogTextModifierRequestInput.md)
-- [PublicCatalogVariant](PublicCatalogVariant.md)
-- [PublicDownload](PublicDownload.md)
-- [PublicDownloadPreviousAttributes](PublicDownloadPreviousAttributes.md)
-- [PublicPaymentLink](PublicPaymentLink.md)
-- [PublicPaymentLinkResponse](PublicPaymentLinkResponse.md)
-- [PublicPaymentLinkResult](PublicPaymentLinkResult.md)
-- [PublicResolvedBundleComponent](PublicResolvedBundleComponent.md)
-- [PublicResolvedLineItemInfo](PublicResolvedLineItemInfo.md)
-- [PublicResolvedModifierGroup](PublicResolvedModifierGroup.md)
-- [PublicResolvedModifierOption](PublicResolvedModifierOption.md)
 

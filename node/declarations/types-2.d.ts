@@ -37,34 +37,35 @@ import type {
     CheckoutSessionTax
 } from './types-7.js';
 import type { CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-8.js';
-import type { CustomField } from './types-17.js';
+import type { CustomField, CreditNoteTaxBreakdown } from './types-17.js';
 import type { Image } from './types-32.js';
 import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-41.js';
 import type { ResponseMeta } from './types-68.js';
 import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-14.js';
 import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
 import type { ReturnResolutionLineItemRequest, ReturnResolutionLineItemRequestInput } from './types-71.js';
-import type { CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-16.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-48.js';
+import type { CreditNoteLineItem } from './types-16.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { TaxCurrencyConversion, TaxIdentity } from './types-80.js';
 import type { Address } from './types-0.js';
 import type { MarketingConsent } from './types-45.js';
 import type { ErrorResourceReference } from './types-28.js';
 import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './types-19.js';
 import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-52.js';
-import type { PricingAmounts } from './types-61.js';
-import type { PricingAmountsPreviousAttributes } from './types-62.js';
+import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-62.js';
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-59.js';
-import type { SubscriptionIntervalOption } from './types-76.js';
+import type { SubscriptionIntervalOption } from './types-77.js';
 import type { CardDetails } from './types-5.js';
 import type { StripeClientSetup } from './types-75.js';
 import type { FulfillmentChargeLink, FulfillmentRecipient } from './types-29.js';
 import type { PickupFulfillmentDetails } from './types-60.js';
-import type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-73.js';
+import type { ServiceFulfillmentDetails } from './types-73.js';
+import type { ShipmentFulfillmentDetails } from './types-74.js';
 import type { BuyerAction } from './types-1.js';
-import type { InvoiceDocumentRow, InvoiceLateFeePolicy } from './types-37.js';
+import type { InvoiceDocumentRow } from './types-37.js';
 import type { InvoicePaymentOptionCostComparison, InvoicePaymentTermsSnapshot } from './types-39.js';
 import type { InvoiceScheduleEntry, InvoiceSettlementAmounts } from './types-40.js';
+import type { InvoiceLateFeePolicy } from './types-38.js';
 /**
  * Withdraw a requested Return belonging to the current buyer. An omitted reason defaults to
  * buyer_request.
@@ -111,12 +112,12 @@ export type BuyerCapabilities = {
      */
     "can_update_delivery"?: boolean;
     /**
-     * Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer
-     * is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of
-     * them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive",
-     * "missing_features", "switched_service", "unused", "customer_service", "too_complex",
-     * "low_quality", "other". [] (Value): string. Value enum: "too_expensive", "missing_features",
-     * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
+     * Reasons a buyer can choose from when canceling, in the order shown. A buyer must omit
+     * cancellation_reason_code when the list is empty. maxItems: 8. uniqueItems: true. Default:
+     * []. [] enum: "too_expensive", "missing_features", "switched_service", "unused",
+     * "customer_service", "too_complex", "low_quality", "other". [] (Value): string. Value enum:
+     * "too_expensive", "missing_features", "switched_service", "unused", "customer_service",
+     * "too_complex", "low_quality", "other".
      */
     "cancellation_reasons"?: Array<"too_expensive"
         | "missing_features"
@@ -163,12 +164,12 @@ export type BuyerCapabilitiesRequestInput = {
      */
     "can_update_delivery"?: boolean;
     /**
-     * Reasons a buyer is asked to choose from when canceling, in the order shown. Empty: the buyer
-     * is not asked. When the list is not empty, a buyer's cancellation_reason_code must be one of
-     * them. maxItems: 8. uniqueItems: true. Default: []. [] enum: "too_expensive",
-     * "missing_features", "switched_service", "unused", "customer_service", "too_complex",
-     * "low_quality", "other". [] (Value): string. Value enum: "too_expensive", "missing_features",
-     * "switched_service", "unused", "customer_service", "too_complex", "low_quality", "other".
+     * Reasons a buyer can choose from when canceling, in the order shown. A buyer must omit
+     * cancellation_reason_code when the list is empty. maxItems: 8. uniqueItems: true. Default:
+     * []. [] enum: "too_expensive", "missing_features", "switched_service", "unused",
+     * "customer_service", "too_complex", "low_quality", "other". [] (Value): string. Value enum:
+     * "too_expensive", "missing_features", "switched_service", "unused", "customer_service",
+     * "too_complex", "low_quality", "other".
      */
     "cancellation_reasons"?: Array<"too_expensive"
         | "missing_features"
@@ -312,6 +313,14 @@ export type BuyerCheckoutSession = {
      * "cs_01KEZF7C004JRWFW43H037MQRN".
      */
     "checkout_session_id": string;
+    /**
+     * The buyer's outcome, derived from the session status and its active payment attempt. Null
+     * when the buyer has not finished or the session ended without payment.
+     * payment_intent.processing and payment_intent.payment_failed signal changes while a payment
+     * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
+     * "placed_on_account", "processing", null.
+     */
+    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -477,7 +486,7 @@ export type BuyerCheckoutSession = {
      * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "order_id"?: string;
-    /** Origin of the page that renders this headless checkout. Omitted when not set. */
+    /** Origin of the merchant's page for this headless or embedded checkout. Omitted when unset. */
     "page_origin"?: string;
     /**
      * Whether at least one saved card this checkout lists would be refused for the current
@@ -502,8 +511,9 @@ export type BuyerCheckoutSession = {
      */
     "payment_intent_ids"?: Array<string>;
     /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     * ID of the payment link that started this session. Omitted from buyer reads when the session
+     * has ended after a failed bank payment. Also absent for sessions created without a payment
+     * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
      */
     "payment_link_id"?: string;
     /**
@@ -525,13 +535,14 @@ export type BuyerCheckoutSession = {
      */
     "payment_method_save"?: CheckoutPaymentMethodSave;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+     * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
@@ -576,8 +587,10 @@ export type BuyerCheckoutSession = {
      */
     "recovery_payment_attempt_id"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -634,6 +647,13 @@ export type BuyerCheckoutSession = {
      */
     "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
     /**
+     * IDs of subscriptions created by this session. Empty until provisioning finishes and for
+     * sessions paid before Flint recorded this link. This list can change without a session event
+     * or version change. Subscribe to subscription.created for new links. [] (Value): string.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_ids": Array<string>;
+    /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      */
@@ -651,10 +671,11 @@ export type BuyerCheckoutSession = {
      */
     "superseding_checkout_session_id"?: string;
     /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+     * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+     * session opens Flint Checkout from your page. A headless session uses your own checkout UI.
+     * Value enum: "hosted", "headless", "embedded".
      */
-    "surface": "hosted" | "headless" | (string & {});
+    "surface": "hosted" | "headless" | "embedded" | (string & {});
     /**
      * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
      * session: whether it collects tax and any tax location the merchant fixed.
@@ -709,7 +730,7 @@ export type BuyerCheckoutSession = {
      * Hosted checkout URL that carries a one-time launch credential. Send the buyer here to pay.
      * Present only for hosted sessions read with a merchant credential that can manage checkout
      * sessions. Launch results include it for hosted sessions: create, payment-link resolve, and
-     * invoice and return-resolution checkout. Omitted for headless sessions.
+     * invoice and return-resolution checkout.
      */
     "url"?: string;
     /**
@@ -787,6 +808,14 @@ export type BuyerCheckoutSessionLaunch = ({
      * "cs_01KEZF7C004JRWFW43H037MQRN".
      */
     "checkout_session_id": string;
+    /**
+     * The buyer's outcome, derived from the session status and its active payment attempt. Null
+     * when the buyer has not finished or the session ended without payment.
+     * payment_intent.processing and payment_intent.payment_failed signal changes while a payment
+     * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
+     * "placed_on_account", "processing", null.
+     */
+    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -952,7 +981,7 @@ export type BuyerCheckoutSessionLaunch = ({
      * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "order_id"?: string;
-    /** Origin of the page that renders this headless checkout. Omitted when not set. */
+    /** Origin of the merchant's page for this headless or embedded checkout. Omitted when unset. */
     "page_origin"?: string;
     /**
      * Whether at least one saved card this checkout lists would be refused for the current
@@ -977,8 +1006,9 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "payment_intent_ids"?: Array<string>;
     /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     * ID of the payment link that started this session. Omitted from buyer reads when the session
+     * has ended after a failed bank payment. Also absent for sessions created without a payment
+     * link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
      */
     "payment_link_id"?: string;
     /**
@@ -1000,13 +1030,14 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "payment_method_save"?: CheckoutPaymentMethodSave;
     /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     * Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For
+     * headless checkout it is required when the session offers Affirm. For embedded checkout it is
+     * optional and must be on page_origin. Use Punycode for internationalized hostnames on
+     * embedded checkout. Read the session there to show the result. Use a URL without credentials,
+     * a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also
+     * accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost.
+     * Up to 2,048 characters. Format: uri. maxLength: 2048. Example:
+     * "https://example.com/receipt".
      */
     "payment_return_url"?: string;
     /**
@@ -1051,8 +1082,10 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "recovery_payment_attempt_id"?: string;
     /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
+     * Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted
+     * and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening
+     * page through events. For headless checkout, use payment_return_url. Where hosted checkout
+     * sends the buyer. Not allowed when surface is headless; use payment_return_url.
      */
     "redirects"?: CheckoutRedirects;
     /**
@@ -1109,6 +1142,13 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | "placed" | (string & {});
     /**
+     * IDs of subscriptions created by this session. Empty until provisioning finishes and for
+     * sessions paid before Flint recorded this link. This list can change without a session event
+     * or version change. Subscribe to subscription.created for new links. [] (Value): string.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_ids": Array<string>;
+    /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
      */
@@ -1126,10 +1166,11 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "superseding_checkout_session_id"?: string;
     /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+     * How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded
+     * session opens Flint Checkout from your page. A headless session uses your own checkout UI.
+     * Value enum: "hosted", "headless", "embedded".
      */
-    "surface": "hosted" | "headless" | (string & {});
+    "surface": "hosted" | "headless" | "embedded" | (string & {});
     /**
      * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
      * session: whether it collects tax and any tax location the merchant fixed.
@@ -1190,7 +1231,7 @@ export type BuyerCheckoutSessionLaunch = ({
     "updated_at": string;
     /**
      * Hosted checkout URL with a one-time launch credential. Send the buyer here to pay. Omitted
-     * when the session is headless or another credential replays the request.
+     * for headless and embedded sessions and when another credential replays the request.
      */
     "url"?: string;
     /**
@@ -1202,7 +1243,7 @@ export type BuyerCheckoutSessionLaunch = ({
     & ({
     /**
      * Headless checkout credential. Send it as Authorization: Bearer <checkout_auth_token>.
-     * Omitted when the session is hosted or another credential replays the request.
+     * Omitted for hosted and embedded sessions and when another credential replays the request.
      */
     "checkout_auth_token"?: string;
     /**
@@ -3568,6 +3609,13 @@ export type BuyerInvoice = {
      */
     "active_payment_attempt"?: BuyerInvoicePaymentAttempt;
     /**
+     * Why the latest automatic card payment for the current invoice balance or installment failed.
+     * Omitted while another payment is resolving, when the payment is no longer due, or when a
+     * later attempt supersedes the failure. Returned by `GET /v1/me/invoices/{invoice_id}`. Value
+     * enum: "card_declined", "authentication_required".
+     */
+    "autopay_failure_reason"?: "card_declined" | "authentication_required" | (string & {});
+    /**
      * What changed after the invoice was issued, in display order, such as late fees, payments,
      * credit notes, and write-offs. When present, rows where `is_informational` is `false` sum to
      * `settlement_amounts.outstanding_money`. The opening `total` row contributes to the sum; the
@@ -3609,6 +3657,11 @@ export type BuyerInvoice = {
     "collection_mode"?: "buyer_initiated" | "automatic" | "external" | (string & {});
     /** When the invoice was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
+    /**
+     * The schedule entry that the next online payment applies to. Omitted when there is no
+     * schedule or no eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "currently_due_schedule_entry_id"?: string;
     /**
      * Customer billed by this invoice. Absent when the invoice has no customer. Example:
      * "cus_01KEZF7C006X9JK6NZNA2SM9XD".

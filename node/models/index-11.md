@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CreditNoteIssuedInstalledMerchantsEvent to CustomFieldAnswer
+# CreditNoteCreatedInstalledMerchantsEvent to CustomerVerification
 
+- [CreditNoteCreatedInstalledMerchantsEvent](CreditNoteCreatedInstalledMerchantsEvent.md)
+- [CreditNoteCreatedMerchantEvent](CreditNoteCreatedMerchantEvent.md)
+- [CreditNoteIssueAllocationRequest](CreditNoteIssueAllocationRequest.md)
+- [CreditNoteIssueAllocationRequestInput](CreditNoteIssueAllocationRequestInput.md)
 - [CreditNoteIssuedInstalledMerchantsEvent](CreditNoteIssuedInstalledMerchantsEvent.md)
 - [CreditNoteIssuedMerchantEvent](CreditNoteIssuedMerchantEvent.md)
 - [CreditNoteLineItem](CreditNoteLineItem.md)
@@ -98,8 +102,4 @@
 - [CustomerUpdatedInstalledMerchantsEvent](CustomerUpdatedInstalledMerchantsEvent.md)
 - [CustomerUpdatedMerchantEvent](CustomerUpdatedMerchantEvent.md)
 - [CustomerVerification](CustomerVerification.md)
-- [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
-- [CustomerVerificationResponse](CustomerVerificationResponse.md)
-- [CustomField](CustomField.md)
-- [CustomFieldAnswer](CustomFieldAnswer.md)
 

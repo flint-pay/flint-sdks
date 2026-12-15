@@ -12,6 +12,7 @@ namespace Flint;
  * @property-read string $checkout_session_id
  * @property-read string|null $client_reference
  * @property-read ?string $closed_reason_message
+ * @property-read string|null $completion_outcome
  * @property-read string $created_at
  * @property-read list<CheckoutSessionLaunchCustomFieldAnswersItemText|CheckoutSessionLaunchCustomFieldAnswersItemTextarea|CheckoutSessionLaunchCustomFieldAnswersItemDropdown|CheckoutSessionLaunchCustomFieldAnswersItemCheckbox|\stdClass> $custom_field_answers
  * @property-read ?array<array-key, string> $custom_field_values
@@ -71,6 +72,7 @@ namespace Flint;
  * @property-read ?string $shop_id
  * @property-read ?bool $show_flint_mark
  * @property-read string $status
+ * @property-read list<string> $subscription_ids
  * @property-read ?string $subscription_plan_id
  * @property-read ?CheckoutSubscriptionTerms $subscription_terms
  * @property-read ?string $superseding_checkout_session_id
@@ -85,10 +87,11 @@ namespace Flint;
  * @property-read ?string $url
  * @property-read int $version
  * @property-read ?string $checkout_auth_token
+ * @property-read ?string $mount_secret
  * @property-read ?string $remembered_buyer_token
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutSessionLaunch extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_promotion_code': bool, 'can_place_on_account'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'client_reference': string|null, 'closed_reason_message'?: string, 'created_at': string, 'custom_field_answers': list<mixed>, 'custom_field_values'?: \stdClass, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'inventory_reservation_ids'?: list<string>, 'invoice'?: mixed, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'metadata'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order'?: mixed, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_intents'?: list<mixed>, 'payment_link'?: mixed, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'platform_fee'?: mixed, 'platform_fee_rule'?: mixed, 'prefill'?: mixed, 'problems': list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'supported_actions': list<string>, 'surface': string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at': string, 'url'?: string, 'version': int, 'checkout_auth_token'?: string, 'remembered_buyer_token'?: string, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_promotion_code': bool, 'can_place_on_account'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'client_reference': string|null, 'closed_reason_message'?: string, 'completion_outcome': string|null, 'created_at': string, 'custom_field_answers': list<mixed>, 'custom_field_values'?: \stdClass, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'inventory_reservation_ids'?: list<string>, 'invoice'?: mixed, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'metadata'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order'?: mixed, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_intents'?: list<mixed>, 'payment_link'?: mixed, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'platform_fee'?: mixed, 'platform_fee_rule'?: mixed, 'prefill'?: mixed, 'problems': list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_ids': list<string>, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'supported_actions': list<string>, 'surface': string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at': string, 'url'?: string, 'version': int, 'checkout_auth_token'?: string, 'mount_secret'?: string, 'remembered_buyer_token'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSessionLaunch')); }
     /** The payment attempt now collecting this checkout's order, the same attempt as the order's active_payment_attempt. Read it to recover after losing a pay response, and resume it only when is_resumable is true. Omitted when no attempt is active. Pending actions that open a URL are left out; the pay response carries them. An attempt to pay an order.
      * @return ?OrderPaymentAttempt
@@ -130,7 +133,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getCheckoutSessionId(): string { return $this->get('checkout_session_id'); }
     public function hasCheckoutSessionId(): bool { return $this->has('checkout_session_id'); }
-    /** The reference the payment link URL or resolve request carried, such as your user ID. `null` when none was sent or checkout did not start from a payment link. Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity. minLength: 1. maxLength: 255.
+    /** Your server sets this reference when it creates the checkout session or order. For checkout started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied reference as a claim and verify it before using it to identify the buyer. `null` when no reference was set. Available only to merchant credentials and in webhooks. minLength: 1. maxLength: 255.
      * @return string|null
      */
     public function getClientReference(): string|null { return $this->get('client_reference'); }
@@ -140,6 +143,11 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getClosedReasonMessage(): ?string { return $this->get('closed_reason_message'); }
     public function hasClosedReasonMessage(): bool { return $this->has('closed_reason_message'); }
+    /** The buyer's outcome, derived from the session status and its active payment attempt. Null when the buyer has not finished or the session ended without payment. payment_intent.processing and payment_intent.payment_failed signal changes while a payment is settling, without advancing the session version. Value enum: "paid", "partially_paid", "placed_on_account", "processing", null.
+     * @return string|null
+     */
+    public function getCompletionOutcome(): string|null { return $this->get('completion_outcome'); }
+    public function hasCompletionOutcome(): bool { return $this->has('completion_outcome'); }
     /** RFC3339 timestamp. Format: date-time.
      * @return string
      */
@@ -305,7 +313,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getOrderId(): ?string { return $this->get('order_id'); }
     public function hasOrderId(): bool { return $this->has('order_id'); }
-    /** Origin of the page that renders this headless checkout. Omitted when not set.
+    /** Origin of the merchant's page for this headless or embedded checkout. Omitted when unset.
      * @return ?string
      */
     public function getPageOrigin(): ?string { return $this->get('page_origin'); }
@@ -335,7 +343,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getPaymentLink(): ExpandedPaymentLinkSummary|null { return $this->get('payment_link'); }
     public function hasPaymentLink(): bool { return $this->has('payment_link'); }
-    /** ID of the payment link the session was started from. Absent when it was not started from a payment link.
+    /** ID of the payment link that started this session. Omitted from buyer reads when the session has ended after a failed bank payment. Also absent for sessions created without a payment link.
      * @return ?string
      */
     public function getPaymentLinkId(): ?string { return $this->get('payment_link_id'); }
@@ -350,7 +358,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getPaymentMethodSave(): ?CheckoutPaymentMethodSave { return $this->get('payment_method_save'); }
     public function hasPaymentMethodSave(): bool { return $this->has('payment_method_save'); }
-    /** Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a redirect payment such as Affirm, whatever the outcome; read the session there to show the result. Required when the session offers affirm. It can't contain credentials, a query string, or a fragment. Query strings are deliberately excluded so credentials and provider state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048 characters. Format: uri. maxLength: 2048.
+    /** Absolute HTTPS URL where Flint sends the buyer after a redirect payment such as Affirm. For headless checkout it is required when the session offers Affirm. For embedded checkout it is optional and must be on page_origin. Use Punycode for internationalized hostnames on embedded checkout. Read the session there to show the result. Use a URL without credentials, a query, or a fragment, such as https://shop.example.com/return/sub_123. Test mode also accepts HTTP loopback URLs. For embedded checkout this includes names ending in .localhost. Up to 2,048 characters. Format: uri. maxLength: 2048.
      * @return ?string
      */
     public function getPaymentReturnUrl(): ?string { return $this->get('payment_return_url'); }
@@ -395,7 +403,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getRecoveryPaymentAttemptId(): ?string { return $this->get('recovery_payment_attempt_id'); }
     public function hasRecoveryPaymentAttemptId(): bool { return $this->has('recovery_payment_attempt_id'); }
-    /** Where hosted checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
+    /** Where Flint Checkout sends the buyer. For embedded checkout, only success_url is accepted and it must be on page_origin. Embedded checkout reports cancel and expiry to the opening page through events. For headless checkout, use payment_return_url. Where hosted checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
      * @return ?CheckoutRedirects
      */
     public function getRedirects(): ?CheckoutRedirects { return $this->get('redirects'); }
@@ -435,6 +443,11 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** IDs of subscriptions created by this session. Empty until provisioning finishes and for sessions paid before Flint recorded this link. This list can change without a session event or version change. Subscribe to subscription.created for new links. [] (Value): string.
+     * @return list<string>
+     */
+    public function getSubscriptionIds(): array { return $this->get('subscription_ids'); }
+    public function hasSubscriptionIds(): bool { return $this->has('subscription_ids'); }
     /** ID of the subscription plan a session of type `subscription_plan` signs the buyer up for. Absent for other types.
      * @return ?string
      */
@@ -455,7 +468,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getSupportedActions(): array { return $this->get('supported_actions'); }
     public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
-    /** How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+    /** How the buyer opens checkout. A hosted session opens from a Flint checkout link. An embedded session opens Flint Checkout from your page. A headless session uses your own checkout UI. Value enum: "hosted", "headless", "embedded".
      * @return string
      */
     public function getSurface(): string { return $this->get('surface'); }
@@ -490,7 +503,7 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getUpdatedAt(): string { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** Hosted checkout URL with a one-time launch credential. Send the buyer here to pay. Omitted when the session is headless or another credential replays the request.
+    /** Hosted checkout URL with a one-time launch credential. Send the buyer here to pay. Omitted for headless and embedded sessions and when another credential replays the request.
      * @return ?string
      */
     public function getUrl(): ?string { return $this->get('url'); }
@@ -500,11 +513,16 @@ final class CheckoutSessionLaunch extends Model {
      */
     public function getVersion(): int { return $this->get('version'); }
     public function hasVersion(): bool { return $this->has('version'); }
-    /** Headless checkout credential. Send it as Authorization: Bearer <checkout_auth_token>. Omitted when the session is hosted or another credential replays the request.
+    /** Headless checkout credential. Send it as Authorization: Bearer <checkout_auth_token>. Omitted for hosted and embedded sessions and when another credential replays the request.
      * @return ?string
      */
     public function getCheckoutAuthToken(): ?string { return $this->get('checkout_auth_token'); }
     public function hasCheckoutAuthToken(): bool { return $this->has('checkout_auth_token'); }
+    /** Secret with the ckms_v1. prefix used to request mount tokens for this embedded session. Present only when creating an embedded session or replaying that create with the original credential. Keep it out of URLs.
+     * @return ?string
+     */
+    public function getMountSecret(): ?string { return $this->get('mount_secret'); }
+    public function hasMountSecret(): bool { return $this->has('mount_secret'); }
     /** One-time identity token returned only when a successful code confirmation remembered the buyer. Store it on your backend or in an HttpOnly cookie. It never opens saved cards. minLength: 47. maxLength: 47. pattern: ^rbt_[A-Za-z0-9_-]{43}$.
      * @return ?string
      */

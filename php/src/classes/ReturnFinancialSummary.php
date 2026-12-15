@@ -37,7 +37,7 @@ final class ReturnFinancialSummary extends Model {
      */
     public function getDueFromBuyerMoney(): MoneyValue { return $this->get('due_from_buyer_money'); }
     public function hasDueFromBuyerMoney(): bool { return $this->has('due_from_buyer_money'); }
-    /** Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Amount still owed on confirmed, non-canceled resolutions after successful refunds and dispute coverage. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getDueToBuyerMoney(): MoneyValue { return $this->get('due_to_buyer_money'); }

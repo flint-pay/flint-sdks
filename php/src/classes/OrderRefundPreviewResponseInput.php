@@ -9,7 +9,7 @@ namespace Flint;
 final class OrderRefundPreviewResponseInput extends Model {
     /** @param array{'data': OrderRefundPreviewInput|array<array-key, mixed>|\stdClass, 'meta'?: ResponseMetaInput|array<array-key, mixed>|\stdClass, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderRefundPreviewResponseInput')); }
-    /** Resource, collection, or operation result returned by this request. The estimated amounts an order refund would return to the original tenders.
+    /** Resource, collection, or operation result returned by this request. The estimated refund amounts by original tender and by selected order line.
      * @return OrderRefundPreviewInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When data is omitted; use hasData() or valueOrDefault().
      */

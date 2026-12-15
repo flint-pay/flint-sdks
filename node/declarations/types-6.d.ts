@@ -1,8 +1,9 @@
-import type { MoneyValue, MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue } from './types-49.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateCategoryRequestInput } from './types-9.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdateCategoryRequestInput } from './types-81.js';
+import type { UpdateCategoryRequestInput } from './types-82.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
 import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityChangeLineItemRequestInput } from './types-78.js';

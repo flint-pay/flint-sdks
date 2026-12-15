@@ -13,6 +13,7 @@ namespace Flint;
  * @property-read ?string $canceled_at
  * @property-read ?BuyerSubscriptionCancellationDetails $cancellation_details
  * @property-read ?string $cancellation_reason
+ * @property-read string|null $checkout_session_id
  * @property-read int $completed_cycles
  * @property-read ?string $contract_end_at
  * @property-read ?string $contract_start_at
@@ -29,6 +30,7 @@ namespace Flint;
  * @property-read mixed $end_after
  * @property-read string|null $expires_at
  * @property-read SubscriptionGiftRecipient|null $gift_recipient
+ * @property-read ?bool $has_replacement_renewal_card
  * @property-read ?BuyerSubscriptionInventoryWait $inventory_wait
  * @property-read ?bool $is_awaiting_billing_schedule
  * @property-read ?BuyerSubscriptionLastPaymentError $last_payment_error
@@ -70,7 +72,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerSubscription extends Model {
-    /** @param array{'billing_anchor_day'?: int, 'billing_hold'?: object{'reason': string}|null, 'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<mixed>, 'billing_schedule_owner': string, 'buyer_actions': list<mixed>, 'cancel_at_period_end': bool, 'canceled_at'?: string, 'cancellation_details'?: mixed, 'cancellation_reason'?: string, 'completed_cycles': int, 'contract_end_at'?: string, 'contract_start_at'?: string, 'created_at': string, 'current_period_end_at'?: string, 'current_period_start_at'?: string, 'customer_id': string, 'deliveries_per_period': int, 'delivery'?: mixed, 'delivery_hold'?: mixed, 'delivery_interval': string|null, 'delivery_interval_count': int|null, 'early_termination_fee_money'?: mixed, 'end_after': mixed, 'expires_at': string|null, 'gift_recipient': mixed, 'inventory_wait'?: mixed, 'is_awaiting_billing_schedule'?: bool, 'last_payment_error'?: object{'code': string, 'failed_at': string, 'message': string}, 'line_items': list<mixed>, 'merchant_id': string, 'missed_billing_at'?: string, 'next_billing_at'?: string, 'next_delivery_at': string|null, 'next_retry_at': string|null, 'open_renewal_order_id'?: string, 'outstanding_money'?: mixed, 'pause_reason'?: string, 'paused_at'?: string, 'paused_delivery_hold': mixed, 'payment_method_due_at': string|null, 'payment_method_id': string|null, 'plan_change_options': list<mixed>, 'promotions': list<mixed>, 'prorate_first_period': bool, 'recurring_subtotal_money': mixed, 'remaining_cycles': int|null, 'remaining_prepaid_deliveries': int, 'resume_requested_at': string|null, 'scheduled_cancel_at': string|null, 'scheduled_plan_change': mixed, 'scheduled_promotions': list<mixed>, 'scheduled_resume_at': string|null, 'service_location'?: mixed, 'starts_at'?: string, 'status': string, 'subscription_id': string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'terms_type': string, 'test_clock_time_at'?: string, 'trial_end_at'?: string, 'upcoming_delivery_hold'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'billing_anchor_day'?: int, 'billing_hold'?: object{'reason': string}|null, 'billing_interval': string, 'billing_interval_count': int, 'billing_interval_options'?: list<mixed>, 'billing_schedule_owner': string, 'buyer_actions': list<mixed>, 'cancel_at_period_end': bool, 'canceled_at'?: string, 'cancellation_details'?: mixed, 'cancellation_reason'?: string, 'checkout_session_id': string|null, 'completed_cycles': int, 'contract_end_at'?: string, 'contract_start_at'?: string, 'created_at': string, 'current_period_end_at'?: string, 'current_period_start_at'?: string, 'customer_id': string, 'deliveries_per_period': int, 'delivery'?: mixed, 'delivery_hold'?: mixed, 'delivery_interval': string|null, 'delivery_interval_count': int|null, 'early_termination_fee_money'?: mixed, 'end_after': mixed, 'expires_at': string|null, 'gift_recipient': mixed, 'has_replacement_renewal_card'?: bool, 'inventory_wait'?: mixed, 'is_awaiting_billing_schedule'?: bool, 'last_payment_error'?: object{'code': string, 'failed_at': string, 'message': string}, 'line_items': list<mixed>, 'merchant_id': string, 'missed_billing_at'?: string, 'next_billing_at'?: string, 'next_delivery_at': string|null, 'next_retry_at': string|null, 'open_renewal_order_id'?: string, 'outstanding_money'?: mixed, 'pause_reason'?: string, 'paused_at'?: string, 'paused_delivery_hold': mixed, 'payment_method_due_at': string|null, 'payment_method_id': string|null, 'plan_change_options': list<mixed>, 'promotions': list<mixed>, 'prorate_first_period': bool, 'recurring_subtotal_money': mixed, 'remaining_cycles': int|null, 'remaining_prepaid_deliveries': int, 'resume_requested_at': string|null, 'scheduled_cancel_at': string|null, 'scheduled_plan_change': mixed, 'scheduled_promotions': list<mixed>, 'scheduled_resume_at': string|null, 'service_location'?: mixed, 'starts_at'?: string, 'status': string, 'subscription_id': string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'terms_type': string, 'test_clock_time_at'?: string, 'trial_end_at'?: string, 'upcoming_delivery_hold'?: mixed, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerSubscription')); }
     /** UTC day of the month used for monthly and yearly billing. Applies only to Flint-owned schedules. Format: int32. minimum: 1. maximum: 31.
      * @return ?int
@@ -127,6 +129,11 @@ final class BuyerSubscription extends Model {
      */
     public function getCancellationReason(): ?string { return $this->get('cancellation_reason'); }
     public function hasCancellationReason(): bool { return $this->has('cancellation_reason'); }
+    /** ID of the checkout session that created this subscription. Null when the subscription was created directly or before Flint recorded this link.
+     * @return string|null
+     */
+    public function getCheckoutSessionId(): string|null { return $this->get('checkout_session_id'); }
+    public function hasCheckoutSessionId(): bool { return $this->has('checkout_session_id'); }
     /** Billing cycles charged so far, including cycles imported with `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this number plus one. Format: uint64. minimum: 0.
      * @return int
      */
@@ -207,6 +214,11 @@ final class BuyerSubscription extends Model {
      */
     public function getGiftRecipient(): SubscriptionGiftRecipient|null { return $this->get('gift_recipient'); }
     public function hasGiftRecipient(): bool { return $this->has('gift_recipient'); }
+    /** Present and true when a positive renewal balance remains and the latest failed payment used a different saved card from the one currently bound.
+     * @return ?bool
+     */
+    public function getHasReplacementRenewalCard(): ?bool { return $this->get('has_replacement_renewal_card'); }
+    public function hasHasReplacementRenewalCard(): bool { return $this->has('has_replacement_renewal_card'); }
     /** The next renewal is waiting for an item to come back in stock. The buyer isn't charged until it ships. Nothing is wrong with the card. Shows when a subscription renewal started waiting for inventory.
      * @return ?BuyerSubscriptionInventoryWait
      */
@@ -217,7 +229,7 @@ final class BuyerSubscription extends Model {
      */
     public function getIsAwaitingBillingSchedule(): ?bool { return $this->get('is_awaiting_billing_schedule'); }
     public function hasIsAwaitingBillingSchedule(): bool { return $this->has('is_awaiting_billing_schedule'); }
-    /** Why the latest subscription renewal payment failed. Omits merchant remediation and sensitive decline signals.
+    /** Latest renewal payment failure while past_due. Omitted when the failed payment used a previous saved card. Omits merchant remediation and sensitive decline signals.
      * @return ?BuyerSubscriptionLastPaymentError
      */
     public function getLastPaymentError(): ?BuyerSubscriptionLastPaymentError { return $this->get('last_payment_error'); }
@@ -312,7 +324,7 @@ final class BuyerSubscription extends Model {
      */
     public function getRemainingCycles(): int|null { return $this->get('remaining_cycles'); }
     public function hasRemainingCycles(): bool { return $this->has('remaining_cycles'); }
-    /** Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period minus one. When delivery_hold is present and this count is positive, fixing delivery releases an already-paid delivery with shipping waived and no new charge. A next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses consume none. Frozen on cancellation for manual refunds. Format: int32. minimum: 0. maximum: 23.
+    /** Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period minus one. When delivery_hold is present and this count is positive, fixing delivery releases an already-paid delivery with shipping waived and no new charge. A next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund after customer deletion can cover prepaid deliveries from a charge Flint was still recording when the subscription was canceled. Format: int32. minimum: 0. maximum: 23.
      * @return int
      */
     public function getRemainingPrepaidDeliveries(): int { return $this->get('remaining_prepaid_deliveries'); }

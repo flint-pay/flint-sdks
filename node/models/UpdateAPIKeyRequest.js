@@ -1,11 +1,12 @@
-import { d8571 as c0, d8572 as c1, d8557 as c3 } from '../descriptors/data/378.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8585 as c2, d8586 as c4, d8587 as c5 } from '../descriptors/data/379.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8295 as c6 } from '../descriptors/data/349.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
-import { d8295 as d8295 } from '../descriptors/data/349.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import { d8596 as c0, d8597 as c1 } from '../descriptors/data/380.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8610 as c2, d8611 as c4, d8612 as c5 } from '../descriptors/data/381.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8582 as c3 } from '../descriptors/data/379.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8320 as c6 } from '../descriptors/data/352.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8320 as d8320 } from '../descriptors/data/352.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8295;
+const read = d8320;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3304"]:c0(),["SharedCodec3305"]:c1(),["SharedCodec367"]:c2(),["SharedCodec5"]:c3(),["SharedCodec618"]:c4(),["SharedCodec619"]:c5(),["UpdateAPIKeyRequest"]:c6()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3322"]:c0(),["SharedCodec3323"]:c1(),["SharedCodec369"]:c2(),["SharedCodec5"]:c3(),["SharedCodec630"]:c4(),["SharedCodec631"]:c5(),["UpdateAPIKeyRequest"]:c6()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeUpdateAPIKeyRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

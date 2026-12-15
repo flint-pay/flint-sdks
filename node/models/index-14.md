@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryPricingStrategyCallbackPreviousAttributes to DeliveryRateCallbackConfigurationPatchRequestInput
+# DeliveryPricingStrategy to DeliveryRateCallbackArchivedInstalledMerchantsEvent
 
+- [DeliveryPricingStrategy](DeliveryPricingStrategy.md)
+- [DeliveryPricingStrategyCalculated](DeliveryPricingStrategyCalculated.md)
+- [DeliveryPricingStrategyCalculatedPreviousAttributes](DeliveryPricingStrategyCalculatedPreviousAttributes.md)
+- [DeliveryPricingStrategyCallback](DeliveryPricingStrategyCallback.md)
 - [DeliveryPricingStrategyCallbackPreviousAttributes](DeliveryPricingStrategyCallbackPreviousAttributes.md)
 - [DeliveryPricingStrategyCallerSupplied](DeliveryPricingStrategyCallerSupplied.md)
 - [DeliveryPricingStrategyCallerSuppliedPreviousAttributes](DeliveryPricingStrategyCallerSuppliedPreviousAttributes.md)
@@ -98,8 +102,4 @@
 - [DeliveryRateCallbackActivatedInstalledMerchantsEvent](DeliveryRateCallbackActivatedInstalledMerchantsEvent.md)
 - [DeliveryRateCallbackActivatedMerchantEvent](DeliveryRateCallbackActivatedMerchantEvent.md)
 - [DeliveryRateCallbackArchivedInstalledMerchantsEvent](DeliveryRateCallbackArchivedInstalledMerchantsEvent.md)
-- [DeliveryRateCallbackArchivedMerchantEvent](DeliveryRateCallbackArchivedMerchantEvent.md)
-- [DeliveryRateCallbackConfiguration](DeliveryRateCallbackConfiguration.md)
-- [DeliveryRateCallbackConfigurationPatchRequest](DeliveryRateCallbackConfigurationPatchRequest.md)
-- [DeliveryRateCallbackConfigurationPatchRequestInput](DeliveryRateCallbackConfigurationPatchRequestInput.md)
 

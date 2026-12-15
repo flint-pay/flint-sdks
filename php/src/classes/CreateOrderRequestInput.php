@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read string $buyer_note
+ * @property-read string $client_reference
  * @property-read string $customer_id
  * @property-read OrderDeliveryRequestInput|array<array-key, mixed>|\stdClass $delivery
  * @property-read OrderDeliveryDestinationRequestInput|array<array-key, mixed>|\stdClass $delivery_destination
@@ -17,7 +18,7 @@ namespace Flint;
  * @property-read OrderTaxRequestInput|array<array-key, mixed>|\stdClass $tax
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateOrderRequestInput extends Model {
-    /** @param array{'buyer_note'?: string, 'customer_id'?: string, 'delivery'?: OrderDeliveryRequestInput|array<array-key, mixed>|\stdClass, 'delivery_destination'?: OrderDeliveryDestinationRequestInput|array<array-key, mixed>|\stdClass, 'discounts'?: list<CreateOrderDiscountInput|array<array-key, mixed>|\stdClass>, 'external_reference_id'?: string, 'handover'?: OrderHandoverRequestInput|array<array-key, mixed>|\stdClass, 'internal_note'?: string, 'inventory_routing_source'?: InventoryRoutingSourceRequestInput|array<array-key, mixed>|\stdClass, 'line_items': list<CreateOrderLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'requested_tip'?: CreateOrderTipInput|array<array-key, mixed>|\stdClass, 'tax'?: OrderTaxRequestInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'buyer_note'?: string, 'client_reference'?: string, 'customer_id'?: string, 'delivery'?: OrderDeliveryRequestInput|array<array-key, mixed>|\stdClass, 'delivery_destination'?: OrderDeliveryDestinationRequestInput|array<array-key, mixed>|\stdClass, 'discounts'?: list<CreateOrderDiscountInput|array<array-key, mixed>|\stdClass>, 'external_reference_id'?: string, 'handover'?: OrderHandoverRequestInput|array<array-key, mixed>|\stdClass, 'internal_note'?: string, 'inventory_routing_source'?: InventoryRoutingSourceRequestInput|array<array-key, mixed>|\stdClass, 'line_items': list<CreateOrderLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'requested_tip'?: CreateOrderTipInput|array<array-key, mixed>|\stdClass, 'tax'?: OrderTaxRequestInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateOrderRequestInput')); }
     /** A note to the buyer. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
      * @return string
@@ -25,6 +26,12 @@ final class CreateOrderRequestInput extends Model {
      */
     public function getBuyerNote(): string { return $this->get('buyer_note'); }
     public function hasBuyerNote(): bool { return $this->has('buyer_note'); }
+    /** Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to 255 characters without a NUL character. Flint preserves every character, and the reference cannot change after creation. minLength: 1. maxLength: 255.
+     * @return string
+     * @throws SdkError When client_reference is omitted; use hasClientReference() or valueOrDefault().
+     */
+    public function getClientReference(): string { return $this->get('client_reference'); }
+    public function hasClientReference(): bool { return $this->has('client_reference'); }
     /** ID of the customer this order belongs to. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
      * @return string
      * @throws SdkError When customer_id is omitted; use hasCustomerId() or valueOrDefault().

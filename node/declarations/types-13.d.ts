@@ -1,6 +1,18 @@
-import type { MoneyValue, MoneyValueInput, MetadataMap, MetadataRequestInput } from './types-48.js';
+import type { LoyaltyRewardRefRequestInput } from './types-44.js';
+import type { ManualDiscountRequestInput, ManualDiscountRequest } from './types-45.js';
+import type { PromotionRefRequestInput, PromotionRefRequest } from './types-64.js';
+import type { MoneyValue, MoneyValueInput, Order } from './types-49.js';
 import type {
     OrderEditRemovalRequest,
+    OrderEditRemovalRequestInput,
+    OrderLineItemModifierRequest,
+    OrderLineItemModifierRequestModelInput,
+    OrderHandover,
+    OrderHandoverRequestInput
+} from './types-51.js';
+import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput } from './types-66.js';
+import type { ResponseMeta } from './types-68.js';
+import type {
     OrderEdit,
     OrderCalculatedLineItemTax,
     OrderDraftLineItemInventoryDemandRequest,
@@ -11,21 +23,12 @@ import type {
     OrderDeliveryDestinationRequestInput,
     OrderDeliveryRequestInput
 } from './types-50.js';
-import type { RefundCharge, RefundChargeInput, Refund } from './types-65.js';
-import type { RefundDestinations, RefundDestinationsInput } from './types-66.js';
-import type {
-    OrderEditRemovalRequestInput,
-    OrderLineItemModifierRequest,
-    OrderLineItemModifierRequestModelInput,
-    OrderHandover,
-    OrderHandoverRequestInput
-} from './types-51.js';
-import type { ResponseMeta } from './types-68.js';
-import type { Order } from './types-49.js';
+import type { Refund } from './types-65.js';
 import type { Dimensions, DimensionsRequestInput } from './types-27.js';
 import type { GiftCardPurchaseRequest } from './types-32.js';
 import type { ImageReferenceRequest, ImageReferenceRequestInput, ImageRequest, ImageRequestInput } from './types-33.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
+import type { MetadataMap, MetadataRequestInput } from './types-48.js';
 import type { SubscribedLineRequest, SubscribedLineRequestModelInput } from './types-75.js';
 import type { Weight, WeightRequestInput } from './types-86.js';
 import type { GiftCardPurchaseDetailsRequestInput } from './types-31.js';
@@ -51,8 +54,8 @@ import type {
     PartnerAppPermissionManifestEntryRequestInput
 } from './types-54.js';
 import type { PartnerAppPlatformProfile, PartnerAppPlatformProfileRequestInput } from './types-55.js';
-import type { PlatformFeeCap } from './types-60.js';
 import type {
+    PlatformFeeCap,
     PlatformFeeCapRequestInput,
     PlatformFeeRequest,
     PlatformFeeRequestInput,
@@ -61,9 +64,7 @@ import type {
     PriceListPriceRequest,
     PriceListPriceRequestInput,
     PriceList,
-    PriceListPriceAddition,
-    PricePreviewLineRequest,
-    PricePreviewLineRequestInput
+    PriceListPriceAddition
 } from './types-61.js';
 import type { OrderPaymentSourceSelection, OrderPaymentSourceSelectionInput } from './types-52.js';
 import type { PaymentSplitRequest, PaymentSplitRequestInput } from './types-59.js';
@@ -84,19 +85,102 @@ import type { LegalSettings } from './types-41.js';
 import type {
     PaymentLinkCustomFieldRequest,
     PaymentLinkEventConfigRequest,
-    PaymentLinkLineItemRequest,
     PaymentLinkCustomFieldRequestInput,
     PaymentLinkCustomTextConfigInput,
     PaymentLinkEventConfigRequestInput,
-    PaymentLinkLegalConfigInput,
-    PaymentLinkLineItemRequestInput,
-    PaymentLinkPaymentConfigInput
+    PaymentLinkLegalConfigInput
 } from './types-57.js';
+import type {
+    PaymentLinkLineItemRequest,
+    PaymentLinkLineItemRequestInput,
+    PaymentLinkPaymentConfigInput,
+    PaymentLinkThemeConfigInput
+} from './types-58.js';
 import type { ThemeConfig } from './types-81.js';
-import type { PaymentLinkThemeConfigInput } from './types-58.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { ProductImportEntryRequest, ProductImportEntryRequestInput } from './types-62.js';
-import type { CreateProductOptionValueRequest, CreateProductOptionValueRequestInput } from './types-14.js';
+import type { PricePreviewLineRequest } from './types-62.js';
+/** The `Loyalty reward` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountLoyaltyRewardInput = ({
+    /** A loyalty reward to apply. Identifies the loyalty reward to apply. */
+    "loyalty_reward": LoyaltyRewardRefRequestInput;
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequestInput;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequestInput;
+})
+    & (({
+    "promotion"?: never;
+}) & ({
+    "manual"?: never;
+}));
+/** The `Manual` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountManual = ({
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual": ManualDiscountRequest;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequest;
+});
+/** The `Manual` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountManualInput = ({
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual": ManualDiscountRequestInput;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion"?: PromotionRefRequestInput;
+})
+    & (({
+    "promotion"?: never;
+}) & ({
+    "loyalty_reward"?: never;
+}));
+/** The `Promotion` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountPromotion = ({
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequest;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion": PromotionRefRequest;
+});
+/** The `Promotion` variant of `CreateOrderDiscount`. */
+export type CreateOrderDiscountPromotionInput = ({
+    /**
+     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
+     * order, with a name, an amount, and the order, line items, or charges it applies to.
+     */
+    "manual"?: ManualDiscountRequestInput;
+    /**
+     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
+     * ID.
+     */
+    "promotion": PromotionRefRequestInput;
+})
+    & (({
+    "manual"?: never;
+}) & ({
+    "loyalty_reward"?: never;
+}));
 /**
  * Remove units from a paid order, add items, or do both. Removed value and released charges pay
  * for the additions; with `balance_due_behavior: collect`, the buyer pays the rest. Flint queues
@@ -2149,6 +2233,12 @@ export type CreateOrderRequest = {
      */
     "buyer_note"?: string;
     /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
      * ID of the customer this order belongs to. minLength: 1. Example:
      * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
      */
@@ -2234,6 +2324,12 @@ export type CreateOrderRequestInput = {
      * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
      */
     "buyer_note"?: string;
+    /**
+     * Your reference for the buyer or cart. Requires an API key or partner app token. Send 1 to
+     * 255 characters without a NUL character. Flint preserves every character, and the reference
+     * cannot change after creation. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
     /**
      * ID of the customer this order belongs to. minLength: 1. Example:
      * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
@@ -4835,126 +4931,4 @@ export type CreatePricePreviewRequest = {
      * price.
      */
     "line_items": Array<PricePreviewLineRequest>;
-};
-/** Catalog lines to price for an optional customer. */
-export type CreatePricePreviewRequestInput = {
-    /**
-     * Customer whose prices to use. Omit to use the variants' default schedules. minLength: 1.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
-     * maxItems: 100. [] (Value): {@link PricePreviewLineRequestInput}. One variant and quantity to
-     * price.
-     */
-    "line_items": Array<PricePreviewLineRequestInput>;
-};
-/** The `products` variant of `CreateImportEntriesRequest`. */
-export type CreateProductImportEntriesRequest = {
-    /**
-     * The product entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
-     * {@link ProductImportEntryRequest}. A product to import or a row the caller rejected.
-     */
-    "entries": Array<ProductImportEntryRequest>;
-    /** The type of records in this batch. Must match the import. Value enum: "products". */
-    "import_type": "products" | (string & {});
-};
-/** The `products` variant of `CreateImportEntriesRequest`. */
-export type CreateProductImportEntriesRequestInput = {
-    /**
-     * The product entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
-     * {@link ProductImportEntryRequestInput}. A product to import or a row the caller rejected.
-     */
-    "entries": Array<ProductImportEntryRequestInput>;
-    /** The type of records in this batch. Must match the import. Value enum: "products". */
-    "import_type": ("products") & ("products");
-};
-/**
- * A product option to create with a product, such as size, with its values, position, and status.
- */
-export type CreateProductOptionRequest = {
-    /**
-     * Value of this option given to every active variant that has no active value for it after
-     * this request, such as when you add an option to a product that already has active variants.
-     * It must match one of this option's active `values`, ignoring case and surrounding
-     * whitespace. Flint keeps the selection on each variant and updates names that still match the
-     * previous option values or the default name. minLength: 1. maxLength: 255.
-     */
-    "existing_variant_value"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Display order among the product's options, starting at zero. Defaults to the option's array
-     * index when omitted. Format: int32. minimum: 0.
-     */
-    "position"?: number;
-    /**
-     * Whether the option is active or inactive. Active variants must select an active value for
-     * every active option. Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
-     * {@link CreateProductOptionValueRequest}. One value of a product option to create, such as a
-     * specific size, with its position and status.
-     */
-    "values"?: Array<CreateProductOptionValueRequest>;
-};
-/**
- * A product option to create with a product, such as size, with its values, position, and status.
- */
-export type CreateProductOptionRequestInput = {
-    /**
-     * Value of this option given to every active variant that has no active value for it after
-     * this request, such as when you add an option to a product that already has active variants.
-     * It must match one of this option's active `values`, ignoring case and surrounding
-     * whitespace. Flint keeps the selection on each variant and updates names that still match the
-     * previous option values or the default name. minLength: 1. maxLength: 255.
-     */
-    "existing_variant_value"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Display order among the product's options, starting at zero. Defaults to the option's array
-     * index when omitted. Format: int32. minimum: 0.
-     */
-    "position"?: number;
-    /**
-     * Whether the option is active or inactive. Active variants must select an active value for
-     * every active option. Default: "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
-     * {@link CreateProductOptionValueRequestInput}. One value of a product option to create, such
-     * as a specific size, with its position and status.
-     */
-    "values"?: Array<CreateProductOptionValueRequestInput>;
 };

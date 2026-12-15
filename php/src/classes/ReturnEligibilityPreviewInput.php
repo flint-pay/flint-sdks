@@ -9,9 +9,10 @@ namespace Flint;
  * @property-read array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object|null $refund_estimate
  * @property-read ReturnEligibilitySelectionInput|array<array-key, mixed>|\stdClass $selection
  * @property-read string $status
+ * @property-read list<ReturnResolutionUnavailabilityInput|array<array-key, mixed>|\stdClass> $unavailable_resolution_types
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnEligibilityPreviewInput extends Model {
-    /** @param array{'evaluated_at': string|\DateTimeInterface, 'line_items': list<ReturnEligibilityPreviewLineItemInput|array<array-key, mixed>|\stdClass>, 'order_id': string, 'policy_evaluation': ReturnPolicyEvaluationInput|array<array-key, mixed>|\stdClass, 'refund_estimate': array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object|null, 'selection': ReturnEligibilitySelectionInput|array<array-key, mixed>|\stdClass, 'status': string, ...}|object $values */
+    /** @param array{'evaluated_at': string|\DateTimeInterface, 'line_items': list<ReturnEligibilityPreviewLineItemInput|array<array-key, mixed>|\stdClass>, 'order_id': string, 'policy_evaluation': ReturnPolicyEvaluationInput|array<array-key, mixed>|\stdClass, 'refund_estimate': array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object|null, 'selection': ReturnEligibilitySelectionInput|array<array-key, mixed>|\stdClass, 'status': string, 'unavailable_resolution_types'?: list<ReturnResolutionUnavailabilityInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnEligibilityPreviewInput')); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -55,4 +56,10 @@ final class ReturnEligibilityPreviewInput extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Resolutions the order's current payments cannot fund, regardless of return policy. Empty when payments allow every resolution type. A type excluded only by policy may still be available through a merchant_discretion override. [] (Value): {@see ReturnResolutionUnavailabilityInput}. One resolution type the order's current payments rule out.
+     * @return list<ReturnResolutionUnavailabilityInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When unavailable_resolution_types is omitted; use hasUnavailableResolutionTypes() or valueOrDefault().
+     */
+    public function getUnavailableResolutionTypes(): array { return $this->get('unavailable_resolution_types'); }
+    public function hasUnavailableResolutionTypes(): bool { return $this->has('unavailable_resolution_types'); }
 }

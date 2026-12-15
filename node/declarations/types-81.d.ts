@@ -1,23 +1,513 @@
+import type { CustomerTaxID, CustomerTaxIDPreviousAttributes } from './types-18.js';
+import type { TaxDefaultCalculation, TaxDefaultCalculationRequestInput } from './types-80.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { ResponseMeta, ReturnActor } from './types-68.js';
 import type { InputValue } from '../runtime.js';
+import type { AdvanceTestClockRequestInput } from './types-0.js';
+import type { CreateTestClockRequestInput } from './types-16.js';
 import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
-import type {
-    MerchantWebhookEnvelope,
-    MetadataMap,
-    MoneyValue,
-    MoneyValuePreviousAttributes,
-    MoneyValueInput,
-    MetadataPatchRequest,
-    MetadataPatchRequestInput
-} from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ReturnActor, ResponseMeta } from './types-68.js';
 import type { CheckInTicketRequestInput } from './types-6.js';
 import type { LookupTicketRequestInput } from './types-43.js';
-import type { UpdateTicketRequestInput } from './types-84.js';
-import type { CloseGiftCardRequest, CheckoutSubscriptionTermsRequest, CheckoutSubscriptionTermsRequestInput } from './types-8.js';
-import type { ImageRequest, ImageRequestInput } from './types-33.js';
-import type { CheckoutSessionBuyerContactRequest, CheckoutSessionBuyerContactRequestInput } from './types-7.js';
-import type { CreditNoteLineItemRequest, CreditNoteLineItemRequestInput } from './types-16.js';
+import type { UpdateTicketRequestInput } from './types-85.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type { TipValueSettlementAllocation } from './types-82.js';
+/**
+ * The buyer accounts for the tax under the reverse charge. Rows that carry it have
+ * `taxability_reason` `reverse_charge` and no tax.
+ */
+export type TaxReverseCharge = {
+    /**
+     * The customer's tax ID the reverse charge relied on. Frozen once the order is paid;
+     * recalculating tax before payment reads the customer's current tax IDs again. `null` when
+     * external tax sent a reverse charge and the customer has no tax ID for that country. anyOf[1]
+     * (Value): {@link CustomerTaxID}. A copy of one of the customer's `tax_identity.tax_ids`.
+     * Frozen once the order is paid; recalculating tax before payment reads the customer again.
+     * anyOf[2] (Value): null.
+     */
+    "customer_tax_id": ((CustomerTaxID) | (null));
+};
+export type TaxReverseChargePreviousAttributes = {
+    /**
+     * The customer's tax ID the reverse charge relied on. Frozen once the order is paid;
+     * recalculating tax before payment reads the customer's current tax IDs again. `null` when
+     * external tax sent a reverse charge and the customer has no tax ID for that country. anyOf[1]
+     * (Value): {@link CustomerTaxIDPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "customer_tax_id"?: ((CustomerTaxIDPreviousAttributes) | (null));
+};
+/**
+ * Tax settings: whether tax is calculated by default and the default tax categories for line items
+ * and delivery charges.
+ */
+export type TaxSettings = {
+    /**
+     * The active tax calculation callback selected for this merchant and environment. Switching
+     * IDs is atomic. Omitted when no callback is selected. minLength: 1. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "calculation_callback_id"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
+     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
+     * the orders of checkout sessions, payment links, and subscriptions that set none. A
+     * `provided` default applies only to orders you create; the orders Flint creates use automatic
+     * tax under it. Omitted when unset, which means automatic. The calculation an order uses when
+     * its request leaves `tax.calculation` unset.
+     */
+    "default_calculation"?: TaxDefaultCalculation;
+    /**
+     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
+     * default is set; the category then follows the method type: shipping for shipments, delivery
+     * for local delivery, and service_fee for pickup. Value enum: "service_fee", "shipping",
+     * "delivery", "handling", "surcharge", null.
+     */
+    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null | (string & {}) | null;
+    /**
+     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
+     * true.
+     */
+    "default_delivery_taxable"?: boolean;
+    /**
+     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
+     * individual line item or delivery charge is taxable. Turning it on, or changing the default
+     * calculation while it is on, needs what the default calculation uses: a selected tax
+     * calculation callback for an external `callback` default, and an active tax connection for
+     * any other, because the orders Flint creates use automatic tax under an automatic or
+     * `provided` default.
+     */
+    "default_enabled"?: boolean;
+    /**
+     * Flint line-item tax category. Effective settings return general when unset, matching the tax
+     * engine fallback. Value enum: "general", "physical_goods", "digital_goods", "software",
+     * "saas", "services", "professional_services", "food", "prepared_food", "clothing",
+     * "medical_goods", "admission".
+     */
+    "default_line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {});
+    /**
+     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
+     * when it is created, from a checkout session or payment link, or when tax is turned on later.
+     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
+     * price as including its tax. Subscription orders, including renewals, stay additive, and
+     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
+     */
+    "default_price_mode"?: "additive" | "inclusive" | (string & {});
+    /**
+     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
+     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
+     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
+     * and external tax are unchanged. Saved values take effect only when Flint enables this
+     * capability; until then the full charge is used. Open orders use the setting at their next
+     * calculation; committed tax keeps its basis. Value enum: "full_charge",
+     * "taxable_items_share".
+     */
+    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share" | (string & {});
+};
+/** Tax settings to change when updating settings. Send null for a category to clear it. */
+export type TaxSettingsRequest = {
+    /**
+     * The active tax calculation callback selected for this merchant and environment. Switching
+     * IDs is atomic. Omit to preserve the selection; send null to clear it. minLength: 1. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "calculation_callback_id"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
+     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
+     * the orders of checkout sessions, payment links, and subscriptions that set none. A
+     * `provided` default applies only to orders you create; the orders Flint creates use automatic
+     * tax under it. Send null to clear it, which means automatic. While `default_enabled` is on, a
+     * `callback` default needs a selected tax calculation callback, and clearing
+     * `calculation_callback_id` is refused; any other default needs an active tax connection.
+     * anyOf[1] (Value): {@link TaxDefaultCalculation}. The calculation an order uses when its
+     * request leaves `tax.calculation` unset. anyOf[2] (Value): null.
+     */
+    "default_calculation"?: ((TaxDefaultCalculation) | (null));
+    /**
+     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
+     * default is set; the category then follows the method type: shipping for shipments, delivery
+     * for local delivery, and service_fee for pickup. Send null to clear it. Value enum:
+     * "service_fee", "shipping", "delivery", "handling", "surcharge", null.
+     */
+    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null | (string & {}) | null;
+    /**
+     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
+     * true.
+     */
+    "default_delivery_taxable"?: boolean;
+    /**
+     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
+     * individual line item or delivery charge is taxable. Turning it on, or changing the default
+     * calculation while it is on, needs what the default calculation uses: a selected tax
+     * calculation callback for an external `callback` default, and an active tax connection for
+     * any other, because the orders Flint creates use automatic tax under an automatic or
+     * `provided` default.
+     */
+    "default_enabled"?: boolean;
+    /**
+     * Flint line-item tax category. Effective settings return general when unset, matching the tax
+     * engine fallback. Send null to clear it. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission", null.
+     */
+    "default_line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | null
+        | (string & {})
+        | null;
+    /**
+     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
+     * when it is created, from a checkout session or payment link, or when tax is turned on later.
+     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
+     * price as including its tax. Subscription orders, including renewals, stay additive, and
+     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
+     */
+    "default_price_mode"?: "additive" | "inclusive" | (string & {});
+    /**
+     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
+     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
+     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
+     * and external tax are unchanged. Saved values take effect only when Flint enables this
+     * capability; until then the full charge is used. Open orders use the setting at their next
+     * calculation; committed tax keeps its basis. Value enum: "full_charge",
+     * "taxable_items_share".
+     */
+    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share" | (string & {});
+};
+/** Tax settings to change when updating settings. Send null for a category to clear it. */
+export type TaxSettingsRequestInput = {
+    /**
+     * The active tax calculation callback selected for this merchant and environment. Switching
+     * IDs is atomic. Omit to preserve the selection; send null to clear it. minLength: 1. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "calculation_callback_id"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
+     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
+     * the orders of checkout sessions, payment links, and subscriptions that set none. A
+     * `provided` default applies only to orders you create; the orders Flint creates use automatic
+     * tax under it. Send null to clear it, which means automatic. While `default_enabled` is on, a
+     * `callback` default needs a selected tax calculation callback, and clearing
+     * `calculation_callback_id` is refused; any other default needs an active tax connection.
+     * anyOf[1] (Value): {@link TaxDefaultCalculationRequestInput}. The calculation an order uses
+     * when its request leaves `tax.calculation` unset. anyOf[2] (Value): null.
+     */
+    "default_calculation"?: ((TaxDefaultCalculationRequestInput) | (null));
+    /**
+     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
+     * default is set; the category then follows the method type: shipping for shipments, delivery
+     * for local delivery, and service_fee for pickup. Send null to clear it. Value enum:
+     * "service_fee", "shipping", "delivery", "handling", "surcharge", null.
+     */
+    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null;
+    /**
+     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
+     * true.
+     */
+    "default_delivery_taxable"?: boolean;
+    /**
+     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
+     * individual line item or delivery charge is taxable. Turning it on, or changing the default
+     * calculation while it is on, needs what the default calculation uses: a selected tax
+     * calculation callback for an external `callback` default, and an active tax connection for
+     * any other, because the orders Flint creates use automatic tax under an automatic or
+     * `provided` default.
+     */
+    "default_enabled"?: boolean;
+    /**
+     * Flint line-item tax category. Effective settings return general when unset, matching the tax
+     * engine fallback. Send null to clear it. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission", null.
+     */
+    "default_line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | null;
+    /**
+     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
+     * when it is created, from a checkout session or payment link, or when tax is turned on later.
+     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
+     * price as including its tax. Subscription orders, including renewals, stay additive, and
+     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
+     */
+    "default_price_mode"?: "additive" | "inclusive";
+    /**
+     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
+     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
+     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
+     * and external tax are unchanged. Saved values take effect only when Flint enables this
+     * capability; until then the full charge is used. Open orders use the setting at their next
+     * calculation; committed tax keeps its basis. Value enum: "full_charge",
+     * "taxable_items_share".
+     */
+    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share";
+};
+/**
+ * A sandbox clock that customers created on it, and their subscriptions, read as the current time.
+ */
+export type TestClock = {
+    /**
+     * When the test clock was created, in real time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /**
+     * The time the test clock shows. Customers created on the clock, and their subscriptions,
+     * treat it as the current time. After you advance the clock, `frozen_at` is the time you
+     * advanced it to, while `status` is `advancing` and after. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "frozen_at": string;
+    /**
+     * Your label for the test clock. Omitted when you didn't set one. minLength: 1. maxLength:
+     * 255.
+     */
+    "name"?: string;
+    /**
+     * Where the test clock is in its lifecycle. Read it before advancing, and after an advance
+     * until it's `ready` or `failed`. Value enum: "ready", "advancing", "failed", "archived".
+     */
+    "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+    /** Unique identifier for the test clock. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". */
+    "test_clock_id": string;
+    /**
+     * When the test clock last changed, in real time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+export type TestClockAdvancingEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.advancing";
+})
+    & {
+    "event_type": "test_clock.advancing";
+});
+export type TestClockArchivedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.archived";
+})
+    & {
+    "event_type": "test_clock.archived";
+});
+export type TestClockCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.created";
+})
+    & {
+    "event_type": "test_clock.created";
+});
+export type TestClockFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.failed";
+})
+    & {
+    "event_type": "test_clock.failed";
+});
+/** A page of `TestClock` objects. */
+export type TestClockListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * TestClock}. A sandbox clock that customers created on it, and their subscriptions, read as
+     * the current time.
+     */
+    "data": Array<TestClock>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TestClockReadyEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.ready";
+})
+    & {
+    "event_type": "test_clock.ready";
+});
+/** A response containing `TestClock` data. */
+export type TestClockResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A sandbox clock that
+     * customers created on it, and their subscriptions, read as the current time.
+     */
+    "data": TestClock;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TestClocksAdvanceParams = (InputValue<AdvanceTestClockRequestInput>);
+export type TestClocksCreateParams = (InputValue<CreateTestClockRequestInput>);
+export type TestClocksDeleteParams = {
+    /**
+     * Optional version most recently read. A stale value fails with `VERSION_CONFLICT` and the
+     * current version. Format: int64. minimum: 1. maximum: 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+};
 export type TestClocksGetParams = {};
 export type TestClocksListParams = {
     /**
@@ -1909,6 +2399,49 @@ export type TicketListResponse = {
      * next page.
      */
     "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A ticket found by its admission code. An individual admission, a top-level child of an order.
+ * Merchant reads and webhooks never include the bearer admission code.
+ */
+export type TicketLookup = (Exclude<Ticket & object, readonly unknown[]>)
+    & ({
+    /**
+     * Event details available to Dashboard check-in staff for a verified code. The event a
+     * verified ticket belongs to.
+     */
+    "event"?: TicketLookupEvent;
+});
+/** The event a verified ticket belongs to. */
+export type TicketLookupEvent = {
+    /**
+     * When the event starts. Omitted when no date is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "event_at"?: string;
+    /** The event name. */
+    "name": string;
+    /** IANA time zone of the event. Omitted when no time zone is set. */
+    "timezone"?: string;
+};
+/** A response containing `TicketLookup` data. */
+export type TicketLookupResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A ticket found by its
+     * admission code. An individual admission, a top-level child of an order. Merchant reads and
+     * webhooks never include the bearer admission code.
+     */
+    "data": TicketLookup;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
     /**
      * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
@@ -4482,1685 +5015,3 @@ export type TipPaymentIntentAllocationPreviousAttributes = {
      */
     "payment_intent_id"?: ((string) | (null));
 };
-export type TipPreviousAttributes = {
-    /**
-     * Fixed tip amount, when the tip is set as an amount. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Optional description that stays on the tip for your reporting. anyOf[1] (Value): string.
-     * Optional description that stays on the tip for your reporting. anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * The tip amount the order collects. For a percent tip, the resolved amount. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "effective_amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Optional name that stays on the tip for your reporting. anyOf[1] (Value): string. Optional
-     * name that stays on the tip for your reporting. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * ID of the tip, prefixed `tip_`. anyOf[1] (Value): string. ID of the tip, prefixed `tip_`.
-     * Example: "tip_01KEZF7C00JRPYP11RTMB97MYH". anyOf[2] (Value): null.
-     */
-    "order_tip_id"?: ((string) | (null));
-    /**
-     * How much of the tip each payment intent paid, one entry per payment intent. Flint adds an
-     * entry when it records that payment's tip on the order. anyOf[1] (Value): Array of {@link
-     * TipPaymentIntentAllocationPreviousAttributes}. How much of the tip each payment intent paid,
-     * one entry per payment intent. Flint adds an entry when it records that payment's tip on the
-     * order. anyOf[1][] (Value): {@link TipPaymentIntentAllocationPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "payment_intent_allocations"?: ((Array<TipPaymentIntentAllocationPreviousAttributes>) | (null));
-    /**
-     * Tip percentage in percentage points, such as `18` for 18%, when the tip is set as a percent.
-     * anyOf[1] (Value): number. Tip percentage in percentage points, such as `18` for 18%, when
-     * the tip is set as a percent. multipleOf: 0.0001. anyOf[2] (Value): null.
-     */
-    "percent"?: ((number) | (null));
-    /**
-     * How much of the tip has been refunded. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * How much of the tip has been paid. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "settled_amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Whether the tip is awaiting payment, paid in full, refunded in part or in full, or canceled
-     * before collection. Value enum: "requested", "paid", "partially_refunded", "refunded",
-     * "canceled". anyOf[1] (Value): string. Whether the tip is awaiting payment, paid in full,
-     * refunded in part or in full, or canceled before collection. Value enum: "requested", "paid",
-     * "partially_refunded", "refunded", "canceled". anyOf[2] (Value): null.
-     */
-    "status"?: (("requested" | "paid" | "partially_refunded" | "refunded" | "canceled" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * How much of the tip gift cards paid, one entry per gift card redemption that included tip
-     * money. Empty when no gift card paid any of the tip. anyOf[1] (Value): Array of {@link
-     * TipValueSettlementAllocationPreviousAttributes}. How much of the tip gift cards paid, one
-     * entry per gift card redemption that included tip money. Empty when no gift card paid any of
-     * the tip. anyOf[1][] (Value): {@link TipValueSettlementAllocationPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "value_settlement_allocations"?: ((Array<TipValueSettlementAllocationPreviousAttributes>) | (null));
-};
-/** The part of a tip paid through one value settlement. */
-export type TipValueSettlementAllocation = {
-    /**
-     * The part of the tip this gift card redemption paid. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * ID of the value settlement Flint recorded for the gift card redemption that paid this part
-     * of the tip. Example: "ovst_01KEZF7C00EMVZ016PM34KKFGY".
-     */
-    "value_settlement_id": string;
-};
-export type TipValueSettlementAllocationPreviousAttributes = {
-    /**
-     * The part of the tip this gift card redemption paid. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the value settlement Flint recorded for the gift card redemption that paid this part
-     * of the tip. anyOf[1] (Value): string. ID of the value settlement Flint recorded for the gift
-     * card redemption that paid this part of the tip. Example: "ovst_01KEZF7C00EMVZ016PM34KKFGY".
-     * anyOf[2] (Value): null.
-     */
-    "value_settlement_id"?: ((string) | (null));
-};
-/**
- * Tipping settings: percent and fixed tip options, the preselected tip, and whether custom tips
- * are allowed.
- */
-export type TippingSettings = {
-    /** Whether buyers can enter a custom tip amount. */
-    "custom_tip_enabled"?: boolean;
-    /**
-     * Whether hosted checkout offers tips when a checkout session or payment link doesn't set its
-     * own `tip`. Defaults to false.
-     */
-    "default_enabled"?: boolean;
-    /**
-     * Replaced as a whole: send every field you want to keep. The preselected fixed tip. Its
-     * amount and currency must match one of the effective smart_tip_money_options. `null` when no
-     * preselection is set; effective settings use Flint's default. anyOf[1] (Value): {@link
-     * MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code. anyOf[1].amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. anyOf[1].currency (Required): string. Three-letter uppercase ISO
-     * 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern:
-     * ^[A-Z]{3}$. anyOf[2] (Value): null.
-     */
-    "default_smart_tip_money": ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>))
-        | (null)
-        | (unknown));
-    /**
-     * The preselected tip percent, from 1 through 100 with at most four decimal places. It must
-     * match one of the effective tip_percent_options. `null` when no preselection is set;
-     * effective settings use Flint's default. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "default_tip_percent": number | null;
-    /**
-     * Three fixed tip amounts to offer. minItems: 3. maxItems: 3. [] (Value): {@link MoneyValue}.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. [].amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. [].currency (Required): string. Three-letter uppercase ISO 4217 currency code
-     * for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "smart_tip_money_options"?: Array<({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>)>;
-    /** Whether checkout offers fixed tip amounts instead of tip percentages. */
-    "smart_tips_enabled"?: boolean;
-    /**
-     * Three tip percents to offer, each from 1 through 100 with at most four decimal places.
-     * minItems: 3. maxItems: 3. [] (Value): number. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "tip_percent_options"?: Array<number>;
-};
-/**
- * Tipping settings to change when updating settings. Omit a field to keep it; send null to clear a
- * preselected tip. minProperties: 1.
- */
-export type TippingSettingsPatch = {
-    /** Whether buyers can enter a custom tip amount. */
-    "custom_tip_enabled"?: boolean;
-    /**
-     * Whether hosted checkout offers tips when a checkout session or payment link doesn't set its
-     * own `tip`. Defaults to false.
-     */
-    "default_enabled"?: boolean;
-    /**
-     * Replaced as a whole: send every field you want to keep. Omit to preserve the current value.
-     * Send null to clear the preselection and use Flint's default. When replacing presets,
-     * explicitly replace or clear a preselection that is no longer offered. anyOf[1] (Value):
-     * {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. anyOf[1].amount (Required): integer string. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
-     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 0. anyOf[1].currency (Required): string.
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value): null.
-     */
-    "default_smart_tip_money"?: ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>))
-        | (null)
-        | (unknown));
-    /**
-     * Omit to preserve the current value. Send null to clear the preselection and use Flint's
-     * default. When replacing presets, explicitly replace or clear a preselection that is no
-     * longer offered. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "default_tip_percent"?: number | null;
-    /**
-     * Three fixed tip amounts to offer. minItems: 3. maxItems: 3. [] (Value): {@link MoneyValue}.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. [].amount
-     * (Required): integer string. Use an integer string (decimal digits), not a floating-point
-     * number. Format: int64. minimum: 1. Amount in the currency's minor unit, such as cents for
-     * USD. Use an integer string (decimal digits), not a floating-point number. Format: int64.
-     * minimum: 0. [].currency (Required): string. Three-letter uppercase ISO 4217 currency code
-     * for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "smart_tip_money_options"?: Array<({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>)>;
-    /** Whether checkout offers fixed tip amounts instead of tip percentages. */
-    "smart_tips_enabled"?: boolean;
-    /**
-     * Three tip percents to offer, each from 1 through 100 with at most four decimal places.
-     * minItems: 3. maxItems: 3. [] (Value): number. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "tip_percent_options"?: Array<number>;
-};
-/**
- * Tipping settings to change when updating settings. Omit a field to keep it; send null to clear a
- * preselected tip. minProperties: 1.
- */
-export type TippingSettingsPatchInput = {
-    /** Whether buyers can enter a custom tip amount. */
-    "custom_tip_enabled"?: boolean;
-    /**
-     * Whether hosted checkout offers tips when a checkout session or payment link doesn't set its
-     * own `tip`. Defaults to false.
-     */
-    "default_enabled"?: boolean;
-    /**
-     * Replaced as a whole: send every field you want to keep. Omit to preserve the current value.
-     * Send null to clear the preselection and use Flint's default. When replacing presets,
-     * explicitly replace or clear a preselection that is no longer offered. anyOf[1] (Value):
-     * {@link MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. anyOf[1].amount (Required): integer string. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
-     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 0. anyOf[1].currency (Required): string.
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value): null.
-     */
-    "default_smart_tip_money"?: ((({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>))
-        | (null));
-    /**
-     * Omit to preserve the current value. Send null to clear the preselection and use Flint's
-     * default. When replacing presets, explicitly replace or clear a preselection that is no
-     * longer offered. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "default_tip_percent"?: number | null;
-    /**
-     * Three fixed tip amounts to offer. minItems: 3. maxItems: 3. [] (Value): {@link
-     * MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. [].amount (Required): integer string. Use an integer string (decimal digits),
-     * not a floating-point number. Format: int64. minimum: 1. Amount in the currency's minor unit,
-     * such as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 0. [].currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "smart_tip_money_options"?: Array<({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>)>;
-    /** Whether checkout offers fixed tip amounts instead of tip percentages. */
-    "smart_tips_enabled"?: boolean;
-    /**
-     * Three tip percents to offer, each from 1 through 100 with at most four decimal places.
-     * minItems: 3. maxItems: 3. [] (Value): number. minimum: 1. maximum: 100. multipleOf: 0.0001.
-     */
-    "tip_percent_options"?: Array<number>;
-};
-/** An optional version fence for removing the merchant freeze. */
-export type UnfreezeGiftCardRequestInput = CloseGiftCardRequest;
-/** The request body for: Update an API key. minProperties: 1. */
-export type UpdateAPIKeyRequest = ({
-    /**
-     * Key access. Full and read_only resolve from the current scope catalog for the key's mode;
-     * restricted holds only its listed scopes. Granting full or read_only requires a freshly
-     * verified authorized user session, or a full-access API key in the key's mode or a live
-     * full-access key granting a test key. Value enum: "full", "read_only", "restricted".
-     */
-    "access"?: "full" | "read_only" | "restricted" | (string & {});
-    /**
-     * Resource version last read by the caller. Required when access or scopes is present.
-     * Optional for scalar updates. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Future RFC3339 timestamp. Send null to clear an existing API-key expiration. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | null;
-    /**
-     * A label that helps you tell keys apart, 1 to 100 characters. Omit to keep the current name;
-     * `null` is rejected. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /**
-     * The scopes to grant. Required only with access restricted; forbidden with full or read_only.
-     * minItems: 1. uniqueItems: true. [] enum: "accounts.api_keys.read",
-     * "accounts.api_keys.write", "accounts.devices.read", "accounts.devices.write",
-     * "accounts.workload_identities.read", "accounts.workload_identities.write", "analytics.read",
-     * "checkouts.checkout_sessions.read", "checkouts.checkout_sessions.write",
-     * "checkouts.payment_links.read", "checkouts.payment_links.write", "checkouts.shops.read",
-     * "checkouts.shops.write", "commerce.bundles.read", "commerce.bundles.write",
-     * "commerce.catalog.read", "commerce.catalog.write", "commerce.credit_notes.read",
-     * "commerce.credit_notes.write", "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write". [] (Value): string.
-     * Value enum: "accounts.api_keys.read", "accounts.api_keys.write", "accounts.devices.read",
-     * "accounts.devices.write", "accounts.workload_identities.read",
-     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
-     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
-     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
-     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
-     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
-     * "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write".
-     */
-    "scopes"?: Array<"accounts.api_keys.read"
-        | "accounts.api_keys.write"
-        | "accounts.devices.read"
-        | "accounts.devices.write"
-        | "accounts.workload_identities.read"
-        | "accounts.workload_identities.write"
-        | "analytics.read"
-        | "checkouts.checkout_sessions.read"
-        | "checkouts.checkout_sessions.write"
-        | "checkouts.payment_links.read"
-        | "checkouts.payment_links.write"
-        | "checkouts.shops.read"
-        | "checkouts.shops.write"
-        | "commerce.bundles.read"
-        | "commerce.bundles.write"
-        | "commerce.catalog.read"
-        | "commerce.catalog.write"
-        | "commerce.credit_notes.read"
-        | "commerce.credit_notes.write"
-        | "commerce.delivery.read"
-        | "commerce.delivery.write"
-        | "commerce.gift_cards.adjustments.write"
-        | "commerce.gift_cards.read"
-        | "commerce.gift_cards.redemptions.write"
-        | "commerce.gift_cards.secrets.write"
-        | "commerce.gift_cards.write"
-        | "commerce.inventory.allocation.write"
-        | "commerce.inventory.policies.write"
-        | "commerce.inventory.read"
-        | "commerce.inventory.write"
-        | "commerce.invoices.read"
-        | "commerce.invoices.write"
-        | "commerce.license_keys.read"
-        | "commerce.license_keys.secrets.write"
-        | "commerce.license_keys.write"
-        | "commerce.loyalty.points.write"
-        | "commerce.loyalty.read"
-        | "commerce.loyalty.write"
-        | "commerce.orders.read"
-        | "commerce.orders.write"
-        | "commerce.products.read"
-        | "commerce.products.write"
-        | "commerce.promotions.read"
-        | "commerce.promotions.write"
-        | "commerce.refunds.read"
-        | "commerce.refunds.tax_overrides.write"
-        | "commerce.refunds.write"
-        | "commerce.returns.operations.write"
-        | "commerce.returns.policies.write"
-        | "commerce.returns.read"
-        | "commerce.returns.reasons.write"
-        | "commerce.returns.resolutions.write"
-        | "commerce.returns.write"
-        | "commerce.subscription_plans.read"
-        | "commerce.subscription_plans.write"
-        | "commerce.subscriptions.read"
-        | "commerce.subscriptions.write"
-        | "commerce.tickets.read"
-        | "commerce.tickets.write"
-        | "customers.read"
-        | "customers.sessions.write"
-        | "customers.write"
-        | "developer.merchant_signups.read"
-        | "developer.merchant_signups.write"
-        | "developer.partner_apps.read"
-        | "developer.partner_apps.write"
-        | "developer.request_logs.read"
-        | "developer.request_logs.self.read"
-        | "developer.resource_timelines.read"
-        | "developer.sandboxes.read"
-        | "developer.sandboxes.write"
-        | "developer.test_clocks.read"
-        | "developer.test_clocks.write"
-        | "merchant_billing.read"
-        | "merchants.account_sessions.write"
-        | "merchants.locations.read"
-        | "merchants.locations.write"
-        | "merchants.onboarding.read"
-        | "merchants.onboarding.write"
-        | "merchants.profile.read"
-        | "merchants.profile.write"
-        | "money_movement.balance_transactions.read"
-        | "money_movement.balances.read"
-        | "money_movement.payment_splits.read"
-        | "money_movement.payout_settings.read"
-        | "money_movement.payout_settings.write"
-        | "money_movement.payouts.read"
-        | "money_movement.payouts.write"
-        | "money_movement.platform_fees.read"
-        | "payments.disputes.read"
-        | "payments.disputes.write"
-        | "payments.payment_intents.read"
-        | "payments.payment_intents.write"
-        | "payments.payment_method_domains.read"
-        | "payments.payment_method_domains.write"
-        | "payments.payment_methods.read"
-        | "payments.payment_methods.write"
-        | "payments.readers.read"
-        | "payments.readers.write"
-        | "reports.read"
-        | "reports.write"
-        | "risk.controls.write"
-        | "risk.read"
-        | "risk.reviews.write"
-        | "settings.read"
-        | "settings.write"
-        | "webhooks.read"
-        | "webhooks.write"
-        | (string & {})>;
-})
-    & ((({
-    /** Value enum: "full". */
-    "access": unknown;
-}))
-    | (({
-    /** Value enum: "read_only". */
-    "access": unknown;
-}))
-    | ({
-    /** Value enum: "restricted". */
-    "access": unknown;
-    /**
-     * The scopes to grant. Required only with access restricted; forbidden with full or read_only.
-     * minItems: 1. uniqueItems: true. [] enum: "accounts.api_keys.read",
-     * "accounts.api_keys.write", "accounts.devices.read", "accounts.devices.write",
-     * "accounts.workload_identities.read", "accounts.workload_identities.write", "analytics.read",
-     * "checkouts.checkout_sessions.read", "checkouts.checkout_sessions.write",
-     * "checkouts.payment_links.read", "checkouts.payment_links.write", "checkouts.shops.read",
-     * "checkouts.shops.write", "commerce.bundles.read", "commerce.bundles.write",
-     * "commerce.catalog.read", "commerce.catalog.write", "commerce.credit_notes.read",
-     * "commerce.credit_notes.write", "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write". [] (Value): string.
-     * Value enum: "accounts.api_keys.read", "accounts.api_keys.write", "accounts.devices.read",
-     * "accounts.devices.write", "accounts.workload_identities.read",
-     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
-     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
-     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
-     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
-     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
-     * "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write".
-     */
-    "scopes": Array<"accounts.api_keys.read"
-        | "accounts.api_keys.write"
-        | "accounts.devices.read"
-        | "accounts.devices.write"
-        | "accounts.workload_identities.read"
-        | "accounts.workload_identities.write"
-        | "analytics.read"
-        | "checkouts.checkout_sessions.read"
-        | "checkouts.checkout_sessions.write"
-        | "checkouts.payment_links.read"
-        | "checkouts.payment_links.write"
-        | "checkouts.shops.read"
-        | "checkouts.shops.write"
-        | "commerce.bundles.read"
-        | "commerce.bundles.write"
-        | "commerce.catalog.read"
-        | "commerce.catalog.write"
-        | "commerce.credit_notes.read"
-        | "commerce.credit_notes.write"
-        | "commerce.delivery.read"
-        | "commerce.delivery.write"
-        | "commerce.gift_cards.adjustments.write"
-        | "commerce.gift_cards.read"
-        | "commerce.gift_cards.redemptions.write"
-        | "commerce.gift_cards.secrets.write"
-        | "commerce.gift_cards.write"
-        | "commerce.inventory.allocation.write"
-        | "commerce.inventory.policies.write"
-        | "commerce.inventory.read"
-        | "commerce.inventory.write"
-        | "commerce.invoices.read"
-        | "commerce.invoices.write"
-        | "commerce.license_keys.read"
-        | "commerce.license_keys.secrets.write"
-        | "commerce.license_keys.write"
-        | "commerce.loyalty.points.write"
-        | "commerce.loyalty.read"
-        | "commerce.loyalty.write"
-        | "commerce.orders.read"
-        | "commerce.orders.write"
-        | "commerce.products.read"
-        | "commerce.products.write"
-        | "commerce.promotions.read"
-        | "commerce.promotions.write"
-        | "commerce.refunds.read"
-        | "commerce.refunds.tax_overrides.write"
-        | "commerce.refunds.write"
-        | "commerce.returns.operations.write"
-        | "commerce.returns.policies.write"
-        | "commerce.returns.read"
-        | "commerce.returns.reasons.write"
-        | "commerce.returns.resolutions.write"
-        | "commerce.returns.write"
-        | "commerce.subscription_plans.read"
-        | "commerce.subscription_plans.write"
-        | "commerce.subscriptions.read"
-        | "commerce.subscriptions.write"
-        | "commerce.tickets.read"
-        | "commerce.tickets.write"
-        | "customers.read"
-        | "customers.sessions.write"
-        | "customers.write"
-        | "developer.merchant_signups.read"
-        | "developer.merchant_signups.write"
-        | "developer.partner_apps.read"
-        | "developer.partner_apps.write"
-        | "developer.request_logs.read"
-        | "developer.request_logs.self.read"
-        | "developer.resource_timelines.read"
-        | "developer.sandboxes.read"
-        | "developer.sandboxes.write"
-        | "developer.test_clocks.read"
-        | "developer.test_clocks.write"
-        | "merchant_billing.read"
-        | "merchants.account_sessions.write"
-        | "merchants.locations.read"
-        | "merchants.locations.write"
-        | "merchants.onboarding.read"
-        | "merchants.onboarding.write"
-        | "merchants.profile.read"
-        | "merchants.profile.write"
-        | "money_movement.balance_transactions.read"
-        | "money_movement.balances.read"
-        | "money_movement.payment_splits.read"
-        | "money_movement.payout_settings.read"
-        | "money_movement.payout_settings.write"
-        | "money_movement.payouts.read"
-        | "money_movement.payouts.write"
-        | "money_movement.platform_fees.read"
-        | "payments.disputes.read"
-        | "payments.disputes.write"
-        | "payments.payment_intents.read"
-        | "payments.payment_intents.write"
-        | "payments.payment_method_domains.read"
-        | "payments.payment_method_domains.write"
-        | "payments.payment_methods.read"
-        | "payments.payment_methods.write"
-        | "payments.readers.read"
-        | "payments.readers.write"
-        | "reports.read"
-        | "reports.write"
-        | "risk.controls.write"
-        | "risk.read"
-        | "risk.reviews.write"
-        | "settings.read"
-        | "settings.write"
-        | "webhooks.read"
-        | "webhooks.write"
-        | (string & {})>;
-})
-    | (unknown)
-    | (Record<string, unknown>));
-/** The request body for: Update an API key. minProperties: 1. */
-export type UpdateAPIKeyRequestInput = ({
-    /**
-     * Key access. Full and read_only resolve from the current scope catalog for the key's mode;
-     * restricted holds only its listed scopes. Granting full or read_only requires a freshly
-     * verified authorized user session, or a full-access API key in the key's mode or a live
-     * full-access key granting a test key. Value enum: "full", "read_only", "restricted".
-     */
-    "access"?: "full" | "read_only" | "restricted";
-    /**
-     * Resource version last read by the caller. Required when access or scopes is present.
-     * Optional for scalar updates. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Future RFC3339 timestamp. Send null to clear an existing API-key expiration. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | globalThis.Date | null;
-    /**
-     * A label that helps you tell keys apart, 1 to 100 characters. Omit to keep the current name;
-     * `null` is rejected. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /**
-     * The scopes to grant. Required only with access restricted; forbidden with full or read_only.
-     * minItems: 1. uniqueItems: true. [] enum: "accounts.api_keys.read",
-     * "accounts.api_keys.write", "accounts.devices.read", "accounts.devices.write",
-     * "accounts.workload_identities.read", "accounts.workload_identities.write", "analytics.read",
-     * "checkouts.checkout_sessions.read", "checkouts.checkout_sessions.write",
-     * "checkouts.payment_links.read", "checkouts.payment_links.write", "checkouts.shops.read",
-     * "checkouts.shops.write", "commerce.bundles.read", "commerce.bundles.write",
-     * "commerce.catalog.read", "commerce.catalog.write", "commerce.credit_notes.read",
-     * "commerce.credit_notes.write", "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write". [] (Value): string.
-     * Value enum: "accounts.api_keys.read", "accounts.api_keys.write", "accounts.devices.read",
-     * "accounts.devices.write", "accounts.workload_identities.read",
-     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
-     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
-     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
-     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
-     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
-     * "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write".
-     */
-    "scopes"?: Array<"accounts.api_keys.read"
-        | "accounts.api_keys.write"
-        | "accounts.devices.read"
-        | "accounts.devices.write"
-        | "accounts.workload_identities.read"
-        | "accounts.workload_identities.write"
-        | "analytics.read"
-        | "checkouts.checkout_sessions.read"
-        | "checkouts.checkout_sessions.write"
-        | "checkouts.payment_links.read"
-        | "checkouts.payment_links.write"
-        | "checkouts.shops.read"
-        | "checkouts.shops.write"
-        | "commerce.bundles.read"
-        | "commerce.bundles.write"
-        | "commerce.catalog.read"
-        | "commerce.catalog.write"
-        | "commerce.credit_notes.read"
-        | "commerce.credit_notes.write"
-        | "commerce.delivery.read"
-        | "commerce.delivery.write"
-        | "commerce.gift_cards.adjustments.write"
-        | "commerce.gift_cards.read"
-        | "commerce.gift_cards.redemptions.write"
-        | "commerce.gift_cards.secrets.write"
-        | "commerce.gift_cards.write"
-        | "commerce.inventory.allocation.write"
-        | "commerce.inventory.policies.write"
-        | "commerce.inventory.read"
-        | "commerce.inventory.write"
-        | "commerce.invoices.read"
-        | "commerce.invoices.write"
-        | "commerce.license_keys.read"
-        | "commerce.license_keys.secrets.write"
-        | "commerce.license_keys.write"
-        | "commerce.loyalty.points.write"
-        | "commerce.loyalty.read"
-        | "commerce.loyalty.write"
-        | "commerce.orders.read"
-        | "commerce.orders.write"
-        | "commerce.products.read"
-        | "commerce.products.write"
-        | "commerce.promotions.read"
-        | "commerce.promotions.write"
-        | "commerce.refunds.read"
-        | "commerce.refunds.tax_overrides.write"
-        | "commerce.refunds.write"
-        | "commerce.returns.operations.write"
-        | "commerce.returns.policies.write"
-        | "commerce.returns.read"
-        | "commerce.returns.reasons.write"
-        | "commerce.returns.resolutions.write"
-        | "commerce.returns.write"
-        | "commerce.subscription_plans.read"
-        | "commerce.subscription_plans.write"
-        | "commerce.subscriptions.read"
-        | "commerce.subscriptions.write"
-        | "commerce.tickets.read"
-        | "commerce.tickets.write"
-        | "customers.read"
-        | "customers.sessions.write"
-        | "customers.write"
-        | "developer.merchant_signups.read"
-        | "developer.merchant_signups.write"
-        | "developer.partner_apps.read"
-        | "developer.partner_apps.write"
-        | "developer.request_logs.read"
-        | "developer.request_logs.self.read"
-        | "developer.resource_timelines.read"
-        | "developer.sandboxes.read"
-        | "developer.sandboxes.write"
-        | "developer.test_clocks.read"
-        | "developer.test_clocks.write"
-        | "merchant_billing.read"
-        | "merchants.account_sessions.write"
-        | "merchants.locations.read"
-        | "merchants.locations.write"
-        | "merchants.onboarding.read"
-        | "merchants.onboarding.write"
-        | "merchants.profile.read"
-        | "merchants.profile.write"
-        | "money_movement.balance_transactions.read"
-        | "money_movement.balances.read"
-        | "money_movement.payment_splits.read"
-        | "money_movement.payout_settings.read"
-        | "money_movement.payout_settings.write"
-        | "money_movement.payouts.read"
-        | "money_movement.payouts.write"
-        | "money_movement.platform_fees.read"
-        | "payments.disputes.read"
-        | "payments.disputes.write"
-        | "payments.payment_intents.read"
-        | "payments.payment_intents.write"
-        | "payments.payment_method_domains.read"
-        | "payments.payment_method_domains.write"
-        | "payments.payment_methods.read"
-        | "payments.payment_methods.write"
-        | "payments.readers.read"
-        | "payments.readers.write"
-        | "reports.read"
-        | "reports.write"
-        | "risk.controls.write"
-        | "risk.read"
-        | "risk.reviews.write"
-        | "settings.read"
-        | "settings.write"
-        | "webhooks.read"
-        | "webhooks.write">;
-})
-    & ((({
-    /** Value enum: "full". */
-    "access": ("full") & ("full");
-})
-    & ({
-    "scopes"?: never;
-}))
-    | (({
-    /** Value enum: "read_only". */
-    "access": ("read_only") & ("read_only");
-})
-    & ({
-    "scopes"?: never;
-}))
-    | ({
-    /** Value enum: "restricted". */
-    "access": ("restricted") & ("restricted");
-    /**
-     * The scopes to grant. Required only with access restricted; forbidden with full or read_only.
-     * minItems: 1. uniqueItems: true. [] enum: "accounts.api_keys.read",
-     * "accounts.api_keys.write", "accounts.devices.read", "accounts.devices.write",
-     * "accounts.workload_identities.read", "accounts.workload_identities.write", "analytics.read",
-     * "checkouts.checkout_sessions.read", "checkouts.checkout_sessions.write",
-     * "checkouts.payment_links.read", "checkouts.payment_links.write", "checkouts.shops.read",
-     * "checkouts.shops.write", "commerce.bundles.read", "commerce.bundles.write",
-     * "commerce.catalog.read", "commerce.catalog.write", "commerce.credit_notes.read",
-     * "commerce.credit_notes.write", "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write". [] (Value): string.
-     * Value enum: "accounts.api_keys.read", "accounts.api_keys.write", "accounts.devices.read",
-     * "accounts.devices.write", "accounts.workload_identities.read",
-     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
-     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
-     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
-     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
-     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
-     * "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write".
-     */
-    "scopes": Array<"accounts.api_keys.read"
-        | "accounts.api_keys.write"
-        | "accounts.devices.read"
-        | "accounts.devices.write"
-        | "accounts.workload_identities.read"
-        | "accounts.workload_identities.write"
-        | "analytics.read"
-        | "checkouts.checkout_sessions.read"
-        | "checkouts.checkout_sessions.write"
-        | "checkouts.payment_links.read"
-        | "checkouts.payment_links.write"
-        | "checkouts.shops.read"
-        | "checkouts.shops.write"
-        | "commerce.bundles.read"
-        | "commerce.bundles.write"
-        | "commerce.catalog.read"
-        | "commerce.catalog.write"
-        | "commerce.credit_notes.read"
-        | "commerce.credit_notes.write"
-        | "commerce.delivery.read"
-        | "commerce.delivery.write"
-        | "commerce.gift_cards.adjustments.write"
-        | "commerce.gift_cards.read"
-        | "commerce.gift_cards.redemptions.write"
-        | "commerce.gift_cards.secrets.write"
-        | "commerce.gift_cards.write"
-        | "commerce.inventory.allocation.write"
-        | "commerce.inventory.policies.write"
-        | "commerce.inventory.read"
-        | "commerce.inventory.write"
-        | "commerce.invoices.read"
-        | "commerce.invoices.write"
-        | "commerce.license_keys.read"
-        | "commerce.license_keys.secrets.write"
-        | "commerce.license_keys.write"
-        | "commerce.loyalty.points.write"
-        | "commerce.loyalty.read"
-        | "commerce.loyalty.write"
-        | "commerce.orders.read"
-        | "commerce.orders.write"
-        | "commerce.products.read"
-        | "commerce.products.write"
-        | "commerce.promotions.read"
-        | "commerce.promotions.write"
-        | "commerce.refunds.read"
-        | "commerce.refunds.tax_overrides.write"
-        | "commerce.refunds.write"
-        | "commerce.returns.operations.write"
-        | "commerce.returns.policies.write"
-        | "commerce.returns.read"
-        | "commerce.returns.reasons.write"
-        | "commerce.returns.resolutions.write"
-        | "commerce.returns.write"
-        | "commerce.subscription_plans.read"
-        | "commerce.subscription_plans.write"
-        | "commerce.subscriptions.read"
-        | "commerce.subscriptions.write"
-        | "commerce.tickets.read"
-        | "commerce.tickets.write"
-        | "customers.read"
-        | "customers.sessions.write"
-        | "customers.write"
-        | "developer.merchant_signups.read"
-        | "developer.merchant_signups.write"
-        | "developer.partner_apps.read"
-        | "developer.partner_apps.write"
-        | "developer.request_logs.read"
-        | "developer.request_logs.self.read"
-        | "developer.resource_timelines.read"
-        | "developer.sandboxes.read"
-        | "developer.sandboxes.write"
-        | "developer.test_clocks.read"
-        | "developer.test_clocks.write"
-        | "merchant_billing.read"
-        | "merchants.account_sessions.write"
-        | "merchants.locations.read"
-        | "merchants.locations.write"
-        | "merchants.onboarding.read"
-        | "merchants.onboarding.write"
-        | "merchants.profile.read"
-        | "merchants.profile.write"
-        | "money_movement.balance_transactions.read"
-        | "money_movement.balances.read"
-        | "money_movement.payment_splits.read"
-        | "money_movement.payout_settings.read"
-        | "money_movement.payout_settings.write"
-        | "money_movement.payouts.read"
-        | "money_movement.payouts.write"
-        | "money_movement.platform_fees.read"
-        | "payments.disputes.read"
-        | "payments.disputes.write"
-        | "payments.payment_intents.read"
-        | "payments.payment_intents.write"
-        | "payments.payment_method_domains.read"
-        | "payments.payment_method_domains.write"
-        | "payments.payment_methods.read"
-        | "payments.payment_methods.write"
-        | "payments.readers.read"
-        | "payments.readers.write"
-        | "reports.read"
-        | "reports.write"
-        | "risk.controls.write"
-        | "risk.read"
-        | "risk.reviews.write"
-        | "settings.read"
-        | "settings.write"
-        | "webhooks.read"
-        | "webhooks.write">;
-})
-    | (({
-    "access"?: never;
-})));
-/**
- * A component to keep or add when updating a bundle, with its variant, quantity, position, and
- * delivery profile.
- */
-export type UpdateBundleComponentRequest = {
-    /**
-     * Identifier of an existing component to retain. Omit it to add a new component. minLength: 1.
-     * pattern: ^bunc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string;
-    /**
-     * Delivery profile for this component. Omit it to copy the variant's current profile when the
-     * component is saved; later changes to the variant's profile don't follow. On update, omitting
-     * it on a retained component replaces any override with the variant's current profile, so
-     * resend it to keep it. Send null to leave the component without a profile, which makes a
-     * physical component `action_required` and a digital or service component `not_applicable`
-     * with no delivery requirement. Digital and service components never use defaults; explicit
-     * and inherited profiles must be required/manual with allowed_types exactly [digital] or
-     * [service], matching the component product type. Existing order delivery snapshots do not
-     * change. minLength: 1. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: string | null;
-    /** Display order among the bundle's components, starting at zero. Format: int32. minimum: 0. */
-    "position"?: number;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Identifier of the product variant included in the bundle. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/**
- * A component to keep or add when updating a bundle, with its variant, quantity, position, and
- * delivery profile.
- */
-export type UpdateBundleComponentRequestInput = UpdateBundleComponentRequest;
-/**
- * Send only fields to change. Omitted fields keep their stored values. null clears nullable
- * fields; null on any other field returns 400 INVALID_REQUEST with details[0].code INVALID_VALUE.
- * Metadata merges by key, with at most 50 keys after merging. minProperties: 1.
- */
-export type UpdateBundleRequest = ({
-    /** Send null to clear it. minLength: 1. maxLength: 100. */
-    "barcode"?: string | null;
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Replaces all bundle components atomically. Include an existing bundle_component_id to retain
-     * a member. Omitted members are removed. All must share taxable and line_item_tax_category; an
-     * unset category equals only another unset category. Components are compared with the first
-     * input component, with a NOT_ALLOWED detail at each differing components[index].variant_id.
-     * Null is not accepted. [] (Value): {@link UpdateBundleComponentRequest}. A component to keep
-     * or add when updating a bundle, with its variant, quantity, position, and delivery profile.
-     */
-    "components"?: Array<UpdateBundleComponentRequest>;
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Resource version last read by the caller. Required when components or images is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequest>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Bundle name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. maxLength: 100. */
-    "sku"?: string | null;
-    /**
-     * Whether the bundle is active or inactive. An inactive bundle cannot be sold. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Price charged for one unit, in the currency's smallest unit. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-});
-/**
- * Send only fields to change. Omitted fields keep their stored values. null clears nullable
- * fields; null on any other field returns 400 INVALID_REQUEST with details[0].code INVALID_VALUE.
- * Metadata merges by key, with at most 50 keys after merging. minProperties: 1.
- */
-export type UpdateBundleRequestInput = ({
-    /** Send null to clear it. minLength: 1. maxLength: 100. */
-    "barcode"?: string | null;
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Replaces all bundle components atomically. Include an existing bundle_component_id to retain
-     * a member. Omitted members are removed. All must share taxable and line_item_tax_category; an
-     * unset category equals only another unset category. Components are compared with the first
-     * input component, with a NOT_ALLOWED detail at each differing components[index].variant_id.
-     * Null is not accepted. [] (Value): {@link UpdateBundleComponentRequestInput}. A component to
-     * keep or add when updating a bundle, with its variant, quantity, position, and delivery
-     * profile.
-     */
-    "components"?: Array<UpdateBundleComponentRequestInput>;
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Resource version last read by the caller. Required when components or images is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
-     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Bundle name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. maxLength: 100. */
-    "sku"?: string | null;
-    /**
-     * Whether the bundle is active or inactive. An inactive bundle cannot be sold. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Price charged for one unit, in the currency's smallest unit. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-});
-/** The request body for: Update category. minProperties: 1. */
-export type UpdateCategoryRequest = {
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Category version last read by the caller. Optional for updates. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * Category name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 100.
-     */
-    "name"?: string;
-};
-/** The request body for: Update category. minProperties: 1. */
-export type UpdateCategoryRequestInput = {
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Category version last read by the caller. Optional for updates. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
-     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * Category name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 100.
-     */
-    "name"?: string;
-};
-/** The request body for: Update checkout session. minProperties: 1. */
-export type UpdateCheckoutSessionRequest = {
-    /**
-     * Checkout session credentials only. Saves the buyer’s contact and marketing choice while the
-     * session is open. Omitted fields are unchanged. Send null to clear email, phone, or
-     * company_name. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST`
-     * and a `NOT_ALLOWED` detail on `buyer_contact`. Contact details and marketing choice the
-     * buyer saves during checkout. Send at least one field. Omitted fields are unchanged. Send
-     * null to clear email, phone, or company_name. minProperties: 1.
-     */
-    "buyer_contact"?: CheckoutSessionBuyerContactRequest;
-    /**
-     * Merged by key. Send a non-empty string to save an answer or null to remove that key.
-     * Checkbox answers are exactly true or false as strings. An empty object leaves all answers
-     * unchanged. Text answers must be one line without line breaks or control characters. Text and
-     * textarea answers cannot contain Unicode bidirectional embedding, override, or isolate
-     * characters. Text and textarea answers containing card numbers return INVALID_REQUEST. Only
-     * the session’s own checkout credential can save answers, while the session is open and no
-     * payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
-     */
-    "custom_field_values"?: Record<string, string | null>;
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omit to leave unchanged;
-     * send null to clear. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Subscription plan sessions only. The billing interval and line quantities the buyer chose
-     * from the frozen subscription_terms, and the gift recipient when
-     * subscription_terms.gifts_enabled is true. Send billing_interval and billing_interval_count
-     * together. Accepted from your API key or the checkout credential. Subscription choices for a
-     * checkout session: billing interval, interval count, line quantities, and gift recipient.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTermsRequest;
-    /**
-     * Checkout credentials only. A valid IANA timezone, such as America/Toronto, used for
-     * Flint-sent receipts. Omission keeps the previous observation; null is invalid. minLength: 1.
-     * maxLength: 64.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Update checkout session. minProperties: 1. */
-export type UpdateCheckoutSessionRequestInput = {
-    /**
-     * Checkout session credentials only. Saves the buyer’s contact and marketing choice while the
-     * session is open. Omitted fields are unchanged. Send null to clear email, phone, or
-     * company_name. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST`
-     * and a `NOT_ALLOWED` detail on `buyer_contact`. Contact details and marketing choice the
-     * buyer saves during checkout. Send at least one field. Omitted fields are unchanged. Send
-     * null to clear email, phone, or company_name. minProperties: 1.
-     */
-    "buyer_contact"?: CheckoutSessionBuyerContactRequestInput;
-    /**
-     * Merged by key. Send a non-empty string to save an answer or null to remove that key.
-     * Checkbox answers are exactly true or false as strings. An empty object leaves all answers
-     * unchanged. Text answers must be one line without line breaks or control characters. Text and
-     * textarea answers cannot contain Unicode bidirectional embedding, override, or isolate
-     * characters. Text and textarea answers containing card numbers return INVALID_REQUEST. Only
-     * the session’s own checkout credential can save answers, while the session is open and no
-     * payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
-     */
-    "custom_field_values"?: Record<string, string | null>;
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omit to leave unchanged;
-     * send null to clear. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Subscription plan sessions only. The billing interval and line quantities the buyer chose
-     * from the frozen subscription_terms, and the gift recipient when
-     * subscription_terms.gifts_enabled is true. Send billing_interval and billing_interval_count
-     * together. Accepted from your API key or the checkout credential. Subscription choices for a
-     * checkout session: billing interval, interval count, line quantities, and gift recipient.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTermsRequestInput;
-    /**
-     * Checkout credentials only. A valid IANA timezone, such as America/Toronto, used for
-     * Flint-sent receipts. Omission keeps the previous observation; null is invalid. minLength: 1.
-     * maxLength: 64.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Update credit note. minProperties: 1. */
-export type UpdateCreditNoteRequest = ({
-    /**
-     * Credit note version last read. Required when line_items is present. Required when any of
-     * these fields is present: line_items. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Full replacement of the draft's owned line collection; requires expected_version.
-     * Recalculates corrections from current remaining creditable pools. After VERSION_CONFLICT,
-     * replace the existing corrections using current_version as expected_version, review the new
-     * amounts, and issue again. Scalar memo or reason changes do not reprice lines. [] (Value):
-     * {@link CreditNoteLineItemRequest}. A credit note line you supply when creating or updating a
-     * credit note: the invoice line item it credits and how much, or an existing line to keep.
-     */
-    "line_items"?: Array<CreditNoteLineItemRequest>;
-    /** Send null to clear it. minLength: 1. maxLength: 4096. */
-    "memo"?: string | null;
-    /**
-     * Why the invoice is being corrected: returned_goods, order_adjustment, billing_error,
-     * goodwill, or other. Cannot be null; omit it to keep the current reason. Value enum:
-     * "returned_goods", "order_adjustment", "billing_error", "goodwill", "other".
-     */
-    "reason"?: "returned_goods" | "order_adjustment" | "billing_error" | "goodwill" | "other" | (string & {});
-});
-/** The request body for: Update credit note. minProperties: 1. */
-export type UpdateCreditNoteRequestInput = ({
-    /**
-     * Credit note version last read. Required when line_items is present. Required when any of
-     * these fields is present: line_items. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Full replacement of the draft's owned line collection; requires expected_version.
-     * Recalculates corrections from current remaining creditable pools. After VERSION_CONFLICT,
-     * replace the existing corrections using current_version as expected_version, review the new
-     * amounts, and issue again. Scalar memo or reason changes do not reprice lines. [] (Value):
-     * {@link CreditNoteLineItemRequestInput}. A credit note line you supply when creating or
-     * updating a credit note: the invoice line item it credits and how much, or an existing line
-     * to keep.
-     */
-    "line_items"?: Array<CreditNoteLineItemRequestInput>;
-    /** Send null to clear it. minLength: 1. maxLength: 4096. */
-    "memo"?: string | null;
-    /**
-     * Why the invoice is being corrected: returned_goods, order_adjustment, billing_error,
-     * goodwill, or other. Cannot be null; omit it to keep the current reason. Value enum:
-     * "returned_goods", "order_adjustment", "billing_error", "goodwill", "other".
-     */
-    "reason"?: "returned_goods" | "order_adjustment" | "billing_error" | "goodwill" | "other";
-});

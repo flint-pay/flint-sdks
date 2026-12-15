@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# DeliveryPreviewChoiceGroupResourceInput to DeliveryRateCallbackUpdatedMerchantEventInput
+# DeliveryPostalCodeValuePreviousAttributesInput to DeliveryRateCallbackTestDeliveryInput
 
+- [DeliveryPostalCodeValuePreviousAttributesInput](DeliveryPostalCodeValuePreviousAttributesInput.md)
+- [DeliveryPostalCodeValueRequestInput](DeliveryPostalCodeValueRequestInput.md)
+- [DeliveryPreviewInput](DeliveryPreviewInput.md)
 - [DeliveryPreviewChoiceGroupResourceInput](DeliveryPreviewChoiceGroupResourceInput.md)
 - [DeliveryPreviewResponseInput](DeliveryPreviewResponseInput.md)
 - [DeliveryPricingRateInput](DeliveryPricingRateInput.md)
@@ -99,7 +102,4 @@
 - [DeliveryRateCallbackListResponseInput](DeliveryRateCallbackListResponseInput.md)
 - [DeliveryRateCallbackResponseInput](DeliveryRateCallbackResponseInput.md)
 - [DeliveryRateCallbackTestDeliveryInput](DeliveryRateCallbackTestDeliveryInput.md)
-- [DeliveryRateCallbackTestDeliveryResponseInput](DeliveryRateCallbackTestDeliveryResponseInput.md)
-- [DeliveryRateCallbackUpdatedInstalledMerchantsEventInput](DeliveryRateCallbackUpdatedInstalledMerchantsEventInput.md)
-- [DeliveryRateCallbackUpdatedMerchantEventInput](DeliveryRateCallbackUpdatedMerchantEventInput.md)
 

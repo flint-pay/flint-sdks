@@ -12,6 +12,7 @@ An order line item to refund, with the quantity or amount, tax handling, and any
 | --- | --- | --- | --- |
 | `adjustment_refunds` | Optional | Array of [RefundLineItemAdjustmentRefundIn](../models/RefundLineItemAdjustmentRefundIn.md#refundlineitemadjustmentrefundin) | Amounts to refund back against adjustments withheld by earlier refunds of this line. Each uses the adjustment's remaining value, not the line's again. |
 | `amount_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Amount to refund for this line before `refund_adjustments`. Send either `quantity` or `amount_money`. Omit both to refund the line's remaining value and quantity. Released subscription credit can leave refundable money even when the remaining quantity is zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `amount_money`: [field definitions](../models/RefundLineItem.md#refundlineitemamount_money). |
+| `expected_amount_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Positive refund amount you confirmed for this quantity after tax and adjustments, in the refund's currency. Requires quantity. A mismatch returns 409 VERSION_CONFLICT with the current amount in details[].current_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. Positive refund amount you confirmed for this quantity after tax and adjustments, in the refund's currency. Requires quantity. A mismatch returns 409 VERSION_CONFLICT with the current amount in details[].current_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `expected_amount_money`: [field definitions](../models/RefundLineItem.md#refundlineitemexpected_amount_money). |
 | `order_line_item_id` | Required | string | ID of the order line item to refund. minLength: `1`. Example: `"li_01KEZF7C008YPRCK7VDKTGWR31"`. |
 | `quantity` | Optional | integer | Whole-number quantity; fractional quantities are not supported. Format: `int64`. |
 | `refund_adjustments` | Optional | Array of [RefundLineItemAdjustmentIn](../models/RefundLineItemAdjustmentIn.md#refundlineitemadjustmentin) | Amounts to withhold from this line's refund, such as a restocking fee. Together they must be less than the amount the line would otherwise refund. |
@@ -26,6 +27,12 @@ An order line item to refund, with the quantity or amount, tax handling, and any
 Amount to refund for this line before `refund_adjustments`. Send either `quantity` or `amount_money`. Omit both to refund the line's remaining value and quantity. Released subscription credit can leave refundable money even when the remaining quantity is zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
 Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
+
+### RefundLineItem.expected_amount_money
+
+Positive refund amount you confirmed for this quantity after tax and adjustments, in the refund's currency. Requires quantity. A mismatch returns 409 VERSION_CONFLICT with the current amount in details[].current_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+
+Field definitions: [shared fields](CapturePaymentIntentRequest.md#capturepaymentintentrequestsplitsamount_money).
 
 ### RefundLineItem.tax_adjustment_reason
 

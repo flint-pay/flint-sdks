@@ -1,7 +1,12 @@
-import type { MetadataMap, MetadataRequestInput, MoneyValue, MoneyValueInput } from './types-48.js';
-import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-13.js';
+import type {
+    PricePreviewLineRequestInput,
+    ProductImportEntryRequest,
+    ProductImportEntryRequestInput,
+    ProductVariantRequest,
+    ProductVariantRequestInput
+} from './types-62.js';
+import type { MetadataMap, MetadataRequestInput } from './types-48.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
-import type { ProductVariantRequest, ProductVariantRequestInput } from './types-62.js';
 import type {
     PromotionApplicationMethodRequest,
     PromotionCodeRequest,
@@ -21,57 +26,168 @@ import type {
 import type {
     CreateSmartReaderRequest,
     CreateSmartReaderRequestInput,
-    CreateReturnResolutionPreviewRequestInput,
-    CreateReturnResolutionPreviewRequestStandard
+    CreateReturnResolutionPreviewRequest,
+    CreateReturnResolutionPreviewRequestInput
 } from './types-15.js';
 import type { CreateTapToPayReaderRequest, CreateTapToPayReaderRequestInput } from './types-16.js';
-import type { RefundCharge, RefundChargeInput } from './types-65.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
 import type {
+    RefundCharge,
     RefundDestinations,
     RefundLineItem,
     RefundTaxBreakdownRefundIn,
     RefundTenderAllocationRequest,
+    RefundChargeInput,
     RefundDestinationsInput,
     RefundLineItemInput,
     RefundTaxBreakdownRefundInInput,
     RefundTenderAllocationRequestInput,
     RefundWithGiftCardCodes
 } from './types-66.js';
-import type { SplitReversalRequest, SplitReversalRequestInput } from './types-74.js';
-import type {
-    ResponseMeta,
-    ReturnEligibilitySelection,
-    ReturnEligibilitySelectionRequestInput,
-    ReturnEligibilityPreview
-} from './types-68.js';
+import type { SplitReversalRequest, SplitReversalRequestInput } from './types-75.js';
+import type { ResponseMeta, ReturnEligibilityPreview } from './types-68.js';
 import type { CreateIntervalReportRequest, CreateIntervalReportRequestInput } from './types-11.js';
 import type {
     GetReturnDispositionResponse,
     GetReturnInspectionResponse,
     GetReturnPolicyResponse,
-    GetReturnReasonResponse,
-    GetReturnReceiptResponse
+    GetReturnReasonResponse
 } from './types-30.js';
 import type {
+    ReturnEligibilitySelection,
+    ReturnEligibilitySelectionRequestInput,
     ReturnInspectionLineItemRequest,
-    ReturnInspectionLineItemRequestInput,
+    ReturnInspectionLineItemRequestInput
+} from './types-69.js';
+import type { ReturnSourceSystemRequest, ReturnSourceSystemRequestInput, ReturnResolutionPreview } from './types-71.js';
+import type {
     ReturnPolicyRevisionRequest,
     ReturnPolicyRevisionRequestInput,
-    ReturnLineItemRequest,
-    ReturnLineItemRequestInput
-} from './types-69.js';
-import type {
-    ReturnSourceSystemRequest,
-    ReturnSourceSystemRequestInput,
-    ReturnResolutionPreview,
-    ReturnResolutionAdjustmentRequest,
-    ReturnResolutionLineItemRequest
-} from './types-71.js';
-import type {
     ReturnReceiptLineItemRequest,
-    ReturnReceiptLineItemRequestInput,
-    ReturnReplacementLineItemRequest
+    ReturnReceiptLineItemRequestInput
 } from './types-70.js';
+/** Catalog lines to price for an optional customer. */
+export type CreatePricePreviewRequestInput = {
+    /**
+     * Customer whose prices to use. Omit to use the variants' default schedules. minLength: 1.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
+     * maxItems: 100. [] (Value): {@link PricePreviewLineRequestInput}. One variant and quantity to
+     * price.
+     */
+    "line_items": Array<PricePreviewLineRequestInput>;
+};
+/** The `products` variant of `CreateImportEntriesRequest`. */
+export type CreateProductImportEntriesRequest = {
+    /**
+     * The product entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link ProductImportEntryRequest}. A product to import or a row the caller rejected.
+     */
+    "entries": Array<ProductImportEntryRequest>;
+    /** The type of records in this batch. Must match the import. Value enum: "products". */
+    "import_type": "products" | (string & {});
+};
+/** The `products` variant of `CreateImportEntriesRequest`. */
+export type CreateProductImportEntriesRequestInput = {
+    /**
+     * The product entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link ProductImportEntryRequestInput}. A product to import or a row the caller rejected.
+     */
+    "entries": Array<ProductImportEntryRequestInput>;
+    /** The type of records in this batch. Must match the import. Value enum: "products". */
+    "import_type": ("products") & ("products");
+};
+/**
+ * A product option to create with a product, such as size, with its values, position, and status.
+ */
+export type CreateProductOptionRequest = {
+    /**
+     * Value of this option given to every active variant that has no active value for it after
+     * this request, such as when you add an option to a product that already has active variants.
+     * It must match one of this option's active `values`, ignoring case and surrounding
+     * whitespace. Flint keeps the selection on each variant and updates names that still match the
+     * previous option values or the default name. minLength: 1. maxLength: 255.
+     */
+    "existing_variant_value"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Display order among the product's options, starting at zero. Defaults to the option's array
+     * index when omitted. Format: int32. minimum: 0.
+     */
+    "position"?: number;
+    /**
+     * Whether the option is active or inactive. Active variants must select an active value for
+     * every active option. Default: "active". Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
+     * {@link CreateProductOptionValueRequest}. One value of a product option to create, such as a
+     * specific size, with its position and status.
+     */
+    "values"?: Array<CreateProductOptionValueRequest>;
+};
+/**
+ * A product option to create with a product, such as size, with its values, position, and status.
+ */
+export type CreateProductOptionRequestInput = {
+    /**
+     * Value of this option given to every active variant that has no active value for it after
+     * this request, such as when you add an option to a product that already has active variants.
+     * It must match one of this option's active `values`, ignoring case and surrounding
+     * whitespace. Flint keeps the selection on each variant and updates names that still match the
+     * previous option values or the default name. minLength: 1. maxLength: 255.
+     */
+    "existing_variant_value"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Option name, such as Size or Color. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Display order among the product's options, starting at zero. Defaults to the option's array
+     * index when omitted. Format: int32. minimum: 0.
+     */
+    "position"?: number;
+    /**
+     * Whether the option is active or inactive. Active variants must select an active value for
+     * every active option. Default: "active". Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /**
+     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
+     * {@link CreateProductOptionValueRequestInput}. One value of a product option to create, such
+     * as a specific size, with its position and status.
+     */
+    "values"?: Array<CreateProductOptionValueRequestInput>;
+};
 /**
  * One value of a product option to create, such as a specific size, with its position and status.
  */
@@ -987,14 +1103,15 @@ export type CreateRefundRequest = ({
      * Required for refund_type amount and optional for credit_note; omit it on credit_note to
      * refund all available credit, resolved once when Flint accepts the request. With processed_by
      * merchant, the default is capped by the invoice's manually recorded money not already
-     * returned. Forbidden for full and targets. Total to refund, including named targets and any
-     * value Flint allocates to the remaining components. Tender allocations must sum to this
-     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * returned. Forbidden for full and targets. Total to refund. When you name line items,
+     * charges, or flat taxes, their refundable values must add up to this amount. Tender
+     * allocations must also sum to this amount. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
     "amount_money"?: MoneyValue;
     /**
      * Named order charges to refund. Allowed with refund_type amount or targets. In amount mode
-     * their value must fit within amount_money; Flint allocates the rest. [] (Value): {@link
+     * the value of all named targets must add up to amount_money. [] (Value): {@link
      * RefundCharge}. An order charge to refund when creating a refund, with an optional amount to
      * refund.
      */
@@ -1025,6 +1142,15 @@ export type CreateRefundRequest = ({
      */
     "expected_credit_note_version"?: number;
     /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
+    /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
      */
@@ -1038,10 +1164,11 @@ export type CreateRefundRequest = ({
      */
     "gift_card_load_id"?: string;
     /**
-     * Named order line items to refund. Allowed with refund_type amount or targets. In amount mode
-     * their resolved value must fit within amount_money; Flint allocates the rest. [] (Value):
-     * {@link RefundLineItem}. An order line item to refund, with the quantity or amount, tax
-     * handling, and any adjustments such as a restocking fee.
+     * Named order line items to refund. Allowed with refund_type amount or targets. Flint prices
+     * each quantity from the line's current refundable value. In amount mode Flint compares the
+     * total of all named targets with amount_money. [] (Value): {@link RefundLineItem}. An order
+     * line item to refund, with the quantity or amount, tax handling, and any adjustments such as
+     * a restocking fee.
      */
     "line_items"?: Array<RefundLineItem>;
     /**
@@ -1122,9 +1249,9 @@ export type CreateRefundRequest = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "full",
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum: "full",
      * "amount", "targets", "credit_note".
      */
     "refund_type": "full" | "amount" | "targets" | "credit_note" | (string & {});
@@ -1149,7 +1276,7 @@ export type CreateRefundRequest = ({
     "split_reversals"?: Array<SplitReversalRequest>;
     /**
      * Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount
-     * mode their value must fit within amount_money; Flint allocates the rest. Requires
+     * mode the value of all named targets must add up to amount_money. Requires
      * commerce.refunds.tax_overrides.write. [] (Value): {@link RefundTaxBreakdownRefundIn}. The
      * tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax
      * refunds explicitly.
@@ -1157,13 +1284,13 @@ export type CreateRefundRequest = ({
     "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefundIn>;
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to
-     * a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to a payment intent
+     * or to a gift card redemption, with the amount.
      */
     "tender_allocations"?: Array<RefundTenderAllocationRequest>;
 })
@@ -1190,13 +1317,13 @@ export type CreateRefundRequest = ({
     | ({
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to
-     * a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to a payment intent
+     * or to a gift card redemption, with the amount.
      */
     "tender_allocations": Array<RefundTenderAllocationRequest>;
 })
@@ -1225,14 +1352,15 @@ export type CreateRefundRequestAmount = ({
      * Required for refund_type amount and optional for credit_note; omit it on credit_note to
      * refund all available credit, resolved once when Flint accepts the request. With processed_by
      * merchant, the default is capped by the invoice's manually recorded money not already
-     * returned. Forbidden for full and targets. Total to refund, including named targets and any
-     * value Flint allocates to the remaining components. Tender allocations must sum to this
-     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * returned. Forbidden for full and targets. Total to refund. When you name line items,
+     * charges, or flat taxes, their refundable values must add up to this amount. Tender
+     * allocations must also sum to this amount. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
     "amount_money": MoneyValue;
     /**
      * Named order charges to refund. Allowed with refund_type amount or targets. In amount mode
-     * their value must fit within amount_money; Flint allocates the rest. [] (Value): {@link
+     * the value of all named targets must add up to amount_money. [] (Value): {@link
      * RefundCharge}. An order charge to refund when creating a refund, with an optional amount to
      * refund.
      */
@@ -1252,6 +1380,15 @@ export type CreateRefundRequestAmount = ({
      */
     "destinations"?: RefundDestinations;
     /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
+    /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
      */
@@ -1265,10 +1402,11 @@ export type CreateRefundRequestAmount = ({
      */
     "gift_card_load_id"?: string;
     /**
-     * Named order line items to refund. Allowed with refund_type amount or targets. In amount mode
-     * their resolved value must fit within amount_money; Flint allocates the rest. [] (Value):
-     * {@link RefundLineItem}. An order line item to refund, with the quantity or amount, tax
-     * handling, and any adjustments such as a restocking fee.
+     * Named order line items to refund. Allowed with refund_type amount or targets. Flint prices
+     * each quantity from the line's current refundable value. In amount mode Flint compares the
+     * total of all named targets with amount_money. [] (Value): {@link RefundLineItem}. An order
+     * line item to refund, with the quantity or amount, tax handling, and any adjustments such as
+     * a restocking fee.
      */
     "line_items"?: Array<RefundLineItem>;
     /**
@@ -1335,9 +1473,10 @@ export type CreateRefundRequestAmount = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "amount".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum:
+     * "amount".
      */
     "refund_type": "amount" | (string & {});
     /**
@@ -1353,7 +1492,7 @@ export type CreateRefundRequestAmount = ({
     "split_reversals"?: Array<SplitReversalRequest>;
     /**
      * Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount
-     * mode their value must fit within amount_money; Flint allocates the rest. Requires
+     * mode the value of all named targets must add up to amount_money. Requires
      * commerce.refunds.tax_overrides.write. [] (Value): {@link RefundTaxBreakdownRefundIn}. The
      * tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax
      * refunds explicitly.
@@ -1361,13 +1500,13 @@ export type CreateRefundRequestAmount = ({
     "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefundIn>;
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to
-     * a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to a payment intent
+     * or to a gift card redemption, with the amount.
      */
     "tender_allocations"?: Array<RefundTenderAllocationRequest>;
 })
@@ -1389,13 +1528,13 @@ export type CreateRefundRequestAmount = ({
     | ({
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to
-     * a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequest}. Where part of a refund goes: back to a payment intent
+     * or to a gift card redemption, with the amount.
      */
     "tender_allocations": Array<RefundTenderAllocationRequest>;
 })
@@ -1419,14 +1558,15 @@ export type CreateRefundRequestAmountInput = ({
      * Required for refund_type amount and optional for credit_note; omit it on credit_note to
      * refund all available credit, resolved once when Flint accepts the request. With processed_by
      * merchant, the default is capped by the invoice's manually recorded money not already
-     * returned. Forbidden for full and targets. Total to refund, including named targets and any
-     * value Flint allocates to the remaining components. Tender allocations must sum to this
-     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * returned. Forbidden for full and targets. Total to refund. When you name line items,
+     * charges, or flat taxes, their refundable values must add up to this amount. Tender
+     * allocations must also sum to this amount. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
     "amount_money": MoneyValueInput;
     /**
      * Named order charges to refund. Allowed with refund_type amount or targets. In amount mode
-     * their value must fit within amount_money; Flint allocates the rest. [] (Value): {@link
+     * the value of all named targets must add up to amount_money. [] (Value): {@link
      * RefundChargeInput}. An order charge to refund when creating a refund, with an optional
      * amount to refund.
      */
@@ -1446,6 +1586,15 @@ export type CreateRefundRequestAmountInput = ({
      */
     "destinations"?: RefundDestinationsInput;
     /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
+    /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
      */
@@ -1459,10 +1608,11 @@ export type CreateRefundRequestAmountInput = ({
      */
     "gift_card_load_id"?: string;
     /**
-     * Named order line items to refund. Allowed with refund_type amount or targets. In amount mode
-     * their resolved value must fit within amount_money; Flint allocates the rest. [] (Value):
-     * {@link RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax
-     * handling, and any adjustments such as a restocking fee.
+     * Named order line items to refund. Allowed with refund_type amount or targets. Flint prices
+     * each quantity from the line's current refundable value. In amount mode Flint compares the
+     * total of all named targets with amount_money. [] (Value): {@link RefundLineItemInput}. An
+     * order line item to refund, with the quantity or amount, tax handling, and any adjustments
+     * such as a restocking fee.
      */
     "line_items"?: Array<RefundLineItemInput>;
     /**
@@ -1528,9 +1678,10 @@ export type CreateRefundRequestAmountInput = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "amount".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum:
+     * "amount".
      */
     "refund_type": ("amount") & ("amount");
     /**
@@ -1546,7 +1697,7 @@ export type CreateRefundRequestAmountInput = ({
     "split_reversals"?: Array<SplitReversalRequestInput>;
     /**
      * Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount
-     * mode their value must fit within amount_money; Flint allocates the rest. Requires
+     * mode the value of all named targets must add up to amount_money. Requires
      * commerce.refunds.tax_overrides.write. [] (Value): {@link RefundTaxBreakdownRefundInInput}.
      * The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax
      * refunds explicitly.
@@ -1554,13 +1705,13 @@ export type CreateRefundRequestAmountInput = ({
     "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefundInInput>;
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequestInput}. Where part of a refund goes:
-     * back to a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequestInput}. Where part of a refund goes: back to a payment
+     * intent or to a gift card redemption, with the amount.
      */
     "tender_allocations"?: Array<RefundTenderAllocationRequestInput>;
 })
@@ -1582,13 +1733,13 @@ export type CreateRefundRequestAmountInput = ({
     | ({
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequestInput}. Where part of a refund goes:
-     * back to a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequestInput}. Where part of a refund goes: back to a payment
+     * intent or to a gift card redemption, with the amount.
      */
     "tender_allocations": Array<RefundTenderAllocationRequestInput>;
 })
@@ -1621,9 +1772,10 @@ export type CreateRefundRequestCreditNote = ({
      * Required for refund_type amount and optional for credit_note; omit it on credit_note to
      * refund all available credit, resolved once when Flint accepts the request. With processed_by
      * merchant, the default is capped by the invoice's manually recorded money not already
-     * returned. Forbidden for full and targets. Total to refund, including named targets and any
-     * value Flint allocates to the remaining components. Tender allocations must sum to this
-     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * returned. Forbidden for full and targets. Total to refund. When you name line items,
+     * charges, or flat taxes, their refundable values must add up to this amount. Tender
+     * allocations must also sum to this amount. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
     "amount_money"?: MoneyValue;
     /**
@@ -1694,9 +1846,10 @@ export type CreateRefundRequestCreditNote = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "credit_note".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum:
+     * "credit_note".
      */
     "refund_type": "credit_note" | (string & {});
     /**
@@ -1735,9 +1888,10 @@ export type CreateRefundRequestCreditNoteInput = ({
      * Required for refund_type amount and optional for credit_note; omit it on credit_note to
      * refund all available credit, resolved once when Flint accepts the request. With processed_by
      * merchant, the default is capped by the invoice's manually recorded money not already
-     * returned. Forbidden for full and targets. Total to refund, including named targets and any
-     * value Flint allocates to the remaining components. Tender allocations must sum to this
-     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * returned. Forbidden for full and targets. Total to refund. When you name line items,
+     * charges, or flat taxes, their refundable values must add up to this amount. Tender
+     * allocations must also sum to this amount. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
     "amount_money"?: MoneyValueInput;
     /**
@@ -1807,9 +1961,10 @@ export type CreateRefundRequestCreditNoteInput = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "credit_note".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum:
+     * "credit_note".
      */
     "refund_type": ("credit_note") & ("credit_note");
     /**
@@ -1867,6 +2022,15 @@ export type CreateRefundRequestFull = ({
      * defaults to original when omitted.
      */
     "destinations"?: RefundDestinations;
+    /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
     /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
@@ -1944,9 +2108,9 @@ export type CreateRefundRequestFull = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "full".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum: "full".
      */
     "refund_type": "full" | (string & {});
     /**
@@ -2009,6 +2173,15 @@ export type CreateRefundRequestFullInput = ({
      * defaults to original when omitted.
      */
     "destinations"?: RefundDestinationsInput;
+    /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
     /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
@@ -2085,9 +2258,9 @@ export type CreateRefundRequestFullInput = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "full".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum: "full".
      */
     "refund_type": ("full") & ("full");
     /**
@@ -2164,14 +2337,15 @@ export type CreateRefundRequestInput = ({
      * Required for refund_type amount and optional for credit_note; omit it on credit_note to
      * refund all available credit, resolved once when Flint accepts the request. With processed_by
      * merchant, the default is capped by the invoice's manually recorded money not already
-     * returned. Forbidden for full and targets. Total to refund, including named targets and any
-     * value Flint allocates to the remaining components. Tender allocations must sum to this
-     * amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * returned. Forbidden for full and targets. Total to refund. When you name line items,
+     * charges, or flat taxes, their refundable values must add up to this amount. Tender
+     * allocations must also sum to this amount. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
     "amount_money"?: MoneyValueInput;
     /**
      * Named order charges to refund. Allowed with refund_type amount or targets. In amount mode
-     * their value must fit within amount_money; Flint allocates the rest. [] (Value): {@link
+     * the value of all named targets must add up to amount_money. [] (Value): {@link
      * RefundChargeInput}. An order charge to refund when creating a refund, with an optional
      * amount to refund.
      */
@@ -2202,6 +2376,15 @@ export type CreateRefundRequestInput = ({
      */
     "expected_credit_note_version"?: number;
     /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
+    /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
      */
@@ -2215,10 +2398,11 @@ export type CreateRefundRequestInput = ({
      */
     "gift_card_load_id"?: string;
     /**
-     * Named order line items to refund. Allowed with refund_type amount or targets. In amount mode
-     * their resolved value must fit within amount_money; Flint allocates the rest. [] (Value):
-     * {@link RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax
-     * handling, and any adjustments such as a restocking fee.
+     * Named order line items to refund. Allowed with refund_type amount or targets. Flint prices
+     * each quantity from the line's current refundable value. In amount mode Flint compares the
+     * total of all named targets with amount_money. [] (Value): {@link RefundLineItemInput}. An
+     * order line item to refund, with the quantity or amount, tax handling, and any adjustments
+     * such as a restocking fee.
      */
     "line_items"?: Array<RefundLineItemInput>;
     /**
@@ -2298,9 +2482,9 @@ export type CreateRefundRequestInput = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "full",
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum: "full",
      * "amount", "targets", "credit_note".
      */
     "refund_type": "full" | "amount" | "targets" | "credit_note";
@@ -2325,7 +2509,7 @@ export type CreateRefundRequestInput = ({
     "split_reversals"?: Array<SplitReversalRequestInput>;
     /**
      * Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount
-     * mode their value must fit within amount_money; Flint allocates the rest. Requires
+     * mode the value of all named targets must add up to amount_money. Requires
      * commerce.refunds.tax_overrides.write. [] (Value): {@link RefundTaxBreakdownRefundInInput}.
      * The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax
      * refunds explicitly.
@@ -2333,13 +2517,13 @@ export type CreateRefundRequestInput = ({
     "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefundInInput>;
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequestInput}. Where part of a refund goes:
-     * back to a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequestInput}. Where part of a refund goes: back to a payment
+     * intent or to a gift card redemption, with the amount.
      */
     "tender_allocations"?: Array<RefundTenderAllocationRequestInput>;
 })
@@ -2375,13 +2559,13 @@ export type CreateRefundRequestInput = ({
     | ({
     /**
      * Exhaustive allocations to original tenders. Allowed only with refund_type amount. Amounts
-     * must sum to the required amount_money. Selected line-item, charge and flat-tax components
-     * must be covered by their original tenders. Additional untargeted value follows the default
-     * tender order. Destinations default to original. Select new_gift_card when the original card
-     * is closed or cannot accept the full credit within its balance cap. For gift card redemptions
-     * made outside a Flint order, send the allocations without order_id. minItems: 1. maxItems:
-     * 21. [] (Value): {@link RefundTenderAllocationRequestInput}. Where part of a refund goes:
-     * back to a payment intent or to a gift card redemption, with the amount.
+     * must sum to the required amount_money. When the request names line items, charges, or flat
+     * taxes, each tender allocation must match the value of the named targets it funds.
+     * Destinations default to original. Select new_gift_card when the original card is closed or
+     * cannot accept the full credit within its balance cap. For gift card redemptions made outside
+     * a Flint order, send the allocations without order_id. minItems: 1. maxItems: 21. [] (Value):
+     * {@link RefundTenderAllocationRequestInput}. Where part of a refund goes: back to a payment
+     * intent or to a gift card redemption, with the amount.
      */
     "tender_allocations": Array<RefundTenderAllocationRequestInput>;
 })
@@ -2407,7 +2591,7 @@ export type CreateRefundRequestInput = ({
 export type CreateRefundRequestTargets = ({
     /**
      * Named order charges to refund. Allowed with refund_type amount or targets. In amount mode
-     * their value must fit within amount_money; Flint allocates the rest. [] (Value): {@link
+     * the value of all named targets must add up to amount_money. [] (Value): {@link
      * RefundCharge}. An order charge to refund when creating a refund, with an optional amount to
      * refund.
      */
@@ -2427,15 +2611,25 @@ export type CreateRefundRequestTargets = ({
      */
     "destinations"?: RefundDestinations;
     /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
+    /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
      */
     "external_reference_id"?: string;
     /**
-     * Named order line items to refund. Allowed with refund_type amount or targets. In amount mode
-     * their resolved value must fit within amount_money; Flint allocates the rest. [] (Value):
-     * {@link RefundLineItem}. An order line item to refund, with the quantity or amount, tax
-     * handling, and any adjustments such as a restocking fee.
+     * Named order line items to refund. Allowed with refund_type amount or targets. Flint prices
+     * each quantity from the line's current refundable value. In amount mode Flint compares the
+     * total of all named targets with amount_money. [] (Value): {@link RefundLineItem}. An order
+     * line item to refund, with the quantity or amount, tax handling, and any adjustments such as
+     * a restocking fee.
      */
     "line_items"?: Array<RefundLineItem>;
     /**
@@ -2502,9 +2696,10 @@ export type CreateRefundRequestTargets = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "targets".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum:
+     * "targets".
      */
     "refund_type": "targets" | (string & {});
     /**
@@ -2520,7 +2715,7 @@ export type CreateRefundRequestTargets = ({
     "split_reversals"?: Array<SplitReversalRequest>;
     /**
      * Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount
-     * mode their value must fit within amount_money; Flint allocates the rest. Requires
+     * mode the value of all named targets must add up to amount_money. Requires
      * commerce.refunds.tax_overrides.write. [] (Value): {@link RefundTaxBreakdownRefundIn}. The
      * tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax
      * refunds explicitly.
@@ -2569,7 +2764,7 @@ export type CreateRefundRequestTargets = ({
 export type CreateRefundRequestTargetsInput = ({
     /**
      * Named order charges to refund. Allowed with refund_type amount or targets. In amount mode
-     * their value must fit within amount_money; Flint allocates the rest. [] (Value): {@link
+     * the value of all named targets must add up to amount_money. [] (Value): {@link
      * RefundChargeInput}. An order charge to refund when creating a refund, with an optional
      * amount to refund.
      */
@@ -2589,15 +2784,25 @@ export type CreateRefundRequestTargetsInput = ({
      */
     "destinations"?: RefundDestinationsInput;
     /**
+     * The complete set of refund IDs you reviewed. With order_id, use the order's refund_ids. For
+     * a payment without an order, send payment_intent_id and use all refund IDs from GET
+     * /v1/refunds filtered to that payment. Send [] if there were no refunds. The IDs can appear
+     * in any order. A stale set returns VERSION_CONFLICT before Flint creates a refund.
+     * uniqueItems: true. [] (Value): string. minLength: 1. pattern: ^ref_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "expected_refund_ids"?: Array<string>;
+    /**
      * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
      * 255. Example: "warehouse-1842".
      */
     "external_reference_id"?: string;
     /**
-     * Named order line items to refund. Allowed with refund_type amount or targets. In amount mode
-     * their resolved value must fit within amount_money; Flint allocates the rest. [] (Value):
-     * {@link RefundLineItemInput}. An order line item to refund, with the quantity or amount, tax
-     * handling, and any adjustments such as a restocking fee.
+     * Named order line items to refund. Allowed with refund_type amount or targets. Flint prices
+     * each quantity from the line's current refundable value. In amount mode Flint compares the
+     * total of all named targets with amount_money. [] (Value): {@link RefundLineItemInput}. An
+     * order line item to refund, with the quantity or amount, tax handling, and any adjustments
+     * such as a restocking fee.
      */
     "line_items"?: Array<RefundLineItemInput>;
     /**
@@ -2663,9 +2868,10 @@ export type CreateRefundRequestTargetsInput = ({
     /**
      * What to refund and how much: credit_note returns a credit note's available credit; full
      * refunds the full remaining amount; amount requires amount_money and permits named targets
-     * and tender_allocations within that amount; targets refunds named line_items, charges, or
-     * tax_breakdown_refunds without amount_money. Full and targets do not accept
-     * tender_allocations. Gift card loads support full and amount only. Value enum: "targets".
+     * that total exactly that amount and tender_allocations that cover it; targets refunds named
+     * line_items, charges, or tax_breakdown_refunds without amount_money. Full and targets do not
+     * accept tender_allocations. Gift card loads support full and amount only. Value enum:
+     * "targets".
      */
     "refund_type": ("targets") & ("targets");
     /**
@@ -2681,7 +2887,7 @@ export type CreateRefundRequestTargetsInput = ({
     "split_reversals"?: Array<SplitReversalRequestInput>;
     /**
      * Named order tax breakdowns to refund. Allowed with refund_type amount or targets. In amount
-     * mode their value must fit within amount_money; Flint allocates the rest. Requires
+     * mode the value of all named targets must add up to amount_money. Requires
      * commerce.refunds.tax_overrides.write. [] (Value): {@link RefundTaxBreakdownRefundInInput}.
      * The tax to refund for one tax breakdown, identified by `tax_breakdown_id`, when setting tax
      * refunds explicitly.
@@ -3956,190 +4162,3 @@ export type CreateReturnReceiptRequestInput = {
      */
     "supersedes_return_receipt_id"?: string;
 };
-export type CreateReturnReceiptResponse = GetReturnReceiptResponse;
-/** The request body for: Create return. */
-export type CreateReturnRequest = {
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The lines to check or return, each naming an order line item. minItems: 1. [] (Value):
-     * {@link ReturnLineItemRequest}. An order line item to return, with the quantity, return
-     * reason, and optionally a note and the resolution the buyer wants.
-     */
-    "line_items": Array<ReturnLineItemRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * ID of the Order to return items from. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-};
-/** The request body for: Create return. */
-export type CreateReturnRequestInput = {
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The lines to check or return, each naming an order line item. minItems: 1. [] (Value):
-     * {@link ReturnLineItemRequestInput}. An order line item to return, with the quantity, return
-     * reason, and optionally a note and the resolution the buyer wants.
-     */
-    "line_items": Array<ReturnLineItemRequestInput>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * ID of the Order to return items from. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-};
-/**
- * A request to preview the amounts of a return resolution for a return, selected by
- * `resolution_type`: refund, exchange, replacement, no monetary action, or correction.
- */
-export type CreateReturnResolutionPreviewRequest = ({
-    /**
-     * Fees, credits, and waivers to apply to the resolution, up to 50. When you create a
-     * resolution for return lines, Flint applies each line's policy restocking fee unless you send
-     * a restocking deduction or waiver for that line. With multiple lines, use return_line_item_id
-     * to select the fee to override. [] (Value): {@link ReturnResolutionAdjustmentRequest}. A fee
-     * or credit to apply to a return resolution, with the assessed and applied amounts and whether
-     * it is applied or waived.
-     */
-    "adjustments"?: Array<ReturnResolutionAdjustmentRequest>;
-    /**
-     * ID of the settled resolution to correct. Send only with `resolution_type: correction`.
-     * minLength: 1. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "corrects_return_resolution_id"?: string;
-    /**
-     * Optional version of the parent Return. A stale value returns VERSION_CONFLICT with the
-     * Return ID and its current version. Format: int64. minimum: 1.
-     */
-    "expected_return_version"?: number;
-    /**
-     * Where the gift-card-paid portion would be refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
-     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action. An
-     * unsupported selection returns INVALID_REQUEST with a NOT_ALLOWED detail at
-     * resolution.gift_card_refund_destination and conflicting_fields naming
-     * resolution.resolution_type. Store credit and its corrections always issue new gift cards.
-     * Default: "original". Value enum: "original", "new_gift_card".
-     */
-    "gift_card_refund_destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Return lines and quantities to cover, up to 100. Not allowed on a correction. [] (Value):
-     * {@link ReturnResolutionLineItemRequest}. A return line and quantity to include in a return
-     * resolution.
-     */
-    "line_items"?: Array<ReturnResolutionLineItemRequest>;
-    /**
-     * Required for merchant exchange and replacement requests. original_price preserves the
-     * selected units' net paid amounts using refund allocation; current_price uses catalog prices;
-     * merchant_agreed_price uses each supplied unit_price_money. Buyer requests must omit
-     * pricing_basis: replacements use original_price; exchanges use original_price when every
-     * replacement matches selected returned merchandise by variant, bundle, or product, otherwise
-     * current_price. Value enum: "original_price", "current_price", "merchant_agreed_price".
-     */
-    "pricing_basis"?: "original_price" | "current_price" | "merchant_agreed_price" | (string & {});
-    /**
-     * Merchandise the buyer receives instead, up to 100. Send with `exchange` or `replacement`. []
-     * (Value): {@link ReturnReplacementLineItemRequest}. A replacement item to include in a return
-     * resolution, from a variant, a bundle, or a custom name and price.
-     */
-    "replacement_line_items"?: Array<ReturnReplacementLineItemRequest>;
-    /**
-     * What the buyer gets for the approved quantity. Value enum: "refund", "exchange",
-     * "replacement", "store_credit", "no_monetary_action", "correction".
-     */
-    "resolution_type": "refund"
-        | "exchange"
-        | "replacement"
-        | "store_credit"
-        | "no_monetary_action"
-        | "correction"
-        | (string & {});
-    /**
-     * ID of the Return the resolution is for. minLength: 1. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id": string;
-})
-    & ((Exclude<CreateReturnResolutionPreviewRequestStandard & object, readonly unknown[]>)
-    | (Exclude<CreateReturnResolutionPreviewRequestCorrection & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `correction` variant of `CreateReturnResolutionPreviewRequest`. */
-export type CreateReturnResolutionPreviewRequestCorrection = ({
-    /**
-     * Fees, credits, and waivers to apply to the resolution, up to 50. When you create a
-     * resolution for return lines, Flint applies each line's policy restocking fee unless you send
-     * a restocking deduction or waiver for that line. With multiple lines, use return_line_item_id
-     * to select the fee to override. [] (Value): {@link ReturnResolutionAdjustmentRequest}. A fee
-     * or credit to apply to a return resolution, with the assessed and applied amounts and whether
-     * it is applied or waived.
-     */
-    "adjustments": Array<ReturnResolutionAdjustmentRequest>;
-    /**
-     * ID of the settled resolution to correct. Send only with `resolution_type: correction`.
-     * minLength: 1. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "corrects_return_resolution_id": string;
-    /**
-     * Optional version of the parent Return. A stale value returns VERSION_CONFLICT with the
-     * Return ID and its current version. Format: int64. minimum: 1.
-     */
-    "expected_return_version"?: number;
-    /**
-     * Where the gift-card-paid portion would be refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
-     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action. An
-     * unsupported selection returns INVALID_REQUEST with a NOT_ALLOWED detail at
-     * resolution.gift_card_refund_destination and conflicting_fields naming
-     * resolution.resolution_type. Store credit and its corrections always issue new gift cards.
-     * Default: "original". Value enum: "original", "new_gift_card".
-     */
-    "gift_card_refund_destination"?: "original" | "new_gift_card" | (string & {});
-    /** What the buyer gets for the approved quantity. Value enum: "correction". */
-    "resolution_type": "correction" | (string & {});
-    /**
-     * ID of the Return the resolution is for. minLength: 1. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id": string;
-})
-    & (({
-    /**
-     * Fees, credits, and waivers to apply to the resolution, up to 50. When you create a
-     * resolution for return lines, Flint applies each line's policy restocking fee unless you send
-     * a restocking deduction or waiver for that line. With multiple lines, use return_line_item_id
-     * to select the fee to override. minItems: 1.
-     */
-    "adjustments": unknown;
-    /** What the buyer gets for the approved quantity. Value enum: "correction". */
-    "resolution_type"?: unknown;
-    /**
-     * ID of the settled resolution to correct. Send only with `resolution_type: correction`.
-     * minLength: 1. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "corrects_return_resolution_id": string;
-}));

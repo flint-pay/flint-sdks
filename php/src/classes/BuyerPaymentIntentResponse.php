@@ -9,7 +9,7 @@ namespace Flint;
 final class BuyerPaymentIntentResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentIntentResponse')); }
-    /** Resource, collection, or operation result returned by this request. A payment as the buyer sees it. Omits the store's fees, net, risk assessment, and dispute state.
+    /** Resource, collection, or operation result returned by this request. A payment as the buyer sees it, including outcomes of disputes and bank returns on the payment.
      * @return BuyerPaymentIntent
      */
     public function getData(): BuyerPaymentIntent { return $this->get('data'); }

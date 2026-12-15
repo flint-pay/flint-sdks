@@ -23,6 +23,7 @@ Response model.
 | `return_policy_revision_id` | Optional | string | ID of the policy revision that judged the line. Absent when none matched. |
 | `return_shipping_payer` | Required | (string or null) or null | Values: `"merchant"`, `"buyer"`, `null`. `return_shipping_payer`: [declared alternatives](../models/BuyerReturnPreviewResponseDataEligibilityEligibilityLineItemsItemEligibility.md#buyerreturnpreviewresponsedataeligibilityeligibilitylineitemsitemeligibilityreturn_shipping_payer). |
 | `status` | Required | string | Whether the policy lets the buyer return this. `review_required` means the merchant decides. Values: `"eligible"`, `"ineligible"`, `"review_required"`. |
+| `unavailable_resolution_types` | Optional | Array of ([CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibilityUnavailableResolutionTypesItem](../models/CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibilityUnavailableResolutionTypesItem.md#createreturnpreviewresponsedataresolutioneligibilitylineitemsitemeligibilityunavailableresolutiontypesitem) and [ReturnResolutionUnavailability](../models/ReturnResolutionUnavailability.md#returnresolutionunavailability)) | Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. |
 
 #### CreateReturnPreviewResponseDataResolutionEligibilityLineItemsItemEligibility reason values
 

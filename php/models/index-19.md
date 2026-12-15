@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleEntryPreviousAttributesInput to LocationResponseInput
+# InvoiceScheduleDueWriteDateInput to LocationCoordinateInput
 
+- [InvoiceScheduleDueWriteDateInput](InvoiceScheduleDueWriteDateInput.md)
+- [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
+- [InvoiceScheduleEntryInput](InvoiceScheduleEntryInput.md)
 - [InvoiceScheduleEntryPreviousAttributesInput](InvoiceScheduleEntryPreviousAttributesInput.md)
 - [InvoiceScheduleEntryWriteInput](InvoiceScheduleEntryWriteInput.md)
 - [InvoiceScheduleEntryWriteBalanceInput](InvoiceScheduleEntryWriteBalanceInput.md)
@@ -99,7 +102,4 @@
 - [ListReturnsResponseInput](ListReturnsResponseInput.md)
 - [LocationInput](LocationInput.md)
 - [LocationCoordinateInput](LocationCoordinateInput.md)
-- [LocationCoordinateRequestInput](LocationCoordinateRequestInput.md)
-- [LocationListResponseInput](LocationListResponseInput.md)
-- [LocationResponseInput](LocationResponseInput.md)
 

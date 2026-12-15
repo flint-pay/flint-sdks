@@ -6,10 +6,13 @@ import type {
     PaymentIntentActivity,
     PaymentIntentActivityListResponse,
     PaymentIntentListResponse,
-    PaymentIntentResponse,
+    PaymentIntentRead,
+    PaymentIntentReadResponse,
+    PaymentIntentResponse
+} from '../declarations/types-56.js';
+import type {
     PaymentIntentWithAction,
     PaymentIntentWithCollection,
-    PaymentIntentWithCollectionResponse,
     PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
     PaymentIntentsCaptureParams,
@@ -17,11 +20,13 @@ import type {
     PaymentIntentsCreateParams,
     PaymentIntentsCreateResponse,
     PaymentIntentsGetParams,
-    PaymentIntentsListActivitiesParams
-} from '../declarations/types-56.js';
-import type { PaymentIntentsListParams, PaymentIntentsSendReceiptParams, PaymentIntentsUpdateParams } from '../declarations/types-57.js';
+    PaymentIntentsListActivitiesParams,
+    PaymentIntentsListParams,
+    PaymentIntentsSendReceiptParams,
+    PaymentIntentsUpdateParams
+} from '../declarations/types-57.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -39,8 +44,6 @@ export type {
 export type {
     PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
-    PaymentIntent,
-    PaymentIntentResponse,
     PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
     PaymentIntentWithAction,
@@ -48,8 +51,19 @@ export type {
     PaymentIntentWithCollection,
     PaymentIntentsCreateResponse,
     PaymentIntentsGetParams,
-    PaymentIntentWithCollectionResponse,
     PaymentIntentsListActivitiesParams,
+    PaymentIntentsListParams,
+    PaymentIntentsSendReceiptParams,
+    PaymentIntentsUpdateParams,
+    PaymentIntentWithCollectionResponse
+} from '../declarations/types-57.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
+export type {
+    PaymentIntent,
+    PaymentIntentResponse,
+    PaymentIntentRead,
+    PaymentIntentReadResponse,
     PaymentIntentActivityListResponse,
     PaymentIntentActivity,
     PaymentIntentListResponse,
@@ -57,39 +71,26 @@ export type {
     PaymentErrorSummary,
     PaymentIntentOvercapture,
     PaymentIntentPlatformFee,
+    PaymentClientAction,
+    PaymentClientActionURL,
+    PaymentClientActionStripe,
     PaymentCollection,
     PaymentCollectionStripe,
-    PaymentCollectionStripeElements
+    PaymentCollectionStripeElements,
+    PaymentDisputeOutcome
 } from '../declarations/types-56.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
-export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
 export type { ConfirmPaymentIntentResponse, ClientOptions, ConfirmPaymentIntentRequestInput } from '../declarations/types-8.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
-export type { PaymentIntentsListParams, PaymentIntentsSendReceiptParams, PaymentIntentsUpdateParams } from '../declarations/types-57.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
-export type { NextAction } from '../declarations/types-49.js';
+export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
+export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession, ReaderPaymentSourceTipInput, ReaderPaymentSourceTip } from '../declarations/types-65.js';
-export type {
-    MoneyValue,
-    MetadataMap,
-    MoneyValueInput,
-    MetadataRequestInput,
-    MetadataPatchRequestInput,
-    MetadataPatchRequest
-} from '../declarations/types-48.js';
 export type {
     CancelPaymentIntentRequestInput,
     CapturePaymentIntentRequestInput,
     CapturePaymentSplitRequestInput
 } from '../declarations/types-5.js';
-export type {
-    PaymentAddOnFee,
-    PaymentClientAction,
-    PaymentClientActionURL,
-    PaymentClientActionStripe,
-    PaymentActivityActor
-} from '../declarations/types-55.js';
+export type { PaymentAddOnFee, PaymentActivityActor } from '../declarations/types-55.js';
 export type {
     ExpandedCustomerSummary,
     FailedPaymentAttempt,
@@ -97,9 +98,10 @@ export type {
     ErrorRemediation,
     ExpandedOrderSummary
 } from '../declarations/types-28.js';
-export type { PricingAmounts, PlatformFeeRequestInput, PlatformFeeMoneyInput } from '../declarations/types-61.js';
+export type { PricingAmounts } from '../declarations/types-62.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
 export type { SettlementAmounts, SelectableOrderPaymentIntent, SendPaymentIntentReceiptRequestInput } from '../declarations/types-73.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type {
@@ -124,6 +126,7 @@ export type {
     PaymentSplitRequestInput
 } from '../declarations/types-59.js';
 export type { PaymentProcessingFeeDetail } from '../declarations/types-58.js';
+export type { PlatformFeeRequestInput, PlatformFeeMoneyInput } from '../declarations/types-61.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
@@ -138,25 +141,22 @@ export type {
 export type { CreatePaymentIntentRequestInput } from '../declarations/types-13.js';
 export type { UpdatePaymentIntentRequestInput } from '../declarations/types-83.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCancelPaymentIntentRequest, makeCapturePaymentIntentRequest, makeCapturePaymentSplitRequest } from '../declarations/types-87.js';
-export { makeConfirmPaymentIntentRequest } from '../declarations/types-88.js';
-export { makeCreatePaymentIntentRequest } from '../declarations/types-90.js';
-export {
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue,
-    makeOrderPaymentSourceCardSelection,
-    makeOrderPaymentSourceSelection
-} from '../declarations/types-96.js';
+export { makeCancelPaymentIntentRequest } from '../declarations/types-87.js';
+export { makeCapturePaymentIntentRequest, makeCapturePaymentSplitRequest, makeConfirmPaymentIntentRequest } from '../declarations/types-88.js';
+export { makeCreatePaymentIntentRequest } from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeOrderPaymentSourceCardSelection, makeOrderPaymentSourceSelection } from '../declarations/types-97.js';
 export {
     makePaymentSourceCredential,
     makePaymentSourceCredentialPaymentMethod,
     makePaymentSourceCredentialReader,
     makePaymentSourceCredentialStripeConfirmationToken,
     makePaymentSourceCredentialStripePaymentMethod,
-    makePaymentSplitRequest
-} from '../declarations/types-97.js';
-export { makePlatformFeeMoney, makePlatformFeeRequest, makeReaderPaymentSourceTip } from '../declarations/types-98.js';
+    makePaymentSplitRequest,
+    makePlatformFeeMoney,
+    makePlatformFeeRequest,
+    makeReaderPaymentSourceTip
+} from '../declarations/types-98.js';
 export { makeSendPaymentIntentReceiptRequest } from '../declarations/types-100.js';
 export { makeUpdatePaymentIntentRequest } from '../declarations/types-102.js';
 export interface PaymentIntentsResource {
@@ -246,20 +246,32 @@ export interface PaymentIntentsResource {
  * INVALID_REQUEST. After the buyer completes current_payment_action, call this route again without
  * payment_source to continue the same payment attempt. While the confirmation is unfinished, Flint
  * confirms again only if the processor still requires it, and otherwise returns the current
- * payment intent. If the action page or a webhook already finished a standalone payment, a fresh
- * confirm returns 409 ACTION_NOT_ALLOWED with current_status; reason already_applied with
- * current_status succeeded means the payment is paid. Read `client.paymentIntents.get` or use the
- * payment webhook for the recorded outcome. Unverified fee fields are omitted. On a Tap to Pay
+ * payment intent. If an earlier attempt is still at bank verification, a confirmation with a
+ * replacement credential returns 409 ACTION_NOT_ALLOWED with reason in_progress. Have the buyer
+ * finish verification or cancel the standalone payment intent or pending order edit. Wait at least
+ * Retry-After before polling the payment intent for its status. For standalone payments and
+ * paid-order edit balances, confirming without payment_source after Flint records a failed bank
+ * challenge or a decline after the challenge returns 200 with requires_payment_method and
+ * last_payment_error. If Flint cannot verify the recorded outcome, it returns 409
+ * ACTION_NOT_ALLOWED with reason not_offered and a GET action in remediation.next_actions.
+ * Retrying with the same Idempotency-Key replays that response. When a standalone payment reaches
+ * a status that disallows confirmation, a fresh confirm returns 409 ACTION_NOT_ALLOWED with
+ * current_status. Reason already_applied with current_status succeeded means the payment is paid.
+ * A merchant confirm under a new Idempotency-Key also returns this conflict for a succeeded order
+ * payment intent once its owning attempt succeeds. Read `client.paymentIntents.get` or use the
+ * payment webhook to recover the outcome. Unverified fee fields are omitted. On a Tap to Pay
  * reader, requires_action returns current_payment_action with action_type card_presentment and
  * stripe.terminal_payment_intent. Retrieve, collect, and confirm that payment with the Stripe
  * Terminal SDK, then confirm without payment_source to read the outcome. A decline leaves the
  * payment requires_action with last_payment_error so the app can collect another card; cancel to
- * give up. current_payment_action is null when no buyer action is needed. It can also be null
- * while status is requires_action if Flint cannot produce the action yet; call confirm again
- * without payment_source. For an order leg, Flint applies the order payment effects and continues
- * its holding attempt without creating another. Starts that need several legs or gift cards return
- * managed_by_owner naming pay_order. Merchant credentials cannot confirm invoice-owned payments;
- * use collect_invoice. The invoice checkout credential confirms its own session's legs through the
+ * give up. current_payment_action is null when no buyer action is needed. A same-key replay of a
+ * confirmation that required buyer action returns current_payment_action as null. To read or
+ * continue the pending action, confirm with a new Idempotency-Key and omit payment_source. A fresh
+ * response can also report requires_action with a null current_payment_action while Flint prepares
+ * it. For an order leg, Flint applies the order payment effects and continues its holding attempt
+ * without creating another. Starts that need several legs or gift cards return managed_by_owner
+ * naming pay_order. Merchant credentials cannot confirm invoice-owned payments; use
+ * collect_invoice. The invoice checkout credential confirms its own session's legs through the
  * invoice collection steps. Subscription-owned payments refuse both start and continuation with
  * managed_by_owner naming create_subscription_payment_retry. Checkout recovery credentials can
  * only continue the legs held by their recovery payment attempt, without payment_source; other
@@ -318,7 +330,7 @@ export interface PaymentIntentsResource {
  * @example
  * client.paymentIntents.get("pi_01KEZF7C00G8H9D509YEV22P7R")
  */
-    get(payment_intent_id: InputValue<string>, params?: PaymentIntentsGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"checkout" | "merchant">>): Promise<WithResponseInfo<PaymentIntentWithCollection, PaymentIntentWithCollectionResponse>>;
+    get(payment_intent_id: InputValue<string>, params?: PaymentIntentsGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"checkout" | "merchant">>): Promise<WithResponseInfo<PaymentIntentRead, PaymentIntentReadResponse>>;
     /**
  * Returns a read-only, human-readable history for a payment intent. Read the payment intent or
  * referenced resource for authoritative state; this log does not replace webhooks or a ledger. Use

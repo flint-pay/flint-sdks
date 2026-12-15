@@ -39,6 +39,10 @@ The affected public resource without expansions, client authority fields, or fie
 
 Field definitions: [shared fields](PartnerApp.md#partnerapp).
 
+### PartnerAppPlatformApprovedEvent.data.object.merchant_action_routing
+
+Field definitions: [PartnerApp.merchant_action_routing](../models/PartnerApp.md#partnerappmerchant_action_routing).
+
 ### PartnerAppPlatformApprovedEvent.data.object.payment_splits
 
 Field definitions: [PartnerApp.payment_splits](../models/PartnerApp.md#partnerapppayment_splits).

@@ -1,4 +1,4 @@
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
     BuyerInvoice,
     BuyerFulfillment,
@@ -14,39 +14,45 @@ import type { InvoiceLineItem } from './types-38.js';
 import type { InvoiceTip } from './types-40.js';
 import type {
     OrderCharge,
+    OrderAuthorizationAmounts,
     OrderDeliveryDestination,
     OrderDeliverySummary,
     OrderDiscount,
+    OrderCalculatedChargeTax,
     OrderCalculatedLineItemTax
 } from './types-50.js';
 import type { TaxBreakdown } from './types-79.js';
-import type { TaxCurrencyConversion, TaxIdentity, TaxReverseCharge } from './types-80.js';
+import type { TaxCurrencyConversion, TaxIdentity } from './types-80.js';
+import type { TaxReverseCharge, TicketedEvent, TextModifierRequest } from './types-81.js';
 import type { BuyerAction, BundleComponent } from './types-1.js';
-import type { LoyaltyEnrollmentEarningRule, LoyaltyPointsName } from './types-43.js';
-import type { PromotionRuleGroup, PromotionSchedule, PurchasedGiftCard } from './types-64.js';
-import type { LoyaltyRewardDiscount } from './types-44.js';
+import type { LoyaltyEnrollmentEarningRule } from './types-43.js';
+import type { PromotionRuleGroup, PromotionSchedule } from './types-64.js';
+import type { LoyaltyPointsName, LoyaltyRewardDiscount } from './types-44.js';
 import type { LoyaltyTransactionEarning } from './types-45.js';
 import type { BuyerSetupCollection, BuyerSelectableOrderPaymentIntent } from './types-4.js';
 import type { BuyerTip, CardDetails } from './types-5.js';
 import type { CheckoutBuyerContact, CategoryReference } from './types-6.js';
 import type { DeferredPromotion } from './types-19.js';
-import type { OrderAuthorizationAmounts, OrderCalculatedChargeTax } from './types-49.js';
 import type {
     OrderGiftCardEstimate,
     OrderGiftCardSelection,
     OrderGiftCardSettlement,
-    OrderLoyalty,
     OrderLineItemFulfillmentQuantities,
     OrderLineItemFulfillmentRequirements,
     OrderLineItemRefundable,
     OrderLineSubscriptionOfferSummary
 } from './types-51.js';
-import type { OrderReturnCreditSettlement, OrderSettlementAmounts, OrderPaymentAttemptPaymentMethodSave } from './types-52.js';
-import type { PricingAmounts, PricePreviewSchedule } from './types-61.js';
-import type { TicketedEvent, TextModifierRequest } from './types-81.js';
+import type {
+    OrderLoyalty,
+    OrderReturnCreditSettlement,
+    OrderSettlementDetails,
+    OrderPaymentAttemptPaymentMethodSave
+} from './types-52.js';
+import type { PricingAmounts, PricePreviewSchedule } from './types-62.js';
 import type { Dimensions } from './types-27.js';
 import type { GiftCardPurchaseSnapshot, Image } from './types-32.js';
 import type { LineItemInventorySnapshot } from './types-42.js';
+import type { PurchasedGiftCard } from './types-65.js';
 import type { SelectedProductOption } from './types-73.js';
 import type { SubscribedLine, StripeClientSetup } from './types-75.js';
 import type { Weight } from './types-86.js';
@@ -55,7 +61,7 @@ import type { PendingPaymentAction } from './types-60.js';
 import type { DeliveryChargeTaxCalculationRequest } from './types-20.js';
 import type { CustomerTaxExemptionCoverage } from './types-18.js';
 import type { ReturnHandoffRequirementLineItem } from './types-69.js';
-import type { PaymentErrorSummary, PaymentFulfillmentHold } from './types-56.js';
+import type { PaymentDisputeOutcome, PaymentErrorSummary, PaymentFulfillmentHold } from './types-56.js';
 import type { PaymentSourceSummary } from './types-59.js';
 import type { PaymentMethodConsent } from './types-58.js';
 import type { ExpandedCustomerSummary } from './types-28.js';
@@ -108,6 +114,12 @@ export type BuyerInvoicePaymentAttempt = {
      * attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
      */
     "payment_intent_id"?: string;
+    /**
+     * The payment option for this attempt, present when Flint can identify it. For older ACH debit
+     * attempts, Flint uses the recorded rail. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit".
+     */
+    "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
     /**
      * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
      * Value enum: "card", "ach_debit", "gift_card".
@@ -1192,7 +1204,7 @@ export type BuyerOrder = {
      * tips, debt discharged by final capture, and value order edits removed. Money collected,
      * returned, waived, and still owed on a bill.
      */
-    "settlement_amounts": OrderSettlementAmounts;
+    "settlement_amounts": OrderSettlementDetails;
     /**
      * Instructions for saving a payment method for a subscription order. Omitted when setup is
      * unavailable. Client guidance for saving a payment method on the merchant's connected
@@ -2491,7 +2503,7 @@ export type BuyerPaymentErrorSummary = {
     "remediation": BuyerErrorRemediation;
 };
 /**
- * A payment as the buyer sees it. Omits the store's fees, net, risk assessment, and dispute state.
+ * A payment as the buyer sees it, including outcomes of disputes and bank returns on the payment.
  */
 export type BuyerPaymentIntent = {
     /**
@@ -2578,6 +2590,16 @@ export type BuyerPaymentIntent = {
      * Value enum: "present", "absent".
      */
     "customer_presence": "present" | "absent" | (string & {});
+    /**
+     * Disputes and bank returns recorded for this payment, oldest first. Empty when there are
+     * none. Read each entry's reversed_money for the confirmed net amount the bank finally
+     * reversed. A missing amount means it is not yet known. Treat refunds separately. The outcomes
+     * show the latest recorded state when you read the payment. They can change independently of
+     * the payment intent's version and updated_at. Payment intent event payloads omit this field.
+     * [] (Value): {@link PaymentDisputeOutcome}. A buyer-visible dispute or bank return on a
+     * payment.
+     */
+    "dispute_outcomes": Array<PaymentDisputeOutcome>;
     /**
      * Present when a payment provider asked Flint to pause fulfillment for this payment. While its
      * status is active, open fulfillments are on hold. A hold on fulfillment tied to a payment,
@@ -2736,8 +2758,8 @@ export type BuyerPaymentIntent = {
 export type BuyerPaymentIntentListResponse = {
     /**
      * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * BuyerPaymentIntent}. A payment as the buyer sees it. Omits the store's fees, net, risk
-     * assessment, and dispute state.
+     * BuyerPaymentIntent}. A payment as the buyer sees it, including outcomes of disputes and bank
+     * returns on the payment.
      */
     "data": Array<BuyerPaymentIntent>;
     /**
@@ -2760,7 +2782,7 @@ export type BuyerPaymentIntentListResponse = {
 export type BuyerPaymentIntentResponse = {
     /**
      * Resource, collection, or operation result returned by this request. A payment as the buyer
-     * sees it. Omits the store's fees, net, risk assessment, and dispute state.
+     * sees it, including outcomes of disputes and bank returns on the payment.
      */
     "data": BuyerPaymentIntent;
     /**

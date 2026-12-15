@@ -5,11 +5,11 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/checkoutSessions.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import r0 from '../descriptors/resources/checkoutSessions.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=b0a7fc891c25675c06a95efae4d205743fa5a167b2a94dbe8bb9d5416e2e1fef';
+import settings from '../descriptors/settings.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
 
-const _sdkDescriptors = new DescriptorSource(settings, {["closeCheckoutSession"]:r0,["confirmCheckoutSessionCustomerVerification"]:r0,["createCheckoutSession"]:r0,["createCheckoutSessionCustomerVerification"]:r0,["getCheckoutSession"]:r0,["getCheckoutSessionCustomerVerification"]:r0,["listCheckoutSessionCustomerVerifications"]:r0,["listCheckoutSessions"]:r0,["placeCheckoutSessionOnAccount"]:r0,["updateCheckoutSession"]:r0});
+const _sdkDescriptors = new DescriptorSource(settings, {["closeCheckoutSession"]:r0,["confirmCheckoutSessionCustomerVerification"]:r0,["createCheckoutSession"]:r0,["createCheckoutSessionCustomerVerification"]:r0,["createCheckoutSessionMountToken"]:r0,["getCheckoutSession"]:r0,["getCheckoutSessionCustomerVerification"]:r0,["listCheckoutSessionCustomerVerifications"]:r0,["listCheckoutSessions"]:r0,["placeCheckoutSessionOnAccount"]:r0,["updateCheckoutSession"]:r0});
 export class Client {
 #runtime;
 constructor(options = {}) {
@@ -35,6 +35,7 @@ this.checkoutSessions = Object.freeze({
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("confirmCheckoutSessionCustomerVerification", result, path))),
       create: async (params, options) => this.#runtime.request("createCheckoutSession", _sdkRequestInput([], [], [
+  "Flint-Buyer-Ip-Address",
   "Flint-Merchant-Id",
   "Flint-Mode",
   "Flint-Sandbox-Id"
@@ -50,6 +51,18 @@ this.checkoutSessions = Object.freeze({
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createCheckoutSessionCustomerVerification", result, path))),
+      createMountToken: async (checkout_session_id, params, options) => this.#runtime.request("createCheckoutSessionMountToken", _sdkRequestInput([
+  "checkout_session_id"
+], [checkout_session_id], [
+  "Flint-Buyer-Ip-Address",
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createCheckoutSessionMountToken", result, path))),
       get: async (checkout_session_id, params, options) => this.#runtime.request("getCheckoutSession", _sdkRequestInput([
   "checkout_session_id"
 ], [checkout_session_id], [
@@ -235,6 +248,7 @@ export { makeCreateCheckoutSessionDiscount } from '../models/CreateCheckoutSessi
 export { makeCreateCheckoutSessionGiftCardPurchaseVerificationRequest } from '../models/CreateCheckoutSessionGiftCardPurchaseVerificationRequest.js';
 export { makeCreateCheckoutSessionIdentifyCustomerVerificationRequest } from '../models/CreateCheckoutSessionIdentifyCustomerVerificationRequest.js';
 export { makeCreateCheckoutSessionInvoice } from '../models/CreateCheckoutSessionInvoice.js';
+export { makeCreateCheckoutSessionMountTokenRequest } from '../models/CreateCheckoutSessionMountTokenRequest.js';
 export { makeCreateCheckoutSessionOrder } from '../models/CreateCheckoutSessionOrder.js';
 export { makeCreateCheckoutSessionPayToNewAddressVerificationRequest } from '../models/CreateCheckoutSessionPayToNewAddressVerificationRequest.js';
 export { makeCreateCheckoutSessionQuickPay } from '../models/CreateCheckoutSessionQuickPay.js';

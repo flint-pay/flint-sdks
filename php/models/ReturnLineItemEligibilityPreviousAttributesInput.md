@@ -21,6 +21,7 @@ Request input.
 | `return_policy_revision_id` | Optional | string or null | ID of the policy revision that judged the line. Absent when none matched. `return_policy_revision_id`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributesInput.md#returnlineitemeligibilitypreviousattributesinputreturn_policy_revision_id). |
 | `return_shipping_payer` | Optional | string or null | Who pays return shipping under the policy. Null when the line is not eligible, requires no merchandise return, or the policy does not specify a payer. This field does not promise a prepaid label. Values: `"merchant"`, `"buyer"`, `null`. `return_shipping_payer`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributesInput.md#returnlineitemeligibilitypreviousattributesinputreturn_shipping_payer). |
 | `status` | Optional | string or null | Whether the policy lets the buyer return this. `review_required` means the merchant decides. Values: `"eligible"`, `"ineligible"`, `"review_required"`. `status`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributesInput.md#returnlineitemeligibilitypreviousattributesinputstatus). |
+| `unavailable_resolution_types` | Optional | Array of [ReturnResolutionUnavailabilityPreviousAttributesInput](../models/ReturnResolutionUnavailabilityPreviousAttributesInput.md#returnresolutionunavailabilitypreviousattributesinput) or null | Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. `unavailable_resolution_types`: [declared alternatives](../models/ReturnLineItemEligibilityPreviousAttributesInput.md#returnlineitemeligibilitypreviousattributesinputunavailable_resolution_types). |
 
 #### ReturnLineItemEligibilityPreviousAttributesInput reason values
 
@@ -171,4 +172,18 @@ anyOf variant 1: Whether the policy lets the buyer return this. `review_required
 anyOf variant 2.
 
 - Value shape: null. Whether the policy lets the buyer return this. `review_required` means the merchant decides. 
+
+### ReturnLineItemEligibilityPreviousAttributesInput.unavailable_resolution_types
+
+### ReturnLineItemEligibilityPreviousAttributesInput.unavailable_resolution_types variant 1
+
+anyOf variant 1: Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type..
+
+- Value shape: Array of [ReturnResolutionUnavailabilityPreviousAttributesInput](../models/ReturnResolutionUnavailabilityPreviousAttributesInput.md#returnresolutionunavailabilitypreviousattributesinput). Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. 
+
+### ReturnLineItemEligibilityPreviousAttributesInput.unavailable_resolution_types variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Resolutions the original order's current payments cannot fund, regardless of return policy. Computed on a merchant Return detail or line read. Empty when payments allow every resolution type. 
 

@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# ModifierSetGroupInputExisting to OrderDraftTaxJurisdictionRequestModelInput
+# ModifierSetArchivedMerchantEvent to OrderDraftLineItemInventoryDemandRequestInput
 
+- [ModifierSetArchivedMerchantEvent](ModifierSetArchivedMerchantEvent.md)
+- [ModifierSetCreatedInstalledMerchantsEvent](ModifierSetCreatedInstalledMerchantsEvent.md)
+- [ModifierSetCreatedMerchantEvent](ModifierSetCreatedMerchantEvent.md)
+- [ModifierSetGroup](ModifierSetGroup.md)
 - [ModifierSetGroupInputExisting](ModifierSetGroupInputExisting.md)
 - [ModifierSetGroupInputExistingInput](ModifierSetGroupInputExistingInput.md)
 - [ModifierSetGroupInputInline](ModifierSetGroupInputInline.md)
@@ -98,8 +102,4 @@
 - [OrderDiscount](OrderDiscount.md)
 - [OrderDraftLineItemInventoryDemandRequest](OrderDraftLineItemInventoryDemandRequest.md)
 - [OrderDraftLineItemInventoryDemandRequestInput](OrderDraftLineItemInventoryDemandRequestInput.md)
-- [OrderDraftLineItemTaxCalculationRequestModelInput](OrderDraftLineItemTaxCalculationRequestModelInput.md)
-- [OrderDraftLineItemTaxRequestModelInput](OrderDraftLineItemTaxRequestModelInput.md)
-- [OrderDraftTaxComponentRequestModelInput](OrderDraftTaxComponentRequestModelInput.md)
-- [OrderDraftTaxJurisdictionRequestModelInput](OrderDraftTaxJurisdictionRequestModelInput.md)
 

@@ -1,13 +1,8 @@
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
-    DisputePreviousAttributes,
-    DigitalFulfillmentDetails,
-    DigitalFulfillmentDetailsPreviousAttributes
-} from './types-27.js';
-import type {
+    FraudWarning,
     ExpandedPaymentIntentSummary,
     ExpandedPaymentIntentSummaryPreviousAttributes,
-    FraudWarningPaymentSummary,
-    FraudWarningPaymentSummaryPreviousAttributes,
     ExpandedOrderSummary,
     ExpandedPackageSummary,
     ExpandedShipmentSummary,
@@ -15,35 +10,565 @@ import type {
     ExpandedPackageSummaryPreviousAttributes,
     ExpandedShipmentSummaryPreviousAttributes
 } from './types-28.js';
+import type { ResponseMeta } from './types-68.js';
+import type {
+    DisputePreviousAttributes,
+    DigitalFulfillmentDetails,
+    DigitalFulfillmentDetailsPreviousAttributes
+} from './types-27.js';
 import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-48.js';
-import type { WebhookSnapshotDispute } from './types-86.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { WebhookSnapshotDispute, WebhookFulfillment } from './types-86.js';
 import type { InputValue } from '../runtime.js';
 import type { DeliveryFulfillmentDetails, DeliveryFulfillmentDetailsPreviousAttributes } from './types-20.js';
 import type { PickupFulfillmentDetails, PickupFulfillmentDetailsPreviousAttributes } from './types-60.js';
-import type {
-    ServiceFulfillmentDetails,
-    ShipmentFulfillmentDetails,
-    ServiceFulfillmentDetailsPreviousAttributes,
-    ShipmentFulfillmentDetailsPreviousAttributes
-} from './types-73.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { WebhookFulfillment } from './types-85.js';
-import type { ResponseMeta } from './types-68.js';
-import type { CreateFulfillmentEventRequestInput, CreateFulfillmentRequestInput } from './types-10.js';
+import type { ServiceFulfillmentDetails, ServiceFulfillmentDetailsPreviousAttributes } from './types-73.js';
+import type { ShipmentFulfillmentDetails, ShipmentFulfillmentDetailsPreviousAttributes } from './types-74.js';
+import type { CreateFulfillmentEventRequestInput } from './types-10.js';
 import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './types-13.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-53.js';
-import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput } from './types-74.js';
+import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput } from './types-75.js';
 import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } from './types-51.js';
-import type {
-    Address,
-    AddressPreviousAttributes,
-    AddressRequest,
-    AddressRequestInput,
-    AcceptFulfillmentRequestInput
-} from './types-0.js';
+import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
 import type { AutomaticShipmentCompletionSettings, AutomaticShipmentCompletionSettingsRequestInput } from './types-1.js';
-import type { CancelFulfillmentRequestInput } from './types-5.js';
-import type { CompleteFulfillmentRequestInput } from './types-8.js';
+/**
+ * Payment details shown on a public fraud warning: amount, buyer email, card brand, and last four
+ * digits.
+ */
+export type FraudWarningPaymentSummary = {
+    /**
+     * The payment amount. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "amount_money": MoneyValue;
+    /** Email address the buyer gave for the payment. */
+    "email": string;
+    /** Last four digits of the card. */
+    "last4": string;
+    /**
+     * The card network. Value enum: "amex", "discover", "diners", "jcb", "mastercard", "unionpay",
+     * "visa", "unknown".
+     */
+    "payment_method_brand": "amex"
+        | "discover"
+        | "diners"
+        | "jcb"
+        | "mastercard"
+        | "unionpay"
+        | "visa"
+        | "unknown"
+        | (string & {});
+};
+export type FraudWarningPaymentSummaryPreviousAttributes = {
+    /**
+     * The payment amount. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Email address the buyer gave for the payment. anyOf[1] (Value): string. Email address the
+     * buyer gave for the payment. anyOf[2] (Value): null.
+     */
+    "email"?: ((string) | (null));
+    /**
+     * Last four digits of the card. anyOf[1] (Value): string. Last four digits of the card.
+     * anyOf[2] (Value): null.
+     */
+    "last4"?: ((string) | (null));
+    /**
+     * The card network. Value enum: "amex", "discover", "diners", "jcb", "mastercard", "unionpay",
+     * "visa", "unknown". anyOf[1] (Value): string. The card network. Value enum: "amex",
+     * "discover", "diners", "jcb", "mastercard", "unionpay", "visa", "unknown". anyOf[2] (Value):
+     * null.
+     */
+    "payment_method_brand"?: (("amex"
+        | "discover"
+        | "diners"
+        | "jcb"
+        | "mastercard"
+        | "unionpay"
+        | "visa"
+        | "unknown"
+        | (string & {}))
+        | (null));
+};
+/** A response containing `FraudWarning` data. */
+export type FraudWarningResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A notice that a payment
+     * may be fraudulent.
+     */
+    "data": FraudWarning;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type FraudWarningUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "dispute"?: ((WebhookSnapshotDispute) | (null));
+            "dispute_id": string | null;
+            "fraud_type": "card_never_received"
+                | "fraudulent_card_application"
+                | "made_with_counterfeit_card"
+                | "made_with_lost_card"
+                | "made_with_stolen_card"
+                | "unauthorized_use_of_card"
+                | "other"
+                | (string & {});
+            "fraud_warning_id": string;
+            "is_actionable": boolean;
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            "payment_intent_id": string;
+            "payment_summary": FraudWarningPaymentSummary;
+            "reported_at": string;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "dispute"?: ((DisputePreviousAttributes) | (null));
+            "dispute_id"?: ((string) | (null));
+            "fraud_type"?: (("card_never_received"
+                | "fraudulent_card_application"
+                | "made_with_counterfeit_card"
+                | "made_with_lost_card"
+                | "made_with_stolen_card"
+                | "unauthorized_use_of_card"
+                | "other"
+                | (string & {}))
+                | (null));
+            "fraud_warning_id"?: ((string) | (null));
+            "is_actionable"?: ((boolean) | (null));
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_summary"?: ((FraudWarningPaymentSummaryPreviousAttributes) | (null));
+            "reported_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "fraud_warning.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "dispute"?: ((WebhookSnapshotDispute) | (null));
+            "dispute_id": string | null;
+            "fraud_type": "card_never_received"
+                | "fraudulent_card_application"
+                | "made_with_counterfeit_card"
+                | "made_with_lost_card"
+                | "made_with_stolen_card"
+                | "unauthorized_use_of_card"
+                | "other"
+                | (string & {});
+            "fraud_warning_id": string;
+            "is_actionable": boolean;
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            "payment_intent_id": string;
+            "payment_summary": FraudWarningPaymentSummary;
+            "reported_at": string;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "dispute"?: ((DisputePreviousAttributes) | (null));
+            "dispute_id"?: ((string) | (null));
+            "fraud_type"?: (("card_never_received"
+                | "fraudulent_card_application"
+                | "made_with_counterfeit_card"
+                | "made_with_lost_card"
+                | "made_with_stolen_card"
+                | "unauthorized_use_of_card"
+                | "other"
+                | (string & {}))
+                | (null));
+            "fraud_warning_id"?: ((string) | (null));
+            "is_actionable"?: ((boolean) | (null));
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_summary"?: ((FraudWarningPaymentSummaryPreviousAttributes) | (null));
+            "reported_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "fraud_warning.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "fraud_warning.updated";
+});
+/**
+ * The `fraud_warning.updated` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type FraudWarningUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.created_at (Required): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.dispute (Optional): {@link
+     * WebhookSnapshotDispute} or null. Present only when `expand` includes `dispute`; `null` when
+     * expanded and there is no related dispute. object.dispute.anyOf[1] (Value): {@link
+     * WebhookSnapshotDispute}. A challenge to a collected payment. object.dispute.anyOf[2]
+     * (Value): null. object.dispute_id (Required): string or null. The dispute that opened on this
+     * payment after the warning. `null` when no dispute has opened. Example:
+     * "du_01KEZF7C00DEJSF1KTXRT4BBQD". object.fraud_type (Required): string. The kind of fraud the
+     * card network reported. Value enum: "card_never_received", "fraudulent_card_application",
+     * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
+     * "unauthorized_use_of_card", "other". object.fraud_warning_id (Required): string. Unique
+     * identifier for this fraud warning, prefixed `frw_`. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.is_actionable (Required): boolean. true until the
+     * payment is refunded in full, a dispute opens on it, or the card network marks the warning
+     * resolved; after that it stays false. A partial refund doesn't change it.
+     * object.payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
+     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+     * payment intent. object.payment_intent.anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
+     * and capture method, returned when the payment intent is expanded.
+     * object.payment_intent.anyOf[2] (Value): null. object.payment_intent_id (Required): string.
+     * ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * object.payment_summary (Required): {@link FraudWarningPaymentSummary}. The payment's amount,
+     * buyer email, and card, for recognizing it. Payment details shown on a public fraud warning:
+     * amount, buyer email, card brand, and last four digits. object.reported_at (Required):
+     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous values of changed
+     * top-level fields in data.object, at this delivery's API version. Nested changes include the
+     * whole previous top-level value. A value is null when the field was absent before the change.
+     * Omitted when Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.dispute (Optional): {@link DisputePreviousAttributes} or null.
+     * Present only when `expand` includes `dispute`; `null` when expanded and there is no related
+     * dispute. previous_attributes.dispute.anyOf[1] (Value): {@link DisputePreviousAttributes}.
+     * previous_attributes.dispute.anyOf[2] (Value): null. previous_attributes.dispute_id
+     * (Optional): string or null. The dispute that opened on this payment after the warning.
+     * `null` when no dispute has opened. previous_attributes.dispute_id.anyOf[1] (Value): string.
+     * The dispute that opened on this payment after the warning. `null` when no dispute has
+     * opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". previous_attributes.dispute_id.anyOf[2]
+     * (Value): null. previous_attributes.fraud_type (Optional): string or null. The kind of fraud
+     * the card network reported. Value enum: "card_never_received", "fraudulent_card_application",
+     * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
+     * "unauthorized_use_of_card", "other". previous_attributes.fraud_type.anyOf[1] (Value):
+     * string. The kind of fraud the card network reported. Value enum: "card_never_received",
+     * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
+     * "made_with_stolen_card", "unauthorized_use_of_card", "other".
+     * previous_attributes.fraud_type.anyOf[2] (Value): null. previous_attributes.fraud_warning_id
+     * (Optional): string or null. Unique identifier for this fraud warning, prefixed `frw_`.
+     * previous_attributes.fraud_warning_id.anyOf[1] (Value): string. Unique identifier for this
+     * fraud warning, prefixed `frw_`. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+     * previous_attributes.fraud_warning_id.anyOf[2] (Value): null.
+     * previous_attributes.is_actionable (Optional): boolean or null. true until the payment is
+     * refunded in full, a dispute opens on it, or the card network marks the warning resolved;
+     * after that it stays false. A partial refund doesn't change it.
+     * previous_attributes.is_actionable.anyOf[1] (Value): boolean. true until the payment is
+     * refunded in full, a dispute opens on it, or the card network marks the warning resolved;
+     * after that it stays false. A partial refund doesn't change it.
+     * previous_attributes.is_actionable.anyOf[2] (Value): null. previous_attributes.payment_intent
+     * (Optional): {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only
+     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+     * payment intent. previous_attributes.payment_intent.anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummaryPreviousAttributes}. previous_attributes.payment_intent.anyOf[2]
+     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. ID of the
+     * payment the warning is about. previous_attributes.payment_intent_id.anyOf[1] (Value):
+     * string. ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_summary (Optional): {@link
+     * FraudWarningPaymentSummaryPreviousAttributes} or null. The payment's amount, buyer email,
+     * and card, for recognizing it. previous_attributes.payment_summary.anyOf[1] (Value): {@link
+     * FraudWarningPaymentSummaryPreviousAttributes}. previous_attributes.payment_summary.anyOf[2]
+     * (Value): null. previous_attributes.reported_at (Optional): string or null. RFC3339
+     * timestamp. previous_attributes.reported_at.anyOf[1] (Value): string. RFC3339 timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.reported_at.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". dispute (Optional): {@link WebhookSnapshotDispute} or null.
+         * Present only when `expand` includes `dispute`; `null` when expanded and there is no
+         * related dispute. dispute.anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge
+         * to a collected payment. dispute.anyOf[2] (Value): null. dispute_id (Required): string or
+         * null. The dispute that opened on this payment after the warning. `null` when no dispute
+         * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". fraud_type (Required): string. The
+         * kind of fraud the card network reported. Value enum: "card_never_received",
+         * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
+         * "made_with_stolen_card", "unauthorized_use_of_card", "other". fraud_warning_id
+         * (Required): string. Unique identifier for this fraud warning, prefixed `frw_`. Example:
+         * "frw_01KEZF7C00WD6W4TAFS0FH851W". is_actionable (Required): boolean. true until the
+         * payment is refunded in full, a dispute opens on it, or the card network marks the
+         * warning resolved; after that it stays false. A partial refund doesn't change it.
+         * payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
+         * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+         * payment intent. payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A
+         * payment intent's summary fields, including amount, status, and capture method, returned
+         * when the payment intent is expanded. payment_intent.anyOf[2] (Value): null.
+         * payment_intent_id (Required): string. ID of the payment the warning is about. Example:
+         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_summary (Required): {@link
+         * FraudWarningPaymentSummary}. The payment's amount, buyer email, and card, for
+         * recognizing it. Payment details shown on a public fraud warning: amount, buyer email,
+         * card brand, and last four digits. reported_at (Required): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `dispute`; `null` when expanded and there is no
+             * related dispute. anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge to a
+             * collected payment. anyOf[2] (Value): null.
+             */
+            "dispute"?: ((WebhookSnapshotDispute) | (null));
+            /**
+             * The dispute that opened on this payment after the warning. `null` when no dispute
+             * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+             */
+            "dispute_id": string | null;
+            /**
+             * The kind of fraud the card network reported. Value enum: "card_never_received",
+             * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
+             * "made_with_stolen_card", "unauthorized_use_of_card", "other".
+             */
+            "fraud_type": "card_never_received"
+                | "fraudulent_card_application"
+                | "made_with_counterfeit_card"
+                | "made_with_lost_card"
+                | "made_with_stolen_card"
+                | "unauthorized_use_of_card"
+                | "other"
+                | (string & {});
+            /**
+             * Unique identifier for this fraud warning, prefixed `frw_`. Example:
+             * "frw_01KEZF7C00WD6W4TAFS0FH851W".
+             */
+            "fraud_warning_id": string;
+            /**
+             * true until the payment is refunded in full, a dispute opens on it, or the card
+             * network marks the warning resolved; after that it stays false. A partial refund
+             * doesn't change it.
+             */
+            "is_actionable": boolean;
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
+             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            /** ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
+            "payment_intent_id": string;
+            /**
+             * The payment's amount, buyer email, and card, for recognizing it. Payment details
+             * shown on a public fraud warning: amount, buyer email, card brand, and last four
+             * digits.
+             */
+            "payment_summary": FraudWarningPaymentSummary;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "reported_at": string;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. dispute (Optional):
+         * {@link DisputePreviousAttributes} or null. Present only when `expand` includes
+         * `dispute`; `null` when expanded and there is no related dispute. dispute.anyOf[1]
+         * (Value): {@link DisputePreviousAttributes}. dispute.anyOf[2] (Value): null. dispute_id
+         * (Optional): string or null. The dispute that opened on this payment after the warning.
+         * `null` when no dispute has opened. dispute_id.anyOf[1] (Value): string. The dispute that
+         * opened on this payment after the warning. `null` when no dispute has opened. Example:
+         * "du_01KEZF7C00DEJSF1KTXRT4BBQD". dispute_id.anyOf[2] (Value): null. fraud_type
+         * (Optional): string or null. The kind of fraud the card network reported. Value enum:
+         * "card_never_received", "fraudulent_card_application", "made_with_counterfeit_card",
+         * "made_with_lost_card", "made_with_stolen_card", "unauthorized_use_of_card", "other".
+         * fraud_type.anyOf[1] (Value): string. The kind of fraud the card network reported. Value
+         * enum: "card_never_received", "fraudulent_card_application",
+         * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
+         * "unauthorized_use_of_card", "other". fraud_type.anyOf[2] (Value): null. fraud_warning_id
+         * (Optional): string or null. Unique identifier for this fraud warning, prefixed `frw_`.
+         * fraud_warning_id.anyOf[1] (Value): string. Unique identifier for this fraud warning,
+         * prefixed `frw_`. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W". fraud_warning_id.anyOf[2]
+         * (Value): null. is_actionable (Optional): boolean or null. true until the payment is
+         * refunded in full, a dispute opens on it, or the card network marks the warning resolved;
+         * after that it stays false. A partial refund doesn't change it. is_actionable.anyOf[1]
+         * (Value): boolean. true until the payment is refunded in full, a dispute opens on it, or
+         * the card network marks the warning resolved; after that it stays false. A partial refund
+         * doesn't change it. is_actionable.anyOf[2] (Value): null. payment_intent (Optional):
+         * {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only when
+         * `expand` includes `payment_intent`; `null` when expanded and there is no related payment
+         * intent. payment_intent.anyOf[1] (Value): {@link
+         * ExpandedPaymentIntentSummaryPreviousAttributes}. payment_intent.anyOf[2] (Value): null.
+         * payment_intent_id (Optional): string or null. ID of the payment the warning is about.
+         * payment_intent_id.anyOf[1] (Value): string. ID of the payment the warning is about.
+         * Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2] (Value): null.
+         * payment_summary (Optional): {@link FraudWarningPaymentSummaryPreviousAttributes} or
+         * null. The payment's amount, buyer email, and card, for recognizing it.
+         * payment_summary.anyOf[1] (Value): {@link FraudWarningPaymentSummaryPreviousAttributes}.
+         * payment_summary.anyOf[2] (Value): null. reported_at (Optional): string or null. RFC3339
+         * timestamp. reported_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". reported_at.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `dispute`; `null` when expanded and there is no
+             * related dispute. anyOf[1] (Value): {@link DisputePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "dispute"?: ((DisputePreviousAttributes) | (null));
+            /**
+             * The dispute that opened on this payment after the warning. `null` when no dispute
+             * has opened. anyOf[1] (Value): string. The dispute that opened on this payment after
+             * the warning. `null` when no dispute has opened. Example:
+             * "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+             */
+            "dispute_id"?: ((string) | (null));
+            /**
+             * The kind of fraud the card network reported. Value enum: "card_never_received",
+             * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
+             * "made_with_stolen_card", "unauthorized_use_of_card", "other". anyOf[1] (Value):
+             * string. The kind of fraud the card network reported. Value enum:
+             * "card_never_received", "fraudulent_card_application", "made_with_counterfeit_card",
+             * "made_with_lost_card", "made_with_stolen_card", "unauthorized_use_of_card", "other".
+             * anyOf[2] (Value): null.
+             */
+            "fraud_type"?: (("card_never_received"
+                | "fraudulent_card_application"
+                | "made_with_counterfeit_card"
+                | "made_with_lost_card"
+                | "made_with_stolen_card"
+                | "unauthorized_use_of_card"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Unique identifier for this fraud warning, prefixed `frw_`. anyOf[1] (Value): string.
+             * Unique identifier for this fraud warning, prefixed `frw_`. Example:
+             * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
+             */
+            "fraud_warning_id"?: ((string) | (null));
+            /**
+             * true until the payment is refunded in full, a dispute opens on it, or the card
+             * network marks the warning resolved; after that it stays false. A partial refund
+             * doesn't change it. anyOf[1] (Value): boolean. true until the payment is refunded in
+             * full, a dispute opens on it, or the card network marks the warning resolved; after
+             * that it stays false. A partial refund doesn't change it. anyOf[2] (Value): null.
+             */
+            "is_actionable"?: ((boolean) | (null));
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the payment the warning is about. anyOf[1] (Value): string. ID of the payment
+             * the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value):
+             * null.
+             */
+            "payment_intent_id"?: ((string) | (null));
+            /**
+             * The payment's amount, buyer email, and card, for recognizing it. anyOf[1] (Value):
+             * {@link FraudWarningPaymentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_summary"?: ((FraudWarningPaymentSummaryPreviousAttributes) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "reported_at"?: ((string) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "fraud_warning.updated". */
+    "event_type"?: "fraud_warning.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
 /**
  * The `fraud_warning.updated` webhook payload for the `merchant` event source. Fields shared by
  * merchant webhook payloads.
@@ -10625,966 +11150,3 @@ export type FulfillmentUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
         "sandbox_id"?: string;
     });
 });
-/**
- * The `fulfillment.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type FulfillmentUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookFulfillment}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `automatic_completion_at`. previous_attributes (Optional):
-     * object. Previous values of changed top-level fields in data.object, at this delivery's API
-     * version. Nested changes include the whole previous top-level value. A value is null when the
-     * field was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.active_hold (Optional): {@link
-     * FulfillmentHoldPreviousAttributes} or null. Current hold details. Present exactly when
-     * status is on_hold. previous_attributes.active_hold.anyOf[1] (Value): {@link
-     * FulfillmentHoldPreviousAttributes}. previous_attributes.active_hold.anyOf[2] (Value): null.
-     * previous_attributes.charges (Optional): Array of {@link
-     * FulfillmentChargeLinkPreviousAttributes} or null. Order charges associated with this
-     * fulfillment. previous_attributes.charges.anyOf[1] (Value): Array of {@link
-     * FulfillmentChargeLinkPreviousAttributes}. Order charges associated with this fulfillment.
-     * previous_attributes.charges.anyOf[1][] (Value): {@link
-     * FulfillmentChargeLinkPreviousAttributes}. previous_attributes.charges.anyOf[2] (Value):
-     * null. previous_attributes.completed_at (Optional): string or null. When the fulfillment was
-     * completed. Mirrors the completion time for its type: delivered_at for shipment, local
-     * delivery, and digital fulfillments, picked_up_at for pickup, service_details.completed_at
-     * for service fulfillments, and the order's paid_at for handovers completed at payment.
-     * Omitted until a completion time is recorded. previous_attributes.completed_at.anyOf[1]
-     * (Value): string. When the fulfillment was completed. Mirrors the completion time for its
-     * type: delivered_at for shipment, local delivery, and digital fulfillments, picked_up_at for
-     * pickup, service_details.completed_at for service fulfillments, and the order's paid_at for
-     * handovers completed at payment. Omitted until a completion time is recorded. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.completed_at.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. When the
-     * fulfillment was created, in RFC3339 format. previous_attributes.created_at.anyOf[1] (Value):
-     * string. When the fulfillment was created, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.customer_id (Optional): string or null. Customer receiving this
-     * fulfillment, when one is set. previous_attributes.customer_id.anyOf[1] (Value): string.
-     * Customer receiving this fulfillment, when one is set. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
-     * previous_attributes.delivery_choice_group_id (Optional): string or null. Delivery choice
-     * group that created this fulfillment. `null` when the merchant created the fulfillment or
-     * checkout created it without a delivery quote. Always present with merchant credentials.
-     * previous_attributes.delivery_choice_group_id.anyOf[1] (Value): string. Delivery choice group
-     * that created this fulfillment. `null` when the merchant created the fulfillment or checkout
-     * created it without a delivery quote. Always present with merchant credentials. Example:
-     * "dcgrp_01KEZF7C00KYKJQ897HWM86AT8". previous_attributes.delivery_choice_group_id.anyOf[2]
-     * (Value): null. previous_attributes.delivery_execution_leg_id (Optional): string or null.
-     * Execution leg of the selected delivery option that created this fulfillment. `null` when the
-     * merchant created the fulfillment or checkout created it without a delivery quote. Always
-     * present with merchant credentials. previous_attributes.delivery_execution_leg_id.anyOf[1]
-     * (Value): string. Execution leg of the selected delivery option that created this
-     * fulfillment. `null` when the merchant created the fulfillment or checkout created it without
-     * a delivery quote. Always present with merchant credentials. Example:
-     * "dleg_01KEZF7C00VB59BKTRC8W4KR4M". previous_attributes.delivery_execution_leg_id.anyOf[2]
-     * (Value): null. previous_attributes.delivery_method_id (Optional): string or null. Delivery
-     * method chosen for this fulfillment. `null` when the merchant created the fulfillment or
-     * checkout created it without a delivery quote. Also `null` when it was created before this
-     * field was added. Always present with merchant credentials.
-     * previous_attributes.delivery_method_id.anyOf[1] (Value): string. Delivery method chosen for
-     * this fulfillment. `null` when the merchant created the fulfillment or checkout created it
-     * without a delivery quote. Also `null` when it was created before this field was added.
-     * Always present with merchant credentials. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     * previous_attributes.delivery_method_id.anyOf[2] (Value): null.
-     * previous_attributes.delivery_selection_id (Optional): string or null. Delivery selection
-     * that created this fulfillment. `null` when the merchant created the fulfillment or checkout
-     * created it without a delivery quote. Always present with merchant credentials.
-     * previous_attributes.delivery_selection_id.anyOf[1] (Value): string. Delivery selection that
-     * created this fulfillment. `null` when the merchant created the fulfillment or checkout
-     * created it without a delivery quote. Always present with merchant credentials. Example:
-     * "dsel_01KEZF7C00QC35XBXVXQSCEB2D". previous_attributes.delivery_selection_id.anyOf[2]
-     * (Value): null. previous_attributes.device_id (Optional): string or null. Device associated
-     * with the fulfillment, when one is recorded. previous_attributes.device_id.anyOf[1] (Value):
-     * string. Device associated with the fulfillment, when one is recorded. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6". previous_attributes.device_id.anyOf[2] (Value): null.
-     * previous_attributes.digital_details (Optional): {@link
-     * DigitalFulfillmentDetailsPreviousAttributes} or null. Delivery URL and completion time for a
-     * digital fulfillment. previous_attributes.digital_details.anyOf[1] (Value): {@link
-     * DigitalFulfillmentDetailsPreviousAttributes}. previous_attributes.digital_details.anyOf[2]
-     * (Value): null. previous_attributes.dispatched_at (Optional): string or null. First time this
-     * fulfillment reached dispatched. previous_attributes.dispatched_at.anyOf[1] (Value): string.
-     * First time this fulfillment reached dispatched. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.dispatched_at.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.fulfillment_id (Optional): string or null. Stable identifier of the
-     * fulfillment. previous_attributes.fulfillment_id.anyOf[1] (Value): string. Stable identifier
-     * of the fulfillment. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     * previous_attributes.fulfillment_id.anyOf[2] (Value): null.
-     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
-     * `null`. `/v1/me` responses do not include this field.
-     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.line_items
-     * (Optional): Array of {@link FulfillmentLineItemPreviousAttributes} or null. Order lines and
-     * quantities allocated to this fulfillment. previous_attributes.line_items.anyOf[1] (Value):
-     * Array of {@link FulfillmentLineItemPreviousAttributes}. Order lines and quantities allocated
-     * to this fulfillment. previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * FulfillmentLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2] (Value):
-     * null. previous_attributes.local_delivery_details (Optional): {@link
-     * DeliveryFulfillmentDetailsPreviousAttributes} or null. Courier, delivery window, and handoff
-     * details for a local delivery fulfillment.
-     * previous_attributes.local_delivery_details.anyOf[1] (Value): {@link
-     * DeliveryFulfillmentDetailsPreviousAttributes}.
-     * previous_attributes.local_delivery_details.anyOf[2] (Value): null.
-     * previous_attributes.location_id (Optional): string or null. Merchant location responsible
-     * for this fulfillment. previous_attributes.location_id.anyOf[1] (Value): string. Merchant
-     * location responsible for this fulfillment. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * previous_attributes.location_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned key-value metadata associated with the
-     * fulfillment. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Order summary returned when the
-     * order relationship is expanded. Present only when `expand` includes `order`; `null` when
-     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
-     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
-     * previous_attributes.order_id (Optional): string or null. Order whose items this fulfillment
-     * delivers. previous_attributes.order_id.anyOf[1] (Value): string. Order whose items this
-     * fulfillment delivers. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_number
-     * (Optional): string or null. Human-readable number of the order this fulfillment belongs to.
-     * Omitted when the order has no number. previous_attributes.order_number.anyOf[1] (Value):
-     * string. Human-readable number of the order this fulfillment belongs to. Omitted when the
-     * order has no number. previous_attributes.order_number.anyOf[2] (Value): null.
-     * previous_attributes.outcome (Optional): {@link FulfillmentOutcomePreviousAttributes} or
-     * null. Terminal outcome details. Present exactly when status is no_show.
-     * previous_attributes.outcome.anyOf[1] (Value): {@link FulfillmentOutcomePreviousAttributes}.
-     * previous_attributes.outcome.anyOf[2] (Value): null. previous_attributes.packages (Optional):
-     * Array of {@link ExpandedPackageSummaryPreviousAttributes} or null. Packages associated with
-     * this fulfillment. previous_attributes.packages.anyOf[1] (Value): Array of {@link
-     * ExpandedPackageSummaryPreviousAttributes}. Packages associated with this fulfillment.
-     * previous_attributes.packages.anyOf[1][] (Value): {@link
-     * ExpandedPackageSummaryPreviousAttributes}. previous_attributes.packages.anyOf[2] (Value):
-     * null. previous_attributes.packed_at (Optional): string or null. First time this fulfillment
-     * reached packed. previous_attributes.packed_at.anyOf[1] (Value): string. First time this
-     * fulfillment reached packed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.packed_at.anyOf[2] (Value): null. previous_attributes.picked_at
-     * (Optional): string or null. First time this fulfillment reached picked.
-     * previous_attributes.picked_at.anyOf[1] (Value): string. First time this fulfillment reached
-     * picked. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.picked_at.anyOf[2] (Value): null. previous_attributes.pickup_details
-     * (Optional): {@link PickupFulfillmentDetailsPreviousAttributes} or null. Pickup window,
-     * pickup mode, and handoff times for a pickup fulfillment.
-     * previous_attributes.pickup_details.anyOf[1] (Value): {@link
-     * PickupFulfillmentDetailsPreviousAttributes}. previous_attributes.pickup_details.anyOf[2]
-     * (Value): null. previous_attributes.recipient (Optional): {@link
-     * FulfillmentRecipientPreviousAttributes} or null. Omitted for a checkout session credential
-     * that doesn't act for the customer the buyer verified. previous_attributes.recipient.anyOf[1]
-     * (Value): {@link FulfillmentRecipientPreviousAttributes}.
-     * previous_attributes.recipient.anyOf[2] (Value): null. previous_attributes.scheduled_start_at
-     * (Optional): string or null. Derived start of the service schedule or pickup, local delivery,
-     * or shipment window. Null when no schedule is booked, including digital fulfillments. Details
-     * remain the authoritative schedule inputs. Sorting by scheduled_start_at puts nulls first
-     * ascending and last descending. Sorting by due_at compares this same value with nulls last
-     * ascending and first descending. Ties use fulfillment_id in the same direction.
-     * previous_attributes.scheduled_start_at.anyOf[1] (Value): string. Derived start of the
-     * service schedule or pickup, local delivery, or shipment window. Null when no schedule is
-     * booked, including digital fulfillments. Details remain the authoritative schedule inputs.
-     * Sorting by scheduled_start_at puts nulls first ascending and last descending. Sorting by
-     * due_at compares this same value with nulls last ascending and first descending. Ties use
-     * fulfillment_id in the same direction. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.scheduled_start_at.anyOf[2] (Value): null.
-     * previous_attributes.service_details (Optional): {@link
-     * ServiceFulfillmentDetailsPreviousAttributes} or null. Schedule and completion details for a
-     * service fulfillment. previous_attributes.service_details.anyOf[1] (Value): {@link
-     * ServiceFulfillmentDetailsPreviousAttributes}. previous_attributes.service_details.anyOf[2]
-     * (Value): null. previous_attributes.shipment_details (Optional): {@link
-     * ShipmentFulfillmentDetailsPreviousAttributes} or null. Shipping schedule and ship time for a
-     * shipment fulfillment. Present only on shipment fulfillments with at least one value.
-     * previous_attributes.shipment_details.anyOf[1] (Value): {@link
-     * ShipmentFulfillmentDetailsPreviousAttributes}. previous_attributes.shipment_details.anyOf[2]
-     * (Value): null. previous_attributes.shipments (Optional): Array of {@link
-     * ExpandedShipmentSummaryPreviousAttributes} or null. Shipments associated with this
-     * fulfillment. previous_attributes.shipments.anyOf[1] (Value): Array of {@link
-     * ExpandedShipmentSummaryPreviousAttributes}. Shipments associated with this fulfillment.
-     * previous_attributes.shipments.anyOf[1][] (Value): {@link
-     * ExpandedShipmentSummaryPreviousAttributes}. previous_attributes.shipments.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Current fulfillment lifecycle
-     * status. Read supported_actions for available transitions. - `pending`: Work has not started
-     * and has not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[1] (Value): string. Current fulfillment lifecycle status.
-     * Read supported_actions for available transitions. - `pending`: Work has not started and has
-     * not been accepted. Approval may be required before work can begin. - `accepted`: The
-     * provider accepted the fulfillment; work has not started. - `on_hold`: Work is paused.
-     * Release the hold to restore active_hold.previous_status, or use a supported forward action.
-     * - `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-     * fulfillment is ready for pickup, handoff, or completion. - `completed`: All fulfillment work
-     * completed successfully. - `canceled`: The fulfillment was intentionally canceled and will
-     * not continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-     * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for its
-     * recorded service or pickup window. - `preparing`: Warehouse or provider preparation is
-     * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned items
-     * have been packed. - `dispatched`: The fulfillment left its origin for delivery or handoff. -
-     * `no_show`: A service appointment was missed. Read outcome for the recorded reason. Value
-     * enum: "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-     * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Read-only lifecycle actions accepted now, based on the
-     * fulfillment, its order payment status, holds, and shipment progress. Empty when none are
-     * available. Values name the verb route with hyphens replaced by underscores. Always present
-     * with merchant credentials. [] enum: "accept", "cancel", "complete", "dispatch", "fail",
-     * "hold", "mark_no_show", "mark_packed", "mark_picked", "mark_preparing", "mark_ready",
-     * "release_hold", "schedule", "start". previous_attributes.supported_actions.anyOf[1] (Value):
-     * Array of string. Read-only lifecycle actions accepted now, based on the fulfillment, its
-     * order payment status, holds, and shipment progress. Empty when none are available. Values
-     * name the verb route with hyphens replaced by underscores. Always present with merchant
-     * credentials. [] enum: "accept", "cancel", "complete", "dispatch", "fail", "hold",
-     * "mark_no_show", "mark_packed", "mark_picked", "mark_preparing", "mark_ready",
-     * "release_hold", "schedule", "start". previous_attributes.supported_actions.anyOf[1][]
-     * (Value): string. Value enum: "accept", "cancel", "complete", "dispatch", "fail", "hold",
-     * "mark_no_show", "mark_packed", "mark_picked", "mark_preparing", "mark_ready",
-     * "release_hold", "schedule", "start". previous_attributes.supported_actions.anyOf[2] (Value):
-     * null. previous_attributes.terminal_at (Optional): string or null. When the fulfillment
-     * entered a terminal state: completed, canceled, failed, or no_show. This records the state
-     * transition; completed_at records completion evidence supplied for the fulfillment.
-     * previous_attributes.terminal_at.anyOf[1] (Value): string. When the fulfillment entered a
-     * terminal state: completed, canceled, failed, or no_show. This records the state transition;
-     * completed_at records completion evidence supplied for the fulfillment. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". previous_attributes.terminal_at.anyOf[2] (Value): null.
-     * previous_attributes.type (Optional): string or null. How the items are delivered: shipment,
-     * pickup, local delivery, digital delivery, or service. Value enum: "shipment", "pickup",
-     * "local_delivery", "digital", "service", "handover". previous_attributes.type.anyOf[1]
-     * (Value): string. How the items are delivered: shipment, pickup, local delivery, digital
-     * delivery, or service. Value enum: "shipment", "pickup", "local_delivery", "digital",
-     * "service", "handover". previous_attributes.type.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When the fulfillment was last
-     * updated, in RFC3339 format. previous_attributes.updated_at.anyOf[1] (Value): string. When
-     * the fulfillment was last updated, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
-     * previous_attributes.version (Optional): integer or null. Monotonic fulfillment version for
-     * expected_version checks. previous_attributes.version.anyOf[1] (Value): integer. Monotonic
-     * fulfillment version for expected_version checks. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields:
-         * `automatic_completion_at`.
-         */
-        "object": WebhookFulfillment;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. active_hold (Optional): {@link
-         * FulfillmentHoldPreviousAttributes} or null. Current hold details. Present exactly when
-         * status is on_hold. active_hold.anyOf[1] (Value): {@link
-         * FulfillmentHoldPreviousAttributes}. active_hold.anyOf[2] (Value): null. charges
-         * (Optional): Array of {@link FulfillmentChargeLinkPreviousAttributes} or null. Order
-         * charges associated with this fulfillment. charges.anyOf[1] (Value): Array of {@link
-         * FulfillmentChargeLinkPreviousAttributes}. Order charges associated with this
-         * fulfillment. charges.anyOf[1][] (Value): {@link
-         * FulfillmentChargeLinkPreviousAttributes}. charges.anyOf[2] (Value): null. completed_at
-         * (Optional): string or null. When the fulfillment was completed. Mirrors the completion
-         * time for its type: delivered_at for shipment, local delivery, and digital fulfillments,
-         * picked_up_at for pickup, service_details.completed_at for service fulfillments, and the
-         * order's paid_at for handovers completed at payment. Omitted until a completion time is
-         * recorded. completed_at.anyOf[1] (Value): string. When the fulfillment was completed.
-         * Mirrors the completion time for its type: delivered_at for shipment, local delivery, and
-         * digital fulfillments, picked_up_at for pickup, service_details.completed_at for service
-         * fulfillments, and the order's paid_at for handovers completed at payment. Omitted until
-         * a completion time is recorded. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * completed_at.anyOf[2] (Value): null. created_at (Optional): string or null. When the
-         * fulfillment was created, in RFC3339 format. created_at.anyOf[1] (Value): string. When
-         * the fulfillment was created, in RFC3339 format. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer_id (Optional):
-         * string or null. Customer receiving this fulfillment, when one is set.
-         * customer_id.anyOf[1] (Value): string. Customer receiving this fulfillment, when one is
-         * set. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null.
-         * delivery_choice_group_id (Optional): string or null. Delivery choice group that created
-         * this fulfillment. `null` when the merchant created the fulfillment or checkout created
-         * it without a delivery quote. Always present with merchant credentials.
-         * delivery_choice_group_id.anyOf[1] (Value): string. Delivery choice group that created
-         * this fulfillment. `null` when the merchant created the fulfillment or checkout created
-         * it without a delivery quote. Always present with merchant credentials. Example:
-         * "dcgrp_01KEZF7C00KYKJQ897HWM86AT8". delivery_choice_group_id.anyOf[2] (Value): null.
-         * delivery_execution_leg_id (Optional): string or null. Execution leg of the selected
-         * delivery option that created this fulfillment. `null` when the merchant created the
-         * fulfillment or checkout created it without a delivery quote. Always present with
-         * merchant credentials. delivery_execution_leg_id.anyOf[1] (Value): string. Execution leg
-         * of the selected delivery option that created this fulfillment. `null` when the merchant
-         * created the fulfillment or checkout created it without a delivery quote. Always present
-         * with merchant credentials. Example: "dleg_01KEZF7C00VB59BKTRC8W4KR4M".
-         * delivery_execution_leg_id.anyOf[2] (Value): null. delivery_method_id (Optional): string
-         * or null. Delivery method chosen for this fulfillment. `null` when the merchant created
-         * the fulfillment or checkout created it without a delivery quote. Also `null` when it was
-         * created before this field was added. Always present with merchant credentials.
-         * delivery_method_id.anyOf[1] (Value): string. Delivery method chosen for this
-         * fulfillment. `null` when the merchant created the fulfillment or checkout created it
-         * without a delivery quote. Also `null` when it was created before this field was added.
-         * Always present with merchant credentials. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-         * delivery_method_id.anyOf[2] (Value): null. delivery_selection_id (Optional): string or
-         * null. Delivery selection that created this fulfillment. `null` when the merchant created
-         * the fulfillment or checkout created it without a delivery quote. Always present with
-         * merchant credentials. delivery_selection_id.anyOf[1] (Value): string. Delivery selection
-         * that created this fulfillment. `null` when the merchant created the fulfillment or
-         * checkout created it without a delivery quote. Always present with merchant credentials.
-         * Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". delivery_selection_id.anyOf[2] (Value):
-         * null. device_id (Optional): string or null. Device associated with the fulfillment, when
-         * one is recorded. device_id.anyOf[1] (Value): string. Device associated with the
-         * fulfillment, when one is recorded. Example: "dev_01KEZF7C0051ZP8MZSGHP989F6".
-         * device_id.anyOf[2] (Value): null. digital_details (Optional): {@link
-         * DigitalFulfillmentDetailsPreviousAttributes} or null. Delivery URL and completion time
-         * for a digital fulfillment. digital_details.anyOf[1] (Value): {@link
-         * DigitalFulfillmentDetailsPreviousAttributes}. digital_details.anyOf[2] (Value): null.
-         * dispatched_at (Optional): string or null. First time this fulfillment reached
-         * dispatched. dispatched_at.anyOf[1] (Value): string. First time this fulfillment reached
-         * dispatched. Format: date-time. Example: "2026-08-02T16:00:00Z". dispatched_at.anyOf[2]
-         * (Value): null. external_reference_id (Optional): string or null. Caller-owned identifier
-         * for this resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. fulfillment_id
-         * (Optional): string or null. Stable identifier of the fulfillment.
-         * fulfillment_id.anyOf[1] (Value): string. Stable identifier of the fulfillment. Example:
-         * "ful_01KEZF7C00F24WVSTTWR1FQX5T". fulfillment_id.anyOf[2] (Value): null. idempotency_key
-         * (Optional): string or null. The Idempotency-Key of the request that created this
-         * resource. `null` when that request sent no key, Flint created the resource, the reader
-         * isn't the caller that created it (another app install, a buyer, or the merchant reading
-         * an app's or buyer's record), or the caller that created an older record is unknown.
-         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
-         * responses and webhook events, can return `null`. To find a key that a replay returns as
-         * `null`, read the resource. Buyer sessions on routes shared with merchants get `null`.
-         * `/v1/me` responses do not include this field. idempotency_key.anyOf[1] (Value): string.
-         * The Idempotency-Key of the request that created this resource. `null` when that request
-         * sent no key, Flint created the resource, the reader isn't the caller that created it
-         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
-         * the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me`
-         * responses do not include this field. idempotency_key.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link FulfillmentLineItemPreviousAttributes} or null. Order lines
-         * and quantities allocated to this fulfillment. line_items.anyOf[1] (Value): Array of
-         * {@link FulfillmentLineItemPreviousAttributes}. Order lines and quantities allocated to
-         * this fulfillment. line_items.anyOf[1][] (Value): {@link
-         * FulfillmentLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null.
-         * local_delivery_details (Optional): {@link DeliveryFulfillmentDetailsPreviousAttributes}
-         * or null. Courier, delivery window, and handoff details for a local delivery fulfillment.
-         * local_delivery_details.anyOf[1] (Value): {@link
-         * DeliveryFulfillmentDetailsPreviousAttributes}. local_delivery_details.anyOf[2] (Value):
-         * null. location_id (Optional): string or null. Merchant location responsible for this
-         * fulfillment. location_id.anyOf[1] (Value): string. Merchant location responsible for
-         * this fulfillment. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". location_id.anyOf[2]
-         * (Value): null. metadata (Optional): {@link MetadataMap} or null. Caller-owned key-value
-         * metadata associated with the fulfillment. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
-         * ExpandedOrderSummaryPreviousAttributes} or null. Order summary returned when the order
-         * relationship is expanded. Present only when `expand` includes `order`; `null` when
-         * expanded and there is no related order. order.anyOf[1] (Value): {@link
-         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
-         * (Optional): string or null. Order whose items this fulfillment delivers.
-         * order_id.anyOf[1] (Value): string. Order whose items this fulfillment delivers. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_number
-         * (Optional): string or null. Human-readable number of the order this fulfillment belongs
-         * to. Omitted when the order has no number. order_number.anyOf[1] (Value): string.
-         * Human-readable number of the order this fulfillment belongs to. Omitted when the order
-         * has no number. order_number.anyOf[2] (Value): null. outcome (Optional): {@link
-         * FulfillmentOutcomePreviousAttributes} or null. Terminal outcome details. Present exactly
-         * when status is no_show. outcome.anyOf[1] (Value): {@link
-         * FulfillmentOutcomePreviousAttributes}. outcome.anyOf[2] (Value): null. packages
-         * (Optional): Array of {@link ExpandedPackageSummaryPreviousAttributes} or null. Packages
-         * associated with this fulfillment. packages.anyOf[1] (Value): Array of {@link
-         * ExpandedPackageSummaryPreviousAttributes}. Packages associated with this fulfillment.
-         * packages.anyOf[1][] (Value): {@link ExpandedPackageSummaryPreviousAttributes}.
-         * packages.anyOf[2] (Value): null. packed_at (Optional): string or null. First time this
-         * fulfillment reached packed. packed_at.anyOf[1] (Value): string. First time this
-         * fulfillment reached packed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * packed_at.anyOf[2] (Value): null. picked_at (Optional): string or null. First time this
-         * fulfillment reached picked. picked_at.anyOf[1] (Value): string. First time this
-         * fulfillment reached picked. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * picked_at.anyOf[2] (Value): null. pickup_details (Optional): {@link
-         * PickupFulfillmentDetailsPreviousAttributes} or null. Pickup window, pickup mode, and
-         * handoff times for a pickup fulfillment. pickup_details.anyOf[1] (Value): {@link
-         * PickupFulfillmentDetailsPreviousAttributes}. pickup_details.anyOf[2] (Value): null.
-         * recipient (Optional): {@link FulfillmentRecipientPreviousAttributes} or null. Omitted
-         * for a checkout session credential that doesn't act for the customer the buyer verified.
-         * recipient.anyOf[1] (Value): {@link FulfillmentRecipientPreviousAttributes}.
-         * recipient.anyOf[2] (Value): null. scheduled_start_at (Optional): string or null. Derived
-         * start of the service schedule or pickup, local delivery, or shipment window. Null when
-         * no schedule is booked, including digital fulfillments. Details remain the authoritative
-         * schedule inputs. Sorting by scheduled_start_at puts nulls first ascending and last
-         * descending. Sorting by due_at compares this same value with nulls last ascending and
-         * first descending. Ties use fulfillment_id in the same direction.
-         * scheduled_start_at.anyOf[1] (Value): string. Derived start of the service schedule or
-         * pickup, local delivery, or shipment window. Null when no schedule is booked, including
-         * digital fulfillments. Details remain the authoritative schedule inputs. Sorting by
-         * scheduled_start_at puts nulls first ascending and last descending. Sorting by due_at
-         * compares this same value with nulls last ascending and first descending. Ties use
-         * fulfillment_id in the same direction. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". scheduled_start_at.anyOf[2] (Value): null. service_details
-         * (Optional): {@link ServiceFulfillmentDetailsPreviousAttributes} or null. Schedule and
-         * completion details for a service fulfillment. service_details.anyOf[1] (Value): {@link
-         * ServiceFulfillmentDetailsPreviousAttributes}. service_details.anyOf[2] (Value): null.
-         * shipment_details (Optional): {@link ShipmentFulfillmentDetailsPreviousAttributes} or
-         * null. Shipping schedule and ship time for a shipment fulfillment. Present only on
-         * shipment fulfillments with at least one value. shipment_details.anyOf[1] (Value): {@link
-         * ShipmentFulfillmentDetailsPreviousAttributes}. shipment_details.anyOf[2] (Value): null.
-         * shipments (Optional): Array of {@link ExpandedShipmentSummaryPreviousAttributes} or
-         * null. Shipments associated with this fulfillment. shipments.anyOf[1] (Value): Array of
-         * {@link ExpandedShipmentSummaryPreviousAttributes}. Shipments associated with this
-         * fulfillment. shipments.anyOf[1][] (Value): {@link
-         * ExpandedShipmentSummaryPreviousAttributes}. shipments.anyOf[2] (Value): null. status
-         * (Optional): string or null. Current fulfillment lifecycle status. Read supported_actions
-         * for available transitions. - `pending`: Work has not started and has not been accepted.
-         * Approval may be required before work can begin. - `accepted`: The provider accepted the
-         * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-         * restore active_hold.previous_status, or use a supported forward action. - `in_progress`:
-         * Work has started and is not yet ready or complete. - `ready`: The fulfillment is ready
-         * for pickup, handoff, or completion. - `completed`: All fulfillment work completed
-         * successfully. - `canceled`: The fulfillment was intentionally canceled and will not
-         * continue. - `failed`: The fulfillment could not be completed. Resolve the recorded
-         * reason before creating replacement work. - `scheduled`: The fulfillment is scheduled for
-         * its recorded service or pickup window. - `preparing`: Warehouse or provider preparation
-         * is underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-         * items have been packed. - `dispatched`: The fulfillment left its origin for delivery or
-         * handoff. - `no_show`: A service appointment was missed. Read outcome for the recorded
-         * reason. Value enum: "pending", "accepted", "on_hold", "in_progress", "ready",
-         * "completed", "canceled", "failed", "scheduled", "preparing", "picked", "packed",
-         * "dispatched", "no_show". status.anyOf[1] (Value): string. Current fulfillment lifecycle
-         * status. Read supported_actions for available transitions. - `pending`: Work has not
-         * started and has not been accepted. Approval may be required before work can begin. -
-         * `accepted`: The provider accepted the fulfillment; work has not started. - `on_hold`:
-         * Work is paused. Release the hold to restore active_hold.previous_status, or use a
-         * supported forward action. - `in_progress`: Work has started and is not yet ready or
-         * complete. - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-         * `completed`: All fulfillment work completed successfully. - `canceled`: The fulfillment
-         * was intentionally canceled and will not continue. - `failed`: The fulfillment could not
-         * be completed. Resolve the recorded reason before creating replacement work. -
-         * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window. -
-         * `preparing`: Warehouse or provider preparation is underway. - `picked`: The assigned
-         * items have been picked. - `packed`: The assigned items have been packed. - `dispatched`:
-         * The fulfillment left its origin for delivery or handoff. - `no_show`: A service
-         * appointment was missed. Read outcome for the recorded reason. Value enum: "pending",
-         * "accepted", "on_hold", "in_progress", "ready", "completed", "canceled", "failed",
-         * "scheduled", "preparing", "picked", "packed", "dispatched", "no_show". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1] (Value): Array of string. Read-only
-         * lifecycle actions accepted now, based on the fulfillment, its order payment status,
-         * holds, and shipment progress. Empty when none are available. Values name the verb route
-         * with hyphens replaced by underscores. Always present with merchant credentials. [] enum:
-         * "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-         * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-         * "schedule", "start". supported_actions.anyOf[1][] (Value): string. Value enum: "accept",
-         * "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show", "mark_packed",
-         * "mark_picked", "mark_preparing", "mark_ready", "release_hold", "schedule", "start".
-         * supported_actions.anyOf[2] (Value): null. terminal_at (Optional): string or null. When
-         * the fulfillment entered a terminal state: completed, canceled, failed, or no_show. This
-         * records the state transition; completed_at records completion evidence supplied for the
-         * fulfillment. terminal_at.anyOf[1] (Value): string. When the fulfillment entered a
-         * terminal state: completed, canceled, failed, or no_show. This records the state
-         * transition; completed_at records completion evidence supplied for the fulfillment.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". terminal_at.anyOf[2] (Value): null.
-         * type (Optional): string or null. How the items are delivered: shipment, pickup, local
-         * delivery, digital delivery, or service. Value enum: "shipment", "pickup",
-         * "local_delivery", "digital", "service", "handover". type.anyOf[1] (Value): string. How
-         * the items are delivered: shipment, pickup, local delivery, digital delivery, or service.
-         * Value enum: "shipment", "pickup", "local_delivery", "digital", "service", "handover".
-         * type.anyOf[2] (Value): null. updated_at (Optional): string or null. When the fulfillment
-         * was last updated, in RFC3339 format. updated_at.anyOf[1] (Value): string. When the
-         * fulfillment was last updated, in RFC3339 format. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Monotonic fulfillment version for expected_version checks. version.anyOf[1]
-         * (Value): integer. Monotonic fulfillment version for expected_version checks. Format:
-         * uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Current hold details. Present exactly when status is on_hold. anyOf[1] (Value):
-             * {@link FulfillmentHoldPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "active_hold"?: ((FulfillmentHoldPreviousAttributes) | (null));
-            /**
-             * Order charges associated with this fulfillment. anyOf[1] (Value): Array of {@link
-             * FulfillmentChargeLinkPreviousAttributes}. Order charges associated with this
-             * fulfillment. anyOf[1][] (Value): {@link FulfillmentChargeLinkPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "charges"?: ((Array<FulfillmentChargeLinkPreviousAttributes>) | (null));
-            /**
-             * When the fulfillment was completed. Mirrors the completion time for its type:
-             * delivered_at for shipment, local delivery, and digital fulfillments, picked_up_at
-             * for pickup, service_details.completed_at for service fulfillments, and the order's
-             * paid_at for handovers completed at payment. Omitted until a completion time is
-             * recorded. anyOf[1] (Value): string. When the fulfillment was completed. Mirrors the
-             * completion time for its type: delivered_at for shipment, local delivery, and digital
-             * fulfillments, picked_up_at for pickup, service_details.completed_at for service
-             * fulfillments, and the order's paid_at for handovers completed at payment. Omitted
-             * until a completion time is recorded. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "completed_at"?: ((string) | (null));
-            /**
-             * When the fulfillment was created, in RFC3339 format. anyOf[1] (Value): string. When
-             * the fulfillment was created, in RFC3339 format. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Customer receiving this fulfillment, when one is set. anyOf[1] (Value): string.
-             * Customer receiving this fulfillment, when one is set. Example:
-             * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-             */
-            "customer_id"?: ((string) | (null));
-            /**
-             * Delivery choice group that created this fulfillment. `null` when the merchant
-             * created the fulfillment or checkout created it without a delivery quote. Always
-             * present with merchant credentials. anyOf[1] (Value): string. Delivery choice group
-             * that created this fulfillment. `null` when the merchant created the fulfillment or
-             * checkout created it without a delivery quote. Always present with merchant
-             * credentials. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8". anyOf[2] (Value): null.
-             */
-            "delivery_choice_group_id"?: ((string) | (null));
-            /**
-             * Execution leg of the selected delivery option that created this fulfillment. `null`
-             * when the merchant created the fulfillment or checkout created it without a delivery
-             * quote. Always present with merchant credentials. anyOf[1] (Value): string. Execution
-             * leg of the selected delivery option that created this fulfillment. `null` when the
-             * merchant created the fulfillment or checkout created it without a delivery quote.
-             * Always present with merchant credentials. Example:
-             * "dleg_01KEZF7C00VB59BKTRC8W4KR4M". anyOf[2] (Value): null.
-             */
-            "delivery_execution_leg_id"?: ((string) | (null));
-            /**
-             * Delivery method chosen for this fulfillment. `null` when the merchant created the
-             * fulfillment or checkout created it without a delivery quote. Also `null` when it was
-             * created before this field was added. Always present with merchant credentials.
-             * anyOf[1] (Value): string. Delivery method chosen for this fulfillment. `null` when
-             * the merchant created the fulfillment or checkout created it without a delivery
-             * quote. Also `null` when it was created before this field was added. Always present
-             * with merchant credentials. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". anyOf[2]
-             * (Value): null.
-             */
-            "delivery_method_id"?: ((string) | (null));
-            /**
-             * Delivery selection that created this fulfillment. `null` when the merchant created
-             * the fulfillment or checkout created it without a delivery quote. Always present with
-             * merchant credentials. anyOf[1] (Value): string. Delivery selection that created this
-             * fulfillment. `null` when the merchant created the fulfillment or checkout created it
-             * without a delivery quote. Always present with merchant credentials. Example:
-             * "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
-             */
-            "delivery_selection_id"?: ((string) | (null));
-            /**
-             * Device associated with the fulfillment, when one is recorded. anyOf[1] (Value):
-             * string. Device associated with the fulfillment, when one is recorded. Example:
-             * "dev_01KEZF7C0051ZP8MZSGHP989F6". anyOf[2] (Value): null.
-             */
-            "device_id"?: ((string) | (null));
-            /**
-             * Delivery URL and completion time for a digital fulfillment. anyOf[1] (Value): {@link
-             * DigitalFulfillmentDetailsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "digital_details"?: ((DigitalFulfillmentDetailsPreviousAttributes) | (null));
-            /**
-             * First time this fulfillment reached dispatched. anyOf[1] (Value): string. First time
-             * this fulfillment reached dispatched. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "dispatched_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Stable identifier of the fulfillment. anyOf[1] (Value): string. Stable identifier of
-             * the fulfillment. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". anyOf[2] (Value): null.
-             */
-            "fulfillment_id"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
-             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
-             * Idempotency-Key of the request that created this resource. `null` when that request
-             * sent no key, Flint created the resource, the reader isn't the caller that created it
-             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
-             * or the caller that created an older record is unknown. Filter its list with
-             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-             * webhook events, can return `null`. To find a key that a replay returns as `null`,
-             * read the resource. Buyer sessions on routes shared with merchants get `null`.
-             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Order lines and quantities allocated to this fulfillment. anyOf[1] (Value): Array of
-             * {@link FulfillmentLineItemPreviousAttributes}. Order lines and quantities allocated
-             * to this fulfillment. anyOf[1][] (Value): {@link
-             * FulfillmentLineItemPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "line_items"?: ((Array<FulfillmentLineItemPreviousAttributes>) | (null));
-            /**
-             * Courier, delivery window, and handoff details for a local delivery fulfillment.
-             * anyOf[1] (Value): {@link DeliveryFulfillmentDetailsPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "local_delivery_details"?: ((DeliveryFulfillmentDetailsPreviousAttributes) | (null));
-            /**
-             * Merchant location responsible for this fulfillment. anyOf[1] (Value): string.
-             * Merchant location responsible for this fulfillment. Example:
-             * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-             */
-            "location_id"?: ((string) | (null));
-            /**
-             * Caller-owned key-value metadata associated with the fulfillment. anyOf[1] (Value):
-             * {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Order summary returned when the order relationship is expanded. Present only when
-             * `expand` includes `order`; `null` when expanded and there is no related order.
-             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            /**
-             * Order whose items this fulfillment delivers. anyOf[1] (Value): string. Order whose
-             * items this fulfillment delivers. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2]
-             * (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * Human-readable number of the order this fulfillment belongs to. Omitted when the
-             * order has no number. anyOf[1] (Value): string. Human-readable number of the order
-             * this fulfillment belongs to. Omitted when the order has no number. anyOf[2] (Value):
-             * null.
-             */
-            "order_number"?: ((string) | (null));
-            /**
-             * Terminal outcome details. Present exactly when status is no_show. anyOf[1] (Value):
-             * {@link FulfillmentOutcomePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "outcome"?: ((FulfillmentOutcomePreviousAttributes) | (null));
-            /**
-             * Packages associated with this fulfillment. anyOf[1] (Value): Array of {@link
-             * ExpandedPackageSummaryPreviousAttributes}. Packages associated with this
-             * fulfillment. anyOf[1][] (Value): {@link ExpandedPackageSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "packages"?: ((Array<ExpandedPackageSummaryPreviousAttributes>) | (null));
-            /**
-             * First time this fulfillment reached packed. anyOf[1] (Value): string. First time
-             * this fulfillment reached packed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "packed_at"?: ((string) | (null));
-            /**
-             * First time this fulfillment reached picked. anyOf[1] (Value): string. First time
-             * this fulfillment reached picked. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             * anyOf[2] (Value): null.
-             */
-            "picked_at"?: ((string) | (null));
-            /**
-             * Pickup window, pickup mode, and handoff times for a pickup fulfillment. anyOf[1]
-             * (Value): {@link PickupFulfillmentDetailsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "pickup_details"?: ((PickupFulfillmentDetailsPreviousAttributes) | (null));
-            /**
-             * Omitted for a checkout session credential that doesn't act for the customer the
-             * buyer verified. anyOf[1] (Value): {@link FulfillmentRecipientPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "recipient"?: ((FulfillmentRecipientPreviousAttributes) | (null));
-            /**
-             * Derived start of the service schedule or pickup, local delivery, or shipment window.
-             * Null when no schedule is booked, including digital fulfillments. Details remain the
-             * authoritative schedule inputs. Sorting by scheduled_start_at puts nulls first
-             * ascending and last descending. Sorting by due_at compares this same value with nulls
-             * last ascending and first descending. Ties use fulfillment_id in the same direction.
-             * anyOf[1] (Value): string. Derived start of the service schedule or pickup, local
-             * delivery, or shipment window. Null when no schedule is booked, including digital
-             * fulfillments. Details remain the authoritative schedule inputs. Sorting by
-             * scheduled_start_at puts nulls first ascending and last descending. Sorting by due_at
-             * compares this same value with nulls last ascending and first descending. Ties use
-             * fulfillment_id in the same direction. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "scheduled_start_at"?: ((string) | (null));
-            /**
-             * Schedule and completion details for a service fulfillment. anyOf[1] (Value): {@link
-             * ServiceFulfillmentDetailsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "service_details"?: ((ServiceFulfillmentDetailsPreviousAttributes) | (null));
-            /**
-             * Shipping schedule and ship time for a shipment fulfillment. Present only on shipment
-             * fulfillments with at least one value. anyOf[1] (Value): {@link
-             * ShipmentFulfillmentDetailsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "shipment_details"?: ((ShipmentFulfillmentDetailsPreviousAttributes) | (null));
-            /**
-             * Shipments associated with this fulfillment. anyOf[1] (Value): Array of {@link
-             * ExpandedShipmentSummaryPreviousAttributes}. Shipments associated with this
-             * fulfillment. anyOf[1][] (Value): {@link ExpandedShipmentSummaryPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "shipments"?: ((Array<ExpandedShipmentSummaryPreviousAttributes>) | (null));
-            /**
-             * Current fulfillment lifecycle status. Read supported_actions for available
-             * transitions. - `pending`: Work has not started and has not been accepted. Approval
-             * may be required before work can begin. - `accepted`: The provider accepted the
-             * fulfillment; work has not started. - `on_hold`: Work is paused. Release the hold to
-             * restore active_hold.previous_status, or use a supported forward action. -
-             * `in_progress`: Work has started and is not yet ready or complete. - `ready`: The
-             * fulfillment is ready for pickup, handoff, or completion. - `completed`: All
-             * fulfillment work completed successfully. - `canceled`: The fulfillment was
-             * intentionally canceled and will not continue. - `failed`: The fulfillment could not
-             * be completed. Resolve the recorded reason before creating replacement work. -
-             * `scheduled`: The fulfillment is scheduled for its recorded service or pickup window.
-             * - `preparing`: Warehouse or provider preparation is underway. - `picked`: The
-             * assigned items have been picked. - `packed`: The assigned items have been packed. -
-             * `dispatched`: The fulfillment left its origin for delivery or handoff. - `no_show`:
-             * A service appointment was missed. Read outcome for the recorded reason. Value enum:
-             * "pending", "accepted", "on_hold", "in_progress", "ready", "completed", "canceled",
-             * "failed", "scheduled", "preparing", "picked", "packed", "dispatched", "no_show".
-             * anyOf[1] (Value): string. Current fulfillment lifecycle status. Read
-             * supported_actions for available transitions. - `pending`: Work has not started and
-             * has not been accepted. Approval may be required before work can begin. - `accepted`:
-             * The provider accepted the fulfillment; work has not started. - `on_hold`: Work is
-             * paused. Release the hold to restore active_hold.previous_status, or use a supported
-             * forward action. - `in_progress`: Work has started and is not yet ready or complete.
-             * - `ready`: The fulfillment is ready for pickup, handoff, or completion. -
-             * `completed`: All fulfillment work completed successfully. - `canceled`: The
-             * fulfillment was intentionally canceled and will not continue. - `failed`: The
-             * fulfillment could not be completed. Resolve the recorded reason before creating
-             * replacement work. - `scheduled`: The fulfillment is scheduled for its recorded
-             * service or pickup window. - `preparing`: Warehouse or provider preparation is
-             * underway. - `picked`: The assigned items have been picked. - `packed`: The assigned
-             * items have been packed. - `dispatched`: The fulfillment left its origin for delivery
-             * or handoff. - `no_show`: A service appointment was missed. Read outcome for the
-             * recorded reason. Value enum: "pending", "accepted", "on_hold", "in_progress",
-             * "ready", "completed", "canceled", "failed", "scheduled", "preparing", "picked",
-             * "packed", "dispatched", "no_show". anyOf[2] (Value): null.
-             */
-            "status"?: (("pending"
-                | "accepted"
-                | "on_hold"
-                | "in_progress"
-                | "ready"
-                | "completed"
-                | "canceled"
-                | "failed"
-                | "scheduled"
-                | "preparing"
-                | "picked"
-                | "packed"
-                | "dispatched"
-                | "no_show"
-                | (string & {}))
-                | (null));
-            /**
-             * Read-only lifecycle actions accepted now, based on the fulfillment, its order
-             * payment status, holds, and shipment progress. Empty when none are available. Values
-             * name the verb route with hyphens replaced by underscores. Always present with
-             * merchant credentials. [] enum: "accept", "cancel", "complete", "dispatch", "fail",
-             * "hold", "mark_no_show", "mark_packed", "mark_picked", "mark_preparing",
-             * "mark_ready", "release_hold", "schedule", "start". anyOf[1] (Value): Array of
-             * string. Read-only lifecycle actions accepted now, based on the fulfillment, its
-             * order payment status, holds, and shipment progress. Empty when none are available.
-             * Values name the verb route with hyphens replaced by underscores. Always present with
-             * merchant credentials. [] enum: "accept", "cancel", "complete", "dispatch", "fail",
-             * "hold", "mark_no_show", "mark_packed", "mark_picked", "mark_preparing",
-             * "mark_ready", "release_hold", "schedule", "start". anyOf[1][] (Value): string. Value
-             * enum: "accept", "cancel", "complete", "dispatch", "fail", "hold", "mark_no_show",
-             * "mark_packed", "mark_picked", "mark_preparing", "mark_ready", "release_hold",
-             * "schedule", "start". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"accept"
-                | "cancel"
-                | "complete"
-                | "dispatch"
-                | "fail"
-                | "hold"
-                | "mark_no_show"
-                | "mark_packed"
-                | "mark_picked"
-                | "mark_preparing"
-                | "mark_ready"
-                | "release_hold"
-                | "schedule"
-                | "start"
-                | (string & {})>)
-                | (null));
-            /**
-             * When the fulfillment entered a terminal state: completed, canceled, failed, or
-             * no_show. This records the state transition; completed_at records completion evidence
-             * supplied for the fulfillment. anyOf[1] (Value): string. When the fulfillment entered
-             * a terminal state: completed, canceled, failed, or no_show. This records the state
-             * transition; completed_at records completion evidence supplied for the fulfillment.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "terminal_at"?: ((string) | (null));
-            /**
-             * How the items are delivered: shipment, pickup, local delivery, digital delivery, or
-             * service. Value enum: "shipment", "pickup", "local_delivery", "digital", "service",
-             * "handover". anyOf[1] (Value): string. How the items are delivered: shipment, pickup,
-             * local delivery, digital delivery, or service. Value enum: "shipment", "pickup",
-             * "local_delivery", "digital", "service", "handover". anyOf[2] (Value): null.
-             */
-            "type"?: (("shipment" | "pickup" | "local_delivery" | "digital" | "service" | "handover" | (string & {}))
-                | (null));
-            /**
-             * When the fulfillment was last updated, in RFC3339 format. anyOf[1] (Value): string.
-             * When the fulfillment was last updated, in RFC3339 format. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Monotonic fulfillment version for expected_version checks. anyOf[1] (Value):
-             * integer. Monotonic fulfillment version for expected_version checks. Format: uint64.
-             * minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "fulfillment.updated". */
-    "event_type"?: "fulfillment.updated";
-});
-export type FulfillmentsAcceptParams = (InputValue<AcceptFulfillmentRequestInput>
-    | {
-    "buyer_notification_behavior"?: never;
-    "expected_version"?: never;
-    "occurred_at"?: never;
-    "reason_message"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type FulfillmentsCancelParams = (InputValue<CancelFulfillmentRequestInput>
-    | {
-    "buyer_notification_behavior"?: never;
-    "expected_version"?: never;
-    "occurred_at"?: never;
-    "reason_message"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type FulfillmentsCompleteParams = (InputValue<CompleteFulfillmentRequestInput>
-    | {
-    "allow_refunded_units"?: never;
-    "buyer_notification_behavior"?: never;
-    "expected_version"?: never;
-    "occurred_at"?: never;
-    "reason_message"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type FulfillmentsCreateParams = (CreateFulfillmentRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
