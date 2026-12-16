@@ -162,6 +162,12 @@ jobs:
         with:
           node-version: "24"
           registry-url: https://registry.npmjs.org
+      - name: Install npm with staged publishing support
+        run: npm install --global npm@11.21.0 --ignore-scripts
+      - name: Verify npm supports staged publishing
+        run: |
+          npm --version
+          npm stage publish --help >/dev/null
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           artifact-ids: ${{ needs.prepare-js.outputs.artifact-id }}
@@ -172,11 +178,15 @@ jobs:
         run: |
           python3 scripts/verify-flint-js-release.py verify "$RELEASE_TAG" "$RUNNER_TEMP/flint-js"
           python3 scripts/scan-public-artifacts.py "$RUNNER_TEMP/flint-js"
-      - name: Publish the tested npm archive with provenance
+      # The trusted publisher allows staging only. A staged version goes live after the owner approves it
+      # on npmjs.com with two-factor authentication, which no workflow or agent can do.
+      - name: Stage the tested npm archive with provenance
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           DIST_TAG="$(python3 scripts/verify-flint-js-release.py registry "$RELEASE_TAG")"
           cd "$RUNNER_TEMP/flint-js"
-          npm publish "./flintpay-js-${RELEASE_TAG#js-v}.tgz" \
+          npm stage publish "./flintpay-js-${RELEASE_TAG#js-v}.tgz" \
             --ignore-scripts --access public --tag "$DIST_TAG" --provenance
+          printf '\nStaged @flintpay/js@%s under %s. It is not public until the owner approves it on npmjs.com.\n' \
+            "${RELEASE_TAG#js-v}" "$DIST_TAG" >> "$GITHUB_STEP_SUMMARY"
