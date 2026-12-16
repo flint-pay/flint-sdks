@@ -170,7 +170,7 @@ Before approving `npm-js` in **Actions → Publish SDKs → Review deployments**
 
 After the run stages the version, the owner reviews it under the package's staged versions on npmjs.com (or `npm stage list @flintpay/js`) and approves it there or with `npm stage approve <stage-id>`. Until then nothing is public. Approval publishes it under the tag it was staged with (`next` for prereleases).
 
-Push JS release tags one at a time, after the previous run finishes. Preparation refuses to start while another JS release is queued or running. Publication rechecks npm immediately before publishing and stops if the registry lookup fails, including if the package has not been bootstrapped. Prereleases go to `next` and stable releases advance `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
+Push JS release tags one at a time, after the previous version is approved or rejected on npm, not just after its run finishes. `npm stage list @flintpay/js` must be empty before the next tag. Approval applies the staged tag without the workflow's version check, so approving an older stable version after a newer one would move `latest` backward. Preparation refuses to start while another JS release is queued or running. Staging rechecks npm immediately before it runs and stops if the registry lookup fails, including if the package has not been bootstrapped. Prereleases go to `next` and stable releases advance `latest`. Generated SDK releases continue to use `v*` tags and their own `npm` environment.
 
 ```sh
 npm view @flintpay/js@next version dist.integrity
