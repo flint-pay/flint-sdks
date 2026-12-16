@@ -14,7 +14,7 @@
     "repository": "https://github.com/flint-pay/flint",
     "revision": "daaf00035525989914f5681491cd2fb9712bd292",
     "path": "web/libs/flint-js",
-    "sha256": "0cf54cd58785bc0084bf07ade422b578a14f5db55938267945ee0c18a38fa6ea",
+    "sha256": "71623387a0d46639050c31a4017b2fcf41ebb020617b8d70be47a28849324f0f",
     "onMain": true
   }
 }

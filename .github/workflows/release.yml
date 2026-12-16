@@ -172,6 +172,8 @@ jobs:
         with:
           artifact-ids: ${{ needs.prepare-js.outputs.artifact-id }}
           path: ${{ runner.temp }}/flint-js
+          # Downloads by ID otherwise land in a subdirectory named after the artifact.
+          merge-multiple: true
       - name: Verify and scan the downloaded archive
         env:
           RELEASE_TAG: ${{ github.ref_name }}
