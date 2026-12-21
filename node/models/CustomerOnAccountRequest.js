@@ -1,7 +1,7 @@
-import { d9141 as c0, d9143 as c1 } from '../descriptors/data/412.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
-import { d9141 as d9141 } from '../descriptors/data/412.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d9139 as c0, d9141 as c1 } from '../descriptors/data/412.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d9139 as d9139 } from '../descriptors/data/412.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9141;
+const read = d9139;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CustomerOnAccountRequest"]:c0(),["SharedCodec800"]:c1()}); }
 export { codec as _validate };

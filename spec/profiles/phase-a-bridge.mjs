@@ -243,9 +243,18 @@ export function applyPhaseABridge(api) {
     schemas[name].properties.billing_starts.enum.push("next_renewal", "period_end");
   }
 
-  // Endpoint tests keep their flat delivery-attempt fields. Listener tests
-  // can omit the legacy discriminator and still carry the event ID.
-  schemas.WebhookStreamTestEvent.not = { required: ["webhook_delivery_attempt_id"] };
+  // Retained replies include the listener discriminator. The combined result
+  // always has an event ID, and may include details of an attempted delivery.
+  const testEvent = schemas.WebhookTestEventResponse.properties.data;
+  schemas.WebhookTestEvent = {
+    type: "object",
+    properties: {
+      ...schemas.WebhookDeliveryAction.properties,
+      delivery_method: schemas.WebhookStreamTestEvent.properties.delivery_method,
+    },
+    required: ["webhook_event_id"],
+  };
+  schemas.WebhookTestEventResponse.properties.data = { ...ref("WebhookTestEvent"), description: testEvent.description };
 
   const tenderModels = [
     "ReturnRefundTenderEstimate",
@@ -297,7 +306,14 @@ export function applyPhaseABridge(api) {
   schemas.OrderSettlementAmounts.properties.remaining_refundable_money = ref("Money");
   schemas.BuyerInvoice.properties.last_payment_error = ref("BuyerPaymentErrorSummary");
   schemas.ShopListing.properties.resolved_image = ref("Image");
-  schemas.OrderGiftCardSelection.properties.status = { ...schemas.GiftCard.properties.status };
+  const giftCardStatus = schemas.GiftCard.properties.status;
+  schemas.OrderGiftCardSelection.properties.status = {
+    ...giftCardStatus,
+    description: "Lifecycle status. Null when the customer who applied the card no longer owns it.",
+    enum: [...giftCardStatus.enum, null],
+    type: ["string", "null"],
+    "x-enum-descriptions": [...giftCardStatus["x-enum-descriptions"], ""],
+  };
 
   const billingContact = structuredClone(schemas.CheckoutBillingContact);
   billingContact.properties.name.type = ["string", "null"];
@@ -305,6 +321,19 @@ export function applyPhaseABridge(api) {
   for (const name of ["Order", "DeliverySelectionOrder", "WebhookOrder"]) {
     const properties = schemas[name].properties;
     properties.billing_contact = { ...properties.checkout_billing_contact, ...ref("BillingContact") };
+  }
+
+  // Old idempotent order replies can predate the carry-out discriminator.
+  const legacyCarryOut = {
+    type: "object",
+    additionalProperties: false,
+    properties: { location_id: schemas.OrderHandover.properties.location_id },
+    required: ["location_id"],
+    not: { required: ["type"] },
+  };
+  for (const name of ["Order", "DeliverySelectionOrder"]) {
+    const { $ref, ...annotations } = schemas[name].properties.handover;
+    schemas[name].properties.handover = { ...annotations, anyOf: [{ $ref }, legacyCarryOut] };
   }
 
   for (const name of ["DeliveryQuote", "CheckoutDerivedDeliveryResource"]) {

@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# SetupCollectionStripePreviousAttributes to OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown
+# CheckoutSubscriptionPricePhasePreviousAttributes to BillingContactPreviousAttributes
 
-- [SetupCollectionStripePreviousAttributes](SetupCollectionStripePreviousAttributes.md)
-- [SetupCollectionPreviousAttributes](SetupCollectionPreviousAttributes.md)
-- [SubscriptionIntervalOptionPreviousAttributes](SubscriptionIntervalOptionPreviousAttributes.md)
-- [SubscriptionEndAfterCyclesPreviousAttributes](SubscriptionEndAfterCyclesPreviousAttributes.md)
-- [SubscriptionGiftRecipientPreviousAttributes](SubscriptionGiftRecipientPreviousAttributes.md)
-- [CheckoutSubscriptionTermsPreviousAttributesLineItemsItem](CheckoutSubscriptionTermsPreviousAttributesLineItemsItem.md)
 - [CheckoutSubscriptionPricePhasePreviousAttributes](CheckoutSubscriptionPricePhasePreviousAttributes.md)
 - [CheckoutSubscriptionRecurringShippingPreviousAttributes](CheckoutSubscriptionRecurringShippingPreviousAttributes.md)
 - [CheckoutSubscriptionTermsPreviousAttributes](CheckoutSubscriptionTermsPreviousAttributes.md)
@@ -102,4 +96,10 @@
 - [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemText](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemText.md)
 - [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemTextarea](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemTextarea.md)
 - [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown.md)
+- [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemCheckbox.md)
+- [WebhookSnapshotFulfillment](WebhookSnapshotFulfillment.md)
+- [OrderPlacedOnAccountEventDataObject](OrderPlacedOnAccountEventDataObject.md)
+- [OrderAuthorizationAmountsPreviousAttributes](OrderAuthorizationAmountsPreviousAttributes.md)
+- [OrderGiftCardSelectionPreviousAttributes](OrderGiftCardSelectionPreviousAttributes.md)
+- [BillingContactPreviousAttributes](BillingContactPreviousAttributes.md)
 

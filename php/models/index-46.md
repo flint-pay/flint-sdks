@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionGiftRecipient to OrderEditChargeRefund
+# SubscriptionLineItem to OrderEdit
 
-- [SubscriptionGiftRecipient](SubscriptionGiftRecipient.md)
-- [SubscriptionInventoryWait](SubscriptionInventoryWait.md)
 - [SubscriptionLineItem](SubscriptionLineItem.md)
 - [SubscriptionPausedDeliveryHold](SubscriptionPausedDeliveryHold.md)
 - [CardDetails](CardDetails.md)
@@ -102,4 +100,6 @@
 - [BuyerSubscription](BuyerSubscription.md)
 - [OrderEditLineAddition](OrderEditLineAddition.md)
 - [OrderEditChargeRefund](OrderEditChargeRefund.md)
+- [OrderEditLineRemoval](OrderEditLineRemoval.md)
+- [OrderEdit](OrderEdit.md)
 

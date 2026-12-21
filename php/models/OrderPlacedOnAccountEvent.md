@@ -324,7 +324,7 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.
 
-Field definitions: [shared fields](OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataobjecthandover).
+Field definitions: [shared fields](DeliverySelectionOrderInput.md#deliveryselectionorderinputhandover).
 
 ### OrderPlacedOnAccountEvent.data fields 1.object.handover variant 1: `type` = `"carry_out"`
 
@@ -557,7 +557,7 @@ anyOf variant 2.
 | `is_frozen` | Optional | boolean or null | Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. `is_frozen`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesavailable_store_credit-variant-1-fields-1is_frozen). |
 | `last4` | Optional | string or null | Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. `last4`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesavailable_store_credit-variant-1-fields-1last4). |
 | `requires_authorization` | Optional | boolean or null | Whether the card's current code must be applied again before the order can use it. `requires_authorization`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesavailable_store_credit-variant-1-fields-1requires_authorization). |
-| `status` | Optional | string or null | Where the card is in its lifecycle. Only an `active` card can be spent. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`. `status`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesavailable_store_credit-variant-1-fields-1status). |
+| `status` | Optional | string or null | Lifecycle status. Null when the customer who applied the card no longer owns it. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`. `status`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesavailable_store_credit-variant-1-fields-1status). |
 
 ### OrderPlacedOnAccountEvent.data fields 1.previous_attributes.available_store_credit variant 1.[] fields 1.gift_card_id
 
@@ -619,15 +619,15 @@ anyOf variant 2.
 
 ### OrderPlacedOnAccountEvent.data fields 1.previous_attributes.available_store_credit variant 1.[] fields 1.status variant 1
 
-anyOf variant 1: Where the card is in its lifecycle. Only an `active` card can be spent..
+anyOf variant 1: Lifecycle status. Null when the customer who applied the card no longer owns it..
 
-- Value shape: string. Where the card is in its lifecycle. Only an `active` card can be spent. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`.
+- Value shape: string. Lifecycle status. Null when the customer who applied the card no longer owns it. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`.
 
 ### OrderPlacedOnAccountEvent.data fields 1.previous_attributes.available_store_credit variant 1.[] fields 1.status variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Where the card is in its lifecycle. Only an `active` card can be spent. 
+- Value shape: null. Lifecycle status. Null when the customer who applied the card no longer owns it. 
 
 ### OrderPlacedOnAccountEvent.data fields 1.previous_attributes.buyer_contact
 

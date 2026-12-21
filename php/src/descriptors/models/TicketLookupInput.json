@@ -1,1 +1,1 @@
-{"shared":"TicketLookup","dependencies":["CheckoutBuyerContact","DeferredPromotion","ExpandedOrderSummary","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1879","SharedCodec3332","SharedCodec3345","SignedMoney","TicketLookup","TicketLookupEvent"]}
+{"shared":"TicketLookup","dependencies":["CheckoutBuyerContact","DeferredPromotion","ExpandedOrderSummary","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1884","SharedCodec3336","SharedCodec3349","SignedMoney","TicketLookup","TicketLookupEvent"]}

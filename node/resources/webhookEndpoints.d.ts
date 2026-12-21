@@ -3,7 +3,6 @@ import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { SignedWebhookEndpointDelivery, SignedWebhookEndpointDeliveryResponse } from '../declarations/types-75.js';
 import type {
-    WebhookDeliveryAction,
     WebhookEndpoint,
     WebhookEndpointListResponse,
     WebhookEndpointResponse,
@@ -18,10 +17,9 @@ import type {
     WebhookEndpointsListParams,
     WebhookEndpointsRotateSecretParams,
     WebhookEndpointsSignDeliveryParams,
-    WebhookEndpointsUpdateParams,
-    WebhookStreamTestEvent
+    WebhookEndpointsUpdateParams
 } from '../declarations/types-86.js';
-import type { WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+import type { WebhookTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -40,17 +38,14 @@ export type {
     WebhookEndpointsCreateParams,
     WebhookEndpointWithSecret,
     WebhookEndpointWithSecretResponse,
-    WebhookDeliveryAction,
     WebhookEndpoint,
     WebhookEndpointResponse,
     WebhookEndpointListResponse,
-    WebhookDeliveryActionResponse,
     UpdateWebhookEndpointRequestInput
 } from '../declarations/types-85.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     WebhookEndpointsCreateTestEventParams,
-    WebhookStreamTestEvent,
     WebhookEndpointsDeleteParams,
     WebhookEndpointsGetParams,
     WebhookEndpointsListParams,
@@ -59,7 +54,7 @@ export type {
     WebhookEndpointsUpdateParams,
     WebhookSigningMethodInput
 } from '../declarations/types-86.js';
-export type { WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { WebhookTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     SignedWebhookEndpointDelivery,
     SignedWebhookEndpointDeliveryResponse,
@@ -120,15 +115,7 @@ export interface WebhookEndpointsResource {
  * client.webhookEndpoints.createTestEvent("whep_01KEZF7C006FXYTAJRZCGCBJTN", {event_type:
  * "payment_intent.succeeded"}, { idempotencyKey: idempotencyKey })
  */
-    createTestEvent(webhook_endpoint_id: InputValue<string>, params: WebhookEndpointsCreateTestEventParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<(((WebhookDeliveryAction) | (WebhookStreamTestEvent) | (Record<string, unknown>)))
-        & {
-        "webhook_event_id": string;
-    }, (WebhookTestEventResponse)
-        & ({
-        "data": {
-            "webhook_event_id": string;
-        };
-    })>>;
+    createTestEvent(webhook_endpoint_id: InputValue<string>, params: WebhookEndpointsCreateTestEventParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<WebhookTestEvent, WebhookTestEventResponse>>;
     /**
  * Permanently deletes the webhook endpoint and returns it with status deleted. Its pending
  * deliveries are suppressed. The endpoint cannot be retrieved afterward, and its past deliveries

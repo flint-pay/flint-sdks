@@ -1,7 +1,7 @@
-import { d8935 as c0, d8930 as c1, d8931 as c2, d8942 as c3, d8943 as c4, d8944 as c5 } from '../descriptors/data/401.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
-import { d8935 as d8935 } from '../descriptors/data/401.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8933 as c0, d8928 as c1, d8929 as c2, d8940 as c3, d8941 as c4, d8942 as c5 } from '../descriptors/data/401.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d8933 as d8933 } from '../descriptors/data/401.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8935;
+const read = d8933;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CheckoutSubscriptionTermsRequest"]:c0(),["SharedCodec264"]:c1(),["SharedCodec265"]:c2(),["SharedCodec361"]:c3(),["SharedCodec362"]:c4(),["SubscriptionPlanChangeLineItemRequest"]:c5()}); }
 export { codec as _validate };

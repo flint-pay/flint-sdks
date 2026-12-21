@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# MerchantReadiness to ResourceTimelineEntriesItemImageMutation
+# BuyerReturnResolutionAdjustment to PublicShopCategory
 
-- [MerchantReadiness](MerchantReadiness.md)
-- [Merchant](Merchant.md)
-- [MerchantBillingBalance](MerchantBillingBalance.md)
-- [MerchantBillingInvoiceLineItem](MerchantBillingInvoiceLineItem.md)
-- [MerchantBillingInvoice](MerchantBillingInvoice.md)
 - [BuyerReturnResolutionAdjustment](BuyerReturnResolutionAdjustment.md)
 - [BuyerReturnResolutionExecutionBlocker](BuyerReturnResolutionExecutionBlocker.md)
 - [BuyerReturnResolution](BuyerReturnResolution.md)
@@ -15,8 +10,6 @@
 - [OrderReadCustomFieldAnswersItemTextarea](OrderReadCustomFieldAnswersItemTextarea.md)
 - [OrderReadCustomFieldAnswersItemDropdown](OrderReadCustomFieldAnswersItemDropdown.md)
 - [OrderReadCustomFieldAnswersItemCheckbox](OrderReadCustomFieldAnswersItemCheckbox.md)
-- [OrderReadHandoverCarryOut](OrderReadHandoverCarryOut.md)
-- [OrderReadHandoverPickup](OrderReadHandoverPickup.md)
 - [OrderReadSettlementAmountsDisputeLostMoney](OrderReadSettlementAmountsDisputeLostMoney.md)
 - [OrderReadSettlementAmountsDisputedMoney](OrderReadSettlementAmountsDisputedMoney.md)
 - [OrderReadSettlementAmountsExchangeRefundableMoney](OrderReadSettlementAmountsExchangeRefundableMoney.md)
@@ -102,4 +95,11 @@
 - [ResourceTimelineEntriesItemWebhookEvent](ResourceTimelineEntriesItemWebhookEvent.md)
 - [ResourceTimelineEntriesItemWebhookDeliveryAttempt](ResourceTimelineEntriesItemWebhookDeliveryAttempt.md)
 - [ResourceTimelineEntriesItemImageMutation](ResourceTimelineEntriesItemImageMutation.md)
+- [ResourceTimelinePoolAttestationEntry](ResourceTimelinePoolAttestationEntry.md)
+- [ResourceTimelineLicenseKeyRestrictionChangeEntry](ResourceTimelineLicenseKeyRestrictionChangeEntry.md)
+- [ResourceTimeline](ResourceTimeline.md)
+- [RiskAttribute](RiskAttribute.md)
+- [RiskAttributeRegistry](RiskAttributeRegistry.md)
+- [PublicShopListing](PublicShopListing.md)
+- [PublicShopCategory](PublicShopCategory.md)
 

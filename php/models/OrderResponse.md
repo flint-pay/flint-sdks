@@ -50,7 +50,7 @@ Resource, collection, or operation result returned by this request. A customer's
 | `gift_card_tender_enabled` | Required | boolean | Whether gift cards can pay for this order now. Gift cards pay only USD orders that still accept changes, are not subscription purchases, and whose merchant has at least one gift card that is not closed in this environment. Gift cards cannot fund gift card purchases; this is false when those purchases leave no amount eligible for gift card tender. Recomputed on each read; a spent but open card still counts. |
 | `gift_cards` | Required | Array of [OrderGiftCardSelection](../models/OrderGiftCardSelection.md#ordergiftcardselection) | Gift cards available to pay the order, with each card's available balance. `gift_cards[]`: [field definitions](../models/OrderResponse.md#orderresponsedataavailable_store_credit). |
 | `governing_delivery_selection_id` | Required | string or null | ID of the delivery selection that governs this order, including pickup choices without a delivery destination: the checkout's provisional selection before payment, and the selection a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}. Null when no selection governs the order. While set, change the destination through the delivery selection. Example: `"dsel_01KEZF7C00QC35XBXVXQSCEB2D"`. |
-| `handover` | Optional | object and ([OrderHandoverCarryOut](../models/OrderHandoverCarryOut.md#orderhandovercarryout) or [OrderHandoverPickup](../models/OrderHandoverPickup.md#orderhandoverpickup)) | How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. How the buyer receives goods at a location in place of a delivery selection. `handover`: [declared alternatives](../models/OrderResponse.md#orderresponsedatahandover). |
+| `handover` | Optional | Alternative shapes (see declared variants) | How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. `handover`: [declared alternatives](../models/OrderResponse.md#orderresponsedatahandover). |
 | `has_unshipped_quantity` | Optional | boolean | Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. |
 | `internal_note` | Optional | string | A note for your team. Buyer reads leave it out. |
 | `inventory_exception_reason` | Optional | string | Why inventory could not be committed after payment. The cause remains after resolution. Omitted when no reason was recorded. Unrecognized reasons are returned as other; new values may be added. Values: `"inventory_deduction_failed"`, `"inventory_handoff_failed"`, `"auto_refund_required"`, `"auto_refund_failed"`, `"policy_resolution_failed"`, `"other"`. |
@@ -256,7 +256,7 @@ A gift card available to pay an order, with its available balance and the last f
 | `is_frozen` | Optional | boolean | Whether the card is frozen, by the merchant or by a dispute on a payment that funded it. A frozen card offers no value for a new payment, so available_money is zero. A reservation made before the freeze can still capture. Can be true when the selected card also needs its current code. Example: `false`. |
 | `last4` | Required | string | Last four characters of the code selected on the order. After replacement, these stay the same until the current code is applied again. |
 | `requires_authorization` | Required | boolean | Whether the card's current code must be applied again before the order can use it. |
-| `status` | Optional | string | Where the card is in its lifecycle. Only an `active` card can be spent. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`. |
+| `status` | Optional | string or null | Lifecycle status. Null when the customer who applied the card no longer owns it. Values: `"pending"`, `"active"`, `"frozen"`, `"closed"`, `null`. |
 
 ### OrderResponse.data.billing_contact
 
@@ -695,21 +695,32 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 ### OrderResponse.data.handover
 
-How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. How the buyer receives goods at a location in place of a delivery selection.
+How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.
 
-Field definitions: [shared fields](OrderHandoverInput.md#orderhandoverinput).
+Field definitions: [shared fields](DeliverySelectionOrderInput.md#deliveryselectionorderinputhandover).
 
 ### OrderResponse.data.handover variant 1: `type` = `"carry_out"`
 
-oneOf with type: "carry_out": How the buyer receives goods at a location in place of a delivery selection..
+anyOf OrderHandover: How the buyer receives goods at a location in place of a delivery selection.; oneOf with type: "carry_out": How the buyer receives goods at a location in place of a delivery selection..
 
+- Required: `type`.
+- Optional: `timezone`, `window_end_at`, `window_start_at`.
 - Constraints for `type`: Values: `"carry_out"`.
 
 ### OrderResponse.data.handover variant 2: `type` = `"pickup"`
 
-oneOf with type: "pickup": How the buyer receives goods at a location in place of a delivery selection..
+anyOf OrderHandover: How the buyer receives goods at a location in place of a delivery selection.; oneOf with type: "pickup": How the buyer receives goods at a location in place of a delivery selection..
 
+- Required: `type`.
+- Optional: `timezone`, `window_end_at`, `window_start_at`.
 - Constraints for `type`: Values: `"pickup"`.
+
+### OrderResponse.data.handover variant 3
+
+anyOf variant 2.
+
+- Condition: not (present(`type`)).
+- Undeclared: `timezone`, `type`, `window_end_at`, `window_start_at`.
 
 ### OrderResponse.data.inventory_routing_source
 

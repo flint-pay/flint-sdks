@@ -14,4 +14,4 @@ const result = await client.webhookEndpoints.createTestEvent(
   },
   { idempotencyKey: idempotencyKey },
 );
-console.log(result);
+console.log(result.webhook_event_id);

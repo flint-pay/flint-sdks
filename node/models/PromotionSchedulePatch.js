@@ -1,7 +1,7 @@
-import { d1838 as c0 } from '../descriptors/data/92.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
-import { d1838 as d1838 } from '../descriptors/data/92.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d1839 as c0 } from '../descriptors/data/92.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d1839 as d1839 } from '../descriptors/data/92.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1838;
+const read = d1839;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["PromotionSchedulePatch"]:c0()}); }
 export { codec as _validate };

@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# PromotionArchivedMerchantEventDataObjectApplicationMethodBuyXGetY to PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes
+# PromotionArchivedMerchantEventDataPreviousAttributes to PromotionCodeCreatedMerchantEventRequest
 
-- [PromotionArchivedMerchantEventDataObjectApplicationMethodBuyXGetY](PromotionArchivedMerchantEventDataObjectApplicationMethodBuyXGetY.md)
-- [PromotionArchivedMerchantEventDataObject](PromotionArchivedMerchantEventDataObject.md)
-- [PromotionCodesSummaryPreviousAttributes](PromotionCodesSummaryPreviousAttributes.md)
-- [PromotionCombinesWithPreviousAttributes](PromotionCombinesWithPreviousAttributes.md)
-- [PromotionExclusivityPreviousAttributes](PromotionExclusivityPreviousAttributes.md)
-- [PromotionSchedulePreviousAttributes](PromotionSchedulePreviousAttributes.md)
 - [PromotionArchivedMerchantEventDataPreviousAttributes](PromotionArchivedMerchantEventDataPreviousAttributes.md)
 - [PromotionArchivedMerchantEventData](PromotionArchivedMerchantEventData.md)
 - [PromotionArchivedMerchantEventRequest](PromotionArchivedMerchantEventRequest.md)
@@ -102,4 +96,10 @@
 - [PromotionCodeArchivedMerchantEvent](PromotionCodeArchivedMerchantEvent.md)
 - [PromotionCodeArchivedInstalledMerchantsEventDataObject](PromotionCodeArchivedInstalledMerchantsEventDataObject.md)
 - [PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes](PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes.md)
+- [PromotionCodeArchivedInstalledMerchantsEventData](PromotionCodeArchivedInstalledMerchantsEventData.md)
+- [PromotionCodeArchivedInstalledMerchantsEventSource](PromotionCodeArchivedInstalledMerchantsEventSource.md)
+- [PromotionCodeArchivedInstalledMerchantsEvent](PromotionCodeArchivedInstalledMerchantsEvent.md)
+- [PromotionCodeCreatedMerchantEventDataObject](PromotionCodeCreatedMerchantEventDataObject.md)
+- [PromotionCodeCreatedMerchantEventData](PromotionCodeCreatedMerchantEventData.md)
+- [PromotionCodeCreatedMerchantEventRequest](PromotionCodeCreatedMerchantEventRequest.md)
 

@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentMethod to ReadinessRecommendation
+# BrandingSettings to MerchantBillingInvoice
 
-- [PaymentMethod](PaymentMethod.md)
-- [PayoutDestination](PayoutDestination.md)
-- [WebhookEndpoint](WebhookEndpoint.md)
-- [LicenseKeyRestriction](LicenseKeyRestriction.md)
-- [LicenseKey](LicenseKey.md)
 - [BrandingSettings](BrandingSettings.md)
 - [CheckoutSettingsDefaultDeliveryMethodsAllActive](CheckoutSettingsDefaultDeliveryMethodsAllActive.md)
 - [CheckoutSettingsDefaultDeliveryMethodsListed](CheckoutSettingsDefaultDeliveryMethodsListed.md)
@@ -102,4 +97,9 @@
 - [CapabilityReadiness](CapabilityReadiness.md)
 - [ReadinessAxis](ReadinessAxis.md)
 - [ReadinessRecommendation](ReadinessRecommendation.md)
+- [MerchantReadiness](MerchantReadiness.md)
+- [Merchant](Merchant.md)
+- [MerchantBillingBalance](MerchantBillingBalance.md)
+- [MerchantBillingInvoiceLineItem](MerchantBillingInvoiceLineItem.md)
+- [MerchantBillingInvoice](MerchantBillingInvoice.md)
 

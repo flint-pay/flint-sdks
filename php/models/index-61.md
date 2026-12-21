@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemption to BuyerPaymentMethod
+# RiskList to LicenseKey
 
-- [CreateReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemption](CreateReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemption.md)
-- [CreateReturnPreviewResponseDataResolutionResolution](CreateReturnPreviewResponseDataResolutionResolution.md)
-- [CreateReturnPreviewResponseDataResolution](CreateReturnPreviewResponseDataResolution.md)
-- [ReturnBalancePaymentLink](ReturnBalancePaymentLink.md)
 - [RiskList](RiskList.md)
 - [RiskListItem](RiskListItem.md)
 - [RiskListItemAddition](RiskListItemAddition.md)
@@ -96,10 +92,14 @@
 - [TaxRegistration](TaxRegistration.md)
 - [WebhookDelivery](WebhookDelivery.md)
 - [WebhookEndpointWithSecret](WebhookEndpointWithSecret.md)
-- [WebhookDeliveryAction](WebhookDeliveryAction.md)
-- [WebhookStreamTestEvent](WebhookStreamTestEvent.md)
+- [WebhookTestEvent](WebhookTestEvent.md)
 - [WorkloadIdentityCreator](WorkloadIdentityCreator.md)
 - [WorkloadIdentity](WorkloadIdentity.md)
 - [DeliveryRateCallback](DeliveryRateCallback.md)
 - [BuyerPaymentMethod](BuyerPaymentMethod.md)
+- [PaymentMethod](PaymentMethod.md)
+- [PayoutDestination](PayoutDestination.md)
+- [WebhookEndpoint](WebhookEndpoint.md)
+- [LicenseKeyRestriction](LicenseKeyRestriction.md)
+- [LicenseKey](LicenseKey.md)
 

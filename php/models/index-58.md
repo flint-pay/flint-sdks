@@ -1,11 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnPreviewResponseDataResolutionResolution to Reader
+# BuyerSubscriptionPreviewResponseDataDeliveryOptions to RefundWithGiftCardCodesAmountMoney
 
-- [BuyerReturnPreviewResponseDataResolutionResolution](BuyerReturnPreviewResponseDataResolutionResolution.md)
-- [BuyerReturnPreviewResponseDataResolution](BuyerReturnPreviewResponseDataResolution.md)
-- [BuyerSubscriptionPaymentRetry](BuyerSubscriptionPaymentRetry.md)
-- [SubscriptionDeliveryOption](SubscriptionDeliveryOption.md)
 - [BuyerSubscriptionPreviewResponseDataDeliveryOptions](BuyerSubscriptionPreviewResponseDataDeliveryOptions.md)
 - [SubscriptionRenewalEstimateDiscount](SubscriptionRenewalEstimateDiscount.md)
 - [SubscriptionRenewalEstimateLineItem](SubscriptionRenewalEstimateLineItem.md)
@@ -102,4 +98,8 @@
 - [Promotion](Promotion.md)
 - [ReaderConnectivity](ReaderConnectivity.md)
 - [Reader](Reader.md)
+- [ReaderConnectionSessionStripe](ReaderConnectionSessionStripe.md)
+- [ReaderConnectionSessionClientSession](ReaderConnectionSessionClientSession.md)
+- [ReaderConnectionSession](ReaderConnectionSession.md)
+- [RefundWithGiftCardCodesAmountMoney](RefundWithGiftCardCodesAmountMoney.md)
 

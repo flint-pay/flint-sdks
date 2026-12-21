@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox to OrderEditCanceledInstalledMerchantsEvent
+# OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText to OrderEditCompletedInstalledMerchantsEventDataObject
 
-- [OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox](OrderPaidMerchantEventDataObjectCustomFieldAnswersItemCheckbox.md)
-- [OrderPaidMerchantEventDataObject](OrderPaidMerchantEventDataObject.md)
-- [OrderPaidMerchantEventDataPreviousAttributes](OrderPaidMerchantEventDataPreviousAttributes.md)
-- [OrderPaidMerchantEventData](OrderPaidMerchantEventData.md)
-- [OrderPaidMerchantEventRequest](OrderPaidMerchantEventRequest.md)
-- [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemText.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemTextarea](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemTextarea.md)
 - [OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemDropdown](OrderPaidInstalledMerchantsEventDataObjectCustomFieldAnswersItemDropdown.md)
@@ -102,4 +96,10 @@
 - [OrderEditCanceledInstalledMerchantsEventData](OrderEditCanceledInstalledMerchantsEventData.md)
 - [OrderEditCanceledInstalledMerchantsEventSource](OrderEditCanceledInstalledMerchantsEventSource.md)
 - [OrderEditCanceledInstalledMerchantsEvent](OrderEditCanceledInstalledMerchantsEvent.md)
+- [OrderEditCompletedMerchantEventDataObject](OrderEditCompletedMerchantEventDataObject.md)
+- [OrderEditCompletedMerchantEventDataPreviousAttributes](OrderEditCompletedMerchantEventDataPreviousAttributes.md)
+- [OrderEditCompletedMerchantEventData](OrderEditCompletedMerchantEventData.md)
+- [OrderEditCompletedMerchantEventRequest](OrderEditCompletedMerchantEventRequest.md)
+- [OrderEditCompletedMerchantEvent](OrderEditCompletedMerchantEvent.md)
+- [OrderEditCompletedInstalledMerchantsEventDataObject](OrderEditCompletedInstalledMerchantsEventDataObject.md)
 

@@ -19,5 +19,5 @@ $idempotencyKey = bin2hex(random_bytes(16));
 $result = $client->webhookEndpoints->createTestEvent('whep_01KEZF7C006FXYTAJRZCGCBJTN', [
   'event_type' => 'payment_intent.succeeded',
 ], new RequestOptions(idempotencyKey: $idempotencyKey));
-echo json_encode($result, JSON_THROW_ON_ERROR) . PHP_EOL;
+echo $result->webhook_event_id . PHP_EOL;
 $client->close();

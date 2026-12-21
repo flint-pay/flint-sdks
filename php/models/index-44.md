@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# GiftCardFundingLossResolution to TaxJurisdiction
+# GiftCardFundingLossResolution to TaxCalculationRequest
 
 - [GiftCardFundingLossResolution](GiftCardFundingLossResolution.md)
 - [GiftCardFundingDispute](GiftCardFundingDispute.md)
@@ -74,8 +74,6 @@
 - [OrderGiftCardAllocation](OrderGiftCardAllocation.md)
 - [OrderGiftCardEstimate](OrderGiftCardEstimate.md)
 - [OrderGiftCardSettlement](OrderGiftCardSettlement.md)
-- [OrderHandoverCarryOut](OrderHandoverCarryOut.md)
-- [OrderHandoverPickup](OrderHandoverPickup.md)
 - [InventoryRoutingSource](InventoryRoutingSource.md)
 - [InvoiceSettlementAmounts](InvoiceSettlementAmounts.md)
 - [ExpandedInvoiceSummary](ExpandedInvoiceSummary.md)
@@ -102,4 +100,6 @@
 - [OrderLineSubscriptionOfferDiscount](OrderLineSubscriptionOfferDiscount.md)
 - [OrderLineSubscriptionOfferSummary](OrderLineSubscriptionOfferSummary.md)
 - [TaxJurisdiction](TaxJurisdiction.md)
+- [TaxComponentRequest](TaxComponentRequest.md)
+- [TaxCalculationRequest](TaxCalculationRequest.md)
 

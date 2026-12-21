@@ -34,7 +34,7 @@ namespace Flint;
  * @property-read bool $gift_card_tender_enabled
  * @property-read list<OrderGiftCardSelection> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
- * @property-read OrderReadHandoverCarryOut|OrderReadHandoverPickup|\stdClass|null $handover
+ * @property-read mixed $handover
  * @property-read ?bool $has_unshipped_quantity
  * @property-read ?string $internal_note
  * @property-read ?string $inventory_exception_reason
@@ -247,10 +247,10 @@ final class OrderRead extends Model {
      */
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
-    /** How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. How the buyer receives goods at a location in place of a delivery selection.
-     * @return OrderReadHandoverCarryOut|OrderReadHandoverPickup|\stdClass|null
+    /** How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. anyOf[1] (Value): {@see OrderHandover}. How the buyer receives goods at a location in place of a delivery selection. anyOf[2] (Value): object. anyOf[2].location_id (Required): string. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location.
+     * @return mixed
      */
-    public function getHandover(): OrderReadHandoverCarryOut|OrderReadHandoverPickup|\stdClass|null { return $this->get('handover'); }
+    public function getHandover(): mixed { return $this->get('handover'); }
     public function hasHandover(): bool { return $this->has('handover'); }
     /** Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status.
      * @return ?bool

@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# DisputeCreatedMerchantEventRequest to FulfillmentCompletedMerchantEventDataPreviousAttributes
+# DisputeInquiryClosedMerchantEventDataObject to FulfillmentCompletedInstalledMerchantsEventData
 
-- [DisputeCreatedMerchantEventRequest](DisputeCreatedMerchantEventRequest.md)
-- [DisputeCreatedMerchantEvent](DisputeCreatedMerchantEvent.md)
-- [DisputeCreatedInstalledMerchantsEventDataObject](DisputeCreatedInstalledMerchantsEventDataObject.md)
-- [DisputeCreatedInstalledMerchantsEventData](DisputeCreatedInstalledMerchantsEventData.md)
-- [DisputeCreatedInstalledMerchantsEventSource](DisputeCreatedInstalledMerchantsEventSource.md)
-- [DisputeCreatedInstalledMerchantsEvent](DisputeCreatedInstalledMerchantsEvent.md)
 - [DisputeInquiryClosedMerchantEventDataObject](DisputeInquiryClosedMerchantEventDataObject.md)
 - [SplitReversalReferencePreviousAttributes](SplitReversalReferencePreviousAttributes.md)
 - [DisputeInquiryClosedMerchantEventDataPreviousAttributes](DisputeInquiryClosedMerchantEventDataPreviousAttributes.md)
@@ -102,4 +96,10 @@
 - [FulfillmentCanceledInstalledMerchantsEvent](FulfillmentCanceledInstalledMerchantsEvent.md)
 - [FulfillmentCompletedMerchantEventDataObject](FulfillmentCompletedMerchantEventDataObject.md)
 - [FulfillmentCompletedMerchantEventDataPreviousAttributes](FulfillmentCompletedMerchantEventDataPreviousAttributes.md)
+- [FulfillmentCompletedMerchantEventData](FulfillmentCompletedMerchantEventData.md)
+- [FulfillmentCompletedMerchantEventRequest](FulfillmentCompletedMerchantEventRequest.md)
+- [FulfillmentCompletedMerchantEvent](FulfillmentCompletedMerchantEvent.md)
+- [FulfillmentCompletedInstalledMerchantsEventDataObject](FulfillmentCompletedInstalledMerchantsEventDataObject.md)
+- [FulfillmentCompletedInstalledMerchantsEventDataPreviousAttributes](FulfillmentCompletedInstalledMerchantsEventDataPreviousAttributes.md)
+- [FulfillmentCompletedInstalledMerchantsEventData](FulfillmentCompletedInstalledMerchantsEventData.md)
 

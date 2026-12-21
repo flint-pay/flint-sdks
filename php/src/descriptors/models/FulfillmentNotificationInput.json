@@ -1,1 +1,1 @@
-{"shared":"FulfillmentNotification","dependencies":["CheckoutBuyerContact","DeferredPromotion","FulfillmentNotification","MetadataMap","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1879","SharedCodec62","SharedCodec63","SignedMoney"]}
+{"shared":"FulfillmentNotification","dependencies":["CheckoutBuyerContact","DeferredPromotion","FulfillmentNotification","MetadataMap","MoneyValue","OrderSettlementAmounts","PricingAmounts","SharedCodec1884","SharedCodec62","SharedCodec63","SignedMoney"]}

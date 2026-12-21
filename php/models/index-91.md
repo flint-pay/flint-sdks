@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyPoolOutOfStockInstalledMerchantsEventSource to LoyaltyProgramUpdatedInstalledMerchantsEventSource
+# LicenseKeyPoolUpdatedMerchantEventRequest to LoyaltyRewardArchivedMerchantEventRequest
 
-- [LicenseKeyPoolOutOfStockInstalledMerchantsEventSource](LicenseKeyPoolOutOfStockInstalledMerchantsEventSource.md)
-- [LicenseKeyPoolOutOfStockInstalledMerchantsEvent](LicenseKeyPoolOutOfStockInstalledMerchantsEvent.md)
-- [LicenseKeyPoolUpdatedMerchantEventDataActor](LicenseKeyPoolUpdatedMerchantEventDataActor.md)
-- [LicenseKeyPoolUpdatedMerchantEventDataObject](LicenseKeyPoolUpdatedMerchantEventDataObject.md)
-- [LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes](LicenseKeyPoolUpdatedMerchantEventDataPreviousAttributes.md)
-- [LicenseKeyPoolUpdatedMerchantEventData](LicenseKeyPoolUpdatedMerchantEventData.md)
 - [LicenseKeyPoolUpdatedMerchantEventRequest](LicenseKeyPoolUpdatedMerchantEventRequest.md)
 - [LicenseKeyPoolUpdatedMerchantEvent](LicenseKeyPoolUpdatedMerchantEvent.md)
 - [LicenseKeyPoolUpdatedInstalledMerchantsEventDataActor](LicenseKeyPoolUpdatedInstalledMerchantsEventDataActor.md)
@@ -102,4 +96,10 @@
 - [LoyaltyProgramUpdatedInstalledMerchantsEventDataPreviousAttributes](LoyaltyProgramUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [LoyaltyProgramUpdatedInstalledMerchantsEventData](LoyaltyProgramUpdatedInstalledMerchantsEventData.md)
 - [LoyaltyProgramUpdatedInstalledMerchantsEventSource](LoyaltyProgramUpdatedInstalledMerchantsEventSource.md)
+- [LoyaltyProgramUpdatedInstalledMerchantsEvent](LoyaltyProgramUpdatedInstalledMerchantsEvent.md)
+- [LoyaltyRewardArchivedMerchantEventDataObject](LoyaltyRewardArchivedMerchantEventDataObject.md)
+- [LoyaltyRewardDiscountPreviousAttributes](LoyaltyRewardDiscountPreviousAttributes.md)
+- [LoyaltyRewardArchivedMerchantEventDataPreviousAttributes](LoyaltyRewardArchivedMerchantEventDataPreviousAttributes.md)
+- [LoyaltyRewardArchivedMerchantEventData](LoyaltyRewardArchivedMerchantEventData.md)
+- [LoyaltyRewardArchivedMerchantEventRequest](LoyaltyRewardArchivedMerchantEventRequest.md)
 

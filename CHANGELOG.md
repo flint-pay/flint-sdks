@@ -12,6 +12,10 @@ idempotent writes and webhook deliveries on existing endpoint versions.
 - Existing request spellings remain available. Send the current spellings
   before the corresponding API changes ship. Once the service accepts the
   replacements, callers can migrate to them while still using this SDK.
+- Retained order replies can still include a carry-out location without a
+  handover type. A selected gift card's status can be null when the customer
+  who applied it no longer owns it. Webhook test results include an event ID
+  and may include delivery attempt details.
 - The generated snapshot types for `FulfillmentLineItem`, `OrderDiscount`,
   `OrderLineItem`, `PaymentLink`, `PaymentLinkSalesSummary`, and `ProductVariant`
   now reuse those resource model names wherever the wire shapes coincide.

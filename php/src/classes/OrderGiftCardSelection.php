@@ -7,10 +7,10 @@ namespace Flint;
  * @property-read ?bool $is_frozen
  * @property-read string $last4
  * @property-read bool $requires_authorization
- * @property-read ?string $status
+ * @property-read string|null $status
  * Presence-aware response; omitted optional fields return null. */
 final class OrderGiftCardSelection extends Model {
-    /** @param array{'available_money': mixed, 'gift_card_id': string, 'is_frozen'?: bool, 'last4': string, 'requires_authorization': bool, 'status'?: string, ...}|object $values */
+    /** @param array{'available_money': mixed, 'gift_card_id': string, 'is_frozen'?: bool, 'last4': string, 'requires_authorization': bool, 'status'?: string|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelection')); }
     /** The card's available balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -37,9 +37,9 @@ final class OrderGiftCardSelection extends Model {
      */
     public function getRequiresAuthorization(): bool { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
-    /** Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed".
-     * @return ?string
+    /** Lifecycle status. Null when the customer who applied the card no longer owns it. Value enum: "pending", "active", "frozen", "closed", null.
+     * @return string|null
      */
-    public function getStatus(): ?string { return $this->get('status'); }
+    public function getStatus(): string|null { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
 }

@@ -1,9 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient to DisputeResponseSessionClientSession
+# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleImage to GiftCardFundingDisposition
 
-- [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient.md)
-- [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchase](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchase.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleImage](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleImage.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleInventoryDemandsItem](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleInventoryDemandsItem.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleModifiersItemCatalogText](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleModifiersItemCatalogText.md)
@@ -86,8 +84,6 @@
 - [DeliverySelectionOrderCustomFieldAnswersItemTextarea](DeliverySelectionOrderCustomFieldAnswersItemTextarea.md)
 - [DeliverySelectionOrderCustomFieldAnswersItemDropdown](DeliverySelectionOrderCustomFieldAnswersItemDropdown.md)
 - [DeliverySelectionOrderCustomFieldAnswersItemCheckbox](DeliverySelectionOrderCustomFieldAnswersItemCheckbox.md)
-- [DeliverySelectionOrderHandoverCarryOut](DeliverySelectionOrderHandoverCarryOut.md)
-- [DeliverySelectionOrderHandoverPickup](DeliverySelectionOrderHandoverPickup.md)
 - [DeliverySelectionOrder](DeliverySelectionOrder.md)
 - [DeliverySelectionResult](DeliverySelectionResult.md)
 - [DeliveryZone](DeliveryZone.md)
@@ -102,4 +98,8 @@
 - [DisputeResponseSessionStripeComponent](DisputeResponseSessionStripeComponent.md)
 - [DisputeResponseSessionStripe](DisputeResponseSessionStripe.md)
 - [DisputeResponseSessionClientSession](DisputeResponseSessionClientSession.md)
+- [DisputeResponseSession](DisputeResponseSession.md)
+- [FulfillmentEvent](FulfillmentEvent.md)
+- [CreateGiftCardResult](CreateGiftCardResult.md)
+- [GiftCardFundingDisposition](GiftCardFundingDisposition.md)
 

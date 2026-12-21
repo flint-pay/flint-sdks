@@ -1937,10 +1937,10 @@ export type OrderGiftCardSelection = {
     /** Whether the card's current code must be applied again before the order can use it. */
     "requires_authorization": boolean;
     /**
-     * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
-     * "pending", "active", "frozen", "closed".
+     * Lifecycle status. Null when the customer who applied the card no longer owns it. Value enum:
+     * "pending", "active", "frozen", "closed", null.
      */
-    "status"?: "pending" | "active" | "frozen" | "closed" | (string & {});
+    "status"?: "pending" | "active" | "frozen" | "closed" | null | (string & {}) | null;
 };
 export type OrderGiftCardSelectionPreviousAttributes = {
     /**
@@ -1977,12 +1977,12 @@ export type OrderGiftCardSelectionPreviousAttributes = {
      */
     "requires_authorization"?: ((boolean) | (null));
     /**
-     * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
-     * "pending", "active", "frozen", "closed". anyOf[1] (Value): string. Where the card is in its
-     * lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen",
-     * "closed". anyOf[2] (Value): null.
+     * Lifecycle status. Null when the customer who applied the card no longer owns it. Value enum:
+     * "pending", "active", "frozen", "closed", null. anyOf[1] (Value): string. Lifecycle status.
+     * Null when the customer who applied the card no longer owns it. Value enum: "pending",
+     * "active", "frozen", "closed", null. anyOf[2] (Value): null.
      */
-    "status"?: (("pending" | "active" | "frozen" | "closed" | (string & {})) | (null));
+    "status"?: (("pending" | "active" | "frozen" | "closed" | null | (string & {})) | (null));
 };
 /** A gift card redemption applied to an order payment, with the amount, tip, and gift card. */
 export type OrderGiftCardSettlement = {

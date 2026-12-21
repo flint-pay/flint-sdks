@@ -386,10 +386,21 @@ export type Order = {
     "governing_delivery_selection_id": string | null;
     /**
      * How the buyer receives goods at a location in place of a delivery selection. Payment records
-     * a completed carry-out or creates an open pickup. Absent without a handover. How the buyer
-     * receives goods at a location in place of a delivery selection.
+     * a completed carry-out or creates an open pickup. Absent without a handover. anyOf[1]
+     * (Value): {@link OrderHandover}. How the buyer receives goods at a location in place of a
+     * delivery selection. anyOf[2] (Value): object. anyOf[2].location_id (Required): string.
+     * Active location with a complete address where the buyer receives the goods. Inventory and
+     * automatic tax use this location. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
      */
-    "handover"?: OrderHandover;
+    "handover"?: ((OrderHandover)
+        | (({
+        /**
+         * Active location with a complete address where the buyer receives the goods. Inventory
+         * and automatic tax use this location. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+         */
+        "location_id": string;
+    }))
+        | (Record<string, unknown>));
     /**
      * Whether any quantity is still waiting for handoff. True when fulfillment_status is
      * not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment,

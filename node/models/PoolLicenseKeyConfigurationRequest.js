@@ -1,7 +1,7 @@
-import { d1759 as c0 } from '../descriptors/data/88.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
-import { d1759 as d1759 } from '../descriptors/data/88.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d1760 as c0 } from '../descriptors/data/88.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d1760 as d1760 } from '../descriptors/data/88.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1759;
+const read = d1760;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["PoolLicenseKeyConfigurationRequest"]:c0()}); }
 export { codec as _validate };

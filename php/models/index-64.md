@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# ResourceTimelinePoolAttestationEntry to ApiKeyCreatedEventData
+# PublicShopListingSummary to ApiKeyRevokedEventRequest
 
-- [ResourceTimelinePoolAttestationEntry](ResourceTimelinePoolAttestationEntry.md)
-- [ResourceTimelineLicenseKeyRestrictionChangeEntry](ResourceTimelineLicenseKeyRestrictionChangeEntry.md)
-- [ResourceTimeline](ResourceTimeline.md)
-- [RiskAttribute](RiskAttribute.md)
-- [RiskAttributeRegistry](RiskAttributeRegistry.md)
-- [PublicShopListing](PublicShopListing.md)
-- [PublicShopCategory](PublicShopCategory.md)
 - [PublicShopListingSummary](PublicShopListingSummary.md)
 - [PublicShop](PublicShop.md)
 - [PublicShopResult](PublicShopResult.md)
@@ -81,6 +74,7 @@
 - [LicenseKeyPoolRemovals](LicenseKeyPoolRemovals.md)
 - [BuyerSubscriptionRenewalResult](BuyerSubscriptionRenewalResult.md)
 - [SubscriptionRenewalResult](SubscriptionRenewalResult.md)
+- [WebhookDeliveryAction](WebhookDeliveryAction.md)
 - [ResolvedPaymentLinkCheckout](ResolvedPaymentLinkCheckout.md)
 - [ResolvedShopCheckout](ResolvedShopCheckout.md)
 - [RetryOrderEditRefundResult](RetryOrderEditRefundResult.md)
@@ -102,4 +96,10 @@
 - [VoidShipmentResult](VoidShipmentResult.md)
 - [ApiKeyCreatedEventDataObject](ApiKeyCreatedEventDataObject.md)
 - [ApiKeyCreatedEventData](ApiKeyCreatedEventData.md)
+- [ApiKeyCreatedEventRequest](ApiKeyCreatedEventRequest.md)
+- [ApiKeyRevokedEventDataObject](ApiKeyRevokedEventDataObject.md)
+- [ResourceReferencePreviousAttributes](ResourceReferencePreviousAttributes.md)
+- [ApiKeyRevokedEventDataPreviousAttributes](ApiKeyRevokedEventDataPreviousAttributes.md)
+- [ApiKeyRevokedEventData](ApiKeyRevokedEventData.md)
+- [ApiKeyRevokedEventRequest](ApiKeyRevokedEventRequest.md)
 

@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# ApiKeyCreatedEventRequest to WebhookSnapshotBuyerRefundPreviousAttributes
+# ApiKeyUpdatedEventDataObject to CheckoutSubscriptionTermsPreviousAttributesLineItemsItem
 
-- [ApiKeyCreatedEventRequest](ApiKeyCreatedEventRequest.md)
-- [ApiKeyRevokedEventDataObject](ApiKeyRevokedEventDataObject.md)
-- [ResourceReferencePreviousAttributes](ResourceReferencePreviousAttributes.md)
-- [ApiKeyRevokedEventDataPreviousAttributes](ApiKeyRevokedEventDataPreviousAttributes.md)
-- [ApiKeyRevokedEventData](ApiKeyRevokedEventData.md)
-- [ApiKeyRevokedEventRequest](ApiKeyRevokedEventRequest.md)
 - [ApiKeyUpdatedEventDataObject](ApiKeyUpdatedEventDataObject.md)
 - [ApiKeyUpdatedEventDataPreviousAttributes](ApiKeyUpdatedEventDataPreviousAttributes.md)
 - [ApiKeyUpdatedEventData](ApiKeyUpdatedEventData.md)
@@ -102,4 +96,10 @@
 - [RefundGiftCardDestinationPreviousAttributes](RefundGiftCardDestinationPreviousAttributes.md)
 - [RefundTenderAllocationPreviousAttributes](RefundTenderAllocationPreviousAttributes.md)
 - [WebhookSnapshotBuyerRefundPreviousAttributes](WebhookSnapshotBuyerRefundPreviousAttributes.md)
+- [SetupCollectionStripePreviousAttributes](SetupCollectionStripePreviousAttributes.md)
+- [SetupCollectionPreviousAttributes](SetupCollectionPreviousAttributes.md)
+- [SubscriptionIntervalOptionPreviousAttributes](SubscriptionIntervalOptionPreviousAttributes.md)
+- [SubscriptionEndAfterCyclesPreviousAttributes](SubscriptionEndAfterCyclesPreviousAttributes.md)
+- [SubscriptionGiftRecipientPreviousAttributes](SubscriptionGiftRecipientPreviousAttributes.md)
+- [CheckoutSubscriptionTermsPreviousAttributesLineItemsItem](CheckoutSubscriptionTermsPreviousAttributesLineItemsItem.md)
 

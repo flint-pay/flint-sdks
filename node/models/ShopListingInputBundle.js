@@ -1,7 +1,7 @@
-import { d8125 as c0 } from '../descriptors/data/343.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
-import { d8125 as d8125 } from '../descriptors/data/343.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d8123 as c0 } from '../descriptors/data/343.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
+import { d8123 as d8123 } from '../descriptors/data/343.js?sdk=ae46117fe5d76970734d715366a244d3292c8a0a103096e185fa01b7651d1440';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8125;
+const read = d8123;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["ShopListingInputBundle"]:c0()}); }
 export { codec as _validate };
