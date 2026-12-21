@@ -314,7 +314,7 @@ test("Node and PHP decode both REST generations and replay replies by the origin
         });
         assert.notEqual(readPath(decoded, call.present), undefined, call.present.join("."));
         if (call.absent) assert.equal(readPath(decoded, call.absent), undefined, call.absent.join("."));
-        if (call.handover) assert.deepEqual(decoded.order.handover, call.handover);
+        if (call.handover) assert.deepEqual({ ...decoded.order.handover }, call.handover);
       }
     } finally {
       await client.close();
