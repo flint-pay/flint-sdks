@@ -1,41 +1,5735 @@
-import type { InputValue } from '../runtime.js';
-import type { SimulateDisputeRequestInput } from './types-74.js';
-import type { ResponseMeta } from './types-68.js';
-import type { LookupEmailPreferencesRequestInput } from './types-43.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, NextAction, NextActionPreviousAttributes } from './types-49.js';
 import type {
+    PartnerWebhookEnvelope,
     PartnerAppMerchantReadiness,
     PartnerAppPermissionManifestEntry,
-    PartnerAppMerchantReadinessPreviousAttributes,
-    PartnerAppPermissionManifestEntryPreviousAttributes
-} from './types-54.js';
-import type {
     PartnerEnvironmentGrantPaymentSplits,
-    PartnerWebhookEnvelope,
+    PartnerAppMerchantReadinessPreviousAttributes,
+    PartnerAppPermissionManifestEntryPreviousAttributes,
     PartnerEnvironmentGrantPaymentSplitsPreviousAttributes
 } from './types-55.js';
+import type { SplitReversalReference, SplitReversalReferencePreviousAttributes, SimulateDisputeRequestInput } from './types-75.js';
+import type { InputValue } from '../runtime.js';
+import type { ResponseMeta } from './types-68.js';
+import type { LookupEmailPreferencesRequestInput } from './types-43.js';
 import type { PlatformFeeCap, PlatformFeeCapPreviousAttributes } from './types-61.js';
 import type { CustomDomain } from './types-17.js';
 import type { DeliveryRevocation } from './types-25.js';
-import type { Fulfillment, FraudWarningPaymentSummary } from './types-29.js';
+import type { Fulfillment } from './types-29.js';
 import type { GiftCardRestriction } from './types-32.js';
-import type { MoneyValue, NextAction, NextActionPreviousAttributes, MoneyValuePreviousAttributes } from './types-49.js';
-import type { Package } from './types-53.js';
+import type { Package } from './types-54.js';
 import type { QuotaDetails } from './types-65.js';
-import type { ScopeRequirement, SelectableErrorResource, Shipment } from './types-73.js';
+import type { ScopeRequirement, SelectableErrorResource } from './types-73.js';
+import type { Shipment } from './types-74.js';
 import type { InvoiceSettlementAmounts, InvoiceSettlementAmountsPreviousAttributes } from './types-40.js';
 import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-62.js';
-import type { CheckoutBuyerContact, CheckoutBuyerContactPreviousAttributes } from './types-6.js';
+import type {
+    CheckoutBuyerContact,
+    CheckoutBuyerContactPreviousAttributes,
+    CardDetails,
+    CardDetailsPreviousAttributes
+} from './types-6.js';
 import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './types-19.js';
 import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-52.js';
-import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-59.js';
-import type { CardDetails, CardDetailsPreviousAttributes } from './types-5.js';
+import type {
+    PaymentSourceSummary,
+    PaymentSourceSummaryPreviousAttributes,
+    PaymentSourceCardSummary,
+    PaymentSourceCardSummaryPreviousAttributes
+} from './types-59.js';
 import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-77.js';
 import type { SubscriptionPlanLineItem, SubscriptionPlanLineItemPreviousAttributes } from './types-78.js';
-import type { ImportsCancelParams } from './types-33.js';
-import type { CreateFileRequestInput } from './types-10.js';
-import type { DisputesAcceptParams, Dispute } from './types-27.js';
-import type { MerchantWebhookEnvelope } from './types-48.js';
-import type { WebhookSnapshotDispute } from './types-86.js';
+/**
+ * An embedded Stripe component to render for the dispute response session, with the payment
+ * reference to pass to it.
+ */
+export type DisputeResponseSessionStripeComponent = {
+    /** Which embedded Stripe component to render. Value enum: "payment_disputes". */
+    "component": "payment_disputes" | (string & {});
+    /**
+     * Stripe payment reference to pass to setPayment or the React payment prop: a PaymentIntent ID
+     * for an ordinary payment, or the destination payment ID (py_) for a payment with splits. This
+     * is separate from the dispute's Flint payment_intent_id. Example:
+     * "pi_3QJ9oD2eZvKYlo2C0gP8kM3L".
+     */
+    "stripe_payment_id": string;
+};
+export type DisputeUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "can_respond_with_evidence": boolean;
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id"?: string;
+            "dispute_id": string;
+            "evidence_due_at": string | null;
+            "evidence_submission_count": number;
+            "fraud_warning_id"?: string;
+            "has_evidence": boolean;
+            "is_action_required": boolean;
+            "is_evidence_deadline_passed": boolean;
+            "merchant_id": string;
+            "network_reason_code": string | null;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id"?: string;
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            "payment_intent_id"?: string;
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            "split_reversals"?: Array<SplitReversalReference>;
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            "status_changed_at"?: string;
+            "supported_actions": Array<"accept" | (string & {})>;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "dispute_id"?: ((string) | (null));
+            "evidence_due_at"?: ((string) | (null));
+            "evidence_submission_count"?: ((number) | (null));
+            "fraud_warning_id"?: ((string) | (null));
+            "has_evidence"?: ((boolean) | (null));
+            "is_action_required"?: ((boolean) | (null));
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "network_reason_code"?: ((string) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            "status_changed_at"?: ((string) | (null));
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "dispute.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "can_respond_with_evidence": boolean;
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id"?: string;
+            "dispute_id": string;
+            "evidence_due_at": string | null;
+            "evidence_submission_count": number;
+            "fraud_warning_id"?: string;
+            "has_evidence": boolean;
+            "is_action_required": boolean;
+            "is_evidence_deadline_passed": boolean;
+            "merchant_id": string;
+            "network_reason_code": string | null;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id"?: string;
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            "payment_intent_id"?: string;
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            "split_reversals"?: Array<SplitReversalReference>;
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            "status_changed_at"?: string;
+            "supported_actions": Array<"accept" | (string & {})>;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "dispute_id"?: ((string) | (null));
+            "evidence_due_at"?: ((string) | (null));
+            "evidence_submission_count"?: ((number) | (null));
+            "fraud_warning_id"?: ((string) | (null));
+            "has_evidence"?: ((boolean) | (null));
+            "is_action_required"?: ((boolean) | (null));
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "network_reason_code"?: ((string) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            "status_changed_at"?: ((string) | (null));
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "dispute.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "dispute.updated";
+});
+/**
+ * The `dispute.updated` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type DisputeUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount in dispute.
+     * For a chargeback, this amount left your balance when the case opened; an inquiry moves no
+     * money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+     * evidence for this open dispute. It turns false when the dispute closes. Use
+     * is_action_required to know whether a response is needed now. object.case_type (Required):
+     * string. Kind of case the card network or bank opened. `status` and `is_action_required` say
+     * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+     * "resolution", "block", "other", "bank_return". object.closed_reason (Optional): string. Why
+     * the dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+     * closure reason. Value enum: "merchant_accepted". object.created_at (Required): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer. object.customer.anyOf[1]
+     * (Value): {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of
+     * a customer ID when the customer is expanded. object.customer.anyOf[2] (Value): null.
+     * object.customer_id (Optional): string. The customer on the disputed payment. Absent when the
+     * payment has none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.dispute_id (Required):
+     * string. Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     * object.evidence_due_at (Required): string or null. Deadline for submitting evidence. Respond
+     * before it when is_action_required is true. `null` when the dispute has no response window,
+     * such as a bank return or a case your processor gave no deadline for. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.evidence_submission_count (Required): integer. How
+     * many times evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * object.fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+     * payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.has_evidence (Required): boolean. Whether evidence
+     * is saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * object.is_action_required (Required): boolean. True when status is needs_response or
+     * inquiry_needs_response and the response window is open. When response_unavailable_reason is
+     * managed_externally, the merchant responds in the payment provider's dashboard before
+     * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint
+     * recorded the change. It turns false once evidence_due_at has passed, with no event.
+     * object.is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has passed
+     * on a dispute that had a response window, including after the dispute closes. False when the
+     * dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read;
+     * in a webhook payload, as of when Flint recorded the change. It turns true once
+     * evidence_due_at has passed, with no event. object.merchant_id (Required): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.network_reason_code (Required): string or null. Opaque reason code assigned by the
+     * card network. Read it with the disputed payment's card brand; codes differ by network.
+     * `null` when the network supplied no code or the supplied code has an unsupported shape.
+     * pattern: ^[A-Z0-9.]{1,8}$. object.order (Optional): {@link ExpandedOrderSummary} or null.
+     * Present only when `expand` includes `order`; `null` when expanded and there is no related
+     * order. object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+     * fields, including status, payment and refund status, and pricing and settlement amounts,
+     * returned when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id
+     * (Optional): string. ID of the order the disputed payment was for. Absent when Flint can't
+     * link the dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.origin
+     * (Optional): string. Always `flint`. Flint recorded this dispute on a payment it created.
+     * Value enum: "flint", "provider_dashboard", "imported". object.payment_intent (Optional):
+     * {@link ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+     * `payment_intent`; `null` when expanded and there is no related payment intent.
+     * object.payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+     * intent's summary fields, including amount, status, and capture method, returned when the
+     * payment intent is expanded. object.payment_intent.anyOf[2] (Value): null.
+     * object.payment_intent_id (Optional): string. ID of the payment intent that took the disputed
+     * payment. Absent when Flint can't link the dispute to a payment intent. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Required): string or null. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. object.reason (Required): string. Why the payment was disputed.
+     * A reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". object.recommended_evidence_types (Required): Array of
+     * string. Evidence types that usually answer this reason, chosen by Flint, most useful first.
+     * Use the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+     * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+     * records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.recommended_evidence_types[]
+     * (Value): string. Value enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.response_unavailable_reason
+     * (Optional): string. Why a response is unavailable when can_respond_with_evidence is false.
+     * Absent when no reason is reported. response_window_unavailable means no evidence deadline
+     * was supplied. managed_externally means the merchant responds in the payment provider's
+     * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+     * "managed_externally". object.split_reversals (Optional): Array of {@link
+     * SplitReversalReference}. Fixed seller allocations on the payment, each naming its payment
+     * split and reversal. Present only when the payment has splits; an empty array means no seller
+     * share was allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+     * amounts. object.split_reversals[] (Value): {@link SplitReversalReference}. A fixed
+     * allocation referencing a read-only reversal nested in a payment split. This reference has no
+     * independent lifecycle or write routes. object.status (Required): string. Where the dispute
+     * stands. `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`,
+     * `won`, `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". object.status_changed_at (Optional): string. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.supported_actions (Required): Array of string. Lifecycle
+     * actions Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of
+     * when Flint recorded the change. It turns empty once evidence_due_at has passed, with no
+     * event. [] enum: "accept". object.supported_actions[] (Value): string. Value enum: "accept".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes (Optional): object and {@link
+     * DisputePreviousAttributes}. Previous values of changed top-level fields in data.object, at
+     * this delivery's API version. Nested changes include the whole previous top-level value. A
+     * value is null when the field was absent before the change. Omitted when Flint did not record
+     * the previous state, including synthetic test events. previous_attributes.amount_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount in dispute. For a
+     * chargeback, this amount left your balance when the case opened; an inquiry moves no money.
+     * previous_attributes.amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.can_respond_with_evidence (Optional): boolean or null. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[2] (Value): null.
+     * previous_attributes.case_type (Optional): string or null. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[1] (Value): string. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[2] (Value): null. previous_attributes.closed_reason
+     * (Optional): string or null. Why the dispute closed, when Flint recorded the cause. Absent
+     * when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the dispute closed, when
+     * Flint recorded the cause. Absent when Flint has no confirmed closure reason. Value enum:
+     * "merchant_accepted". previous_attributes.closed_reason.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer on the
+     * disputed payment. Absent when the payment has none. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. The customer on the disputed payment. Absent when the payment has none.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.dispute_id (Optional): string or null. Stable identifier of the
+     * dispute. previous_attributes.dispute_id.anyOf[1] (Value): string. Stable identifier of the
+     * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". previous_attributes.dispute_id.anyOf[2]
+     * (Value): null. previous_attributes.evidence_due_at (Optional): string or null. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. previous_attributes.evidence_due_at.anyOf[1] (Value): string. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.evidence_due_at.anyOf[2] (Value): null.
+     * previous_attributes.evidence_submission_count (Optional): integer or null. How many times
+     * evidence was submitted for this dispute. 0 until you submit.
+     * previous_attributes.evidence_submission_count.anyOf[1] (Value): integer. How many times
+     * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * previous_attributes.evidence_submission_count.anyOf[2] (Value): null.
+     * previous_attributes.fraud_warning_id (Optional): string or null. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none.
+     * previous_attributes.fraud_warning_id.anyOf[1] (Value): string. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". previous_attributes.fraud_warning_id.anyOf[2] (Value):
+     * null. previous_attributes.has_evidence (Optional): boolean or null. Whether evidence is
+     * saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for
+     * this dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+     * when the dispute first needs a response, so it doesn't mean someone started a response.
+     * evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[2] (Value): null.
+     * previous_attributes.is_action_required (Optional): boolean or null. True when status is
+     * needs_response or inquiry_needs_response and the response window is open. When
+     * response_unavailable_reason is managed_externally, the merchant responds in the payment
+     * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+     * webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[1] (Value): boolean.
+     * True when status is needs_response or inquiry_needs_response and the response window is
+     * open. When response_unavailable_reason is managed_externally, the merchant responds in the
+     * payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in
+     * a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[2] (Value): null.
+     * previous_attributes.is_evidence_deadline_passed (Optional): boolean or null. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.network_reason_code (Optional): string or null. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. previous_attributes.network_reason_code.anyOf[1] (Value): string. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. pattern: ^[A-Z0-9.]{1,8}$. previous_attributes.network_reason_code.anyOf[2] (Value):
+     * null. previous_attributes.order (Optional): {@link ExpandedOrderSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `order`; `null` when expanded and there is no
+     * related order. previous_attributes.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. ID of the order the disputed
+     * payment was for. Absent when Flint can't link the dispute to an order.
+     * previous_attributes.order_id.anyOf[1] (Value): string. ID of the order the disputed payment
+     * was for. Absent when Flint can't link the dispute to an order. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.origin (Optional): string or null. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_intent
+     * (Optional): {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only
+     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+     * payment intent. previous_attributes.payment_intent.anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummaryPreviousAttributes}. previous_attributes.payment_intent.anyOf[2]
+     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. previous_attributes.payment_intent_id.anyOf[1] (Value): string. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. How the buyer paid for the
+     * disputed payment. `null` when Flint hasn't linked the dispute to a payment intent that
+     * records a payment option. Value enum: "card", "apple_pay", "google_pay", "affirm",
+     * "ach_debit", null. previous_attributes.payment_option.anyOf[1] (Value): string. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. previous_attributes.payment_option.anyOf[2] (Value): null.
+     * previous_attributes.reason (Optional): string or null. Why the payment was disputed. A
+     * reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". previous_attributes.reason.anyOf[1] (Value): string. Why
+     * the payment was disputed. A reason Flint doesn't recognize is `other`. Value enum:
+     * "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+     * previous_attributes.reason.anyOf[2] (Value): null.
+     * previous_attributes.recommended_evidence_types (Optional): Array of string or null. Evidence
+     * types that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+     * fit what you sold. Empty when Flint has no recommendation, including bank returns. Chosen
+     * from the stored reason and case_type; in a webhook, frozen when Flint records the change. []
+     * enum: "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[1] (Value):
+     * Array of string. Evidence types that usually answer this reason, chosen by Flint, most
+     * useful first. Use the ones that fit what you sold. Empty when Flint has no recommendation,
+     * including bank returns. Chosen from the stored reason and case_type; in a webhook, frozen
+     * when Flint records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy".
+     * previous_attributes.recommended_evidence_types.anyOf[1][] (Value): string. Value enum:
+     * "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[2] (Value):
+     * null. previous_attributes.response_unavailable_reason (Optional): string or null. Why a
+     * response is unavailable when can_respond_with_evidence is false. Absent when no reason is
+     * reported. response_window_unavailable means no evidence deadline was supplied.
+     * managed_externally means the merchant responds in the payment provider's dashboard. Value
+     * enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[1] (Value): string. Why a response is
+     * unavailable when can_respond_with_evidence is false. Absent when no reason is reported.
+     * response_window_unavailable means no evidence deadline was supplied. managed_externally
+     * means the merchant responds in the payment provider's dashboard. Value enum:
+     * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[2] (Value): null.
+     * previous_attributes.split_reversals (Optional): Array of {@link
+     * SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on the payment,
+     * each naming its payment split and reversal. Present only when the payment has splits; an
+     * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+     * shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1] (Value):
+     * Array of {@link SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the
+     * payment, each naming its payment split and reversal. Present only when the payment has
+     * splits; an empty array means no seller share was allocated. Read PaymentSplit.reversals for
+     * status, shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1][]
+     * (Value): {@link SplitReversalReferencePreviousAttributes}.
+     * previous_attributes.split_reversals.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the dispute stands. `needs_response` and
+     * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+     * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+     * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the dispute stands.
+     * `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`,
+     * `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.status_changed_at (Optional): string or null. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. previous_attributes.status_changed_at.anyOf[1]
+     * (Value): string. Recorded time of the current status. On first observation this is the
+     * dispute creation time. Later status changes use the provider event time when available, or
+     * the time Flint observed the change. This may not be the exact decision or submission time.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.status_changed_at.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of when
+     * Flint recorded the change. It turns empty once evidence_due_at has passed, with no event. []
+     * enum: "accept". previous_attributes.supported_actions.anyOf[1] (Value): Array of string.
+     * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a webhook
+     * payload, as of when Flint recorded the change. It turns empty once evidence_due_at has
+     * passed, with no event. [] enum: "accept". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "accept". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount in dispute. For a chargeback, this
+         * amount left your balance when the case opened; an inquiry moves no money. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code.
+         * can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now. case_type (Required):
+         * string. Kind of case the card network or bank opened. `status` and `is_action_required`
+         * say whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". closed_reason (Optional): string. Why the
+         * dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+         * closure reason. Value enum: "merchant_accepted". created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". customer (Optional):
+         * {@link ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
+         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
+         * (Optional): string. The customer on the disputed payment. Absent when the payment has
+         * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". dispute_id (Required): string. Stable
+         * identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". evidence_due_at
+         * (Required): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_submission_count (Required): integer. How many times
+         * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+         * fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+         * payment before the dispute. Absent when there was none. Example:
+         * "frw_01KEZF7C00WD6W4TAFS0FH851W". has_evidence (Required): boolean. Whether evidence is
+         * saved for this dispute, submitted or not. In test mode this includes an unsubmitted
+         * draft Flint saves when the dispute first needs a response, so it doesn't mean someone
+         * started a response. evidence_submission_count says whether evidence was submitted.
+         * is_action_required (Required): boolean. True when status is needs_response or
+         * inquiry_needs_response and the response window is open. When response_unavailable_reason
+         * is managed_externally, the merchant responds in the payment provider's dashboard before
+         * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when
+         * Flint recorded the change. It turns false once evidence_due_at has passed, with no
+         * event. is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event. merchant_id (Required): string. ID
+         * of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * network_reason_code (Required): string or null. Opaque reason code assigned by the card
+         * network. Read it with the disputed payment's card brand; codes differ by network. `null`
+         * when the network supplied no code or the supplied code has an unsupported shape.
+         * pattern: ^[A-Z0-9.]{1,8}$. order (Optional): {@link ExpandedOrderSummary} or null.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Optional):
+         * string. ID of the order the disputed payment was for. Absent when Flint can't link the
+         * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". origin (Optional):
+         * string. Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+         * "flint", "provider_dashboard", "imported". payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+         * `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+         * intent's summary fields, including amount, status, and capture method, returned when the
+         * payment intent is expanded. payment_intent.anyOf[2] (Value): null. payment_intent_id
+         * (Optional): string. ID of the payment intent that took the disputed payment. Absent when
+         * Flint can't link the dispute to a payment intent. Example:
+         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Required): string or null. How the
+         * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+         * payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. reason (Required): string. Why the payment
+         * was disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". recommended_evidence_types
+         * (Required): Array of string. Evidence types that usually answer this reason, chosen by
+         * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has no
+         * recommendation, including bank returns. Chosen from the stored reason and case_type; in
+         * a webhook, frozen when Flint records the change. [] enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". recommended_evidence_types[]
+         * (Value): string. Value enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". response_unavailable_reason
+         * (Optional): string. Why a response is unavailable when can_respond_with_evidence is
+         * false. Absent when no reason is reported. response_window_unavailable means no evidence
+         * deadline was supplied. managed_externally means the merchant responds in the payment
+         * provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally". split_reversals (Optional): Array
+         * of {@link SplitReversalReference}. Fixed seller allocations on the payment, each naming
+         * its payment split and reversal. Present only when the payment has splits; an empty array
+         * means no seller share was allocated. Read PaymentSplit.reversals for status, shortfall,
+         * and reinstated amounts. split_reversals[] (Value): {@link SplitReversalReference}. A
+         * fixed allocation referencing a read-only reversal nested in a payment split. This
+         * reference has no independent lifecycle or write routes. status (Required): string. Where
+         * the dispute stands. `needs_response` and `inquiry_needs_response` ask you to respond;
+         * `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+         * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+         * "under_review", "won", "lost", "prevented", "other". status_changed_at (Optional):
+         * string. Recorded time of the current status. On first observation this is the dispute
+         * creation time. Later status changes use the provider event time when available, or the
+         * time Flint observed the change. This may not be the exact decision or submission time.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". supported_actions (Required): Array
+         * of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns empty once
+         * evidence_due_at has passed, with no event. [] enum: "accept". supported_actions[]
+         * (Value): string. Value enum: "accept". updated_at (Required): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. Monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now.
+             */
+            "can_respond_with_evidence": boolean;
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return".
+             */
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted".
+             */
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+             * summary fields, returned in place of a customer ID when the customer is expanded.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id"?: string;
+            /** Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". */
+            "dispute_id": string;
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "evidence_due_at": string | null;
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. Format:
+             * int32.
+             */
+            "evidence_submission_count": number;
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+             */
+            "fraud_warning_id"?: string;
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted.
+             */
+            "has_evidence": boolean;
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event.
+             */
+            "is_action_required": boolean;
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event.
+             */
+            "is_evidence_deadline_passed": boolean;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+             */
+            "network_reason_code": string | null;
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+             * fields, including status, payment and refund status, and pricing and settlement
+             * amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported".
+             */
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
+             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+             */
+            "payment_intent_id"?: string;
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null.
+             */
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other".
+             */
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". []
+             * (Value): string. Value enum: "customer_details", "customer_communication",
+             * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+             * "access_activity_log", "product_description", "refund_policy",
+             * "duplicate_charge_documentation", "cancellation_policy".
+             */
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally".
+             */
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. [] (Value): {@link SplitReversalReference}. A fixed allocation referencing
+             * a read-only reversal nested in a payment split. This reference has no independent
+             * lifecycle or write routes.
+             */
+            "split_reversals"?: Array<SplitReversalReference>;
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other".
+             */
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "status_changed_at"?: string;
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". [] (Value): string.
+             * Value enum: "accept".
+             */
+            "supported_actions": Array<"accept" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount in dispute. For a chargeback, this amount
+         * left your balance when the case opened; an inquiry moves no money. amount_money.anyOf[1]
+         * (Value): {@link MoneyValuePreviousAttributes}. amount_money.anyOf[2] (Value): null.
+         * can_respond_with_evidence (Optional): boolean or null. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[2] (Value): null. case_type (Optional): string or null.
+         * Kind of case the card network or bank opened. `status` and `is_action_required` say
+         * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". case_type.anyOf[1] (Value): string. Kind
+         * of case the card network or bank opened. `status` and `is_action_required` say whether a
+         * response is needed. Value enum: "inquiry", "chargeback", "compliance", "resolution",
+         * "block", "other", "bank_return". case_type.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. Why the dispute closed, when Flint recorded the cause.
+         * Absent when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+         * closed_reason.anyOf[1] (Value): string. Why the dispute closed, when Flint recorded the
+         * cause. Absent when Flint has no confirmed closure reason. Value enum:
+         * "merchant_accepted". closed_reason.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer on
+         * the disputed payment. Absent when the payment has none. customer_id.anyOf[1] (Value):
+         * string. The customer on the disputed payment. Absent when the payment has none. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. dispute_id
+         * (Optional): string or null. Stable identifier of the dispute. dispute_id.anyOf[1]
+         * (Value): string. Stable identifier of the dispute. Example:
+         * "du_01KEZF7C00DEJSF1KTXRT4BBQD". dispute_id.anyOf[2] (Value): null. evidence_due_at
+         * (Optional): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. evidence_due_at.anyOf[1]
+         * (Value): string. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_due_at.anyOf[2] (Value): null.
+         * evidence_submission_count (Optional): integer or null. How many times evidence was
+         * submitted for this dispute. 0 until you submit. evidence_submission_count.anyOf[1]
+         * (Value): integer. How many times evidence was submitted for this dispute. 0 until you
+         * submit. Format: int32. evidence_submission_count.anyOf[2] (Value): null.
+         * fraud_warning_id (Optional): string or null. The fraud warning the card network sent for
+         * this payment before the dispute. Absent when there was none. fraud_warning_id.anyOf[1]
+         * (Value): string. The fraud warning the card network sent for this payment before the
+         * dispute. Absent when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+         * fraud_warning_id.anyOf[2] (Value): null. has_evidence (Optional): boolean or null.
+         * Whether evidence is saved for this dispute, submitted or not. In test mode this includes
+         * an unsubmitted draft Flint saves when the dispute first needs a response, so it doesn't
+         * mean someone started a response. evidence_submission_count says whether evidence was
+         * submitted. has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for this
+         * dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+         * when the dispute first needs a response, so it doesn't mean someone started a response.
+         * evidence_submission_count says whether evidence was submitted. has_evidence.anyOf[2]
+         * (Value): null. is_action_required (Optional): boolean or null. True when status is
+         * needs_response or inquiry_needs_response and the response window is open. When
+         * response_unavailable_reason is managed_externally, the merchant responds in the payment
+         * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[1] (Value): boolean.
+         * True when status is needs_response or inquiry_needs_response and the response window is
+         * open. When response_unavailable_reason is managed_externally, the merchant responds in
+         * the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is
+         * read; in a webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[2] (Value): null.
+         * is_evidence_deadline_passed (Optional): boolean or null. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[2] (Value): null. merchant_id (Optional): string or
+         * null. ID of the merchant this resource belongs to. merchant_id.anyOf[1] (Value): string.
+         * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. network_reason_code (Optional): string or null.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. network_reason_code.anyOf[1] (Value): string.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+         * network_reason_code.anyOf[2] (Value): null. order (Optional): {@link
+         * ExpandedOrderSummaryPreviousAttributes} or null. Present only when `expand` includes
+         * `order`; `null` when expanded and there is no related order. order.anyOf[1] (Value):
+         * {@link ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. ID of the order the disputed payment was for. Absent when
+         * Flint can't link the dispute to an order. order_id.anyOf[1] (Value): string. ID of the
+         * order the disputed payment was for. Absent when Flint can't link the dispute to an
+         * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
+         * origin (Optional): string or null. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[2] (Value): null. payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummaryPreviousAttributes}.
+         * payment_intent.anyOf[2] (Value): null. payment_intent_id (Optional): string or null. ID
+         * of the payment intent that took the disputed payment. Absent when Flint can't link the
+         * dispute to a payment intent. payment_intent_id.anyOf[1] (Value): string. ID of the
+         * payment intent that took the disputed payment. Absent when Flint can't link the dispute
+         * to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+         * payment_intent_id.anyOf[2] (Value): null. payment_option (Optional): string or null. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[1] (Value): string. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[2] (Value): null. reason
+         * (Optional): string or null. Why the payment was disputed. A reason Flint doesn't
+         * recognize is `other`. Value enum: "fraudulent", "unrecognized", "duplicate",
+         * "product_not_received", "product_not_as_described", "refund_not_processed",
+         * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+         * "bank_account_not_found", "other". reason.anyOf[1] (Value): string. Why the payment was
+         * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". reason.anyOf[2] (Value):
+         * null. recommended_evidence_types (Optional): Array of string or null. Evidence types
+         * that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+         * fit what you sold. Empty when Flint has no recommendation, including bank returns.
+         * Chosen from the stored reason and case_type; in a webhook, frozen when Flint records the
+         * change. [] enum: "customer_details", "customer_communication", "customer_signature",
+         * "receipt", "shipping_documentation", "service_documentation", "access_activity_log",
+         * "product_description", "refund_policy", "duplicate_charge_documentation",
+         * "cancellation_policy". recommended_evidence_types.anyOf[1] (Value): Array of string.
+         * Evidence types that usually answer this reason, chosen by Flint, most useful first. Use
+         * the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+         * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+         * records the change. [] enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[1][] (Value): string. Value enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[2] (Value): null. response_unavailable_reason
+         * (Optional): string or null. Why a response is unavailable when can_respond_with_evidence
+         * is false. Absent when no reason is reported. response_window_unavailable means no
+         * evidence deadline was supplied. managed_externally means the merchant responds in the
+         * payment provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[1] (Value): string. Why a response is unavailable when
+         * can_respond_with_evidence is false. Absent when no reason is reported.
+         * response_window_unavailable means no evidence deadline was supplied. managed_externally
+         * means the merchant responds in the payment provider's dashboard. Value enum:
+         * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[2] (Value): null. split_reversals (Optional): Array of
+         * {@link SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on
+         * the payment, each naming its payment split and reversal. Present only when the payment
+         * has splits; an empty array means no seller share was allocated. Read
+         * PaymentSplit.reversals for status, shortfall, and reinstated amounts.
+         * split_reversals.anyOf[1] (Value): Array of {@link
+         * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment, each
+         * naming its payment split and reversal. Present only when the payment has splits; an
+         * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+         * shortfall, and reinstated amounts. split_reversals.anyOf[1][] (Value): {@link
+         * SplitReversalReferencePreviousAttributes}. split_reversals.anyOf[2] (Value): null.
+         * status (Optional): string or null. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[1] (Value): string. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[2] (Value): null. status_changed_at (Optional): string or null. Recorded
+         * time of the current status. On first observation this is the dispute creation time.
+         * Later status changes use the provider event time when available, or the time Flint
+         * observed the change. This may not be the exact decision or submission time.
+         * status_changed_at.anyOf[1] (Value): string. Recorded time of the current status. On
+         * first observation this is the dispute creation time. Later status changes use the
+         * provider event time when available, or the time Flint observed the change. This may not
+         * be the exact decision or submission time. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". status_changed_at.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Lifecycle actions Flint accepts now. Evaluated when
+         * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+         * turns empty once evidence_due_at has passed, with no event. [] enum: "accept".
+         * supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+         * now. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+         * the change. It turns empty once evidence_due_at has passed, with no event. [] enum:
+         * "accept". supported_actions.anyOf[1][] (Value): string. Value enum: "accept".
+         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now. anyOf[1] (Value): boolean. Whether Flint supports submitting evidence for this
+             * open dispute. It turns false when the dispute closes. Use is_action_required to know
+             * whether a response is needed now. anyOf[2] (Value): null.
+             */
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[1] (Value): string. Kind of
+             * case the card network or bank opened. `status` and `is_action_required` say whether
+             * a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[2] (Value): null.
+             */
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[1] (Value): string.
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. anyOf[1]
+             * (Value): string. The customer on the disputed payment. Absent when the payment has
+             * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the dispute. anyOf[1] (Value): string. Stable identifier of the
+             * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+             */
+            "dispute_id"?: ((string) | (null));
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. anyOf[1] (Value): string. Deadline for submitting
+             * evidence. Respond before it when is_action_required is true. `null` when the dispute
+             * has no response window, such as a bank return or a case your processor gave no
+             * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "evidence_due_at"?: ((string) | (null));
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. anyOf[1]
+             * (Value): integer. How many times evidence was submitted for this dispute. 0 until
+             * you submit. Format: int32. anyOf[2] (Value): null.
+             */
+            "evidence_submission_count"?: ((number) | (null));
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. anyOf[1] (Value): string. The fraud warning the card network
+             * sent for this payment before the dispute. Absent when there was none. Example:
+             * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
+             */
+            "fraud_warning_id"?: ((string) | (null));
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted. anyOf[1] (Value): boolean. Whether evidence is saved
+             * for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+             * Flint saves when the dispute first needs a response, so it doesn't mean someone
+             * started a response. evidence_submission_count says whether evidence was submitted.
+             * anyOf[2] (Value): null.
+             */
+            "has_evidence"?: ((boolean) | (null));
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event. anyOf[1] (Value):
+             * boolean. True when status is needs_response or inquiry_needs_response and the
+             * response window is open. When response_unavailable_reason is managed_externally, the
+             * merchant responds in the payment provider's dashboard before evidence_due_at.
+             * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+             * the change. It turns false once evidence_due_at has passed, with no event. anyOf[2]
+             * (Value): null.
+             */
+            "is_action_required"?: ((boolean) | (null));
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event. anyOf[1] (Value): boolean. Whether evidence_due_at has
+             * passed on a dispute that had a response window, including after the dispute closes.
+             * False when the dispute never had one (no deadline, or a bank return). Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns true once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
+             */
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. anyOf[1] (Value): string. Opaque reason code
+             * assigned by the card network. Read it with the disputed payment's card brand; codes
+             * differ by network. `null` when the network supplied no code or the supplied code has
+             * an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$. anyOf[2] (Value): null.
+             */
+            "network_reason_code"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. anyOf[1] (Value): string. ID of the order the disputed payment
+             * was for. Absent when Flint can't link the dispute to an order. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. Always `flint`.
+             * Flint recorded this dispute on a payment it created. Value enum: "flint",
+             * "provider_dashboard", "imported". anyOf[2] (Value): null.
+             */
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. anyOf[1] (Value): string. ID of the payment
+             * intent that took the disputed payment. Absent when Flint can't link the dispute to a
+             * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+             */
+            "payment_intent_id"?: ((string) | (null));
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[1] (Value): string.
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other". anyOf[1] (Value): string. Why the payment was
+             * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+             * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+             * "refund_not_processed", "subscription_canceled", "noncompliant",
+             * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+             * anyOf[2] (Value): null.
+             */
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[1]
+             * (Value): Array of string. Evidence types that usually answer this reason, chosen by
+             * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has
+             * no recommendation, including bank returns. Chosen from the stored reason and
+             * case_type; in a webhook, frozen when Flint records the change. [] enum:
+             * "customer_details", "customer_communication", "customer_signature", "receipt",
+             * "shipping_documentation", "service_documentation", "access_activity_log",
+             * "product_description", "refund_policy", "duplicate_charge_documentation",
+             * "cancellation_policy". anyOf[1][] (Value): string. Value enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[2]
+             * (Value): null.
+             */
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[1] (Value): string. Why a response is unavailable when
+             * can_respond_with_evidence is false. Absent when no reason is reported.
+             * response_window_unavailable means no evidence deadline was supplied.
+             * managed_externally means the merchant responds in the payment provider's dashboard.
+             * Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[2] (Value): null.
+             */
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. anyOf[1] (Value): Array of {@link
+             * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment,
+             * each naming its payment split and reversal. Present only when the payment has
+             * splits; an empty array means no seller share was allocated. Read
+             * PaymentSplit.reversals for status, shortfall, and reinstated amounts. anyOf[1][]
+             * (Value): {@link SplitReversalReferencePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other". anyOf[1]
+             * (Value): string. Where the dispute stands. `needs_response` and
+             * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+             * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+             * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented",
+             * "other". anyOf[2] (Value): null.
+             */
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. anyOf[1] (Value): string. Recorded time of the current status. On first
+             * observation this is the dispute creation time. Later status changes use the provider
+             * event time when available, or the time Flint observed the change. This may not be
+             * the exact decision or submission time. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "status_changed_at"?: ((string) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1] (Value):
+             * Array of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is
+             * read; in a webhook payload, as of when Flint recorded the change. It turns empty
+             * once evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1][]
+             * (Value): string. Value enum: "accept". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "dispute.updated". */
+    "event_type"?: "dispute.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `dispute.updated` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type DisputeUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount in dispute.
+     * For a chargeback, this amount left your balance when the case opened; an inquiry moves no
+     * money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+     * evidence for this open dispute. It turns false when the dispute closes. Use
+     * is_action_required to know whether a response is needed now. object.case_type (Required):
+     * string. Kind of case the card network or bank opened. `status` and `is_action_required` say
+     * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+     * "resolution", "block", "other", "bank_return". object.closed_reason (Optional): string. Why
+     * the dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+     * closure reason. Value enum: "merchant_accepted". object.created_at (Required): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer. object.customer.anyOf[1]
+     * (Value): {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of
+     * a customer ID when the customer is expanded. object.customer.anyOf[2] (Value): null.
+     * object.customer_id (Optional): string. The customer on the disputed payment. Absent when the
+     * payment has none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.dispute_id (Required):
+     * string. Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     * object.evidence_due_at (Required): string or null. Deadline for submitting evidence. Respond
+     * before it when is_action_required is true. `null` when the dispute has no response window,
+     * such as a bank return or a case your processor gave no deadline for. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.evidence_submission_count (Required): integer. How
+     * many times evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * object.fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+     * payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.has_evidence (Required): boolean. Whether evidence
+     * is saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * object.is_action_required (Required): boolean. True when status is needs_response or
+     * inquiry_needs_response and the response window is open. When response_unavailable_reason is
+     * managed_externally, the merchant responds in the payment provider's dashboard before
+     * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint
+     * recorded the change. It turns false once evidence_due_at has passed, with no event.
+     * object.is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has passed
+     * on a dispute that had a response window, including after the dispute closes. False when the
+     * dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read;
+     * in a webhook payload, as of when Flint recorded the change. It turns true once
+     * evidence_due_at has passed, with no event. object.merchant_id (Required): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.network_reason_code (Required): string or null. Opaque reason code assigned by the
+     * card network. Read it with the disputed payment's card brand; codes differ by network.
+     * `null` when the network supplied no code or the supplied code has an unsupported shape.
+     * pattern: ^[A-Z0-9.]{1,8}$. object.order (Optional): {@link ExpandedOrderSummary} or null.
+     * Present only when `expand` includes `order`; `null` when expanded and there is no related
+     * order. object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+     * fields, including status, payment and refund status, and pricing and settlement amounts,
+     * returned when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id
+     * (Optional): string. ID of the order the disputed payment was for. Absent when Flint can't
+     * link the dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.origin
+     * (Optional): string. Always `flint`. Flint recorded this dispute on a payment it created.
+     * Value enum: "flint", "provider_dashboard", "imported". object.payment_intent (Optional):
+     * {@link ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+     * `payment_intent`; `null` when expanded and there is no related payment intent.
+     * object.payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+     * intent's summary fields, including amount, status, and capture method, returned when the
+     * payment intent is expanded. object.payment_intent.anyOf[2] (Value): null.
+     * object.payment_intent_id (Optional): string. ID of the payment intent that took the disputed
+     * payment. Absent when Flint can't link the dispute to a payment intent. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Required): string or null. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. object.reason (Required): string. Why the payment was disputed.
+     * A reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". object.recommended_evidence_types (Required): Array of
+     * string. Evidence types that usually answer this reason, chosen by Flint, most useful first.
+     * Use the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+     * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+     * records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.recommended_evidence_types[]
+     * (Value): string. Value enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.response_unavailable_reason
+     * (Optional): string. Why a response is unavailable when can_respond_with_evidence is false.
+     * Absent when no reason is reported. response_window_unavailable means no evidence deadline
+     * was supplied. managed_externally means the merchant responds in the payment provider's
+     * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+     * "managed_externally". object.split_reversals (Optional): Array of {@link
+     * SplitReversalReference}. Fixed seller allocations on the payment, each naming its payment
+     * split and reversal. Present only when the payment has splits; an empty array means no seller
+     * share was allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+     * amounts. object.split_reversals[] (Value): {@link SplitReversalReference}. A fixed
+     * allocation referencing a read-only reversal nested in a payment split. This reference has no
+     * independent lifecycle or write routes. object.status (Required): string. Where the dispute
+     * stands. `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`,
+     * `won`, `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". object.status_changed_at (Optional): string. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.supported_actions (Required): Array of string. Lifecycle
+     * actions Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of
+     * when Flint recorded the change. It turns empty once evidence_due_at has passed, with no
+     * event. [] enum: "accept". object.supported_actions[] (Value): string. Value enum: "accept".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes (Optional): object and {@link
+     * DisputePreviousAttributes}. Previous values of changed top-level fields in data.object, at
+     * this delivery's API version. Nested changes include the whole previous top-level value. A
+     * value is null when the field was absent before the change. Omitted when Flint did not record
+     * the previous state, including synthetic test events. previous_attributes.amount_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount in dispute. For a
+     * chargeback, this amount left your balance when the case opened; an inquiry moves no money.
+     * previous_attributes.amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.can_respond_with_evidence (Optional): boolean or null. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[2] (Value): null.
+     * previous_attributes.case_type (Optional): string or null. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[1] (Value): string. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[2] (Value): null. previous_attributes.closed_reason
+     * (Optional): string or null. Why the dispute closed, when Flint recorded the cause. Absent
+     * when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the dispute closed, when
+     * Flint recorded the cause. Absent when Flint has no confirmed closure reason. Value enum:
+     * "merchant_accepted". previous_attributes.closed_reason.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer on the
+     * disputed payment. Absent when the payment has none. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. The customer on the disputed payment. Absent when the payment has none.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.dispute_id (Optional): string or null. Stable identifier of the
+     * dispute. previous_attributes.dispute_id.anyOf[1] (Value): string. Stable identifier of the
+     * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". previous_attributes.dispute_id.anyOf[2]
+     * (Value): null. previous_attributes.evidence_due_at (Optional): string or null. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. previous_attributes.evidence_due_at.anyOf[1] (Value): string. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.evidence_due_at.anyOf[2] (Value): null.
+     * previous_attributes.evidence_submission_count (Optional): integer or null. How many times
+     * evidence was submitted for this dispute. 0 until you submit.
+     * previous_attributes.evidence_submission_count.anyOf[1] (Value): integer. How many times
+     * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * previous_attributes.evidence_submission_count.anyOf[2] (Value): null.
+     * previous_attributes.fraud_warning_id (Optional): string or null. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none.
+     * previous_attributes.fraud_warning_id.anyOf[1] (Value): string. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". previous_attributes.fraud_warning_id.anyOf[2] (Value):
+     * null. previous_attributes.has_evidence (Optional): boolean or null. Whether evidence is
+     * saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for
+     * this dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+     * when the dispute first needs a response, so it doesn't mean someone started a response.
+     * evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[2] (Value): null.
+     * previous_attributes.is_action_required (Optional): boolean or null. True when status is
+     * needs_response or inquiry_needs_response and the response window is open. When
+     * response_unavailable_reason is managed_externally, the merchant responds in the payment
+     * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+     * webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[1] (Value): boolean.
+     * True when status is needs_response or inquiry_needs_response and the response window is
+     * open. When response_unavailable_reason is managed_externally, the merchant responds in the
+     * payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in
+     * a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[2] (Value): null.
+     * previous_attributes.is_evidence_deadline_passed (Optional): boolean or null. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.network_reason_code (Optional): string or null. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. previous_attributes.network_reason_code.anyOf[1] (Value): string. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. pattern: ^[A-Z0-9.]{1,8}$. previous_attributes.network_reason_code.anyOf[2] (Value):
+     * null. previous_attributes.order (Optional): {@link ExpandedOrderSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `order`; `null` when expanded and there is no
+     * related order. previous_attributes.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. ID of the order the disputed
+     * payment was for. Absent when Flint can't link the dispute to an order.
+     * previous_attributes.order_id.anyOf[1] (Value): string. ID of the order the disputed payment
+     * was for. Absent when Flint can't link the dispute to an order. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.origin (Optional): string or null. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_intent
+     * (Optional): {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only
+     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+     * payment intent. previous_attributes.payment_intent.anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummaryPreviousAttributes}. previous_attributes.payment_intent.anyOf[2]
+     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. previous_attributes.payment_intent_id.anyOf[1] (Value): string. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. How the buyer paid for the
+     * disputed payment. `null` when Flint hasn't linked the dispute to a payment intent that
+     * records a payment option. Value enum: "card", "apple_pay", "google_pay", "affirm",
+     * "ach_debit", null. previous_attributes.payment_option.anyOf[1] (Value): string. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. previous_attributes.payment_option.anyOf[2] (Value): null.
+     * previous_attributes.reason (Optional): string or null. Why the payment was disputed. A
+     * reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". previous_attributes.reason.anyOf[1] (Value): string. Why
+     * the payment was disputed. A reason Flint doesn't recognize is `other`. Value enum:
+     * "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+     * previous_attributes.reason.anyOf[2] (Value): null.
+     * previous_attributes.recommended_evidence_types (Optional): Array of string or null. Evidence
+     * types that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+     * fit what you sold. Empty when Flint has no recommendation, including bank returns. Chosen
+     * from the stored reason and case_type; in a webhook, frozen when Flint records the change. []
+     * enum: "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[1] (Value):
+     * Array of string. Evidence types that usually answer this reason, chosen by Flint, most
+     * useful first. Use the ones that fit what you sold. Empty when Flint has no recommendation,
+     * including bank returns. Chosen from the stored reason and case_type; in a webhook, frozen
+     * when Flint records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy".
+     * previous_attributes.recommended_evidence_types.anyOf[1][] (Value): string. Value enum:
+     * "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[2] (Value):
+     * null. previous_attributes.response_unavailable_reason (Optional): string or null. Why a
+     * response is unavailable when can_respond_with_evidence is false. Absent when no reason is
+     * reported. response_window_unavailable means no evidence deadline was supplied.
+     * managed_externally means the merchant responds in the payment provider's dashboard. Value
+     * enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[1] (Value): string. Why a response is
+     * unavailable when can_respond_with_evidence is false. Absent when no reason is reported.
+     * response_window_unavailable means no evidence deadline was supplied. managed_externally
+     * means the merchant responds in the payment provider's dashboard. Value enum:
+     * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[2] (Value): null.
+     * previous_attributes.split_reversals (Optional): Array of {@link
+     * SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on the payment,
+     * each naming its payment split and reversal. Present only when the payment has splits; an
+     * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+     * shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1] (Value):
+     * Array of {@link SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the
+     * payment, each naming its payment split and reversal. Present only when the payment has
+     * splits; an empty array means no seller share was allocated. Read PaymentSplit.reversals for
+     * status, shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1][]
+     * (Value): {@link SplitReversalReferencePreviousAttributes}.
+     * previous_attributes.split_reversals.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the dispute stands. `needs_response` and
+     * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+     * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+     * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the dispute stands.
+     * `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`,
+     * `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.status_changed_at (Optional): string or null. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. previous_attributes.status_changed_at.anyOf[1]
+     * (Value): string. Recorded time of the current status. On first observation this is the
+     * dispute creation time. Later status changes use the provider event time when available, or
+     * the time Flint observed the change. This may not be the exact decision or submission time.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.status_changed_at.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of when
+     * Flint recorded the change. It turns empty once evidence_due_at has passed, with no event. []
+     * enum: "accept". previous_attributes.supported_actions.anyOf[1] (Value): Array of string.
+     * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a webhook
+     * payload, as of when Flint recorded the change. It turns empty once evidence_due_at has
+     * passed, with no event. [] enum: "accept". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "accept". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount in dispute. For a chargeback, this
+         * amount left your balance when the case opened; an inquiry moves no money. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code.
+         * can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now. case_type (Required):
+         * string. Kind of case the card network or bank opened. `status` and `is_action_required`
+         * say whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". closed_reason (Optional): string. Why the
+         * dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+         * closure reason. Value enum: "merchant_accepted". created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". customer (Optional):
+         * {@link ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
+         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
+         * (Optional): string. The customer on the disputed payment. Absent when the payment has
+         * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". dispute_id (Required): string. Stable
+         * identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". evidence_due_at
+         * (Required): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_submission_count (Required): integer. How many times
+         * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+         * fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+         * payment before the dispute. Absent when there was none. Example:
+         * "frw_01KEZF7C00WD6W4TAFS0FH851W". has_evidence (Required): boolean. Whether evidence is
+         * saved for this dispute, submitted or not. In test mode this includes an unsubmitted
+         * draft Flint saves when the dispute first needs a response, so it doesn't mean someone
+         * started a response. evidence_submission_count says whether evidence was submitted.
+         * is_action_required (Required): boolean. True when status is needs_response or
+         * inquiry_needs_response and the response window is open. When response_unavailable_reason
+         * is managed_externally, the merchant responds in the payment provider's dashboard before
+         * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when
+         * Flint recorded the change. It turns false once evidence_due_at has passed, with no
+         * event. is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event. merchant_id (Required): string. ID
+         * of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * network_reason_code (Required): string or null. Opaque reason code assigned by the card
+         * network. Read it with the disputed payment's card brand; codes differ by network. `null`
+         * when the network supplied no code or the supplied code has an unsupported shape.
+         * pattern: ^[A-Z0-9.]{1,8}$. order (Optional): {@link ExpandedOrderSummary} or null.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Optional):
+         * string. ID of the order the disputed payment was for. Absent when Flint can't link the
+         * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". origin (Optional):
+         * string. Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+         * "flint", "provider_dashboard", "imported". payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+         * `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+         * intent's summary fields, including amount, status, and capture method, returned when the
+         * payment intent is expanded. payment_intent.anyOf[2] (Value): null. payment_intent_id
+         * (Optional): string. ID of the payment intent that took the disputed payment. Absent when
+         * Flint can't link the dispute to a payment intent. Example:
+         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Required): string or null. How the
+         * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+         * payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. reason (Required): string. Why the payment
+         * was disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". recommended_evidence_types
+         * (Required): Array of string. Evidence types that usually answer this reason, chosen by
+         * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has no
+         * recommendation, including bank returns. Chosen from the stored reason and case_type; in
+         * a webhook, frozen when Flint records the change. [] enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". recommended_evidence_types[]
+         * (Value): string. Value enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". response_unavailable_reason
+         * (Optional): string. Why a response is unavailable when can_respond_with_evidence is
+         * false. Absent when no reason is reported. response_window_unavailable means no evidence
+         * deadline was supplied. managed_externally means the merchant responds in the payment
+         * provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally". split_reversals (Optional): Array
+         * of {@link SplitReversalReference}. Fixed seller allocations on the payment, each naming
+         * its payment split and reversal. Present only when the payment has splits; an empty array
+         * means no seller share was allocated. Read PaymentSplit.reversals for status, shortfall,
+         * and reinstated amounts. split_reversals[] (Value): {@link SplitReversalReference}. A
+         * fixed allocation referencing a read-only reversal nested in a payment split. This
+         * reference has no independent lifecycle or write routes. status (Required): string. Where
+         * the dispute stands. `needs_response` and `inquiry_needs_response` ask you to respond;
+         * `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+         * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+         * "under_review", "won", "lost", "prevented", "other". status_changed_at (Optional):
+         * string. Recorded time of the current status. On first observation this is the dispute
+         * creation time. Later status changes use the provider event time when available, or the
+         * time Flint observed the change. This may not be the exact decision or submission time.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". supported_actions (Required): Array
+         * of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns empty once
+         * evidence_due_at has passed, with no event. [] enum: "accept". supported_actions[]
+         * (Value): string. Value enum: "accept". updated_at (Required): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. Monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now.
+             */
+            "can_respond_with_evidence": boolean;
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return".
+             */
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted".
+             */
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+             * summary fields, returned in place of a customer ID when the customer is expanded.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id"?: string;
+            /** Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". */
+            "dispute_id": string;
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "evidence_due_at": string | null;
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. Format:
+             * int32.
+             */
+            "evidence_submission_count": number;
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+             */
+            "fraud_warning_id"?: string;
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted.
+             */
+            "has_evidence": boolean;
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event.
+             */
+            "is_action_required": boolean;
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event.
+             */
+            "is_evidence_deadline_passed": boolean;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+             */
+            "network_reason_code": string | null;
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+             * fields, including status, payment and refund status, and pricing and settlement
+             * amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported".
+             */
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
+             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+             */
+            "payment_intent_id"?: string;
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null.
+             */
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other".
+             */
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". []
+             * (Value): string. Value enum: "customer_details", "customer_communication",
+             * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+             * "access_activity_log", "product_description", "refund_policy",
+             * "duplicate_charge_documentation", "cancellation_policy".
+             */
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally".
+             */
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. [] (Value): {@link SplitReversalReference}. A fixed allocation referencing
+             * a read-only reversal nested in a payment split. This reference has no independent
+             * lifecycle or write routes.
+             */
+            "split_reversals"?: Array<SplitReversalReference>;
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other".
+             */
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "status_changed_at"?: string;
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". [] (Value): string.
+             * Value enum: "accept".
+             */
+            "supported_actions": Array<"accept" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount in dispute. For a chargeback, this amount
+         * left your balance when the case opened; an inquiry moves no money. amount_money.anyOf[1]
+         * (Value): {@link MoneyValuePreviousAttributes}. amount_money.anyOf[2] (Value): null.
+         * can_respond_with_evidence (Optional): boolean or null. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[2] (Value): null. case_type (Optional): string or null.
+         * Kind of case the card network or bank opened. `status` and `is_action_required` say
+         * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". case_type.anyOf[1] (Value): string. Kind
+         * of case the card network or bank opened. `status` and `is_action_required` say whether a
+         * response is needed. Value enum: "inquiry", "chargeback", "compliance", "resolution",
+         * "block", "other", "bank_return". case_type.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. Why the dispute closed, when Flint recorded the cause.
+         * Absent when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+         * closed_reason.anyOf[1] (Value): string. Why the dispute closed, when Flint recorded the
+         * cause. Absent when Flint has no confirmed closure reason. Value enum:
+         * "merchant_accepted". closed_reason.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer on
+         * the disputed payment. Absent when the payment has none. customer_id.anyOf[1] (Value):
+         * string. The customer on the disputed payment. Absent when the payment has none. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. dispute_id
+         * (Optional): string or null. Stable identifier of the dispute. dispute_id.anyOf[1]
+         * (Value): string. Stable identifier of the dispute. Example:
+         * "du_01KEZF7C00DEJSF1KTXRT4BBQD". dispute_id.anyOf[2] (Value): null. evidence_due_at
+         * (Optional): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. evidence_due_at.anyOf[1]
+         * (Value): string. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_due_at.anyOf[2] (Value): null.
+         * evidence_submission_count (Optional): integer or null. How many times evidence was
+         * submitted for this dispute. 0 until you submit. evidence_submission_count.anyOf[1]
+         * (Value): integer. How many times evidence was submitted for this dispute. 0 until you
+         * submit. Format: int32. evidence_submission_count.anyOf[2] (Value): null.
+         * fraud_warning_id (Optional): string or null. The fraud warning the card network sent for
+         * this payment before the dispute. Absent when there was none. fraud_warning_id.anyOf[1]
+         * (Value): string. The fraud warning the card network sent for this payment before the
+         * dispute. Absent when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+         * fraud_warning_id.anyOf[2] (Value): null. has_evidence (Optional): boolean or null.
+         * Whether evidence is saved for this dispute, submitted or not. In test mode this includes
+         * an unsubmitted draft Flint saves when the dispute first needs a response, so it doesn't
+         * mean someone started a response. evidence_submission_count says whether evidence was
+         * submitted. has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for this
+         * dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+         * when the dispute first needs a response, so it doesn't mean someone started a response.
+         * evidence_submission_count says whether evidence was submitted. has_evidence.anyOf[2]
+         * (Value): null. is_action_required (Optional): boolean or null. True when status is
+         * needs_response or inquiry_needs_response and the response window is open. When
+         * response_unavailable_reason is managed_externally, the merchant responds in the payment
+         * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[1] (Value): boolean.
+         * True when status is needs_response or inquiry_needs_response and the response window is
+         * open. When response_unavailable_reason is managed_externally, the merchant responds in
+         * the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is
+         * read; in a webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[2] (Value): null.
+         * is_evidence_deadline_passed (Optional): boolean or null. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[2] (Value): null. merchant_id (Optional): string or
+         * null. ID of the merchant this resource belongs to. merchant_id.anyOf[1] (Value): string.
+         * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. network_reason_code (Optional): string or null.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. network_reason_code.anyOf[1] (Value): string.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+         * network_reason_code.anyOf[2] (Value): null. order (Optional): {@link
+         * ExpandedOrderSummaryPreviousAttributes} or null. Present only when `expand` includes
+         * `order`; `null` when expanded and there is no related order. order.anyOf[1] (Value):
+         * {@link ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. ID of the order the disputed payment was for. Absent when
+         * Flint can't link the dispute to an order. order_id.anyOf[1] (Value): string. ID of the
+         * order the disputed payment was for. Absent when Flint can't link the dispute to an
+         * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
+         * origin (Optional): string or null. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[2] (Value): null. payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummaryPreviousAttributes}.
+         * payment_intent.anyOf[2] (Value): null. payment_intent_id (Optional): string or null. ID
+         * of the payment intent that took the disputed payment. Absent when Flint can't link the
+         * dispute to a payment intent. payment_intent_id.anyOf[1] (Value): string. ID of the
+         * payment intent that took the disputed payment. Absent when Flint can't link the dispute
+         * to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+         * payment_intent_id.anyOf[2] (Value): null. payment_option (Optional): string or null. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[1] (Value): string. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[2] (Value): null. reason
+         * (Optional): string or null. Why the payment was disputed. A reason Flint doesn't
+         * recognize is `other`. Value enum: "fraudulent", "unrecognized", "duplicate",
+         * "product_not_received", "product_not_as_described", "refund_not_processed",
+         * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+         * "bank_account_not_found", "other". reason.anyOf[1] (Value): string. Why the payment was
+         * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". reason.anyOf[2] (Value):
+         * null. recommended_evidence_types (Optional): Array of string or null. Evidence types
+         * that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+         * fit what you sold. Empty when Flint has no recommendation, including bank returns.
+         * Chosen from the stored reason and case_type; in a webhook, frozen when Flint records the
+         * change. [] enum: "customer_details", "customer_communication", "customer_signature",
+         * "receipt", "shipping_documentation", "service_documentation", "access_activity_log",
+         * "product_description", "refund_policy", "duplicate_charge_documentation",
+         * "cancellation_policy". recommended_evidence_types.anyOf[1] (Value): Array of string.
+         * Evidence types that usually answer this reason, chosen by Flint, most useful first. Use
+         * the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+         * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+         * records the change. [] enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[1][] (Value): string. Value enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[2] (Value): null. response_unavailable_reason
+         * (Optional): string or null. Why a response is unavailable when can_respond_with_evidence
+         * is false. Absent when no reason is reported. response_window_unavailable means no
+         * evidence deadline was supplied. managed_externally means the merchant responds in the
+         * payment provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[1] (Value): string. Why a response is unavailable when
+         * can_respond_with_evidence is false. Absent when no reason is reported.
+         * response_window_unavailable means no evidence deadline was supplied. managed_externally
+         * means the merchant responds in the payment provider's dashboard. Value enum:
+         * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[2] (Value): null. split_reversals (Optional): Array of
+         * {@link SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on
+         * the payment, each naming its payment split and reversal. Present only when the payment
+         * has splits; an empty array means no seller share was allocated. Read
+         * PaymentSplit.reversals for status, shortfall, and reinstated amounts.
+         * split_reversals.anyOf[1] (Value): Array of {@link
+         * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment, each
+         * naming its payment split and reversal. Present only when the payment has splits; an
+         * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+         * shortfall, and reinstated amounts. split_reversals.anyOf[1][] (Value): {@link
+         * SplitReversalReferencePreviousAttributes}. split_reversals.anyOf[2] (Value): null.
+         * status (Optional): string or null. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[1] (Value): string. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[2] (Value): null. status_changed_at (Optional): string or null. Recorded
+         * time of the current status. On first observation this is the dispute creation time.
+         * Later status changes use the provider event time when available, or the time Flint
+         * observed the change. This may not be the exact decision or submission time.
+         * status_changed_at.anyOf[1] (Value): string. Recorded time of the current status. On
+         * first observation this is the dispute creation time. Later status changes use the
+         * provider event time when available, or the time Flint observed the change. This may not
+         * be the exact decision or submission time. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". status_changed_at.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Lifecycle actions Flint accepts now. Evaluated when
+         * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+         * turns empty once evidence_due_at has passed, with no event. [] enum: "accept".
+         * supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+         * now. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+         * the change. It turns empty once evidence_due_at has passed, with no event. [] enum:
+         * "accept". supported_actions.anyOf[1][] (Value): string. Value enum: "accept".
+         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now. anyOf[1] (Value): boolean. Whether Flint supports submitting evidence for this
+             * open dispute. It turns false when the dispute closes. Use is_action_required to know
+             * whether a response is needed now. anyOf[2] (Value): null.
+             */
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[1] (Value): string. Kind of
+             * case the card network or bank opened. `status` and `is_action_required` say whether
+             * a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[2] (Value): null.
+             */
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[1] (Value): string.
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. anyOf[1]
+             * (Value): string. The customer on the disputed payment. Absent when the payment has
+             * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the dispute. anyOf[1] (Value): string. Stable identifier of the
+             * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+             */
+            "dispute_id"?: ((string) | (null));
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. anyOf[1] (Value): string. Deadline for submitting
+             * evidence. Respond before it when is_action_required is true. `null` when the dispute
+             * has no response window, such as a bank return or a case your processor gave no
+             * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "evidence_due_at"?: ((string) | (null));
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. anyOf[1]
+             * (Value): integer. How many times evidence was submitted for this dispute. 0 until
+             * you submit. Format: int32. anyOf[2] (Value): null.
+             */
+            "evidence_submission_count"?: ((number) | (null));
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. anyOf[1] (Value): string. The fraud warning the card network
+             * sent for this payment before the dispute. Absent when there was none. Example:
+             * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
+             */
+            "fraud_warning_id"?: ((string) | (null));
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted. anyOf[1] (Value): boolean. Whether evidence is saved
+             * for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+             * Flint saves when the dispute first needs a response, so it doesn't mean someone
+             * started a response. evidence_submission_count says whether evidence was submitted.
+             * anyOf[2] (Value): null.
+             */
+            "has_evidence"?: ((boolean) | (null));
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event. anyOf[1] (Value):
+             * boolean. True when status is needs_response or inquiry_needs_response and the
+             * response window is open. When response_unavailable_reason is managed_externally, the
+             * merchant responds in the payment provider's dashboard before evidence_due_at.
+             * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+             * the change. It turns false once evidence_due_at has passed, with no event. anyOf[2]
+             * (Value): null.
+             */
+            "is_action_required"?: ((boolean) | (null));
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event. anyOf[1] (Value): boolean. Whether evidence_due_at has
+             * passed on a dispute that had a response window, including after the dispute closes.
+             * False when the dispute never had one (no deadline, or a bank return). Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns true once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
+             */
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. anyOf[1] (Value): string. Opaque reason code
+             * assigned by the card network. Read it with the disputed payment's card brand; codes
+             * differ by network. `null` when the network supplied no code or the supplied code has
+             * an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$. anyOf[2] (Value): null.
+             */
+            "network_reason_code"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. anyOf[1] (Value): string. ID of the order the disputed payment
+             * was for. Absent when Flint can't link the dispute to an order. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. Always `flint`.
+             * Flint recorded this dispute on a payment it created. Value enum: "flint",
+             * "provider_dashboard", "imported". anyOf[2] (Value): null.
+             */
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. anyOf[1] (Value): string. ID of the payment
+             * intent that took the disputed payment. Absent when Flint can't link the dispute to a
+             * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+             */
+            "payment_intent_id"?: ((string) | (null));
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[1] (Value): string.
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other". anyOf[1] (Value): string. Why the payment was
+             * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+             * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+             * "refund_not_processed", "subscription_canceled", "noncompliant",
+             * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+             * anyOf[2] (Value): null.
+             */
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[1]
+             * (Value): Array of string. Evidence types that usually answer this reason, chosen by
+             * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has
+             * no recommendation, including bank returns. Chosen from the stored reason and
+             * case_type; in a webhook, frozen when Flint records the change. [] enum:
+             * "customer_details", "customer_communication", "customer_signature", "receipt",
+             * "shipping_documentation", "service_documentation", "access_activity_log",
+             * "product_description", "refund_policy", "duplicate_charge_documentation",
+             * "cancellation_policy". anyOf[1][] (Value): string. Value enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[2]
+             * (Value): null.
+             */
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[1] (Value): string. Why a response is unavailable when
+             * can_respond_with_evidence is false. Absent when no reason is reported.
+             * response_window_unavailable means no evidence deadline was supplied.
+             * managed_externally means the merchant responds in the payment provider's dashboard.
+             * Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[2] (Value): null.
+             */
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. anyOf[1] (Value): Array of {@link
+             * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment,
+             * each naming its payment split and reversal. Present only when the payment has
+             * splits; an empty array means no seller share was allocated. Read
+             * PaymentSplit.reversals for status, shortfall, and reinstated amounts. anyOf[1][]
+             * (Value): {@link SplitReversalReferencePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other". anyOf[1]
+             * (Value): string. Where the dispute stands. `needs_response` and
+             * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+             * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+             * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented",
+             * "other". anyOf[2] (Value): null.
+             */
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. anyOf[1] (Value): string. Recorded time of the current status. On first
+             * observation this is the dispute creation time. Later status changes use the provider
+             * event time when available, or the time Flint observed the change. This may not be
+             * the exact decision or submission time. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "status_changed_at"?: ((string) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1] (Value):
+             * Array of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is
+             * read; in a webhook payload, as of when Flint recorded the change. It turns empty
+             * once evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1][]
+             * (Value): string. Value enum: "accept". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "dispute.updated". */
+    "event_type"?: "dispute.updated";
+});
+export type DisputeWonEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "can_respond_with_evidence": boolean;
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id"?: string;
+            "dispute_id": string;
+            "evidence_due_at": string | null;
+            "evidence_submission_count": number;
+            "fraud_warning_id"?: string;
+            "has_evidence": boolean;
+            "is_action_required": boolean;
+            "is_evidence_deadline_passed": boolean;
+            "merchant_id": string;
+            "network_reason_code": string | null;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id"?: string;
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            "payment_intent_id"?: string;
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            "split_reversals"?: Array<SplitReversalReference>;
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            "status_changed_at"?: string;
+            "supported_actions": Array<"accept" | (string & {})>;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "dispute_id"?: ((string) | (null));
+            "evidence_due_at"?: ((string) | (null));
+            "evidence_submission_count"?: ((number) | (null));
+            "fraud_warning_id"?: ((string) | (null));
+            "has_evidence"?: ((boolean) | (null));
+            "is_action_required"?: ((boolean) | (null));
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "network_reason_code"?: ((string) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            "status_changed_at"?: ((string) | (null));
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "dispute.won";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "can_respond_with_evidence": boolean;
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id"?: string;
+            "dispute_id": string;
+            "evidence_due_at": string | null;
+            "evidence_submission_count": number;
+            "fraud_warning_id"?: string;
+            "has_evidence": boolean;
+            "is_action_required": boolean;
+            "is_evidence_deadline_passed": boolean;
+            "merchant_id": string;
+            "network_reason_code": string | null;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id"?: string;
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            "payment_intent_id"?: string;
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            "split_reversals"?: Array<SplitReversalReference>;
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            "status_changed_at"?: string;
+            "supported_actions": Array<"accept" | (string & {})>;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "dispute_id"?: ((string) | (null));
+            "evidence_due_at"?: ((string) | (null));
+            "evidence_submission_count"?: ((number) | (null));
+            "fraud_warning_id"?: ((string) | (null));
+            "has_evidence"?: ((boolean) | (null));
+            "is_action_required"?: ((boolean) | (null));
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "network_reason_code"?: ((string) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            "status_changed_at"?: ((string) | (null));
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "dispute.won";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "dispute.won";
+});
+/**
+ * The `dispute.won` webhook payload for the `installed_merchants` event source. Fields shared by
+ * partner webhook payloads.
+ */
+export type DisputeWonInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount in dispute.
+     * For a chargeback, this amount left your balance when the case opened; an inquiry moves no
+     * money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+     * evidence for this open dispute. It turns false when the dispute closes. Use
+     * is_action_required to know whether a response is needed now. object.case_type (Required):
+     * string. Kind of case the card network or bank opened. `status` and `is_action_required` say
+     * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+     * "resolution", "block", "other", "bank_return". object.closed_reason (Optional): string. Why
+     * the dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+     * closure reason. Value enum: "merchant_accepted". object.created_at (Required): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer. object.customer.anyOf[1]
+     * (Value): {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of
+     * a customer ID when the customer is expanded. object.customer.anyOf[2] (Value): null.
+     * object.customer_id (Optional): string. The customer on the disputed payment. Absent when the
+     * payment has none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.dispute_id (Required):
+     * string. Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     * object.evidence_due_at (Required): string or null. Deadline for submitting evidence. Respond
+     * before it when is_action_required is true. `null` when the dispute has no response window,
+     * such as a bank return or a case your processor gave no deadline for. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.evidence_submission_count (Required): integer. How
+     * many times evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * object.fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+     * payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.has_evidence (Required): boolean. Whether evidence
+     * is saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * object.is_action_required (Required): boolean. True when status is needs_response or
+     * inquiry_needs_response and the response window is open. When response_unavailable_reason is
+     * managed_externally, the merchant responds in the payment provider's dashboard before
+     * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint
+     * recorded the change. It turns false once evidence_due_at has passed, with no event.
+     * object.is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has passed
+     * on a dispute that had a response window, including after the dispute closes. False when the
+     * dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read;
+     * in a webhook payload, as of when Flint recorded the change. It turns true once
+     * evidence_due_at has passed, with no event. object.merchant_id (Required): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.network_reason_code (Required): string or null. Opaque reason code assigned by the
+     * card network. Read it with the disputed payment's card brand; codes differ by network.
+     * `null` when the network supplied no code or the supplied code has an unsupported shape.
+     * pattern: ^[A-Z0-9.]{1,8}$. object.order (Optional): {@link ExpandedOrderSummary} or null.
+     * Present only when `expand` includes `order`; `null` when expanded and there is no related
+     * order. object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+     * fields, including status, payment and refund status, and pricing and settlement amounts,
+     * returned when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id
+     * (Optional): string. ID of the order the disputed payment was for. Absent when Flint can't
+     * link the dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.origin
+     * (Optional): string. Always `flint`. Flint recorded this dispute on a payment it created.
+     * Value enum: "flint", "provider_dashboard", "imported". object.payment_intent (Optional):
+     * {@link ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+     * `payment_intent`; `null` when expanded and there is no related payment intent.
+     * object.payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+     * intent's summary fields, including amount, status, and capture method, returned when the
+     * payment intent is expanded. object.payment_intent.anyOf[2] (Value): null.
+     * object.payment_intent_id (Optional): string. ID of the payment intent that took the disputed
+     * payment. Absent when Flint can't link the dispute to a payment intent. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Required): string or null. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. object.reason (Required): string. Why the payment was disputed.
+     * A reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". object.recommended_evidence_types (Required): Array of
+     * string. Evidence types that usually answer this reason, chosen by Flint, most useful first.
+     * Use the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+     * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+     * records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.recommended_evidence_types[]
+     * (Value): string. Value enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.response_unavailable_reason
+     * (Optional): string. Why a response is unavailable when can_respond_with_evidence is false.
+     * Absent when no reason is reported. response_window_unavailable means no evidence deadline
+     * was supplied. managed_externally means the merchant responds in the payment provider's
+     * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+     * "managed_externally". object.split_reversals (Optional): Array of {@link
+     * SplitReversalReference}. Fixed seller allocations on the payment, each naming its payment
+     * split and reversal. Present only when the payment has splits; an empty array means no seller
+     * share was allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+     * amounts. object.split_reversals[] (Value): {@link SplitReversalReference}. A fixed
+     * allocation referencing a read-only reversal nested in a payment split. This reference has no
+     * independent lifecycle or write routes. object.status (Required): string. Where the dispute
+     * stands. `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`,
+     * `won`, `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". object.status_changed_at (Optional): string. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.supported_actions (Required): Array of string. Lifecycle
+     * actions Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of
+     * when Flint recorded the change. It turns empty once evidence_due_at has passed, with no
+     * event. [] enum: "accept". object.supported_actions[] (Value): string. Value enum: "accept".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes (Optional): object and {@link
+     * DisputePreviousAttributes}. Previous values of changed top-level fields in data.object, at
+     * this delivery's API version. Nested changes include the whole previous top-level value. A
+     * value is null when the field was absent before the change. Omitted when Flint did not record
+     * the previous state, including synthetic test events. previous_attributes.amount_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount in dispute. For a
+     * chargeback, this amount left your balance when the case opened; an inquiry moves no money.
+     * previous_attributes.amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.can_respond_with_evidence (Optional): boolean or null. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[2] (Value): null.
+     * previous_attributes.case_type (Optional): string or null. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[1] (Value): string. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[2] (Value): null. previous_attributes.closed_reason
+     * (Optional): string or null. Why the dispute closed, when Flint recorded the cause. Absent
+     * when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the dispute closed, when
+     * Flint recorded the cause. Absent when Flint has no confirmed closure reason. Value enum:
+     * "merchant_accepted". previous_attributes.closed_reason.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer on the
+     * disputed payment. Absent when the payment has none. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. The customer on the disputed payment. Absent when the payment has none.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.dispute_id (Optional): string or null. Stable identifier of the
+     * dispute. previous_attributes.dispute_id.anyOf[1] (Value): string. Stable identifier of the
+     * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". previous_attributes.dispute_id.anyOf[2]
+     * (Value): null. previous_attributes.evidence_due_at (Optional): string or null. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. previous_attributes.evidence_due_at.anyOf[1] (Value): string. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.evidence_due_at.anyOf[2] (Value): null.
+     * previous_attributes.evidence_submission_count (Optional): integer or null. How many times
+     * evidence was submitted for this dispute. 0 until you submit.
+     * previous_attributes.evidence_submission_count.anyOf[1] (Value): integer. How many times
+     * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * previous_attributes.evidence_submission_count.anyOf[2] (Value): null.
+     * previous_attributes.fraud_warning_id (Optional): string or null. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none.
+     * previous_attributes.fraud_warning_id.anyOf[1] (Value): string. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". previous_attributes.fraud_warning_id.anyOf[2] (Value):
+     * null. previous_attributes.has_evidence (Optional): boolean or null. Whether evidence is
+     * saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for
+     * this dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+     * when the dispute first needs a response, so it doesn't mean someone started a response.
+     * evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[2] (Value): null.
+     * previous_attributes.is_action_required (Optional): boolean or null. True when status is
+     * needs_response or inquiry_needs_response and the response window is open. When
+     * response_unavailable_reason is managed_externally, the merchant responds in the payment
+     * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+     * webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[1] (Value): boolean.
+     * True when status is needs_response or inquiry_needs_response and the response window is
+     * open. When response_unavailable_reason is managed_externally, the merchant responds in the
+     * payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in
+     * a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[2] (Value): null.
+     * previous_attributes.is_evidence_deadline_passed (Optional): boolean or null. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.network_reason_code (Optional): string or null. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. previous_attributes.network_reason_code.anyOf[1] (Value): string. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. pattern: ^[A-Z0-9.]{1,8}$. previous_attributes.network_reason_code.anyOf[2] (Value):
+     * null. previous_attributes.order (Optional): {@link ExpandedOrderSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `order`; `null` when expanded and there is no
+     * related order. previous_attributes.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. ID of the order the disputed
+     * payment was for. Absent when Flint can't link the dispute to an order.
+     * previous_attributes.order_id.anyOf[1] (Value): string. ID of the order the disputed payment
+     * was for. Absent when Flint can't link the dispute to an order. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.origin (Optional): string or null. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_intent
+     * (Optional): {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only
+     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+     * payment intent. previous_attributes.payment_intent.anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummaryPreviousAttributes}. previous_attributes.payment_intent.anyOf[2]
+     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. previous_attributes.payment_intent_id.anyOf[1] (Value): string. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. How the buyer paid for the
+     * disputed payment. `null` when Flint hasn't linked the dispute to a payment intent that
+     * records a payment option. Value enum: "card", "apple_pay", "google_pay", "affirm",
+     * "ach_debit", null. previous_attributes.payment_option.anyOf[1] (Value): string. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. previous_attributes.payment_option.anyOf[2] (Value): null.
+     * previous_attributes.reason (Optional): string or null. Why the payment was disputed. A
+     * reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". previous_attributes.reason.anyOf[1] (Value): string. Why
+     * the payment was disputed. A reason Flint doesn't recognize is `other`. Value enum:
+     * "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+     * previous_attributes.reason.anyOf[2] (Value): null.
+     * previous_attributes.recommended_evidence_types (Optional): Array of string or null. Evidence
+     * types that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+     * fit what you sold. Empty when Flint has no recommendation, including bank returns. Chosen
+     * from the stored reason and case_type; in a webhook, frozen when Flint records the change. []
+     * enum: "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[1] (Value):
+     * Array of string. Evidence types that usually answer this reason, chosen by Flint, most
+     * useful first. Use the ones that fit what you sold. Empty when Flint has no recommendation,
+     * including bank returns. Chosen from the stored reason and case_type; in a webhook, frozen
+     * when Flint records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy".
+     * previous_attributes.recommended_evidence_types.anyOf[1][] (Value): string. Value enum:
+     * "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[2] (Value):
+     * null. previous_attributes.response_unavailable_reason (Optional): string or null. Why a
+     * response is unavailable when can_respond_with_evidence is false. Absent when no reason is
+     * reported. response_window_unavailable means no evidence deadline was supplied.
+     * managed_externally means the merchant responds in the payment provider's dashboard. Value
+     * enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[1] (Value): string. Why a response is
+     * unavailable when can_respond_with_evidence is false. Absent when no reason is reported.
+     * response_window_unavailable means no evidence deadline was supplied. managed_externally
+     * means the merchant responds in the payment provider's dashboard. Value enum:
+     * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[2] (Value): null.
+     * previous_attributes.split_reversals (Optional): Array of {@link
+     * SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on the payment,
+     * each naming its payment split and reversal. Present only when the payment has splits; an
+     * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+     * shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1] (Value):
+     * Array of {@link SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the
+     * payment, each naming its payment split and reversal. Present only when the payment has
+     * splits; an empty array means no seller share was allocated. Read PaymentSplit.reversals for
+     * status, shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1][]
+     * (Value): {@link SplitReversalReferencePreviousAttributes}.
+     * previous_attributes.split_reversals.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the dispute stands. `needs_response` and
+     * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+     * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+     * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the dispute stands.
+     * `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`,
+     * `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.status_changed_at (Optional): string or null. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. previous_attributes.status_changed_at.anyOf[1]
+     * (Value): string. Recorded time of the current status. On first observation this is the
+     * dispute creation time. Later status changes use the provider event time when available, or
+     * the time Flint observed the change. This may not be the exact decision or submission time.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.status_changed_at.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of when
+     * Flint recorded the change. It turns empty once evidence_due_at has passed, with no event. []
+     * enum: "accept". previous_attributes.supported_actions.anyOf[1] (Value): Array of string.
+     * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a webhook
+     * payload, as of when Flint recorded the change. It turns empty once evidence_due_at has
+     * passed, with no event. [] enum: "accept". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "accept". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount in dispute. For a chargeback, this
+         * amount left your balance when the case opened; an inquiry moves no money. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code.
+         * can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now. case_type (Required):
+         * string. Kind of case the card network or bank opened. `status` and `is_action_required`
+         * say whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". closed_reason (Optional): string. Why the
+         * dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+         * closure reason. Value enum: "merchant_accepted". created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". customer (Optional):
+         * {@link ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
+         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
+         * (Optional): string. The customer on the disputed payment. Absent when the payment has
+         * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". dispute_id (Required): string. Stable
+         * identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". evidence_due_at
+         * (Required): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_submission_count (Required): integer. How many times
+         * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+         * fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+         * payment before the dispute. Absent when there was none. Example:
+         * "frw_01KEZF7C00WD6W4TAFS0FH851W". has_evidence (Required): boolean. Whether evidence is
+         * saved for this dispute, submitted or not. In test mode this includes an unsubmitted
+         * draft Flint saves when the dispute first needs a response, so it doesn't mean someone
+         * started a response. evidence_submission_count says whether evidence was submitted.
+         * is_action_required (Required): boolean. True when status is needs_response or
+         * inquiry_needs_response and the response window is open. When response_unavailable_reason
+         * is managed_externally, the merchant responds in the payment provider's dashboard before
+         * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when
+         * Flint recorded the change. It turns false once evidence_due_at has passed, with no
+         * event. is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event. merchant_id (Required): string. ID
+         * of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * network_reason_code (Required): string or null. Opaque reason code assigned by the card
+         * network. Read it with the disputed payment's card brand; codes differ by network. `null`
+         * when the network supplied no code or the supplied code has an unsupported shape.
+         * pattern: ^[A-Z0-9.]{1,8}$. order (Optional): {@link ExpandedOrderSummary} or null.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Optional):
+         * string. ID of the order the disputed payment was for. Absent when Flint can't link the
+         * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". origin (Optional):
+         * string. Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+         * "flint", "provider_dashboard", "imported". payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+         * `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+         * intent's summary fields, including amount, status, and capture method, returned when the
+         * payment intent is expanded. payment_intent.anyOf[2] (Value): null. payment_intent_id
+         * (Optional): string. ID of the payment intent that took the disputed payment. Absent when
+         * Flint can't link the dispute to a payment intent. Example:
+         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Required): string or null. How the
+         * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+         * payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. reason (Required): string. Why the payment
+         * was disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". recommended_evidence_types
+         * (Required): Array of string. Evidence types that usually answer this reason, chosen by
+         * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has no
+         * recommendation, including bank returns. Chosen from the stored reason and case_type; in
+         * a webhook, frozen when Flint records the change. [] enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". recommended_evidence_types[]
+         * (Value): string. Value enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". response_unavailable_reason
+         * (Optional): string. Why a response is unavailable when can_respond_with_evidence is
+         * false. Absent when no reason is reported. response_window_unavailable means no evidence
+         * deadline was supplied. managed_externally means the merchant responds in the payment
+         * provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally". split_reversals (Optional): Array
+         * of {@link SplitReversalReference}. Fixed seller allocations on the payment, each naming
+         * its payment split and reversal. Present only when the payment has splits; an empty array
+         * means no seller share was allocated. Read PaymentSplit.reversals for status, shortfall,
+         * and reinstated amounts. split_reversals[] (Value): {@link SplitReversalReference}. A
+         * fixed allocation referencing a read-only reversal nested in a payment split. This
+         * reference has no independent lifecycle or write routes. status (Required): string. Where
+         * the dispute stands. `needs_response` and `inquiry_needs_response` ask you to respond;
+         * `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+         * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+         * "under_review", "won", "lost", "prevented", "other". status_changed_at (Optional):
+         * string. Recorded time of the current status. On first observation this is the dispute
+         * creation time. Later status changes use the provider event time when available, or the
+         * time Flint observed the change. This may not be the exact decision or submission time.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". supported_actions (Required): Array
+         * of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns empty once
+         * evidence_due_at has passed, with no event. [] enum: "accept". supported_actions[]
+         * (Value): string. Value enum: "accept". updated_at (Required): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. Monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now.
+             */
+            "can_respond_with_evidence": boolean;
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return".
+             */
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted".
+             */
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+             * summary fields, returned in place of a customer ID when the customer is expanded.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id"?: string;
+            /** Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". */
+            "dispute_id": string;
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "evidence_due_at": string | null;
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. Format:
+             * int32.
+             */
+            "evidence_submission_count": number;
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+             */
+            "fraud_warning_id"?: string;
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted.
+             */
+            "has_evidence": boolean;
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event.
+             */
+            "is_action_required": boolean;
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event.
+             */
+            "is_evidence_deadline_passed": boolean;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+             */
+            "network_reason_code": string | null;
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+             * fields, including status, payment and refund status, and pricing and settlement
+             * amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported".
+             */
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
+             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+             */
+            "payment_intent_id"?: string;
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null.
+             */
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other".
+             */
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". []
+             * (Value): string. Value enum: "customer_details", "customer_communication",
+             * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+             * "access_activity_log", "product_description", "refund_policy",
+             * "duplicate_charge_documentation", "cancellation_policy".
+             */
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally".
+             */
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. [] (Value): {@link SplitReversalReference}. A fixed allocation referencing
+             * a read-only reversal nested in a payment split. This reference has no independent
+             * lifecycle or write routes.
+             */
+            "split_reversals"?: Array<SplitReversalReference>;
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other".
+             */
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "status_changed_at"?: string;
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". [] (Value): string.
+             * Value enum: "accept".
+             */
+            "supported_actions": Array<"accept" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount in dispute. For a chargeback, this amount
+         * left your balance when the case opened; an inquiry moves no money. amount_money.anyOf[1]
+         * (Value): {@link MoneyValuePreviousAttributes}. amount_money.anyOf[2] (Value): null.
+         * can_respond_with_evidence (Optional): boolean or null. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[2] (Value): null. case_type (Optional): string or null.
+         * Kind of case the card network or bank opened. `status` and `is_action_required` say
+         * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". case_type.anyOf[1] (Value): string. Kind
+         * of case the card network or bank opened. `status` and `is_action_required` say whether a
+         * response is needed. Value enum: "inquiry", "chargeback", "compliance", "resolution",
+         * "block", "other", "bank_return". case_type.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. Why the dispute closed, when Flint recorded the cause.
+         * Absent when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+         * closed_reason.anyOf[1] (Value): string. Why the dispute closed, when Flint recorded the
+         * cause. Absent when Flint has no confirmed closure reason. Value enum:
+         * "merchant_accepted". closed_reason.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer on
+         * the disputed payment. Absent when the payment has none. customer_id.anyOf[1] (Value):
+         * string. The customer on the disputed payment. Absent when the payment has none. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. dispute_id
+         * (Optional): string or null. Stable identifier of the dispute. dispute_id.anyOf[1]
+         * (Value): string. Stable identifier of the dispute. Example:
+         * "du_01KEZF7C00DEJSF1KTXRT4BBQD". dispute_id.anyOf[2] (Value): null. evidence_due_at
+         * (Optional): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. evidence_due_at.anyOf[1]
+         * (Value): string. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_due_at.anyOf[2] (Value): null.
+         * evidence_submission_count (Optional): integer or null. How many times evidence was
+         * submitted for this dispute. 0 until you submit. evidence_submission_count.anyOf[1]
+         * (Value): integer. How many times evidence was submitted for this dispute. 0 until you
+         * submit. Format: int32. evidence_submission_count.anyOf[2] (Value): null.
+         * fraud_warning_id (Optional): string or null. The fraud warning the card network sent for
+         * this payment before the dispute. Absent when there was none. fraud_warning_id.anyOf[1]
+         * (Value): string. The fraud warning the card network sent for this payment before the
+         * dispute. Absent when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+         * fraud_warning_id.anyOf[2] (Value): null. has_evidence (Optional): boolean or null.
+         * Whether evidence is saved for this dispute, submitted or not. In test mode this includes
+         * an unsubmitted draft Flint saves when the dispute first needs a response, so it doesn't
+         * mean someone started a response. evidence_submission_count says whether evidence was
+         * submitted. has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for this
+         * dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+         * when the dispute first needs a response, so it doesn't mean someone started a response.
+         * evidence_submission_count says whether evidence was submitted. has_evidence.anyOf[2]
+         * (Value): null. is_action_required (Optional): boolean or null. True when status is
+         * needs_response or inquiry_needs_response and the response window is open. When
+         * response_unavailable_reason is managed_externally, the merchant responds in the payment
+         * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[1] (Value): boolean.
+         * True when status is needs_response or inquiry_needs_response and the response window is
+         * open. When response_unavailable_reason is managed_externally, the merchant responds in
+         * the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is
+         * read; in a webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[2] (Value): null.
+         * is_evidence_deadline_passed (Optional): boolean or null. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[2] (Value): null. merchant_id (Optional): string or
+         * null. ID of the merchant this resource belongs to. merchant_id.anyOf[1] (Value): string.
+         * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. network_reason_code (Optional): string or null.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. network_reason_code.anyOf[1] (Value): string.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+         * network_reason_code.anyOf[2] (Value): null. order (Optional): {@link
+         * ExpandedOrderSummaryPreviousAttributes} or null. Present only when `expand` includes
+         * `order`; `null` when expanded and there is no related order. order.anyOf[1] (Value):
+         * {@link ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. ID of the order the disputed payment was for. Absent when
+         * Flint can't link the dispute to an order. order_id.anyOf[1] (Value): string. ID of the
+         * order the disputed payment was for. Absent when Flint can't link the dispute to an
+         * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
+         * origin (Optional): string or null. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[2] (Value): null. payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummaryPreviousAttributes}.
+         * payment_intent.anyOf[2] (Value): null. payment_intent_id (Optional): string or null. ID
+         * of the payment intent that took the disputed payment. Absent when Flint can't link the
+         * dispute to a payment intent. payment_intent_id.anyOf[1] (Value): string. ID of the
+         * payment intent that took the disputed payment. Absent when Flint can't link the dispute
+         * to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+         * payment_intent_id.anyOf[2] (Value): null. payment_option (Optional): string or null. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[1] (Value): string. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[2] (Value): null. reason
+         * (Optional): string or null. Why the payment was disputed. A reason Flint doesn't
+         * recognize is `other`. Value enum: "fraudulent", "unrecognized", "duplicate",
+         * "product_not_received", "product_not_as_described", "refund_not_processed",
+         * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+         * "bank_account_not_found", "other". reason.anyOf[1] (Value): string. Why the payment was
+         * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". reason.anyOf[2] (Value):
+         * null. recommended_evidence_types (Optional): Array of string or null. Evidence types
+         * that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+         * fit what you sold. Empty when Flint has no recommendation, including bank returns.
+         * Chosen from the stored reason and case_type; in a webhook, frozen when Flint records the
+         * change. [] enum: "customer_details", "customer_communication", "customer_signature",
+         * "receipt", "shipping_documentation", "service_documentation", "access_activity_log",
+         * "product_description", "refund_policy", "duplicate_charge_documentation",
+         * "cancellation_policy". recommended_evidence_types.anyOf[1] (Value): Array of string.
+         * Evidence types that usually answer this reason, chosen by Flint, most useful first. Use
+         * the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+         * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+         * records the change. [] enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[1][] (Value): string. Value enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[2] (Value): null. response_unavailable_reason
+         * (Optional): string or null. Why a response is unavailable when can_respond_with_evidence
+         * is false. Absent when no reason is reported. response_window_unavailable means no
+         * evidence deadline was supplied. managed_externally means the merchant responds in the
+         * payment provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[1] (Value): string. Why a response is unavailable when
+         * can_respond_with_evidence is false. Absent when no reason is reported.
+         * response_window_unavailable means no evidence deadline was supplied. managed_externally
+         * means the merchant responds in the payment provider's dashboard. Value enum:
+         * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[2] (Value): null. split_reversals (Optional): Array of
+         * {@link SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on
+         * the payment, each naming its payment split and reversal. Present only when the payment
+         * has splits; an empty array means no seller share was allocated. Read
+         * PaymentSplit.reversals for status, shortfall, and reinstated amounts.
+         * split_reversals.anyOf[1] (Value): Array of {@link
+         * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment, each
+         * naming its payment split and reversal. Present only when the payment has splits; an
+         * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+         * shortfall, and reinstated amounts. split_reversals.anyOf[1][] (Value): {@link
+         * SplitReversalReferencePreviousAttributes}. split_reversals.anyOf[2] (Value): null.
+         * status (Optional): string or null. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[1] (Value): string. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[2] (Value): null. status_changed_at (Optional): string or null. Recorded
+         * time of the current status. On first observation this is the dispute creation time.
+         * Later status changes use the provider event time when available, or the time Flint
+         * observed the change. This may not be the exact decision or submission time.
+         * status_changed_at.anyOf[1] (Value): string. Recorded time of the current status. On
+         * first observation this is the dispute creation time. Later status changes use the
+         * provider event time when available, or the time Flint observed the change. This may not
+         * be the exact decision or submission time. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". status_changed_at.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Lifecycle actions Flint accepts now. Evaluated when
+         * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+         * turns empty once evidence_due_at has passed, with no event. [] enum: "accept".
+         * supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+         * now. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+         * the change. It turns empty once evidence_due_at has passed, with no event. [] enum:
+         * "accept". supported_actions.anyOf[1][] (Value): string. Value enum: "accept".
+         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now. anyOf[1] (Value): boolean. Whether Flint supports submitting evidence for this
+             * open dispute. It turns false when the dispute closes. Use is_action_required to know
+             * whether a response is needed now. anyOf[2] (Value): null.
+             */
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[1] (Value): string. Kind of
+             * case the card network or bank opened. `status` and `is_action_required` say whether
+             * a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[2] (Value): null.
+             */
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[1] (Value): string.
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. anyOf[1]
+             * (Value): string. The customer on the disputed payment. Absent when the payment has
+             * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the dispute. anyOf[1] (Value): string. Stable identifier of the
+             * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+             */
+            "dispute_id"?: ((string) | (null));
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. anyOf[1] (Value): string. Deadline for submitting
+             * evidence. Respond before it when is_action_required is true. `null` when the dispute
+             * has no response window, such as a bank return or a case your processor gave no
+             * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "evidence_due_at"?: ((string) | (null));
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. anyOf[1]
+             * (Value): integer. How many times evidence was submitted for this dispute. 0 until
+             * you submit. Format: int32. anyOf[2] (Value): null.
+             */
+            "evidence_submission_count"?: ((number) | (null));
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. anyOf[1] (Value): string. The fraud warning the card network
+             * sent for this payment before the dispute. Absent when there was none. Example:
+             * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
+             */
+            "fraud_warning_id"?: ((string) | (null));
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted. anyOf[1] (Value): boolean. Whether evidence is saved
+             * for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+             * Flint saves when the dispute first needs a response, so it doesn't mean someone
+             * started a response. evidence_submission_count says whether evidence was submitted.
+             * anyOf[2] (Value): null.
+             */
+            "has_evidence"?: ((boolean) | (null));
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event. anyOf[1] (Value):
+             * boolean. True when status is needs_response or inquiry_needs_response and the
+             * response window is open. When response_unavailable_reason is managed_externally, the
+             * merchant responds in the payment provider's dashboard before evidence_due_at.
+             * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+             * the change. It turns false once evidence_due_at has passed, with no event. anyOf[2]
+             * (Value): null.
+             */
+            "is_action_required"?: ((boolean) | (null));
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event. anyOf[1] (Value): boolean. Whether evidence_due_at has
+             * passed on a dispute that had a response window, including after the dispute closes.
+             * False when the dispute never had one (no deadline, or a bank return). Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns true once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
+             */
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. anyOf[1] (Value): string. Opaque reason code
+             * assigned by the card network. Read it with the disputed payment's card brand; codes
+             * differ by network. `null` when the network supplied no code or the supplied code has
+             * an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$. anyOf[2] (Value): null.
+             */
+            "network_reason_code"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. anyOf[1] (Value): string. ID of the order the disputed payment
+             * was for. Absent when Flint can't link the dispute to an order. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. Always `flint`.
+             * Flint recorded this dispute on a payment it created. Value enum: "flint",
+             * "provider_dashboard", "imported". anyOf[2] (Value): null.
+             */
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. anyOf[1] (Value): string. ID of the payment
+             * intent that took the disputed payment. Absent when Flint can't link the dispute to a
+             * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+             */
+            "payment_intent_id"?: ((string) | (null));
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[1] (Value): string.
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other". anyOf[1] (Value): string. Why the payment was
+             * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+             * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+             * "refund_not_processed", "subscription_canceled", "noncompliant",
+             * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+             * anyOf[2] (Value): null.
+             */
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[1]
+             * (Value): Array of string. Evidence types that usually answer this reason, chosen by
+             * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has
+             * no recommendation, including bank returns. Chosen from the stored reason and
+             * case_type; in a webhook, frozen when Flint records the change. [] enum:
+             * "customer_details", "customer_communication", "customer_signature", "receipt",
+             * "shipping_documentation", "service_documentation", "access_activity_log",
+             * "product_description", "refund_policy", "duplicate_charge_documentation",
+             * "cancellation_policy". anyOf[1][] (Value): string. Value enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[2]
+             * (Value): null.
+             */
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[1] (Value): string. Why a response is unavailable when
+             * can_respond_with_evidence is false. Absent when no reason is reported.
+             * response_window_unavailable means no evidence deadline was supplied.
+             * managed_externally means the merchant responds in the payment provider's dashboard.
+             * Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[2] (Value): null.
+             */
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. anyOf[1] (Value): Array of {@link
+             * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment,
+             * each naming its payment split and reversal. Present only when the payment has
+             * splits; an empty array means no seller share was allocated. Read
+             * PaymentSplit.reversals for status, shortfall, and reinstated amounts. anyOf[1][]
+             * (Value): {@link SplitReversalReferencePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other". anyOf[1]
+             * (Value): string. Where the dispute stands. `needs_response` and
+             * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+             * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+             * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented",
+             * "other". anyOf[2] (Value): null.
+             */
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. anyOf[1] (Value): string. Recorded time of the current status. On first
+             * observation this is the dispute creation time. Later status changes use the provider
+             * event time when available, or the time Flint observed the change. This may not be
+             * the exact decision or submission time. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "status_changed_at"?: ((string) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1] (Value):
+             * Array of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is
+             * read; in a webhook payload, as of when Flint recorded the change. It turns empty
+             * once evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1][]
+             * (Value): string. Value enum: "accept". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "dispute.won". */
+    "event_type"?: "dispute.won";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `dispute.won` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type DisputeWonMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount in dispute.
+     * For a chargeback, this amount left your balance when the case opened; an inquiry moves no
+     * money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+     * evidence for this open dispute. It turns false when the dispute closes. Use
+     * is_action_required to know whether a response is needed now. object.case_type (Required):
+     * string. Kind of case the card network or bank opened. `status` and `is_action_required` say
+     * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+     * "resolution", "block", "other", "bank_return". object.closed_reason (Optional): string. Why
+     * the dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+     * closure reason. Value enum: "merchant_accepted". object.created_at (Required): string.
+     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer. object.customer.anyOf[1]
+     * (Value): {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of
+     * a customer ID when the customer is expanded. object.customer.anyOf[2] (Value): null.
+     * object.customer_id (Optional): string. The customer on the disputed payment. Absent when the
+     * payment has none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.dispute_id (Required):
+     * string. Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     * object.evidence_due_at (Required): string or null. Deadline for submitting evidence. Respond
+     * before it when is_action_required is true. `null` when the dispute has no response window,
+     * such as a bank return or a case your processor gave no deadline for. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.evidence_submission_count (Required): integer. How
+     * many times evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * object.fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+     * payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.has_evidence (Required): boolean. Whether evidence
+     * is saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * object.is_action_required (Required): boolean. True when status is needs_response or
+     * inquiry_needs_response and the response window is open. When response_unavailable_reason is
+     * managed_externally, the merchant responds in the payment provider's dashboard before
+     * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint
+     * recorded the change. It turns false once evidence_due_at has passed, with no event.
+     * object.is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has passed
+     * on a dispute that had a response window, including after the dispute closes. False when the
+     * dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read;
+     * in a webhook payload, as of when Flint recorded the change. It turns true once
+     * evidence_due_at has passed, with no event. object.merchant_id (Required): string. ID of the
+     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.network_reason_code (Required): string or null. Opaque reason code assigned by the
+     * card network. Read it with the disputed payment's card brand; codes differ by network.
+     * `null` when the network supplied no code or the supplied code has an unsupported shape.
+     * pattern: ^[A-Z0-9.]{1,8}$. object.order (Optional): {@link ExpandedOrderSummary} or null.
+     * Present only when `expand` includes `order`; `null` when expanded and there is no related
+     * order. object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+     * fields, including status, payment and refund status, and pricing and settlement amounts,
+     * returned when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id
+     * (Optional): string. ID of the order the disputed payment was for. Absent when Flint can't
+     * link the dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.origin
+     * (Optional): string. Always `flint`. Flint recorded this dispute on a payment it created.
+     * Value enum: "flint", "provider_dashboard", "imported". object.payment_intent (Optional):
+     * {@link ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+     * `payment_intent`; `null` when expanded and there is no related payment intent.
+     * object.payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+     * intent's summary fields, including amount, status, and capture method, returned when the
+     * payment intent is expanded. object.payment_intent.anyOf[2] (Value): null.
+     * object.payment_intent_id (Optional): string. ID of the payment intent that took the disputed
+     * payment. Absent when Flint can't link the dispute to a payment intent. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_option (Required): string or null. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. object.reason (Required): string. Why the payment was disputed.
+     * A reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". object.recommended_evidence_types (Required): Array of
+     * string. Evidence types that usually answer this reason, chosen by Flint, most useful first.
+     * Use the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+     * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+     * records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.recommended_evidence_types[]
+     * (Value): string. Value enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". object.response_unavailable_reason
+     * (Optional): string. Why a response is unavailable when can_respond_with_evidence is false.
+     * Absent when no reason is reported. response_window_unavailable means no evidence deadline
+     * was supplied. managed_externally means the merchant responds in the payment provider's
+     * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+     * "managed_externally". object.split_reversals (Optional): Array of {@link
+     * SplitReversalReference}. Fixed seller allocations on the payment, each naming its payment
+     * split and reversal. Present only when the payment has splits; an empty array means no seller
+     * share was allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+     * amounts. object.split_reversals[] (Value): {@link SplitReversalReference}. A fixed
+     * allocation referencing a read-only reversal nested in a payment split. This reference has no
+     * independent lifecycle or write routes. object.status (Required): string. Where the dispute
+     * stands. `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`,
+     * `won`, `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". object.status_changed_at (Optional): string. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.supported_actions (Required): Array of string. Lifecycle
+     * actions Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of
+     * when Flint recorded the change. It turns empty once evidence_due_at has passed, with no
+     * event. [] enum: "accept". object.supported_actions[] (Value): string. Value enum: "accept".
+     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes (Optional): object and {@link
+     * DisputePreviousAttributes}. Previous values of changed top-level fields in data.object, at
+     * this delivery's API version. Nested changes include the whole previous top-level value. A
+     * value is null when the field was absent before the change. Omitted when Flint did not record
+     * the previous state, including synthetic test events. previous_attributes.amount_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount in dispute. For a
+     * chargeback, this amount left your balance when the case opened; an inquiry moves no money.
+     * previous_attributes.amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.can_respond_with_evidence (Optional): boolean or null. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint
+     * supports submitting evidence for this open dispute. It turns false when the dispute closes.
+     * Use is_action_required to know whether a response is needed now.
+     * previous_attributes.can_respond_with_evidence.anyOf[2] (Value): null.
+     * previous_attributes.case_type (Optional): string or null. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[1] (Value): string. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * previous_attributes.case_type.anyOf[2] (Value): null. previous_attributes.closed_reason
+     * (Optional): string or null. Why the dispute closed, when Flint recorded the cause. Absent
+     * when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+     * previous_attributes.closed_reason.anyOf[1] (Value): string. Why the dispute closed, when
+     * Flint recorded the cause. Absent when Flint has no confirmed closure reason. Value enum:
+     * "merchant_accepted". previous_attributes.closed_reason.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
+     * null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. Present only when `expand` includes
+     * `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The customer on the
+     * disputed payment. Absent when the payment has none. previous_attributes.customer_id.anyOf[1]
+     * (Value): string. The customer on the disputed payment. Absent when the payment has none.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value):
+     * null. previous_attributes.dispute_id (Optional): string or null. Stable identifier of the
+     * dispute. previous_attributes.dispute_id.anyOf[1] (Value): string. Stable identifier of the
+     * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". previous_attributes.dispute_id.anyOf[2]
+     * (Value): null. previous_attributes.evidence_due_at (Optional): string or null. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. previous_attributes.evidence_due_at.anyOf[1] (Value): string. Deadline for
+     * submitting evidence. Respond before it when is_action_required is true. `null` when the
+     * dispute has no response window, such as a bank return or a case your processor gave no
+     * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.evidence_due_at.anyOf[2] (Value): null.
+     * previous_attributes.evidence_submission_count (Optional): integer or null. How many times
+     * evidence was submitted for this dispute. 0 until you submit.
+     * previous_attributes.evidence_submission_count.anyOf[1] (Value): integer. How many times
+     * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+     * previous_attributes.evidence_submission_count.anyOf[2] (Value): null.
+     * previous_attributes.fraud_warning_id (Optional): string or null. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none.
+     * previous_attributes.fraud_warning_id.anyOf[1] (Value): string. The fraud warning the card
+     * network sent for this payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". previous_attributes.fraud_warning_id.anyOf[2] (Value):
+     * null. previous_attributes.has_evidence (Optional): boolean or null. Whether evidence is
+     * saved for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+     * Flint saves when the dispute first needs a response, so it doesn't mean someone started a
+     * response. evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for
+     * this dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+     * when the dispute first needs a response, so it doesn't mean someone started a response.
+     * evidence_submission_count says whether evidence was submitted.
+     * previous_attributes.has_evidence.anyOf[2] (Value): null.
+     * previous_attributes.is_action_required (Optional): boolean or null. True when status is
+     * needs_response or inquiry_needs_response and the response window is open. When
+     * response_unavailable_reason is managed_externally, the merchant responds in the payment
+     * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+     * webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[1] (Value): boolean.
+     * True when status is needs_response or inquiry_needs_response and the response window is
+     * open. When response_unavailable_reason is managed_externally, the merchant responds in the
+     * payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in
+     * a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. previous_attributes.is_action_required.anyOf[2] (Value): null.
+     * previous_attributes.is_evidence_deadline_passed (Optional): boolean or null. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether
+     * evidence_due_at has passed on a dispute that had a response window, including after the
+     * dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event.
+     * previous_attributes.is_evidence_deadline_passed.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. ID of the merchant this resource
+     * belongs to. previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.network_reason_code (Optional): string or null. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. previous_attributes.network_reason_code.anyOf[1] (Value): string. Opaque reason code
+     * assigned by the card network. Read it with the disputed payment's card brand; codes differ
+     * by network. `null` when the network supplied no code or the supplied code has an unsupported
+     * shape. pattern: ^[A-Z0-9.]{1,8}$. previous_attributes.network_reason_code.anyOf[2] (Value):
+     * null. previous_attributes.order (Optional): {@link ExpandedOrderSummaryPreviousAttributes}
+     * or null. Present only when `expand` includes `order`; `null` when expanded and there is no
+     * related order. previous_attributes.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. ID of the order the disputed
+     * payment was for. Absent when Flint can't link the dispute to an order.
+     * previous_attributes.order_id.anyOf[1] (Value): string. ID of the order the disputed payment
+     * was for. Absent when Flint can't link the dispute to an order. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.origin (Optional): string or null. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this
+     * dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.payment_intent
+     * (Optional): {@link ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only
+     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
+     * payment intent. previous_attributes.payment_intent.anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummaryPreviousAttributes}. previous_attributes.payment_intent.anyOf[2]
+     * (Value): null. previous_attributes.payment_intent_id (Optional): string or null. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. previous_attributes.payment_intent_id.anyOf[1] (Value): string. ID of the
+     * payment intent that took the disputed payment. Absent when Flint can't link the dispute to a
+     * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * previous_attributes.payment_intent_id.anyOf[2] (Value): null.
+     * previous_attributes.payment_option (Optional): string or null. How the buyer paid for the
+     * disputed payment. `null` when Flint hasn't linked the dispute to a payment intent that
+     * records a payment option. Value enum: "card", "apple_pay", "google_pay", "affirm",
+     * "ach_debit", null. previous_attributes.payment_option.anyOf[1] (Value): string. How the
+     * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+     * payment intent that records a payment option. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", null. previous_attributes.payment_option.anyOf[2] (Value): null.
+     * previous_attributes.reason (Optional): string or null. Why the payment was disputed. A
+     * reason Flint doesn't recognize is `other`. Value enum: "fraudulent", "unrecognized",
+     * "duplicate", "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". previous_attributes.reason.anyOf[1] (Value): string. Why
+     * the payment was disputed. A reason Flint doesn't recognize is `other`. Value enum:
+     * "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+     * previous_attributes.reason.anyOf[2] (Value): null.
+     * previous_attributes.recommended_evidence_types (Optional): Array of string or null. Evidence
+     * types that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+     * fit what you sold. Empty when Flint has no recommendation, including bank returns. Chosen
+     * from the stored reason and case_type; in a webhook, frozen when Flint records the change. []
+     * enum: "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[1] (Value):
+     * Array of string. Evidence types that usually answer this reason, chosen by Flint, most
+     * useful first. Use the ones that fit what you sold. Empty when Flint has no recommendation,
+     * including bank returns. Chosen from the stored reason and case_type; in a webhook, frozen
+     * when Flint records the change. [] enum: "customer_details", "customer_communication",
+     * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+     * "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy".
+     * previous_attributes.recommended_evidence_types.anyOf[1][] (Value): string. Value enum:
+     * "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". previous_attributes.recommended_evidence_types.anyOf[2] (Value):
+     * null. previous_attributes.response_unavailable_reason (Optional): string or null. Why a
+     * response is unavailable when can_respond_with_evidence is false. Absent when no reason is
+     * reported. response_window_unavailable means no evidence deadline was supplied.
+     * managed_externally means the merchant responds in the payment provider's dashboard. Value
+     * enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[1] (Value): string. Why a response is
+     * unavailable when can_respond_with_evidence is false. Absent when no reason is reported.
+     * response_window_unavailable means no evidence deadline was supplied. managed_externally
+     * means the merchant responds in the payment provider's dashboard. Value enum:
+     * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * previous_attributes.response_unavailable_reason.anyOf[2] (Value): null.
+     * previous_attributes.split_reversals (Optional): Array of {@link
+     * SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on the payment,
+     * each naming its payment split and reversal. Present only when the payment has splits; an
+     * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+     * shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1] (Value):
+     * Array of {@link SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the
+     * payment, each naming its payment split and reversal. Present only when the payment has
+     * splits; an empty array means no seller share was allocated. Read PaymentSplit.reversals for
+     * status, shortfall, and reinstated amounts. previous_attributes.split_reversals.anyOf[1][]
+     * (Value): {@link SplitReversalReferencePreviousAttributes}.
+     * previous_attributes.split_reversals.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the dispute stands. `needs_response` and
+     * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+     * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+     * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the dispute stands.
+     * `needs_response` and `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`,
+     * `lost`, and `prevented` are final. Value enum: "inquiry_needs_response",
+     * "inquiry_under_review", "inquiry_closed", "needs_response", "under_review", "won", "lost",
+     * "prevented", "other". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.status_changed_at (Optional): string or null. Recorded time of the
+     * current status. On first observation this is the dispute creation time. Later status changes
+     * use the provider event time when available, or the time Flint observed the change. This may
+     * not be the exact decision or submission time. previous_attributes.status_changed_at.anyOf[1]
+     * (Value): string. Recorded time of the current status. On first observation this is the
+     * dispute creation time. Later status changes use the provider event time when available, or
+     * the time Flint observed the change. This may not be the exact decision or submission time.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.status_changed_at.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of when
+     * Flint recorded the change. It turns empty once evidence_due_at has passed, with no event. []
+     * enum: "accept". previous_attributes.supported_actions.anyOf[1] (Value): Array of string.
+     * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a webhook
+     * payload, as of when Flint recorded the change. It turns empty once evidence_due_at has
+     * passed, with no event. [] enum: "accept". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "accept". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount in dispute. For a chargeback, this
+         * amount left your balance when the case opened; an inquiry moves no money. Monetary
+         * amount represented as integer minor units plus an ISO 4217 currency code.
+         * can_respond_with_evidence (Required): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now. case_type (Required):
+         * string. Kind of case the card network or bank opened. `status` and `is_action_required`
+         * say whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". closed_reason (Optional): string. Why the
+         * dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+         * closure reason. Value enum: "merchant_accepted". created_at (Required): string. RFC3339
+         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". customer (Optional):
+         * {@link ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
+         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
+         * (Optional): string. The customer on the disputed payment. Absent when the payment has
+         * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". dispute_id (Required): string. Stable
+         * identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". evidence_due_at
+         * (Required): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_submission_count (Required): integer. How many times
+         * evidence was submitted for this dispute. 0 until you submit. Format: int32.
+         * fraud_warning_id (Optional): string. The fraud warning the card network sent for this
+         * payment before the dispute. Absent when there was none. Example:
+         * "frw_01KEZF7C00WD6W4TAFS0FH851W". has_evidence (Required): boolean. Whether evidence is
+         * saved for this dispute, submitted or not. In test mode this includes an unsubmitted
+         * draft Flint saves when the dispute first needs a response, so it doesn't mean someone
+         * started a response. evidence_submission_count says whether evidence was submitted.
+         * is_action_required (Required): boolean. True when status is needs_response or
+         * inquiry_needs_response and the response window is open. When response_unavailable_reason
+         * is managed_externally, the merchant responds in the payment provider's dashboard before
+         * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when
+         * Flint recorded the change. It turns false once evidence_due_at has passed, with no
+         * event. is_evidence_deadline_passed (Required): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event. merchant_id (Required): string. ID
+         * of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * network_reason_code (Required): string or null. Opaque reason code assigned by the card
+         * network. Read it with the disputed payment's card brand; codes differ by network. `null`
+         * when the network supplied no code or the supplied code has an unsupported shape.
+         * pattern: ^[A-Z0-9.]{1,8}$. order (Optional): {@link ExpandedOrderSummary} or null.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Optional):
+         * string. ID of the order the disputed payment was for. Absent when Flint can't link the
+         * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". origin (Optional):
+         * string. Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+         * "flint", "provider_dashboard", "imported". payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummary} or null. Present only when `expand` includes
+         * `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
+         * intent's summary fields, including amount, status, and capture method, returned when the
+         * payment intent is expanded. payment_intent.anyOf[2] (Value): null. payment_intent_id
+         * (Optional): string. ID of the payment intent that took the disputed payment. Absent when
+         * Flint can't link the dispute to a payment intent. Example:
+         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_option (Required): string or null. How the
+         * buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to a
+         * payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. reason (Required): string. Why the payment
+         * was disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". recommended_evidence_types
+         * (Required): Array of string. Evidence types that usually answer this reason, chosen by
+         * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has no
+         * recommendation, including bank returns. Chosen from the stored reason and case_type; in
+         * a webhook, frozen when Flint records the change. [] enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". recommended_evidence_types[]
+         * (Value): string. Value enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy". response_unavailable_reason
+         * (Optional): string. Why a response is unavailable when can_respond_with_evidence is
+         * false. Absent when no reason is reported. response_window_unavailable means no evidence
+         * deadline was supplied. managed_externally means the merchant responds in the payment
+         * provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally". split_reversals (Optional): Array
+         * of {@link SplitReversalReference}. Fixed seller allocations on the payment, each naming
+         * its payment split and reversal. Present only when the payment has splits; an empty array
+         * means no seller share was allocated. Read PaymentSplit.reversals for status, shortfall,
+         * and reinstated amounts. split_reversals[] (Value): {@link SplitReversalReference}. A
+         * fixed allocation referencing a read-only reversal nested in a payment split. This
+         * reference has no independent lifecycle or write routes. status (Required): string. Where
+         * the dispute stands. `needs_response` and `inquiry_needs_response` ask you to respond;
+         * `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+         * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+         * "under_review", "won", "lost", "prevented", "other". status_changed_at (Optional):
+         * string. Recorded time of the current status. On first observation this is the dispute
+         * creation time. Later status changes use the provider event time when available, or the
+         * time Flint observed the change. This may not be the exact decision or submission time.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". supported_actions (Required): Array
+         * of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns empty once
+         * evidence_due_at has passed, with no event. [] enum: "accept". supported_actions[]
+         * (Value): string. Value enum: "accept". updated_at (Required): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. Monetary amount represented as integer minor
+             * units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now.
+             */
+            "can_respond_with_evidence": boolean;
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return".
+             */
+            "case_type": "inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {});
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted".
+             */
+            "closed_reason"?: "merchant_accepted" | (string & {});
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+             * summary fields, returned in place of a customer ID when the customer is expanded.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id"?: string;
+            /** Stable identifier of the dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". */
+            "dispute_id": string;
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "evidence_due_at": string | null;
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. Format:
+             * int32.
+             */
+            "evidence_submission_count": number;
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+             */
+            "fraud_warning_id"?: string;
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted.
+             */
+            "has_evidence": boolean;
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event.
+             */
+            "is_action_required": boolean;
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event.
+             */
+            "is_evidence_deadline_passed": boolean;
+            /**
+             * ID of the merchant this resource belongs to. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+             */
+            "network_reason_code": string | null;
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+             * fields, including status, payment and refund status, and pricing and settlement
+             * amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported".
+             */
+            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
+             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+             */
+            "payment_intent_id"?: string;
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null.
+             */
+            "payment_option": "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {}) | null;
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other".
+             */
+            "reason": "fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {});
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". []
+             * (Value): string. Value enum: "customer_details", "customer_communication",
+             * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+             * "access_activity_log", "product_description", "refund_policy",
+             * "duplicate_charge_documentation", "cancellation_policy".
+             */
+            "recommended_evidence_types": Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>;
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally".
+             */
+            "response_unavailable_reason"?: "bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {});
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. [] (Value): {@link SplitReversalReference}. A fixed allocation referencing
+             * a read-only reversal nested in a payment split. This reference has no independent
+             * lifecycle or write routes.
+             */
+            "split_reversals"?: Array<SplitReversalReference>;
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other".
+             */
+            "status": "inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {});
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "status_changed_at"?: string;
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". [] (Value): string.
+             * Value enum: "accept".
+             */
+            "supported_actions": Array<"accept" | (string & {})>;
+            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount in dispute. For a chargeback, this amount
+         * left your balance when the case opened; an inquiry moves no money. amount_money.anyOf[1]
+         * (Value): {@link MoneyValuePreviousAttributes}. amount_money.anyOf[2] (Value): null.
+         * can_respond_with_evidence (Optional): boolean or null. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[1] (Value): boolean. Whether Flint supports submitting
+         * evidence for this open dispute. It turns false when the dispute closes. Use
+         * is_action_required to know whether a response is needed now.
+         * can_respond_with_evidence.anyOf[2] (Value): null. case_type (Optional): string or null.
+         * Kind of case the card network or bank opened. `status` and `is_action_required` say
+         * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+         * "resolution", "block", "other", "bank_return". case_type.anyOf[1] (Value): string. Kind
+         * of case the card network or bank opened. `status` and `is_action_required` say whether a
+         * response is needed. Value enum: "inquiry", "chargeback", "compliance", "resolution",
+         * "block", "other", "bank_return". case_type.anyOf[2] (Value): null. closed_reason
+         * (Optional): string or null. Why the dispute closed, when Flint recorded the cause.
+         * Absent when Flint has no confirmed closure reason. Value enum: "merchant_accepted".
+         * closed_reason.anyOf[1] (Value): string. Why the dispute closed, when Flint recorded the
+         * cause. Absent when Flint has no confirmed closure reason. Value enum:
+         * "merchant_accepted". closed_reason.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * customer (Optional): {@link ExpandedCustomerSummaryPreviousAttributes} or null. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The customer on
+         * the disputed payment. Absent when the payment has none. customer_id.anyOf[1] (Value):
+         * string. The customer on the disputed payment. Absent when the payment has none. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. dispute_id
+         * (Optional): string or null. Stable identifier of the dispute. dispute_id.anyOf[1]
+         * (Value): string. Stable identifier of the dispute. Example:
+         * "du_01KEZF7C00DEJSF1KTXRT4BBQD". dispute_id.anyOf[2] (Value): null. evidence_due_at
+         * (Optional): string or null. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. evidence_due_at.anyOf[1]
+         * (Value): string. Deadline for submitting evidence. Respond before it when
+         * is_action_required is true. `null` when the dispute has no response window, such as a
+         * bank return or a case your processor gave no deadline for. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". evidence_due_at.anyOf[2] (Value): null.
+         * evidence_submission_count (Optional): integer or null. How many times evidence was
+         * submitted for this dispute. 0 until you submit. evidence_submission_count.anyOf[1]
+         * (Value): integer. How many times evidence was submitted for this dispute. 0 until you
+         * submit. Format: int32. evidence_submission_count.anyOf[2] (Value): null.
+         * fraud_warning_id (Optional): string or null. The fraud warning the card network sent for
+         * this payment before the dispute. Absent when there was none. fraud_warning_id.anyOf[1]
+         * (Value): string. The fraud warning the card network sent for this payment before the
+         * dispute. Absent when there was none. Example: "frw_01KEZF7C00WD6W4TAFS0FH851W".
+         * fraud_warning_id.anyOf[2] (Value): null. has_evidence (Optional): boolean or null.
+         * Whether evidence is saved for this dispute, submitted or not. In test mode this includes
+         * an unsubmitted draft Flint saves when the dispute first needs a response, so it doesn't
+         * mean someone started a response. evidence_submission_count says whether evidence was
+         * submitted. has_evidence.anyOf[1] (Value): boolean. Whether evidence is saved for this
+         * dispute, submitted or not. In test mode this includes an unsubmitted draft Flint saves
+         * when the dispute first needs a response, so it doesn't mean someone started a response.
+         * evidence_submission_count says whether evidence was submitted. has_evidence.anyOf[2]
+         * (Value): null. is_action_required (Optional): boolean or null. True when status is
+         * needs_response or inquiry_needs_response and the response window is open. When
+         * response_unavailable_reason is managed_externally, the merchant responds in the payment
+         * provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a
+         * webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[1] (Value): boolean.
+         * True when status is needs_response or inquiry_needs_response and the response window is
+         * open. When response_unavailable_reason is managed_externally, the merchant responds in
+         * the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is
+         * read; in a webhook payload, as of when Flint recorded the change. It turns false once
+         * evidence_due_at has passed, with no event. is_action_required.anyOf[2] (Value): null.
+         * is_evidence_deadline_passed (Optional): boolean or null. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[1] (Value): boolean. Whether evidence_due_at has
+         * passed on a dispute that had a response window, including after the dispute closes.
+         * False when the dispute never had one (no deadline, or a bank return). Evaluated when the
+         * dispute is read; in a webhook payload, as of when Flint recorded the change. It turns
+         * true once evidence_due_at has passed, with no event.
+         * is_evidence_deadline_passed.anyOf[2] (Value): null. merchant_id (Optional): string or
+         * null. ID of the merchant this resource belongs to. merchant_id.anyOf[1] (Value): string.
+         * ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. network_reason_code (Optional): string or null.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. network_reason_code.anyOf[1] (Value): string.
+         * Opaque reason code assigned by the card network. Read it with the disputed payment's
+         * card brand; codes differ by network. `null` when the network supplied no code or the
+         * supplied code has an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$.
+         * network_reason_code.anyOf[2] (Value): null. order (Optional): {@link
+         * ExpandedOrderSummaryPreviousAttributes} or null. Present only when `expand` includes
+         * `order`; `null` when expanded and there is no related order. order.anyOf[1] (Value):
+         * {@link ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. ID of the order the disputed payment was for. Absent when
+         * Flint can't link the dispute to an order. order_id.anyOf[1] (Value): string. ID of the
+         * order the disputed payment was for. Absent when Flint can't link the dispute to an
+         * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
+         * origin (Optional): string or null. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[1] (Value): string. Always `flint`. Flint recorded this dispute on a
+         * payment it created. Value enum: "flint", "provider_dashboard", "imported".
+         * origin.anyOf[2] (Value): null. payment_intent (Optional): {@link
+         * ExpandedPaymentIntentSummaryPreviousAttributes} or null. Present only when `expand`
+         * includes `payment_intent`; `null` when expanded and there is no related payment intent.
+         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummaryPreviousAttributes}.
+         * payment_intent.anyOf[2] (Value): null. payment_intent_id (Optional): string or null. ID
+         * of the payment intent that took the disputed payment. Absent when Flint can't link the
+         * dispute to a payment intent. payment_intent_id.anyOf[1] (Value): string. ID of the
+         * payment intent that took the disputed payment. Absent when Flint can't link the dispute
+         * to a payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+         * payment_intent_id.anyOf[2] (Value): null. payment_option (Optional): string or null. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[1] (Value): string. How
+         * the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+         * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+         * "google_pay", "affirm", "ach_debit", null. payment_option.anyOf[2] (Value): null. reason
+         * (Optional): string or null. Why the payment was disputed. A reason Flint doesn't
+         * recognize is `other`. Value enum: "fraudulent", "unrecognized", "duplicate",
+         * "product_not_received", "product_not_as_described", "refund_not_processed",
+         * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+         * "bank_account_not_found", "other". reason.anyOf[1] (Value): string. Why the payment was
+         * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+         * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+         * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+         * "debit_not_authorized", "bank_account_not_found", "other". reason.anyOf[2] (Value):
+         * null. recommended_evidence_types (Optional): Array of string or null. Evidence types
+         * that usually answer this reason, chosen by Flint, most useful first. Use the ones that
+         * fit what you sold. Empty when Flint has no recommendation, including bank returns.
+         * Chosen from the stored reason and case_type; in a webhook, frozen when Flint records the
+         * change. [] enum: "customer_details", "customer_communication", "customer_signature",
+         * "receipt", "shipping_documentation", "service_documentation", "access_activity_log",
+         * "product_description", "refund_policy", "duplicate_charge_documentation",
+         * "cancellation_policy". recommended_evidence_types.anyOf[1] (Value): Array of string.
+         * Evidence types that usually answer this reason, chosen by Flint, most useful first. Use
+         * the ones that fit what you sold. Empty when Flint has no recommendation, including bank
+         * returns. Chosen from the stored reason and case_type; in a webhook, frozen when Flint
+         * records the change. [] enum: "customer_details", "customer_communication",
+         * "customer_signature", "receipt", "shipping_documentation", "service_documentation",
+         * "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[1][] (Value): string. Value enum: "customer_details",
+         * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+         * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+         * "duplicate_charge_documentation", "cancellation_policy".
+         * recommended_evidence_types.anyOf[2] (Value): null. response_unavailable_reason
+         * (Optional): string or null. Why a response is unavailable when can_respond_with_evidence
+         * is false. Absent when no reason is reported. response_window_unavailable means no
+         * evidence deadline was supplied. managed_externally means the merchant responds in the
+         * payment provider's dashboard. Value enum: "bank_return_not_contestable",
+         * "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[1] (Value): string. Why a response is unavailable when
+         * can_respond_with_evidence is false. Absent when no reason is reported.
+         * response_window_unavailable means no evidence deadline was supplied. managed_externally
+         * means the merchant responds in the payment provider's dashboard. Value enum:
+         * "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+         * response_unavailable_reason.anyOf[2] (Value): null. split_reversals (Optional): Array of
+         * {@link SplitReversalReferencePreviousAttributes} or null. Fixed seller allocations on
+         * the payment, each naming its payment split and reversal. Present only when the payment
+         * has splits; an empty array means no seller share was allocated. Read
+         * PaymentSplit.reversals for status, shortfall, and reinstated amounts.
+         * split_reversals.anyOf[1] (Value): Array of {@link
+         * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment, each
+         * naming its payment split and reversal. Present only when the payment has splits; an
+         * empty array means no seller share was allocated. Read PaymentSplit.reversals for status,
+         * shortfall, and reinstated amounts. split_reversals.anyOf[1][] (Value): {@link
+         * SplitReversalReferencePreviousAttributes}. split_reversals.anyOf[2] (Value): null.
+         * status (Optional): string or null. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[1] (Value): string. Where the dispute stands. `needs_response` and
+         * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+         * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+         * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented", "other".
+         * status.anyOf[2] (Value): null. status_changed_at (Optional): string or null. Recorded
+         * time of the current status. On first observation this is the dispute creation time.
+         * Later status changes use the provider event time when available, or the time Flint
+         * observed the change. This may not be the exact decision or submission time.
+         * status_changed_at.anyOf[1] (Value): string. Recorded time of the current status. On
+         * first observation this is the dispute creation time. Later status changes use the
+         * provider event time when available, or the time Flint observed the change. This may not
+         * be the exact decision or submission time. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". status_changed_at.anyOf[2] (Value): null. supported_actions
+         * (Optional): Array of string or null. Lifecycle actions Flint accepts now. Evaluated when
+         * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+         * turns empty once evidence_due_at has passed, with no event. [] enum: "accept".
+         * supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+         * now. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+         * the change. It turns empty once evidence_due_at has passed, with no event. [] enum:
+         * "accept". supported_actions.anyOf[1][] (Value): string. Value enum: "accept".
+         * supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or null. RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount in dispute. For a chargeback, this amount left your balance when the case
+             * opened; an inquiry moves no money. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Whether Flint supports submitting evidence for this open dispute. It turns false
+             * when the dispute closes. Use is_action_required to know whether a response is needed
+             * now. anyOf[1] (Value): boolean. Whether Flint supports submitting evidence for this
+             * open dispute. It turns false when the dispute closes. Use is_action_required to know
+             * whether a response is needed now. anyOf[2] (Value): null.
+             */
+            "can_respond_with_evidence"?: ((boolean) | (null));
+            /**
+             * Kind of case the card network or bank opened. `status` and `is_action_required` say
+             * whether a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[1] (Value): string. Kind of
+             * case the card network or bank opened. `status` and `is_action_required` say whether
+             * a response is needed. Value enum: "inquiry", "chargeback", "compliance",
+             * "resolution", "block", "other", "bank_return". anyOf[2] (Value): null.
+             */
+            "case_type"?: (("inquiry"
+                | "chargeback"
+                | "compliance"
+                | "resolution"
+                | "block"
+                | "other"
+                | "bank_return"
+                | (string & {}))
+                | (null));
+            /**
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[1] (Value): string.
+             * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no
+             * confirmed closure reason. Value enum: "merchant_accepted". anyOf[2] (Value): null.
+             */
+            "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `customer`; `null` when expanded and there is no
+             * related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The customer on the disputed payment. Absent when the payment has none. anyOf[1]
+             * (Value): string. The customer on the disputed payment. Absent when the payment has
+             * none. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the dispute. anyOf[1] (Value): string. Stable identifier of the
+             * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+             */
+            "dispute_id"?: ((string) | (null));
+            /**
+             * Deadline for submitting evidence. Respond before it when is_action_required is true.
+             * `null` when the dispute has no response window, such as a bank return or a case your
+             * processor gave no deadline for. anyOf[1] (Value): string. Deadline for submitting
+             * evidence. Respond before it when is_action_required is true. `null` when the dispute
+             * has no response window, such as a bank return or a case your processor gave no
+             * deadline for. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "evidence_due_at"?: ((string) | (null));
+            /**
+             * How many times evidence was submitted for this dispute. 0 until you submit. anyOf[1]
+             * (Value): integer. How many times evidence was submitted for this dispute. 0 until
+             * you submit. Format: int32. anyOf[2] (Value): null.
+             */
+            "evidence_submission_count"?: ((number) | (null));
+            /**
+             * The fraud warning the card network sent for this payment before the dispute. Absent
+             * when there was none. anyOf[1] (Value): string. The fraud warning the card network
+             * sent for this payment before the dispute. Absent when there was none. Example:
+             * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
+             */
+            "fraud_warning_id"?: ((string) | (null));
+            /**
+             * Whether evidence is saved for this dispute, submitted or not. In test mode this
+             * includes an unsubmitted draft Flint saves when the dispute first needs a response,
+             * so it doesn't mean someone started a response. evidence_submission_count says
+             * whether evidence was submitted. anyOf[1] (Value): boolean. Whether evidence is saved
+             * for this dispute, submitted or not. In test mode this includes an unsubmitted draft
+             * Flint saves when the dispute first needs a response, so it doesn't mean someone
+             * started a response. evidence_submission_count says whether evidence was submitted.
+             * anyOf[2] (Value): null.
+             */
+            "has_evidence"?: ((boolean) | (null));
+            /**
+             * True when status is needs_response or inquiry_needs_response and the response window
+             * is open. When response_unavailable_reason is managed_externally, the merchant
+             * responds in the payment provider's dashboard before evidence_due_at. Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns false once evidence_due_at has passed, with no event. anyOf[1] (Value):
+             * boolean. True when status is needs_response or inquiry_needs_response and the
+             * response window is open. When response_unavailable_reason is managed_externally, the
+             * merchant responds in the payment provider's dashboard before evidence_due_at.
+             * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded
+             * the change. It turns false once evidence_due_at has passed, with no event. anyOf[2]
+             * (Value): null.
+             */
+            "is_action_required"?: ((boolean) | (null));
+            /**
+             * Whether evidence_due_at has passed on a dispute that had a response window,
+             * including after the dispute closes. False when the dispute never had one (no
+             * deadline, or a bank return). Evaluated when the dispute is read; in a webhook
+             * payload, as of when Flint recorded the change. It turns true once evidence_due_at
+             * has passed, with no event. anyOf[1] (Value): boolean. Whether evidence_due_at has
+             * passed on a dispute that had a response window, including after the dispute closes.
+             * False when the dispute never had one (no deadline, or a bank return). Evaluated when
+             * the dispute is read; in a webhook payload, as of when Flint recorded the change. It
+             * turns true once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
+             */
+            "is_evidence_deadline_passed"?: ((boolean) | (null));
+            /**
+             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
+             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             * anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Opaque reason code assigned by the card network. Read it with the disputed payment's
+             * card brand; codes differ by network. `null` when the network supplied no code or the
+             * supplied code has an unsupported shape. anyOf[1] (Value): string. Opaque reason code
+             * assigned by the card network. Read it with the disputed payment's card brand; codes
+             * differ by network. `null` when the network supplied no code or the supplied code has
+             * an unsupported shape. pattern: ^[A-Z0-9.]{1,8}$. anyOf[2] (Value): null.
+             */
+            "network_reason_code"?: ((string) | (null));
+            /**
+             * Present only when `expand` includes `order`; `null` when expanded and there is no
+             * related order. anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the order the disputed payment was for. Absent when Flint can't link the
+             * dispute to an order. anyOf[1] (Value): string. ID of the order the disputed payment
+             * was for. Absent when Flint can't link the dispute to an order. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * Always `flint`. Flint recorded this dispute on a payment it created. Value enum:
+             * "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. Always `flint`.
+             * Flint recorded this dispute on a payment it created. Value enum: "flint",
+             * "provider_dashboard", "imported". anyOf[2] (Value): null.
+             */
+            "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+            /**
+             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
+             * is no related payment intent. anyOf[1] (Value): {@link
+             * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+            /**
+             * ID of the payment intent that took the disputed payment. Absent when Flint can't
+             * link the dispute to a payment intent. anyOf[1] (Value): string. ID of the payment
+             * intent that took the disputed payment. Absent when Flint can't link the dispute to a
+             * payment intent. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+             */
+            "payment_intent_id"?: ((string) | (null));
+            /**
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[1] (Value): string.
+             * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the
+             * dispute to a payment intent that records a payment option. Value enum: "card",
+             * "apple_pay", "google_pay", "affirm", "ach_debit", null. anyOf[2] (Value): null.
+             */
+            "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+            /**
+             * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value
+             * enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+             * "product_not_as_described", "refund_not_processed", "subscription_canceled",
+             * "noncompliant", "insufficient_funds", "debit_not_authorized",
+             * "bank_account_not_found", "other". anyOf[1] (Value): string. Why the payment was
+             * disputed. A reason Flint doesn't recognize is `other`. Value enum: "fraudulent",
+             * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+             * "refund_not_processed", "subscription_canceled", "noncompliant",
+             * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other".
+             * anyOf[2] (Value): null.
+             */
+            "reason"?: (("fraudulent"
+                | "unrecognized"
+                | "duplicate"
+                | "product_not_received"
+                | "product_not_as_described"
+                | "refund_not_processed"
+                | "subscription_canceled"
+                | "noncompliant"
+                | "insufficient_funds"
+                | "debit_not_authorized"
+                | "bank_account_not_found"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Evidence types that usually answer this reason, chosen by Flint, most useful first.
+             * Use the ones that fit what you sold. Empty when Flint has no recommendation,
+             * including bank returns. Chosen from the stored reason and case_type; in a webhook,
+             * frozen when Flint records the change. [] enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[1]
+             * (Value): Array of string. Evidence types that usually answer this reason, chosen by
+             * Flint, most useful first. Use the ones that fit what you sold. Empty when Flint has
+             * no recommendation, including bank returns. Chosen from the stored reason and
+             * case_type; in a webhook, frozen when Flint records the change. [] enum:
+             * "customer_details", "customer_communication", "customer_signature", "receipt",
+             * "shipping_documentation", "service_documentation", "access_activity_log",
+             * "product_description", "refund_policy", "duplicate_charge_documentation",
+             * "cancellation_policy". anyOf[1][] (Value): string. Value enum: "customer_details",
+             * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+             * "service_documentation", "access_activity_log", "product_description",
+             * "refund_policy", "duplicate_charge_documentation", "cancellation_policy". anyOf[2]
+             * (Value): null.
+             */
+            "recommended_evidence_types"?: ((Array<"customer_details"
+                | "customer_communication"
+                | "customer_signature"
+                | "receipt"
+                | "shipping_documentation"
+                | "service_documentation"
+                | "access_activity_log"
+                | "product_description"
+                | "refund_policy"
+                | "duplicate_charge_documentation"
+                | "cancellation_policy"
+                | (string & {})>)
+                | (null));
+            /**
+             * Why a response is unavailable when can_respond_with_evidence is false. Absent when
+             * no reason is reported. response_window_unavailable means no evidence deadline was
+             * supplied. managed_externally means the merchant responds in the payment provider's
+             * dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[1] (Value): string. Why a response is unavailable when
+             * can_respond_with_evidence is false. Absent when no reason is reported.
+             * response_window_unavailable means no evidence deadline was supplied.
+             * managed_externally means the merchant responds in the payment provider's dashboard.
+             * Value enum: "bank_return_not_contestable", "response_window_unavailable",
+             * "managed_externally". anyOf[2] (Value): null.
+             */
+            "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+                | (null));
+            /**
+             * Fixed seller allocations on the payment, each naming its payment split and reversal.
+             * Present only when the payment has splits; an empty array means no seller share was
+             * allocated. Read PaymentSplit.reversals for status, shortfall, and reinstated
+             * amounts. anyOf[1] (Value): Array of {@link
+             * SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the payment,
+             * each naming its payment split and reversal. Present only when the payment has
+             * splits; an empty array means no seller share was allocated. Read
+             * PaymentSplit.reversals for status, shortfall, and reinstated amounts. anyOf[1][]
+             * (Value): {@link SplitReversalReferencePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+            /**
+             * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to
+             * respond; `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+             * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+             * "needs_response", "under_review", "won", "lost", "prevented", "other". anyOf[1]
+             * (Value): string. Where the dispute stands. `needs_response` and
+             * `inquiry_needs_response` ask you to respond; `inquiry_closed`, `won`, `lost`, and
+             * `prevented` are final. Value enum: "inquiry_needs_response", "inquiry_under_review",
+             * "inquiry_closed", "needs_response", "under_review", "won", "lost", "prevented",
+             * "other". anyOf[2] (Value): null.
+             */
+            "status"?: (("inquiry_needs_response"
+                | "inquiry_under_review"
+                | "inquiry_closed"
+                | "needs_response"
+                | "under_review"
+                | "won"
+                | "lost"
+                | "prevented"
+                | "other"
+                | (string & {}))
+                | (null));
+            /**
+             * Recorded time of the current status. On first observation this is the dispute
+             * creation time. Later status changes use the provider event time when available, or
+             * the time Flint observed the change. This may not be the exact decision or submission
+             * time. anyOf[1] (Value): string. Recorded time of the current status. On first
+             * observation this is the dispute creation time. Later status changes use the provider
+             * event time when available, or the time Flint observed the change. This may not be
+             * the exact decision or submission time. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "status_changed_at"?: ((string) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a
+             * webhook payload, as of when Flint recorded the change. It turns empty once
+             * evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1] (Value):
+             * Array of string. Lifecycle actions Flint accepts now. Evaluated when the dispute is
+             * read; in a webhook payload, as of when Flint recorded the change. It turns empty
+             * once evidence_due_at has passed, with no event. [] enum: "accept". anyOf[1][]
+             * (Value): string. Value enum: "accept". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+            /**
+             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "dispute.won". */
+    "event_type"?: "dispute.won";
+});
+export type DisputesAcceptParams = {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type DisputesCreateResponseSessionParams = DisputesAcceptParams;
+export type DisputesGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: customer, order,
+     * payment_intent. Expansion requires payments.disputes.read plus the read scope for each
+     * expanded resource. Limits: at most 10 unique expand paths per request. [] enum: "customer",
+     * "order", "payment_intent". Value enum: "customer", "order", "payment_intent". anyOf[1]
+     * (Value): Array of string. [] enum: "customer", "order", "payment_intent". anyOf[1][]
+     * (Value): string. Value enum: "customer", "order", "payment_intent". anyOf[2] (Value):
+     * string. Value enum: "customer", "order", "payment_intent".
+     */
+    "expand"?: InputValue<("customer" | "order" | "payment_intent") | readonly ("customer" | "order" | "payment_intent")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type DisputesListParams = {
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Optional Flint payment intent ID filter. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: InputValue<string>;
+    /**
+     * Optional Flint order ID filter. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: InputValue<string>;
+    /**
+     * Optional Flint customer ID filter. pattern: ^cus_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: InputValue<string>;
+    /**
+     * Optional dispute status filter. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other". Value enum:
+     * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+     * "under_review", "won", "lost", "prevented", "other". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other". anyOf[1][] (Value):
+     * string. Value enum: "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other". anyOf[2] (Value):
+     * string. Value enum: "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other".
+     */
+    "status"?: InputValue<("inquiry_needs_response"
+        | "inquiry_under_review"
+        | "inquiry_closed"
+        | "needs_response"
+        | "under_review"
+        | "won"
+        | "lost"
+        | "prevented"
+        | "other")
+        | readonly ("inquiry_needs_response"
+        | "inquiry_under_review"
+        | "inquiry_closed"
+        | "needs_response"
+        | "under_review"
+        | "won"
+        | "lost"
+        | "prevented"
+        | "other")[]>;
+    /**
+     * Optional normalized dispute reason filter. Values are trimmed and deduplicated in first-seen
+     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
+     * filters are ANDed. [] enum: "fraudulent", "unrecognized", "duplicate",
+     * "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". Value enum: "fraudulent", "unrecognized", "duplicate",
+     * "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other". anyOf[1][]
+     * (Value): string. Value enum: "fraudulent", "unrecognized", "duplicate",
+     * "product_not_received", "product_not_as_described", "refund_not_processed",
+     * "subscription_canceled", "noncompliant", "insufficient_funds", "debit_not_authorized",
+     * "bank_account_not_found", "other". anyOf[2] (Value): string. Value enum: "fraudulent",
+     * "unrecognized", "duplicate", "product_not_received", "product_not_as_described",
+     * "refund_not_processed", "subscription_canceled", "noncompliant", "insufficient_funds",
+     * "debit_not_authorized", "bank_account_not_found", "other".
+     */
+    "reason"?: InputValue<("fraudulent"
+        | "unrecognized"
+        | "duplicate"
+        | "product_not_received"
+        | "product_not_as_described"
+        | "refund_not_processed"
+        | "subscription_canceled"
+        | "noncompliant"
+        | "insufficient_funds"
+        | "debit_not_authorized"
+        | "bank_account_not_found"
+        | "other")
+        | readonly ("fraudulent"
+        | "unrecognized"
+        | "duplicate"
+        | "product_not_received"
+        | "product_not_as_described"
+        | "refund_not_processed"
+        | "subscription_canceled"
+        | "noncompliant"
+        | "insufficient_funds"
+        | "debit_not_authorized"
+        | "bank_account_not_found"
+        | "other")[]>;
+    /**
+     * Optional dispute case type filter. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "inquiry", "chargeback", "compliance", "resolution", "block", "other",
+     * "bank_return". Value enum: "inquiry", "chargeback", "compliance", "resolution", "block",
+     * "other", "bank_return". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "inquiry",
+     * "chargeback", "compliance", "resolution", "block", "other", "bank_return". anyOf[1][]
+     * (Value): string. Value enum: "inquiry", "chargeback", "compliance", "resolution", "block",
+     * "other", "bank_return". anyOf[2] (Value): string. Value enum: "inquiry", "chargeback",
+     * "compliance", "resolution", "block", "other", "bank_return".
+     */
+    "case_type"?: InputValue<("inquiry" | "chargeback" | "compliance" | "resolution" | "block" | "other" | "bank_return")
+        | readonly ("inquiry" | "chargeback" | "compliance" | "resolution" | "block" | "other" | "bank_return")[]>;
+    /**
+     * Filter by whether a merchant response is needed now. True includes disputes that need a
+     * response and whose response window is open. This includes disputes the merchant must respond
+     * to in the payment provider's dashboard. False includes the remaining disputes.
+     */
+    "is_action_required"?: InputValue<boolean>;
+    /**
+     * Field to sort by. Defaults to created_at; ties are broken by dispute_id. Default:
+     * "created_at". Value enum: "created_at", "evidence_due_at", "amount_money".
+     */
+    "sort_by"?: InputValue<"created_at" | "evidence_due_at" | "amount_money">;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Inclusive lower bound on evidence_due_at. Format: date-time. Example:
+     * "2026-03-17T14:30:00Z".
+     */
+    "evidence_due_after"?: InputValue<string | globalThis.Date>;
+    /**
+     * Exclusive upper bound on evidence_due_at. Format: date-time. Example:
+     * "2026-03-17T14:30:00Z".
+     */
+    "evidence_due_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Include related objects in the response. Supported expansions: customer, order,
+     * payment_intent. Include the requested related resources using scoped batch reads for this
+     * page. Each relationship requires its existing target read scopes. Expansion changes the
+     * representation without changing pagination tokens. Limits: at most 10 unique expand paths
+     * per request. [] enum: "customer", "order", "payment_intent". Value enum: "customer",
+     * "order", "payment_intent". anyOf[1] (Value): Array of string. [] enum: "customer", "order",
+     * "payment_intent". anyOf[1][] (Value): string. Value enum: "customer", "order",
+     * "payment_intent". anyOf[2] (Value): string. Value enum: "customer", "order",
+     * "payment_intent".
+     */
+    "expand"?: InputValue<("customer" | "order" | "payment_intent") | readonly ("customer" | "order" | "payment_intent")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type DisputesSimulateParams = (InputValue<SimulateDisputeRequestInput>)
     & {
     /**
@@ -1486,8 +7180,9 @@ export type ErrorDetail = {
      * subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing,
      * resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of:
      * outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional
-     * reasons may be added. Value enum: "account_closed", "account_rejected",
-     * "account_sessions_unavailable", "account_setup_repair_required",
+     * reasons may be added within an API version. For an unfamiliar reason, use the recovery
+     * guidance for the top-level code and follow remediation. Value enum: "account_closed",
+     * "account_rejected", "account_sessions_unavailable", "account_setup_repair_required",
      * "account_setup_unavailable", "action_window_too_short", "active_imports", "active_readers",
      * "address_unpriced", "advance_limit_exceeded", "already_applied", "amount_out_of_range",
      * "archived", "attempt_superseded", "audience_mismatch", "authorization_expired",
@@ -2129,20 +7824,21 @@ export type ErrorEnvelope = {
  */
 export type ErrorObject = {
     /**
-     * Stable Flint error code. Each operation lists its codes in x-flint-error-codes, and each
-     * error response lists the codes it can carry at that status. Value enum:
-     * "ACTION_NOT_ALLOWED", "ALREADY_EXISTS", "API_VERSION_RETIRED", "AUTHENTICATION_REQUIRED",
-     * "CONCURRENT_MODIFICATION", "CUSTOMER_EMAIL_REQUIRED", "DELIVERY_REQUOTE_REQUIRED",
-     * "EXTERNAL_SERVICE_ERROR", "FORBIDDEN", "GIFT_CARD_CHALLENGE_REQUIRED",
-     * "IDEMPOTENCY_KEY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED", "IDEMPOTENCY_OUTCOME_UNCONFIRMED",
-     * "IDEMPOTENCY_RECOVERY_REQUIRED", "IDENTITY_VERIFICATION_REQUIRED", "INSUFFICIENT_SCOPE",
-     * "INTERNAL_ERROR", "INVALID_CREDENTIAL", "INVALID_REQUEST", "INVENTORY_INSUFFICIENT",
-     * "LIMIT_EXCEEDED", "LIMIT_REACHED", "MERCHANT_NOT_READY", "METHOD_NOT_ALLOWED",
-     * "OPERATION_IN_PROGRESS", "PAYMENT_ATTEMPT_ACTIVE", "PAYMENT_OPTION_UNAVAILABLE",
-     * "PAYMENT_PROCESSING_UNAVAILABLE", "PAYMENT_PROCESSOR_REJECTED", "PAYMENT_REVIEW_OPEN",
-     * "PROMOTION_DECLINED", "RATE_LIMIT_EXCEEDED", "REQUEST_BODY_TOO_LARGE", "REQUEST_CANCELED",
-     * "REQUEST_TIMEOUT", "RESOURCE_IN_USE", "RESOURCE_NOT_FOUND", "ROUTE_NOT_FOUND",
-     * "SERVICE_UNAVAILABLE", "UNSUPPORTED_CONTENT_TYPE", "VERSION_CONFLICT".
+     * Stable Flint error code from the closed vocabulary for this API version. Each operation
+     * lists its codes in x-flint-error-codes, and each error response lists the codes it can carry
+     * at that status. Value enum: "ACTION_NOT_ALLOWED", "ALREADY_EXISTS", "API_VERSION_RETIRED",
+     * "AUTHENTICATION_REQUIRED", "CONCURRENT_MODIFICATION", "CUSTOMER_EMAIL_REQUIRED",
+     * "DELIVERY_REQUOTE_REQUIRED", "EXTERNAL_SERVICE_ERROR", "FORBIDDEN",
+     * "GIFT_CARD_CHALLENGE_REQUIRED", "IDEMPOTENCY_KEY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED",
+     * "IDEMPOTENCY_OUTCOME_UNCONFIRMED", "IDEMPOTENCY_RECOVERY_REQUIRED",
+     * "IDENTITY_VERIFICATION_REQUIRED", "INSUFFICIENT_SCOPE", "INTERNAL_ERROR",
+     * "INVALID_CREDENTIAL", "INVALID_REQUEST", "INVENTORY_INSUFFICIENT", "LIMIT_EXCEEDED",
+     * "LIMIT_REACHED", "MERCHANT_NOT_READY", "METHOD_NOT_ALLOWED", "OPERATION_IN_PROGRESS",
+     * "PAYMENT_ATTEMPT_ACTIVE", "PAYMENT_OPTION_UNAVAILABLE", "PAYMENT_PROCESSING_UNAVAILABLE",
+     * "PAYMENT_PROCESSOR_REJECTED", "PAYMENT_REVIEW_OPEN", "PROMOTION_DECLINED",
+     * "RATE_LIMIT_EXCEEDED", "REQUEST_BODY_TOO_LARGE", "REQUEST_CANCELED", "REQUEST_TIMEOUT",
+     * "RESOURCE_IN_USE", "RESOURCE_NOT_FOUND", "ROUTE_NOT_FOUND", "SERVICE_UNAVAILABLE",
+     * "UNSUPPORTED_CONTENT_TYPE", "VERSION_CONFLICT".
      */
     "code": "ACTION_NOT_ALLOWED"
         | "ALREADY_EXISTS"
@@ -4460,6 +10156,11 @@ export type FailedPaymentAttempt = {
      * buyer_ip_address.
      */
     "buyer_ip_address"?: string;
+    /**
+     * Display details for a card payment source: brand, last four digits, issuing country, funding
+     * type, and payment method ID.
+     */
+    "card"?: PaymentSourceCardSummary;
     /** Card brand recorded before authorization, when available. */
     "card_brand"?: string;
     /** Card issuing country, when provided by the processor. Not the buyer IP's country. */
@@ -4479,7 +10180,51 @@ export type FailedPaymentAttempt = {
      * because your account couldn't accept payments when it completed; the buyer's payment method
      * was fine, so it is no reason to block the buyer.
      */
-    "decline_code": string;
+    "decline_code"?: string;
+    /**
+     * Decline reason for a failed payment, from the same vocabulary as the payment's
+     * last_payment_error.code. Unrecognized provider reasons are payment_failed. Value enum:
+     * "card_declined", "card_declined_do_not_retry", "card_details_outdated",
+     * "insufficient_funds", "bank_account_closed", "bank_account_not_found",
+     * "bank_debit_not_authorized", "bank_account_restricted", "bank_debit_limit_exceeded",
+     * "authentication_required", "payment_blocked", "expired_card", "incorrect_cvc", "lost_card",
+     * "stolen_card", "do_not_honor", "fraudulent", "processing_error",
+     * "payment_method_unavailable", "payment_method_declined", "payment_not_completed",
+     * "payment_action_expired", "payment_method_temporarily_unavailable", "incorrect_pin",
+     * "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch",
+     * "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed".
+     */
+    "failure_code"?: "card_declined"
+        | "card_declined_do_not_retry"
+        | "card_details_outdated"
+        | "insufficient_funds"
+        | "bank_account_closed"
+        | "bank_account_not_found"
+        | "bank_debit_not_authorized"
+        | "bank_account_restricted"
+        | "bank_debit_limit_exceeded"
+        | "authentication_required"
+        | "payment_blocked"
+        | "expired_card"
+        | "incorrect_cvc"
+        | "lost_card"
+        | "stolen_card"
+        | "do_not_honor"
+        | "fraudulent"
+        | "processing_error"
+        | "payment_method_unavailable"
+        | "payment_method_declined"
+        | "payment_not_completed"
+        | "payment_action_expired"
+        | "payment_method_temporarily_unavailable"
+        | "incorrect_pin"
+        | "pin_try_exceeded"
+        | "pin_required"
+        | "confirmation_token_account_mismatch"
+        | "confirmation_token_options_mismatch"
+        | "merchant_not_accepting_payments"
+        | "payment_failed"
+        | (string & {});
     /** Identity of the failed attempt. Example: "pia_01KEZF7C00CGGHWWR7KPCGNJRM". */
     "payment_attempt_id": string;
     /** Shop that created the order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
@@ -4497,6 +10242,12 @@ export type FailedPaymentAttemptPreviousAttributes = {
      * relays must supply a trusted buyer_ip_address. anyOf[2] (Value): null.
      */
     "buyer_ip_address"?: ((string) | (null));
+    /**
+     * Display details for a card payment source: brand, last four digits, issuing country, funding
+     * type, and payment method ID. anyOf[1] (Value): {@link
+     * PaymentSourceCardSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "card"?: ((PaymentSourceCardSummaryPreviousAttributes) | (null));
     /**
      * Card brand recorded before authorization, when available. anyOf[1] (Value): string. Card
      * brand recorded before authorization, when available. anyOf[2] (Value): null.
@@ -4537,6 +10288,63 @@ export type FailedPaymentAttemptPreviousAttributes = {
      */
     "decline_code"?: ((string) | (null));
     /**
+     * Decline reason for a failed payment, from the same vocabulary as the payment's
+     * last_payment_error.code. Unrecognized provider reasons are payment_failed. Value enum:
+     * "card_declined", "card_declined_do_not_retry", "card_details_outdated",
+     * "insufficient_funds", "bank_account_closed", "bank_account_not_found",
+     * "bank_debit_not_authorized", "bank_account_restricted", "bank_debit_limit_exceeded",
+     * "authentication_required", "payment_blocked", "expired_card", "incorrect_cvc", "lost_card",
+     * "stolen_card", "do_not_honor", "fraudulent", "processing_error",
+     * "payment_method_unavailable", "payment_method_declined", "payment_not_completed",
+     * "payment_action_expired", "payment_method_temporarily_unavailable", "incorrect_pin",
+     * "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch",
+     * "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed".
+     * anyOf[1] (Value): string. Decline reason for a failed payment, from the same vocabulary as
+     * the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed.
+     * Value enum: "card_declined", "card_declined_do_not_retry", "card_details_outdated",
+     * "insufficient_funds", "bank_account_closed", "bank_account_not_found",
+     * "bank_debit_not_authorized", "bank_account_restricted", "bank_debit_limit_exceeded",
+     * "authentication_required", "payment_blocked", "expired_card", "incorrect_cvc", "lost_card",
+     * "stolen_card", "do_not_honor", "fraudulent", "processing_error",
+     * "payment_method_unavailable", "payment_method_declined", "payment_not_completed",
+     * "payment_action_expired", "payment_method_temporarily_unavailable", "incorrect_pin",
+     * "pin_try_exceeded", "pin_required", "confirmation_token_account_mismatch",
+     * "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed".
+     * anyOf[2] (Value): null.
+     */
+    "failure_code"?: (("card_declined"
+        | "card_declined_do_not_retry"
+        | "card_details_outdated"
+        | "insufficient_funds"
+        | "bank_account_closed"
+        | "bank_account_not_found"
+        | "bank_debit_not_authorized"
+        | "bank_account_restricted"
+        | "bank_debit_limit_exceeded"
+        | "authentication_required"
+        | "payment_blocked"
+        | "expired_card"
+        | "incorrect_cvc"
+        | "lost_card"
+        | "stolen_card"
+        | "do_not_honor"
+        | "fraudulent"
+        | "processing_error"
+        | "payment_method_unavailable"
+        | "payment_method_declined"
+        | "payment_not_completed"
+        | "payment_action_expired"
+        | "payment_method_temporarily_unavailable"
+        | "incorrect_pin"
+        | "pin_try_exceeded"
+        | "pin_required"
+        | "confirmation_token_account_mismatch"
+        | "confirmation_token_options_mismatch"
+        | "merchant_not_accepting_payments"
+        | "payment_failed"
+        | (string & {}))
+        | (null));
+    /**
      * Identity of the failed attempt. anyOf[1] (Value): string. Identity of the failed attempt.
      * Example: "pia_01KEZF7C00CGGHWWR7KPCGNJRM". anyOf[2] (Value): null.
      */
@@ -4546,587 +10354,4 @@ export type FailedPaymentAttemptPreviousAttributes = {
      * order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". anyOf[2] (Value): null.
      */
     "shop_id"?: ((string) | (null));
-};
-/**
- * An image uploaded to Flint. Create the file, PUT its bytes to upload.url with upload.headers,
- * then complete it. Attach a ready file with images[].file_id on a catalog resource or file_id in
- * a branding image field. A ready unattached file expires after 24 hours; attachment removes that
- * deadline. Each upload has its own file_id, including uploads of identical bytes.
- */
-export type File = {
-    /**
-     * The stored image media type when ready; the declared upload media type otherwise. Value
-     * enum: "image/jpeg", "image/png", "image/webp".
-     */
-    "content_type": "image/jpeg" | "image/png" | "image/webp" | (string & {});
-    /** When the upload was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * When this file expires if it stays in its current status. While awaiting_upload, equals
-     * upload.expires_at. While ready and unattached, 24 hours after processing or 7 days after its
-     * last detachment. Omitted while attached and in every other status. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /**
-     * A safe failure category, present only when failed. Unknown processing causes use
-     * processing_failed. Value enum: "image_unsupported", "image_too_large", "processing_failed".
-     */
-    "failure_code"?: "image_unsupported" | "image_too_large" | "processing_failed" | (string & {});
-    /**
-     * The file's stable Flint ID. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id": string;
-    /** The stored image height in pixels, present only when ready. Format: int32. */
-    "height"?: number;
-    /**
-     * What the image is used for. Set when the file is created. Value enum: "product",
-     * "product_variant", "bundle", "payment_link", "subscription_plan", "merchant_logo",
-     * "merchant_icon".
-     */
-    "purpose": "product"
-        | "product_variant"
-        | "bundle"
-        | "payment_link"
-        | "subscription_plan"
-        | "merchant_logo"
-        | "merchant_icon"
-        | (string & {});
-    /** The stored image size when ready; the declared upload size otherwise. Format: int64. */
-    "size_bytes": number;
-    /**
-     * Where the file is in its lifecycle. Only a `ready` file can be attached. Value enum:
-     * "awaiting_upload", "processing", "ready", "failed", "expired".
-     */
-    "status": "awaiting_upload" | "processing" | "ready" | "failed" | "expired" | (string & {});
-    /**
-     * Lifecycle actions Flint accepts now. complete is offered while awaiting_upload or processing
-     * and remains accepted for completed files, returning the completed file. It can remain
-     * available after an attachment deadline expires until Flint removes the stored file. An
-     * in-progress completion can still return a transient refusal. [] enum: "complete". []
-     * (Value): string. Value enum: "complete".
-     */
-    "supported_actions": Array<"complete" | (string & {})>;
-    /**
-     * Present only in the create response while awaiting_upload. GET never returns upload
-     * credentials. PUT bytes before upload.expires_at, then complete the file. The signed upload
-     * target for a file: the URL, HTTP method, headers to send, and when the URL expires.
-     */
-    "upload"?: FileUpload;
-    /**
-     * The canonical image URL, present when ready. It serves the image after the file is first
-     * attached. To preview before attaching, display the local image. Attach with images[].file_id
-     * or pass this URL as source_url. Format: uri. Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-    /** The stored image width in pixels, present only when ready. Format: int32. */
-    "width"?: number;
-};
-/** A response containing `File` data. */
-export type FileResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. An image uploaded to
-     * Flint. Create the file, PUT its bytes to upload.url with upload.headers, then complete it.
-     * Attach a ready file with images[].file_id on a catalog resource or file_id in a branding
-     * image field. A ready unattached file expires after 24 hours; attachment removes that
-     * deadline. Each upload has its own file_id, including uploads of identical bytes.
-     */
-    "data": File;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * The signed upload target for a file: the URL, HTTP method, headers to send, and when the URL
- * expires.
- */
-export type FileUpload = {
-    /**
-     * When the signed upload URL expires, 15 minutes after creation. Create a new file if it
-     * expires. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /** Headers to send verbatim with the upload. * (Value): string. */
-    "headers": Record<string, string>;
-    /** HTTP method to upload the bytes with. Value enum: "PUT". */
-    "method": "PUT" | (string & {});
-    /**
-     * A signed upload target. Send the bytes with method and headers verbatim; keep the URL out of
-     * logs. Returned only to the credential that created it, and omitted when another credential
-     * replays the request. Format: uri. Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-};
-export type FilesCompleteParams = ImportsCancelParams;
-export type FilesCreateParams = (InputValue<CreateFileRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type FilesGetParams = DisputesAcceptParams;
-/** A notice that a payment may be fraudulent. */
-export type FraudWarning = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Present only when `expand` includes `dispute`; `null` when expanded and there is no related
-     * dispute. anyOf[1] (Value): {@link Dispute}. A challenge to a collected payment. anyOf[2]
-     * (Value): null.
-     */
-    "dispute"?: ((Dispute) | (null));
-    /**
-     * The dispute that opened on this payment after the warning. `null` when no dispute has
-     * opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
-     */
-    "dispute_id": string | null;
-    /**
-     * The kind of fraud the card network reported. Value enum: "card_never_received",
-     * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-     * "made_with_stolen_card", "unauthorized_use_of_card", "other".
-     */
-    "fraud_type": "card_never_received"
-        | "fraudulent_card_application"
-        | "made_with_counterfeit_card"
-        | "made_with_lost_card"
-        | "made_with_stolen_card"
-        | "unauthorized_use_of_card"
-        | "other"
-        | (string & {});
-    /**
-     * Unique identifier for this fraud warning, prefixed `frw_`. Example:
-     * "frw_01KEZF7C00WD6W4TAFS0FH851W".
-     */
-    "fraud_warning_id": string;
-    /**
-     * true until the payment is refunded in full, a dispute opens on it, or the card network marks
-     * the warning resolved; after that it stays false. A partial refund doesn't change it.
-     */
-    "is_actionable": boolean;
-    /**
-     * Present only when `expand` includes `payment_intent`; `null` when expanded and there is no
-     * related payment intent. anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-     * intent's summary fields, including amount, status, and capture method, returned when the
-     * payment intent is expanded. anyOf[2] (Value): null.
-     */
-    "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-    /** ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-    "payment_intent_id": string;
-    /**
-     * The payment's amount, buyer email, and card, for recognizing it. Payment details shown on a
-     * public fraud warning: amount, buyer email, card brand, and last four digits.
-     */
-    "payment_summary": FraudWarningPaymentSummary;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "reported_at": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-};
-export type FraudWarningCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            "dispute_id": string | null;
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            "fraud_warning_id": string;
-            "is_actionable": boolean;
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            "payment_intent_id": string;
-            "payment_summary": FraudWarningPaymentSummary;
-            "reported_at": string;
-            "updated_at": string;
-        };
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "fraud_warning.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            "dispute_id": string | null;
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            "fraud_warning_id": string;
-            "is_actionable": boolean;
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            "payment_intent_id": string;
-            "payment_summary": FraudWarningPaymentSummary;
-            "reported_at": string;
-            "updated_at": string;
-        };
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "fraud_warning.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "fraud_warning.created";
-});
-/**
- * The `fraud_warning.created` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type FraudWarningCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.dispute (Optional): {@link
-     * WebhookSnapshotDispute} or null. Present only when `expand` includes `dispute`; `null` when
-     * expanded and there is no related dispute. object.dispute.anyOf[1] (Value): {@link
-     * WebhookSnapshotDispute}. A challenge to a collected payment. object.dispute.anyOf[2]
-     * (Value): null. object.dispute_id (Required): string or null. The dispute that opened on this
-     * payment after the warning. `null` when no dispute has opened. Example:
-     * "du_01KEZF7C00DEJSF1KTXRT4BBQD". object.fraud_type (Required): string. The kind of fraud the
-     * card network reported. Value enum: "card_never_received", "fraudulent_card_application",
-     * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
-     * "unauthorized_use_of_card", "other". object.fraud_warning_id (Required): string. Unique
-     * identifier for this fraud warning, prefixed `frw_`. Example:
-     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.is_actionable (Required): boolean. true until the
-     * payment is refunded in full, a dispute opens on it, or the card network marks the warning
-     * resolved; after that it stays false. A partial refund doesn't change it.
-     * object.payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
-     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-     * payment intent. object.payment_intent.anyOf[1] (Value): {@link
-     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
-     * and capture method, returned when the payment intent is expanded.
-     * object.payment_intent.anyOf[2] (Value): null. object.payment_intent_id (Required): string.
-     * ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * object.payment_summary (Required): {@link FraudWarningPaymentSummary}. The payment's amount,
-     * buyer email, and card, for recognizing it. Payment details shown on a public fraud warning:
-     * amount, buyer email, card brand, and last four digits. object.reported_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". dispute (Optional): {@link WebhookSnapshotDispute} or null.
-         * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-         * related dispute. dispute.anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge
-         * to a collected payment. dispute.anyOf[2] (Value): null. dispute_id (Required): string or
-         * null. The dispute that opened on this payment after the warning. `null` when no dispute
-         * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". fraud_type (Required): string. The
-         * kind of fraud the card network reported. Value enum: "card_never_received",
-         * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-         * "made_with_stolen_card", "unauthorized_use_of_card", "other". fraud_warning_id
-         * (Required): string. Unique identifier for this fraud warning, prefixed `frw_`. Example:
-         * "frw_01KEZF7C00WD6W4TAFS0FH851W". is_actionable (Required): boolean. true until the
-         * payment is refunded in full, a dispute opens on it, or the card network marks the
-         * warning resolved; after that it stays false. A partial refund doesn't change it.
-         * payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
-         * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-         * payment intent. payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A
-         * payment intent's summary fields, including amount, status, and capture method, returned
-         * when the payment intent is expanded. payment_intent.anyOf[2] (Value): null.
-         * payment_intent_id (Required): string. ID of the payment the warning is about. Example:
-         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_summary (Required): {@link
-         * FraudWarningPaymentSummary}. The payment's amount, buyer email, and card, for
-         * recognizing it. Payment details shown on a public fraud warning: amount, buyer email,
-         * card brand, and last four digits. reported_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at (Required): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         */
-        "object": {
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-             * related dispute. anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge to a
-             * collected payment. anyOf[2] (Value): null.
-             */
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            /**
-             * The dispute that opened on this payment after the warning. `null` when no dispute
-             * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
-             */
-            "dispute_id": string | null;
-            /**
-             * The kind of fraud the card network reported. Value enum: "card_never_received",
-             * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-             * "made_with_stolen_card", "unauthorized_use_of_card", "other".
-             */
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            /**
-             * Unique identifier for this fraud warning, prefixed `frw_`. Example:
-             * "frw_01KEZF7C00WD6W4TAFS0FH851W".
-             */
-            "fraud_warning_id": string;
-            /**
-             * true until the payment is refunded in full, a dispute opens on it, or the card
-             * network marks the warning resolved; after that it stays false. A partial refund
-             * doesn't change it.
-             */
-            "is_actionable": boolean;
-            /**
-             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
-             * is no related payment intent. anyOf[1] (Value): {@link
-             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
-             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            /** ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-            "payment_intent_id": string;
-            /**
-             * The payment's amount, buyer email, and card, for recognizing it. Payment details
-             * shown on a public fraud warning: amount, buyer email, card brand, and last four
-             * digits.
-             */
-            "payment_summary": FraudWarningPaymentSummary;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "reported_at": string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-        };
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "fraud_warning.created". */
-    "event_type"?: "fraud_warning.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `fraud_warning.created` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type FraudWarningCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.dispute (Optional): {@link
-     * WebhookSnapshotDispute} or null. Present only when `expand` includes `dispute`; `null` when
-     * expanded and there is no related dispute. object.dispute.anyOf[1] (Value): {@link
-     * WebhookSnapshotDispute}. A challenge to a collected payment. object.dispute.anyOf[2]
-     * (Value): null. object.dispute_id (Required): string or null. The dispute that opened on this
-     * payment after the warning. `null` when no dispute has opened. Example:
-     * "du_01KEZF7C00DEJSF1KTXRT4BBQD". object.fraud_type (Required): string. The kind of fraud the
-     * card network reported. Value enum: "card_never_received", "fraudulent_card_application",
-     * "made_with_counterfeit_card", "made_with_lost_card", "made_with_stolen_card",
-     * "unauthorized_use_of_card", "other". object.fraud_warning_id (Required): string. Unique
-     * identifier for this fraud warning, prefixed `frw_`. Example:
-     * "frw_01KEZF7C00WD6W4TAFS0FH851W". object.is_actionable (Required): boolean. true until the
-     * payment is refunded in full, a dispute opens on it, or the card network marks the warning
-     * resolved; after that it stays false. A partial refund doesn't change it.
-     * object.payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
-     * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-     * payment intent. object.payment_intent.anyOf[1] (Value): {@link
-     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
-     * and capture method, returned when the payment intent is expanded.
-     * object.payment_intent.anyOf[2] (Value): null. object.payment_intent_id (Required): string.
-     * ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * object.payment_summary (Required): {@link FraudWarningPaymentSummary}. The payment's amount,
-     * buyer email, and card, for recognizing it. Payment details shown on a public fraud warning:
-     * amount, buyer email, card brand, and last four digits. object.reported_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". dispute (Optional): {@link WebhookSnapshotDispute} or null.
-         * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-         * related dispute. dispute.anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge
-         * to a collected payment. dispute.anyOf[2] (Value): null. dispute_id (Required): string or
-         * null. The dispute that opened on this payment after the warning. `null` when no dispute
-         * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". fraud_type (Required): string. The
-         * kind of fraud the card network reported. Value enum: "card_never_received",
-         * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-         * "made_with_stolen_card", "unauthorized_use_of_card", "other". fraud_warning_id
-         * (Required): string. Unique identifier for this fraud warning, prefixed `frw_`. Example:
-         * "frw_01KEZF7C00WD6W4TAFS0FH851W". is_actionable (Required): boolean. true until the
-         * payment is refunded in full, a dispute opens on it, or the card network marks the
-         * warning resolved; after that it stays false. A partial refund doesn't change it.
-         * payment_intent (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only
-         * when `expand` includes `payment_intent`; `null` when expanded and there is no related
-         * payment intent. payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A
-         * payment intent's summary fields, including amount, status, and capture method, returned
-         * when the payment intent is expanded. payment_intent.anyOf[2] (Value): null.
-         * payment_intent_id (Required): string. ID of the payment the warning is about. Example:
-         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_summary (Required): {@link
-         * FraudWarningPaymentSummary}. The payment's amount, buyer email, and card, for
-         * recognizing it. Payment details shown on a public fraud warning: amount, buyer email,
-         * card brand, and last four digits. reported_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at (Required): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         */
-        "object": {
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Present only when `expand` includes `dispute`; `null` when expanded and there is no
-             * related dispute. anyOf[1] (Value): {@link WebhookSnapshotDispute}. A challenge to a
-             * collected payment. anyOf[2] (Value): null.
-             */
-            "dispute"?: ((WebhookSnapshotDispute) | (null));
-            /**
-             * The dispute that opened on this payment after the warning. `null` when no dispute
-             * has opened. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
-             */
-            "dispute_id": string | null;
-            /**
-             * The kind of fraud the card network reported. Value enum: "card_never_received",
-             * "fraudulent_card_application", "made_with_counterfeit_card", "made_with_lost_card",
-             * "made_with_stolen_card", "unauthorized_use_of_card", "other".
-             */
-            "fraud_type": "card_never_received"
-                | "fraudulent_card_application"
-                | "made_with_counterfeit_card"
-                | "made_with_lost_card"
-                | "made_with_stolen_card"
-                | "unauthorized_use_of_card"
-                | "other"
-                | (string & {});
-            /**
-             * Unique identifier for this fraud warning, prefixed `frw_`. Example:
-             * "frw_01KEZF7C00WD6W4TAFS0FH851W".
-             */
-            "fraud_warning_id": string;
-            /**
-             * true until the payment is refunded in full, a dispute opens on it, or the card
-             * network marks the warning resolved; after that it stays false. A partial refund
-             * doesn't change it.
-             */
-            "is_actionable": boolean;
-            /**
-             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
-             * is no related payment intent. anyOf[1] (Value): {@link
-             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
-             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            /** ID of the payment the warning is about. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". */
-            "payment_intent_id": string;
-            /**
-             * The payment's amount, buyer email, and card, for recognizing it. Payment details
-             * shown on a public fraud warning: amount, buyer email, card brand, and last four
-             * digits.
-             */
-            "payment_summary": FraudWarningPaymentSummary;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "reported_at": string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-        };
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "fraud_warning.created". */
-    "event_type"?: "fraud_warning.created";
-});
-/** A page of `FraudWarning` objects. */
-export type FraudWarningListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * FraudWarning}. A notice that a payment may be fraudulent.
-     */
-    "data": Array<FraudWarning>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
 };

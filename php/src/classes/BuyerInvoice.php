@@ -20,6 +20,7 @@ namespace Flint;
  * @property-read bool $is_overdue
  * @property-read ?list<InvoiceDocumentRow> $issue_rows
  * @property-read ?string $issued_at
+ * @property-read ?BuyerPaymentErrorSummary $last_payment_error
  * @property-read list<BuyerInvoiceLateFee> $late_fees
  * @property-read string|null $memo
  * @property-read ?Image $merchant_icon
@@ -54,7 +55,7 @@ namespace Flint;
  * @property-read ?string $voided_at
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerInvoice extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'autopay_failure_reason'?: string, 'balance_rows'?: list<mixed>, 'buyer_actions': list<mixed>, 'cc_emails': list<string>, 'closed_at'?: string, 'collection_block_status': string, 'collection_mode'?: string, 'created_at': string, 'currently_due_schedule_entry_id'?: string, 'customer_id'?: string, 'due_date'?: string, 'footer': string|null, 'invoice_id': string, 'invoice_number'?: string, 'is_overdue': bool, 'issue_rows'?: list<mixed>, 'issued_at'?: string, 'late_fees': list<mixed>, 'memo': string|null, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_support'?: mixed, 'order_id': string, 'paid_at'?: string, 'payment_option_cost_comparison'?: mixed, 'payment_options'?: list<string>, 'payment_terms_snapshot'?: mixed, 'placing_checkout_session_id': string|null, 'po_number': string|null, 'pricing_amounts': mixed, 'recipient_email': string|null, 'reference': string|null, 'refund_status': string, 'remit_to_address'?: mixed, 'schedule_entries': list<mixed>, 'scheduled_issue_at': string|null, 'service_date': string|null, 'settlement_amounts': mixed, 'show_flint_mark'?: bool, 'snapshot'?: mixed, 'status': string, 'subscription_id': string|null, 'theme'?: mixed, 'timezone'?: string, 'updated_at': string, 'version': int, 'viewed_at'?: string, 'voided_at'?: string, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'autopay_failure_reason'?: string, 'balance_rows'?: list<mixed>, 'buyer_actions': list<mixed>, 'cc_emails': list<string>, 'closed_at'?: string, 'collection_block_status': string, 'collection_mode'?: string, 'created_at': string, 'currently_due_schedule_entry_id'?: string, 'customer_id'?: string, 'due_date'?: string, 'footer': string|null, 'invoice_id': string, 'invoice_number'?: string, 'is_overdue': bool, 'issue_rows'?: list<mixed>, 'issued_at'?: string, 'last_payment_error'?: mixed, 'late_fees': list<mixed>, 'memo': string|null, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_support'?: mixed, 'order_id': string, 'paid_at'?: string, 'payment_option_cost_comparison'?: mixed, 'payment_options'?: list<string>, 'payment_terms_snapshot'?: mixed, 'placing_checkout_session_id': string|null, 'po_number': string|null, 'pricing_amounts': mixed, 'recipient_email': string|null, 'reference': string|null, 'refund_status': string, 'remit_to_address'?: mixed, 'schedule_entries': list<mixed>, 'scheduled_issue_at': string|null, 'service_date': string|null, 'settlement_amounts': mixed, 'show_flint_mark'?: bool, 'snapshot'?: mixed, 'status': string, 'subscription_id': string|null, 'theme'?: mixed, 'timezone'?: string, 'updated_at': string, 'version': int, 'viewed_at'?: string, 'voided_at'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerInvoice')); }
     /** The payment attempt in progress for this invoice, such as a bank debit still processing. Omitted when none is open. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET /v1/me/invoices` omits it. An attempt to collect payment for an invoice.
      * @return ?BuyerInvoicePaymentAttempt
@@ -146,6 +147,11 @@ final class BuyerInvoice extends Model {
      */
     public function getIssuedAt(): ?string { return $this->get('issued_at'); }
     public function hasIssuedAt(): bool { return $this->has('issued_at'); }
+    /** Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
+     * @return ?BuyerPaymentErrorSummary
+     */
+    public function getLastPaymentError(): ?BuyerPaymentErrorSummary { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
     /** Late fees assessed on this invoice, each with its paid, waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus waivers. [] (Value): {@see BuyerInvoiceLateFee}. A charge assessed because an invoice payment is overdue.
      * @return list<BuyerInvoiceLateFee>
      */

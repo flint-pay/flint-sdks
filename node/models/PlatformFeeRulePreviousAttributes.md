@@ -22,7 +22,7 @@ The fixed amount per payment.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount` | Conditional | (integer string or null) | Amount in the currency's minor unit, such as cents for USD. `amount`: [declared alternatives](../models/PlatformFeeRulePreviousAttributes.md#platformfeerulepreviousattributesfixed_fee_money-variant-1amount). |
-| `currency` | Conditional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency). |
+| `currency` | Conditional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency). |
 
 ### PlatformFeeRulePreviousAttributes.fixed_fee_money variant 1
 
@@ -59,7 +59,7 @@ anyOf group 2 variant 1: Amount in the currency's minor unit, such as cents for 
 
 ### PlatformFeeRulePreviousAttributes.fixed_fee_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### PlatformFeeRulePreviousAttributes.maximum_fee_money
 
@@ -86,7 +86,7 @@ Declared alternatives: [PlatformFeeRulePreviousAttributes.fixed_fee_money varian
 
 ### PlatformFeeRulePreviousAttributes.maximum_fee_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### PlatformFeeRulePreviousAttributes.partner_app_id
 

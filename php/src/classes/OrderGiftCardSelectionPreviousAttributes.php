@@ -7,9 +7,10 @@ namespace Flint;
  * @property-read bool|null $is_frozen
  * @property-read string|null $last4
  * @property-read bool|null $requires_authorization
+ * @property-read string|null $status
  * Presence-aware response; omitted optional fields return null. */
 final class OrderGiftCardSelectionPreviousAttributes extends Model {
-    /** @param array{'available_money'?: mixed, 'gift_card_id'?: mixed, 'is_frozen'?: mixed, 'last4'?: mixed, 'requires_authorization'?: mixed, ...}|object $values */
+    /** @param array{'available_money'?: mixed, 'gift_card_id'?: mixed, 'is_frozen'?: mixed, 'last4'?: mixed, 'requires_authorization'?: mixed, 'status'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelectionPreviousAttributes')); }
     /** The card's available balance. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
@@ -36,4 +37,9 @@ final class OrderGiftCardSelectionPreviousAttributes extends Model {
      */
     public function getRequiresAuthorization(): bool|null { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
+    /** Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed". anyOf[1] (Value): string. Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getStatus(): string|null { return $this->get('status'); }
+    public function hasStatus(): bool { return $this->has('status'); }
 }

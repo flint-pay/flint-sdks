@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read string|null $active_payment_review_id
  * @property-read ?OrderAuthorizationAmounts $authorization_amounts
  * @property-read ?list<OrderGiftCardSelection> $available_store_credit
+ * @property-read ?BillingContact $billing_contact
  * @property-read ?CheckoutBuyerContact $buyer_contact
  * @property-read ?string $buyer_note
  * @property-read list<OrderCharge> $charges
@@ -21,7 +22,7 @@ namespace Flint;
  * @property-read list<DeferredPromotion> $deferred_promotions
  * @property-read ?OrderDeliverySummary $delivery
  * @property-read ?OrderDeliveryDestination $delivery_destination
- * @property-read list<WebhookSnapshotOrderDiscount> $discounts
+ * @property-read list<OrderDiscount> $discounts
  * @property-read ?string $dispute_status
  * @property-read ?string $external_reference_id
  * @property-read ?string $fulfillment_status
@@ -41,7 +42,7 @@ namespace Flint;
  * @property-read ?InventoryRoutingSource $inventory_routing_source
  * @property-read string|null $invoice_id
  * @property-read ?bool $is_on_payment_terms
- * @property-read list<WebhookSnapshotOrderLineItem> $line_items
+ * @property-read list<OrderLineItem> $line_items
  * @property-read string $merchant_id
  * @property-read ?array<array-key, string> $metadata
  * @property-read string $order_id
@@ -78,7 +79,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class OrderPlacedOnAccountEventDataObject extends Model {
-    /** @param array{'active_payment_review_id'?: string|null, 'authorization_amounts'?: mixed, 'available_store_credit'?: list<mixed>, 'buyer_contact'?: mixed, 'buyer_note'?: string, 'charges': list<mixed>, 'checkout_billing_contact'?: mixed, 'checkout_session_ids': list<string>, 'client_reference'?: string|null, 'closed_at'?: string, 'closed_reason'?: string, 'closed_reason_message'?: string, 'created_at': string, 'custom_field_answers'?: list<mixed>, 'customer'?: mixed, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts': list<mixed>, 'dispute_status'?: string, 'external_reference_id'?: string, 'fulfillment_status'?: string, 'fulfillments': list<mixed>, 'gift_card_estimate'?: mixed, 'gift_card_settlements': list<mixed>, 'gift_card_tender_enabled': bool, 'gift_cards': list<mixed>, 'governing_delivery_selection_id': string|null, 'handover'?: mixed, 'has_unshipped_quantity'?: bool, 'internal_note'?: string, 'inventory_exception_reason'?: string, 'inventory_exception_resolution_message'?: string, 'inventory_exception_status'?: string, 'inventory_reservation_id'?: string, 'inventory_routing_source'?: mixed, 'invoice_id': string|null, 'is_on_payment_terms'?: bool, 'line_items': list<mixed>, 'merchant_id': string, 'metadata'?: mixed, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|null, 'payment_intent_ids': list<string>, 'payment_intents'?: list<mixed>, 'payment_link_id'?: string, 'payment_status': string, 'pending_order_edit_id'?: string|null, 'placed_on_account_at'?: string|null, 'prepayment_order_id': string|null, 'pricing_amounts': mixed, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<mixed>, 'return_resolution_id'?: string, 'settlement_amounts': mixed, 'shop_id'?: string, 'status': string, 'subscription'?: mixed, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax': mixed, 'ticketed_event'?: mixed, 'tips': list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'active_payment_review_id'?: string|null, 'authorization_amounts'?: mixed, 'available_store_credit'?: list<mixed>, 'billing_contact'?: mixed, 'buyer_contact'?: mixed, 'buyer_note'?: string, 'charges': list<mixed>, 'checkout_billing_contact'?: mixed, 'checkout_session_ids': list<string>, 'client_reference'?: string|null, 'closed_at'?: string, 'closed_reason'?: string, 'closed_reason_message'?: string, 'created_at': string, 'custom_field_answers'?: list<mixed>, 'customer'?: mixed, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts': list<mixed>, 'dispute_status'?: string, 'external_reference_id'?: string, 'fulfillment_status'?: string, 'fulfillments': list<mixed>, 'gift_card_estimate'?: mixed, 'gift_card_settlements': list<mixed>, 'gift_card_tender_enabled': bool, 'gift_cards': list<mixed>, 'governing_delivery_selection_id': string|null, 'handover'?: mixed, 'has_unshipped_quantity'?: bool, 'internal_note'?: string, 'inventory_exception_reason'?: string, 'inventory_exception_resolution_message'?: string, 'inventory_exception_status'?: string, 'inventory_reservation_id'?: string, 'inventory_routing_source'?: mixed, 'invoice_id': string|null, 'is_on_payment_terms'?: bool, 'line_items': list<mixed>, 'merchant_id': string, 'metadata'?: mixed, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|null, 'payment_intent_ids': list<string>, 'payment_intents'?: list<mixed>, 'payment_link_id'?: string, 'payment_status': string, 'pending_order_edit_id'?: string|null, 'placed_on_account_at'?: string|null, 'prepayment_order_id': string|null, 'pricing_amounts': mixed, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<mixed>, 'return_resolution_id'?: string, 'settlement_amounts': mixed, 'shop_id'?: string, 'status': string, 'subscription'?: mixed, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan'?: mixed, 'subscription_plan_id'?: string, 'supported_actions'?: list<string>, 'tax': mixed, 'ticketed_event'?: mixed, 'tips': list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderPlacedOnAccountEventDataObject')); }
     /** The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials.
      * @return string|null
@@ -95,6 +96,11 @@ final class OrderPlacedOnAccountEventDataObject extends Model {
      */
     public function getAvailableStoreCredit(): ?array { return $this->get('available_store_credit'); }
     public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
+    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment.
+     * @return ?BillingContact
+     */
+    public function getBillingContact(): ?BillingContact { return $this->get('billing_contact'); }
+    public function hasBillingContact(): bool { return $this->has('billing_contact'); }
     /** Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. Buyer contact supplied with payment or saved during checkout.
      * @return ?CheckoutBuyerContact
      */
@@ -175,8 +181,8 @@ final class OrderPlacedOnAccountEventDataObject extends Model {
      */
     public function getDeliveryDestination(): ?OrderDeliveryDestination { return $this->get('delivery_destination'); }
     public function hasDeliveryDestination(): bool { return $this->has('delivery_destination'); }
-    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. [] (Value): {@see WebhookSnapshotOrderDiscount}. A discount applied to an order, with its amount, status, and the line items and charges it covers. It comes from a manual discount or a promotion.
-     * @return list<WebhookSnapshotOrderDiscount>
+    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. [] (Value): {@see OrderDiscount}. A discount applied to an order, with its amount, status, and the line items and charges it covers. It comes from a manual discount or a promotion.
+     * @return list<OrderDiscount>
      */
     public function getDiscounts(): array { return $this->get('discounts'); }
     public function hasDiscounts(): bool { return $this->has('discounts'); }
@@ -275,8 +281,8 @@ final class OrderPlacedOnAccountEventDataObject extends Model {
      */
     public function getIsOnPaymentTerms(): ?bool { return $this->get('is_on_payment_terms'); }
     public function hasIsOnPaymentTerms(): bool { return $this->has('is_on_payment_terms'); }
-    /** Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value): {@see WebhookSnapshotOrderLineItem}. An item purchased in an order.
-     * @return list<WebhookSnapshotOrderLineItem>
+    /** Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value): {@see OrderLineItem}. An item purchased in an order.
+     * @return list<OrderLineItem>
      */
     public function getLineItems(): array { return $this->get('line_items'); }
     public function hasLineItems(): bool { return $this->has('line_items'); }

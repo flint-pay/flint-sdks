@@ -1,1 +1,1 @@
-{"shared":"MerchantSignupWithAuthorizationCodes","dependencies":["MerchantSignupOwner","MerchantSignupPermission","MerchantSignupTerms","MerchantSignupTermsAcceptance","MerchantSignupWithAuthorizationCodes","MoneyValue","PlatformFeeCap","SharedCodec2049","SharedCodec2050"]}
+{"shared":"MerchantSignupWithAuthorizationCodes","dependencies":["MerchantSignupOwner","MerchantSignupPermission","MerchantSignupTerms","MerchantSignupTermsAcceptance","MerchantSignupWithAuthorizationCodes","MoneyValue","PlatformFeeCap","SharedCodec2067","SharedCodec2068"]}

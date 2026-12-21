@@ -8,6 +8,6 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `delivery_method` | Required | string | This event is available through the webhook event stream. Values: `"listener_stream"`. |
+| `delivery_method` | Optional | string | This event is available through the webhook event stream. Values: `"listener_stream"`. |
 | `webhook_event_id` | Required | string | ID of the synthetic webhook event. |
 

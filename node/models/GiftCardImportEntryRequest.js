@@ -1,13 +1,13 @@
-import { d9783 as c0, d9787 as c2, d9789 as c3 } from '../descriptors/data/450.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d9740 as c1, d9728 as c24, d9729 as c25, d9730 as c26, d9731 as c27 } from '../descriptors/data/448.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d9790 as c4, d9801 as c6, d9802 as c7 } from '../descriptors/data/451.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8530 as c5 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d9712 as c8, d9713 as c9, d9714 as c10, d9715 as c11, d9716 as c12, d9717 as c13, d9718 as c14, d9719 as c15, d9720 as c16, d9721 as c17, d9722 as c18, d9723 as c19, d9724 as c20, d9725 as c21, d9726 as c22, d9727 as c23 } from '../descriptors/data/447.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d9783 as d9783 } from '../descriptors/data/450.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d9820 as c0, d9824 as c2, d9826 as c3 } from '../descriptors/data/452.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9777 as c1, d9765 as c24, d9766 as c25, d9767 as c26, d9768 as c27 } from '../descriptors/data/450.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9827 as c4, d9838 as c6, d9839 as c7 } from '../descriptors/data/453.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d8560 as c5 } from '../descriptors/data/377.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9749 as c8, d9750 as c9, d9751 as c10, d9752 as c11, d9753 as c12, d9754 as c13, d9755 as c14, d9756 as c15, d9757 as c16, d9758 as c17, d9759 as c18, d9760 as c19, d9761 as c20, d9762 as c21, d9763 as c22, d9764 as c23 } from '../descriptors/data/449.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9820 as d9820 } from '../descriptors/data/452.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9783;
+const read = d9820;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["GiftCardImportEntryRequest"]:c0(),["GiftCardNotificationRecipient"]:c1(),["ImportEntryRejection"]:c2(),["ImportGiftCardFunding"]:c3(),["ImportGiftCardRequest"]:c4(),["MoneyValue"]:c5(),["SharedCodec1520"]:c6(),["SharedCodec1521"]:c7(),["SharedCodec460"]:c8(),["SharedCodec461"]:c9(),["SharedCodec463"]:c10(),["SharedCodec464"]:c11(),["SharedCodec465"]:c12(),["SharedCodec466"]:c13(),["SharedCodec467"]:c14(),["SharedCodec468"]:c15(),["SharedCodec469"]:c16(),["SharedCodec470"]:c17(),["SharedCodec471"]:c18(),["SharedCodec472"]:c19(),["SharedCodec473"]:c20(),["SharedCodec474"]:c21(),["SharedCodec475"]:c22(),["SharedCodec476"]:c23(),["SharedCodec477"]:c24(),["SharedCodec478"]:c25(),["SharedCodec479"]:c26(),["SharedCodec480"]:c27()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["GiftCardImportEntryRequest"]:c0(),["GiftCardNotificationRecipient"]:c1(),["ImportEntryRejection"]:c2(),["ImportGiftCardFunding"]:c3(),["ImportGiftCardRequest"]:c4(),["MoneyValue"]:c5(),["SharedCodec1539"]:c6(),["SharedCodec1540"]:c7(),["SharedCodec478"]:c8(),["SharedCodec479"]:c9(),["SharedCodec481"]:c10(),["SharedCodec482"]:c11(),["SharedCodec483"]:c12(),["SharedCodec484"]:c13(),["SharedCodec485"]:c14(),["SharedCodec486"]:c15(),["SharedCodec487"]:c16(),["SharedCodec488"]:c17(),["SharedCodec489"]:c18(),["SharedCodec490"]:c19(),["SharedCodec491"]:c20(),["SharedCodec492"]:c21(),["SharedCodec493"]:c22(),["SharedCodec494"]:c23(),["SharedCodec495"]:c24(),["SharedCodec496"]:c25(),["SharedCodec497"]:c26(),["SharedCodec498"]:c27()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeGiftCardImportEntryRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

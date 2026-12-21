@@ -47,8 +47,8 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `api_version` | Optional | string or null | Default API version for requests without a Flint-Version header. Shared across live and test environments. `api_version`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version). |
 | `api_version_changed_at` | Optional | string or null | When the merchant's default API version last changed. `api_version_changed_at`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version_changed_at). |
 | `api_version_pinned_at` | Optional | string or null | When the merchant's default API version was first set. `api_version_pinned_at`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version_pinned_at). |
-| `api_version_previous` | Optional | string or null | Previous API version, present while a supported rollback is available. `api_version_previous`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version_previous). |
-| `api_version_rollback_expires_at` | Optional | string or null | When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. `api_version_rollback_expires_at`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version_rollback_expires_at). |
+| `api_version_previous` | Optional | string or null | The previous API version after an upgrade. Present for up to 30 days while that version is supported. `api_version_previous`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version_previous). |
+| `api_version_rollback_expires_at` | Optional | string or null | When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. `api_version_rollback_expires_at`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesapi_version_rollback_expires_at). |
 | `business_name` | Optional | string or null | Business name buyers see on checkout, payment links, and receipts. Once the merchant starts verification, it stays in sync with the business name on the live Stripe account: a change on either side applies, and the latest change wins. `business_name`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesbusiness_name). |
 | `business_type` | Optional | string or null | Merchant's business type. - `other`: A business type Flint does not map yet. Values: `"individual"`, `"company"`, `"non_profit"`, `"government_entity"`, `"other"`. `business_type`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEventInput.md#merchantreadinessupdatedinstalledmerchantseventinputdataprevious_attributesbusiness_type). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributescreated_at). |
@@ -115,29 +115,29 @@ anyOf variant 2.
 
 ### MerchantReadinessUpdatedInstalledMerchantsEventInput.data.previous_attributes.api_version_previous variant 1
 
-anyOf variant 1: Previous API version, present while a supported rollback is available..
+anyOf variant 1: The previous API version after an upgrade. Present for up to 30 days while that version is supported..
 
-- Value shape: string. Previous API version, present while a supported rollback is available. 
+- Value shape: string. The previous API version after an upgrade. Present for up to 30 days while that version is supported. 
 
 ### MerchantReadinessUpdatedInstalledMerchantsEventInput.data.previous_attributes.api_version_previous variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Previous API version, present while a supported rollback is available. 
+- Value shape: null. The previous API version after an upgrade. Present for up to 30 days while that version is supported. 
 
 ### MerchantReadinessUpdatedInstalledMerchantsEventInput.data.previous_attributes.api_version_rollback_expires_at
 
 ### MerchantReadinessUpdatedInstalledMerchantsEventInput.data.previous_attributes.api_version_rollback_expires_at variant 1
 
-anyOf variant 1: When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward..
+anyOf variant 1: When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward..
 
-- Value shape: string. When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+- Value shape: string. When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
 
 ### MerchantReadinessUpdatedInstalledMerchantsEventInput.data.previous_attributes.api_version_rollback_expires_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. 
+- Value shape: null. When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. 
 
 ### MerchantReadinessUpdatedInstalledMerchantsEventInput.data.previous_attributes.business_name
 

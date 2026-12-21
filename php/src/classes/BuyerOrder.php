@@ -25,7 +25,7 @@ namespace Flint;
  * @property-read bool $gift_card_tender_enabled
  * @property-read list<OrderGiftCardSelection> $gift_cards
  * @property-read string|null $governing_delivery_selection_id
- * @property-read bool $has_unshipped_quantity
+ * @property-read ?bool $has_unshipped_quantity
  * @property-read string|null $invoice_id
  * @property-read bool $is_on_payment_terms
  * @property-read list<BuyerOrderLineItem> $line_items
@@ -62,7 +62,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerOrder extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'authorization_amounts'?: mixed, 'available_store_credit'?: list<mixed>, 'buyer_actions': list<mixed>, 'buyer_contact'?: mixed, 'buyer_note'?: string, 'charges': list<mixed>, 'checkout_session_ids': list<string>, 'closed_at'?: string, 'closed_reason'?: string, 'created_at': string, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts': list<mixed>, 'fulfillment_status'?: string, 'fulfillments': list<mixed>, 'gift_card_estimate'?: mixed, 'gift_card_settlements': list<mixed>, 'gift_card_tender_enabled': bool, 'gift_cards': list<mixed>, 'governing_delivery_selection_id': string|null, 'has_unshipped_quantity': bool, 'invoice_id': string|null, 'is_on_payment_terms': bool, 'line_items': list<mixed>, 'loyalty': mixed, 'merchant_id': string, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|null, 'payment_collection'?: mixed, 'payment_intent_ids': list<string>, 'payment_link_id'?: string, 'payment_status': string, 'placed_on_account_at': string|null, 'prepayment_order_id': string|null, 'pricing_amounts': mixed, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<mixed>, 'return_resolution_id'?: string, 'settlement_amounts': mixed, 'setup_collection'?: mixed, 'shop_id'?: string, 'status': string, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan_id'?: string, 'tax': mixed, 'ticketed_event'?: mixed, 'tips': list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'authorization_amounts'?: mixed, 'available_store_credit'?: list<mixed>, 'buyer_actions': list<mixed>, 'buyer_contact'?: mixed, 'buyer_note'?: string, 'charges': list<mixed>, 'checkout_session_ids': list<string>, 'closed_at'?: string, 'closed_reason'?: string, 'created_at': string, 'customer_id'?: string, 'deferred_promotions': list<mixed>, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts': list<mixed>, 'fulfillment_status'?: string, 'fulfillments': list<mixed>, 'gift_card_estimate'?: mixed, 'gift_card_settlements': list<mixed>, 'gift_card_tender_enabled': bool, 'gift_cards': list<mixed>, 'governing_delivery_selection_id': string|null, 'has_unshipped_quantity'?: bool, 'invoice_id': string|null, 'is_on_payment_terms': bool, 'line_items': list<mixed>, 'loyalty'?: mixed, 'merchant_id': string, 'order_id': string, 'order_number'?: string, 'origin'?: string, 'paid_at': string|null, 'payment_collection'?: mixed, 'payment_intent_ids': list<string>, 'payment_link_id'?: string, 'payment_status': string, 'placed_on_account_at'?: string|null, 'prepayment_order_id': string|null, 'pricing_amounts': mixed, 'refund_ids': list<string>, 'refund_status': string, 'return_credit_settlements': list<mixed>, 'return_resolution_id'?: string, 'settlement_amounts': mixed, 'setup_collection'?: mixed, 'shop_id'?: string, 'status': string, 'subscription_cycle'?: int, 'subscription_delivery_changed_at'?: string, 'subscription_delivery_number': int|null, 'subscription_id'?: string, 'subscription_plan_id'?: string, 'tax': mixed, 'ticketed_event'?: mixed, 'tips': list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerOrder')); }
     /** The payment attempt currently collecting this order. Omitted when no attempt is active or its collection surface belongs to another caller. An attempt to pay an order.
      * @return ?BuyerOrderPaymentAttempt
@@ -180,9 +180,9 @@ final class BuyerOrder extends Model {
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
     /** Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status.
-     * @return bool
+     * @return ?bool
      */
-    public function getHasUnshippedQuantity(): bool { return $this->get('has_unshipped_quantity'); }
+    public function getHasUnshippedQuantity(): ?bool { return $this->get('has_unshipped_quantity'); }
     public function hasHasUnshippedQuantity(): bool { return $this->has('has_unshipped_quantity'); }
     /** The invoice associated with this order. Null when the order has no linked invoice. A replacement invoice updates this ID. Voiding an invoice preserves the link except when a subscription renewal resumes payment on its order after stock becomes available.
      * @return string|null
@@ -284,7 +284,7 @@ final class BuyerOrder extends Model {
      */
     public function getReturnResolutionId(): ?string { return $this->get('return_resolution_id'); }
     public function hasReturnResolutionId(): bool { return $this->has('return_resolution_id'); }
-    /** How much of the order has been paid, refunded, credited, written off, and settled as tips, and what is still outstanding. The bill settlement amounts plus order overpayments, settled tips, debt discharged by final capture, and value order edits removed. Money collected, returned, waived, and still owed on a bill.
+    /** How much of the order has been paid, refunded, credited, written off, and settled as tips, and what is still outstanding. Order settlement amounts with the net dispute loss available to eligible buyer credentials. The bill settlement amounts plus order overpayments, settled tips, debt discharged by final capture, and value order edits removed. Money collected, returned, waived, and still owed on a bill.
      * @return OrderSettlementDetails
      */
     public function getSettlementAmounts(): OrderSettlementDetails { return $this->get('settlement_amounts'); }

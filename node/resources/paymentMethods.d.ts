@@ -1,16 +1,14 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { PaymentMethod, PaymentMethodListResponse, PaymentMethodResponse } from '../declarations/types-58.js';
 import type {
-    PaymentMethod,
-    PaymentMethodListResponse,
-    PaymentMethodResponse,
     PaymentMethodWithSetup,
     PaymentMethodsCreateParams,
     PaymentMethodsDeleteParams,
     PaymentMethodsGetParams,
     PaymentMethodsListParams,
     PaymentMethodsSimulateParams
-} from '../declarations/types-58.js';
+} from '../declarations/types-59.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { SavePaymentMethodResponse } from '../declarations/types-73.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -32,30 +30,32 @@ export type {
     PaymentMethodsCreateParams,
     PaymentMethodWithSetup,
     PaymentMethodsDeleteParams,
-    PaymentMethod,
-    PaymentMethodResponse,
     PaymentMethodsGetParams,
     PaymentMethodsListParams,
-    PaymentMethodListResponse,
     PaymentMethodsSimulateParams,
-    PaymentMethodConsent
-} from '../declarations/types-58.js';
+    PaymentSourceCredentialStripePaymentMethodInput
+} from '../declarations/types-59.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { SavePaymentMethodResponse, SavePaymentMethodRequestInput } from '../declarations/types-73.js';
+export type { PaymentMethod, PaymentMethodResponse, PaymentMethodListResponse, PaymentMethodConsent } from '../declarations/types-58.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { StripeClientSetup, StripeClientSetupStripe, StripeClientAuthority } from '../declarations/types-75.js';
+export type {
+    StripeClientSetup,
+    StripeClientSetupStripe,
+    StripeClientAuthority,
+    SimulatePaymentMethodRequestInput
+} from '../declarations/types-75.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { CardDetails } from '../declarations/types-5.js';
-export type { ExpandedCustomerSummary, ErrorRemediation } from '../declarations/types-28.js';
+export type { CardDetails } from '../declarations/types-6.js';
+export type { ExpandedCustomerSummary, ErrorRemediation, DisputesAcceptParams } from '../declarations/types-28.js';
 export type { PaymentErrorSummary } from '../declarations/types-56.js';
-export type { SimulatePaymentMethodRequestInput } from '../declarations/types-74.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
+export { makePaymentSourceCredentialStripePaymentMethod } from '../declarations/types-98.js';
 export { makeSavePaymentMethodRequest, makeSimulatePaymentMethodRequest } from '../declarations/types-100.js';
 export interface PaymentMethodsResource {
     /**

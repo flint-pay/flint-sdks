@@ -1,1 +1,1 @@
-{"shared":"PackageItem","dependencies":["CheckoutBuyerContact","DeferredPromotion","MetadataMap","MoneyValue","OrderSettlementAmounts","PackageItem","PricingAmounts","SharedCodec1861","SharedCodec44","SharedCodec45","SignedMoney"]}
+{"shared":"PackageItem","dependencies":["CheckoutBuyerContact","DeferredPromotion","MetadataMap","MoneyValue","OrderSettlementAmounts","PackageItem","PricingAmounts","SharedCodec1880","SharedCodec62","SharedCodec63","SignedMoney"]}

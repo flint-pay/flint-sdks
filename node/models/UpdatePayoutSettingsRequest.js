@@ -1,12 +1,12 @@
-import { d8530 as c0 } from '../descriptors/data/375.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d9108 as c1 } from '../descriptors/data/411.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d11186 as c2, d11187 as c3, d11188 as c4, d11189 as c5, d11190 as c6, d11191 as c7 } from '../descriptors/data/533.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8369 as c8 } from '../descriptors/data/356.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d8369 as d8369 } from '../descriptors/data/356.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d8560 as c0 } from '../descriptors/data/377.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9145 as c1 } from '../descriptors/data/413.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11228 as c2, d11229 as c3, d11230 as c4, d11231 as c5, d11232 as c6, d11233 as c7 } from '../descriptors/data/536.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d8401 as c8 } from '../descriptors/data/357.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d8401 as d8401 } from '../descriptors/data/357.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8369;
+const read = d8401;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["SharedCodec158"]:c1(),["SharedCodec3419"]:c2(),["SharedCodec3420"]:c3(),["SharedCodec3421"]:c4(),["SharedCodec3422"]:c5(),["SharedCodec3423"]:c6(),["SharedCodec3424"]:c7(),["UpdatePayoutSettingsRequest"]:c8()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["SharedCodec178"]:c1(),["SharedCodec3452"]:c2(),["SharedCodec3453"]:c3(),["SharedCodec3454"]:c4(),["SharedCodec3455"]:c5(),["SharedCodec3456"]:c6(),["SharedCodec3457"]:c7(),["UpdatePayoutSettingsRequest"]:c8()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeUpdatePayoutSettingsRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

@@ -1,52 +1,62 @@
+import type { BundleComponentPreviousAttributes } from './types-1.js';
 import type {
+    CategoryReferencePreviousAttributes,
+    CheckoutBuyerContact,
+    CheckoutBuyerFields,
+    CheckoutCustomTextConfig,
+    CheckoutCustomerPrefill,
+    CheckoutDerivedDeliveryResource,
+    CardDetails
+} from './types-6.js';
+import type { ImageAttachmentPreviousAttributes, Image } from './types-33.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { MoneyValuePreviousAttributes, MoneyValue } from './types-49.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { ReturnActor, ResponseMeta } from './types-68.js';
+import type { WebhookBundle } from './types-85.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateBundleRequestInput } from './types-9.js';
+import type { UpdateBundleRequestInput } from './types-82.js';
+import type {
+    BuyerPauseActionOptions,
+    BuyerPayBalanceActionOptions,
     BuyerPauseCapability,
-    BuyerRetentionOffer,
     BuyerPauseCapabilityInput,
     BuyerOrderPaymentAttempt,
     BuyerPaymentCollection,
-    BuyerRefund,
-    BuyerOrderLineItemModifier,
-    BuyerInvoicePaymentAttempt,
-    BuyerInvoiceSnapshot
+    BuyerOrderLineItemModifier
 } from './types-3.js';
 import type {
+    BuyerRetryPaymentActionOptions,
+    BuyerRetentionOffer,
     BuyerSkipCapability,
     BuyerRetentionOfferRequestInput,
     BuyerSkipCapabilityInput,
+    BuyerRefund,
     BuyerSetupCollection,
     BuyerReturnReplacementLineItemRequest,
     BuyerReturnReplacementLineItemRequestInput,
     BuyerSubscriptionPlanLineItem
 } from './types-4.js';
 import type {
-    CheckoutBuyerContact,
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutCustomerPrefill,
-    CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge
-} from './types-6.js';
-import type {
+    CheckoutGiftCardChallenge,
     CheckoutMerchantSupport,
     CheckoutOnAccountTerms,
     CheckoutPaymentConfig,
     CheckoutPaymentMethodSave,
     CheckoutPrefill,
     CheckoutPromotionConfig,
-    CheckoutRedirects,
-    CheckoutSessionTax
+    CheckoutRedirects
 } from './types-7.js';
-import type { CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-8.js';
-import type { CustomField, CreditNoteTaxBreakdown } from './types-17.js';
-import type { Image } from './types-32.js';
-import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-41.js';
-import type { ResponseMeta } from './types-68.js';
+import type { CheckoutSessionTax, CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-8.js';
+import type { CustomField, CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-17.js';
+import type { LegalSettings } from './types-41.js';
+import type { LicenseKeyInventoryAvailability } from './types-42.js';
 import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-14.js';
 import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-69.js';
 import type { ReturnResolutionLineItemRequest, ReturnResolutionLineItemRequestInput } from './types-71.js';
-import type { CreditNoteLineItem } from './types-16.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-import type { TaxCurrencyConversion, TaxIdentity } from './types-80.js';
+import type { TaxCurrencyConversion } from './types-80.js';
+import type { TaxIdentity } from './types-81.js';
 import type { Address } from './types-0.js';
 import type { MarketingConsent } from './types-45.js';
 import type { ErrorResourceReference } from './types-28.js';
@@ -55,17 +65,1170 @@ import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes }
 import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-62.js';
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-59.js';
 import type { SubscriptionIntervalOption } from './types-77.js';
-import type { CardDetails } from './types-5.js';
 import type { StripeClientSetup } from './types-75.js';
-import type { FulfillmentChargeLink, FulfillmentRecipient } from './types-29.js';
-import type { PickupFulfillmentDetails } from './types-60.js';
-import type { ServiceFulfillmentDetails } from './types-73.js';
-import type { ShipmentFulfillmentDetails } from './types-74.js';
-import type { BuyerAction } from './types-1.js';
-import type { InvoiceDocumentRow } from './types-37.js';
-import type { InvoicePaymentOptionCostComparison, InvoicePaymentTermsSnapshot } from './types-39.js';
-import type { InvoiceScheduleEntry, InvoiceSettlementAmounts } from './types-40.js';
-import type { InvoiceLateFeePolicy } from './types-38.js';
+import type { FulfillmentChargeLink } from './types-29.js';
+import type { FulfillmentRecipient } from './types-30.js';
+import type { PickupFulfillmentDetails } from './types-61.js';
+import type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-74.js';
+export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookBundle;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "bundle_id"?: ((string) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            "component_count"?: ((number) | (null));
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "bundle.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": WebhookBundle;
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "barcode"?: ((string) | (null));
+            "bundle_id"?: ((string) | (null));
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            "component_count"?: ((number) | (null));
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            "is_available_for_sale"?: ((boolean) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "modifier_set_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "sku"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "bundle.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "bundle.updated";
+});
+/**
+ * The `bundle.updated` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type BundleUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
+     * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
+     * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
+     * null. previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.component_count (Optional): integer or null. Number of components in the
+     * bundle. previous_attributes.component_count.anyOf[1] (Value): integer. Number of components
+     * in the bundle. Format: int32. previous_attributes.component_count.anyOf[2] (Value): null.
+     * previous_attributes.components (Optional): Array of {@link
+     * BundleComponentPreviousAttributes} or null. The bundle's components in position order, on
+     * every bundle response including list rows. [] only when the bundle has no components.
+     * previous_attributes.components.anyOf[1] (Value): Array of {@link
+     * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
+     * bundle response including list rows. [] only when the bundle has no components.
+     * previous_attributes.components.anyOf[1][] (Value): {@link
+     * BundleComponentPreviousAttributes}. previous_attributes.components.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the bundle's components. A bundle with no components reports
+     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the bundle's components. A bundle with no components reports
+     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the bundle shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * bundle shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the bundle
+     * can be sold now: it is `active`, has at least one component, every component's variant and
+     * product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock
+     * isn't considered. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean.
+     * Whether the bundle can be sold now: it is `active`, has at least one component, every
+     * component's variant and product are `active`, and `delivery_configuration_status` isn't
+     * `action_required`. Stock isn't considered.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the bundle. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the bundle. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Bundle name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Bundle name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.sku (Optional): string
+     * or null. Stock keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[1]
+     * (Value): string. Stock keeping unit assigned to this sellable item.
+     * previous_attributes.sku.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Bundle lifecycle status. Archived bundles remain readable and cannot be
+     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[1]
+     * (Value): string. Bundle lifecycle status. Archived bundles remain readable and cannot be
+     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.unit_price_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
+     * smallest unit. previous_attributes.unit_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.unit_price_money.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
+     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
+     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Current resource version. Send it
+     * as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookBundle;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. bundle_id (Optional): string or
+         * null. Stable identifier of the bundle. bundle_id.anyOf[1] (Value): string. Stable
+         * identifier of the bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". bundle_id.anyOf[2]
+         * (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. component_count (Optional): integer or null. Number
+         * of components in the bundle. component_count.anyOf[1] (Value): integer. Number of
+         * components in the bundle. Format: int32. component_count.anyOf[2] (Value): null.
+         * components (Optional): Array of {@link BundleComponentPreviousAttributes} or null. The
+         * bundle's components in position order, on every bundle response including list rows. []
+         * only when the bundle has no components. components.anyOf[1] (Value): Array of {@link
+         * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
+         * bundle response including list rows. [] only when the bundle has no components.
+         * components.anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}.
+         * components.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Delivery readiness aggregated across the bundle's
+         * components. A bundle with no components reports `not_applicable`. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
+         * across the bundle's components. A bundle with no components reports `not_applicable`.
+         * Value enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the bundle shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the bundle shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the bundle can be sold now: it is `active`, has at
+         * least one component, every component's variant and product are `active`, and
+         * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+         * is_available_for_sale.anyOf[1] (Value): boolean. Whether the bundle can be sold now: it
+         * is `active`, has at least one component, every component's variant and product are
+         * `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't
+         * considered. is_available_for_sale.anyOf[2] (Value): null. merchant_id (Optional): string
+         * or null. Identifier of the merchant that owns this resource. merchant_id.anyOf[1]
+         * (Value): string. Identifier of the merchant that owns this resource. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * bundle. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the bundle. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Bundle name shown to buyers. name.anyOf[1]
+         * (Value): string. Bundle name shown to buyers. name.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Bundle lifecycle status.
+         * Archived bundles remain readable and cannot be edited. Value enum: "active", "inactive",
+         * "archived". status.anyOf[1] (Value): string. Bundle lifecycle status. Archived bundles
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
+         * smallest unit. unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * unit_price_money.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * this resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Stable identifier of the bundle. anyOf[1] (Value): string. Stable identifier of the
+             * bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+             */
+            "bundle_id"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * Number of components in the bundle. anyOf[1] (Value): integer. Number of components
+             * in the bundle. Format: int32. anyOf[2] (Value): null.
+             */
+            "component_count"?: ((number) | (null));
+            /**
+             * The bundle's components in position order, on every bundle response including list
+             * rows. [] only when the bundle has no components. anyOf[1] (Value): Array of {@link
+             * BundleComponentPreviousAttributes}. The bundle's components in position order, on
+             * every bundle response including list rows. [] only when the bundle has no
+             * components. anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the bundle's components. A bundle with no
+             * components reports `not_applicable`. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[1] (Value): string. Delivery readiness aggregated across the
+             * bundle's components. A bundle with no components reports `not_applicable`. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the bundle shown to buyers. anyOf[1] (Value): string. Description of
+             * the bundle shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the bundle can be sold now: it is `active`, has at least one component,
+             * every component's variant and product are `active`, and
+             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+             * anyOf[1] (Value): boolean. Whether the bundle can be sold now: it is `active`, has
+             * at least one component, every component's variant and product are `active`, and
+             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+             * anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the bundle. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the bundle.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Bundle name shown to buyers. anyOf[1] (Value): string. Bundle name shown to buyers.
+             * anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Bundle lifecycle status. Archived bundles remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Bundle
+             * lifecycle status. Archived bundles remain readable and cannot be edited. Value enum:
+             * "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Price charged for one unit, in the currency's smallest unit. anyOf[1] (Value):
+             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "bundle.updated". */
+    "event_type"?: "bundle.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `bundle.updated` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type BundleUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
+     * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
+     * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
+     * null. previous_attributes.categories (Optional): Array of {@link
+     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
+     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
+     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
+     * previous_attributes.categories.anyOf[1][] (Value): {@link
+     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
+     * previous_attributes.component_count (Optional): integer or null. Number of components in the
+     * bundle. previous_attributes.component_count.anyOf[1] (Value): integer. Number of components
+     * in the bundle. Format: int32. previous_attributes.component_count.anyOf[2] (Value): null.
+     * previous_attributes.components (Optional): Array of {@link
+     * BundleComponentPreviousAttributes} or null. The bundle's components in position order, on
+     * every bundle response including list rows. [] only when the bundle has no components.
+     * previous_attributes.components.anyOf[1] (Value): Array of {@link
+     * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
+     * bundle response including list rows. [] only when the bundle has no components.
+     * previous_attributes.components.anyOf[1][] (Value): {@link
+     * BundleComponentPreviousAttributes}. previous_attributes.components.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When this resource was created,
+     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
+     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
+     * readiness aggregated across the bundle's components. A bundle with no components reports
+     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
+     * readiness aggregated across the bundle's components. A bundle with no components reports
+     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Description of the bundle shown
+     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
+     * bundle shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
+     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
+     * this resource, in display order. The first image is primary.
+     * previous_attributes.images.anyOf[1] (Value): Array of {@link
+     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
+     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
+     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
+     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the bundle
+     * can be sold now: it is `active`, has at least one component, every component's variant and
+     * product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock
+     * isn't considered. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean.
+     * Whether the bundle can be sold now: it is `active`, has at least one component, every
+     * component's variant and product are `active`, and `delivery_configuration_status` isn't
+     * `action_required`. Stock isn't considered.
+     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
+     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
+     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
+     * (Optional): string or null. ID of the modifier set attached to the bundle. `null` when no
+     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
+     * of the modifier set attached to the bundle. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. Bundle name shown to
+     * buyers. previous_attributes.name.anyOf[1] (Value): string. Bundle name shown to buyers.
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.sku (Optional): string
+     * or null. Stock keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[1]
+     * (Value): string. Stock keeping unit assigned to this sellable item.
+     * previous_attributes.sku.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Bundle lifecycle status. Archived bundles remain readable and cannot be
+     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[1]
+     * (Value): string. Bundle lifecycle status. Archived bundles remain readable and cannot be
+     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.unit_price_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
+     * smallest unit. previous_attributes.unit_price_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.unit_price_money.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
+     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
+     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Current resource version. Send it
+     * as expected_version to reject a write if the resource has changed.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
+     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
+     * previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
+         */
+        "object": WebhookBundle;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. barcode (Optional): string or null. Barcode
+         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
+         * this sellable item. barcode.anyOf[2] (Value): null. bundle_id (Optional): string or
+         * null. Stable identifier of the bundle. bundle_id.anyOf[1] (Value): string. Stable
+         * identifier of the bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". bundle_id.anyOf[2]
+         * (Value): null. categories (Optional): Array of {@link
+         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
+         * returned as []. categories.anyOf[1] (Value): Array of {@link
+         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
+         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+         * categories.anyOf[2] (Value): null. component_count (Optional): integer or null. Number
+         * of components in the bundle. component_count.anyOf[1] (Value): integer. Number of
+         * components in the bundle. Format: int32. component_count.anyOf[2] (Value): null.
+         * components (Optional): Array of {@link BundleComponentPreviousAttributes} or null. The
+         * bundle's components in position order, on every bundle response including list rows. []
+         * only when the bundle has no components. components.anyOf[1] (Value): Array of {@link
+         * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
+         * bundle response including list rows. [] only when the bundle has no components.
+         * components.anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}.
+         * components.anyOf[2] (Value): null. created_at (Optional): string or null. When this
+         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
+         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery_configuration_status
+         * (Optional): string or null. Delivery readiness aggregated across the bundle's
+         * components. A bundle with no components reports `not_applicable`. Value enum:
+         * "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
+         * across the bundle's components. A bundle with no components reports `not_applicable`.
+         * Value enum: "configured", "action_required", "not_applicable".
+         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
+         * null. Description of the bundle shown to buyers. description.anyOf[1] (Value): string.
+         * Description of the bundle shown to buyers. description.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
+         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
+         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
+         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
+         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
+         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
+         * (Optional): boolean or null. Whether the bundle can be sold now: it is `active`, has at
+         * least one component, every component's variant and product are `active`, and
+         * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+         * is_available_for_sale.anyOf[1] (Value): boolean. Whether the bundle can be sold now: it
+         * is `active`, has at least one component, every component's variant and product are
+         * `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't
+         * considered. is_available_for_sale.anyOf[2] (Value): null. merchant_id (Optional): string
+         * or null. Identifier of the merchant that owns this resource. merchant_id.anyOf[1]
+         * (Value): string. Identifier of the merchant that owns this resource. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
+         * modifier_set_id (Optional): string or null. ID of the modifier set attached to the
+         * bundle. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
+         * string. ID of the modifier set attached to the bundle. `null` when no modifier set is
+         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
+         * null. name (Optional): string or null. Bundle name shown to buyers. name.anyOf[1]
+         * (Value): string. Bundle name shown to buyers. name.anyOf[2] (Value): null. sku
+         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
+         * sku.anyOf[2] (Value): null. status (Optional): string or null. Bundle lifecycle status.
+         * Archived bundles remain readable and cannot be edited. Value enum: "active", "inactive",
+         * "archived". status.anyOf[1] (Value): string. Bundle lifecycle status. Archived bundles
+         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. unit_price_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
+         * smallest unit. unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * unit_price_money.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * this resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value):
+         * string. When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current resource version. Send it as expected_version to reject a write
+         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
+         * version. Send it as expected_version to reject a write if the resource has changed.
+         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
+             * to this sellable item. anyOf[2] (Value): null.
+             */
+            "barcode"?: ((string) | (null));
+            /**
+             * Stable identifier of the bundle. anyOf[1] (Value): string. Stable identifier of the
+             * bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+             */
+            "bundle_id"?: ((string) | (null));
+            /**
+             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
+             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
+             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+            /**
+             * Number of components in the bundle. anyOf[1] (Value): integer. Number of components
+             * in the bundle. Format: int32. anyOf[2] (Value): null.
+             */
+            "component_count"?: ((number) | (null));
+            /**
+             * The bundle's components in position order, on every bundle response including list
+             * rows. [] only when the bundle has no components. anyOf[1] (Value): Array of {@link
+             * BundleComponentPreviousAttributes}. The bundle's components in position order, on
+             * every bundle response including list rows. [] only when the bundle has no
+             * components. anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+            /**
+             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Delivery readiness aggregated across the bundle's components. A bundle with no
+             * components reports `not_applicable`. Value enum: "configured", "action_required",
+             * "not_applicable". anyOf[1] (Value): string. Delivery readiness aggregated across the
+             * bundle's components. A bundle with no components reports `not_applicable`. Value
+             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
+             */
+            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Description of the bundle shown to buyers. anyOf[1] (Value): string. Description of
+             * the bundle shown to buyers. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Images attached to this resource, in display order. The first image is primary.
+             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
+             * attached to this resource, in display order. The first image is primary. anyOf[1][]
+             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+            /**
+             * Whether the bundle can be sold now: it is `active`, has at least one component,
+             * every component's variant and product are `active`, and
+             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+             * anyOf[1] (Value): boolean. Whether the bundle can be sold now: it is `active`, has
+             * at least one component, every component's variant and product are `active`, and
+             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
+             * anyOf[2] (Value): null.
+             */
+            "is_available_for_sale"?: ((boolean) | (null));
+            /**
+             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns this resource. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
+             * MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * ID of the modifier set attached to the bundle. `null` when no modifier set is
+             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the bundle.
+             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+             * anyOf[2] (Value): null.
+             */
+            "modifier_set_id"?: ((string) | (null));
+            /**
+             * Bundle name shown to buyers. anyOf[1] (Value): string. Bundle name shown to buyers.
+             * anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
+             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
+             */
+            "sku"?: ((string) | (null));
+            /**
+             * Bundle lifecycle status. Archived bundles remain readable and cannot be edited.
+             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Bundle
+             * lifecycle status. Archived bundles remain readable and cannot be edited. Value enum:
+             * "active", "inactive", "archived". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Price charged for one unit, in the currency's smallest unit. anyOf[1] (Value):
+             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current resource version. Send it as expected_version to reject a write if the
+             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
+             * as expected_version to reject a write if the resource has changed. Format: uint64.
+             * minimum: 0. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "bundle.updated". */
+    "event_type"?: "bundle.updated";
+});
+export type BundlesCreateParams = (InputValue<CreateBundleRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type BundlesDeleteParams = {
+    /**
+     * Optional bundle version last read by the caller. Format: uint64. minimum: 1. maximum:
+     * 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type BundlesGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: modifier_set. Expand the
+     * attached modifier set. Limits: at most 10 unique expand paths per request. [] enum:
+     * "modifier_set". Value enum: "modifier_set". anyOf[1] (Value): Array of string. [] enum:
+     * "modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set". anyOf[2] (Value):
+     * string. Value enum: "modifier_set".
+     */
+    "expand"?: InputValue<("modifier_set") | readonly ("modifier_set")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type BundlesListComponentsParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by assigned delivery profile ID. pattern: ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: InputValue<string>;
+    /**
+     * Filter by delivery readiness. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "configured", "action_required", "not_applicable". Value enum: "configured",
+     * "action_required", "not_applicable". anyOf[1] (Value): Array of string. minItems: 1. []
+     * enum: "configured", "action_required", "not_applicable". anyOf[1][] (Value): string. Value
+     * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): string. Value
+     * enum: "configured", "action_required", "not_applicable".
+     */
+    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
+        | readonly ("configured" | "action_required" | "not_applicable")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type BundlesListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /** Filter by whole SKU, ignoring surrounding whitespace, case, and accents. maxLength: 100. */
+    "sku"?: InputValue<string>;
+    /**
+     * Search across bundle ID, external reference ID, name, description, SKU, and barcode. Text
+     * fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards.
+     * IDs match from the start and need the type prefix, such as bun_01.
+     */
+    "query"?: InputValue<string>;
+    /** Filter by category handle. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$. */
+    "category_handle"?: InputValue<string>;
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+    /**
+     * Field to sort by. Defaults to created_at; ties are broken by bundle_id. Default:
+     * "created_at". Value enum: "created_at", "updated_at", "name".
+     */
+    "sort_by"?: InputValue<"created_at" | "updated_at" | "name">;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /**
+     * Filter bundles with at least one component assigned to this delivery profile. pattern:
+     * ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
+     */
+    "delivery_profile_id"?: InputValue<string>;
+    /**
+     * Filter by aggregated delivery readiness across bundle components. Values are trimmed and
+     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
+     * filter are ORed; separate filters are ANDed. [] enum: "configured", "action_required",
+     * "not_applicable". Value enum: "configured", "action_required", "not_applicable". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "configured", "action_required",
+     * "not_applicable". anyOf[1][] (Value): string. Value enum: "configured", "action_required",
+     * "not_applicable". anyOf[2] (Value): string. Value enum: "configured", "action_required",
+     * "not_applicable".
+     */
+    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
+        | readonly ("configured" | "action_required" | "not_applicable")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Include related objects in the response. Supported expansions: modifier_set. Include the
+     * requested related resources using scoped batch reads for this page. Each relationship
+     * requires its existing target read scopes. Expansion changes the representation without
+     * changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum:
+     * "modifier_set". Value enum: "modifier_set". anyOf[1] (Value): Array of string. [] enum:
+     * "modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set". anyOf[2] (Value):
+     * string. Value enum: "modifier_set".
+     */
+    "expand"?: InputValue<("modifier_set") | readonly ("modifier_set")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type BundlesUpdateParams = (InputValue<UpdateBundleRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * One thing a buyer can do with an order, subscription, invoice or return they read through
+ * /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first
+ * available action as the primary action on the resource's page in your account.
+ */
+export type BuyerAction = {
+    /**
+     * Present only on an available cancel action. The cancellation choices this subscription
+     * accepts from its buyer.
+     */
+    "cancel"?: BuyerCancelActionOptions;
+    /**
+     * When the buyer needs to act by. Omitted when the action has no deadline, or when the
+     * resource's state or the store's policy doesn't allow it. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "due_at"?: string;
+    /** Whether this session can take the action now. */
+    "is_available": boolean;
+    /**
+     * Whether the store needs the buyer to take the action, such as paying a due invoice. It stays
+     * true when the only thing in the way is signing in.
+     */
+    "is_required": boolean;
+    /**
+     * What the action is. Each resource lists its own kinds in a fixed order. New kinds may be
+     * added. Ignore kinds you don't recognize. Value enum: "start_return", "resend_receipt",
+     * "cancel", "pause", "resume", "reactivate", "update_payment_method", "pay", "withdraw",
+     * "ship_items", "pay_balance", "retry_payment", "update_delivery", "skip",
+     * "update_billing_interval", "update_quantity", "swap_items", "renew", "change_plan",
+     * "cancel_plan_change", "resend", "release".
+     */
+    "kind": "start_return"
+        | "resend_receipt"
+        | "cancel"
+        | "pause"
+        | "resume"
+        | "reactivate"
+        | "update_payment_method"
+        | "pay"
+        | "withdraw"
+        | "ship_items"
+        | "pay_balance"
+        | "retry_payment"
+        | "update_delivery"
+        | "skip"
+        | "update_billing_interval"
+        | "update_quantity"
+        | "swap_items"
+        | "renew"
+        | "change_plan"
+        | "cancel_plan_change"
+        | "resend"
+        | "release"
+        | (string & {});
+    /**
+     * Present only on an available pause action. The pause lengths this subscription accepts from
+     * its buyer.
+     */
+    "pause"?: BuyerPauseActionOptions;
+    /**
+     * Present only on an available pay_balance action. The return resolutions the buyer can pay
+     * now.
+     */
+    "pay_balance"?: BuyerPayBalanceActionOptions;
+    /**
+     * How many payment retries the buyer has left this billing period, and the retry that is
+     * running. Present while the subscription is past due, including when the action is
+     * unavailable. How many payment retries the buyer has left this billing period, and the retry
+     * that is running.
+     */
+    "retry_payment"?: BuyerRetryPaymentActionOptions;
+    /**
+     * Why the action can't be taken now. Present exactly when is_available is false. New reasons
+     * may be added; show a general message for a reason you don't recognize. Value enum:
+     * "sign_in_required", "store_policy", "not_in_state", "window_closed", "nothing_to_return",
+     * "collection_unavailable", "limit_reached", "delivery_hold", "in_progress",
+     * "store_unavailable", "bank_payments_unavailable".
+     */
+    "unavailable_reason"?: "sign_in_required"
+        | "store_policy"
+        | "not_in_state"
+        | "window_closed"
+        | "nothing_to_return"
+        | "collection_unavailable"
+        | "limit_reached"
+        | "delivery_hold"
+        | "in_progress"
+        | "store_unavailable"
+        | "bank_payments_unavailable"
+        | (string & {});
+};
+/** The cancellation choices this subscription accepts from its buyer. */
+export type BuyerCancelActionOptions = {
+    /**
+     * Reasons to offer, in the store's order. Empty means do not ask. Sending a reason is always
+     * optional. [] enum: "too_expensive", "missing_features", "switched_service", "unused",
+     * "customer_service", "too_complex", "low_quality", "other". [] (Value): string. Value enum:
+     * "too_expensive", "missing_features", "switched_service", "unused", "customer_service",
+     * "too_complex", "low_quality", "other".
+     */
+    "cancellation_reasons": Array<"too_expensive"
+        | "missing_features"
+        | "switched_service"
+        | "unused"
+        | "customer_service"
+        | "too_complex"
+        | "low_quality"
+        | "other"
+        | (string & {})>;
+    /**
+     * An available pause the buyer may accept instead of canceling, using POST
+     * /v1/me/subscriptions/{subscription_id}/pause. The buyer may always decline and cancel. An
+     * optional alternative to cancellation that this subscription can accept.
+     */
+    "retention_offer"?: BuyerCancelRetentionOffer;
+    /**
+     * The cancellation timing accepted by this subscription. New values may be added. Value enum:
+     * "end_of_period", "immediately", "buyer_chooses".
+     */
+    "timing": "end_of_period" | "immediately" | "buyer_chooses" | (string & {});
+};
+/** An optional alternative to cancellation that this subscription can accept. */
+export type BuyerCancelRetentionOffer = {
+    /** The alternative offered. Ignore kinds you do not recognize. Value enum: "pause_instead". */
+    "kind": "pause_instead" | (string & {});
+    /**
+     * Send this pause_duration_cycles to accept the offer. Format: int32. minimum: 1. maximum: 12.
+     */
+    "pause_duration_cycles": number;
+};
 /**
  * Withdraw a requested Return belonging to the current buyer. An omitted reason defaults to
  * buyer_request.
@@ -217,7 +1380,7 @@ export type BuyerCheckoutProblemResource = {
     /**
      * Which condition affects the checkout. Value enum: "delivery_selection_stale",
      * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
-     * "processor_payments_paused", "payment_account_disconnected".
+     * "processor_payments_paused", "payment_account_disconnected", "out_of_stock".
      */
     "code": "delivery_selection_stale"
         | "delivery_selection_invalid"
@@ -225,6 +1388,7 @@ export type BuyerCheckoutProblemResource = {
         | "payment_in_progress"
         | "processor_payments_paused"
         | "payment_account_disconnected"
+        | "out_of_stock"
         | (string & {});
     /**
      * What the caller can do about the problem, and whether retrying the same request can help.
@@ -289,6 +1453,14 @@ export type BuyerCheckoutSession = {
      */
     "can_place_on_account"?: boolean;
     /**
+     * True when this open checkout can offer another card for an unpaid subscription signup after
+     * the earlier payment was fully refunded. Omitted when the buyer cannot retry or when Flint
+     * cannot read eligibility. Present only on single-session GET responses. PayOrder verifies the
+     * refund before accepting a new payment. Returned only to the checkout credential; never in
+     * webhook payloads.
+     */
+    "can_retry_refunded_signup"?: boolean;
+    /**
      * Whether checkout offers the buyer the option to save the card they type for faster checkout
      * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
      * collected card. False when the merchant turned checkout.saved_payment_details off, customer
@@ -320,7 +1492,7 @@ export type BuyerCheckoutSession = {
      * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
      * "placed_on_account", "processing", null.
      */
-    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
+    "completion_outcome"?: "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -652,7 +1824,7 @@ export type BuyerCheckoutSession = {
      * or version change. Subscribe to subscription.created for new links. [] (Value): string.
      * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      */
-    "subscription_ids": Array<string>;
+    "subscription_ids"?: Array<string>;
     /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
@@ -1910,7 +3082,7 @@ export type BuyerCustomerSession = {
      * Granted operation capabilities. Default sessions report the full capability catalog. Refresh
      * never widens an explicit grant. [] (Value): string.
      */
-    "capabilities": Array<string>;
+    "capabilities"?: Array<string>;
     /** When the session was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /** ID of the customer the session acts as. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
@@ -1932,6 +3104,36 @@ export type BuyerCustomerSession = {
      * date-time. Example: "2026-08-02T16:00:00Z".
      */
     "revoked_at"?: string;
+    /**
+     * Granted operation scopes. Default sessions report the full scope catalog. Refresh never
+     * widens an explicit grant. uniqueItems: true. [] enum: "account.read", "account.manage",
+     * "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read",
+     * "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage",
+     * "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage",
+     * "license_keys.read", "license_keys.manage". [] (Value): string. Value enum: "account.read",
+     * "account.manage", "account.delete", "orders.read", "returns.read", "returns.create",
+     * "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read",
+     * "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read",
+     * "gift_cards.manage", "license_keys.read", "license_keys.manage".
+     */
+    "scopes"?: Array<"account.read"
+        | "account.manage"
+        | "account.delete"
+        | "orders.read"
+        | "returns.read"
+        | "returns.create"
+        | "subscriptions.read"
+        | "subscriptions.manage"
+        | "payments.create"
+        | "payment_methods.read"
+        | "payment_methods.manage"
+        | "addresses.read"
+        | "addresses.manage"
+        | "gift_cards.read"
+        | "gift_cards.manage"
+        | "license_keys.read"
+        | "license_keys.manage"
+        | (string & {})>;
     /**
      * active means the session can be refreshed and its secret works until expires_at; revoked
      * means none of its credentials work. Value enum: "active", "revoked".
@@ -3299,7 +4501,7 @@ export type BuyerFulfillmentLineItem = {
      * units for bundle components, and fractional quantities are not supported. Format: int64.
      * minimum: 0.
      */
-    "refunded_quantity": number;
+    "refunded_quantity"?: number;
 };
 /** A page of `BuyerFulfillment` objects. */
 export type BuyerFulfillmentListResponse = {
@@ -3345,643 +4547,4 @@ export type BuyerFulfillmentOutcome = {
         | "scheduling_error"
         | "other"
         | (string & {});
-};
-/** A response containing `BuyerFulfillment` data. */
-export type BuyerFulfillmentResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Work required to deliver
-     * an order's items.
-     */
-    "data": BuyerFulfillment;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A prepaid balance a customer can spend with the merchant. */
-export type BuyerGiftCard = {
-    /**
-     * The balance minus reserved value: what can be spent now. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "available_money": MoneyValue;
-    /**
-     * The posted balance, including value reserved for redemptions in progress. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "balance_money": MoneyValue;
-    /**
-     * Whether the buyer can remove the card from their account. True only for current saved access
-     * to a card the buyer does not own.
-     */
-    "can_remove": boolean;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
-    "currency": string;
-    /**
-     * Unique identifier for this gift card, prefixed `gc_`. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id": string;
-    /**
-     * RFC3339 timestamp. `null` when no value has been loaded onto the card. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "last_loaded_at": string | null;
-    /**
-     * RFC3339 timestamp. `null` when the card has never been redeemed. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "last_redeemed_at": string | null;
-    /**
-     * Last four characters of the card's current code. Letters are uppercase. minLength: 4.
-     * maxLength: 4.
-     */
-    "last4": string;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Value held for redemptions in progress. It isn't available to other payments until the
-     * redemption succeeds or is released. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "reserved_money": MoneyValue;
-    /**
-     * Where the card is in its lifecycle. Only an `active` card can be spent. Value enum:
-     * "pending", "active", "frozen", "closed".
-     */
-    "status": "pending" | "active" | "frozen" | "closed" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: int64.
-     */
-    "version": number;
-};
-/** A page of `BuyerGiftCard` objects. */
-export type BuyerGiftCardListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * BuyerGiftCard}. A prepaid balance a customer can spend with the merchant.
-     */
-    "data": Array<BuyerGiftCard>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `BuyerGiftCard` data. */
-export type BuyerGiftCardResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A prepaid balance a
-     * customer can spend with the merchant.
-     */
-    "data": BuyerGiftCard;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A record of a change to a gift card's balance. */
-export type BuyerGiftCardTransaction = {
-    /**
-     * Signed change to the card's balance: positive amounts add value and negative amounts remove
-     * it. `funding_loss_accepted` records a decision and moves 0. Signed monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * The card's balance immediately after this transaction. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "balance_after_money": MoneyValue;
-    /**
-     * The card's balance immediately before this transaction. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "balance_before_money": MoneyValue;
-    /**
-     * ID of the gift card whose balance this transaction changed. Example:
-     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id": string;
-    /**
-     * Unique identifier for this gift card transaction, prefixed `gct_`. Example:
-     * "gct_01KEZF7C006Q1VC3M2DXJ6T936".
-     */
-    "gift_card_transaction_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "posted_at": string;
-    /**
-     * Position of this transaction in the card's history. It increases by one with each
-     * transaction posted to the card. Format: int64.
-     */
-    "sequence": number;
-    /**
-     * Kind of movement, such as load, redeem, refund, adjustment, or cash_out. Value enum: "load",
-     * "import", "redeem", "refund", "refund_transfer", "adjustment", "cash_out",
-     * "purchase_reversal", "funding_loss_accepted", "purchase_refund_recovery",
-     * "purchase_refund_recovery_transfer".
-     */
-    "transaction_type": "load"
-        | "import"
-        | "redeem"
-        | "refund"
-        | "refund_transfer"
-        | "adjustment"
-        | "cash_out"
-        | "purchase_reversal"
-        | "funding_loss_accepted"
-        | "purchase_refund_recovery"
-        | "purchase_refund_recovery_transfer"
-        | (string & {});
-};
-/** A page of `BuyerGiftCardTransaction` objects. */
-export type BuyerGiftCardTransactionListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * BuyerGiftCardTransaction}. A record of a change to a gift card's balance.
-     */
-    "data": Array<BuyerGiftCardTransaction>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Controls buyer instructions for a delivery option. Omit it from a method configuration to
- * disable instruction collection.
- */
-export type BuyerInstructionsConfig = {
-    /** Whether checkout collects buyer instructions. */
-    "enabled": boolean;
-    /**
-     * Checkout field label, without leading or trailing whitespace. Clients use a delivery-type
-     * default when omitted. minLength: 1. maxLength: 255.
-     */
-    "label"?: string;
-    /**
-     * Checkout field placeholder, without leading or trailing whitespace. Clients use a
-     * delivery-type default when omitted. minLength: 1. maxLength: 500.
-     */
-    "placeholder"?: string;
-    /**
-     * Whether the buyer must enter instructions before selecting the option. Requires
-     * enabled=true.
-     */
-    "required": boolean;
-};
-export type BuyerInstructionsConfigPreviousAttributes = {
-    /**
-     * Whether checkout collects buyer instructions. anyOf[1] (Value): boolean. Whether checkout
-     * collects buyer instructions. anyOf[2] (Value): null.
-     */
-    "enabled"?: ((boolean) | (null));
-    /**
-     * Checkout field label, without leading or trailing whitespace. Clients use a delivery-type
-     * default when omitted. anyOf[1] (Value): string. Checkout field label, without leading or
-     * trailing whitespace. Clients use a delivery-type default when omitted. minLength: 1.
-     * maxLength: 255. anyOf[2] (Value): null.
-     */
-    "label"?: ((string) | (null));
-    /**
-     * Checkout field placeholder, without leading or trailing whitespace. Clients use a
-     * delivery-type default when omitted. anyOf[1] (Value): string. Checkout field placeholder,
-     * without leading or trailing whitespace. Clients use a delivery-type default when omitted.
-     * minLength: 1. maxLength: 500. anyOf[2] (Value): null.
-     */
-    "placeholder"?: ((string) | (null));
-    /**
-     * Whether the buyer must enter instructions before selecting the option. Requires
-     * enabled=true. anyOf[1] (Value): boolean. Whether the buyer must enter instructions before
-     * selecting the option. Requires enabled=true. anyOf[2] (Value): null.
-     */
-    "required"?: ((boolean) | (null));
-};
-/**
- * Controls buyer instructions for a delivery option. Omit it from a method configuration to
- * disable instruction collection.
- */
-export type BuyerInstructionsConfigRequestInput = BuyerInstructionsConfig;
-/** A bill issued to a customer. */
-export type BuyerInvoice = {
-    /**
-     * The payment attempt in progress for this invoice, such as a bank debit still processing.
-     * Omitted when none is open. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice
-     * checkout session result; `GET /v1/me/invoices` omits it. An attempt to collect payment for
-     * an invoice.
-     */
-    "active_payment_attempt"?: BuyerInvoicePaymentAttempt;
-    /**
-     * Why the latest automatic card payment for the current invoice balance or installment failed.
-     * Omitted while another payment is resolving, when the payment is no longer due, or when a
-     * later attempt supersedes the failure. Returned by `GET /v1/me/invoices/{invoice_id}`. Value
-     * enum: "card_declined", "authentication_required".
-     */
-    "autopay_failure_reason"?: "card_declined" | "authentication_required" | (string & {});
-    /**
-     * What changed after the invoice was issued, in display order, such as late fees, payments,
-     * credit notes, and write-offs. When present, rows where `is_informational` is `false` sum to
-     * `settlement_amounts.outstanding_money`. The opening `total` row contributes to the sum; the
-     * closing `amount_due` row is informational and states it. `[]` when nothing changed or the
-     * invoice is voided. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice
-     * checkout session result; `GET /v1/me/invoices` omits it. [] (Value): {@link
-     * InvoiceDocumentRow}. One row of an invoice document, such as a subtotal, discount, tax, late
-     * fee, payment, or amount due, with its amount.
-     */
-    "balance_rows"?: Array<InvoiceDocumentRow>;
-    /**
-     * What the buyer can do with the invoice: pay. pay is available when a checkout session can
-     * take a payment now, and then required. Its due_at deadline is the end of the invoice or
-     * installment due_date in the invoice timezone (UTC when absent). [] (Value): {@link
-     * BuyerAction}. One thing a buyer can do with an order, subscription, invoice or return they
-     * read through /v1/me. Show the actions with is_required as what needs the buyer's attention,
-     * and the first available action as the primary action on the resource's page in your account.
-     */
-    "buyer_actions": Array<BuyerAction>;
-    /** Additional recipients copied on the invoice email and every reminder. [] (Value): string. */
-    "cc_emails": Array<string>;
-    /**
-     * When the current closed interval began. Cleared when status returns to open or
-     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "closed_at"?: string;
-    /**
-     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
-     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
-     * "inventory_blocked", "resolved".
-     */
-    "collection_block_status": "none" | "inventory_blocked" | "resolved" | (string & {});
-    /**
-     * How the invoice is collected: buyer_initiated, automatic, or external. Returned by `GET
-     * /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET
-     * /v1/me/invoices` omits it. Value enum: "buyer_initiated", "automatic", "external".
-     */
-    "collection_mode"?: "buyer_initiated" | "automatic" | "external" | (string & {});
-    /** When the invoice was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The schedule entry that the next online payment applies to. Omitted when there is no
-     * schedule or no eligible entry due now. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "currently_due_schedule_entry_id"?: string;
-    /**
-     * Customer billed by this invoice. Absent when the invoice has no customer. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
-     * outstanding balance becomes overdue only after this date ends. Automatic collection runs at
-     * the later of issue and the start of this date. With payment terms, issue computes this date
-     * from issued_at. Absent when there is no due date. Format: date. Example: "2026-08-02".
-     */
-    "due_date"?: string;
-    /**
-     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
-     * unset.
-     */
-    "footer": string | null;
-    /** Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-    "invoice_id": string;
-    /**
-     * Sequential document number assigned when the invoice is issued. Numbering is per merchant,
-     * with test and live mode numbered independently.
-     */
-    "invoice_number"?: string;
-    /**
-     * Whether the invoice is open or partially_paid and past due with a balance remaining. Without
-     * schedule_entries, the due_date has ended in timezone (UTC when absent) and outstanding_money
-     * is above zero; with them, at least one entry is overdue. Computed when the invoice is read.
-     */
-    "is_overdue": boolean;
-    /**
-     * The rows of the invoice's totals as issued, in display order. Rows where `is_informational`
-     * is `false` sum to `pricing_amounts.total_money`. A closing `total` row is informational and
-     * states that sum. Show the rows in order without merging or summing them. Returned by `GET
-     * /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET
-     * /v1/me/invoices` omits it. [] (Value): {@link InvoiceDocumentRow}. One row of an invoice
-     * document, such as a subtotal, discount, tax, late fee, payment, or amount due, with its
-     * amount.
-     */
-    "issue_rows"?: Array<InvoiceDocumentRow>;
-    /**
-     * When the invoice was issued. Absent on a draft. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "issued_at"?: string;
-    /**
-     * Late fees assessed on this invoice, each with its paid, waived, written-off, and outstanding
-     * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers. []
-     * (Value): {@link BuyerInvoiceLateFee}. A charge assessed because an invoice payment is
-     * overdue.
-     */
-    "late_fees": Array<BuyerInvoiceLateFee>;
-    /**
-     * Message to the customer, printed on the invoice and PDF. It cannot change after issue.
-     * `null` when unset.
-     */
-    "memo": string | null;
-    /**
-     * The merchant's square icon, shown in browser tabs and compact headers. Returned by `GET
-     * /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET
-     * /v1/me/invoices` omits it. An image with its URL, size, and alt text.
-     */
-    "merchant_icon"?: Image;
-    /** Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * The merchant's logo. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice
-     * checkout session result; `GET /v1/me/invoices` omits it. An image with its URL, size, and
-     * alt text.
-     */
-    "merchant_logo"?: Image;
-    /**
-     * How the buyer can reach the merchant: the support email, phone, and URL the merchant set.
-     * Omitted when the merchant set none. Returned by `GET /v1/me/invoices/{invoice_id}` and in
-     * the invoice checkout session result; `GET /v1/me/invoices` omits it. The merchant's support
-     * contact. Each field is omitted when the merchant has not set it.
-     */
-    "merchant_support"?: CheckoutMerchantSupport;
-    /**
-     * The order this invoice bills. Every invoice has one; quick pay creates it. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * When the invoice most recently became paid. Cleared when status leaves paid and set again on
-     * a later paid transition. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "paid_at"?: string;
-    /**
-     * A payment option that costs the merchant less to accept for this invoice, with the estimated
-     * savings. Present when the invoice's payment policy turns on `show_cost_comparison` and Flint
-     * can compare the options. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice
-     * checkout session result; `GET /v1/me/invoices` omits it. Compares two payment options on an
-     * invoice and shows the estimated savings from the lower-cost option.
-     */
-    "payment_option_cost_comparison"?: InvoicePaymentOptionCostComparison;
-    /**
-     * Ways the buyer can pay this invoice online, including when the next scheduled payment
-     * becomes due. Ineligible methods are omitted. Check buyer_actions to see whether the buyer
-     * can pay now. Returned by `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout
-     * session result; `GET /v1/me/invoices` omits it. [] enum: "card", "apple_pay", "google_pay",
-     * "affirm", "ach_debit". [] (Value): string. Value enum: "card", "apple_pay", "google_pay",
-     * "affirm", "ach_debit".
-     */
-    "payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})>;
-    /**
-     * The payment term captured on the draft, with its due date rule and late fee policy. Later
-     * changes to the payment term don't affect this invoice. The payment terms saved on an
-     * invoice: the term's name, version, due date calculation, and late fee policy.
-     */
-    "payment_terms_snapshot"?: InvoicePaymentTermsSnapshot;
-    /**
-     * The checkout session whose buyer placed this invoice's order on account. Null when you
-     * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "placing_checkout_session_id": string | null;
-    /**
-     * The buyer's purchase order number, printed on the invoice and PDF. It cannot change after
-     * issue. `null` when unset.
-     */
-    "po_number": string | null;
-    /**
-     * The invoice pricing totals, frozen at issue. A draft previews the backing order. total_money
-     * excludes late fees, which are in settlement_amounts.late_fee_money. The money totals for an
-     * order or invoice: subtotal, discounts, charges, tax, requested tip, and total.
-     */
-    "pricing_amounts": PricingAmounts;
-    /**
-     * Where Flint emails the invoice and its reminders. Email delivery requires it at issue.
-     * `null` when unset.
-     */
-    "recipient_email": string | null;
-    /**
-     * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
-     * number goes in po_number. It cannot change after issue. `null` when unset.
-     */
-    "reference": string | null;
-    /**
-     * How much of the collected money has been refunded. It doesn't change status. Value enum:
-     * "none", "partially_refunded", "refunded".
-     */
-    "refund_status": "none" | "partially_refunded" | "refunded" | (string & {});
-    /**
-     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
-     * settings remit-to address. A postal address. Every address has country. Addresses Flint
-     * checked as complete (customer and saved addresses, merchant, location, invoice, order
-     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
-     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
-     * buyer locations and postal-code tax locations hold only what was provided, such as
-     * postal_code and country.
-     */
-    "remit_to_address"?: Address;
-    /**
-     * The payment schedule, in schedule order. Always [] when the invoice has no schedule and is
-     * collected in one balance. [] (Value): {@link InvoiceScheduleEntry}. One payment on an
-     * invoice's payment schedule, such as a deposit, installment, or balance, with its due time,
-     * amounts, and status.
-     */
-    "schedule_entries": Array<InvoiceScheduleEntry>;
-    /**
-     * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
-     * when the draft is issued or voided, or when you send null. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_issue_at": string | null;
-    /**
-     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
-     * as written, without timezone conversion. `null` when unset. Format: date. Example:
-     * "2026-08-02".
-     */
-    "service_date": string | null;
-    /**
-     * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining invoice
-     * balance. The remaining balance equals billed_total_money minus paid_money, credited_money,
-     * and written_off_money, floored at zero. It is 0 on paid, credited, uncollectible, and voided
-     * invoices, and equals the invoice price on a draft. Refunds and card chargebacks don't change
-     * it. Lost bank returns reopen the balance. The bill settlement amounts plus credit notes, the
-     * amount due now, and late fees. Invoice paid_money includes late-fee payments and excludes
-     * reversed payments. Refunds and card chargeback losses do not reopen outstanding_money or
-     * reduce paid_money. net_collected_money is paid_money minus refunded_money, never below zero.
-     * Money collected, returned, waived, and still owed on a bill.
-     */
-    "settlement_amounts": InvoiceSettlementAmounts;
-    /**
-     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
-     * the merchant's agreement with Flint removes it. Returned by `GET
-     * /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET
-     * /v1/me/invoices` omits it.
-     */
-    "show_flint_mark"?: boolean;
-    /**
-     * The billing content of the invoice: line items, discounts, charges, tip, and tax, frozen at
-     * issue. Invoice details captured at issue. Buyer views omit merchant exemption evidence
-     * references.
-     */
-    "snapshot"?: BuyerInvoiceSnapshot;
-    /**
-     * Current invoice status. paid and credited close the current balance and can reopen to open
-     * or partially_paid after a payment or credit allocation reversal; invoice.reopened reports
-     * that change. An uncollectible invoice accepts manual recovery payments and becomes paid when
-     * fully recovered; reversals restore the write-off. voided is final. Refunds change
-     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
-     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
-     * unchanged; collecting it again requires a new invoice. Value enum: "open", "partially_paid",
-     * "paid", "voided", "uncollectible", "credited".
-     */
-    "status": "open" | "partially_paid" | "paid" | "voided" | "uncollectible" | "credited" | (string & {});
-    /**
-     * The subscription the backing order belongs to, copied when the draft is created and never
-     * changed. `null` when the order isn't part of a subscription. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string | null;
-    /**
-     * The theme Flint's hosted invoice page renders with, from your branding settings. Returned by
-     * `GET /v1/me/invoices/{invoice_id}` and in the invoice checkout session result; `GET
-     * /v1/me/invoices` omits it. Colors, corner radius, font family, and title that style a
-     * checkout, taken from the session or link theme or the merchant's branding settings.
-     */
-    "theme"?: CheckoutTheme;
-    /**
-     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
-     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
-     * changes do not alter this invoice's calendar.
-     */
-    "timezone"?: string;
-    /** When the invoice last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current invoice version. Send this as expected_version when updating the draft. Format:
-     * int64. minimum: 1.
-     */
-    "version": number;
-    /**
-     * When the buyer first opened the invoice through its hosted invoice link. Recorded on a
-     * best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "viewed_at"?: string;
-    /** When the invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "voided_at"?: string;
-};
-/** A charge assessed because an invoice payment is overdue. */
-export type BuyerInvoiceLateFee = {
-    /**
-     * The assessed fee: the policy's fixed amount, or its percent of base_outstanding_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /** When the fee was assessed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "assessed_at": string;
-    /**
-     * The unpaid balance the fee was calculated from, excluding late fees, captured at assessment.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "base_outstanding_money": MoneyValue;
-    /** Invoice that owns this late fee. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-    "invoice_id": string;
-    /** Flint invoice late fee ID. Example: "inlf_01KEZF7C00NVR97MBH5AHR4W1X". */
-    "invoice_late_fee_id": string;
-    /**
-     * The schedule entry this fee applies to. Absent on an invoice without a schedule, where the
-     * fee applies to the whole invoice. Each invoice, or each entry, takes at most one fee, even
-     * after a waiver. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * The late fee policy from payment_terms_snapshot, copied when the fee was assessed. `null`
-     * when no policy was captured. anyOf[1] (Value): {@link InvoiceLateFeePolicy}. A late fee for
-     * overdue invoices: a fixed amount or a percentage, a grace period in days, and whether Flint
-     * applies it automatically. anyOf[2] (Value): null.
-     */
-    "late_fee_policy": ((InvoiceLateFeePolicy) | (null) | (unknown));
-    /**
-     * What is still owed on this fee: amount_money - paid_money - waived_money -
-     * written_off_money, never below zero. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "outstanding_money": MoneyValue;
-    /**
-     * Payments applied to this fee, minus reversed payments. Dispute losses don't reduce it.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "paid_money": MoneyValue;
-    /**
-     * When the fee was waived. Absent unless it was waived. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "waived_at"?: string;
-    /**
-     * The amount waived. A waiver removes the fee's whole outstanding amount at that time, so it
-     * is less than amount_money when part of the fee was already paid. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "waived_money": MoneyValue;
-    /**
-     * The part of this fee written off when the invoice was marked uncollectible. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "written_off_money": MoneyValue;
-};
-/** A page of `BuyerInvoice` objects. */
-export type BuyerInvoiceListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * BuyerInvoice}. A bill issued to a customer.
-     */
-    "data": Array<BuyerInvoice>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
 };

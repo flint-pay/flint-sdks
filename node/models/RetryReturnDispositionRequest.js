@@ -1,7 +1,7 @@
-import { d1930 as c0 } from '../descriptors/data/96.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d1930 as d1930 } from '../descriptors/data/96.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d1942 as c0 } from '../descriptors/data/96.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d1942 as d1942 } from '../descriptors/data/96.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1930;
+const read = d1942;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["RetryReturnDispositionRequest"]:c0()}); }
 export { codec as _validate };

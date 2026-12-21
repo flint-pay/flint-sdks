@@ -1,1 +1,1 @@
-{"shared":"Balance","dependencies":["Balance","MoneyValue","SignedMoney"]}
+{"shared":"Balance","dependencies":["Balance","BalanceReserve","BalanceReservePolicy","BalanceReserveRelease","MoneyValue","SharedCodec47","SharedCodec48","SharedCodec49","SignedMoney"]}

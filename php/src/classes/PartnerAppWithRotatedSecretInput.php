@@ -50,13 +50,13 @@ final class PartnerAppWithRotatedSecretInput extends Model {
      */
     public function getApiVersionChangedAt(): string|\DateTimeInterface { return $this->get('api_version_changed_at'); }
     public function hasApiVersionChangedAt(): bool { return $this->has('api_version_changed_at'); }
-    /** Previous API version, present while a supported rollback is available.
+    /** The previous API version after an upgrade. Present for up to 30 days while that version is supported.
      * @return string
      * @throws SdkError When api_version_previous is omitted; use hasApiVersionPrevious() or valueOrDefault().
      */
     public function getApiVersionPrevious(): string { return $this->get('api_version_previous'); }
     public function hasApiVersionPrevious(): bool { return $this->has('api_version_previous'); }
-    /** When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When api_version_rollback_expires_at is omitted; use hasApiVersionRollbackExpiresAt() or valueOrDefault().
      */

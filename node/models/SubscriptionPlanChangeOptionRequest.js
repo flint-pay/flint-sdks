@@ -1,7 +1,7 @@
-import { d11869 as c0 } from '../descriptors/data/574.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d11869 as d11869 } from '../descriptors/data/574.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11914 as c0 } from '../descriptors/data/577.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11914 as d11914 } from '../descriptors/data/577.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11869;
+const read = d11914;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SubscriptionPlanChangeOptionRequest"]:c0()}); }
 export { codec as _validate };

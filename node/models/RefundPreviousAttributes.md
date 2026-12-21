@@ -2,7 +2,9 @@
 
 ## RefundPreviousAttributes
 
+Declared schema RefundPreviousAttributes: 
 
+Declared schema WebhookSnapshotRefundPreviousAttributes: 
 
 
 

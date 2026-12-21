@@ -1,26 +1,20 @@
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.js';
-import type { APIKeyAuthContext } from './types-0.js';
+import type { APIKeyAuthContext, Address, AddressPreviousAttributes } from './types-0.js';
 import type { CLILoginAuthContext } from './types-5.js';
 import type { OnboardingSessionAuthContext, MoneyValue, MoneyMovementListMeta, MoneyValuePreviousAttributes } from './types-49.js';
 import type { PartnerAppAuthContext } from './types-54.js';
 import type { WorkloadIdentityAuthContext } from './types-87.js';
 import type { InputValue } from '../runtime.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { DisputesAcceptParams, ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
 import type { ResponseMeta, ResourceReference, ResourceReferencePreviousAttributes, ReturnActor } from './types-68.js';
 import type { Credentials } from './types-16.js';
-import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-28.js';
 import type { MerchantWebhookEnvelope, MetadataMap, ModifierSet } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-6.js';
-import type { ImageAttachment } from './types-32.js';
+import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-33.js';
 import type { InventoryAvailability } from './types-34.js';
-import type { ImageAttachmentPreviousAttributes } from './types-33.js';
 import type { WebhookBundle } from './types-85.js';
 import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
-import type { CreateBundleRequestInput } from './types-9.js';
-import type { UpdateBundleRequestInput } from './types-82.js';
-import type { BuyerPauseActionOptions, BuyerPayBalanceActionOptions } from './types-3.js';
-import type { BuyerRetryPaymentActionOptions } from './types-4.js';
 /** The request body for: Apply subscription promotion. */
 export type ApplySubscriptionPromotionRequest = {
     /**
@@ -366,8 +360,14 @@ export type Balance = {
      */
     "pending_money": MoneyValue;
     /**
-     * Amount held in reserve. It doesn't overlap available_money or held_money. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
+     * Flint-managed reserve details at observed_at. Omitted when there is no active policy or
+     * remaining reserve funds. The Flint-managed reserve for this balance currency.
+     */
+    "reserve"?: BalanceReserve;
+    /**
+     * Total amount held in reserve, including reserve.reserved_money when present. Separate from
+     * available_money and held_money. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
      */
     "reserve_money": MoneyValue;
 };
@@ -390,6 +390,307 @@ export type BalanceListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
+};
+/** The Flint-managed reserve for this balance currency. */
+export type BalanceReserve = {
+    /** Flint's explanation to the merchant for the reserve. */
+    "explanation": string;
+    /**
+     * The active reserve terms. Omitted once the policy stops and remaining funds are awaiting
+     * release. Active fixed or rolling reserve terms. Read scheduled_releases for release times
+     * assigned to funds already held.
+     */
+    "policy"?: BalanceReservePolicy;
+    /**
+     * The portion of reserve_money held under this Flint-managed reserve. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "reserved_money": MoneyValue;
+    /**
+     * Amounts due for release, earliest first, with one entry per release instant. An empty array
+     * means no releases are scheduled. [] (Value): {@link BalanceReserveRelease}. An amount
+     * scheduled for release from the Flint-managed reserve.
+     */
+    "scheduled_releases": Array<BalanceReserveRelease>;
+};
+/**
+ * Active fixed or rolling reserve terms. Read scheduled_releases for release times assigned to
+ * funds already held.
+ */
+export type BalanceReservePolicy = ({
+    /**
+     * The positive amount specified by the fixed reserve policy. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. amount (Required): integer string. Use
+     * an integer string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0. currency (Required):
+     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "amount_money"?: ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+    /**
+     * Number of days each new amount is scheduled to stay in reserve under the rolling policy.
+     * Format: int32. minimum: 3. maximum: 180.
+     */
+    "hold_days"?: number;
+    /**
+     * Whole percentage of each eligible payment set aside under the rolling policy. Format: int32.
+     * minimum: 1. maximum: 100. multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /**
+     * The fixed policy's scheduled release instant in UTC. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "release_at"?: string;
+    /** How the reserve is funded. Value enum: "fixed", "rolling". */
+    "type": "fixed" | "rolling" | (string & {});
+})
+    & ((Exclude<BalanceReservePolicyFixed & object, readonly unknown[]>)
+    | (Exclude<BalanceReservePolicyRolling & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * Active fixed or rolling reserve terms. Read scheduled_releases for release times assigned to
+ * funds already held.
+ */
+export type BalanceReservePolicyFixed = {
+    /**
+     * The positive amount specified by the fixed reserve policy. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. amount (Required): integer string. Use
+     * an integer string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0. currency (Required):
+     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+    /**
+     * The fixed policy's scheduled release instant in UTC. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "release_at": string;
+    /** How the reserve is funded. Value enum: "fixed". */
+    "type": "fixed" | (string & {});
+};
+export type BalanceReservePolicyFixedPreviousAttributes = {
+    /**
+     * The positive amount specified by the fixed reserve policy. anyOf[1] (Value): object and
+     * {@link MoneyValuePreviousAttributes}. anyOf[1].amount (Optional): (integer string or null).
+     * Amount in the currency's minor unit, such as cents for USD. anyOf[1].amount.anyOf[1]
+     * (Value): integer string. Use an integer string (decimal digits), not a floating-point
+     * number. Format: int64. minimum: 1. anyOf[1].amount.anyOf[2] (Value): null.
+     * anyOf[1].amount.anyOf[1] (Value): integer string. Amount in the currency's minor unit, such
+     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 0. anyOf[1].currency (Optional): string or null. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. anyOf[1].currency.anyOf[1]
+     * (Value): string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[1].currency.anyOf[2] (Value): null.
+     * anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((({
+        /**
+         *  anyOf[1] (Value): integer string. Use an integer string (decimal digits), not a
+         * floating-point number. Format: int64. minimum: 1. anyOf[2] (Value): null.
+         */
+        "amount"?: ((`${bigint}`) | (null));
+    })
+        & (Exclude<MoneyValuePreviousAttributes & object, readonly unknown[]>))
+        | (null));
+    /**
+     * The fixed policy's scheduled release instant in UTC. anyOf[1] (Value): string. The fixed
+     * policy's scheduled release instant in UTC. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "release_at"?: ((string) | (null));
+    /**
+     * How the reserve is funded. Value enum: "fixed". anyOf[1] (Value): string. How the reserve is
+     * funded. Value enum: "fixed". anyOf[2] (Value): null.
+     */
+    "type"?: (("fixed" | (string & {})) | (null));
+};
+export type BalanceReservePolicyPreviousAttributes = ({
+    /**
+     * The positive amount specified by the fixed reserve policy. anyOf[1] (Value): object and
+     * {@link MoneyValuePreviousAttributes}. anyOf[1].amount (Optional): (integer string or null).
+     * Amount in the currency's minor unit, such as cents for USD. anyOf[1].amount.anyOf[1]
+     * (Value): integer string. Use an integer string (decimal digits), not a floating-point
+     * number. Format: int64. minimum: 1. anyOf[1].amount.anyOf[2] (Value): null.
+     * anyOf[1].amount.anyOf[1] (Value): integer string. Amount in the currency's minor unit, such
+     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
+     * Format: int64. minimum: 0. anyOf[1].currency (Optional): string or null. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. anyOf[1].currency.anyOf[1]
+     * (Value): string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[1].currency.anyOf[2] (Value): null.
+     * anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((({
+        /**
+         *  anyOf[1] (Value): integer string. Use an integer string (decimal digits), not a
+         * floating-point number. Format: int64. minimum: 1. anyOf[2] (Value): null.
+         */
+        "amount"?: ((`${bigint}`) | (null));
+    })
+        & (Exclude<MoneyValuePreviousAttributes & object, readonly unknown[]>))
+        | (null));
+    /**
+     * Number of days each new amount is scheduled to stay in reserve under the rolling policy.
+     * anyOf[1] (Value): integer. Number of days each new amount is scheduled to stay in reserve
+     * under the rolling policy. Format: int32. minimum: 3. maximum: 180. anyOf[2] (Value): null.
+     */
+    "hold_days"?: ((number) | (null));
+    /**
+     * Whole percentage of each eligible payment set aside under the rolling policy. anyOf[1]
+     * (Value): integer. Whole percentage of each eligible payment set aside under the rolling
+     * policy. Format: int32. minimum: 1. maximum: 100. multipleOf: 0.0001. anyOf[2] (Value): null.
+     */
+    "percent"?: ((number) | (null));
+    /**
+     * The fixed policy's scheduled release instant in UTC. anyOf[1] (Value): string. The fixed
+     * policy's scheduled release instant in UTC. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "release_at"?: ((string) | (null));
+    /**
+     * How the reserve is funded. Value enum: "fixed", "rolling". anyOf[1] (Value): string. How the
+     * reserve is funded. Value enum: "fixed", "rolling". anyOf[2] (Value): null.
+     */
+    "type"?: (("fixed" | "rolling" | (string & {})) | (null));
+})
+    & (((Exclude<BalanceReservePolicyFixedPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<BalanceReservePolicyRollingPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
+/**
+ * Active fixed or rolling reserve terms. Read scheduled_releases for release times assigned to
+ * funds already held.
+ */
+export type BalanceReservePolicyRolling = {
+    /**
+     * Number of days each new amount is scheduled to stay in reserve under the rolling policy.
+     * Format: int32. minimum: 3. maximum: 180.
+     */
+    "hold_days": number;
+    /**
+     * Whole percentage of each eligible payment set aside under the rolling policy. Format: int32.
+     * minimum: 1. maximum: 100. multipleOf: 0.0001.
+     */
+    "percent": number;
+    /** How the reserve is funded. Value enum: "rolling". */
+    "type": "rolling" | (string & {});
+};
+export type BalanceReservePolicyRollingPreviousAttributes = {
+    /**
+     * Number of days each new amount is scheduled to stay in reserve under the rolling policy.
+     * anyOf[1] (Value): integer. Number of days each new amount is scheduled to stay in reserve
+     * under the rolling policy. Format: int32. minimum: 3. maximum: 180. anyOf[2] (Value): null.
+     */
+    "hold_days"?: ((number) | (null));
+    /**
+     * Whole percentage of each eligible payment set aside under the rolling policy. anyOf[1]
+     * (Value): integer. Whole percentage of each eligible payment set aside under the rolling
+     * policy. Format: int32. minimum: 1. maximum: 100. multipleOf: 0.0001. anyOf[2] (Value): null.
+     */
+    "percent"?: ((number) | (null));
+    /**
+     * How the reserve is funded. Value enum: "rolling". anyOf[1] (Value): string. How the reserve
+     * is funded. Value enum: "rolling". anyOf[2] (Value): null.
+     */
+    "type"?: (("rolling" | (string & {})) | (null));
+};
+export type BalanceReservePreviousAttributes = {
+    /**
+     * Flint's explanation to the merchant for the reserve. anyOf[1] (Value): string. Flint's
+     * explanation to the merchant for the reserve. anyOf[2] (Value): null.
+     */
+    "explanation"?: ((string) | (null));
+    /**
+     * The active reserve terms. Omitted once the policy stops and remaining funds are awaiting
+     * release. anyOf[1] (Value): {@link BalanceReservePolicyPreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "policy"?: ((BalanceReservePolicyPreviousAttributes) | (null));
+    /**
+     * The portion of reserve_money held under this Flint-managed reserve. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "reserved_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Amounts due for release, earliest first, with one entry per release instant. An empty array
+     * means no releases are scheduled. anyOf[1] (Value): Array of {@link
+     * BalanceReserveReleasePreviousAttributes}. Amounts due for release, earliest first, with one
+     * entry per release instant. An empty array means no releases are scheduled. anyOf[1][]
+     * (Value): {@link BalanceReserveReleasePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "scheduled_releases"?: ((Array<BalanceReserveReleasePreviousAttributes>) | (null));
+};
+/** An amount scheduled for release from the Flint-managed reserve. */
+export type BalanceReserveRelease = {
+    /**
+     * Scheduled release instant in UTC. Use the current balance or a later event to see whether
+     * funds are still held. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "release_at": string;
+    /**
+     * Amount scheduled for release at this instant. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. amount (Required): integer string. Use an integer
+     * string (decimal digits), not a floating-point number. Format: int64. minimum: 1. Amount in
+     * the currency's minor unit, such as cents for USD. Use an integer string (decimal digits),
+     * not a floating-point number. Format: int64. minimum: 0. currency (Required): string.
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "scheduled_amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+};
+export type BalanceReserveReleasePreviousAttributes = {
+    /**
+     * Scheduled release instant in UTC. Use the current balance or a later event to see whether
+     * funds are still held. anyOf[1] (Value): string. Scheduled release instant in UTC. Use the
+     * current balance or a later event to see whether funds are still held. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "release_at"?: ((string) | (null));
+    /**
+     * Amount scheduled for release at this instant. anyOf[1] (Value): object and {@link
+     * MoneyValuePreviousAttributes}. anyOf[1].amount (Optional): (integer string or null). Amount
+     * in the currency's minor unit, such as cents for USD. anyOf[1].amount.anyOf[1] (Value):
+     * integer string. Use an integer string (decimal digits), not a floating-point number. Format:
+     * int64. minimum: 1. anyOf[1].amount.anyOf[2] (Value): null. anyOf[1].amount.anyOf[1] (Value):
+     * integer string. Amount in the currency's minor unit, such as cents for USD. Use an integer
+     * string (decimal digits), not a floating-point number. Format: int64. minimum: 0.
+     * anyOf[1].currency (Optional): string or null. Three-letter uppercase ISO 4217 currency code
+     * for this amount, such as USD. anyOf[1].currency.anyOf[1] (Value): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. anyOf[1].currency.anyOf[2] (Value): null. anyOf[2] (Value): null.
+     */
+    "scheduled_amount_money"?: ((({
+        /**
+         *  anyOf[1] (Value): integer string. Use an integer string (decimal digits), not a
+         * floating-point number. Format: int64. minimum: 1. anyOf[2] (Value): null.
+         */
+        "amount"?: ((`${bigint}`) | (null));
+    })
+        & (Exclude<MoneyValuePreviousAttributes & object, readonly unknown[]>))
+        | (null));
 };
 /** A change to the merchant's balance. */
 export type BalanceTransaction = {
@@ -3328,6 +3629,7 @@ export type BalanceUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
             "payouts_enabled": boolean;
             "pending_by_source_type"?: Record<string, MoneyValue>;
             "pending_money": MoneyValue;
+            "reserve"?: BalanceReserve;
             "reserve_money": MoneyValue;
         };
         "previous_attributes"?: ({
@@ -3344,6 +3646,7 @@ export type BalanceUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
             "payouts_enabled"?: ((boolean) | (null));
             "pending_by_source_type"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
             "pending_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "reserve"?: ((BalanceReservePreviousAttributes) | (null));
             "reserve_money"?: ((MoneyValuePreviousAttributes) | (null));
         });
     };
@@ -3364,6 +3667,7 @@ export type BalanceUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
             "payouts_enabled": boolean;
             "pending_by_source_type"?: Record<string, MoneyValue>;
             "pending_money": MoneyValue;
+            "reserve"?: BalanceReserve;
             "reserve_money": MoneyValue;
         };
         "previous_attributes"?: ({
@@ -3380,6 +3684,7 @@ export type BalanceUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
             "payouts_enabled"?: ((boolean) | (null));
             "pending_by_source_type"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
             "pending_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "reserve"?: ((BalanceReservePreviousAttributes) | (null));
             "reserve_money"?: ((MoneyValuePreviousAttributes) | (null));
         });
     };
@@ -3436,8 +3741,11 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * 4217 currency code. object.pending_money (Required): {@link MoneyValue}. Signed amount
      * awaiting availability. Separate from available_money; pending_by_source_type breaks down
      * this amount when source details are supplied. Signed monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code. object.reserve_money (Required): {@link
-     * MoneyValue}. Amount held in reserve. It doesn't overlap available_money or held_money.
+     * minor units plus an ISO 4217 currency code. object.reserve (Optional): {@link
+     * BalanceReserve}. Flint-managed reserve details at observed_at. Omitted when there is no
+     * active policy or remaining reserve funds. The Flint-managed reserve for this balance
+     * currency. object.reserve_money (Required): {@link MoneyValue}. Total amount held in reserve,
+     * including reserve.reserved_money when present. Separate from available_money and held_money.
      * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
@@ -3499,11 +3807,15 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      * null. Signed amount awaiting availability. Separate from available_money;
      * pending_by_source_type breaks down this amount when source details are supplied.
      * previous_attributes.pending_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.pending_money.anyOf[2] (Value): null. previous_attributes.reserve_money
-     * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount held in reserve. It doesn't
-     * overlap available_money or held_money. previous_attributes.reserve_money.anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. previous_attributes.reserve_money.anyOf[2] (Value):
-     * null.
+     * previous_attributes.pending_money.anyOf[2] (Value): null. previous_attributes.reserve
+     * (Optional): {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details
+     * at observed_at. Omitted when there is no active policy or remaining reserve funds.
+     * previous_attributes.reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}.
+     * previous_attributes.reserve.anyOf[2] (Value): null. previous_attributes.reserve_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Total amount held in reserve,
+     * including reserve.reserved_money when present. Separate from available_money and held_money.
+     * previous_attributes.reserve_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.reserve_money.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
@@ -3541,9 +3853,12 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * MoneyValue}. Signed amount awaiting availability. Separate from available_money;
          * pending_by_source_type breaks down this amount when source details are supplied. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * reserve_money (Required): {@link MoneyValue}. Amount held in reserve. It doesn't overlap
-         * available_money or held_money. Monetary amount represented as integer minor units plus
-         * an ISO 4217 currency code.
+         * reserve (Optional): {@link BalanceReserve}. Flint-managed reserve details at
+         * observed_at. Omitted when there is no active policy or remaining reserve funds. The
+         * Flint-managed reserve for this balance currency. reserve_money (Required): {@link
+         * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when
+         * present. Separate from available_money and held_money. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code.
          */
         "object": {
             /**
@@ -3608,8 +3923,14 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "pending_money": MoneyValue;
             /**
-             * Amount held in reserve. It doesn't overlap available_money or held_money. Monetary
-             * amount represented as integer minor units plus an ISO 4217 currency code.
+             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
+             * or remaining reserve funds. The Flint-managed reserve for this balance currency.
+             */
+            "reserve"?: BalanceReserve;
+            /**
+             * Total amount held in reserve, including reserve.reserved_money when present.
+             * Separate from available_money and held_money. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
              */
             "reserve_money": MoneyValue;
         };
@@ -3665,9 +3986,13 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
          * pending_money (Optional): {@link MoneyValuePreviousAttributes} or null. Signed amount
          * awaiting availability. Separate from available_money; pending_by_source_type breaks down
          * this amount when source details are supplied. pending_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. pending_money.anyOf[2] (Value): null. reserve_money
-         * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount held in reserve. It
-         * doesn't overlap available_money or held_money. reserve_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. pending_money.anyOf[2] (Value): null. reserve (Optional):
+         * {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details at
+         * observed_at. Omitted when there is no active policy or remaining reserve funds.
+         * reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}. reserve.anyOf[2]
+         * (Value): null. reserve_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * Total amount held in reserve, including reserve.reserved_money when present. Separate
+         * from available_money and held_money. reserve_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. reserve_money.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
@@ -3746,8 +4071,15 @@ export type BalanceUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
              */
             "pending_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
-             * Amount held in reserve. It doesn't overlap available_money or held_money. anyOf[1]
-             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
+             * or remaining reserve funds. anyOf[1] (Value): {@link
+             * BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "reserve"?: ((BalanceReservePreviousAttributes) | (null));
+            /**
+             * Total amount held in reserve, including reserve.reserved_money when present.
+             * Separate from available_money and held_money. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "reserve_money"?: ((MoneyValuePreviousAttributes) | (null));
         });
@@ -3831,8 +4163,11 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * 4217 currency code. object.pending_money (Required): {@link MoneyValue}. Signed amount
      * awaiting availability. Separate from available_money; pending_by_source_type breaks down
      * this amount when source details are supplied. Signed monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code. object.reserve_money (Required): {@link
-     * MoneyValue}. Amount held in reserve. It doesn't overlap available_money or held_money.
+     * minor units plus an ISO 4217 currency code. object.reserve (Optional): {@link
+     * BalanceReserve}. Flint-managed reserve details at observed_at. Omitted when there is no
+     * active policy or remaining reserve funds. The Flint-managed reserve for this balance
+     * currency. object.reserve_money (Required): {@link MoneyValue}. Total amount held in reserve,
+     * including reserve.reserved_money when present. Separate from available_money and held_money.
      * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * previous_attributes (Optional): object. Previous values of changed top-level fields in
      * data.object, at this delivery's API version. Nested changes include the whole previous
@@ -3894,11 +4229,15 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      * null. Signed amount awaiting availability. Separate from available_money;
      * pending_by_source_type breaks down this amount when source details are supplied.
      * previous_attributes.pending_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.pending_money.anyOf[2] (Value): null. previous_attributes.reserve_money
-     * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount held in reserve. It doesn't
-     * overlap available_money or held_money. previous_attributes.reserve_money.anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. previous_attributes.reserve_money.anyOf[2] (Value):
-     * null.
+     * previous_attributes.pending_money.anyOf[2] (Value): null. previous_attributes.reserve
+     * (Optional): {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details
+     * at observed_at. Omitted when there is no active policy or remaining reserve funds.
+     * previous_attributes.reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}.
+     * previous_attributes.reserve.anyOf[2] (Value): null. previous_attributes.reserve_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Total amount held in reserve,
+     * including reserve.reserved_money when present. Separate from available_money and held_money.
+     * previous_attributes.reserve_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.reserve_money.anyOf[2] (Value): null.
      */
     "data"?: {
         /**
@@ -3936,9 +4275,12 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * MoneyValue}. Signed amount awaiting availability. Separate from available_money;
          * pending_by_source_type breaks down this amount when source details are supplied. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * reserve_money (Required): {@link MoneyValue}. Amount held in reserve. It doesn't overlap
-         * available_money or held_money. Monetary amount represented as integer minor units plus
-         * an ISO 4217 currency code.
+         * reserve (Optional): {@link BalanceReserve}. Flint-managed reserve details at
+         * observed_at. Omitted when there is no active policy or remaining reserve funds. The
+         * Flint-managed reserve for this balance currency. reserve_money (Required): {@link
+         * MoneyValue}. Total amount held in reserve, including reserve.reserved_money when
+         * present. Separate from available_money and held_money. Monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code.
          */
         "object": {
             /**
@@ -4003,8 +4345,14 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "pending_money": MoneyValue;
             /**
-             * Amount held in reserve. It doesn't overlap available_money or held_money. Monetary
-             * amount represented as integer minor units plus an ISO 4217 currency code.
+             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
+             * or remaining reserve funds. The Flint-managed reserve for this balance currency.
+             */
+            "reserve"?: BalanceReserve;
+            /**
+             * Total amount held in reserve, including reserve.reserved_money when present.
+             * Separate from available_money and held_money. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
              */
             "reserve_money": MoneyValue;
         };
@@ -4060,9 +4408,13 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
          * pending_money (Optional): {@link MoneyValuePreviousAttributes} or null. Signed amount
          * awaiting availability. Separate from available_money; pending_by_source_type breaks down
          * this amount when source details are supplied. pending_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. pending_money.anyOf[2] (Value): null. reserve_money
-         * (Optional): {@link MoneyValuePreviousAttributes} or null. Amount held in reserve. It
-         * doesn't overlap available_money or held_money. reserve_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. pending_money.anyOf[2] (Value): null. reserve (Optional):
+         * {@link BalanceReservePreviousAttributes} or null. Flint-managed reserve details at
+         * observed_at. Omitted when there is no active policy or remaining reserve funds.
+         * reserve.anyOf[1] (Value): {@link BalanceReservePreviousAttributes}. reserve.anyOf[2]
+         * (Value): null. reserve_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * Total amount held in reserve, including reserve.reserved_money when present. Separate
+         * from available_money and held_money. reserve_money.anyOf[1] (Value): {@link
          * MoneyValuePreviousAttributes}. reserve_money.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
@@ -4141,8 +4493,15 @@ export type BalanceUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
              */
             "pending_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
-             * Amount held in reserve. It doesn't overlap available_money or held_money. anyOf[1]
-             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * Flint-managed reserve details at observed_at. Omitted when there is no active policy
+             * or remaining reserve funds. anyOf[1] (Value): {@link
+             * BalanceReservePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "reserve"?: ((BalanceReservePreviousAttributes) | (null));
+            /**
+             * Total amount held in reserve, including reserve.reserved_money when present.
+             * Separate from available_money and held_money. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "reserve_money"?: ((MoneyValuePreviousAttributes) | (null));
         });
@@ -4173,6 +4532,33 @@ export type BalancesListParams = {
      * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** Billing details from the payment credential in Checkout or an embedded order payment. */
+export type BillingContact = {
+    /**
+     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
+     * Address}. A postal address. Every address has country. Addresses Flint checked as complete
+     * (customer and saved addresses, merchant, location, invoice, order delivery destination, tax
+     * identity, fulfillment recipient and pickup addresses) always have line1 and city, and US
+     * ones always have state and postal_code. Delivery quote destinations, buyer locations and
+     * postal-code tax locations hold only what was provided, such as postal_code and country.
+     * anyOf[2] (Value): null.
+     */
+    "address": ((Address) | (null));
+    /** Billing name from the payment credential. Empty when unavailable. */
+    "name": string | null;
+};
+export type BillingContactPreviousAttributes = {
+    /**
+     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
+     * AddressPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "address"?: ((AddressPreviousAttributes) | (null));
+    /**
+     * Billing name from the payment credential. Empty when unavailable. anyOf[1] (Value): string.
+     * Billing name from the payment credential. Empty when unavailable. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
 };
 /** A response containing `BlockFailedAttemptSignalsResult` data. */
 export type BlockFailedAttemptSignalsResponse = {
@@ -5559,1163 +5945,4 @@ export type BundleResponse = {
      * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": WebhookBundle;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "barcode"?: ((string) | (null));
-            "bundle_id"?: ((string) | (null));
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            "component_count"?: ((number) | (null));
-            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
-            "created_at"?: ((string) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "sku"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "bundle.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": WebhookBundle;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "barcode"?: ((string) | (null));
-            "bundle_id"?: ((string) | (null));
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            "component_count"?: ((number) | (null));
-            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
-            "created_at"?: ((string) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "sku"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "bundle.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "bundle.updated";
-});
-/**
- * The `bundle.updated` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type BundleUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
-     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
-     * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
-     * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
-     * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
-     * null. previous_attributes.categories (Optional): Array of {@link
-     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
-     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
-     * previous_attributes.categories.anyOf[1][] (Value): {@link
-     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
-     * previous_attributes.component_count (Optional): integer or null. Number of components in the
-     * bundle. previous_attributes.component_count.anyOf[1] (Value): integer. Number of components
-     * in the bundle. Format: int32. previous_attributes.component_count.anyOf[2] (Value): null.
-     * previous_attributes.components (Optional): Array of {@link
-     * BundleComponentPreviousAttributes} or null. The bundle's components in position order, on
-     * every bundle response including list rows. [] only when the bundle has no components.
-     * previous_attributes.components.anyOf[1] (Value): Array of {@link
-     * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
-     * bundle response including list rows. [] only when the bundle has no components.
-     * previous_attributes.components.anyOf[1][] (Value): {@link
-     * BundleComponentPreviousAttributes}. previous_attributes.components.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When this resource was created,
-     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
-     * readiness aggregated across the bundle's components. A bundle with no components reports
-     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
-     * readiness aggregated across the bundle's components. A bundle with no components reports
-     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.description (Optional): string or null. Description of the bundle shown
-     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
-     * bundle shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
-     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
-     * this resource, in display order. The first image is primary.
-     * previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
-     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the bundle
-     * can be sold now: it is `active`, has at least one component, every component's variant and
-     * product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock
-     * isn't considered. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean.
-     * Whether the bundle can be sold now: it is `active`, has at least one component, every
-     * component's variant and product are `active`, and `delivery_configuration_status` isn't
-     * `action_required`. Stock isn't considered.
-     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the bundle. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the bundle. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Bundle name shown to
-     * buyers. previous_attributes.name.anyOf[1] (Value): string. Bundle name shown to buyers.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.sku (Optional): string
-     * or null. Stock keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[1]
-     * (Value): string. Stock keeping unit assigned to this sellable item.
-     * previous_attributes.sku.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Bundle lifecycle status. Archived bundles remain readable and cannot be
-     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[1]
-     * (Value): string. Bundle lifecycle status. Archived bundles remain readable and cannot be
-     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.unit_price_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
-     * smallest unit. previous_attributes.unit_price_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.unit_price_money.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
-     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
-     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
-     * previous_attributes.version (Optional): integer or null. Current resource version. Send it
-     * as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookBundle;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. barcode (Optional): string or null. Barcode
-         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
-         * this sellable item. barcode.anyOf[2] (Value): null. bundle_id (Optional): string or
-         * null. Stable identifier of the bundle. bundle_id.anyOf[1] (Value): string. Stable
-         * identifier of the bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". bundle_id.anyOf[2]
-         * (Value): null. categories (Optional): Array of {@link
-         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
-         * returned as []. categories.anyOf[1] (Value): Array of {@link
-         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
-         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-         * categories.anyOf[2] (Value): null. component_count (Optional): integer or null. Number
-         * of components in the bundle. component_count.anyOf[1] (Value): integer. Number of
-         * components in the bundle. Format: int32. component_count.anyOf[2] (Value): null.
-         * components (Optional): Array of {@link BundleComponentPreviousAttributes} or null. The
-         * bundle's components in position order, on every bundle response including list rows. []
-         * only when the bundle has no components. components.anyOf[1] (Value): Array of {@link
-         * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
-         * bundle response including list rows. [] only when the bundle has no components.
-         * components.anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}.
-         * components.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery_configuration_status
-         * (Optional): string or null. Delivery readiness aggregated across the bundle's
-         * components. A bundle with no components reports `not_applicable`. Value enum:
-         * "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
-         * across the bundle's components. A bundle with no components reports `not_applicable`.
-         * Value enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
-         * null. Description of the bundle shown to buyers. description.anyOf[1] (Value): string.
-         * Description of the bundle shown to buyers. description.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
-         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
-         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
-         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
-         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
-         * (Optional): boolean or null. Whether the bundle can be sold now: it is `active`, has at
-         * least one component, every component's variant and product are `active`, and
-         * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
-         * is_available_for_sale.anyOf[1] (Value): boolean. Whether the bundle can be sold now: it
-         * is `active`, has at least one component, every component's variant and product are
-         * `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't
-         * considered. is_available_for_sale.anyOf[2] (Value): null. merchant_id (Optional): string
-         * or null. Identifier of the merchant that owns this resource. merchant_id.anyOf[1]
-         * (Value): string. Identifier of the merchant that owns this resource. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
-         * modifier_set_id (Optional): string or null. ID of the modifier set attached to the
-         * bundle. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
-         * string. ID of the modifier set attached to the bundle. `null` when no modifier set is
-         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
-         * null. name (Optional): string or null. Bundle name shown to buyers. name.anyOf[1]
-         * (Value): string. Bundle name shown to buyers. name.anyOf[2] (Value): null. sku
-         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[2] (Value): null. status (Optional): string or null. Bundle lifecycle status.
-         * Archived bundles remain readable and cannot be edited. Value enum: "active", "inactive",
-         * "archived". status.anyOf[1] (Value): string. Bundle lifecycle status. Archived bundles
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[2] (Value): null. unit_price_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
-         * smallest unit. unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * unit_price_money.anyOf[2] (Value): null. updated_at (Optional): string or null. When
-         * this resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value):
-         * string. When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current resource version. Send it as expected_version to reject a write
-         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
-             * to this sellable item. anyOf[2] (Value): null.
-             */
-            "barcode"?: ((string) | (null));
-            /**
-             * Stable identifier of the bundle. anyOf[1] (Value): string. Stable identifier of the
-             * bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
-             */
-            "bundle_id"?: ((string) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
-             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            /**
-             * Number of components in the bundle. anyOf[1] (Value): integer. Number of components
-             * in the bundle. Format: int32. anyOf[2] (Value): null.
-             */
-            "component_count"?: ((number) | (null));
-            /**
-             * The bundle's components in position order, on every bundle response including list
-             * rows. [] only when the bundle has no components. anyOf[1] (Value): Array of {@link
-             * BundleComponentPreviousAttributes}. The bundle's components in position order, on
-             * every bundle response including list rows. [] only when the bundle has no
-             * components. anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Delivery readiness aggregated across the bundle's components. A bundle with no
-             * components reports `not_applicable`. Value enum: "configured", "action_required",
-             * "not_applicable". anyOf[1] (Value): string. Delivery readiness aggregated across the
-             * bundle's components. A bundle with no components reports `not_applicable`. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Description of the bundle shown to buyers. anyOf[1] (Value): string. Description of
-             * the bundle shown to buyers. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Images attached to this resource, in display order. The first image is primary.
-             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
-             * attached to this resource, in display order. The first image is primary. anyOf[1][]
-             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Whether the bundle can be sold now: it is `active`, has at least one component,
-             * every component's variant and product are `active`, and
-             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
-             * anyOf[1] (Value): boolean. Whether the bundle can be sold now: it is `active`, has
-             * at least one component, every component's variant and product are `active`, and
-             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
-             * anyOf[2] (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the bundle. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the bundle.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Bundle name shown to buyers. anyOf[1] (Value): string. Bundle name shown to buyers.
-             * anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
-             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
-             */
-            "sku"?: ((string) | (null));
-            /**
-             * Bundle lifecycle status. Archived bundles remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Bundle
-             * lifecycle status. Archived bundles remain readable and cannot be edited. Value enum:
-             * "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Price charged for one unit, in the currency's smallest unit. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "bundle.updated". */
-    "event_type"?: "bundle.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `bundle.updated` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type BundleUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
-     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
-     * Who performed a return action: a buyer, merchant, integration, or the system, with an
-     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
-     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
-     * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
-     * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
-     * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
-     * null. previous_attributes.categories (Optional): Array of {@link
-     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
-     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
-     * previous_attributes.categories.anyOf[1][] (Value): {@link
-     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
-     * previous_attributes.component_count (Optional): integer or null. Number of components in the
-     * bundle. previous_attributes.component_count.anyOf[1] (Value): integer. Number of components
-     * in the bundle. Format: int32. previous_attributes.component_count.anyOf[2] (Value): null.
-     * previous_attributes.components (Optional): Array of {@link
-     * BundleComponentPreviousAttributes} or null. The bundle's components in position order, on
-     * every bundle response including list rows. [] only when the bundle has no components.
-     * previous_attributes.components.anyOf[1] (Value): Array of {@link
-     * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
-     * bundle response including list rows. [] only when the bundle has no components.
-     * previous_attributes.components.anyOf[1][] (Value): {@link
-     * BundleComponentPreviousAttributes}. previous_attributes.components.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When this resource was created,
-     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
-     * readiness aggregated across the bundle's components. A bundle with no components reports
-     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
-     * readiness aggregated across the bundle's components. A bundle with no components reports
-     * `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.description (Optional): string or null. Description of the bundle shown
-     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
-     * bundle shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
-     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
-     * this resource, in display order. The first image is primary.
-     * previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
-     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the bundle
-     * can be sold now: it is `active`, has at least one component, every component's variant and
-     * product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock
-     * isn't considered. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean.
-     * Whether the bundle can be sold now: it is `active`, has at least one component, every
-     * component's variant and product are `active`, and `delivery_configuration_status` isn't
-     * `action_required`. Stock isn't considered.
-     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the bundle. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the bundle. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Bundle name shown to
-     * buyers. previous_attributes.name.anyOf[1] (Value): string. Bundle name shown to buyers.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.sku (Optional): string
-     * or null. Stock keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[1]
-     * (Value): string. Stock keeping unit assigned to this sellable item.
-     * previous_attributes.sku.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Bundle lifecycle status. Archived bundles remain readable and cannot be
-     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[1]
-     * (Value): string. Bundle lifecycle status. Archived bundles remain readable and cannot be
-     * edited. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.unit_price_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
-     * smallest unit. previous_attributes.unit_price_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.unit_price_money.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
-     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
-     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
-     * previous_attributes.version (Optional): integer or null. Current resource version. Send it
-     * as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * Who caused this event, captured when the change commits. Omitted when the event predates
-         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
-         * merchant, integration, or the system, with an optional ID.
-         */
-        "actor"?: ReturnActor;
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookBundle;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. barcode (Optional): string or null. Barcode
-         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
-         * this sellable item. barcode.anyOf[2] (Value): null. bundle_id (Optional): string or
-         * null. Stable identifier of the bundle. bundle_id.anyOf[1] (Value): string. Stable
-         * identifier of the bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". bundle_id.anyOf[2]
-         * (Value): null. categories (Optional): Array of {@link
-         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
-         * returned as []. categories.anyOf[1] (Value): Array of {@link
-         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
-         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-         * categories.anyOf[2] (Value): null. component_count (Optional): integer or null. Number
-         * of components in the bundle. component_count.anyOf[1] (Value): integer. Number of
-         * components in the bundle. Format: int32. component_count.anyOf[2] (Value): null.
-         * components (Optional): Array of {@link BundleComponentPreviousAttributes} or null. The
-         * bundle's components in position order, on every bundle response including list rows. []
-         * only when the bundle has no components. components.anyOf[1] (Value): Array of {@link
-         * BundleComponentPreviousAttributes}. The bundle's components in position order, on every
-         * bundle response including list rows. [] only when the bundle has no components.
-         * components.anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}.
-         * components.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery_configuration_status
-         * (Optional): string or null. Delivery readiness aggregated across the bundle's
-         * components. A bundle with no components reports `not_applicable`. Value enum:
-         * "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
-         * across the bundle's components. A bundle with no components reports `not_applicable`.
-         * Value enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[2] (Value): null. description (Optional): string or
-         * null. Description of the bundle shown to buyers. description.anyOf[1] (Value): string.
-         * Description of the bundle shown to buyers. description.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. images
-         * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached
-         * to this resource, in display order. The first image is primary. images.anyOf[1] (Value):
-         * Array of {@link ImageAttachmentPreviousAttributes}. Images attached to this resource, in
-         * display order. The first image is primary. images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
-         * (Optional): boolean or null. Whether the bundle can be sold now: it is `active`, has at
-         * least one component, every component's variant and product are `active`, and
-         * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
-         * is_available_for_sale.anyOf[1] (Value): boolean. Whether the bundle can be sold now: it
-         * is `active`, has at least one component, every component's variant and product are
-         * `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't
-         * considered. is_available_for_sale.anyOf[2] (Value): null. merchant_id (Optional): string
-         * or null. Identifier of the merchant that owns this resource. merchant_id.anyOf[1]
-         * (Value): string. Identifier of the merchant that owns this resource. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
-         * modifier_set_id (Optional): string or null. ID of the modifier set attached to the
-         * bundle. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
-         * string. ID of the modifier set attached to the bundle. `null` when no modifier set is
-         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
-         * null. name (Optional): string or null. Bundle name shown to buyers. name.anyOf[1]
-         * (Value): string. Bundle name shown to buyers. name.anyOf[2] (Value): null. sku
-         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[2] (Value): null. status (Optional): string or null. Bundle lifecycle status.
-         * Archived bundles remain readable and cannot be edited. Value enum: "active", "inactive",
-         * "archived". status.anyOf[1] (Value): string. Bundle lifecycle status. Archived bundles
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[2] (Value): null. unit_price_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Price charged for one unit, in the currency's
-         * smallest unit. unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * unit_price_money.anyOf[2] (Value): null. updated_at (Optional): string or null. When
-         * this resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value):
-         * string. When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current resource version. Send it as expected_version to reject a write
-         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
-             * to this sellable item. anyOf[2] (Value): null.
-             */
-            "barcode"?: ((string) | (null));
-            /**
-             * Stable identifier of the bundle. anyOf[1] (Value): string. Stable identifier of the
-             * bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
-             */
-            "bundle_id"?: ((string) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
-             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            /**
-             * Number of components in the bundle. anyOf[1] (Value): integer. Number of components
-             * in the bundle. Format: int32. anyOf[2] (Value): null.
-             */
-            "component_count"?: ((number) | (null));
-            /**
-             * The bundle's components in position order, on every bundle response including list
-             * rows. [] only when the bundle has no components. anyOf[1] (Value): Array of {@link
-             * BundleComponentPreviousAttributes}. The bundle's components in position order, on
-             * every bundle response including list rows. [] only when the bundle has no
-             * components. anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Delivery readiness aggregated across the bundle's components. A bundle with no
-             * components reports `not_applicable`. Value enum: "configured", "action_required",
-             * "not_applicable". anyOf[1] (Value): string. Delivery readiness aggregated across the
-             * bundle's components. A bundle with no components reports `not_applicable`. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Description of the bundle shown to buyers. anyOf[1] (Value): string. Description of
-             * the bundle shown to buyers. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Images attached to this resource, in display order. The first image is primary.
-             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
-             * attached to this resource, in display order. The first image is primary. anyOf[1][]
-             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Whether the bundle can be sold now: it is `active`, has at least one component,
-             * every component's variant and product are `active`, and
-             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
-             * anyOf[1] (Value): boolean. Whether the bundle can be sold now: it is `active`, has
-             * at least one component, every component's variant and product are `active`, and
-             * `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
-             * anyOf[2] (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the bundle. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the bundle.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Bundle name shown to buyers. anyOf[1] (Value): string. Bundle name shown to buyers.
-             * anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
-             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
-             */
-            "sku"?: ((string) | (null));
-            /**
-             * Bundle lifecycle status. Archived bundles remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Bundle
-             * lifecycle status. Archived bundles remain readable and cannot be edited. Value enum:
-             * "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Price charged for one unit, in the currency's smallest unit. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "bundle.updated". */
-    "event_type"?: "bundle.updated";
-});
-export type BundlesCreateParams = (InputValue<CreateBundleRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type BundlesDeleteParams = {
-    /**
-     * Optional bundle version last read by the caller. Format: uint64. minimum: 1. maximum:
-     * 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type BundlesGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: modifier_set. Expand the
-     * attached modifier set. Limits: at most 10 unique expand paths per request. [] enum:
-     * "modifier_set". Value enum: "modifier_set". anyOf[1] (Value): Array of string. [] enum:
-     * "modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set". anyOf[2] (Value):
-     * string. Value enum: "modifier_set".
-     */
-    "expand"?: InputValue<("modifier_set") | readonly ("modifier_set")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type BundlesListComponentsParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by assigned delivery profile ID. pattern: ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: InputValue<string>;
-    /**
-     * Filter by delivery readiness. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "configured", "action_required", "not_applicable". Value enum: "configured",
-     * "action_required", "not_applicable". anyOf[1] (Value): Array of string. minItems: 1. []
-     * enum: "configured", "action_required", "not_applicable". anyOf[1][] (Value): string. Value
-     * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): string. Value
-     * enum: "configured", "action_required", "not_applicable".
-     */
-    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
-        | readonly ("configured" | "action_required" | "not_applicable")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type BundlesListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /** Filter by whole SKU, ignoring surrounding whitespace, case, and accents. maxLength: 100. */
-    "sku"?: InputValue<string>;
-    /**
-     * Search across bundle ID, external reference ID, name, description, SKU, and barcode. Text
-     * fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards.
-     * IDs match from the start and need the type prefix, such as bun_01.
-     */
-    "query"?: InputValue<string>;
-    /** Filter by category handle. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$. */
-    "category_handle"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Field to sort by. Defaults to created_at; ties are broken by bundle_id. Default:
-     * "created_at". Value enum: "created_at", "updated_at", "name".
-     */
-    "sort_by"?: InputValue<"created_at" | "updated_at" | "name">;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
-    /**
-     * Filter bundles with at least one component assigned to this delivery profile. pattern:
-     * ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: InputValue<string>;
-    /**
-     * Filter by aggregated delivery readiness across bundle components. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "configured", "action_required",
-     * "not_applicable". Value enum: "configured", "action_required", "not_applicable". anyOf[1]
-     * (Value): Array of string. minItems: 1. [] enum: "configured", "action_required",
-     * "not_applicable". anyOf[1][] (Value): string. Value enum: "configured", "action_required",
-     * "not_applicable". anyOf[2] (Value): string. Value enum: "configured", "action_required",
-     * "not_applicable".
-     */
-    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
-        | readonly ("configured" | "action_required" | "not_applicable")[]>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Include related objects in the response. Supported expansions: modifier_set. Include the
-     * requested related resources using scoped batch reads for this page. Each relationship
-     * requires its existing target read scopes. Expansion changes the representation without
-     * changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum:
-     * "modifier_set". Value enum: "modifier_set". anyOf[1] (Value): Array of string. [] enum:
-     * "modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set". anyOf[2] (Value):
-     * string. Value enum: "modifier_set".
-     */
-    "expand"?: InputValue<("modifier_set") | readonly ("modifier_set")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type BundlesUpdateParams = (InputValue<UpdateBundleRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * One thing a buyer can do with an order, subscription, invoice or return they read through
- * /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first
- * available action as the primary action on the resource's page in your account.
- */
-export type BuyerAction = {
-    /**
-     * Present only on an available cancel action. The cancellation choices this subscription
-     * accepts from its buyer.
-     */
-    "cancel"?: BuyerCancelActionOptions;
-    /**
-     * When the buyer needs to act by. Omitted when the action has no deadline, or when the
-     * resource's state or the store's policy doesn't allow it. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "due_at"?: string;
-    /** Whether this session can take the action now. */
-    "is_available": boolean;
-    /**
-     * Whether the store needs the buyer to take the action, such as paying a due invoice. It stays
-     * true when the only thing in the way is signing in.
-     */
-    "is_required": boolean;
-    /**
-     * What the action is. Each resource lists its own kinds in a fixed order. New kinds may be
-     * added. Ignore kinds you don't recognize. Value enum: "start_return", "resend_receipt",
-     * "cancel", "pause", "resume", "reactivate", "update_payment_method", "pay", "withdraw",
-     * "ship_items", "pay_balance", "retry_payment", "update_delivery", "skip",
-     * "update_billing_interval", "update_quantity", "swap_items", "renew", "change_plan",
-     * "cancel_plan_change", "resend", "release".
-     */
-    "kind": "start_return"
-        | "resend_receipt"
-        | "cancel"
-        | "pause"
-        | "resume"
-        | "reactivate"
-        | "update_payment_method"
-        | "pay"
-        | "withdraw"
-        | "ship_items"
-        | "pay_balance"
-        | "retry_payment"
-        | "update_delivery"
-        | "skip"
-        | "update_billing_interval"
-        | "update_quantity"
-        | "swap_items"
-        | "renew"
-        | "change_plan"
-        | "cancel_plan_change"
-        | "resend"
-        | "release"
-        | (string & {});
-    /**
-     * Present only on an available pause action. The pause lengths this subscription accepts from
-     * its buyer.
-     */
-    "pause"?: BuyerPauseActionOptions;
-    /**
-     * Present only on an available pay_balance action. The return resolutions the buyer can pay
-     * now.
-     */
-    "pay_balance"?: BuyerPayBalanceActionOptions;
-    /**
-     * How many payment retries the buyer has left this billing period, and the retry that is
-     * running. Present while the subscription is past due, including when the action is
-     * unavailable. How many payment retries the buyer has left this billing period, and the retry
-     * that is running.
-     */
-    "retry_payment"?: BuyerRetryPaymentActionOptions;
-    /**
-     * Why the action can't be taken now. Present exactly when is_available is false. New reasons
-     * may be added; show a general message for a reason you don't recognize. Value enum:
-     * "sign_in_required", "store_policy", "not_in_state", "window_closed", "nothing_to_return",
-     * "collection_unavailable", "limit_reached", "delivery_hold", "in_progress",
-     * "store_unavailable", "bank_payments_unavailable".
-     */
-    "unavailable_reason"?: "sign_in_required"
-        | "store_policy"
-        | "not_in_state"
-        | "window_closed"
-        | "nothing_to_return"
-        | "collection_unavailable"
-        | "limit_reached"
-        | "delivery_hold"
-        | "in_progress"
-        | "store_unavailable"
-        | "bank_payments_unavailable"
-        | (string & {});
-};
-/** The cancellation choices this subscription accepts from its buyer. */
-export type BuyerCancelActionOptions = {
-    /**
-     * Reasons to offer, in the store's order. Empty means do not ask. Sending a reason is always
-     * optional. [] enum: "too_expensive", "missing_features", "switched_service", "unused",
-     * "customer_service", "too_complex", "low_quality", "other". [] (Value): string. Value enum:
-     * "too_expensive", "missing_features", "switched_service", "unused", "customer_service",
-     * "too_complex", "low_quality", "other".
-     */
-    "cancellation_reasons": Array<"too_expensive"
-        | "missing_features"
-        | "switched_service"
-        | "unused"
-        | "customer_service"
-        | "too_complex"
-        | "low_quality"
-        | "other"
-        | (string & {})>;
-    /**
-     * An available pause the buyer may accept instead of canceling, using POST
-     * /v1/me/subscriptions/{subscription_id}/pause. The buyer may always decline and cancel. An
-     * optional alternative to cancellation that this subscription can accept.
-     */
-    "retention_offer"?: BuyerCancelRetentionOffer;
-    /**
-     * The cancellation timing accepted by this subscription. New values may be added. Value enum:
-     * "end_of_period", "immediately", "buyer_chooses".
-     */
-    "timing": "end_of_period" | "immediately" | "buyer_chooses" | (string & {});
-};
-/** An optional alternative to cancellation that this subscription can accept. */
-export type BuyerCancelRetentionOffer = {
-    /** The alternative offered. Ignore kinds you do not recognize. Value enum: "pause_instead". */
-    "kind": "pause_instead" | (string & {});
-    /**
-     * Send this pause_duration_cycles to accept the offer. Format: int32. minimum: 1. maximum: 12.
-     */
-    "pause_duration_cycles": number;
 };

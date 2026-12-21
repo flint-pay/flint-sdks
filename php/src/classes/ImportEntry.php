@@ -15,7 +15,7 @@ namespace Flint;
  * @property-read string $status
  * Presence-aware response; omitted optional fields return null. */
 final class ImportEntry extends Model {
-    /** @param array{'error'?: mixed, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string, 'removal': mixed, 'resource'?: mixed, 'source_reference': string|null, 'status': string, ...}|object $values */
+    /** @param array{'error'?: mixed, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string, 'removal'?: mixed, 'resource'?: mixed, 'source_reference': string|null, 'status': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportEntry')); }
     /** The error that prevented this entry from succeeding. The error for a failed import entry or a record kept during removal.
      * @return ?ImportEntryError

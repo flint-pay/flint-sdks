@@ -5,13 +5,14 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $buyer_refund_amount_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $buyer_store_credit_amount_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $deduction_money
+ * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $dispute_covered_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $refund_shortfall_money
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $returned_total_money
  * @property-read string $store_credit_destination
  * @property-read list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass> $tender_estimates
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnRefundEstimateInput extends Model {
-    /** @param array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
+    /** @param array{'buyer_refund_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'buyer_store_credit_amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'deduction_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'dispute_covered_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'refund_shortfall_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'returned_total_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'store_credit_destination': string, 'tender_estimates': list<ReturnRefundTenderEstimateInput|array<array-key, mixed>|\stdClass>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnRefundEstimateInput')); }
     /** Returned total less policy deductions, floored at zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -31,7 +32,13 @@ final class ReturnRefundEstimateInput extends Model {
      */
     public function getDeductionMoney(): mixed { return $this->get('deduction_money'); }
     public function hasDeductionMoney(): bool { return $this->has('deduction_money'); }
-    /** Selected refund and store credit value that the original payments cannot fund. Zero when fully payable. The merchandise entitlement is unchanged. Merchant only. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Part of buyer_refund_amount_money already returned to the buyer through a verified lost chargeback or bank return. Applies to the original-payment refund portion of the selection. Zero when verified loss covers none of the refund. Merchant only. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return MoneyValueInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When dispute_covered_money is omitted; use hasDisputeCoveredMoney() or valueOrDefault().
+     */
+    public function getDisputeCoveredMoney(): mixed { return $this->get('dispute_covered_money'); }
+    public function hasDisputeCoveredMoney(): bool { return $this->has('dispute_covered_money'); }
+    /** Selected refund and store credit value that the original payments cannot fund and dispute_covered_money does not settle. Zero when the selection is fully payable or covered. Dispute coverage applies only to the refund part of the selection. The merchandise entitlement is unchanged. Merchant only. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When refund_shortfall_money is omitted; use hasRefundShortfallMoney() or valueOrDefault().
      */

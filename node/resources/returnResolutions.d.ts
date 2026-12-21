@@ -1,6 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { CancelReturnResolutionResponse } from '../declarations/types-5.js';
-import type { ClientOptions, ConfirmReturnResolutionResponse } from '../declarations/types-8.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { ConfirmReturnResolutionResponse } from '../declarations/types-9.js';
 import type { CreateReturnResolutionResponse } from '../declarations/types-15.js';
 import type { GetReturnResolutionResponse } from '../declarations/types-30.js';
 import type { ListReturnResolutionsResponse } from '../declarations/types-43.js';
@@ -58,9 +59,14 @@ export type {
     ReturnReplacementLineItemInputCustomInput,
     ReturnResolutionLineItemRequest
 } from '../declarations/types-71.js';
-export type { RequestOptions, ReleaseReturnResolutionResponse, ReleaseReturnResolutionRequestInput } from '../declarations/types-67.js';
+export type {
+    RequestOptions,
+    ReleaseReturnResolutionResponse,
+    RefundUnissuedGiftCardRecovery,
+    ReleaseReturnResolutionRequestInput
+} from '../declarations/types-67.js';
 export type { CancelReturnResolutionResponse, CancelReturnResolutionRequestInput, CancelReturnRequestInput } from '../declarations/types-5.js';
-export type { ConfirmReturnResolutionResponse, ClientOptions, ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
+export type { ConfirmReturnResolutionResponse, ConfirmReturnResolutionRequestInput } from '../declarations/types-9.js';
 export type {
     CreateReturnResolutionResponse,
     CreateReturnResolutionRequestInput,
@@ -91,6 +97,7 @@ export type {
     UpdateReturnReplacementLineItemInputCustomInput,
     UpdateReturnResolutionLineItemRequest
 } from '../declarations/types-84.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { MoneyValue, MoneyValueInput, NextAction } from '../declarations/types-49.js';
@@ -100,10 +107,11 @@ export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
-    PaymentSourceCardPresentDetails
+    PaymentSourceCardPresentDetails,
+    PaymentRefund
 } from '../declarations/types-59.js';
-export type { Refund, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type {
+    Refund,
     RefundChargeAllocation,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
@@ -112,15 +120,14 @@ export type {
     RefundLineItemAutomaticRefund,
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
-    RefundTenderAllocation,
-    RefundUnissuedGiftCardRecovery
+    RefundTenderAllocation
 } from '../declarations/types-66.js';
 export type { CategoryReference, CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-73.js';
+export type { SelectedProductOption } from '../declarations/types-73.js';
 export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { PaymentRefund } from '../declarations/types-58.js';
+export type { SettlementAmounts } from '../declarations/types-74.js';
 export type { SplitReversalReference } from '../declarations/types-75.js';
 export type { OrderGiftCardAllocation } from '../declarations/types-51.js';
 export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-42.js';
@@ -129,6 +136,7 @@ export type {
     OrderDraftTaxComponentRequestModelInput,
     OrderDraftTaxJurisdictionRequestModelInput
 } from '../declarations/types-50.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { ImportsCancelParams } from '../declarations/types-33.js';
 export { makeCancelReturnRequest, makeCancelReturnResolutionRequest, makeConfirmReturnResolutionRequest } from '../declarations/types-88.js';
 export {
@@ -136,21 +144,23 @@ export {
     makeCreateReturnResolutionRequestCorrection,
     makeCreateReturnResolutionRequestStandard
 } from '../declarations/types-91.js';
-export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
+    makeMetadataPatchRequest,
+    makeMetadataRequest,
+    makeMoneyValue
+} from '../declarations/types-96.js';
 export {
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel
 } from '../declarations/types-97.js';
+export { makeReleaseReturnResolutionRequest, makeRetryReturnResolutionRequest } from '../declarations/types-99.js';
 export {
-    makeReleaseReturnResolutionRequest,
-    makeRetryReturnResolutionRequest,
     makeReturnReplacementLineItemInputBundle,
     makeReturnReplacementLineItemInputCustom,
-    makeReturnReplacementLineItemInputVariant
-} from '../declarations/types-99.js';
-export {
+    makeReturnReplacementLineItemInputVariant,
     makeReturnReplacementLineItemRequest,
     makeReturnReplacementTaxRequest,
     makeReturnResolutionAdjustmentRequest,
@@ -164,7 +174,7 @@ export {
     makeUpdateReturnResolutionAdjustmentRequest,
     makeUpdateReturnResolutionLineItemRequest,
     makeUpdateReturnResolutionRequest
-} from '../declarations/types-102.js';
+} from '../declarations/types-103.js';
 export interface ReturnResolutionsResource {
     /**
  * Cancel a resolution and release the line value it reserved. A failed resolution can be canceled
@@ -224,7 +234,8 @@ export interface ReturnResolutionsResource {
  * Creates a hosted payment link for the guest's balance on this return resolution's replacement
  * order. Share it only with the buyer. The link expires after 30 days or at the return's earlier
  * deadline. Payment or cancellation ends the link. Send no body or an empty JSON object. A retry
- * with the same Idempotency-Key returns the original link with its original expiration.
+ * by the original credential with the same Idempotency-Key returns the original link with its
+ * original expiration. A replay by another credential omits the URL.
  *
  * `POST /v1/return-resolutions/{return_resolution_id}/payment-link`
  * @param return_resolution_id Flint return resolution ID. Must be a valid ID with prefix retres_.

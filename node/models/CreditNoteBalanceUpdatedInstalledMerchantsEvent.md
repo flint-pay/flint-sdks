@@ -111,11 +111,11 @@ anyOf variant 2.
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.allocated_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.allocated_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.available_money
 
@@ -138,11 +138,11 @@ anyOf variant 2.
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.available_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.available_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.created_at
 
@@ -305,11 +305,11 @@ anyOf variant 2.
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.pending_refund_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.pending_refund_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.reason
 
@@ -346,11 +346,11 @@ anyOf variant 2.
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.refunded_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.refunded_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.status
 
@@ -429,11 +429,11 @@ anyOf variant 2.
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.total_money variant 1.amount
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.amount](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1amount).
+Declared alternatives: [BalanceReservePreviousAttributes.reserved_money variant 1.amount](../models/BalanceReservePreviousAttributes.md#balancereservepreviousattributesreserved_money-variant-1amount).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.total_money variant 1.currency
 
-Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+Declared alternatives: [BalanceReservePolicyFixedPreviousAttributes.amount_money variant 1.currency](../models/BalanceReservePolicyFixedPreviousAttributes.md#balancereservepolicyfixedpreviousattributesamount_money-variant-1currency).
 
 ### CreditNoteBalanceUpdatedInstalledMerchantsEvent.data.previous_attributes.updated_at
 

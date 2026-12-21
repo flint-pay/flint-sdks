@@ -3,12 +3,13 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read string $customer_id
+ * @property-read PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass $payment_source
  * @property-read string $return_url
  * @property-read string $stripe_payment_method
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentMethodsCreateParams extends Model {
-    /** @param array{'customer_id': string, 'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'customer_id': string, 'payment_source'?: PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass, 'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentMethodsCreateParams')); }
     /** The customer to save the payment method for. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
      * @return string
@@ -16,6 +17,12 @@ final class PaymentMethodsCreateParams extends Model {
      */
     public function getCustomerId(): string { return $this->get('customer_id'); }
     public function hasCustomerId(): bool { return $this->has('customer_id'); }
+    /** The `stripe_payment_method` variant of `PaymentSourceCredential`.
+     * @return PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When payment_source is omitted; use hasPaymentSource() or valueOrDefault().
+     */
+    public function getPaymentSource(): mixed { return $this->get('payment_source'); }
+    public function hasPaymentSource(): bool { return $this->has('payment_source'); }
     /** HTTPS URL to return the buyer to after issuer authentication. minLength: 1.
      * @return string
      * @throws SdkError When return_url is omitted; use hasReturnUrl() or valueOrDefault().

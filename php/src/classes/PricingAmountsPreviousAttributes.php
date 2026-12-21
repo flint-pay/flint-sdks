@@ -7,13 +7,14 @@ namespace Flint;
  * @property-read MoneyValuePreviousAttributes|null $discount_money
  * @property-read MoneyValuePreviousAttributes|null $inclusive_tax_money
  * @property-read MoneyValuePreviousAttributes|null $invoice_late_fee_money
+ * @property-read MoneyValuePreviousAttributes|null $late_fee_money
  * @property-read MoneyValuePreviousAttributes|null $requested_tip_money
  * @property-read MoneyValuePreviousAttributes|null $subtotal_money
  * @property-read MoneyValuePreviousAttributes|null $tax_money
  * @property-read MoneyValuePreviousAttributes|null $total_money
  * Presence-aware response; omitted optional fields return null. */
 final class PricingAmountsPreviousAttributes extends Model {
-    /** @param array{'additive_tax_money'?: mixed, 'charge_money'?: mixed, 'discount_money'?: mixed, 'inclusive_tax_money'?: mixed, 'invoice_late_fee_money'?: mixed, 'requested_tip_money'?: mixed, 'subtotal_money'?: mixed, 'tax_money'?: mixed, 'total_money'?: mixed, ...}|object $values */
+    /** @param array{'additive_tax_money'?: mixed, 'charge_money'?: mixed, 'discount_money'?: mixed, 'inclusive_tax_money'?: mixed, 'invoice_late_fee_money'?: mixed, 'late_fee_money'?: mixed, 'requested_tip_money'?: mixed, 'subtotal_money'?: mixed, 'tax_money'?: mixed, 'total_money'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PricingAmountsPreviousAttributes')); }
     /** Tax added on top of prices, included in total_money. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
@@ -40,6 +41,11 @@ final class PricingAmountsPreviousAttributes extends Model {
      */
     public function getInvoiceLateFeeMoney(): MoneyValuePreviousAttributes|null { return $this->get('invoice_late_fee_money'); }
     public function hasInvoiceLateFeeMoney(): bool { return $this->has('invoice_late_fee_money'); }
+    /** Invoice late fees after waivers. Included in total_money on order reads, lists, PayOrder responses, and order webhook snapshots. Omitted when there is no fee. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     * @return MoneyValuePreviousAttributes|null
+     */
+    public function getLateFeeMoney(): MoneyValuePreviousAttributes|null { return $this->get('late_fee_money'); }
+    public function hasLateFeeMoney(): bool { return $this->has('late_fee_money'); }
     /** Tip money included in the price. After payment, it includes the original settled tip. Each tip reports any refund in its refunded_money field. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */

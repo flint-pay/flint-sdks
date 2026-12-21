@@ -1,1 +1,1 @@
-{"shared":"ApplyOrderGiftCardRequest","dependencies":["ApplyOrderGiftCardRequest"]}
+{"shared":"ApplyOrderGiftCardRequest","dependencies":["ApplyOrderGiftCardRequest","SharedCodec35","SharedCodec36","SharedCodec37"]}

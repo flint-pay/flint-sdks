@@ -39,10 +39,6 @@ The affected public resource without expansions, client authority fields, or fie
 
 Field definitions: [shared fields](PartnerApp.md#partnerapp).
 
-### PartnerAppPlatformApprovedEvent.data.object.merchant_action_routing
-
-Field definitions: [PartnerApp.merchant_action_routing](../models/PartnerApp.md#partnerappmerchant_action_routing).
-
 ### PartnerAppPlatformApprovedEvent.data.object.payment_splits
 
 Field definitions: [PartnerApp.payment_splits](../models/PartnerApp.md#partnerapppayment_splits).
@@ -68,8 +64,8 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `allowed_scopes` | Optional | Array of string or null | Every Flint scope the app can hold: the union of required_scopes across the manifest. An install grants only the scopes of the permissions the merchant approves. `allowed_scopes`: [declared alternatives](../models/PartnerAppPlatformApprovedEvent.md#partnerappplatformapprovedeventdataprevious_attributesallowed_scopes). |
 | `api_version` | Optional | string or null | Default API version for requests without a Flint-Version header. Shared across live and test environments. `api_version`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEvent.md#merchantreadinessupdatedinstalledmerchantseventdataprevious_attributesapi_version). |
 | `api_version_changed_at` | Optional | string or null | RFC3339 timestamp. `api_version_changed_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
-| `api_version_previous` | Optional | string or null | Previous API version, present while a supported rollback is available. `api_version_previous`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEvent.md#merchantreadinessupdatedinstalledmerchantseventdataprevious_attributesapi_version_previous). |
-| `api_version_rollback_expires_at` | Optional | string or null | When the 72-hour rollback offer expires. Explicit changes to any supported version remain available afterward. `api_version_rollback_expires_at`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEvent.md#merchantreadinessupdatedinstalledmerchantseventdataprevious_attributesapi_version_rollback_expires_at). |
+| `api_version_previous` | Optional | string or null | The previous API version after an upgrade. Present for up to 30 days while that version is supported. `api_version_previous`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEvent.md#merchantreadinessupdatedinstalledmerchantseventdataprevious_attributesapi_version_previous). |
+| `api_version_rollback_expires_at` | Optional | string or null | When the 30-day rollback offer expires. Explicit changes to any supported version remain available afterward. `api_version_rollback_expires_at`: [declared alternatives](../models/MerchantReadinessUpdatedInstalledMerchantsEvent.md#merchantreadinessupdatedinstalledmerchantseventdataprevious_attributesapi_version_rollback_expires_at). |
 | `client_id` | Optional | string or null | Public identifier the app sends as client_id in OAuth authorization and token requests. Doesn't change. `client_id`: [declared alternatives](../models/PartnerAppPlatformApprovedEvent.md#partnerappplatformapprovedeventdataprevious_attributesclient_id). |
 | `client_secret_enabled` | Optional | boolean or null | Whether the app can authenticate with a client secret. When false, it authenticates with a registered credential. `client_secret_enabled`: [declared alternatives](../models/PartnerAppPlatformApprovedEvent.md#partnerappplatformapprovedeventdataprevious_attributesclient_secret_enabled). |
 | `client_secret_last_used_at` | Optional | string or null | When a client secret last authenticated the app, updated at most once an hour, so it can lag the latest use by up to an hour. `null` when no client secret use has been recorded, including for an app that authenticates only with credentials. It isn't cleared when you disable the secret. `client_secret_last_used_at`: [declared alternatives](../models/PartnerAppPlatformApprovedEvent.md#partnerappplatformapprovedeventdataprevious_attributesclient_secret_last_used_at). |

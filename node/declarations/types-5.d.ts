@@ -1,24 +1,619 @@
-import type { BuyerTicket } from './types-4.js';
-import type { ResponseMeta } from './types-68.js';
-import type { MoneyValue, MoneyValueInput, Order } from './types-49.js';
-import type { TipPaymentIntentAllocation } from './types-81.js';
-import type { TipValueSettlementAllocation } from './types-82.js';
-import type { ContextSummary } from './types-8.js';
-import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-26.js';
-import type { AcceptFulfillmentRequestInput, ApplyInventoryCountRequestInput } from './types-0.js';
-import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
-import type { OrderEdit } from './types-50.js';
-import type { PayOrderResponse } from './types-55.js';
-import type { GetReturnDispositionResponse, GetReturnResponse, GetReturnResolutionResponse, GiftCard } from './types-30.js';
+import type { CategoryReference } from './types-6.js';
+import type { Image } from './types-33.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type { OrderLineItemTax } from './types-52.js';
+import type { SelectedProductOption } from './types-73.js';
 import type {
-    ReadinessAction,
-    ReadinessRequirements,
-    ReadinessActionPreviousAttributes,
-    ReadinessRequirementsPreviousAttributes
-} from './types-65.js';
-import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-61.js';
-import type { SplitReversalRequest } from './types-75.js';
-import type { GiftCardTransaction } from './types-32.js';
+    SubscriptionPlanSwapVariant,
+    SubscriptionPlanChangePreview,
+    SubscriptionPreview,
+    SubscriptionQuantityChangePreview
+} from './types-78.js';
+import type { ResponseMeta } from './types-68.js';
+import type { SubscriptionRenewalPreview } from './types-79.js';
+import type { BuyerOrder, BuyerOrderPaymentAttempt } from './types-3.js';
+import type { BuyerSubscription, BuyerSubscriptionLineItem } from './types-4.js';
+import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
+import type { Address, AcceptFulfillmentRequestInput, ApplyInventoryCountRequestInput } from './types-0.js';
+import type { TipPaymentIntentAllocation, TipValueSettlementAllocation } from './types-82.js';
+import type { ContextSummary } from './types-9.js';
+import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-26.js';
+import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-35.js';
+import type { Order, OrderEdit } from './types-50.js';
+import type { PayOrderResponse } from './types-56.js';
+import type { GetReturnDispositionResponse, GetReturnResponse, GetReturnResolutionResponse } from './types-30.js';
+/** A line item on a subscription plan. */
+export type BuyerSubscriptionPlanLineItemBundle = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+    /**
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
+     * ID, handle, and name.
+     */
+    "categories"?: Array<CategoryReference>;
+    /**
+     * Description of the line. A variant line uses the product description and a bundle line uses
+     * the bundle description; Flint copied it when the line was added. A custom line uses the
+     * description you sent. Omitted when there is none.
+     */
+    "description"?: string;
+    /**
+     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
+     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
+     * text.
+     */
+    "image"?: Image;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent.
+     */
+    "name"?: string;
+    /**
+     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
+     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "quantity": number;
+    /**
+     * Option values that identify the variant, such as size and color, fixed when the line was
+     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
+     * option and value chosen for a product variant, such as size Large.
+     */
+    "selected_options"?: Array<SelectedProductOption>;
+    /**
+     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
+     * when the item has no SKU.
+     */
+    "sku"?: string;
+    /**
+     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
+     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id": string;
+    /**
+     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
+     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
+     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids": Array<string>;
+    /**
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
+     * can swap to on a plan line, with its name, options, and price.
+     */
+    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
+    /**
+     * How tax applies to the line. A variant line takes its taxable setting and tax category from
+     * the variant, and a bundle line from its components; Flint copied them when the line was
+     * added. A taxable variant or bundle line with no tax category gets your default line item tax
+     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
+     * whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "bundle".
+     */
+    "type": "bundle" | (string & {});
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "bundle".
+     */
+    "type": "bundle" | (string & {});
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+}));
+/** A line item on a subscription plan. */
+export type BuyerSubscriptionPlanLineItemCustom = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
+     * ID, handle, and name.
+     */
+    "categories"?: Array<CategoryReference>;
+    /**
+     * Description of the line. A variant line uses the product description and a bundle line uses
+     * the bundle description; Flint copied it when the line was added. A custom line uses the
+     * description you sent. Omitted when there is none.
+     */
+    "description"?: string;
+    /**
+     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
+     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
+     * text.
+     */
+    "image"?: Image;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent.
+     */
+    "name": string;
+    /**
+     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
+     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "quantity": number;
+    /**
+     * Option values that identify the variant, such as size and color, fixed when the line was
+     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
+     * option and value chosen for a product variant, such as size Large.
+     */
+    "selected_options"?: Array<SelectedProductOption>;
+    /**
+     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
+     * when the item has no SKU.
+     */
+    "sku"?: string;
+    /**
+     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
+     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id": string;
+    /**
+     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
+     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
+     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids": Array<string>;
+    /**
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
+     * can swap to on a plan line, with its name, options, and price.
+     */
+    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
+    /**
+     * How tax applies to the line. A variant line takes its taxable setting and tax category from
+     * the variant, and a bundle line from its components; Flint copied them when the line was
+     * added. A taxable variant or bundle line with no tax category gets your default line item tax
+     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
+     * whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "custom".
+     */
+    "type": "custom" | (string & {});
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "custom".
+     */
+    "type": "custom" | (string & {});
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent.
+     */
+    "name": string;
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+}));
+/** A line item on a subscription plan. */
+export type BuyerSubscriptionPlanLineItemVariant = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
+     * ID, handle, and name.
+     */
+    "categories"?: Array<CategoryReference>;
+    /**
+     * Description of the line. A variant line uses the product description and a bundle line uses
+     * the bundle description; Flint copied it when the line was added. A custom line uses the
+     * description you sent. Omitted when there is none.
+     */
+    "description"?: string;
+    /**
+     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
+     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
+     * text.
+     */
+    "image"?: Image;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent.
+     */
+    "name"?: string;
+    /**
+     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
+     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "quantity": number;
+    /**
+     * Option values that identify the variant, such as size and color, fixed when the line was
+     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
+     * option and value chosen for a product variant, such as size Large.
+     */
+    "selected_options"?: Array<SelectedProductOption>;
+    /**
+     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
+     * when the item has no SKU.
+     */
+    "sku"?: string;
+    /**
+     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
+     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id": string;
+    /**
+     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
+     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
+     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids": Array<string>;
+    /**
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
+     * can swap to on a plan line, with its name, options, and price.
+     */
+    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
+    /**
+     * How tax applies to the line. A variant line takes its taxable setting and tax category from
+     * the variant, and a bundle line from its components; Flint copied them when the line was
+     * added. A taxable variant or bundle line with no tax category gets your default line item tax
+     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
+     * whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+}));
+/** The response for: Preview subscription. */
+export type BuyerSubscriptionPreviewResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. oneOf[1] (Value): {@link
+     * SubscriptionPreview}. Available subscription delivery methods shown to the buyer. oneOf[2]
+     * (Value): {@link SubscriptionRenewalPreview}. A preview of a subscription's next renewal and
+     * its estimated pricing. oneOf[3] (Value): {@link SubscriptionPlanChangePreview}. Estimated
+     * pricing for a subscription plan change, including the recurring item subtotal and renewal
+     * amounts. oneOf[4] (Value): {@link SubscriptionQuantityChangePreview}. Estimated pricing for
+     * a quantity change that keeps the billing period and anchor.
+     */
+    "data": ((SubscriptionPreview)
+        | (SubscriptionRenewalPreview)
+        | (SubscriptionPlanChangePreview)
+        | (SubscriptionQuantityChangePreview)
+        | (Record<string, unknown>));
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The subscription and any immediate prorated billing outcome. A decline leaves the subscription
+ * unchanged.
+ */
+export type BuyerSubscriptionQuantityChangeResult = {
+    /**
+     * The resolved billing timing for this quantity change. Value enum: "prorated_now",
+     * "next_renewal", "period_end".
+     */
+    "billing_starts": "prorated_now" | "next_renewal" | "period_end" | (string & {});
+    /**
+     * The proration order, including a closed unpaid order on decline. Null when billing_starts is
+     * next_renewal or period_end, or the net charge is zero. anyOf[1] (Value): {@link BuyerOrder}.
+     * A customer's purchase and its payment and fulfillment progress. anyOf[2] (Value): null.
+     */
+    "order": ((BuyerOrder) | (null));
+    /**
+     * The payment attempt, including declines. Null when billing_starts is next_renewal or
+     * period_end, or the net charge is zero. anyOf[1] (Value): {@link BuyerOrderPaymentAttempt}.
+     * An attempt to pay an order. anyOf[2] (Value): null.
+     */
+    "order_payment_attempt": ((BuyerOrderPaymentAttempt) | (null));
+    /**
+     * The updated subscription, or the unchanged subscription when payment fails. A customer's
+     * recurring purchase.
+     */
+    "subscription": BuyerSubscription;
+};
+/** A response containing `BuyerSubscriptionQuantityChangeResult` data. */
+export type BuyerSubscriptionQuantityChangeResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The subscription and any
+     * immediate prorated billing outcome. A decline leaves the subscription unchanged.
+     */
+    "data": BuyerSubscriptionQuantityChangeResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The subscription is the primary resource and expected_version target; the result uses the same
+ * subscription and order fields as the corresponding /v1/me reads.
+ */
+export type BuyerSubscriptionRenewalResult = {
+    /**
+     * The renewal order the attempt charged. A customer's purchase and its payment and fulfillment
+     * progress.
+     */
+    "order": BuyerOrder;
+    /**
+     * The payment attempt that charged the renewal order, including when the payment was declined.
+     * Read `last_payment_error` on it for a failed payment. An attempt to pay an order.
+     */
+    "order_payment_attempt": BuyerOrderPaymentAttempt;
+    /** The subscription after the renewal attempt. A customer's recurring purchase. */
+    "subscription": BuyerSubscription;
+};
+/** A response containing `BuyerSubscriptionRenewalResult` data. */
+export type BuyerSubscriptionRenewalResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The subscription is the
+     * primary resource and expected_version target; the result uses the same subscription and
+     * order fields as the corresponding /v1/me reads.
+     */
+    "data": BuyerSubscriptionRenewalResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `BuyerSubscription` data. */
+export type BuyerSubscriptionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A customer's recurring
+     * purchase.
+     */
+    "data": BuyerSubscription;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Frozen target terms that apply at the next charged renewal. */
+export type BuyerSubscriptionScheduledPlanChange = {
+    /** The frozen target billing interval. Value enum: "daily", "weekly", "monthly", "yearly". */
+    "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /** Number of target billing_interval units between charges. Format: int32. */
+    "billing_interval_count": number;
+    /**
+     * Expected boundary from the current billing schedule. Null when the subscription is paused
+     * without a scheduled resume or is waiting for an external billing date. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "effective_at": string | null;
+    /**
+     * Frozen target lines, including buyer quantity permissions and bounds. [] (Value): {@link
+     * BuyerSubscriptionLineItem}. An item included in a customer's recurring purchase.
+     */
+    "line_items": Array<BuyerSubscriptionLineItem>;
+    /**
+     * Frozen item subtotal per target billing period, before discounts, shipping, and tax.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "recurring_subtotal_money": MoneyValue;
+    /** Who scheduled the plan change. Value enum: "buyer", "merchant". */
+    "requested_by": "buyer" | "merchant" | (string & {});
+    /** When the plan change was scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "scheduled_at": string;
+    /**
+     * The scheduled target plan summary, including archived plans. A subscription plan expanded on
+     * a buyer's order: billing interval, setup fee, trial length, status, and line items.
+     */
+    "subscription_plan": BuyerExpandedSubscriptionPlanSummary;
+    /**
+     * The scheduled target subscription plan. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id": string;
+};
+/** The customer address reference or address used as the buyer's subscription service location. */
+export type BuyerSubscriptionServiceLocation = {
+    /**
+     * The address where the service is performed. Flint copies it when the subscription is
+     * created, so later edits to the customer's saved address don't change it. A postal address.
+     * Every address has country. Addresses Flint checked as complete (customer and saved
+     * addresses, merchant, location, invoice, order delivery destination, tax identity,
+     * fulfillment recipient and pickup addresses) always have line1 and city, and US ones always
+     * have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax
+     * locations hold only what was provided, such as postal_code and country.
+     */
+    "address"?: Address;
+    /**
+     * Customer that owns customer_address_id. Null when customer_address_id is absent or withheld
+     * from the buyer projection. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string | null;
+};
+/** One of the buyer's event tickets, with the admission code its QR code holds. */
+export type BuyerTicket = {
+    /**
+     * The 16-character Crockford base32 admission code to show as a QR code and print as
+     * XXXX-XXXX-XXXX-XXXX. A bearer secret. Absent when the ticket is voided, on orders whose
+     * buyer_email differs from the email Flint verified, and for sessions Flint didn't verify:
+     * merchant access links, customer sessions created with an API key, links emailed to another
+     * address, and checkout links a merchant reads or requests after payment. minLength: 16.
+     * maxLength: 16.
+     */
+    "admission_code"?: string;
+    /** Attendee name. Null when none was given. minLength: 1. maxLength: 200. */
+    "attendee_name": string | null;
+    /**
+     * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there
+     * is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "checked_in_at": string | null;
+    /** When the ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The event details the order captured at checkout. Absent when the order didn't record them.
+     * Event details captured when the ticket's order was placed.
+     */
+    "event"?: BuyerTicketEvent;
+    /** The buyer's order that purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /** The admission lifecycle. Value enum: "issued", "checked_in", "voided". */
+    "status": "issued" | "checked_in" | "voided" | (string & {});
+    /** Unique ticket identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". */
+    "ticket_id": string;
+    /** The event prefix and sequence, such as GAL001. It doesn't admit anyone on its own. */
+    "ticket_number": string;
+    /** Name of the ticket tier on the purchased order line. */
+    "tier_name"?: string;
+};
 /** Event details captured when the ticket's order was placed. */
 export type BuyerTicketEvent = {
     /** Where the event takes place. */
@@ -1671,579 +2266,4 @@ export type CancelSubscriptionRequestInput = {
      * "buyer", "merchant", "integration".
      */
     "initiated_by"?: "buyer" | "merchant" | "integration";
-};
-/** Merchant capability readiness for a payment or money movement capability. */
-export type CapabilityReadiness = {
-    /**
-     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
-     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
-     * part of the same blocked period. Omitted when the status is not blocked or the start is
-     * unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "blocked_since"?: string | null;
-    /**
-     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
-     * money movement capabilities describe payout and balance movement readiness. Value enum:
-     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
-     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
-     */
-    "capability": "accept_card_payments"
-        | "save_payment_methods"
-        | "accept_affirm_payments"
-        | "accept_ach_debit_payments"
-        | "receive_payouts"
-        | "create_standard_payouts"
-        | "manage_payout_destinations"
-        | "manage_payout_settings"
-        | "accept_apple_pay_payments"
-        | (string & {});
-    /**
-     * Product domain this capability belongs to: payments for payment acceptance or money_movement
-     * for balances and payouts. Value enum: "money_movement", "payments".
-     */
-    "domain": "money_movement" | "payments" | (string & {});
-    /**
-     * Actions that can remediate or refresh this capability when Flint can suggest one. []
-     * (Value): {@link ReadinessAction}. A step to advance readiness or complete a recommendation,
-     * with the party who takes it (`owner`) and any required fields.
-     */
-    "next_actions": Array<ReadinessAction>;
-    /**
-     * Merchant requirements that affect this capability. Account information requirements for a
-     * merchant, grouped as currently due, eventually due, past due, and pending verification.
-     */
-    "requirements": ReadinessRequirements;
-    /**
-     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
-     * "not_requested", "not_available".
-     */
-    "status": "ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {});
-    /**
-     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "payment_option_declined_by_processor",
-     * "capability_not_active", "payment_account_disconnected", "managed_externally",
-     * "business_website_required", "other".
-     */
-    "status_reason"?: "provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "payment_option_declined_by_processor"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | (string & {});
-};
-export type CapabilityReadinessPreviousAttributes = {
-    /**
-     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
-     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
-     * part of the same blocked period. Omitted when the status is not blocked or the start is
-     * unknown. anyOf[1] (Value): string. Start of the current continuous blocked period, as an RFC
-     * 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief
-     * unblock that it didn't publish as part of the same blocked period. Omitted when the status
-     * is not blocked or the start is unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "blocked_since"?: ((string) | (null));
-    /**
-     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
-     * money movement capabilities describe payout and balance movement readiness. Value enum:
-     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
-     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
-     * anyOf[1] (Value): string. Flint-owned capability name. Payment capabilities describe
-     * transaction acceptance readiness; money movement capabilities describe payout and balance
-     * movement readiness. Value enum: "accept_card_payments", "save_payment_methods",
-     * "accept_affirm_payments", "accept_ach_debit_payments", "receive_payouts",
-     * "create_standard_payouts", "manage_payout_destinations", "manage_payout_settings",
-     * "accept_apple_pay_payments". anyOf[2] (Value): null.
-     */
-    "capability"?: (("accept_card_payments"
-        | "save_payment_methods"
-        | "accept_affirm_payments"
-        | "accept_ach_debit_payments"
-        | "receive_payouts"
-        | "create_standard_payouts"
-        | "manage_payout_destinations"
-        | "manage_payout_settings"
-        | "accept_apple_pay_payments"
-        | (string & {}))
-        | (null));
-    /**
-     * Product domain this capability belongs to: payments for payment acceptance or money_movement
-     * for balances and payouts. Value enum: "money_movement", "payments". anyOf[1] (Value):
-     * string. Product domain this capability belongs to: payments for payment acceptance or
-     * money_movement for balances and payouts. Value enum: "money_movement", "payments". anyOf[2]
-     * (Value): null.
-     */
-    "domain"?: (("money_movement" | "payments" | (string & {})) | (null));
-    /**
-     * Actions that can remediate or refresh this capability when Flint can suggest one. anyOf[1]
-     * (Value): Array of {@link ReadinessActionPreviousAttributes}. Actions that can remediate or
-     * refresh this capability when Flint can suggest one. anyOf[1][] (Value): {@link
-     * ReadinessActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "next_actions"?: ((Array<ReadinessActionPreviousAttributes>) | (null));
-    /**
-     * Merchant requirements that affect this capability. anyOf[1] (Value): {@link
-     * ReadinessRequirementsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "requirements"?: ((ReadinessRequirementsPreviousAttributes) | (null));
-    /**
-     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
-     * "not_requested", "not_available". anyOf[1] (Value): string. Current readiness status for
-     * this capability. Value enum: "ready", "pending", "blocked", "not_requested",
-     * "not_available". anyOf[2] (Value): null.
-     */
-    "status"?: (("ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {})) | (null));
-    /**
-     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
-     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
-     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
-     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "payment_option_declined_by_processor",
-     * "capability_not_active", "payment_account_disconnected", "managed_externally",
-     * "business_website_required", "other". anyOf[1] (Value): string. Why readiness has its
-     * current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started,
-     * requirements_due, requirements_past_due and pending_verification, and platform_review when
-     * Flint pauses payments, payouts, or both for its own review. `null` when no reason applies.
-     * Value enum: "provisioning", "onboarding_not_started", "requirements_due",
-     * "requirements_past_due", "pending_verification", "account_rejected",
-     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
-     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
-     * "service_unavailable", "payment_option_access_not_provisioned",
-     * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "payment_option_declined_by_processor",
-     * "capability_not_active", "payment_account_disconnected", "managed_externally",
-     * "business_website_required", "other". anyOf[2] (Value): null.
-     */
-    "status_reason"?: (("provisioning"
-        | "onboarding_not_started"
-        | "requirements_due"
-        | "requirements_past_due"
-        | "pending_verification"
-        | "account_rejected"
-        | "disabled_by_platform_policy"
-        | "billing_suspended"
-        | "platform_review"
-        | "processing_not_enabled"
-        | "platform_funding_unavailable"
-        | "tax_category_required"
-        | "service_unavailable"
-        | "payment_option_access_not_provisioned"
-        | "payment_option_activation_pending"
-        | "payment_option_not_in_plan"
-        | "payment_option_not_available"
-        | "payment_option_declined_by_processor"
-        | "capability_not_active"
-        | "payment_account_disconnected"
-        | "managed_externally"
-        | "business_website_required"
-        | "other"
-        | (string & {}))
-        | (null));
-};
-/** The request body for: Capture payment intent. */
-export type CapturePaymentIntentRequest = {
-    /**
-     * Amount to capture, in the authorization's currency. Omit it to capture all of
-     * capturable_money. A smaller amount is a partial capture: Flint releases the rest in the same
-     * request, and the payment intent can't be captured again. Must be greater than zero and at
-     * most capturable_money. Affirm payments can only be captured in full. Can't be combined with
-     * final_amount_money or tip_money. amount (Required): integer string. Positive amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
-     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "amount_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The bill without the tip. The capture collects final_amount_money plus tip_money in one
-     * charge. With only tip_money, the bill is the authorization minus the tip it carries; when
-     * the authorization is all tip, final_amount_money is required. Must be greater than zero, in
-     * the payment's currency. On an order's payment, it is at most the authorization minus the tip
-     * it carries, so the order's items, charges and tax can't grow; above it LIMIT_EXCEEDED with
-     * maximum_money on final_amount_money. The order releases the difference. Not accepted on
-     * Affirm or ACH debit payments. amount (Required): integer string. Positive amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
-     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "final_amount_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * A platform fee your partner app charges on this payment, set when you know the final bill
-     * and tip. Only the partner app install token that created the payment can send it; from any
-     * other credential it is INVALID_REQUEST with NOT_ALLOWED on platform_fee. It replaces the fee
-     * the payment was created with, or adds one if it had none, after the same consent, capability
-     * and currency checks as at create: amount_money.amount must be at least 1 minor unit,
-     * otherwise INVALID_REQUEST with INVALID_VALUE on platform_fee.amount_money.amount. Its
-     * currency must match the payment's currency, otherwise INVALID_REQUEST with INVALID_VALUE on
-     * platform_fee.amount_money. Omit platform_fee to keep the existing fee. Without an approved
-     * cap in this currency it is ACTION_NOT_ALLOWED with reason platform_fee_consent_required; in
-     * live mode the partner app's platform_fees capability must be active. A fee that already
-     * ended is ACTION_NOT_ALLOWED with reason terminal_status. The cap and Flint's own fees apply
-     * to the captured total, so Flint lowers the fee rather than refusing the capture. A payment
-     * that belongs to an order can't take it at capture: INVALID_REQUEST with NOT_ALLOWED on
-     * platform_fee. Part of the request fingerprint. See [Platform
-     * fees](/docs/guides/platform-fees). A platform fee the partner app charges on the payment,
-     * beside Flint's fees. The installed merchant pays it, and Flint takes no share of it.
-     */
-    "platform_fee"?: PlatformFeeRequest;
-    /**
-     * Final split amounts for this capture. List every split that isn't canceled, once each, with
-     * an amount above zero in the payment's currency. Omit splits to keep the stored amounts. The
-     * total must fit after Flint's fees and one minor unit for the collecting merchant; otherwise
-     * INVALID_REQUEST with INVALID_VALUE on splits and maximum_money. An amount_money too small
-     * for the stored splits is LIMIT_EXCEEDED with minimum_money. A payment created without splits
-     * can't gain them. Part of the idempotency fingerprint. minItems: 1. maxItems: 25. [] (Value):
-     * {@link SplitReversalRequest}. The final amount of an existing split at capture.
-     */
-    "splits"?: Array<SplitReversalRequest>;
-    /**
-     * The tip, replacing the tip the authorization carries. Zero captures without a tip. With only
-     * final_amount_money, the tip is the one the authorization carries, or zero. At most the
-     * larger of 1,000.00 USD and final_amount_money; on an order's payment, the larger of 1,000.00
-     * USD and the payment's share of the order's subtotal after discounts. Above it
-     * INVALID_REQUEST with INVALID_VALUE on tip_money and maximum_money. On an order's payment,
-     * keeping or lowering the tip the authorization carries is never refused, and the tip becomes
-     * this payment's part of the order's tip. A payment that doesn't carry part of the order's
-     * requested tip can't add a tip above zero beside it: INVALID_REQUEST with NOT_ALLOWED on
-     * tip_money. On an order, the bill can't grow, so without overcapture a tip fits only within
-     * what the bill leaves of the hold. The total is at most overcapture.maximum_capturable_money
-     * when overcapture is available, else capturable_money; above it LIMIT_EXCEEDED with
-     * maximum_money. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "tip_money"?: MoneyValue;
-};
-/** The request body for: Capture payment intent. */
-export type CapturePaymentIntentRequestInput = {
-    /**
-     * Amount to capture, in the authorization's currency. Omit it to capture all of
-     * capturable_money. A smaller amount is a partial capture: Flint releases the rest in the same
-     * request, and the payment intent can't be captured again. Must be greater than zero and at
-     * most capturable_money. Affirm payments can only be captured in full. Can't be combined with
-     * final_amount_money or tip_money. amount (Required): integer string. Positive amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
-     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "amount_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The bill without the tip. The capture collects final_amount_money plus tip_money in one
-     * charge. With only tip_money, the bill is the authorization minus the tip it carries; when
-     * the authorization is all tip, final_amount_money is required. Must be greater than zero, in
-     * the payment's currency. On an order's payment, it is at most the authorization minus the tip
-     * it carries, so the order's items, charges and tax can't grow; above it LIMIT_EXCEEDED with
-     * maximum_money on final_amount_money. The order releases the difference. Not accepted on
-     * Affirm or ACH debit payments. amount (Required): integer string. Positive amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
-     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
-     * pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "final_amount_money"?: {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * A platform fee your partner app charges on this payment, set when you know the final bill
-     * and tip. Only the partner app install token that created the payment can send it; from any
-     * other credential it is INVALID_REQUEST with NOT_ALLOWED on platform_fee. It replaces the fee
-     * the payment was created with, or adds one if it had none, after the same consent, capability
-     * and currency checks as at create: amount_money.amount must be at least 1 minor unit,
-     * otherwise INVALID_REQUEST with INVALID_VALUE on platform_fee.amount_money.amount. Its
-     * currency must match the payment's currency, otherwise INVALID_REQUEST with INVALID_VALUE on
-     * platform_fee.amount_money. Omit platform_fee to keep the existing fee. Without an approved
-     * cap in this currency it is ACTION_NOT_ALLOWED with reason platform_fee_consent_required; in
-     * live mode the partner app's platform_fees capability must be active. A fee that already
-     * ended is ACTION_NOT_ALLOWED with reason terminal_status. The cap and Flint's own fees apply
-     * to the captured total, so Flint lowers the fee rather than refusing the capture. A payment
-     * that belongs to an order can't take it at capture: INVALID_REQUEST with NOT_ALLOWED on
-     * platform_fee. Part of the request fingerprint. See [Platform
-     * fees](/docs/guides/platform-fees). A platform fee the partner app charges on the payment,
-     * beside Flint's fees. The installed merchant pays it, and Flint takes no share of it.
-     */
-    "platform_fee"?: PlatformFeeRequestInput;
-    /**
-     * Final split amounts for this capture. List every split that isn't canceled, once each, with
-     * an amount above zero in the payment's currency. Omit splits to keep the stored amounts. The
-     * total must fit after Flint's fees and one minor unit for the collecting merchant; otherwise
-     * INVALID_REQUEST with INVALID_VALUE on splits and maximum_money. An amount_money too small
-     * for the stored splits is LIMIT_EXCEEDED with minimum_money. A payment created without splits
-     * can't gain them. Part of the idempotency fingerprint. minItems: 1. maxItems: 25. [] (Value):
-     * {@link CapturePaymentSplitRequestInput}. The final amount of an existing split at capture.
-     */
-    "splits"?: Array<CapturePaymentSplitRequestInput>;
-    /**
-     * The tip, replacing the tip the authorization carries. Zero captures without a tip. With only
-     * final_amount_money, the tip is the one the authorization carries, or zero. At most the
-     * larger of 1,000.00 USD and final_amount_money; on an order's payment, the larger of 1,000.00
-     * USD and the payment's share of the order's subtotal after discounts. Above it
-     * INVALID_REQUEST with INVALID_VALUE on tip_money and maximum_money. On an order's payment,
-     * keeping or lowering the tip the authorization carries is never refused, and the tip becomes
-     * this payment's part of the order's tip. A payment that doesn't carry part of the order's
-     * requested tip can't add a tip above zero beside it: INVALID_REQUEST with NOT_ALLOWED on
-     * tip_money. On an order, the bill can't grow, so without overcapture a tip fits only within
-     * what the bill leaves of the hold. The total is at most overcapture.maximum_capturable_money
-     * when overcapture is available, else capturable_money; above it LIMIT_EXCEEDED with
-     * maximum_money. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "tip_money"?: MoneyValueInput;
-};
-/** The final amount of an existing split at capture. */
-export type CapturePaymentSplitRequestInput = {
-    /**
-     * Final split amount above zero, in the payment's currency. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. amount (Required): integer string. Use
-     * an integer string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
-     * digits), not a floating-point number. Format: int64. minimum: 0. currency (Required):
-     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
-     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * Existing split of this payment. Include every split that isn't canceled, once each.
-     * minLength: 1. pattern: ^psplit_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8".
-     */
-    "payment_split_id": string;
-};
-/**
- * Card details on a payment method: brand, expiration month and year, last four digits, and the
- * wallet when one was used.
- */
-export type CardDetails = {
-    /**
-     * The card network. Value enum: "visa", "mastercard", "amex", "discover", "diners", "jcb",
-     * "unionpay".
-     */
-    "brand": "visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | (string & {});
-    /** Month the card expires, from 1 to 12. Format: int32. */
-    "exp_month": number;
-    /** Four-digit year the card expires. Format: int32. */
-    "exp_year": number;
-    /** Last four digits of the card number. */
-    "last4": string;
-    /**
-     * The wallet the card came from. Absent for a card entered directly. Value enum: "apple_pay",
-     * "google_pay".
-     */
-    "wallet"?: "apple_pay" | "google_pay" | (string & {});
-};
-export type CardDetailsPreviousAttributes = {
-    /**
-     * The card network. Value enum: "visa", "mastercard", "amex", "discover", "diners", "jcb",
-     * "unionpay". anyOf[1] (Value): string. The card network. Value enum: "visa", "mastercard",
-     * "amex", "discover", "diners", "jcb", "unionpay". anyOf[2] (Value): null.
-     */
-    "brand"?: (("visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | (string & {}))
-        | (null));
-    /**
-     * Month the card expires, from 1 to 12. anyOf[1] (Value): integer. Month the card expires,
-     * from 1 to 12. Format: int32. anyOf[2] (Value): null.
-     */
-    "exp_month"?: ((number) | (null));
-    /**
-     * Four-digit year the card expires. anyOf[1] (Value): integer. Four-digit year the card
-     * expires. Format: int32. anyOf[2] (Value): null.
-     */
-    "exp_year"?: ((number) | (null));
-    /**
-     * Last four digits of the card number. anyOf[1] (Value): string. Last four digits of the card
-     * number. anyOf[2] (Value): null.
-     */
-    "last4"?: ((string) | (null));
-    /**
-     * The wallet the card came from. Absent for a card entered directly. Value enum: "apple_pay",
-     * "google_pay". anyOf[1] (Value): string. The wallet the card came from. Absent for a card
-     * entered directly. Value enum: "apple_pay", "google_pay". anyOf[2] (Value): null.
-     */
-    "wallet"?: (("apple_pay" | "google_pay" | (string & {})) | (null));
-};
-/** The request body for: Record a cash-out. */
-export type CashOutGiftCardRequest = {
-    /**
-     * Amount of cash you paid the buyer outside Flint, taken off the gift card's balance. Above
-     * zero, in the card's currency, and not more than the card's unreserved value. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Your reference for the cash you paid the buyer outside Flint, such as a receipt number.
-     * Required; 1 to 255 characters. The value is preserved exactly as sent. minLength: 1.
-     * maxLength: 255.
-     */
-    "cash_out_reference": string;
-    /**
-     * The gift card version last read. The command changes this card only when its current version
-     * matches. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-};
-/** The request body for: Record a cash-out. */
-export type CashOutGiftCardRequestInput = {
-    /**
-     * Amount of cash you paid the buyer outside Flint, taken off the gift card's balance. Above
-     * zero, in the card's currency, and not more than the card's unreserved value. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-    /**
-     * Your reference for the cash you paid the buyer outside Flint, such as a receipt number.
-     * Required; 1 to 255 characters. The value is preserved exactly as sent. minLength: 1.
-     * maxLength: 255.
-     */
-    "cash_out_reference": string;
-    /**
-     * The gift card version last read. The command changes this card only when its current version
-     * matches. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-};
-/**
- * The result of recording a gift card cash-out: the updated gift card and the transactions it
- * created.
- */
-export type CashOutGiftCardResult = {
-    /**
-     * The gift card after the cash-out. Merchant-issued purchased gift card. Posted balance
-     * includes reserved value; available value is balance minus reservations. Frozen value remains
-     * part of outstanding liability. Gift cards are independent resources and cannot be
-     * transferred across merchants or currencies.
-     */
-    "gift_card": GiftCard;
-    /**
-     * The transactions the cash-out posted to the card. [] (Value): {@link GiftCardTransaction}.
-     * Immutable posted financial movement with signed amount, per-card sequence, merchant sequence
-     * and balance snapshots. Corrections create new transactions.
-     */
-    "gift_card_transactions": Array<GiftCardTransaction>;
-};
-/** A response containing `CashOutGiftCardResult` data. */
-export type CashOutGiftCardResultResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The result of recording
-     * a gift card cash-out: the updated gift card and the transactions it created.
-     */
-    "data": CashOutGiftCardResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The source of a catalog variant line's selected net unit price. */
-export type CatalogPricing = {
-    /** Minimum quantity of the applied break. Null when the base price applies. Format: int64. */
-    "minimum_quantity": number | null;
-    /**
-     * Price list providing the selected schedule. Null when the variant's default schedule
-     * applies. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
-     */
-    "price_list_id": string | null;
-    /**
-     * Source of the selected schedule. New source values may be added. Value enum: "variant",
-     * "price_list".
-     */
-    "source": "variant" | "price_list" | (string & {});
 };

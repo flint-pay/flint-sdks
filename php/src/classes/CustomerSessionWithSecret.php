@@ -2,25 +2,26 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read list<string> $capabilities
+ * @property-read ?list<string> $capabilities
  * @property-read string $created_at
  * @property-read string $customer_id
  * @property-read string $customer_session_id
  * @property-read string $expires_at
  * @property-read string $refresh_token_expires_at
  * @property-read ?string $revoked_at
+ * @property-read ?list<string> $scopes
  * @property-read string $status
  * @property-read list<string> $supported_actions
  * @property-read ?string $refresh_token
  * @property-read ?string $secret
  * Presence-aware response; omitted optional fields return null. */
 final class CustomerSessionWithSecret extends Model {
-    /** @param array{'capabilities': list<string>, 'created_at': string, 'customer_id': string, 'customer_session_id': string, 'expires_at': string, 'refresh_token_expires_at': string, 'revoked_at'?: string, 'status': string, 'supported_actions': list<string>, 'refresh_token'?: string, 'secret'?: string, ...}|object $values */
+    /** @param array{'capabilities'?: list<string>, 'created_at': string, 'customer_id': string, 'customer_session_id': string, 'expires_at': string, 'refresh_token_expires_at': string, 'revoked_at'?: string, 'scopes'?: list<string>, 'status': string, 'supported_actions': list<string>, 'refresh_token'?: string, 'secret'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomerSessionWithSecret')); }
     /** Granted operation capabilities. Default sessions report the full capability catalog. Refresh never widens an explicit grant. [] (Value): string.
-     * @return list<string>
+     * @return ?list<string>
      */
-    public function getCapabilities(): array { return $this->get('capabilities'); }
+    public function getCapabilities(): ?array { return $this->get('capabilities'); }
     public function hasCapabilities(): bool { return $this->has('capabilities'); }
     /** When the session was created. Format: date-time.
      * @return string
@@ -52,6 +53,11 @@ final class CustomerSessionWithSecret extends Model {
      */
     public function getRevokedAt(): ?string { return $this->get('revoked_at'); }
     public function hasRevokedAt(): bool { return $this->has('revoked_at'); }
+    /** Granted operation scopes. Default sessions report the full scope catalog. Refresh never widens an explicit grant. uniqueItems: true. [] enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage". [] (Value): string.  Value enum: "account.read", "account.manage", "account.delete", "orders.read", "returns.read", "returns.create", "subscriptions.read", "subscriptions.manage", "payments.create", "payment_methods.read", "payment_methods.manage", "addresses.read", "addresses.manage", "gift_cards.read", "gift_cards.manage", "license_keys.read", "license_keys.manage".
+     * @return ?list<string>
+     */
+    public function getScopes(): ?array { return $this->get('scopes'); }
+    public function hasScopes(): bool { return $this->has('scopes'); }
     /** active means the session can be refreshed and its secret works until expires_at; revoked means none of its credentials work. Value enum: "active", "revoked".
      * @return string
      */

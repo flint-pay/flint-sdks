@@ -7,9 +7,10 @@ namespace Flint;
  * @property-read bool $is_frozen
  * @property-read string $last4
  * @property-read bool $requires_authorization
+ * @property-read string $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrderGiftCardSelectionInput extends Model {
-    /** @param array{'available_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_id': string, 'is_frozen': bool, 'last4': string, 'requires_authorization': bool, ...}|object $values */
+    /** @param array{'available_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'gift_card_id': string, 'is_frozen'?: bool, 'last4': string, 'requires_authorization': bool, 'status'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderGiftCardSelectionInput')); }
     /** The card's available balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -41,4 +42,10 @@ final class OrderGiftCardSelectionInput extends Model {
      */
     public function getRequiresAuthorization(): bool { return $this->get('requires_authorization'); }
     public function hasRequiresAuthorization(): bool { return $this->has('requires_authorization'); }
+    /** Where the card is in its lifecycle. Only an `active` card can be spent. Value enum: "pending", "active", "frozen", "closed".
+     * @return string
+     * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
+     */
+    public function getStatus(): string { return $this->get('status'); }
+    public function hasStatus(): bool { return $this->has('status'); }
 }

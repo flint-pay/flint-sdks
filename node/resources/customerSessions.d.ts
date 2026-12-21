@@ -46,11 +46,8 @@ export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
-export type {
-    ReadinessMerchantAccountSession,
-    RefreshCustomerSessionRequestInput,
-    RefreshCustomerSessionRequest
-} from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { RefreshCustomerSessionRequestInput, RefreshCustomerSessionRequest } from '../declarations/types-66.js';
 export { makeCreateCustomerSessionRequest } from '../declarations/types-89.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeRefreshCustomerSessionRequest } from '../declarations/types-99.js';

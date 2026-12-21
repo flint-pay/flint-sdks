@@ -1,28 +1,38 @@
 import type { InputValue } from '../runtime.js';
+import type { PauseSubscriptionRequestInput, PartnerWebhookEnvelope } from './types-55.js';
+import type { RenewSubscriptionRequestInput } from './types-67.js';
+import type { ResourceVersionRequestInput, ResponseMeta } from './types-68.js';
+import type { SaveMeGiftCardRequestInput } from './types-73.js';
+import type { SkipMeSubscriptionCycleRequestInput } from './types-75.js';
 import type { UpdateCustomerAddressRequestInput, UpdateCustomerEmailPreferencesRequestInput } from './types-82.js';
 import type { UpdateMeRequestInput, UpdateMeSubscriptionLineItemRequestInput, UpdateMeSubscriptionRequestInput } from './types-83.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
-import type { ImageAttachment } from './types-32.js';
+import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-33.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
-import type { PaymentsAccount, PaymentsAccountPreviousAttributes } from './types-59.js';
-import type { ResponseMeta } from './types-68.js';
-import type { DisputeResponseSessionStripeAccountSession, DisputesAcceptParams } from './types-27.js';
+import type { PaymentsAccount, PaymentsAccountPreviousAttributes } from './types-60.js';
+import type { DisputeResponseSessionStripeAccountSession } from './types-27.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-import type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from './types-5.js';
+import type { DisputesAcceptParams } from './types-28.js';
+import type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from './types-6.js';
+import type { ReadinessAxis, ReadinessRecommendation, ReadinessAxisPreviousAttributes } from './types-65.js';
 import type {
-    ReadinessAxis,
-    ReadinessRecommendation,
     ReadinessRequirements,
-    ReadinessAxisPreviousAttributes,
     ReadinessRecommendationPreviousAttributes,
     ReadinessRequirementsPreviousAttributes
-} from './types-65.js';
-import type { ImageAttachmentPreviousAttributes } from './types-33.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
+} from './types-66.js';
 import type { WebhookMerchant } from './types-86.js';
 import type { PlatformFeeCap } from './types-61.js';
-import type { LicenseKeyVersionRequestInput } from './types-42.js';
-import type { CreateMerchantSignupRequestInput } from './types-12.js';
+export type MePauseSubscriptionParams = (InputValue<PauseSubscriptionRequestInput>);
+export type MeReleaseLicenseKeyActivationParams = {};
+export type MeRemoveGiftCardParams = {};
+export type MeRenewSubscriptionParams = (InputValue<RenewSubscriptionRequestInput>);
+export type MeResendLicenseKeyParams = {};
+export type MeResumeSubscriptionParams = (InputValue<ResourceVersionRequestInput>);
+export type MeRevokeRememberedBuyerParams = {};
+export type MeRevokeSessionParams = {};
+export type MeSaveGiftCardParams = (SaveMeGiftCardRequestInput);
+export type MeSendOrderReceiptParams = {};
+export type MeSkipSubscriptionCycleParams = (InputValue<SkipMeSubscriptionCycleRequestInput>);
 export type MeUpdateAddressParams = (InputValue<UpdateCustomerAddressRequestInput>);
 export type MeUpdateEmailPreferencesParams = (InputValue<UpdateCustomerEmailPreferencesRequestInput>);
 export type MeUpdateParams = (InputValue<UpdateMeRequestInput>);
@@ -54,10 +64,13 @@ export type Merchant = {
      * "2026-08-02T16:00:00Z".
      */
     "api_version_pinned_at"?: string;
-    /** Previous API version, present while a supported rollback is available. */
+    /**
+     * The previous API version after an upgrade. Present for up to 30 days while that version is
+     * supported.
+     */
     "api_version_previous"?: string;
     /**
-     * When the 72-hour rollback offer expires. Explicit changes to any supported version remain
+     * When the 30-day rollback offer expires. Explicit changes to any supported version remain
      * available afterward. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
     "api_version_rollback_expires_at"?: string;
@@ -1248,7 +1261,7 @@ export type MerchantReadiness = {
      * ReadinessRecommendation}. An optional payment processor recommendation and the actions
      * available to complete it.
      */
-    "recommendations": Array<ReadinessRecommendation>;
+    "recommendations"?: Array<ReadinessRecommendation>;
     /**
      * Account information still needed, grouped by when it is due. Each capability also lists the
      * requirements that affect it. Account information requirements for a merchant, grouped as
@@ -1425,15 +1438,15 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
      * previous_attributes.api_version_pinned_at.anyOf[1] (Value): string. When the merchant's
      * default API version was first set. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * previous_attributes.api_version_pinned_at.anyOf[2] (Value): null.
-     * previous_attributes.api_version_previous (Optional): string or null. Previous API version,
-     * present while a supported rollback is available.
-     * previous_attributes.api_version_previous.anyOf[1] (Value): string. Previous API version,
-     * present while a supported rollback is available.
+     * previous_attributes.api_version_previous (Optional): string or null. The previous API
+     * version after an upgrade. Present for up to 30 days while that version is supported.
+     * previous_attributes.api_version_previous.anyOf[1] (Value): string. The previous API version
+     * after an upgrade. Present for up to 30 days while that version is supported.
      * previous_attributes.api_version_previous.anyOf[2] (Value): null.
      * previous_attributes.api_version_rollback_expires_at (Optional): string or null. When the
-     * 72-hour rollback offer expires. Explicit changes to any supported version remain available
+     * 30-day rollback offer expires. Explicit changes to any supported version remain available
      * afterward. previous_attributes.api_version_rollback_expires_at.anyOf[1] (Value): string.
-     * When the 72-hour rollback offer expires. Explicit changes to any supported version remain
+     * When the 30-day rollback offer expires. Explicit changes to any supported version remain
      * available afterward. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * previous_attributes.api_version_rollback_expires_at.anyOf[2] (Value): null.
      * previous_attributes.business_name (Optional): string or null. Business name buyers see on
@@ -1547,87 +1560,88 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
          * api_version_pinned_at.anyOf[1] (Value): string. When the merchant's default API version
          * was first set. Format: date-time. Example: "2026-08-02T16:00:00Z".
          * api_version_pinned_at.anyOf[2] (Value): null. api_version_previous (Optional): string or
-         * null. Previous API version, present while a supported rollback is available.
-         * api_version_previous.anyOf[1] (Value): string. Previous API version, present while a
-         * supported rollback is available. api_version_previous.anyOf[2] (Value): null.
-         * api_version_rollback_expires_at (Optional): string or null. When the 72-hour rollback
-         * offer expires. Explicit changes to any supported version remain available afterward.
-         * api_version_rollback_expires_at.anyOf[1] (Value): string. When the 72-hour rollback
-         * offer expires. Explicit changes to any supported version remain available afterward.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * api_version_rollback_expires_at.anyOf[2] (Value): null. business_name (Optional): string
-         * or null. Business name buyers see on checkout, payment links, and receipts. Once the
-         * merchant starts verification, it stays in sync with the business name on the live Stripe
-         * account: a change on either side applies, and the latest change wins.
-         * business_name.anyOf[1] (Value): string. Business name buyers see on checkout, payment
+         * null. The previous API version after an upgrade. Present for up to 30 days while that
+         * version is supported. api_version_previous.anyOf[1] (Value): string. The previous API
+         * version after an upgrade. Present for up to 30 days while that version is supported.
+         * api_version_previous.anyOf[2] (Value): null. api_version_rollback_expires_at (Optional):
+         * string or null. When the 30-day rollback offer expires. Explicit changes to any
+         * supported version remain available afterward. api_version_rollback_expires_at.anyOf[1]
+         * (Value): string. When the 30-day rollback offer expires. Explicit changes to any
+         * supported version remain available afterward. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". api_version_rollback_expires_at.anyOf[2] (Value): null.
+         * business_name (Optional): string or null. Business name buyers see on checkout, payment
          * links, and receipts. Once the merchant starts verification, it stays in sync with the
          * business name on the live Stripe account: a change on either side applies, and the
-         * latest change wins. business_name.anyOf[2] (Value): null. business_type (Optional):
-         * string or null. Merchant's business type. - `other`: A business type Flint does not map
-         * yet. Value enum: "individual", "company", "non_profit", "government_entity", "other".
-         * business_type.anyOf[1] (Value): string. Merchant's business type. - `other`: A business
-         * type Flint does not map yet. Value enum: "individual", "company", "non_profit",
-         * "government_entity", "other". business_type.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * created_at.anyOf[2] (Value): null. email (Optional): string or null. The account's
+         * latest change wins. business_name.anyOf[1] (Value): string. Business name buyers see on
+         * checkout, payment links, and receipts. Once the merchant starts verification, it stays
+         * in sync with the business name on the live Stripe account: a change on either side
+         * applies, and the latest change wins. business_name.anyOf[2] (Value): null. business_type
+         * (Optional): string or null. Merchant's business type. - `other`: A business type Flint
+         * does not map yet. Value enum: "individual", "company", "non_profit",
+         * "government_entity", "other". business_type.anyOf[1] (Value): string. Merchant's
+         * business type. - `other`: A business type Flint does not map yet. Value enum:
+         * "individual", "company", "non_profit", "government_entity", "other".
+         * business_type.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. email (Optional):
+         * string or null. The account's contact email address. A new account starts with the
+         * sign-up email. `null` when none is set. email.anyOf[1] (Value): string. The account's
          * contact email address. A new account starts with the sign-up email. `null` when none is
-         * set. email.anyOf[1] (Value): string. The account's contact email address. A new account
-         * starts with the sign-up email. `null` when none is set. email.anyOf[2] (Value): null.
-         * icon (Optional): {@link ImageAttachmentPreviousAttributes} or null. A square image, at
-         * least 128 by 128 pixels, shown where the store needs a small mark: browser tabs and
-         * compact headers. icon.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
-         * icon.anyOf[2] (Value): null. logo (Optional): {@link ImageAttachmentPreviousAttributes}
-         * or null. The merchant's public brand mark. logo.anyOf[1] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. logo.anyOf[2] (Value): null. merchant_id (Optional):
-         * string or null. Stable identifier of the merchant. merchant_id.anyOf[1] (Value): string.
-         * Stable identifier of the merchant. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
-         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
-         * payments_account (Optional): {@link PaymentsAccountPreviousAttributes} or null. The
-         * account payments run on in the environment selected by the credential.
-         * payments_account.anyOf[1] (Value): {@link PaymentsAccountPreviousAttributes}.
-         * payments_account.anyOf[2] (Value): null. phone (Optional): string or null. The account's
-         * contact phone number, in international format such as +12125551234. phone.anyOf[1]
-         * (Value): string. The account's contact phone number, in international format such as
-         * +12125551234. phone.anyOf[2] (Value): null. readiness (Optional): {@link
-         * MerchantReadinessPreviousAttributes} or null. Whether the merchant can accept payments
-         * and receive payouts, and what is still needed. readiness.anyOf[1] (Value): {@link
-         * MerchantReadinessPreviousAttributes}. readiness.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether Flint lets the account operate. `readiness` says
-         * whether payments and payouts are available. Value enum: "active", "suspended",
-         * "restricted", "closed". status.anyOf[1] (Value): string. Whether Flint lets the account
-         * operate. `readiness` says whether payments and payouts are available. Value enum:
-         * "active", "suspended", "restricted", "closed". status.anyOf[2] (Value): null.
-         * support_email (Optional): string or null. Support email address shown to buyers, for
-         * example on receipts and checkout. support_email.anyOf[1] (Value): string. Support email
-         * address shown to buyers, for example on receipts and checkout. support_email.anyOf[2]
-         * (Value): null. support_phone (Optional): string or null. Support phone number shown to
-         * buyers, in international format such as +12125551234. support_phone.anyOf[1] (Value):
-         * string. Support phone number shown to buyers, in international format such as
-         * +12125551234. support_phone.anyOf[2] (Value): null. support_url (Optional): string or
-         * null. Support page shown to buyers. support_url.anyOf[1] (Value): string. Support page
-         * shown to buyers. support_url.anyOf[2] (Value): null. timezone (Optional): string or
-         * null. Business IANA time zone, such as America/New_York. If no zone is saved, GET
-         * /v1/merchant returns a zone inferred from live business geography when one is available,
-         * and omits the field otherwise. Existing resources keep their saved time zone.
-         * timezone.anyOf[1] (Value): string. Business IANA time zone, such as America/New_York. If
-         * no zone is saved, GET /v1/merchant returns a zone inferred from live business geography
-         * when one is available, and omits the field otherwise. Existing resources keep their
-         * saved time zone. timezone.anyOf[2] (Value): null. updated_at (Optional): string or null.
-         * RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Merchant version. Profile, status, and API version changes
-         * advance this version, including business name and business type changes synced from the
-         * payment provider. Payments account ownership changes also advance the version. Readiness
-         * updates alone do not. version.anyOf[1] (Value): integer. Merchant version. Profile,
-         * status, and API version changes advance this version, including business name and
-         * business type changes synced from the payment provider. Payments account ownership
-         * changes also advance the version. Readiness updates alone do not. Format: int64.
-         * minimum: 1. version.anyOf[2] (Value): null. website_url (Optional): string or null. The
-         * business's website. website_url.anyOf[1] (Value): string. The business's website.
-         * website_url.anyOf[2] (Value): null.
+         * set. email.anyOf[2] (Value): null. icon (Optional): {@link
+         * ImageAttachmentPreviousAttributes} or null. A square image, at least 128 by 128 pixels,
+         * shown where the store needs a small mark: browser tabs and compact headers.
+         * icon.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}. icon.anyOf[2] (Value):
+         * null. logo (Optional): {@link ImageAttachmentPreviousAttributes} or null. The merchant's
+         * public brand mark. logo.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
+         * logo.anyOf[2] (Value): null. merchant_id (Optional): string or null. Stable identifier
+         * of the merchant. merchant_id.anyOf[1] (Value): string. Stable identifier of the
+         * merchant. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data.
+         * See `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
+         * MetadataMap}. metadata.anyOf[2] (Value): null. payments_account (Optional): {@link
+         * PaymentsAccountPreviousAttributes} or null. The account payments run on in the
+         * environment selected by the credential. payments_account.anyOf[1] (Value): {@link
+         * PaymentsAccountPreviousAttributes}. payments_account.anyOf[2] (Value): null. phone
+         * (Optional): string or null. The account's contact phone number, in international format
+         * such as +12125551234. phone.anyOf[1] (Value): string. The account's contact phone
+         * number, in international format such as +12125551234. phone.anyOf[2] (Value): null.
+         * readiness (Optional): {@link MerchantReadinessPreviousAttributes} or null. Whether the
+         * merchant can accept payments and receive payouts, and what is still needed.
+         * readiness.anyOf[1] (Value): {@link MerchantReadinessPreviousAttributes}.
+         * readiness.anyOf[2] (Value): null. status (Optional): string or null. Whether Flint lets
+         * the account operate. `readiness` says whether payments and payouts are available. Value
+         * enum: "active", "suspended", "restricted", "closed". status.anyOf[1] (Value): string.
+         * Whether Flint lets the account operate. `readiness` says whether payments and payouts
+         * are available. Value enum: "active", "suspended", "restricted", "closed".
+         * status.anyOf[2] (Value): null. support_email (Optional): string or null. Support email
+         * address shown to buyers, for example on receipts and checkout. support_email.anyOf[1]
+         * (Value): string. Support email address shown to buyers, for example on receipts and
+         * checkout. support_email.anyOf[2] (Value): null. support_phone (Optional): string or
+         * null. Support phone number shown to buyers, in international format such as
+         * +12125551234. support_phone.anyOf[1] (Value): string. Support phone number shown to
+         * buyers, in international format such as +12125551234. support_phone.anyOf[2] (Value):
+         * null. support_url (Optional): string or null. Support page shown to buyers.
+         * support_url.anyOf[1] (Value): string. Support page shown to buyers. support_url.anyOf[2]
+         * (Value): null. timezone (Optional): string or null. Business IANA time zone, such as
+         * America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from
+         * live business geography when one is available, and omits the field otherwise. Existing
+         * resources keep their saved time zone. timezone.anyOf[1] (Value): string. Business IANA
+         * time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a
+         * zone inferred from live business geography when one is available, and omits the field
+         * otherwise. Existing resources keep their saved time zone. timezone.anyOf[2] (Value):
+         * null. updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Merchant
+         * version. Profile, status, and API version changes advance this version, including
+         * business name and business type changes synced from the payment provider. Payments
+         * account ownership changes also advance the version. Readiness updates alone do not.
+         * version.anyOf[1] (Value): integer. Merchant version. Profile, status, and API version
+         * changes advance this version, including business name and business type changes synced
+         * from the payment provider. Payments account ownership changes also advance the version.
+         * Readiness updates alone do not. Format: int64. minimum: 1. version.anyOf[2] (Value):
+         * null. website_url (Optional): string or null. The business's website.
+         * website_url.anyOf[1] (Value): string. The business's website. website_url.anyOf[2]
+         * (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -1658,15 +1672,16 @@ export type MerchantReadinessUpdatedInstalledMerchantsEvent = (Exclude<PartnerWe
              */
             "api_version_pinned_at"?: ((string) | (null));
             /**
-             * Previous API version, present while a supported rollback is available. anyOf[1]
-             * (Value): string. Previous API version, present while a supported rollback is
-             * available. anyOf[2] (Value): null.
+             * The previous API version after an upgrade. Present for up to 30 days while that
+             * version is supported. anyOf[1] (Value): string. The previous API version after an
+             * upgrade. Present for up to 30 days while that version is supported. anyOf[2]
+             * (Value): null.
              */
             "api_version_previous"?: ((string) | (null));
             /**
-             * When the 72-hour rollback offer expires. Explicit changes to any supported version
-             * remain available afterward. anyOf[1] (Value): string. When the 72-hour rollback
-             * offer expires. Explicit changes to any supported version remain available afterward.
+             * When the 30-day rollback offer expires. Explicit changes to any supported version
+             * remain available afterward. anyOf[1] (Value): string. When the 30-day rollback offer
+             * expires. Explicit changes to any supported version remain available afterward.
              * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "api_version_rollback_expires_at"?: ((string) | (null));
@@ -1864,15 +1879,15 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
      * previous_attributes.api_version_pinned_at.anyOf[1] (Value): string. When the merchant's
      * default API version was first set. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * previous_attributes.api_version_pinned_at.anyOf[2] (Value): null.
-     * previous_attributes.api_version_previous (Optional): string or null. Previous API version,
-     * present while a supported rollback is available.
-     * previous_attributes.api_version_previous.anyOf[1] (Value): string. Previous API version,
-     * present while a supported rollback is available.
+     * previous_attributes.api_version_previous (Optional): string or null. The previous API
+     * version after an upgrade. Present for up to 30 days while that version is supported.
+     * previous_attributes.api_version_previous.anyOf[1] (Value): string. The previous API version
+     * after an upgrade. Present for up to 30 days while that version is supported.
      * previous_attributes.api_version_previous.anyOf[2] (Value): null.
      * previous_attributes.api_version_rollback_expires_at (Optional): string or null. When the
-     * 72-hour rollback offer expires. Explicit changes to any supported version remain available
+     * 30-day rollback offer expires. Explicit changes to any supported version remain available
      * afterward. previous_attributes.api_version_rollback_expires_at.anyOf[1] (Value): string.
-     * When the 72-hour rollback offer expires. Explicit changes to any supported version remain
+     * When the 30-day rollback offer expires. Explicit changes to any supported version remain
      * available afterward. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * previous_attributes.api_version_rollback_expires_at.anyOf[2] (Value): null.
      * previous_attributes.business_name (Optional): string or null. Business name buyers see on
@@ -1986,87 +2001,88 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
          * api_version_pinned_at.anyOf[1] (Value): string. When the merchant's default API version
          * was first set. Format: date-time. Example: "2026-08-02T16:00:00Z".
          * api_version_pinned_at.anyOf[2] (Value): null. api_version_previous (Optional): string or
-         * null. Previous API version, present while a supported rollback is available.
-         * api_version_previous.anyOf[1] (Value): string. Previous API version, present while a
-         * supported rollback is available. api_version_previous.anyOf[2] (Value): null.
-         * api_version_rollback_expires_at (Optional): string or null. When the 72-hour rollback
-         * offer expires. Explicit changes to any supported version remain available afterward.
-         * api_version_rollback_expires_at.anyOf[1] (Value): string. When the 72-hour rollback
-         * offer expires. Explicit changes to any supported version remain available afterward.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * api_version_rollback_expires_at.anyOf[2] (Value): null. business_name (Optional): string
-         * or null. Business name buyers see on checkout, payment links, and receipts. Once the
-         * merchant starts verification, it stays in sync with the business name on the live Stripe
-         * account: a change on either side applies, and the latest change wins.
-         * business_name.anyOf[1] (Value): string. Business name buyers see on checkout, payment
+         * null. The previous API version after an upgrade. Present for up to 30 days while that
+         * version is supported. api_version_previous.anyOf[1] (Value): string. The previous API
+         * version after an upgrade. Present for up to 30 days while that version is supported.
+         * api_version_previous.anyOf[2] (Value): null. api_version_rollback_expires_at (Optional):
+         * string or null. When the 30-day rollback offer expires. Explicit changes to any
+         * supported version remain available afterward. api_version_rollback_expires_at.anyOf[1]
+         * (Value): string. When the 30-day rollback offer expires. Explicit changes to any
+         * supported version remain available afterward. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". api_version_rollback_expires_at.anyOf[2] (Value): null.
+         * business_name (Optional): string or null. Business name buyers see on checkout, payment
          * links, and receipts. Once the merchant starts verification, it stays in sync with the
          * business name on the live Stripe account: a change on either side applies, and the
-         * latest change wins. business_name.anyOf[2] (Value): null. business_type (Optional):
-         * string or null. Merchant's business type. - `other`: A business type Flint does not map
-         * yet. Value enum: "individual", "company", "non_profit", "government_entity", "other".
-         * business_type.anyOf[1] (Value): string. Merchant's business type. - `other`: A business
-         * type Flint does not map yet. Value enum: "individual", "company", "non_profit",
-         * "government_entity", "other". business_type.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * created_at.anyOf[2] (Value): null. email (Optional): string or null. The account's
+         * latest change wins. business_name.anyOf[1] (Value): string. Business name buyers see on
+         * checkout, payment links, and receipts. Once the merchant starts verification, it stays
+         * in sync with the business name on the live Stripe account: a change on either side
+         * applies, and the latest change wins. business_name.anyOf[2] (Value): null. business_type
+         * (Optional): string or null. Merchant's business type. - `other`: A business type Flint
+         * does not map yet. Value enum: "individual", "company", "non_profit",
+         * "government_entity", "other". business_type.anyOf[1] (Value): string. Merchant's
+         * business type. - `other`: A business type Flint does not map yet. Value enum:
+         * "individual", "company", "non_profit", "government_entity", "other".
+         * business_type.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
+         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. email (Optional):
+         * string or null. The account's contact email address. A new account starts with the
+         * sign-up email. `null` when none is set. email.anyOf[1] (Value): string. The account's
          * contact email address. A new account starts with the sign-up email. `null` when none is
-         * set. email.anyOf[1] (Value): string. The account's contact email address. A new account
-         * starts with the sign-up email. `null` when none is set. email.anyOf[2] (Value): null.
-         * icon (Optional): {@link ImageAttachmentPreviousAttributes} or null. A square image, at
-         * least 128 by 128 pixels, shown where the store needs a small mark: browser tabs and
-         * compact headers. icon.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
-         * icon.anyOf[2] (Value): null. logo (Optional): {@link ImageAttachmentPreviousAttributes}
-         * or null. The merchant's public brand mark. logo.anyOf[1] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. logo.anyOf[2] (Value): null. merchant_id (Optional):
-         * string or null. Stable identifier of the merchant. merchant_id.anyOf[1] (Value): string.
-         * Stable identifier of the merchant. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
-         * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null.
-         * payments_account (Optional): {@link PaymentsAccountPreviousAttributes} or null. The
-         * account payments run on in the environment selected by the credential.
-         * payments_account.anyOf[1] (Value): {@link PaymentsAccountPreviousAttributes}.
-         * payments_account.anyOf[2] (Value): null. phone (Optional): string or null. The account's
-         * contact phone number, in international format such as +12125551234. phone.anyOf[1]
-         * (Value): string. The account's contact phone number, in international format such as
-         * +12125551234. phone.anyOf[2] (Value): null. readiness (Optional): {@link
-         * MerchantReadinessPreviousAttributes} or null. Whether the merchant can accept payments
-         * and receive payouts, and what is still needed. readiness.anyOf[1] (Value): {@link
-         * MerchantReadinessPreviousAttributes}. readiness.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether Flint lets the account operate. `readiness` says
-         * whether payments and payouts are available. Value enum: "active", "suspended",
-         * "restricted", "closed". status.anyOf[1] (Value): string. Whether Flint lets the account
-         * operate. `readiness` says whether payments and payouts are available. Value enum:
-         * "active", "suspended", "restricted", "closed". status.anyOf[2] (Value): null.
-         * support_email (Optional): string or null. Support email address shown to buyers, for
-         * example on receipts and checkout. support_email.anyOf[1] (Value): string. Support email
-         * address shown to buyers, for example on receipts and checkout. support_email.anyOf[2]
-         * (Value): null. support_phone (Optional): string or null. Support phone number shown to
-         * buyers, in international format such as +12125551234. support_phone.anyOf[1] (Value):
-         * string. Support phone number shown to buyers, in international format such as
-         * +12125551234. support_phone.anyOf[2] (Value): null. support_url (Optional): string or
-         * null. Support page shown to buyers. support_url.anyOf[1] (Value): string. Support page
-         * shown to buyers. support_url.anyOf[2] (Value): null. timezone (Optional): string or
-         * null. Business IANA time zone, such as America/New_York. If no zone is saved, GET
-         * /v1/merchant returns a zone inferred from live business geography when one is available,
-         * and omits the field otherwise. Existing resources keep their saved time zone.
-         * timezone.anyOf[1] (Value): string. Business IANA time zone, such as America/New_York. If
-         * no zone is saved, GET /v1/merchant returns a zone inferred from live business geography
-         * when one is available, and omits the field otherwise. Existing resources keep their
-         * saved time zone. timezone.anyOf[2] (Value): null. updated_at (Optional): string or null.
-         * RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Merchant version. Profile, status, and API version changes
-         * advance this version, including business name and business type changes synced from the
-         * payment provider. Payments account ownership changes also advance the version. Readiness
-         * updates alone do not. version.anyOf[1] (Value): integer. Merchant version. Profile,
-         * status, and API version changes advance this version, including business name and
-         * business type changes synced from the payment provider. Payments account ownership
-         * changes also advance the version. Readiness updates alone do not. Format: int64.
-         * minimum: 1. version.anyOf[2] (Value): null. website_url (Optional): string or null. The
-         * business's website. website_url.anyOf[1] (Value): string. The business's website.
-         * website_url.anyOf[2] (Value): null.
+         * set. email.anyOf[2] (Value): null. icon (Optional): {@link
+         * ImageAttachmentPreviousAttributes} or null. A square image, at least 128 by 128 pixels,
+         * shown where the store needs a small mark: browser tabs and compact headers.
+         * icon.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}. icon.anyOf[2] (Value):
+         * null. logo (Optional): {@link ImageAttachmentPreviousAttributes} or null. The merchant's
+         * public brand mark. logo.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
+         * logo.anyOf[2] (Value): null. merchant_id (Optional): string or null. Stable identifier
+         * of the merchant. merchant_id.anyOf[1] (Value): string. Stable identifier of the
+         * merchant. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
+         * metadata (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data.
+         * See `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
+         * MetadataMap}. metadata.anyOf[2] (Value): null. payments_account (Optional): {@link
+         * PaymentsAccountPreviousAttributes} or null. The account payments run on in the
+         * environment selected by the credential. payments_account.anyOf[1] (Value): {@link
+         * PaymentsAccountPreviousAttributes}. payments_account.anyOf[2] (Value): null. phone
+         * (Optional): string or null. The account's contact phone number, in international format
+         * such as +12125551234. phone.anyOf[1] (Value): string. The account's contact phone
+         * number, in international format such as +12125551234. phone.anyOf[2] (Value): null.
+         * readiness (Optional): {@link MerchantReadinessPreviousAttributes} or null. Whether the
+         * merchant can accept payments and receive payouts, and what is still needed.
+         * readiness.anyOf[1] (Value): {@link MerchantReadinessPreviousAttributes}.
+         * readiness.anyOf[2] (Value): null. status (Optional): string or null. Whether Flint lets
+         * the account operate. `readiness` says whether payments and payouts are available. Value
+         * enum: "active", "suspended", "restricted", "closed". status.anyOf[1] (Value): string.
+         * Whether Flint lets the account operate. `readiness` says whether payments and payouts
+         * are available. Value enum: "active", "suspended", "restricted", "closed".
+         * status.anyOf[2] (Value): null. support_email (Optional): string or null. Support email
+         * address shown to buyers, for example on receipts and checkout. support_email.anyOf[1]
+         * (Value): string. Support email address shown to buyers, for example on receipts and
+         * checkout. support_email.anyOf[2] (Value): null. support_phone (Optional): string or
+         * null. Support phone number shown to buyers, in international format such as
+         * +12125551234. support_phone.anyOf[1] (Value): string. Support phone number shown to
+         * buyers, in international format such as +12125551234. support_phone.anyOf[2] (Value):
+         * null. support_url (Optional): string or null. Support page shown to buyers.
+         * support_url.anyOf[1] (Value): string. Support page shown to buyers. support_url.anyOf[2]
+         * (Value): null. timezone (Optional): string or null. Business IANA time zone, such as
+         * America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from
+         * live business geography when one is available, and omits the field otherwise. Existing
+         * resources keep their saved time zone. timezone.anyOf[1] (Value): string. Business IANA
+         * time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a
+         * zone inferred from live business geography when one is available, and omits the field
+         * otherwise. Existing resources keep their saved time zone. timezone.anyOf[2] (Value):
+         * null. updated_at (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1]
+         * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Merchant
+         * version. Profile, status, and API version changes advance this version, including
+         * business name and business type changes synced from the payment provider. Payments
+         * account ownership changes also advance the version. Readiness updates alone do not.
+         * version.anyOf[1] (Value): integer. Merchant version. Profile, status, and API version
+         * changes advance this version, including business name and business type changes synced
+         * from the payment provider. Payments account ownership changes also advance the version.
+         * Readiness updates alone do not. Format: int64. minimum: 1. version.anyOf[2] (Value):
+         * null. website_url (Optional): string or null. The business's website.
+         * website_url.anyOf[1] (Value): string. The business's website. website_url.anyOf[2]
+         * (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -2097,15 +2113,16 @@ export type MerchantReadinessUpdatedMerchantEvent = (Exclude<MerchantWebhookEnve
              */
             "api_version_pinned_at"?: ((string) | (null));
             /**
-             * Previous API version, present while a supported rollback is available. anyOf[1]
-             * (Value): string. Previous API version, present while a supported rollback is
-             * available. anyOf[2] (Value): null.
+             * The previous API version after an upgrade. Present for up to 30 days while that
+             * version is supported. anyOf[1] (Value): string. The previous API version after an
+             * upgrade. Present for up to 30 days while that version is supported. anyOf[2]
+             * (Value): null.
              */
             "api_version_previous"?: ((string) | (null));
             /**
-             * When the 72-hour rollback offer expires. Explicit changes to any supported version
-             * remain available afterward. anyOf[1] (Value): string. When the 72-hour rollback
-             * offer expires. Explicit changes to any supported version remain available afterward.
+             * When the 30-day rollback offer expires. Explicit changes to any supported version
+             * remain available afterward. anyOf[1] (Value): string. When the 30-day rollback offer
+             * expires. Explicit changes to any supported version remain available afterward.
              * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "api_version_rollback_expires_at"?: ((string) | (null));
@@ -2496,129 +2513,3 @@ export type MerchantSignupTermsAcceptance = {
     /** The terms version accepted. */
     "merchant_terms_version": string;
 };
-/**
- * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
- * The platform terms oblige you to show it and to report real values.
- */
-export type MerchantSignupTermsAcceptanceRequest = {
-    /**
-     * The owner's browser IP address, IPv4 or IPv6. Request logs redact it. minLength: 2.
-     * maxLength: 64.
-     */
-    "ip_address": string;
-    /** Must equal the signup's `merchant_terms.version`. minLength: 1. */
-    "merchant_terms_version": string;
-    /**
-     * The owner's browser user agent, 1 to 1,024 characters. Request logs redact it. minLength: 1.
-     * maxLength: 1024.
-     */
-    "user_agent": string;
-};
-/**
- * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
- * The platform terms oblige you to show it and to report real values.
- */
-export type MerchantSignupTermsAcceptanceRequestInput = MerchantSignupTermsAcceptanceRequest;
-/**
- * The request body for: Cancel a merchant signup; Mint new authorization codes for a merchant
- * signup; Send a new merchant signup code.
- */
-export type MerchantSignupVersionRequestInput = LicenseKeyVersionRequestInput;
-/**
- * A completed merchant signup with the authorization codes to exchange for its grants' tokens. A
- * platform's request to create a merchant for an owner, who confirms it with a code Flint emails
- * them. Once verified, it is the record of the owner's consent, kept for as long as the merchant
- * exists.
- */
-export type MerchantSignupWithAuthorizationCodes = ({})
-    & (Exclude<MerchantSignup & object, readonly unknown[]>)
-    & ({
-    /**
-     * When the codes in this response expire, 5 minutes after they were minted. Present with them.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "authorization_codes_expire_at"?: string;
-    /**
-     * Exchange it at POST /v1/oauth/token for the live grant's tokens, with the code_verifier for
-     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
-     * live mode and the code was minted by this request. Single use. An idempotent replay
-     * withholds it: mint new codes with rotate-authorization-codes.
-     */
-    "live_authorization_code"?: string;
-    /**
-     * Exchange it at POST /v1/oauth/token for the test grant's tokens, with the code_verifier for
-     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
-     * test mode and the code was minted by this request. Single use. An idempotent replay
-     * withholds it: mint new codes with rotate-authorization-codes.
-     */
-    "test_authorization_code"?: string;
-});
-/** A response containing `MerchantSignupWithAuthorizationCodes` data. */
-export type MerchantSignupWithAuthorizationCodesResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A completed merchant
-     * signup with the authorization codes to exchange for its grants' tokens. A platform's request
-     * to create a merchant for an owner, who confirms it with a code Flint emails them. Once
-     * verified, it is the record of the owner's consent, kept for as long as the merchant exists.
-     */
-    "data": MerchantSignupWithAuthorizationCodes;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type MerchantSignupsCancelParams = (InputValue<MerchantSignupVersionRequestInput>);
-export type MerchantSignupsCreateParams = (InputValue<CreateMerchantSignupRequestInput>);
-export type MerchantSignupsGetParams = {};
-export type MerchantSignupsListParams = {
-    /**
-     * Return signups of this partner app. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
-     */
-    "partner_app_id"?: InputValue<string>;
-    /**
-     * Return signups with this external_reference_id. minLength: 1. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Return signups for this owner email, compared in lower case. Format: email. Example:
-     * "buyer@example.com".
-     */
-    "owner_email"?: InputValue<string>;
-    /**
-     * Return signups with any of these statuses. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "pending", "completed", "expired", "canceled". Value enum:
-     * "pending", "completed", "expired", "canceled". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "pending", "completed", "expired", "canceled". anyOf[1][] (Value): string. Value
-     * enum: "pending", "completed", "expired", "canceled". anyOf[2] (Value): string. Value enum:
-     * "pending", "completed", "expired", "canceled".
-     */
-    "status"?: InputValue<("pending" | "completed" | "expired" | "canceled")
-        | readonly ("pending" | "completed" | "expired" | "canceled")[]>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-};
-export type MerchantSignupsResendCodeParams = MerchantSignupsCancelParams;
-export type MerchantSignupsRotateAuthorizationCodesParams = MerchantSignupsCancelParams;

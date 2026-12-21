@@ -32,7 +32,7 @@ Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
 
 Positive refund amount you confirmed for this quantity after tax and adjustments, in the refund's currency. Requires quantity. A mismatch returns 409 VERSION_CONFLICT with the current amount in details[].current_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](CapturePaymentIntentRequest.md#capturepaymentintentrequestsplitsamount_money).
+Field definitions: [shared fields](BalanceReservePolicy.md#balancereservepolicyamount_money).
 
 ### RefundLineItem.tax_adjustment_reason
 

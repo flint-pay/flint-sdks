@@ -41,11 +41,9 @@ export type {
     PromotionCodesSummaryPreviousAttributes,
     Promotion,
     PromotionApplicationMethod,
-    PromotionPercentOffMethod,
     PromotionAmountOffMethod,
     PromotionBuyXGetYMethod,
-    PromotionCombinesWith,
-    PromotionExclusivity
+    PromotionCombinesWith
 } from '../declarations/types-63.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -55,6 +53,7 @@ export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, Meta
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type {
+    PromotionPercentOffMethod,
     PromotionRuleGroup,
     PromotionRule,
     PromotionRuleValue,
@@ -62,6 +61,7 @@ export type {
     PromotionRecurrenceOnce,
     PromotionRecurrenceRepeating,
     PromotionRecurrenceForever,
+    PromotionExclusivity,
     PromotionSchedule
 } from '../declarations/types-64.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
@@ -69,7 +69,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdatePromotionCodeRequestInput } from '../declarations/types-84.js';
 export type { CategoriesDeleteParams } from '../declarations/types-6.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreatePromotionCodeRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdatePromotionCodeRequest } from '../declarations/types-102.js';

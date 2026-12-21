@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# BuyerCustomerInput to BuyerRefundInput
+# BuyerCheckoutSessionInput to BuyerPaymentIntentInput
 
+- [BuyerCheckoutSessionInput](BuyerCheckoutSessionInput.md)
+- [BuyerCheckoutSessionLaunchInput](BuyerCheckoutSessionLaunchInput.md)
+- [BuyerCheckoutSessionLaunchResponseInput](BuyerCheckoutSessionLaunchResponseInput.md)
+- [BuyerCheckoutSessionWithSecretInput](BuyerCheckoutSessionWithSecretInput.md)
+- [BuyerCreateReturnPreviewRequestInput](BuyerCreateReturnPreviewRequestInput.md)
+- [BuyerCreateReturnPreviewRequestEligibilityInput](BuyerCreateReturnPreviewRequestEligibilityInput.md)
+- [BuyerCreateReturnPreviewRequestResolutionInput](BuyerCreateReturnPreviewRequestResolutionInput.md)
+- [BuyerCreateReturnRequestInput](BuyerCreateReturnRequestInput.md)
+- [BuyerCreateReturnResolutionPreviewRequestInput](BuyerCreateReturnResolutionPreviewRequestInput.md)
+- [BuyerCreditNoteInput](BuyerCreditNoteInput.md)
+- [BuyerCreditNoteListResponseInput](BuyerCreditNoteListResponseInput.md)
+- [BuyerCreditNoteResponseInput](BuyerCreditNoteResponseInput.md)
 - [BuyerCustomerInput](BuyerCustomerInput.md)
 - [BuyerCustomerDeletionRequestInput](BuyerCustomerDeletionRequestInput.md)
 - [BuyerCustomerDeletionRequestListResponseInput](BuyerCustomerDeletionRequestListResponseInput.md)
@@ -90,16 +102,4 @@
 - [BuyerPaymentCollectionStripeElementsInput](BuyerPaymentCollectionStripeElementsInput.md)
 - [BuyerPaymentErrorSummaryInput](BuyerPaymentErrorSummaryInput.md)
 - [BuyerPaymentIntentInput](BuyerPaymentIntentInput.md)
-- [BuyerPaymentIntentListResponseInput](BuyerPaymentIntentListResponseInput.md)
-- [BuyerPaymentIntentResponseInput](BuyerPaymentIntentResponseInput.md)
-- [BuyerPaymentMethodInput](BuyerPaymentMethodInput.md)
-- [BuyerPaymentMethodListResponseInput](BuyerPaymentMethodListResponseInput.md)
-- [BuyerPaymentMethodResponseInput](BuyerPaymentMethodResponseInput.md)
-- [BuyerPaymentMethodWithSetupInput](BuyerPaymentMethodWithSetupInput.md)
-- [BuyerPaymentRefundInput](BuyerPaymentRefundInput.md)
-- [BuyerPaymentRefundPreviousAttributesInput](BuyerPaymentRefundPreviousAttributesInput.md)
-- [BuyerPricePreviewInput](BuyerPricePreviewInput.md)
-- [BuyerPricePreviewLineInput](BuyerPricePreviewLineInput.md)
-- [BuyerPricePreviewResponseInput](BuyerPricePreviewResponseInput.md)
-- [BuyerRefundInput](BuyerRefundInput.md)
 

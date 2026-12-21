@@ -67,7 +67,7 @@ Response model.
 | `remaining_cycles` | Optional | integer or null | Charges left for a cycle limit, bounded by an earlier scheduled cancellation. Null when there is no cycle limit or the subscription is canceled. `remaining_cycles`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesremaining_cycles). |
 | `remaining_prepaid_deliveries` | Optional | integer or null | Paid deliveries whose delivery order Flint hasn't created yet. A paid period starts with deliveries_per_period minus one. When delivery_hold is present and this count is positive, fixing delivery releases an already-paid delivery with shipping waived and no new charge. A next_renewal preview still estimates the next paid billing cycle. Skips, holds, and pauses consume none. Frozen on cancellation. An automatic refund after customer deletion can cover prepaid deliveries from a charge Flint was still recording when the subscription was canceled. `remaining_prepaid_deliveries`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesremaining_prepaid_deliveries). |
 | `resume_requested_at` | Optional | string or null | When Flint accepted a pending resume request. Set only while paused with a resume Flint has not applied yet. Clears when Flint resumes the subscription or refuses the request. `null` when the subscription isn't paused or no resume request is pending. `resume_requested_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesresume_requested_at). |
-| `scheduled_cancel_at` | Optional | string or null | When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. `scheduled_cancel_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesscheduled_cancel_at). |
+| `scheduled_cancel_at` | Optional | string or null | When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. `scheduled_cancel_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesscheduled_cancel_at). |
 | `scheduled_plan_change` | Optional | [SubscriptionScheduledPlanChangePreviousAttributes](../models/SubscriptionScheduledPlanChangePreviousAttributes.md#subscriptionscheduledplanchangepreviousattributes) or null | Frozen target terms for the next charged renewal. Null when no plan change is scheduled. Cancel with scheduled_plan_change: null on PATCH; replace through change-plan. `scheduled_plan_change`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesscheduled_plan_change). |
 | `scheduled_promotions` | Optional | Array of [SubscriptionPromotionPreviousAttributes](../models/SubscriptionPromotionPreviousAttributes.md#subscriptionpromotionpreviousattributes) or null | Attached promotions whose first_cycle is after the next charged cycle, completed_cycles + 1. Always present; empty when no promotions are scheduled. `scheduled_promotions`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesscheduled_promotions). |
 | `scheduled_resume_at` | Optional | string or null | When a pause with a length (pause_duration_cycles) resumes on its own: that many delivery intervals after paused_at on a prepaid subscription, or billing intervals otherwise. Null when the subscription is not paused or the pause has no length, such as a pause until you resume it or the pause Flint starts when a delivery hold runs out. `scheduled_resume_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesscheduled_resume_at). |
@@ -109,6 +109,7 @@ Why billing is delayed, with the first detection time. Flint retries automatical
 | `detected_at` | Conditional | string or null | When Flint first detected this billing hold. `detected_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1detected_at). |
 | `reason` | Conditional | string or null | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: [7 declared values](#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-reason-values). `reason`: [declared alternatives](../models/SubscriptionBillingHoldPreviousAttributes.md#subscriptionbillingholdpreviousattributesreason). |
 | `retry_at` | Conditional | string or null | When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. `retry_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1retry_at). |
+| `started_at` | Conditional | string or null | When Flint first detected this billing hold. `started_at`: [declared alternatives](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1detected_at). |
 
 #### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold reason values
 
@@ -124,13 +125,13 @@ Why billing is delayed, with the first detection time. Flint retries automatical
 
 anyOf SubscriptionBillingHoldPreviousAttributes.
 
-- Optional: `detected_at`, `reason`, `retry_at`.
+- Optional: `detected_at`, `reason`, `retry_at`, `started_at`.
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 2
 
 anyOf variant 2.
 
-- Undeclared: `detected_at`, `reason`, `retry_at`.
+- Undeclared: `detected_at`, `reason`, `retry_at`, `started_at`.
 - Value shape: null. Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.detected_at
@@ -164,6 +165,10 @@ anyOf variant 1: When Flint next plans to retry a temporary billing issue, when 
 anyOf variant 2.
 
 - Value shape: null. When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. 
+
+### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.started_at
+
+Declared alternatives: [SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_hold variant 1.detected_at](../models/SubscriptionActivatedMerchantEventDataPreviousAttributes.md#subscriptionactivatedmerchanteventdatapreviousattributesbilling_hold-variant-1detected_at).
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.billing_interval
 
@@ -1141,15 +1146,15 @@ anyOf variant 2.
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.scheduled_cancel_at variant 1
 
-anyOf variant 1: When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available..
+anyOf variant 1: When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available..
 
-- Value shape: string. When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. Format: `date-time`. 
+- Value shape: string. When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. Format: `date-time`. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.scheduled_cancel_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. 
+- Value shape: null. When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. 
 
 ### SubscriptionActivatedMerchantEventDataPreviousAttributes.scheduled_plan_change
 

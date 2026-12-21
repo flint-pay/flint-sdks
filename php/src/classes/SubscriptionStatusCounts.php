@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read int $active_count
- * @property-read int $billing_hold_count
+ * @property-read ?int $billing_hold_count
  * @property-read int $canceled_count
  * @property-read int $canceling_count
  * @property-read int $incomplete_count
@@ -13,7 +13,7 @@ namespace Flint;
  * @property-read int $trialing_count
  * Presence-aware response; omitted optional fields return null. */
 final class SubscriptionStatusCounts extends Model {
-    /** @param array{'active_count': int, 'billing_hold_count': int, 'canceled_count': int, 'canceling_count': int, 'incomplete_count': int, 'past_due_count': int, 'paused_count': int, 'scheduled_count': int, 'trialing_count': int, ...}|object $values */
+    /** @param array{'active_count': int, 'billing_hold_count'?: int, 'canceled_count': int, 'canceling_count': int, 'incomplete_count': int, 'past_due_count': int, 'paused_count': int, 'scheduled_count': int, 'trialing_count': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SubscriptionStatusCounts')); }
     /** Active subscriptions across currencies, excluding subscriptions scheduled to cancel or on billing hold. Format: int64.
      * @return int
@@ -21,9 +21,9 @@ final class SubscriptionStatusCounts extends Model {
     public function getActiveCount(): int { return $this->get('active_count'); }
     public function hasActiveCount(): bool { return $this->has('active_count'); }
     /** Active subscriptions across currencies with billing on hold or being retried, excluding subscriptions scheduled to cancel. Format: int64.
-     * @return int
+     * @return ?int
      */
-    public function getBillingHoldCount(): int { return $this->get('billing_hold_count'); }
+    public function getBillingHoldCount(): ?int { return $this->get('billing_hold_count'); }
     public function hasBillingHoldCount(): bool { return $this->has('billing_hold_count'); }
     /** Current subscriptions with this status, across currencies. Selected by current subscription status, independent of the requested half-open period. Format: int64.
      * @return int

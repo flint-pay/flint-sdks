@@ -1,10 +1,10 @@
-import { d10774 as c0, d10787 as c2, d10788 as c3 } from '../descriptors/data/508.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d9438 as c1 } from '../descriptors/data/429.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d10774 as d10774 } from '../descriptors/data/508.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d10813 as c0, d10825 as c1, d10826 as c2 } from '../descriptors/data/510.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9475 as c3 } from '../descriptors/data/431.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d10813 as d10813 } from '../descriptors/data/510.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10774;
+const read = d10813;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["OrderHandoverRequest"]:c0(),["SharedCodec209"]:c1(),["SharedCodec2184"]:c2(),["SharedCodec2185"]:c3()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["OrderHandoverRequest"]:c0(),["SharedCodec2205"]:c1(),["SharedCodec2206"]:c2(),["SharedCodec229"]:c3()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeOrderHandoverRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

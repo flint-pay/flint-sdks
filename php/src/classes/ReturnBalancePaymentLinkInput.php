@@ -6,7 +6,7 @@ namespace Flint;
  * @property-read string $url
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnBalancePaymentLinkInput extends Model {
-    /** @param array{'expires_at': string|\DateTimeInterface, 'url': string, ...}|object $values */
+    /** @param array{'expires_at': string|\DateTimeInterface, 'url'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnBalancePaymentLinkInput')); }
     /** When the link expires. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -14,7 +14,7 @@ final class ReturnBalancePaymentLinkInput extends Model {
      */
     public function getExpiresAt(): string|\DateTimeInterface { return $this->get('expires_at'); }
     public function hasExpiresAt(): bool { return $this->has('expires_at'); }
-    /** The hosted exchange payment link to share with the buyer. Format: uri. Example: "https://example.com/receipt".
+    /** The hosted exchange payment link to share with the buyer. Omitted when another credential replays the request. Format: uri. Example: "https://example.com/receipt".
      * @return string
      * @throws SdkError When url is omitted; use hasUrl() or valueOrDefault().
      */

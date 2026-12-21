@@ -57,12 +57,12 @@ export type {
     CreateGiftCardRedemptionRequestAutomaticInput,
     CreateGiftCardRedemptionRequestManualInput
 } from '../declarations/types-11.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export {
     makeCreateGiftCardRedemptionRequest,
     makeCreateGiftCardRedemptionRequestAutomatic,
     makeCreateGiftCardRedemptionRequestManual
-} from '../declarations/types-89.js';
+} from '../declarations/types-90.js';
 export { makeGiftCardVersionRequest } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface GiftCardRedemptionsResource {

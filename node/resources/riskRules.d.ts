@@ -1,8 +1,9 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { RiskAttributeRegistry, RiskAttributeRegistryResponse, RiskRule } from '../declarations/types-72.js';
+import type { RiskAttributeRegistry, RiskAttributeRegistryResponse } from '../declarations/types-72.js';
 import type {
+    RiskRule,
     RiskRuleListResponse,
     RiskRuleResponse,
     RiskRulesCreateParams,
@@ -29,41 +30,41 @@ export type {
 } from '../runtime.js';
 export type {
     RiskRulesCreateParams,
+    RiskRule,
     RiskRuleResponse,
     RiskRulesDeleteParams,
     RiskRulesGetParams,
     RiskRulesGetAttributesParams,
     RiskRulesListParams,
     RiskRuleListResponse,
-    RiskRulesUpdateParams
-} from '../declarations/types-73.js';
-export type { RequestOptions } from '../declarations/types-67.js';
-export type {
-    RiskRule,
-    RiskAttributeRegistry,
-    RiskAttributeRegistryResponse,
+    RiskRulesUpdateParams,
     RiskPredicateNodeRequestInput,
-    RiskPredicateNodeAllRequestInput,
-    RiskPredicateNodeAnyRequestInput,
     RiskPredicateNodeNotRequestInput,
-    RiskPredicateNodeComparisonRequestInput,
     RiskPredicateNodeMoneyComparisonRequestInput,
     RiskPredicateNodeInRequestInput,
     RiskPredicateNodeInListRequestInput,
     RiskPredicateNodeIsMissingRequestInput,
     RiskRuleIssue,
+    RiskPredicateNodeNot,
+    RiskPredicateNodeMoneyComparison,
+    RiskPredicateNodeIsMissing
+} from '../declarations/types-73.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type {
+    RiskAttributeRegistry,
+    RiskAttributeRegistryResponse,
+    RiskPredicateNodeAllRequestInput,
+    RiskPredicateNodeAnyRequestInput,
+    RiskPredicateNodeComparisonRequestInput,
     RiskPredicateNode,
     RiskPredicateNodeAll,
     RiskPredicateNodeAny,
-    RiskPredicateNodeNot,
     RiskPredicateNodeComparison,
-    RiskPredicateNodeMoneyComparison,
     RiskPredicateNodeIn,
     RiskPredicateNodeInList,
-    RiskPredicateNodeIsMissing,
     RiskAttribute
 } from '../declarations/types-72.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateRiskRuleRequestInput } from '../declarations/types-15.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
@@ -72,8 +73,8 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateRiskRuleRequestInput } from '../declarations/types-84.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateRiskRuleRequest } from '../declarations/types-91.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
+export { makeCreateRiskRuleRequest } from '../declarations/types-92.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeRiskPredicateNodeAllRequest,
@@ -86,7 +87,7 @@ export {
     makeRiskPredicateNodeNotRequest,
     makeRiskPredicateNodeRequest
 } from '../declarations/types-100.js';
-export { makeUpdateRiskRuleRequest } from '../declarations/types-102.js';
+export { makeUpdateRiskRuleRequest } from '../declarations/types-103.js';
 export interface RiskRulesResource {
     /**
  * Creates a rule that applies from the next payment attempt. Flint validates the predicate and

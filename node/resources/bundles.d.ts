@@ -1,17 +1,13 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
+import type { Bundle, BundleComponent, BundleComponentListResponse, BundleListResponse, BundleResponse } from '../declarations/types-1.js';
 import type {
-    Bundle,
-    BundleComponent,
-    BundleComponentListResponse,
-    BundleListResponse,
-    BundleResponse,
     BundlesCreateParams,
     BundlesDeleteParams,
     BundlesGetParams,
     BundlesListComponentsParams,
     BundlesListParams,
     BundlesUpdateParams
-} from '../declarations/types-1.js';
+} from '../declarations/types-2.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -31,24 +27,26 @@ export type {
 } from '../runtime.js';
 export type {
     BundlesCreateParams,
-    Bundle,
-    BundleResponse,
     BundlesDeleteParams,
     BundlesGetParams,
     BundlesListComponentsParams,
+    BundlesListParams,
+    BundlesUpdateParams
+} from '../declarations/types-2.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    Bundle,
+    BundleResponse,
     BundleComponentListResponse,
     BundleComponent,
-    BundlesListParams,
     BundleListResponse,
-    BundlesUpdateParams,
     AuthMode,
     BundleComponentVariantSummary
 } from '../declarations/types-1.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateBundleRequestInput, CreateBundleComponentRequestInput, CreateBundleComponentRequest } from '../declarations/types-9.js';
-export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput } from '../declarations/types-33.js';
+export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment } from '../declarations/types-33.js';
 export type {
     MetadataRequestInput,
     MetadataMap,
@@ -63,7 +61,6 @@ export type {
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { CategoryReference } from '../declarations/types-6.js';
-export type { ImageAttachment } from '../declarations/types-32.js';
 export type { InventoryAvailability } from '../declarations/types-34.js';
 export type { InventoryRoutingSource } from '../declarations/types-36.js';
 export type { TextModifierConfig } from '../declarations/types-81.js';
@@ -71,10 +68,10 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { SelectedProductOption } from '../declarations/types-73.js';
 export type { UpdateBundleRequestInput, UpdateBundleComponentRequestInput, UpdateBundleComponentRequest } from '../declarations/types-82.js';
-export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-88.js';
+export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-89.js';
 export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-94.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-101.js';
+export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-102.js';
 export interface BundlesResource {
     /**
  * Creates a bundle: several product variants sold as one line at a single price. Send `name` and

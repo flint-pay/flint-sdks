@@ -11,6 +11,7 @@ Request input.
 | `address_advisories` | Optional | Array of [DeliveryAddressAdvisoryResourcePreviousAttributesInput](../models/DeliveryAddressAdvisoryResourcePreviousAttributesInput.md#deliveryaddressadvisoryresourcepreviousattributesinput) or null | Buyer-actionable address verification results that affected this choice group. A suggested_address is an explicit correction the buyer may confirm; Flint does not apply it silently. `address_advisories`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputaddress_advisories). |
 | `allowed_types` | Optional | Array of string or null | Delivery types permitted by this group's items. `allowed_types`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputallowed_types). |
 | `availability_status` | Optional | string or null | Whether this group has a delivery option the buyer can choose. Values: `"ready"`, `"needs_input"`, `"unavailable"`. `availability_status`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputavailability_status). |
+| `buyer_reasons` | Optional | Array of string or null | Buyer-safe reasons a choice group has no available option. Groups with an available option contribute no reasons. Merchant configuration details are never included. Items values: [9 declared values](#deliveryquotechoicegroupresourcepreviousattributesinput-buyer_reasons--values). `buyer_reasons`: [declared alternatives](../models/CheckoutDerivedDeliveryResourcePreviousAttributesInput.md#checkoutderiveddeliveryresourcepreviousattributesinputbuyer_reasons). |
 | `candidate_outcomes` | Optional | Map of [DeliveryCandidateOutcomeResourcePreviousAttributesInput](../models/DeliveryCandidateOutcomeResourcePreviousAttributesInput.md#deliverycandidateoutcomeresourcepreviousattributesinput) or null | Evaluation result for each candidate delivery method, keyed by its method ID. `candidate_outcomes`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputcandidate_outcomes). |
 | `delivery_choice_group_id` | Optional | string or null | Identifier used to choose one option for this group. `delivery_choice_group_id`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputdelivery_choice_group_id). |
 | `evaluation_status` | Optional | string or null | How completely Flint evaluated the group's candidate delivery methods. Values: `"complete"`, `"incomplete"`, `"degraded"`. `evaluation_status`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputevaluation_status). |
@@ -22,6 +23,18 @@ Request input.
 | `pickup_unavailable` | Optional | boolean or null | The requested pickup Location or the order's fixed inventory Location cannot be served by this group's pickup methods. `pickup_unavailable`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputpickup_unavailable). |
 | `previously_selected_delivery_method_id` | Optional | string or null | Method chosen for this group in the previous selection. Omitted when there is none. `previously_selected_delivery_method_id`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputpreviously_selected_delivery_method_id). |
 | `stable_key` | Optional | string or null | Identifies the same group across quotes for the same delivery demands and compatible delivery types. It can change when the grouping inputs change. `stable_key`: [declared alternatives](../models/DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.md#deliveryquotechoicegroupresourcepreviousattributesinputstable_key). |
+
+#### DeliveryQuoteChoiceGroupResourcePreviousAttributesInput buyer_reasons [] values
+
+- `"address_required"`
+- `"address_incomplete"`
+- `"address_needs_review"`
+- `"country_not_served"`
+- `"outside_delivery_area"`
+- `"no_pickup_location_nearby"`
+- `"unavailable_for_these_items"`
+- `"temporarily_unavailable"`
+- `"out_of_stock"`
 
 ### DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.address_advisories
 
@@ -64,6 +77,10 @@ anyOf variant 1: Whether this group has a delivery option the buyer can choose..
 anyOf variant 2.
 
 - Value shape: null. Whether this group has a delivery option the buyer can choose. 
+
+### DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.buyer_reasons
+
+Declared alternatives: [CheckoutDerivedDeliveryResourcePreviousAttributesInput.buyer_reasons](../models/CheckoutDerivedDeliveryResourcePreviousAttributesInput.md#checkoutderiveddeliveryresourcepreviousattributesinputbuyer_reasons).
 
 ### DeliveryQuoteChoiceGroupResourcePreviousAttributesInput.candidate_outcomes
 

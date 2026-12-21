@@ -1,12 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type {
-    PaymentSplit,
-    PaymentSplitListResponse,
-    PaymentSplitResponse,
-    PaymentSplitsGetParams,
-    PaymentSplitsListParams
-} from '../declarations/types-59.js';
+import type { PaymentSplit, PaymentSplitListResponse } from '../declarations/types-59.js';
+import type { PaymentSplitResponse, PaymentSplitsGetParams, PaymentSplitsListParams } from '../declarations/types-60.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -23,16 +18,10 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type {
-    PaymentSplitsGetParams,
-    PaymentSplit,
-    PaymentSplitResponse,
-    PaymentSplitsListParams,
-    PaymentSplitListResponse,
-    PaymentSplitReversal
-} from '../declarations/types-59.js';
+export type { PaymentSplitsGetParams, PaymentSplitResponse, PaymentSplitsListParams, PaymentSplitReversal } from '../declarations/types-60.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type { PaymentSplit, PaymentSplitListResponse } from '../declarations/types-59.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';

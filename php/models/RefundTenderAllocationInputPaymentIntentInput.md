@@ -18,5 +18,5 @@ Request input.
 
 Amount to refund to this tender. Above zero. For a gift card redemption it is in USD. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](TippingSettingsSmartTipMoneyOptionsItem.md#tippingsettingssmarttipmoneyoptionsitem).
+Field definitions: [shared fields](BalanceReservePolicyRollingAmountMoney.md#balancereservepolicyrollingamountmoney).
 

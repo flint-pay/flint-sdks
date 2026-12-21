@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Package } from '../declarations/types-53.js';
 import type {
+    Package,
     PackageItem,
     PackageItemListResponse,
     PackageItemResponse,
@@ -44,6 +44,7 @@ export type {
 } from '../runtime.js';
 export type {
     PackagesCreateParams,
+    Package,
     PackageResponse,
     PackagesCreateItemParams,
     PackageItem,
@@ -68,8 +69,7 @@ export type {
     PackagesVoidParams
 } from '../declarations/types-54.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { Package } from '../declarations/types-53.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreatePackageRequestInput,
@@ -80,7 +80,6 @@ export type {
 export type { DimensionsRequestInput, Dimensions } from '../declarations/types-27.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-71.js';
-export type { WeightRequestInput, Weight } from '../declarations/types-86.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { ExpandedOrderSummary } from '../declarations/types-28.js';
@@ -89,7 +88,7 @@ export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { MoneyValue, NextAction } from '../declarations/types-49.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
-export type { SettlementAmounts } from '../declarations/types-73.js';
+export type { SettlementAmounts } from '../declarations/types-74.js';
 export type { ReturnHandoffRequirementLineItem } from '../declarations/types-69.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
@@ -106,8 +105,12 @@ export type {
 export type { UpdatePackageRequestInput, UpdatePackageItemRequestInput } from '../declarations/types-83.js';
 export type { VoidPackageRequestInput } from '../declarations/types-85.js';
 export type { FulfillmentEventsGetParams } from '../declarations/types-29.js';
-export { makeCreatePackageItemRequest, makeCreatePackageRequest } from '../declarations/types-90.js';
-export { makeCreatePackageRequestCreated, makeCreatePackageRequestShipped } from '../declarations/types-91.js';
+export {
+    makeCreatePackageItemRequest,
+    makeCreatePackageRequest,
+    makeCreatePackageRequestCreated,
+    makeCreatePackageRequestShipped
+} from '../declarations/types-91.js';
 export { makeDimensionsRequest } from '../declarations/types-94.js';
 export {
     makeMarkPackageDeliveredRequest,

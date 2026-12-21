@@ -12,9 +12,9 @@ Request input.
 | `applied_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Amount the discount took off. It is less than `amount_money` when a limit applies, such as a discount that would take the order below zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `customer_facing_name` | Optional | string | Name the buyer sees for the discount. |
 | `discount_class` | Optional | string | Which part of the order the discount reduces. Values: `"order"`, `"line_item"`, `"service_charge"`. |
-| `loyalty_account_id` | Required | string or null | The loyalty account charged for the reward. Null when another discount source was used. Example: `"lya_01KEZF7C00RBTT7GJAWBT2GDH2"`. |
-| `loyalty_points` | Required | integer or null | The reward's points cost when it was applied. Null when another discount source was used. Format: `int64`. |
-| `loyalty_reward_id` | Required | string or null | The applied reward. Null when another discount source was used. Example: `"lyr_01KEZF7C00GZKT1QDMQAHRE08N"`. |
+| `loyalty_account_id` | Optional | string or null | The loyalty account charged for the reward. Null when another discount source was used. Example: `"lya_01KEZF7C00RBTT7GJAWBT2GDH2"`. |
+| `loyalty_points` | Optional | integer or null | The reward's points cost when it was applied. Null when another discount source was used. Format: `int64`. |
+| `loyalty_reward_id` | Optional | string or null | The applied reward. Null when another discount source was used. Example: `"lyr_01KEZF7C00GZKT1QDMQAHRE08N"`. |
 | `order_charge_ids` | Required | Array of string | IDs of the charges this discount reduces. Items: Example: `"och_01KEZF7C00XX8AKACP0GHKFWWT"`. |
 | `order_discount_id` | Required | string | Order discount ID. It starts with ad_. Pass it to POST /v1/orders/{order_id}/discounts/remove to remove the discount. Example: `"ad_01KEZF7C00T30DH97GR0A9BF31"`. |
 | `order_id` | Required | string | ID of the order the discount applies to. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |

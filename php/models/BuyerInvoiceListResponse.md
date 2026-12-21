@@ -35,6 +35,10 @@ Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.
 
 Field definitions: [BuyerInvoiceResponse.data.balance_rows[]](../models/BuyerInvoiceResponse.md#buyerinvoiceresponsedatabalance_rows).
 
+### BuyerInvoiceListResponse.data[].last_payment_error
+
+Field definitions: [BuyerInvoiceResponse.data.last_payment_error](../models/BuyerInvoiceResponse.md#buyerinvoiceresponsedatalast_payment_error).
+
 ### BuyerInvoiceListResponse.data[].late_fees[]
 
 Field definitions: [BuyerInvoiceResponse.data.late_fees[]](../models/BuyerInvoiceResponse.md#buyerinvoiceresponsedatalate_fees).

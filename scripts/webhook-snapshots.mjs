@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 
 const prefix = "#/components/schemas/";
@@ -12,6 +13,7 @@ const webhookOnly = new Set([
   "WebhookPaymentIntent",
   "WebhookProduct",
   "WebhookProductVariant",
+  "WebhookReturnResolution",
   "WebhookSubscription",
 ]);
 const historicalOptionalKeys = new Set([
@@ -155,6 +157,14 @@ export function projectWebhookSnapshots(schemas) {
 
 export function webhookConfigPath(root) {
   const api = JSON.parse(readFileSync(join(root, "spec/openapi.json"), "utf8"));
+  // Baseline generation reads the profile from the release being rebuilt.
+  const bridgePath = join(root, "spec/profiles/phase-a-bridge.mjs");
+  const bridgeOverrides = {};
+  if (existsSync(bridgePath)) {
+    const { applyPhaseABridge } = createRequire(import.meta.url)(bridgePath);
+    applyPhaseABridge(api);
+    bridgeOverrides["/paths/~1v1~1payment-intents/get/parameters"] = api.paths["/v1/payment-intents"].get.parameters;
+  }
   const schemas = api.components.schemas;
   // Express the refund dependencies with conditionals the generator accepts.
   for (const name of ["CreateRefundRequestAmount", "CreateRefundRequestFull"]) {
@@ -190,7 +200,10 @@ export function webhookConfigPath(root) {
   mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, snapshotProfile), JSON.stringify({
     include: [],
-    overrides: { "/components/schemas": projectWebhookSnapshots(schemas) },
+    overrides: {
+      "/components/schemas": projectWebhookSnapshots(schemas),
+      ...bridgeOverrides,
+    },
   }));
   writeFileSync(path, JSON.stringify(config));
   return path;

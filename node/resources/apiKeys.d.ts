@@ -55,13 +55,13 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateAPIKeyRequestInput } from '../declarations/types-82.js';
+export { makeConfigurationVersionRequest } from '../declarations/types-88.js';
 export {
-    makeConfigurationVersionRequest,
     makeCreateAPIKeyRequest,
     makeCreateAPIKeyRequestFull,
     makeCreateAPIKeyRequestReadOnly,
     makeCreateAPIKeyRequestRestricted
-} from '../declarations/types-88.js';
+} from '../declarations/types-89.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateAPIKeyRequest } from '../declarations/types-101.js';
 export interface ApiKeysResource {

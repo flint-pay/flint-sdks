@@ -12,10 +12,11 @@ namespace Flint;
  * @property-read bool $payouts_enabled
  * @property-read array<array-key, SignedMoneyInput|array<array-key, mixed>|\stdClass>|\stdClass $pending_by_source_type
  * @property-read SignedMoneyInput|array<array-key, mixed>|\stdClass $pending_money
+ * @property-read BalanceReserveInput|array<array-key, mixed>|\stdClass $reserve
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $reserve_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class BalanceInput extends Model {
-    /** @param array{'available_by_source_type'?: array<array-key, SignedMoneyInput|array<array-key, mixed>|\stdClass>|\stdClass, 'available_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'balance_id': string, 'currency': string, 'held_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'observed_at': string|\DateTimeInterface, 'payouts_enabled': bool, 'pending_by_source_type'?: array<array-key, SignedMoneyInput|array<array-key, mixed>|\stdClass>|\stdClass, 'pending_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'reserve_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'available_by_source_type'?: array<array-key, SignedMoneyInput|array<array-key, mixed>|\stdClass>|\stdClass, 'available_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'balance_id': string, 'currency': string, 'held_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'observed_at': string|\DateTimeInterface, 'payouts_enabled': bool, 'pending_by_source_type'?: array<array-key, SignedMoneyInput|array<array-key, mixed>|\stdClass>|\stdClass, 'pending_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'reserve'?: BalanceReserveInput|array<array-key, mixed>|\stdClass, 'reserve_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BalanceInput')); }
     /** Signed available amounts grouped by balance source type. Keys are an open set; US accounts use card and bank_account. When supplied as a complete breakdown, entries sum to available_money. Active payout holds reduce both available_money and one source entry by the same amount. A payout with no recorded source type uses card. A hold whose source is absent from the map uses the largest source amount, with ties broken by source name. * (Value): {@see SignedMoneyInput}. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return array<array-key, SignedMoneyInput|array<array-key, mixed>|\stdClass>|\stdClass
@@ -77,7 +78,13 @@ final class BalanceInput extends Model {
      */
     public function getPendingMoney(): mixed { return $this->get('pending_money'); }
     public function hasPendingMoney(): bool { return $this->has('pending_money'); }
-    /** Amount held in reserve. It doesn't overlap available_money or held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds. The Flint-managed reserve for this balance currency.
+     * @return BalanceReserveInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When reserve is omitted; use hasReserve() or valueOrDefault().
+     */
+    public function getReserve(): mixed { return $this->get('reserve'); }
+    public function hasReserve(): bool { return $this->has('reserve'); }
+    /** Total amount held in reserve, including reserve.reserved_money when present. Separate from available_money and held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When reserve_money is omitted; use hasReserveMoney() or valueOrDefault().
      */

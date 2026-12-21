@@ -5,11 +5,9 @@ import type {
     InventoryItemListResponse,
     InventoryItemResponse,
     InventoryItemsCreateParams,
-    InventoryItemsDeleteParams,
-    InventoryItemsGetParams,
-    InventoryItemsListParams,
-    InventoryItemsUpdateParams
+    InventoryItemsDeleteParams
 } from '../declarations/types-34.js';
+import type { InventoryItemsGetParams, InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-35.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -31,15 +29,13 @@ export type {
     InventoryItem,
     InventoryItemResponse,
     InventoryItemsDeleteParams,
-    InventoryItemsGetParams,
-    InventoryItemsListParams,
     InventoryItemListResponse,
-    InventoryItemsUpdateParams,
     InventoryBackorderPolicyRequestInput,
     InventoryAllocationPoliciesDeleteParams,
     InventoryBackorderPolicyRequest
 } from '../declarations/types-34.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type { InventoryItemsGetParams, InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-35.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateInventoryItemRequestInput, CreateInventoryBackorderPolicyRequestInput } from '../declarations/types-11.js';
@@ -49,10 +45,10 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { UpdateInventoryItemRequestInput } from '../declarations/types-82.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { UpdateInventoryItemRequestInput } from '../declarations/types-83.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateInventoryBackorderPolicyRequest, makeCreateInventoryItemRequest } from '../declarations/types-90.js';
-export { makeInventoryBackorderPolicyRequest } from '../declarations/types-94.js';
+export { makeInventoryBackorderPolicyRequest } from '../declarations/types-95.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateInventoryItemRequest } from '../declarations/types-102.js';
 export interface InventoryItemsResource {

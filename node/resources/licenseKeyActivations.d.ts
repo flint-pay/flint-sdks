@@ -43,7 +43,7 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateLicenseKeyActivationRequest } from '../declarations/types-90.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeReleaseLicenseKeyActivationRequest } from '../declarations/types-99.js';

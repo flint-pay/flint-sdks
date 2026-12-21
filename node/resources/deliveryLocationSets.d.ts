@@ -49,11 +49,11 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateDeliveryLocationSetRequestInput } from '../declarations/types-82.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateDeliveryLocationSetRequest } from '../declarations/types-89.js';
-export { makeDeliveryLocationSetConfiguration } from '../declarations/types-92.js';
+export { makeDeliveryLocationSetConfiguration } from '../declarations/types-93.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateDeliveryLocationSetRequest } from '../declarations/types-101.js';
+export { makeUpdateDeliveryLocationSetRequest } from '../declarations/types-102.js';
 export interface DeliveryLocationSetsResource {
     /**
  * Delivery location sets pin reusable sets of Locations for allocation or buyer pickup. Creation

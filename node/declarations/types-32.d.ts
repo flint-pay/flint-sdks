@@ -1,25 +1,302 @@
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type { InputValue } from '../runtime.js';
 import type {
-    GiftCardPurchaseRecipient,
-    GiftCardProductConfiguration,
-    GiftCardProductConfigurationPreviousAttributes,
-    GiftCardPurchaseRecipientPreviousAttributes,
-    GiftCardFundingSourcePreviousAttributes
-} from './types-31.js';
+    CreateGiftCardNotificationRequestInput,
+    CreateGiftCardRedemptionRequestInput,
+    CreateGiftCardRequestInput
+} from './types-11.js';
+import type { DisputesAcceptParams } from './types-28.js';
+import type {
+    GiftCardCustomAmountBounds,
+    GiftCardCustomAmountBoundsPreviousAttributes,
+    GiftCardCustomAmountBoundsRequestInput,
+    GiftCard,
+    GiftCardFundingSource
+} from './types-30.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta, ResourceReference } from './types-68.js';
-import type { GiftCard, GiftCardFundingSource } from './types-30.js';
-import type { InputValue } from '../runtime.js';
-import type { CreateGiftCardRedemptionRequestInput, CreateGiftCardRequestInput } from './types-11.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { GiftCardFundingSourcePreviousAttributes } from './types-31.js';
 import type { AdjustGiftCardBalanceRequestInput } from './types-0.js';
-import type { CashOutGiftCardRequestInput } from './types-5.js';
+import type { CashOutGiftCardRequestInput } from './types-6.js';
 import type { CloseGiftCardRequestInput } from './types-8.js';
 import type { FreezeGiftCardRequestInput } from './types-29.js';
-import type { LookupGiftCardRequestInput } from './types-43.js';
-import type { RotateGiftCardCodeRequestInput } from './types-73.js';
-import type { UnfreezeGiftCardRequestInput, UpdateGiftCardRequestInput } from './types-82.js';
+export type GiftCardNotificationsCreateParams = (InputValue<CreateGiftCardNotificationRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardNotificationsGetParams = DisputesAcceptParams;
+export type GiftCardNotificationsListParams = {
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Exact, case-sensitive filter. maxLength: 255. pattern: ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive filter. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "canceled", "failed", "pending", "scheduled", "sent", "unconfirmed". Value
+     * enum: "canceled", "failed", "pending", "scheduled", "sent", "unconfirmed". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "canceled", "failed", "pending", "scheduled", "sent",
+     * "unconfirmed". anyOf[1][] (Value): string. maxLength: 255. Value enum: "canceled", "failed",
+     * "pending", "scheduled", "sent", "unconfirmed". anyOf[2] (Value): string. maxLength: 255.
+     * Value enum: "canceled", "failed", "pending", "scheduled", "sent", "unconfirmed".
+     */
+    "status"?: InputValue<("canceled" | "failed" | "pending" | "scheduled" | "sent" | "unconfirmed")
+        | readonly ("canceled" | "failed" | "pending" | "scheduled" | "sent" | "unconfirmed")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * Gift card settings on a product variant: its `face_value_money`, price mode (face value or
+ * discounted), and bounds for custom amounts.
+ */
+export type GiftCardProductConfiguration = {
+    /**
+     * Minimum and maximum gift card values buyers can choose. Omit for a fixed denomination. The
+     * minimum and maximum amounts a buyer can choose when buying a gift card with a custom amount.
+     */
+    "custom_amount_bounds"?: GiftCardCustomAmountBounds;
+    /**
+     * Gift card value issued for one unit of this variant, in the same currency as its unit price.
+     * Currency must be USD. Amount must be between 1 and 200000 minor units, inclusive. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "face_value_money": MoneyValue;
+    /**
+     * Whether the gift card is sold at its face value or at a discounted price. Value enum:
+     * "face_value", "discounted".
+     */
+    "price_mode": "face_value" | "discounted" | (string & {});
+};
+export type GiftCardProductConfigurationPreviousAttributes = {
+    /**
+     * Minimum and maximum gift card values buyers can choose. Omit for a fixed denomination.
+     * anyOf[1] (Value): {@link GiftCardCustomAmountBoundsPreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "custom_amount_bounds"?: ((GiftCardCustomAmountBoundsPreviousAttributes) | (null));
+    /**
+     * Gift card value issued for one unit of this variant, in the same currency as its unit price.
+     * Currency must be USD. Amount must be between 1 and 200000 minor units, inclusive. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "face_value_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Whether the gift card is sold at its face value or at a discounted price. Value enum:
+     * "face_value", "discounted". anyOf[1] (Value): string. Whether the gift card is sold at its
+     * face value or at a discounted price. Value enum: "face_value", "discounted". anyOf[2]
+     * (Value): null.
+     */
+    "price_mode"?: (("face_value" | "discounted" | (string & {})) | (null));
+};
+/**
+ * Gift card settings on a product variant: its `face_value_money`, price mode (face value or
+ * discounted), and bounds for custom amounts.
+ */
+export type GiftCardProductConfigurationRequestInput = {
+    /**
+     * Minimum and maximum gift card values buyers can choose. Omit for a fixed denomination. The
+     * minimum and maximum amounts a buyer can choose when buying a gift card with a custom amount.
+     */
+    "custom_amount_bounds"?: GiftCardCustomAmountBoundsRequestInput;
+    /**
+     * Gift card value issued for one unit of this variant, in the same currency as its unit price.
+     * Currency must be USD. Amount must be between 1 and 200000 minor units, inclusive. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "face_value_money": MoneyValueInput;
+    /**
+     * Whether the gift card is sold at its face value or at a discounted price. Value enum:
+     * "face_value", "discounted".
+     */
+    "price_mode": "face_value" | "discounted";
+};
+/**
+ * Gift card details you supply for an order line item: the `face_value_money` and the `recipient`
+ * who receives the card.
+ */
+export type GiftCardPurchaseDetailsRequestInput = {
+    /**
+     * Buyer-selected face value within the gift card offer's limits. Currency must be USD. Amount
+     * must be between 1 and 200000 minor units, inclusive. The amount and every computed order
+     * amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
+     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
+     * responsible input field. Lower payment option limits can apply. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code.
+     */
+    "face_value_money"?: MoneyValueInput;
+    /**
+     * Who receives the gift card. `null` when no recipient was set. Recipient of a gift card
+     * purchase that you supply: `email`, optional `name` and `message`, and an optional `send_at`
+     * time.
+     */
+    "recipient"?: GiftCardPurchaseRecipientRequestInput;
+};
+/**
+ * The recipient of a purchased gift card: `email`, optional `name` and `message`, and an optional
+ * `send_at` time.
+ */
+export type GiftCardPurchaseRecipient = {
+    /**
+     * Email address the gift card is delivered to. Format: email. minLength: 1. maxLength: 254.
+     * Example: "buyer@example.com".
+     */
+    "email": string;
+    /** Personal message included with the gift card. maxLength: 200. */
+    "message"?: string;
+    /** Name of the person receiving the gift card. maxLength: 255. */
+    "name"?: string;
+    /**
+     * Optional send time between now and 90 days from now. Omission requests immediate recipient
+     * notification after funding. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "send_at"?: string;
+    /** Name to show as the sender in the gift card email, when provided. maxLength: 255. */
+    "sender_name"?: string;
+};
+/**
+ * Changes to the recipient of a gift card purchase when updating a line item. Send null for `name`
+ * or `message` to clear it.
+ */
+export type GiftCardPurchaseRecipientPatchRequest = {
+    /**
+     * Email address the gift card is delivered to. The local part before @ must be at most 64
+     * octets (UTF-8 bytes). Format: email. minLength: 1. maxLength: 254. Example:
+     * "buyer@example.com".
+     */
+    "email": string;
+    /** Send null to clear it. minLength: 1. maxLength: 200. */
+    "message"?: string | null;
+    /**
+     * Send null to clear it. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     * maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Optional send time between now and 90 days from now. Omission requests immediate recipient
+     * notification after funding. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "send_at"?: string;
+    /**
+     * Name to show as the sender in the gift card email, when provided. minLength: 1. maxLength:
+     * 255.
+     */
+    "sender_name"?: string;
+};
+/**
+ * Changes to the recipient of a gift card purchase when updating a line item. Send null for `name`
+ * or `message` to clear it.
+ */
+export type GiftCardPurchaseRecipientPatchRequestInput = {
+    /**
+     * Email address the gift card is delivered to. The local part before @ must be at most 64
+     * octets (UTF-8 bytes). Format: email. minLength: 1. maxLength: 254. Example:
+     * "buyer@example.com".
+     */
+    "email": string;
+    /** Send null to clear it. minLength: 1. maxLength: 200. */
+    "message"?: string | null;
+    /**
+     * Send null to clear it. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     * maxLength: 255.
+     */
+    "name"?: string | null;
+    /**
+     * Optional send time between now and 90 days from now. Omission requests immediate recipient
+     * notification after funding. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "send_at"?: string | globalThis.Date;
+    /**
+     * Name to show as the sender in the gift card email, when provided. minLength: 1. maxLength:
+     * 255.
+     */
+    "sender_name"?: string;
+};
+export type GiftCardPurchaseRecipientPreviousAttributes = {
+    /**
+     * Email address the gift card is delivered to. anyOf[1] (Value): string. Email address the
+     * gift card is delivered to. Format: email. minLength: 1. maxLength: 254. Example:
+     * "buyer@example.com". anyOf[2] (Value): null.
+     */
+    "email"?: ((string) | (null));
+    /**
+     * Personal message included with the gift card. anyOf[1] (Value): string. Personal message
+     * included with the gift card. maxLength: 200. anyOf[2] (Value): null.
+     */
+    "message"?: ((string) | (null));
+    /**
+     * Name of the person receiving the gift card. anyOf[1] (Value): string. Name of the person
+     * receiving the gift card. maxLength: 255. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Optional send time between now and 90 days from now. Omission requests immediate recipient
+     * notification after funding. anyOf[1] (Value): string. Optional send time between now and 90
+     * days from now. Omission requests immediate recipient notification after funding. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "send_at"?: ((string) | (null));
+    /**
+     * Name to show as the sender in the gift card email, when provided. anyOf[1] (Value): string.
+     * Name to show as the sender in the gift card email, when provided. maxLength: 255. anyOf[2]
+     * (Value): null.
+     */
+    "sender_name"?: ((string) | (null));
+};
 /**
  * Recipient of a gift card purchase that you supply: `email`, optional `name` and `message`, and
  * an optional `send_at` time.
@@ -5156,301 +5433,3 @@ export type GiftCardsFreezeParams = (InputValue<FreezeGiftCardRequestInput>)
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 export type GiftCardsGetParams = DisputesAcceptParams;
-export type GiftCardsListParams = {
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Exact, case-sensitive filter on the customer stored on the gift card. An unknown customer
-     * returns an empty page. pattern: ^cus_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: InputValue<string>;
-    /** Exact, case-sensitive filter. minLength: 1. maxLength: 255. Example: "warehouse-1842". */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
-     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
-     * resources created before caller scoping under the original key. Returns current authorized
-     * resources, not the recorded response. A pending resource does not prove that the operation
-     * succeeded, and an empty list does not prove that it had no effect. A match can show
-     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
-     * reader isn't the caller that created it (another app install, a buyer, or the merchant
-     * reading an app's or buyer's record), or the caller that created an older record is unknown.
-     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /**
-     * Filter by the last four characters of the gift card code. Supply exactly four ASCII letters
-     * or digits. Matching ignores case. Flint returns all cards that match the literal suffix or
-     * the suffix with O mapped to 0 and I and L mapped to 1. minLength: 4. maxLength: 4. pattern:
-     * ^[A-Za-z0-9]{4}$.
-     */
-    "last4"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Exact, case-sensitive filter. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "active", "closed", "frozen", "pending". Value enum: "active", "closed",
-     * "frozen", "pending". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "active",
-     * "closed", "frozen", "pending". anyOf[1][] (Value): string. maxLength: 255. Value enum:
-     * "active", "closed", "frozen", "pending". anyOf[2] (Value): string. maxLength: 255. Value
-     * enum: "active", "closed", "frozen", "pending".
-     */
-    "status"?: InputValue<("active" | "closed" | "frozen" | "pending")
-        | readonly ("active" | "closed" | "frozen" | "pending")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type GiftCardsLookupParams = (InputValue<LookupGiftCardRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type GiftCardsRotateCodeParams = (InputValue<RotateGiftCardCodeRequestInput>
-    | {
-    "expected_version"?: never;
-    "notification"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type GiftCardsUnfreezeParams = (InputValue<UnfreezeGiftCardRequestInput> | {
-    "expected_version"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type GiftCardsUpdateParams = (InputValue<UpdateGiftCardRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * Result of linking a guest's purchases to a customer, with the customer, the email, and the
- * number of orders linked.
- */
-export type GuestPurchaseLink = {
-    /**
-     * ID of the customer the guest purchases now belong to. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /** The verified email address whose guest purchases were linked. */
-    "email": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "linked_at": string;
-    /** Number of guest orders linked to the customer by this request. Format: int64. */
-    "linked_order_count": number;
-};
-/** A response containing `GuestPurchaseLink` data. */
-export type GuestPurchaseLinkResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Result of linking a
-     * guest's purchases to a customer, with the customer, the email, and the number of orders
-     * linked.
-     */
-    "data": GuestPurchaseLink;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Pauses fulfillment work with a required merchant hold reason. */
-export type HoldFulfillmentRequest = {
-    /**
-     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
-     * "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Resource version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * Why fulfillment work is paused or the service appointment was missed. Value enum:
-     * "inventory_issue", "address_issue", "customer_request", "provider_issue",
-     * "scheduling_issue", "fraud_review", "other".
-     */
-    "reason": "inventory_issue"
-        | "address_issue"
-        | "customer_request"
-        | "provider_issue"
-        | "scheduling_issue"
-        | "fraud_review"
-        | "other"
-        | (string & {});
-    /**
-     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
-     * maxLength: 500.
-     */
-    "reason_message"?: string;
-};
-/** Pauses fulfillment work with a required merchant hold reason. */
-export type HoldFulfillmentRequestInput = {
-    /**
-     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
-     * "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Resource version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * Why fulfillment work is paused or the service appointment was missed. Value enum:
-     * "inventory_issue", "address_issue", "customer_request", "provider_issue",
-     * "scheduling_issue", "fraud_review", "other".
-     */
-    "reason": "inventory_issue"
-        | "address_issue"
-        | "customer_request"
-        | "provider_issue"
-        | "scheduling_issue"
-        | "fraud_review"
-        | "other";
-    /**
-     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
-     * maxLength: 500.
-     */
-    "reason_message"?: string;
-};
-/** An image with its URL, size, and alt text. */
-export type Image = {
-    /** Alternative text describing the image for accessibility. */
-    "alt"?: string;
-    /** Image height in pixels, when known. Format: int32. */
-    "height": number;
-    /** URL of the image. */
-    "url": string;
-    /** Image width in pixels, when known. Format: int32. */
-    "width": number;
-};
-/** An image attached to a resource, with its display properties and attachment metadata. */
-export type ImageAttachment = {
-    /** Alternative text describing the image for accessibility. */
-    "alt"?: string;
-    /**
-     * Identifier of the file attached as this image. Example: "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id"?: string;
-    /** Image height in pixels, when known. Format: int32. */
-    "height": number;
-    /**
-     * Caller-owned reference identifying this attachment within its gallery. minLength: 1.
-     * maxLength: 255.
-     */
-    "source_reference"?: string;
-    /** URL of the image. */
-    "url": string;
-    /** Image width in pixels, when known. Format: int32. */
-    "width": number;
-};

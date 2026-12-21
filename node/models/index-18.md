@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# GiftCardCustomAmountBoundsRequestInput to GiftCardRedemptionUpdatedMerchantEvent
+# GetReturnPolicyResponse to GiftCardPurchaseRestorationPreviousAttributes
 
+- [GetReturnPolicyResponse](GetReturnPolicyResponse.md)
+- [GetReturnPolicyRevisionResponse](GetReturnPolicyRevisionResponse.md)
+- [GetReturnReasonResponse](GetReturnReasonResponse.md)
+- [GetReturnReceiptResponse](GetReturnReceiptResponse.md)
+- [GetReturnResolutionResponse](GetReturnResolutionResponse.md)
+- [GetReturnResponse](GetReturnResponse.md)
+- [GiftCard](GiftCard.md)
+- [GiftCardCreatedInstalledMerchantsEvent](GiftCardCreatedInstalledMerchantsEvent.md)
+- [GiftCardCreatedMerchantEvent](GiftCardCreatedMerchantEvent.md)
+- [GiftCardCustomAmountBounds](GiftCardCustomAmountBounds.md)
+- [GiftCardCustomAmountBoundsPreviousAttributes](GiftCardCustomAmountBoundsPreviousAttributes.md)
 - [GiftCardCustomAmountBoundsRequestInput](GiftCardCustomAmountBoundsRequestInput.md)
 - [GiftCardFundingDisposition](GiftCardFundingDisposition.md)
 - [GiftCardFundingDispositionListResponse](GiftCardFundingDispositionListResponse.md)
@@ -91,15 +102,4 @@
 - [GiftCardPurchaseRequest](GiftCardPurchaseRequest.md)
 - [GiftCardPurchaseRestoration](GiftCardPurchaseRestoration.md)
 - [GiftCardPurchaseRestorationPreviousAttributes](GiftCardPurchaseRestorationPreviousAttributes.md)
-- [GiftCardPurchaseSnapshot](GiftCardPurchaseSnapshot.md)
-- [GiftCardPurchaseSnapshotPreviousAttributes](GiftCardPurchaseSnapshotPreviousAttributes.md)
-- [GiftCardRedemption](GiftCardRedemption.md)
-- [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
-- [GiftCardRedemptionCreatedMerchantEvent](GiftCardRedemptionCreatedMerchantEvent.md)
-- [GiftCardRedemptionListResponse](GiftCardRedemptionListResponse.md)
-- [GiftCardRedemptionResponse](GiftCardRedemptionResponse.md)
-- [GiftCardRedemptionResult](GiftCardRedemptionResult.md)
-- [GiftCardRedemptionResultResponse](GiftCardRedemptionResultResponse.md)
-- [GiftCardRedemptionUpdatedInstalledMerchantsEvent](GiftCardRedemptionUpdatedInstalledMerchantsEvent.md)
-- [GiftCardRedemptionUpdatedMerchantEvent](GiftCardRedemptionUpdatedMerchantEvent.md)
 

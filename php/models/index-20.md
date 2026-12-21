@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# LocationCoordinateRequestInput to MarkPackageExceptionRequestInput
+# ListReturnActivitiesResponseInput to MarketingConsentInput
 
+- [ListReturnActivitiesResponseInput](ListReturnActivitiesResponseInput.md)
+- [ListReturnDispositionsResponseInput](ListReturnDispositionsResponseInput.md)
+- [ListReturnInspectionsResponseInput](ListReturnInspectionsResponseInput.md)
+- [ListReturnLineItemsResponseInput](ListReturnLineItemsResponseInput.md)
+- [ListReturnPoliciesResponseInput](ListReturnPoliciesResponseInput.md)
+- [ListReturnPolicyRevisionsResponseInput](ListReturnPolicyRevisionsResponseInput.md)
+- [ListReturnReasonsResponseInput](ListReturnReasonsResponseInput.md)
+- [ListReturnReceiptsResponseInput](ListReturnReceiptsResponseInput.md)
+- [ListReturnResolutionsResponseInput](ListReturnResolutionsResponseInput.md)
+- [ListReturnsResponseInput](ListReturnsResponseInput.md)
+- [LocationInput](LocationInput.md)
+- [LocationCoordinateInput](LocationCoordinateInput.md)
 - [LocationCoordinateRequestInput](LocationCoordinateRequestInput.md)
 - [LocationListResponseInput](LocationListResponseInput.md)
 - [LocationResponseInput](LocationResponseInput.md)
@@ -90,16 +102,4 @@
 - [LoyaltyTransactionResponseInput](LoyaltyTransactionResponseInput.md)
 - [ManualDiscountRequestInput](ManualDiscountRequestInput.md)
 - [MarketingConsentInput](MarketingConsentInput.md)
-- [MarketingConsentGrantRequestInput](MarketingConsentGrantRequestInput.md)
-- [MarketingConsentPreviousAttributesInput](MarketingConsentPreviousAttributesInput.md)
-- [MarketingConsentRequestInput](MarketingConsentRequestInput.md)
-- [MarketingConsentWithdrawalRequestInput](MarketingConsentWithdrawalRequestInput.md)
-- [MarkFulfillmentNoShowRequestInput](MarkFulfillmentNoShowRequestInput.md)
-- [MarkFulfillmentPackedRequestInput](MarkFulfillmentPackedRequestInput.md)
-- [MarkFulfillmentPickedRequestInput](MarkFulfillmentPickedRequestInput.md)
-- [MarkFulfillmentPreparingRequestInput](MarkFulfillmentPreparingRequestInput.md)
-- [MarkFulfillmentReadyRequestInput](MarkFulfillmentReadyRequestInput.md)
-- [MarkPackageDeliveredRequestInput](MarkPackageDeliveredRequestInput.md)
-- [MarkPackageDeliveryAttemptedRequestInput](MarkPackageDeliveryAttemptedRequestInput.md)
-- [MarkPackageExceptionRequestInput](MarkPackageExceptionRequestInput.md)
 

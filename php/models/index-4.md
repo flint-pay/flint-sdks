@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# CapturePaymentSplitRequestInput to CheckoutSessionPlatformFeeInput
+# CancelReturnDispositionRequestInput to CheckoutSessionExpiredInstalledMerchantsEventInput
 
+- [CancelReturnDispositionRequestInput](CancelReturnDispositionRequestInput.md)
+- [CancelReturnDispositionResponseInput](CancelReturnDispositionResponseInput.md)
+- [CancelReturnLineItemRequestInput](CancelReturnLineItemRequestInput.md)
+- [CancelReturnLineItemResponseInput](CancelReturnLineItemResponseInput.md)
+- [CancelReturnRequestInput](CancelReturnRequestInput.md)
+- [CancelReturnResolutionRequestInput](CancelReturnResolutionRequestInput.md)
+- [CancelReturnResolutionResponseInput](CancelReturnResolutionResponseInput.md)
+- [CancelReturnResponseInput](CancelReturnResponseInput.md)
+- [CancelSubscriptionRequestInput](CancelSubscriptionRequestInput.md)
+- [CapabilityReadinessInput](CapabilityReadinessInput.md)
+- [CapabilityReadinessPreviousAttributesInput](CapabilityReadinessPreviousAttributesInput.md)
+- [CapturePaymentIntentRequestInput](CapturePaymentIntentRequestInput.md)
 - [CapturePaymentSplitRequestInput](CapturePaymentSplitRequestInput.md)
 - [CardDetailsInput](CardDetailsInput.md)
 - [CardDetailsPreviousAttributesInput](CardDetailsPreviousAttributesInput.md)
@@ -90,16 +102,4 @@
 - [CheckoutSessionCustomerVerificationListResponseInput](CheckoutSessionCustomerVerificationListResponseInput.md)
 - [CheckoutSessionCustomerVerificationResponseInput](CheckoutSessionCustomerVerificationResponseInput.md)
 - [CheckoutSessionExpiredInstalledMerchantsEventInput](CheckoutSessionExpiredInstalledMerchantsEventInput.md)
-- [CheckoutSessionExpiredMerchantEventInput](CheckoutSessionExpiredMerchantEventInput.md)
-- [CheckoutSessionInvalidatedInstalledMerchantsEventInput](CheckoutSessionInvalidatedInstalledMerchantsEventInput.md)
-- [CheckoutSessionInvalidatedMerchantEventInput](CheckoutSessionInvalidatedMerchantEventInput.md)
-- [CheckoutSessionLaunchInput](CheckoutSessionLaunchInput.md)
-- [CheckoutSessionLaunchResponseInput](CheckoutSessionLaunchResponseInput.md)
-- [CheckoutSessionListResponseInput](CheckoutSessionListResponseInput.md)
-- [CheckoutSessionPaidInstalledMerchantsEventInput](CheckoutSessionPaidInstalledMerchantsEventInput.md)
-- [CheckoutSessionPaidMerchantEventInput](CheckoutSessionPaidMerchantEventInput.md)
-- [CheckoutSessionPartiallyPaidInstalledMerchantsEventInput](CheckoutSessionPartiallyPaidInstalledMerchantsEventInput.md)
-- [CheckoutSessionPartiallyPaidMerchantEventInput](CheckoutSessionPartiallyPaidMerchantEventInput.md)
-- [CheckoutSessionPlacedEventInput](CheckoutSessionPlacedEventInput.md)
-- [CheckoutSessionPlatformFeeInput](CheckoutSessionPlatformFeeInput.md)
 

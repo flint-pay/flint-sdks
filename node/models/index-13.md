@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# DeliveryFixedPricingStrategyRequestInput to DeliveryPricingRateRequestInput
+# DeliveryEligibilityExpressionRequest to DeliveryPostalCodeValue
 
+- [DeliveryEligibilityExpressionRequest](DeliveryEligibilityExpressionRequest.md)
+- [DeliveryEligibilityExpressionRequestInput](DeliveryEligibilityExpressionRequestInput.md)
+- [DeliveryEligibilityMismatch](DeliveryEligibilityMismatch.md)
+- [DeliveryEligibilityMismatchPreviousAttributes](DeliveryEligibilityMismatchPreviousAttributes.md)
+- [DeliveryEstimateRule](DeliveryEstimateRule.md)
+- [DeliveryEstimateRulePreviousAttributes](DeliveryEstimateRulePreviousAttributes.md)
+- [DeliveryEstimateRuleRequestInput](DeliveryEstimateRuleRequestInput.md)
+- [DeliveryExternalPricingStrategy](DeliveryExternalPricingStrategy.md)
+- [DeliveryExternalPricingStrategyPreviousAttributes](DeliveryExternalPricingStrategyPreviousAttributes.md)
+- [DeliveryFixedPricingStrategy](DeliveryFixedPricingStrategy.md)
+- [DeliveryFixedPricingStrategyPreviousAttributes](DeliveryFixedPricingStrategyPreviousAttributes.md)
 - [DeliveryFixedPricingStrategyRequestInput](DeliveryFixedPricingStrategyRequestInput.md)
 - [DeliveryFulfillmentDetails](DeliveryFulfillmentDetails.md)
 - [DeliveryFulfillmentDetailsPreviousAttributes](DeliveryFulfillmentDetailsPreviousAttributes.md)
@@ -91,15 +102,4 @@
 - [DeliveryPostalCodeConditionPreviousAttributes](DeliveryPostalCodeConditionPreviousAttributes.md)
 - [DeliveryPostalCodeConditionRequestInput](DeliveryPostalCodeConditionRequestInput.md)
 - [DeliveryPostalCodeValue](DeliveryPostalCodeValue.md)
-- [DeliveryPostalCodeValuePreviousAttributes](DeliveryPostalCodeValuePreviousAttributes.md)
-- [DeliveryPostalCodeValueRequestInput](DeliveryPostalCodeValueRequestInput.md)
-- [DeliveryPreview](DeliveryPreview.md)
-- [DeliveryPreviewChoiceGroupResource](DeliveryPreviewChoiceGroupResource.md)
-- [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
-- [DeliveryPricingRate](DeliveryPricingRate.md)
-- [DeliveryPricingRateCreateRequest](DeliveryPricingRateCreateRequest.md)
-- [DeliveryPricingRateCreateRequestInput](DeliveryPricingRateCreateRequestInput.md)
-- [DeliveryPricingRatePreviousAttributes](DeliveryPricingRatePreviousAttributes.md)
-- [DeliveryPricingRateRequest](DeliveryPricingRateRequest.md)
-- [DeliveryPricingRateRequestInput](DeliveryPricingRateRequestInput.md)
 

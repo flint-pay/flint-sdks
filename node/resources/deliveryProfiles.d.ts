@@ -4,10 +4,10 @@ import type {
     DeliveryProfile,
     DeliveryProfileAssignment,
     DeliveryProfileAssignmentResponse,
-    DeliveryProfileListResponse,
-    DeliveryProfileResponse
+    DeliveryProfileListResponse
 } from '../declarations/types-23.js';
 import type {
+    DeliveryProfileResponse,
     DeliveryProfilesAssignToUnconfiguredParams,
     DeliveryProfilesCreateParams,
     DeliveryProfilesDeleteParams,
@@ -34,24 +34,24 @@ export type {
 export type {
     DeliveryProfilesAssignToUnconfiguredParams,
     DeliveryProfilesCreateParams,
+    DeliveryProfileResponse,
     DeliveryProfilesDeleteParams,
     DeliveryProfilesGetParams,
     DeliveryProfilesListParams,
-    DeliveryProfilesUpdateParams
+    DeliveryProfilesUpdateParams,
+    DeliveryProfileUnconfiguredAssignment,
+    DeliveryProfileOriginPolicyRequestInput,
+    DeliveryProfileOriginPolicyInputFixedLocationInput,
+    DeliveryProfileOriginPolicyInputInventoryRoutingInput,
+    DeliveryProfileOriginPolicyInputMethodOriginInput
 } from '../declarations/types-24.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     DeliveryProfileAssignment,
     DeliveryProfileAssignmentResponse,
     DeliveryProfile,
-    DeliveryProfileResponse,
     DeliveryProfileListResponse,
-    DeliveryProfileUnconfiguredAssignment,
     DeliveryProfileConfigurationRequestInput,
-    DeliveryProfileOriginPolicyRequestInput,
-    DeliveryProfileOriginPolicyInputFixedLocationInput,
-    DeliveryProfileOriginPolicyInputInventoryRoutingInput,
-    DeliveryProfileOriginPolicyInputMethodOriginInput,
     DeliveryProfileConfigurationInputNoneInput,
     DeliveryProfileConfigurationInputRequiredInput,
     DeliveryProfileConfigurationInputQuoteInput,
@@ -85,7 +85,7 @@ export {
     makeDeliveryProfileOriginPolicyRequest
 } from '../declarations/types-93.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateDeliveryProfileRequest } from '../declarations/types-101.js';
+export { makeUpdateDeliveryProfileRequest } from '../declarations/types-102.js';
 export interface DeliveryProfilesResource {
     /**
  * Assigns this active delivery profile to physical product variants and bundle components that

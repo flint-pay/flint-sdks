@@ -97,7 +97,7 @@ Declared alternatives: [GiftCardUpdatedMerchantEventDataPreviousAttributes.restr
 
 ### GiftCardUpdatedMerchantEvent.data fields 1.previous_attributes.status
 
-Declared alternatives: [GiftCardUpdatedMerchantEventDataPreviousAttributes.status](../models/GiftCardUpdatedMerchantEventDataPreviousAttributes.md#giftcardupdatedmerchanteventdatapreviousattributesstatus).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.available_store_credit variant 1.[] fields 1.status](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesavailable_store_credit-variant-1-fields-1status).
 
 ### GiftCardUpdatedMerchantEvent.data fields 1.previous_attributes.supported_actions
 

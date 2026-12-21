@@ -20,7 +20,8 @@ Current balances for one currency at observed_at. Available and pending amounts 
 | `payouts_enabled` | Required | boolean | Whether payouts are ready for this balance currency, including an active default payout destination and account readiness. While it is false, payments can still succeed, and their funds wait in your balance. |
 | `pending_by_source_type` | Optional | Map of [MoneyValue](../models/MoneyValue.md#moneyvalue) | Signed pending amounts grouped by balance source type. Keys are an open set; US accounts use card and bank_account. When supplied as a complete breakdown, entries sum to pending_money. These amounts are separate from available_by_source_type. `pending_by_source_type{}`: [field definitions](../models/Balance.md#balanceavailable_by_source_type). |
 | `pending_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Signed amount awaiting availability. Separate from available_money; pending_by_source_type breaks down this amount when source details are supplied. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. `pending_money`: [field definitions](../models/Balance.md#balancepending_money). |
-| `reserve_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Amount held in reserve. It doesn't overlap available_money or held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `reserve_money`: [field definitions](../models/Balance.md#balancereserve_money). |
+| `reserve` | Optional | [BalanceReserve](../models/BalanceReserve.md#balancereserve) | Flint-managed reserve details at observed_at. Omitted when there is no active policy or remaining reserve funds. The Flint-managed reserve for this balance currency. |
+| `reserve_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Total amount held in reserve, including reserve.reserved_money when present. Separate from available_money and held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `reserve_money`: [field definitions](../models/Balance.md#balancereserve_money). |
 
 ### Balance.available_by_source_type{}
 
@@ -52,7 +53,7 @@ Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdispute
 
 ### Balance.reserve_money
 
-Amount held in reserve. It doesn't overlap available_money or held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+Total amount held in reserve, including reserve.reserved_money when present. Separate from available_money and held_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
 Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
 

@@ -7,7 +7,9 @@ import type {
     DeliveryRateCallbackListResponse,
     DeliveryRateCallbackResponse,
     DeliveryRateCallbackTestDelivery,
-    DeliveryRateCallbackTestDeliveryResponse,
+    DeliveryRateCallbackTestDeliveryResponse
+} from '../declarations/types-24.js';
+import type {
     DeliveryRateCallbackWithSecret,
     DeliveryRateCallbackWithSecretResponse,
     DeliveryRateCallbacksCheckConnectionParams,
@@ -15,9 +17,10 @@ import type {
     DeliveryRateCallbacksCreateTestDeliveryParams,
     DeliveryRateCallbacksDeleteParams,
     DeliveryRateCallbacksGetParams,
-    DeliveryRateCallbacksListParams
-} from '../declarations/types-24.js';
-import type { DeliveryRateCallbacksRotateSecretParams, DeliveryRateCallbacksUpdateParams } from '../declarations/types-25.js';
+    DeliveryRateCallbacksListParams,
+    DeliveryRateCallbacksRotateSecretParams,
+    DeliveryRateCallbacksUpdateParams
+} from '../declarations/types-25.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -36,27 +39,30 @@ export type {
 } from '../runtime.js';
 export type {
     DeliveryRateCallbacksCheckConnectionParams,
-    DeliveryRateCallbackConnectionCheck,
-    DeliveryRateCallbackConnectionCheckResponse,
     DeliveryRateCallbacksCreateParams,
     DeliveryRateCallbackWithSecret,
     DeliveryRateCallbackWithSecretResponse,
     DeliveryRateCallbacksCreateTestDeliveryParams,
-    DeliveryRateCallbackTestDelivery,
-    DeliveryRateCallbackTestDeliveryResponse,
     DeliveryRateCallbacksDeleteParams,
-    DeliveryRateCallback,
-    DeliveryRateCallbackResponse,
     DeliveryRateCallbacksGetParams,
     DeliveryRateCallbacksListParams,
+    DeliveryRateCallbacksRotateSecretParams,
+    DeliveryRateCallbacksUpdateParams
+} from '../declarations/types-25.js';
+export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    DeliveryRateCallbackConnectionCheck,
+    DeliveryRateCallbackConnectionCheckResponse,
+    DeliveryRateCallbackTestDelivery,
+    DeliveryRateCallbackTestDeliveryResponse,
+    DeliveryRateCallback,
+    DeliveryRateCallbackResponse,
     DeliveryRateCallbackListResponse,
     DeliveryRateCallbackConfigurationRequestInput,
     DeliveryRateCallbackConfiguration,
     DeliveryRateCallbackConfigurationPatchRequestInput
 } from '../declarations/types-24.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { DeliveryRateCallbacksRotateSecretParams, DeliveryRateCallbacksUpdateParams } from '../declarations/types-25.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -66,12 +72,12 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type { CreateDeliveryRateCallbackRequestInput } from '../declarations/types-10.js';
 export type { WebhookSigningMethodInput } from '../declarations/types-86.js';
 export type { UpdateDeliveryRateCallbackRequestInput } from '../declarations/types-82.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-21.js';
 export { makeCreateDeliveryRateCallbackRequest } from '../declarations/types-89.js';
 export { makeDeliveryRateCallbackConfigurationPatchRequest, makeDeliveryRateCallbackConfigurationRequest } from '../declarations/types-93.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateDeliveryRateCallbackRequest } from '../declarations/types-101.js';
+export { makeUpdateDeliveryRateCallbackRequest } from '../declarations/types-102.js';
 export { makeWebhookSigningMethod } from '../declarations/types-103.js';
 export interface DeliveryRateCallbacksResource {
     /**

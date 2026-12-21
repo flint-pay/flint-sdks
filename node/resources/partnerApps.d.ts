@@ -70,6 +70,10 @@ export type {
     PartnerAppsRotateSecretParams,
     PartnerAppWithRotatedSecret,
     PartnerAppsUpdateParams,
+    PartnerAppMerchantActionRouting,
+    PartnerAppPaymentSplits,
+    PartnerAppPermissionManifestEntry,
+    PartnerAppPlatform,
     PartnerAppPlatformCapability,
     PartnerAppPlatformCurrentTerms,
     PartnerAppPlatformLimits,
@@ -77,8 +81,12 @@ export type {
     PartnerAppPlatformReserve,
     PartnerAppPlatformTermsAcceptance,
     PartnerAppPlatformProfile,
+    PartnerAppPaymentSplitsRequestInput,
+    PartnerAppPermissionManifestEntryRequestInput,
     PartnerAppPlatformProfileRequestInput,
     PartnerEnvironmentGrant,
+    PartnerAppMerchantReadiness,
+    PartnerAppMerchantReadinessAxis,
     PartnerEnvironmentGrantPaymentSplits,
     PartnerAppPlatformContact
 } from '../declarations/types-55.js';
@@ -94,19 +102,12 @@ export type {
     PartnerAppListResponse,
     PartnerAppInstallWithEndedAccess,
     PartnerAppInstallWithEndedAccessResponse,
-    PartnerAppPaymentSplits,
-    PartnerAppPermissionManifestEntry,
-    PartnerAppPlatform,
-    PartnerAppPaymentSplitsRequestInput,
-    PartnerAppPermissionManifestEntryRequestInput,
     PartnerAppCredentialPublicKeyRequestInput,
     PartnerAppCredentialJWKSURLRequestInput,
     PartnerAppCredentialWorkloadIdentityRequestInput,
     PartnerAppCredentialJWKSURL,
     PartnerAppCredentialPublicKey,
     PartnerAppCredentialWorkloadIdentity,
-    PartnerAppMerchantReadiness,
-    PartnerAppMerchantReadinessAxis,
     PartnerAppCredentialPublicKeyRequest
 } from '../declarations/types-54.js';
 export type {
@@ -119,8 +120,8 @@ export type { ClientOptions, CheckoutSessionsListCustomerVerificationsParams } f
 export type { AcceptPartnerAppPlatformTermsRequestInput, AcceptPartnerAppPlatformTermsRequest } from '../declarations/types-0.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { ReturnBalancePaymentLink, ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-49.js';
+export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { PlatformFeeCap, PlatformFeeCapRequestInput } from '../declarations/types-61.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type {

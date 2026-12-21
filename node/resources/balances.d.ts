@@ -17,7 +17,17 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { BalancesListParams, BalanceListResponse, AuthMode, Balance } from '../declarations/types-1.js';
+export type {
+    BalancesListParams,
+    BalanceListResponse,
+    AuthMode,
+    Balance,
+    BalanceReserve,
+    BalanceReservePolicy,
+    BalanceReservePolicyFixed,
+    BalanceReservePolicyRolling,
+    BalanceReserveRelease
+} from '../declarations/types-1.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';

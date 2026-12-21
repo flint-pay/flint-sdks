@@ -19,5 +19,5 @@ A seller's fixed share of one payment, created with that payment. This divides t
 
 Seller's share above zero, in the payment's currency. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](CapturePaymentIntentRequest.md#capturepaymentintentrequestsplitsamount_money).
+Field definitions: [shared fields](BalanceReservePolicy.md#balancereservepolicyamount_money).
 

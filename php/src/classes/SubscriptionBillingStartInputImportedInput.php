@@ -3,12 +3,13 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read int $completed_cycles
+ * @property-read string|\DateTimeInterface $period_end_at
  * @property-read string|\DateTimeInterface $period_ends_at
  * @property-read string|\DateTimeInterface $period_started_at
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class SubscriptionBillingStartInputImportedInput extends Model {
-    /** @param array{'completed_cycles'?: int, 'period_ends_at'?: string|\DateTimeInterface, 'period_started_at': string|\DateTimeInterface, 'type': string}|object $values */
+    /** @param array{'completed_cycles'?: int, 'period_end_at'?: string|\DateTimeInterface, 'period_ends_at'?: string|\DateTimeInterface, 'period_started_at': string|\DateTimeInterface, 'type': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SubscriptionBillingStartInputImportedInput')); }
     /** Billing cycles already charged on the previous billing system, including the current imported period. Defaults to 1 and must be at least 1. The subscription starts with this completed_cycles count; its next renewal has subscription_cycle one higher. minimum: 1. Default: 1.
      * @return int
@@ -16,6 +17,12 @@ final class SubscriptionBillingStartInputImportedInput extends Model {
      */
     public function getCompletedCycles(): int { return $this->get('completed_cycles'); }
     public function hasCompletedCycles(): bool { return $this->has('completed_cycles'); }
+    /** When the paid period ends on the previous system. Must be in the future. Send this when you know the next charge time. Otherwise, Flint adds one billing interval to period_started_at, using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface
+     * @throws SdkError When period_end_at is omitted; use hasPeriodEndAt() or valueOrDefault().
+     */
+    public function getPeriodEndAt(): string|\DateTimeInterface { return $this->get('period_end_at'); }
+    public function hasPeriodEndAt(): bool { return $this->has('period_end_at'); }
     /** When the paid period ends on the previous system. Must be in the future. Send this when you know the next charge time. Otherwise, Flint adds one billing interval to period_started_at, using the store time zone for monthly and yearly intervals. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When period_ends_at is omitted; use hasPeriodEndsAt() or valueOrDefault().

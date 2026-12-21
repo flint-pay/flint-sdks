@@ -1,45 +1,535 @@
+import type { BrandingSettings } from './types-1.js';
+import type { CheckoutSettings, CheckoutTaxConfig, CheckoutTipConfig, CheckoutTipConfigPreviousAttributes } from './types-8.js';
+import type { CustomerAccountSettings, CustomerEmailDeliverySettings } from './types-18.js';
+import type { FulfillmentSettings } from './types-30.js';
+import type { InventorySettings, InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-36.js';
+import type { InvoiceSettings } from './types-40.js';
+import type { LegalSettings } from './types-41.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
+import type { PaymentLimitSettings } from './types-57.js';
+import type { PaymentSettings } from './types-59.js';
+import type { PromotionSettings } from './types-64.js';
+import type { ReceiptSettings } from './types-66.js';
+import type { SubscriptionSettings, SubscriptionTaxPreviousAttributes } from './types-79.js';
+import type { TaxIdentity, TaxSettings } from './types-81.js';
+import type { TippingSettings } from './types-82.js';
+import type { InputValue } from '../runtime.js';
 import type {
+    DisputesAcceptParams,
     ExpandedOrderSummary,
     ExpandedPackageSummary,
     ExpandedOrderSummaryPreviousAttributes,
     ExpandedPackageSummaryPreviousAttributes
 } from './types-28.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-69.js';
 import type { ResponseMeta, ReturnActor } from './types-68.js';
-import type { Shipment } from './types-73.js';
-import type { InputValue } from '../runtime.js';
+import type { UpdateSettingsRequestInput, UpdateShipmentRequestInput } from './types-84.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type { PaymentCollectionStripeElements, PaymentCollectionStripeElementsPreviousAttributes } from './types-56.js';
+import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-69.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { CreateShipmentRequestInput, CreateShopRequestInput } from './types-15.js';
-import type { UpdateShipmentRequestInput, UpdateShopRequestInput } from './types-84.js';
 import type { VoidShipmentRequestInput } from './types-85.js';
 import type {
     CheckoutBuyerFields,
     CheckoutCustomTextConfig,
     CheckoutBuyerFieldsPreviousAttributes,
-    CheckoutCustomTextConfigPreviousAttributes,
-    CheckoutLegalConfigPreviousAttributes
+    CheckoutCustomTextConfigPreviousAttributes
 } from './types-6.js';
 import type {
     CheckoutPaymentConfig,
     CheckoutPromotionConfig,
     CheckoutRedirects,
+    CheckoutLegalConfigPreviousAttributes,
     CheckoutPaymentConfigPreviousAttributes,
     CheckoutPromotionConfigPreviousAttributes,
     CheckoutRedirectsPreviousAttributes
 } from './types-7.js';
-import type { CheckoutTaxConfig, CheckoutTipConfig, CheckoutTipConfigPreviousAttributes } from './types-8.js';
-import type { ImageAttachment } from './types-32.js';
-import type { InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-36.js';
-import type { LegalSettings } from './types-41.js';
-import type { ImageAttachmentPreviousAttributes } from './types-33.js';
-import type { SubscriptionTaxPreviousAttributes } from './types-79.js';
+import type { ImageAttachment, ImageAttachmentPreviousAttributes, Image } from './types-33.js';
 import type { ProductPriceRange } from './types-62.js';
 import type { PaymentLinksGetPublicParams } from './types-58.js';
-import type { DisputesAcceptParams } from './types-27.js';
-import type { CustomersListAddressesParams } from './types-19.js';
-import type { ResolveShopRequestInput } from './types-67.js';
-import type { MoneyValue } from './types-49.js';
+/** The request body for: Send an order receipt. */
+export type SendOrderReceiptRequest = {
+    /**
+     * Receipt email, limited to 254 characters (Unicode code points) after trimming surrounding
+     * whitespace. The local part before @ must be at most 64 octets (UTF-8 bytes). Format: email.
+     * minLength: 1. maxLength: 254. Example: "buyer@example.com".
+     */
+    "email"?: string;
+};
+/** The request body for: Send an order receipt. */
+export type SendOrderReceiptRequestInput = SendOrderReceiptRequest;
+/** The request body for: Send a payment receipt. */
+export type SendPaymentIntentReceiptRequestInput = {
+    /**
+     * Email address that receives the receipt. Omit to use receipt_email, then the order's receipt
+     * address for an order-owned intent or the customer's email for a standalone intent. The local
+     * part before @ must be at most 64 octets (UTF-8 bytes). Format: email. minLength: 1.
+     * maxLength: 254. Example: "buyer@example.com".
+     */
+    "email"?: string;
+};
+/**
+ * Details of a service fulfillment: the scheduled start and end, timezone, completion time, and
+ * notes.
+ */
+export type ServiceFulfillmentDetails = {
+    /**
+     * When the service was completed, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "completed_at"?: string;
+    /** Additional instructions or notes for performing the service. */
+    "notes"?: string;
+    /**
+     * Scheduled end of the service, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "scheduled_end_at"?: string;
+    /**
+     * Scheduled start of the service, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "scheduled_start_at"?: string;
+    /** Timezone used to display the service appointment. Uses an IANA time zone name. */
+    "timezone"?: string;
+};
+export type ServiceFulfillmentDetailsPreviousAttributes = {
+    /**
+     * When the service was completed, in RFC3339 format. anyOf[1] (Value): string. When the
+     * service was completed, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "completed_at"?: ((string) | (null));
+    /**
+     * Additional instructions or notes for performing the service. anyOf[1] (Value): string.
+     * Additional instructions or notes for performing the service. anyOf[2] (Value): null.
+     */
+    "notes"?: ((string) | (null));
+    /**
+     * Scheduled end of the service, in RFC3339 format. anyOf[1] (Value): string. Scheduled end of
+     * the service, in RFC3339 format. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
+     * (Value): null.
+     */
+    "scheduled_end_at"?: ((string) | (null));
+    /**
+     * Scheduled start of the service, in RFC3339 format. anyOf[1] (Value): string. Scheduled start
+     * of the service, in RFC3339 format. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "scheduled_start_at"?: ((string) | (null));
+    /**
+     * Timezone used to display the service appointment. Uses an IANA time zone name. anyOf[1]
+     * (Value): string. Timezone used to display the service appointment. Uses an IANA time zone
+     * name. anyOf[2] (Value): null.
+     */
+    "timezone"?: ((string) | (null));
+};
+/** The settings for one merchant environment. */
+export type Settings = {
+    /**
+     * Colors, font, and corner radius of hosted checkout, receipts, and links. Omitted until you
+     * save a value in this section; effective settings fill in Flint's defaults. A merchant's
+     * branding settings: colors, corner radius, and font family. Checkout uses them as its default
+     * theme.
+     */
+    "branding"?: BrandingSettings;
+    /**
+     * Defaults for hosted checkout, including the delivery method mode. Merchant defaults for
+     * checkout: delivery methods, expiration, payment options, required contact fields, promotion
+     * codes, recovery email, and saved payment details.
+     */
+    "checkout": CheckoutSettings;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The customer account where buyers manage their orders, subscriptions, returns, and invoices.
+     * Omitted until you save a value in this section; effective settings fill in Flint's defaults.
+     * Customer account settings: hosted mode, merchant account URL, presentation, route templates,
+     * and what buyers may do to their own subscriptions.
+     */
+    "customer_account"?: CustomerAccountSettings;
+    /**
+     * Whether Flint or you send each kind of buyer email. Omitted until you save a value in this
+     * section; effective settings fill in Flint's defaults. For each kind of customer email,
+     * whether Flint sends it or the merchant sends it.
+     */
+    "customer_email_delivery"?: CustomerEmailDeliverySettings;
+    /**
+     * Fulfillment workflow settings. Always includes the automatic shipment completion settings,
+     * with defaults for any values you have not set. Merchant fulfillment settings for approval
+     * and automatic shipment completion.
+     */
+    "fulfillment"?: FulfillmentSettings;
+    /**
+     * Inventory defaults, such as the low stock threshold and what happens when stock can't cover
+     * a paid order. Omitted until you save a value in this section; effective settings fill in
+     * Flint's defaults. Inventory settings: the `low_stock_threshold`, how inventory failures are
+     * handled for each order source, and the `default_routing_source` for requests that omit one.
+     */
+    "inventory"?: InventorySettings;
+    /**
+     * Defaults and policies for the invoices you issue. Omitted until you save a value in this
+     * section; effective settings fill in Flint's defaults. Merchant defaults for invoices,
+     * including numbering prefixes, default memo and footer, collection mode, reminders, and
+     * autopay retries.
+     */
+    "invoices"?: InvoiceSettings;
+    /**
+     * Legal links and terms acceptance that checkout shows. Omitted until you save a value in this
+     * section; effective settings fill in Flint's defaults. Merchant legal links and terms
+     * settings: contract, refund policy, shipping policy, and terms of service URLs, and whether
+     * buyers must accept the terms.
+     */
+    "legal"?: LegalSettings;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Your own lower and upper limits on payment amounts. Omitted until you save a value in this
+     * section; effective settings fill in Flint's defaults. Optional merchant limits that can
+     * lower Flint's payment-option and surface policy limits.
+     */
+    "payment_limits"?: PaymentLimitSettings;
+    /**
+     * Statement text for new payments and Stripe's current decision about the card statement name.
+     * Settings for the statement text on new payments. Omitted when payments_account.owner is
+     * merchant. Manage the descriptor in your Stripe Dashboard on your own account.
+     */
+    "payments"?: PaymentSettings;
+    /**
+     * Whether automatic promotions and promotion codes apply, and how many discounts one order can
+     * stack. Omitted until you save a value in this section; effective settings fill in Flint's
+     * defaults. Merchant promotion settings: whether automatic promotions and codes are enabled,
+     * and how many promotions can apply to one order.
+     */
+    "promotions"?: PromotionSettings;
+    /**
+     * Merchant-provided text on payment receipt emails and PDFs. Omitted until you save a value in
+     * this section; effective settings fill in Flint's defaults. Merchant-provided text on payment
+     * receipt emails and PDFs.
+     */
+    "receipts"?: ReceiptSettings;
+    /**
+     * Unique identifier for this settings, prefixed `set_`. Example:
+     * "set_01KEZF7C00SA6XKHH6GVZ1JMC2".
+     */
+    "settings_id": string;
+    /**
+     * Subscription billing behavior, such as what happens when payment retries run out. Omitted
+     * until you save a value in this section; effective settings fill in Flint's defaults.
+     * Subscription settings: the default billing schedule owner, dunning retry days and end
+     * action, and the backorder email.
+     */
+    "subscriptions"?: SubscriptionSettings;
+    /**
+     * Default tax behavior for new checkouts and orders. Omitted until you save a value in this
+     * section; effective settings fill in Flint's defaults. Tax settings: whether tax is
+     * calculated by default and the default tax categories for line items and delivery charges.
+     */
+    "tax"?: TaxSettings;
+    /**
+     * The merchant's legal identity, printed on invoices, credit notes, and receipts. `null` when
+     * none is set. anyOf[1] (Value): {@link TaxIdentity}. Merchant-provided legal identity
+     * displayed on invoices and credit notes. Flint does not verify IDs. On a customer, automatic
+     * tax sends the tax ID for an EU, GB, AU or NZ destination to its tax provider, which can
+     * apply a reverse charge; other IDs do not change tax treatment. Tax IDs are an owned
+     * collection in display order; replacing the array requires the parent's expected_version.
+     * Existing entries retain their document_tax_id; omit an entry to remove it, or omit its ID to
+     * add one. anyOf[2] (Value): null.
+     */
+    "tax_identity": ((TaxIdentity) | (null));
+    /**
+     * How tips work at checkout. Omitted until you save a value in this section; effective
+     * settings fill in Flint's defaults. Tipping settings: percent and fixed tip options, the
+     * preselected tip, and whether custom tips are allowed.
+     */
+    "tipping"?: TippingSettings;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+export type SettingsGetEffectiveParams = DisputesAcceptParams;
+export type SettingsGetParams = DisputesAcceptParams;
+/** A response containing `Settings` data. */
+export type SettingsResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The settings for one
+     * merchant environment.
+     */
+    "data": Settings;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type SettingsUpdateParams = (InputValue<UpdateSettingsRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** Money collected, returned, waived, and still owed on a bill. */
+export type SettlementAmounts = {
+    /**
+     * Money still owed on the bill, never below zero. Refunds return money already collected and
+     * do not add to it. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "outstanding_money": MoneyValue;
+    /**
+     * Money collected toward the bill, net of reversed payments. Excludes written-off debt. On
+     * orders, dispute losses do not reduce this amount. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "paid_money": MoneyValue;
+    /**
+     * Money returned to the buyer from what was collected toward the bill. On orders, this counts
+     * successful refunds. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "refunded_money": MoneyValue;
+    /**
+     * Owed money waived as uncollectible. Reduces outstanding_money without increasing paid_money
+     * or net_collected_money. Cannot be refunded or used to fund an exchange. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "written_off_money": MoneyValue;
+};
+export type SettlementAmountsPreviousAttributes = {
+    /**
+     * Money still owed on the bill, never below zero. Refunds return money already collected and
+     * do not add to it. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "outstanding_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Money collected toward the bill, net of reversed payments. Excludes written-off debt. On
+     * orders, dispute losses do not reduce this amount. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "paid_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Money returned to the buyer from what was collected toward the bill. On orders, this counts
+     * successful refunds. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Owed money waived as uncollectible. Reduces outstanding_money without increasing paid_money
+     * or net_collected_money. Cannot be refunded or used to fund an exchange. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "written_off_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/** Client guidance for saving a payment method on the merchant's connected account. */
+export type SetupCollection = {
+    /**
+     * Client configuration for saving a payment method through Stripe on the merchant's connected
+     * account. Stripe connected account details and Elements configuration for saving a payment
+     * method.
+     */
+    "stripe"?: SetupCollectionStripe;
+};
+export type SetupCollectionPreviousAttributes = {
+    /**
+     * Client configuration for saving a payment method through Stripe on the merchant's connected
+     * account. anyOf[1] (Value): {@link SetupCollectionStripePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "stripe"?: ((SetupCollectionStripePreviousAttributes) | (null));
+};
+/** Stripe connected account details and Elements configuration for saving a payment method. */
+export type SetupCollectionStripe = {
+    /**
+     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Example:
+     * "acct_1234567890".
+     */
+    "account_id"?: string;
+    /**
+     * Stripe Elements configuration for the available payment methods and amounts. Stripe Elements
+     * collection guidance. Follow next_step in the browser, then submit the result to submit_to
+     * through Flint.
+     */
+    "elements"?: PaymentCollectionStripeElements;
+    /** Publishable Stripe key for initializing the payment client. */
+    "publishable_key"?: string;
+    /** URL the buyer returns to after a redirect payment step. */
+    "return_url"?: string;
+};
+export type SetupCollectionStripePreviousAttributes = {
+    /**
+     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. anyOf[1]
+     * (Value): string. Stripe connected account ID to pass as stripeAccount when initializing
+     * Stripe.js. Example: "acct_1234567890". anyOf[2] (Value): null.
+     */
+    "account_id"?: ((string) | (null));
+    /**
+     * Stripe Elements configuration for the available payment methods and amounts. anyOf[1]
+     * (Value): {@link PaymentCollectionStripeElementsPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "elements"?: ((PaymentCollectionStripeElementsPreviousAttributes) | (null));
+    /**
+     * Publishable Stripe key for initializing the payment client. anyOf[1] (Value): string.
+     * Publishable Stripe key for initializing the payment client. anyOf[2] (Value): null.
+     */
+    "publishable_key"?: ((string) | (null));
+    /**
+     * URL the buyer returns to after a redirect payment step. anyOf[1] (Value): string. URL the
+     * buyer returns to after a redirect payment step. anyOf[2] (Value): null.
+     */
+    "return_url"?: ((string) | (null));
+};
+/** A shipment carrying fulfilled order items. */
+export type Shipment = {
+    /** Creation timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * When the shipment was delivered, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "delivered_at"?: string;
+    /**
+     * Whether the shipment sends items to the buyer or returns items to the merchant. Value enum:
+     * "outbound", "return".
+     */
+    "direction": "outbound" | "return" | (string & {});
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Name of the external system that external_reference_id belongs to. External references are
+     * not unique. Use Idempotency-Key for retries.
+     */
+    "external_system"?: string;
+    /** Fulfillment associated with this shipment. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". */
+    "fulfillment_id": string;
+    /**
+     * Carrier handoff timestamp for outbound and return shipments, using the recorded shipped_at
+     * when no separate handoff timestamp exists. For return shipments, this can satisfy an
+     * after_handoff execution gate for the declared return_line_items. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "handed_off_at"?: string;
+    /**
+     * Caller-owned key-value metadata associated with the shipment. Caller-owned key-value data
+     * stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned.
+     * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those
+     * limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Order summary returned when the order relationship is expanded. Present only when `expand`
+     * includes `order`; `null` when expanded and there is no related order. anyOf[1] (Value):
+     * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
+     * refund status, and pricing and settlement amounts, returned when the order is expanded.
+     * anyOf[2] (Value): null.
+     */
+    "order"?: ((ExpandedOrderSummary) | (null));
+    /**
+     * Order whose items are transported by the shipment. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * Total number of packages attached to the shipment, including voided packages. Format: int32.
+     * minimum: 0.
+     */
+    "package_count": number;
+    /**
+     * Summaries of the shipment's packages in creation order, returned when the packages
+     * relationship is expanded or when the shipment is created with packages. [] (Value): {@link
+     * ExpandedPackageSummary}. A package's summary fields, including carrier, tracking, status,
+     * and supported actions, returned when the package is expanded.
+     */
+    "packages"?: Array<ExpandedPackageSummary>;
+    /**
+     * Return associated with this shipment, when its direction is return. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id"?: string;
+    /**
+     * Return lines and quantities allocated to this return shipment. [] (Value): {@link
+     * ReturnHandoffRequirementLineItem}. A return line and the quantity placed in a return
+     * shipment or package.
+     */
+    "return_line_items"?: Array<ReturnHandoffRequirementLineItem>;
+    /** Stable identifier of the shipment. Example: "shp_01KEZF7C00Q2AFXWXHMCDR3F68". */
+    "shipment_id": string;
+    /**
+     * When the shipment was shipped, in RFC3339 format. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "shipped_at"?: string;
+    /**
+     * Read-only shipment state derived from the shipment's package states. An empty shipment
+     * remains a created draft. - `created`: The shipment leg exists but has not been packed or
+     * handed off. - `packed`: The shipment leg is packed and awaiting carrier handoff. -
+     * `shipped`: The shipment leg was handed to the carrier. - `in_transit`: The carrier is moving
+     * the shipment through its network. - `out_for_delivery`: The shipment is on its final
+     * delivery route. - `delivered`: The carrier reported successful delivery. -
+     * `delivery_attempted`: The carrier attempted delivery but did not complete it. Follow the
+     * carrier instructions before retrying delivery. - `exception`: A carrier exception is
+     * blocking normal progress. Resolve the carrier-reported issue. - `returned`: The shipment was
+     * returned toward or to its origin. - `voided`: The shipment was voided and will not continue
+     * through delivery. Value enum: "created", "packed", "shipped", "in_transit",
+     * "out_for_delivery", "delivered", "delivery_attempted", "exception", "returned", "voided".
+     */
+    "status": "created"
+        | "packed"
+        | "shipped"
+        | "in_transit"
+        | "out_for_delivery"
+        | "delivered"
+        | "delivery_attempted"
+        | "exception"
+        | "returned"
+        | "voided"
+        | (string & {});
+    /**
+     * Lifecycle actions Flint accepts now, independent of permissions. Contains void while the
+     * shipment and its fulfillment permit voiding. [] enum: "void". [] (Value): string. Value
+     * enum: "void".
+     */
+    "supported_actions": Array<"void" | (string & {})>;
+    /** Last update timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /** Monotonic shipment version for expected_version checks. Format: uint64. minimum: 1. */
+    "version": number;
+};
 export type ShipmentCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -4752,6 +5242,8 @@ export type ShopListing = {
      * "prod_01KEZF7C00BVSHCNWVH528HB66".
      */
     "product_id"?: string;
+    /** An image with its URL, size, and alt text. */
+    "resolved_image"?: Image;
     /**
      * First image of the listed product or bundle. Omitted when there is no image. Format: uri.
      * Example: "https://example.com/receipt".
@@ -6515,251 +7007,3 @@ export type ShopsDeleteParams = {
 };
 export type ShopsGetListingPublicParams = PaymentLinksGetPublicParams;
 export type ShopsGetParams = DisputesAcceptParams;
-export type ShopsGetPublicParams = {};
-export type ShopsListListingsParams = CustomersListAddressesParams;
-export type ShopsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Match the external reference ID exactly. minLength: 1. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Search across shop ID, name, description, and external reference ID. Text fields match any
-     * part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the
-     * start and need the type prefix, such as shop_01.
-     */
-    "query"?: InputValue<string>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ShopsResolveParams = (InputValue<ResolveShopRequestInput>)
-    & {
-    /**
-     * Include the buyer checkout read fields and `checkout_order` when a new hosted session is
-     * created. The fields match a read with the issued checkout credential. Replays return the
-     * launch fields.
-     */
-    "include_checkout"?: InputValue<boolean>;
-};
-export type ShopsUpdateParams = (InputValue<UpdateShopRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The request body for: Sign a sandbox webhook delivery. */
-export type SignWebhookEndpointDeliveryRequest = {
-    /**
-     * Retained merchant event in the endpoint's sandbox. The endpoint must subscribe to its event
-     * type. minLength: 1. Example: "whev_01KEZF7C00362MS3HV970TRZGS".
-     */
-    "webhook_event_id": string;
-};
-/** The request body for: Sign a sandbox webhook delivery. */
-export type SignWebhookEndpointDeliveryRequestInput = SignWebhookEndpointDeliveryRequest;
-/** Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. */
-export type SignedMoneyRequestInput = {
-    /**
-     * Signed amount in the currency's minor unit, such as cents for USD. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64.
-     */
-    "amount": `${bigint}` | bigint;
-    /**
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-};
-/**
- * A transient signed delivery for the caller's sandbox endpoint. Forward body bytes and headers
- * unchanged; this is not a persisted delivery or HTTP dispatch.
- */
-export type SignedWebhookEndpointDelivery = {
-    /** Exact UTF-8 JSON delivery bytes. Do not parse and reserialize before forwarding. */
-    "body": string;
-    /**
-     * JWT expiry, 300 seconds after signing. Existing receiver clock skew rules apply. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Application headers from the real sender, including Authorization and any configured HMAC
-     * signature. Never log these credentials. * (Value): string.
-     */
-    "headers": Record<string, string>;
-    /**
-     * The authorized sandbox endpoint and JWT audience. Example:
-     * "whep_01KEZF7C006FXYTAJRZCGCBJTN".
-     */
-    "webhook_endpoint_id": string;
-    /**
-     * The event ID, also sent as webhook-id for receiver deduplication. Example:
-     * "whev_01KEZF7C00362MS3HV970TRZGS".
-     */
-    "webhook_event_id": string;
-};
-/** A response containing `SignedWebhookEndpointDelivery` data. */
-export type SignedWebhookEndpointDeliveryResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A transient signed
-     * delivery for the caller's sandbox endpoint. Forward body bytes and headers unchanged; this
-     * is not a persisted delivery or HTTP dispatch.
-     */
-    "data": SignedWebhookEndpointDelivery;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The request body for: Simulate a dispute outcome. */
-export type SimulateDisputeRequest = {
-    /**
-     * The ruling to simulate. `won` and `lost` decide a chargeback; `inquiry_closed` and
-     * `escalated` decide an inquiry. Value enum: "won", "lost", "inquiry_closed", "escalated".
-     */
-    "outcome": "won" | "lost" | "inquiry_closed" | "escalated" | (string & {});
-};
-/** The request body for: Simulate a dispute outcome. */
-export type SimulateDisputeRequestInput = {
-    /**
-     * The ruling to simulate. `won` and `lost` decide a chargeback; `inquiry_closed` and
-     * `escalated` decide an inquiry. Value enum: "won", "lost", "inquiry_closed", "escalated".
-     */
-    "outcome": "won" | "lost" | "inquiry_closed" | "escalated";
-};
-/** The request body for: Simulate a payment account disconnect or reconnect. */
-export type SimulateMerchantRequest = {
-    /**
-     * The payment account state to simulate in this sandbox. Value enum:
-     * "payment_account_disconnected", "payment_account_reconnected".
-     */
-    "outcome": "payment_account_disconnected" | "payment_account_reconnected" | (string & {});
-};
-/** The request body for: Simulate a payment account disconnect or reconnect. */
-export type SimulateMerchantRequestInput = {
-    /**
-     * The payment account state to simulate in this sandbox. Value enum:
-     * "payment_account_disconnected", "payment_account_reconnected".
-     */
-    "outcome": "payment_account_disconnected" | "payment_account_reconnected";
-};
-/** The request body for: Simulate an imported payment method. */
-export type SimulatePaymentMethodRequest = {
-    /**
-     * Brand of the test card. Omit for Visa. Default: "visa". Value enum: "visa", "mastercard",
-     * "amex", "discover".
-     */
-    "card_brand"?: "visa" | "mastercard" | "amex" | "discover" | (string & {});
-    /**
-     * ID of an active customer with an email address in this sandbox. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /**
-     * Use `imported` to create a saved test card as if it had been imported. Value enum:
-     * "imported".
-     */
-    "outcome": "imported" | (string & {});
-};
-/** The request body for: Simulate an imported payment method. */
-export type SimulatePaymentMethodRequestInput = {
-    /**
-     * Brand of the test card. Omit for Visa. Default: "visa". Value enum: "visa", "mastercard",
-     * "amex", "discover".
-     */
-    "card_brand"?: "visa" | "mastercard" | "amex" | "discover";
-    /**
-     * ID of an active customer with an email address in this sandbox. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /**
-     * Use `imported` to create a saved test card as if it had been imported. Value enum:
-     * "imported".
-     */
-    "outcome": "imported";
-};
-/** Sandbox only. Presents a test card on a simulated reader. */
-export type SimulateReaderRequest = {
-    /**
-     * The brand of the test card to present. Defaults to `visa`. Declines present Visa test cards
-     * whatever brand you send. Value enum: "visa", "mastercard", "amex", "discover".
-     */
-    "card_brand"?: "visa" | "mastercard" | "amex" | "discover" | (string & {});
-    /**
-     * The buyer's and issuer's decision. Value enum: "approved", "declined", "insufficient_funds".
-     */
-    "outcome": "approved" | "declined" | "insufficient_funds" | (string & {});
-    /**
-     * The tip the buyer picks, when the payment was sent with the tip screen on. USD only.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "tip_money"?: MoneyValue;
-};

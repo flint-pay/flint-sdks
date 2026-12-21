@@ -1,7 +1,7 @@
-import { d2017 as c0 } from '../descriptors/data/101.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d2017 as d2017 } from '../descriptors/data/101.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d2029 as c0 } from '../descriptors/data/102.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d2029 as d2029 } from '../descriptors/data/102.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d2017;
+const read = d2029;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["ReverseInvoiceManualPaymentRequest"]:c0()}); }
 export { codec as _validate };

@@ -47,7 +47,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateLoyaltyAccountRequestInput } from '../declarations/types-83.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateLoyaltyAccountRequest } from '../declarations/types-90.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeUpdateLoyaltyAccountRequest } from '../declarations/types-102.js';

@@ -8,12 +8,12 @@ namespace Flint;
 final class ReturnResolutionUnavailabilityPreviousAttributes extends Model {
     /** @param array{'reason'?: mixed, 'resolution_type'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnResolutionUnavailabilityPreviousAttributes')); }
-    /** Value enum: "refund_unavailable", "payment_disputed", "bank_debit_returned", "store_credit_unavailable". anyOf[1] (Value): string.  Value enum: "refund_unavailable", "payment_disputed", "bank_debit_returned", "store_credit_unavailable". anyOf[2] (Value): null.
+    /** Why the order cannot fund this resolution type. Value enum: "refund_unavailable", "payment_disputed", "bank_debit_returned", "store_credit_unavailable". anyOf[1] (Value): string. Why the order cannot fund this resolution type. Value enum: "refund_unavailable", "payment_disputed", "bank_debit_returned", "store_credit_unavailable". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getReason(): string|null { return $this->get('reason'); }
     public function hasReason(): bool { return $this->has('reason'); }
-    /** Value enum: "refund", "store_credit". anyOf[1] (Value): string.  Value enum: "refund", "store_credit". anyOf[2] (Value): null.
+    /** The resolution type the order cannot fund. Value enum: "refund", "store_credit". anyOf[1] (Value): string. The resolution type the order cannot fund. Value enum: "refund", "store_credit". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getResolutionType(): string|null { return $this->get('resolution_type'); }

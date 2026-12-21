@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# DeliveryPostalCodeValuePreviousAttributesInput to DeliveryRateCallbackTestDeliveryInput
+# DeliveryPickupAvailabilityLocationSummaryInput to DeliveryRateCallbackConfigurationPatchRequestInput
 
+- [DeliveryPickupAvailabilityLocationSummaryInput](DeliveryPickupAvailabilityLocationSummaryInput.md)
+- [DeliveryPickupAvailabilityMaximumDistanceRequestInput](DeliveryPickupAvailabilityMaximumDistanceRequestInput.md)
+- [DeliveryPickupAvailabilityMethodResourceInput](DeliveryPickupAvailabilityMethodResourceInput.md)
+- [DeliveryPickupAvailabilityQuantityResourceInput](DeliveryPickupAvailabilityQuantityResourceInput.md)
+- [DeliveryPickupDetailsInput](DeliveryPickupDetailsInput.md)
+- [DeliveryPickupDetailsPreviousAttributesInput](DeliveryPickupDetailsPreviousAttributesInput.md)
+- [DeliveryPlanInput](DeliveryPlanInput.md)
+- [DeliveryPlanPreviousAttributesInput](DeliveryPlanPreviousAttributesInput.md)
+- [DeliveryPostalCodeConditionInput](DeliveryPostalCodeConditionInput.md)
+- [DeliveryPostalCodeConditionPreviousAttributesInput](DeliveryPostalCodeConditionPreviousAttributesInput.md)
+- [DeliveryPostalCodeConditionRequestInput](DeliveryPostalCodeConditionRequestInput.md)
+- [DeliveryPostalCodeValueInput](DeliveryPostalCodeValueInput.md)
 - [DeliveryPostalCodeValuePreviousAttributesInput](DeliveryPostalCodeValuePreviousAttributesInput.md)
 - [DeliveryPostalCodeValueRequestInput](DeliveryPostalCodeValueRequestInput.md)
 - [DeliveryPreviewInput](DeliveryPreviewInput.md)
@@ -90,16 +102,4 @@
 - [DeliveryRateCallbackArchivedMerchantEventInput](DeliveryRateCallbackArchivedMerchantEventInput.md)
 - [DeliveryRateCallbackConfigurationInput](DeliveryRateCallbackConfigurationInput.md)
 - [DeliveryRateCallbackConfigurationPatchRequestInput](DeliveryRateCallbackConfigurationPatchRequestInput.md)
-- [DeliveryRateCallbackConfigurationPreviousAttributesInput](DeliveryRateCallbackConfigurationPreviousAttributesInput.md)
-- [DeliveryRateCallbackConfigurationRequestInput](DeliveryRateCallbackConfigurationRequestInput.md)
-- [DeliveryRateCallbackConnectionCheckInput](DeliveryRateCallbackConnectionCheckInput.md)
-- [DeliveryRateCallbackConnectionCheckRequestInput](DeliveryRateCallbackConnectionCheckRequestInput.md)
-- [DeliveryRateCallbackConnectionCheckResponseInput](DeliveryRateCallbackConnectionCheckResponseInput.md)
-- [DeliveryRateCallbackCreatedInstalledMerchantsEventInput](DeliveryRateCallbackCreatedInstalledMerchantsEventInput.md)
-- [DeliveryRateCallbackCreatedMerchantEventInput](DeliveryRateCallbackCreatedMerchantEventInput.md)
-- [DeliveryRateCallbackDeactivatedInstalledMerchantsEventInput](DeliveryRateCallbackDeactivatedInstalledMerchantsEventInput.md)
-- [DeliveryRateCallbackDeactivatedMerchantEventInput](DeliveryRateCallbackDeactivatedMerchantEventInput.md)
-- [DeliveryRateCallbackListResponseInput](DeliveryRateCallbackListResponseInput.md)
-- [DeliveryRateCallbackResponseInput](DeliveryRateCallbackResponseInput.md)
-- [DeliveryRateCallbackTestDeliveryInput](DeliveryRateCallbackTestDeliveryInput.md)
 

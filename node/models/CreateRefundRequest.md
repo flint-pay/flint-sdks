@@ -347,5 +347,5 @@ The seller amount to take back from one eligible payment split when creating a r
 
 Positive seller amount to take back, in the payment's currency. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](CapturePaymentIntentRequest.md#capturepaymentintentrequestsplitsamount_money).
+Field definitions: [shared fields](BalanceReservePolicy.md#balancereservepolicyamount_money).
 

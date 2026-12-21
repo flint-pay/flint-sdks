@@ -77,14 +77,14 @@ oneOf with mode: "plan_change": The `plan_change` variant of `CreateSubscription
 - Constraints for `mode`: Selects the plan change preview. Values: `"plan_change"`.
 - Constraints for `subscription_id`: ID of the subscription to preview a plan change for.
 
-### CreateSubscriptionPreviewRequest variant 6: `billing_starts` = `"prorated_now"`, `mode` = `"quantity_change"`
+### CreateSubscriptionPreviewRequest variant 6: `mode` = `"quantity_change"`
 
 oneOf with mode: "quantity_change": The `quantity_change` variant of `CreateSubscriptionPreviewRequest`..
 
 - Required: `billing_starts`, `line_items`, `subscription_id`.
 - Optional: `expected_version`.
 - Undeclared: `destination`, `subscription`, `delivery_method`, `delivery_method_id`, `delivery`, `billing_interval`, `billing_interval_count`, `subscription_plan_id`, `first_cycle`, `promotion`, `replace_promotion_id`.
-- Constraints for `billing_starts`: Charge the prorated difference now while keeping the period and anchor. Values: `"prorated_now"`.
+- Constraints for `billing_starts`: Charge the prorated difference now while keeping the period and anchor. Values: `"prorated_now"`, `"next_renewal"`, `"period_end"`.
 - Constraints for `expected_version`: Reject the request if the subscription version has changed.
 - Constraints for `line_items`: Array of [SubscriptionQuantityChangeLineItemRequest](../models/SubscriptionQuantityChangeLineItemRequest.md#subscriptionquantitychangelineitemrequest). Quantities for existing subscription lines, with distinct IDs. Omitted lines keep their quantities. line_items is required. minItems: `1`. maxItems: `50`.
 - Constraints for `mode`: The kind of subscription pricing estimate to create. Values: `"quantity_change"`.

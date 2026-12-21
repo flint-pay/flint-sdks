@@ -20,7 +20,12 @@ export type {
 } from '../runtime.js';
 export type { RefundPreviewsCreateParams, RefundChargeInput } from '../declarations/types-66.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { RequestOptions } from '../declarations/types-67.js';
+export type {
+    RequestOptions,
+    RefundTenderEstimate,
+    RefundTenderEstimatePaymentIntent,
+    RefundTenderEstimateGiftCardRedemption
+} from '../declarations/types-67.js';
 export type {
     OrderRefundPreview,
     OrderRefundPreviewResponse,

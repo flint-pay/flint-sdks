@@ -11,7 +11,7 @@ namespace Flint;
  * @property-read bool $review_blocks_captures
  * Presence-aware input; omitted fields throw when accessed. */
 final class MerchantReadinessInput extends Model {
-    /** @param array{'capabilities': list<CapabilityReadinessInput|array<array-key, mixed>|\stdClass>, 'observed_at': string|\DateTimeInterface, 'payments': ReadinessAxisInput|array<array-key, mixed>|\stdClass, 'payouts': ReadinessAxisInput|array<array-key, mixed>|\stdClass, 'recommendations': list<ReadinessRecommendationInput|array<array-key, mixed>|\stdClass>, 'requirements': ReadinessRequirementsInput|array<array-key, mixed>|\stdClass, 'review_blocks_captures'?: bool, ...}|object $values */
+    /** @param array{'capabilities': list<CapabilityReadinessInput|array<array-key, mixed>|\stdClass>, 'observed_at': string|\DateTimeInterface, 'payments': ReadinessAxisInput|array<array-key, mixed>|\stdClass, 'payouts': ReadinessAxisInput|array<array-key, mixed>|\stdClass, 'recommendations'?: list<ReadinessRecommendationInput|array<array-key, mixed>|\stdClass>, 'requirements': ReadinessRequirementsInput|array<array-key, mixed>|\stdClass, 'review_blocks_captures'?: bool, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('MerchantReadinessInput')); }
     /** Readiness of each payment and money movement capability, with its own status, requirements, and next actions. [] (Value): {@see CapabilityReadinessInput}. Merchant capability readiness for a payment or money movement capability.
      * @return list<CapabilityReadinessInput|array<array-key, mixed>|\stdClass>

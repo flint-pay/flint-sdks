@@ -134,7 +134,39 @@ anyOf variant 2.
 
 Merchant-only evidence from one failed payment attempt. Fields absent from the original attempt are omitted.
 
-Field definitions: [shared fields](FailedPaymentAttemptInput.md#failedpaymentattemptinput).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `buyer_email` | Optional | string | Email used for risk evaluation at admission. |
+| `buyer_ip_address` | Optional | string | Canonical buyer IP stored at admission. API-key relays must supply a trusted buyer_ip_address. |
+| `card` | Optional | [PaymentSourceCardSummary](../models/PaymentSourceCardSummary.md#paymentsourcecardsummary) | Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID. `card`: [field definitions](../models/PaymentIntentResponse.md#paymentintentresponsedatafailed_attemptscard). |
+| `card_brand` | Optional | string | Card brand recorded before authorization, when available. |
+| `card_country` | Optional | string | Card issuing country, when provided by the processor. Not the buyer IP's country. |
+| `card_fingerprint` | Optional | string | Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw provider fingerprint. |
+| `card_last4` | Optional | string | Last four card digits recorded before authorization. Not a unique card identity. |
+| `created_at` | Required | string | UTC time the attempt was created. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `decline_code` | Optional | string | Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. |
+| `failure_code` | Optional | string | Decline reason for a failed payment, from the same vocabulary as the payment's last_payment_error.code. Unrecognized provider reasons are payment_failed. Values: [30 declared values](ErrorDetailInput.md#errordetailinput-failure_code-values). |
+| `payment_attempt_id` | Required | string | Identity of the failed attempt. Example: `"pia_01KEZF7C00CGGHWWR7KPCGNJRM"`. |
+| `shop_id` | Optional | string | Shop that created the order, when present. Example: `"shop_01KEZF7C005VQBPV4FZHDZPAHE"`. |
+
+### PaymentIntentResponse.data.failed_attempts[].card
+
+Display details for a card payment source: brand, last four digits, issuing country, funding type, and payment method ID.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `brand` | Optional | string | The card network. Values: `"visa"`, `"mastercard"`, `"amex"`, `"discover"`, `"diners"`, `"jcb"`, `"unionpay"`. |
+| `card_present` | Optional | [PaymentSourceCardPresentDetails](../models/PaymentSourceCardPresentDetails.md#paymentsourcecardpresentdetails) | Details of a card read on a reader, present once the card was read. Card-present cards are not saved, so payment_method_id is absent. Card and wallet details recorded when a payment is presented on a reader. `card_present`: [field definitions](../models/PaymentIntentResponse.md#paymentintentresponsedatafailed_attemptscardcard_present). |
+| `country` | Required | string or null | ISO 3166-1 alpha-2 issuing country. `null` when the issuing country was not recorded, including older payments. minLength: `2`. maxLength: `2`. pattern: `^[A-Z]{2}$`. Example: `"US"`. |
+| `funding` | Required | string or null | How the card is funded. `null` when no recognized funding type was recorded. Values: `"credit"`, `"debit"`, `"prepaid"`, `null`. |
+| `last4` | Optional | string | Last four digits of the card number. |
+| `payment_method_id` | Optional | string | ID of the saved Flint payment method for this card. Absent when the card isn't saved, as with a card read on a reader. Example: `"pm_01KEZF7C0034B248TXXE4NXYFZ"`. |
+
+### PaymentIntentResponse.data.failed_attempts[].card.card_present
+
+Details of a card read on a reader, present once the card was read. Card-present cards are not saved, so payment_method_id is absent. Card and wallet details recorded when a payment is presented on a reader.
+
+Field definitions: [shared fields](PaymentSourceCardPresentDetailsInput.md#paymentsourcecardpresentdetailsinput).
 
 ### PaymentIntentResponse.data.fulfillment_hold
 

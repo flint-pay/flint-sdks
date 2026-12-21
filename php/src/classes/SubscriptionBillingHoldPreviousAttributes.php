@@ -5,9 +5,10 @@ namespace Flint;
  * @property-read string|null $detected_at
  * @property-read string|null $reason
  * @property-read string|null $retry_at
+ * @property-read string|null $started_at
  * Presence-aware response; omitted optional fields return null. */
 final class SubscriptionBillingHoldPreviousAttributes extends Model {
-    /** @param array{'detected_at'?: mixed, 'reason'?: mixed, 'retry_at'?: mixed, ...}|object $values */
+    /** @param array{'detected_at'?: mixed, 'reason'?: mixed, 'retry_at'?: mixed, 'started_at'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SubscriptionBillingHoldPreviousAttributes')); }
     /** When Flint first detected this billing hold. anyOf[1] (Value): string. When Flint first detected this billing hold. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -24,4 +25,9 @@ final class SubscriptionBillingHoldPreviousAttributes extends Model {
      */
     public function getRetryAt(): string|null { return $this->get('retry_at'); }
     public function hasRetryAt(): bool { return $this->has('retry_at'); }
+    /** When Flint first detected this billing hold. anyOf[1] (Value): string. When Flint first detected this billing hold. Format: date-time. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getStartedAt(): string|null { return $this->get('started_at'); }
+    public function hasStartedAt(): bool { return $this->has('started_at'); }
 }

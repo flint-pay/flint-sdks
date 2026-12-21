@@ -1,6 +1,7 @@
 import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { LoyaltyRewardPreview, LoyaltyRewardPreviewResponse, LoyaltyRewardPreviewsCreateParams } from '../declarations/types-44.js';
+import type { LoyaltyRewardPreview } from '../declarations/types-44.js';
+import type { LoyaltyRewardPreviewResponse, LoyaltyRewardPreviewsCreateParams } from '../declarations/types-45.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -17,17 +18,16 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
+export type { LoyaltyRewardPreviewsCreateParams, LoyaltyRewardPreviewResponse } from '../declarations/types-45.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { RequestOptions } from '../declarations/types-67.js';
 export type {
-    LoyaltyRewardPreviewsCreateParams,
     LoyaltyRewardPreview,
-    LoyaltyRewardPreviewResponse,
     LoyaltyRewardPreviewRequestInput,
     LoyaltyPointsName,
     LoyaltyRewardPreviewEntry,
     LoyaltyRewardPreviewRequest
 } from '../declarations/types-44.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
-export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';

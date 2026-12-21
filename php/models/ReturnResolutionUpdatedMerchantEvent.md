@@ -30,7 +30,7 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. `actor`: [field definitions](../models/ApiKeyCreatedEvent.md#apikeycreatedeventdata-fields-1actor). |
-| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. `object`: [field definitions](../models/ReturnResolutionCreatedMerchantEvent.md#returnresolutioncreatedmerchanteventdata-fields-1object). |
+| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The return resolution snapshot, without expansions. `object`: [field definitions](../models/ReturnResolutionCreatedMerchantEvent.md#returnresolutioncreatedmerchanteventdata-fields-1object). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. `previous_attributes`: [field definitions](../models/ReturnResolutionUpdatedMerchantEvent.md#returnresolutionupdatedmerchanteventdata-fields-1previous_attributes). |
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.actor
@@ -45,7 +45,7 @@ Field definitions: [ReturnResolutionCreatedMerchantEvent.data fields 1.object](.
 
 Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events.
 
-Field definitions: [shared fields](ReturnResolutionPreviousAttributes.md#returnresolutionpreviousattributes).
+Field definitions: [shared fields](ReturnResolutionUpdatedMerchantEventDataPreviousAttributes.md#returnresolutionupdatedmerchanteventdatapreviousattributes).
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.action_reason
 
@@ -145,7 +145,7 @@ Declared alternatives: [ReturnResolutionPreviousAttributes.refund_ids](../models
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.refunds
 
-Declared alternatives: [ReturnResolutionPreviousAttributes.refunds](../models/ReturnResolutionPreviousAttributes.md#returnresolutionpreviousattributesrefunds).
+Declared alternatives: [ReturnResolutionUpdatedMerchantEventDataPreviousAttributes.refunds](../models/ReturnResolutionUpdatedMerchantEventDataPreviousAttributes.md#returnresolutionupdatedmerchanteventdatapreviousattributesrefunds).
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.replacement_line_items
 

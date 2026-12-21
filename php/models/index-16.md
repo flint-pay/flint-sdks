@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# InventoryActionRequiredPreviousAttributesInput to InventoryRoutingSourceInputPolicyRevisionInput
+# ImportGiftCardFundingInput to InventoryReservationOwnerRequestInput
 
+- [ImportGiftCardFundingInput](ImportGiftCardFundingInput.md)
+- [ImportGiftCardRequestInput](ImportGiftCardRequestInput.md)
+- [ImportListResponseInput](ImportListResponseInput.md)
+- [ImportOpeningStockRequestInput](ImportOpeningStockRequestInput.md)
+- [ImportProductInputOptionedInput](ImportProductInputOptionedInput.md)
+- [ImportProductInputSimpleInput](ImportProductInputSimpleInput.md)
+- [ImportProductRequestInput](ImportProductRequestInput.md)
+- [ImportProductVariantRequestInput](ImportProductVariantRequestInput.md)
+- [ImportResponseInput](ImportResponseInput.md)
+- [InitialGiftCardFundingInput](InitialGiftCardFundingInput.md)
+- [InlineModifierGroupRequestInput](InlineModifierGroupRequestInput.md)
+- [InventoryActionRequiredInput](InventoryActionRequiredInput.md)
 - [InventoryActionRequiredPreviousAttributesInput](InventoryActionRequiredPreviousAttributesInput.md)
 - [InventoryAdjustmentInput](InventoryAdjustmentInput.md)
 - [InventoryAdjustmentConditionChangeLineRequestInput](InventoryAdjustmentConditionChangeLineRequestInput.md)
@@ -90,16 +102,4 @@
 - [InventoryReservationOwnerOrderPreviousAttributesInput](InventoryReservationOwnerOrderPreviousAttributesInput.md)
 - [InventoryReservationOwnerPreviousAttributesInput](InventoryReservationOwnerPreviousAttributesInput.md)
 - [InventoryReservationOwnerRequestInput](InventoryReservationOwnerRequestInput.md)
-- [InventoryReservationReleasedInstalledMerchantsEventInput](InventoryReservationReleasedInstalledMerchantsEventInput.md)
-- [InventoryReservationReleasedMerchantEventInput](InventoryReservationReleasedMerchantEventInput.md)
-- [InventoryReservationResponseInput](InventoryReservationResponseInput.md)
-- [InventoryReservationResultInput](InventoryReservationResultInput.md)
-- [InventoryReservationResultResponseInput](InventoryReservationResultResponseInput.md)
-- [InventoryReservationUpdatedInstalledMerchantsEventInput](InventoryReservationUpdatedInstalledMerchantsEventInput.md)
-- [InventoryReservationUpdatedMerchantEventInput](InventoryReservationUpdatedMerchantEventInput.md)
-- [InventoryRoutingDemandInput](InventoryRoutingDemandInput.md)
-- [InventoryRoutingSourceInput](InventoryRoutingSourceInput.md)
-- [InventoryRoutingSourceInputFixedLocationInput](InventoryRoutingSourceInputFixedLocationInput.md)
-- [InventoryRoutingSourceInputPolicyInput](InventoryRoutingSourceInputPolicyInput.md)
-- [InventoryRoutingSourceInputPolicyRevisionInput](InventoryRoutingSourceInputPolicyRevisionInput.md)
 

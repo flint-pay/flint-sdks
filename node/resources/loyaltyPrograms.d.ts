@@ -35,9 +35,14 @@ export type {
     LoyaltyProgramsListParams,
     LoyaltyProgramListResponse,
     LoyaltyProgramsUpdateParams,
+    LoyaltyOrderEarningRuleCreateRequestInput,
+    LoyaltyItemEarningRuleCreateRequestInput,
     LoyaltyPointsNameRequestInput,
+    LoyaltyOrderEarningRule,
+    LoyaltyItemEarningRule,
     LoyaltyPointsName,
-    LoyaltyOrderEarningRuleUpdateRequestInput
+    LoyaltyOrderEarningRuleUpdateRequestInput,
+    LoyaltyItemEarningRuleUpdateRequestInput
 } from '../declarations/types-44.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -46,15 +51,10 @@ export type { CreateLoyaltyProgramRequestInput } from '../declarations/types-12.
 export type {
     LoyaltyEarningRuleCreateRequestInput,
     LoyaltyEarningScheduleRequestInput,
-    LoyaltyOrderEarningRuleCreateRequestInput,
-    LoyaltyItemEarningRuleCreateRequestInput,
     LoyaltyEnrollmentEarningRuleCreateRequestInput,
     LoyaltyEarningRule,
-    LoyaltyOrderEarningRule,
-    LoyaltyItemEarningRule,
     LoyaltyEnrollmentEarningRule,
     LoyaltyEarningRuleUpdateRequestInput,
-    LoyaltyItemEarningRuleUpdateRequestInput,
     LoyaltyEnrollmentEarningRuleUpdateRequestInput,
     LoyaltyAccountsDeleteParams
 } from '../declarations/types-43.js';
@@ -79,16 +79,14 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateLoyaltyProgramRequestInput } from '../declarations/types-83.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateLoyaltyProgramRequest } from '../declarations/types-90.js';
 export {
     makeLoyaltyEarningRuleCreateRequest,
     makeLoyaltyEarningRuleUpdateRequest,
     makeLoyaltyEarningScheduleRequest,
     makeLoyaltyEnrollmentEarningRuleCreateRequest,
-    makeLoyaltyEnrollmentEarningRuleUpdateRequest
-} from '../declarations/types-95.js';
-export {
+    makeLoyaltyEnrollmentEarningRuleUpdateRequest,
     makeLoyaltyItemEarningRuleCreateRequest,
     makeLoyaltyItemEarningRuleUpdateRequest,
     makeLoyaltyOrderEarningRuleCreateRequest,
@@ -100,7 +98,7 @@ export {
     makeMetadataRequest,
     makeMoneyValue
 } from '../declarations/types-96.js';
-export { makePromotionRuleGroupRequest, makePromotionRuleRequest, makePromotionRuleValueRequest } from '../declarations/types-98.js';
+export { makePromotionRuleGroupRequest, makePromotionRuleRequest, makePromotionRuleValueRequest } from '../declarations/types-99.js';
 export { makeUpdateLoyaltyProgramRequest } from '../declarations/types-102.js';
 export interface LoyaltyProgramsResource {
     /**

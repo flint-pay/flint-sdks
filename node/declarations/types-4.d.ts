@@ -1,20 +1,28 @@
-import type { BuyerAction, BundleComponent } from './types-1.js';
+import type {
+    BuyerExpandedPaymentIntentSummary,
+    BuyerExpandedPaymentIntentSummaryPreviousAttributes,
+    BuyerExpandedOrderSummary,
+    BuyerAction,
+    BuyerExpandedSubscriptionPlanSummary
+} from './types-2.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
+import type { PricePreviewSchedule } from './types-62.js';
+import type { ResponseMeta } from './types-68.js';
+import type { ExpandedCustomerSummary } from './types-28.js';
+import type { RefundLineItemAllocation, RefundTaxBreakdownRefund, RefundTenderAllocation } from './types-66.js';
 import type {
     ReturnFinancialSummary,
     ReturnEligibilitySelection,
     ReturnExchangeVariant,
     ReturnHandoffRequirementLineItem,
-    ReturnLineItemValue,
-    ReturnLineItemDecisionProposal,
-    ReturnPolicyAdjustmentProposal
+    ReturnLineItemDecisionProposal
 } from './types-69.js';
-import type { Image } from './types-32.js';
-import type { ReturnReasonSummary, ReturnRefundTenderEstimate } from './types-70.js';
+import type { BundleComponent } from './types-1.js';
+import type { Image } from './types-33.js';
+import type { ReturnReasonSummary, ReturnLineItemValue, ReturnPolicyAdjustmentProposal } from './types-70.js';
 import type { SelectedProductOption } from './types-73.js';
 import type { Address } from './types-0.js';
-import type { MoneyValue } from './types-49.js';
-import type { ResponseMeta } from './types-68.js';
-import type { ReturnReplacementLineItem, ReturnResolutionLineItem } from './types-71.js';
+import type { ReturnRefundTenderEstimate, ReturnReplacementLineItem, ReturnResolutionLineItem } from './types-71.js';
 import type {
     BuyerPaymentMethodWithSetup,
     BuyerPaymentCollection,
@@ -24,26 +32,556 @@ import type {
     BuyerOrder,
     BuyerOrderPaymentAttempt
 } from './types-3.js';
-import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
-import type { SubscriptionDelivery, SubscriptionDeliveryHold, SubscriptionEndAfter } from './types-76.js';
 import type {
+    BuyerSubscriptionScheduledPlanChange,
+    BuyerSubscriptionServiceLocation,
+    BuyerSubscriptionPlanLineItemBundle,
+    BuyerSubscriptionPlanLineItemCustom,
+    BuyerSubscriptionPlanLineItemVariant
+} from './types-5.js';
+import type { SubscriptionDelivery, SubscriptionDeliveryHold } from './types-76.js';
+import type {
+    SubscriptionEndAfter,
     SubscriptionGiftRecipient,
     SubscriptionIntervalOption,
-    SubscriptionPausedDeliveryHold,
-    SubscriptionPlanChangePreview
+    SubscriptionPausedDeliveryHold
 } from './types-77.js';
-import type {
-    SubscriptionPromotion,
-    SubscriptionPlanSwapVariant,
-    SubscriptionPreview,
-    SubscriptionQuantityChangePreview,
-    SubscriptionRenewalPreview
-} from './types-78.js';
+import type { SubscriptionPromotion, SubscriptionPlanSwapVariant } from './types-78.js';
 import type { SubscriptionUpcomingDeliveryHold } from './types-79.js';
 import type { CategoryReference } from './types-6.js';
 import type { PaymentErrorSummary } from './types-56.js';
-import type { OrderLineItemTax } from './types-51.js';
-import type { BuyerTicketEvent } from './types-5.js';
+import type { OrderLineItemTax } from './types-52.js';
+/**
+ * The part of a refund returned through one payment, with the amount, tip, status, and any failure
+ * reason.
+ */
+export type BuyerPaymentRefund = {
+    /**
+     * Amount refunded through this payment, including `refunded_tip_money`. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Why a refund failed or a payment refund was canceled. Check the remaining refundable amount
+     * before retrying a failed or canceled refund. An active dispute blocks refunds on its
+     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
+     * that failed with refund_abandoned can't be retried through Flint: the money is in your
+     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
+     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
+     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
+     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
+     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed".
+     */
+    "failure_reason"?: "expired_or_canceled_card"
+        | "lost_or_stolen_card"
+        | "insufficient_funds"
+        | "insufficient_available_balance"
+        | "declined"
+        | "merchant_request"
+        | "payment_disputed"
+        | "already_refunded"
+        | "amount_exceeds_refundable"
+        | "refund_abandoned"
+        | "payment_refund_failed"
+        | "payment_refund_not_attempted"
+        | "refund_failed"
+        | (string & {});
+    /**
+     * The payment summary for `payment_intent_id`. Buyer refund endpoints take no `expand`
+     * parameter, so it is never expanded here. `null` when the refund is not expanded. anyOf[1]
+     * (Value): {@link BuyerExpandedPaymentIntentSummary}. A payment intent summary in a buyer
+     * response, with its amount, status, payment source, and capture method. anyOf[2] (Value):
+     * null.
+     */
+    "payment_intent"?: ((BuyerExpandedPaymentIntentSummary) | (null));
+    /**
+     * The payment this part of the refund returned money through. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * The platform fee this payment refund returns to you, present when the payment carries a
+     * collected platform fee: its share when the refund was created with refund_platform_fee true,
+     * 0 when the partner app keeps the fee. Flint returns it once this payment refund succeeds. If
+     * this payment refund then fails, Flint doesn't take the returned fee back. See [Platform
+     * fees](/docs/guides/platform-fees). Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "refunded_platform_fee_money"?: MoneyValue;
+    /**
+     * Share of `amount_money` that refunds tips. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "refunded_tip_money": MoneyValue;
+    /**
+     * Status of this payment refund or tender allocation. A succeeded refund can still fail after
+     * a bank rejection. Parent status transitions send refund.succeeded,
+     * refund.partially_succeeded, or refund.failed; other public changes send refund.updated.
+     * Value enum: "pending", "requires_action", "succeeded", "failed", "canceled".
+     */
+    "status": "pending" | "requires_action" | "succeeded" | "failed" | "canceled" | (string & {});
+    /**
+     * When this payment refund's `status` first became `succeeded`, as Flint recorded the
+     * processor's outcome. It keeps that time if the part fails and later succeeds again. The
+     * refund's `tender_allocations` entry for the same payment has the same value. Present only
+     * while `status` is `succeeded`. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "succeeded_at"?: string;
+};
+export type BuyerPaymentRefundPreviousAttributes = {
+    /**
+     * Amount refunded through this payment, including `refunded_tip_money`. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Why a refund failed or a payment refund was canceled. Check the remaining refundable amount
+     * before retrying a failed or canceled refund. An active dispute blocks refunds on its
+     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
+     * that failed with refund_abandoned can't be retried through Flint: the money is in your
+     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
+     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
+     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
+     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
+     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed". anyOf[1] (Value):
+     * string. Why a refund failed or a payment refund was canceled. Check the remaining refundable
+     * amount before retrying a failed or canceled refund. An active dispute blocks refunds on its
+     * payment. If the buyer won, their bank returned the disputed money. A payment_returned refund
+     * that failed with refund_abandoned can't be retried through Flint: the money is in your
+     * balance. Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix
+     * the cause, then create a new refund with a new idempotency key. Unknown provider values are
+     * returned as refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
+     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
+     * "payment_disputed", "already_refunded", "amount_exceeds_refundable", "refund_abandoned",
+     * "payment_refund_failed", "payment_refund_not_attempted", "refund_failed". anyOf[2] (Value):
+     * null.
+     */
+    "failure_reason"?: (("expired_or_canceled_card"
+        | "lost_or_stolen_card"
+        | "insufficient_funds"
+        | "insufficient_available_balance"
+        | "declined"
+        | "merchant_request"
+        | "payment_disputed"
+        | "already_refunded"
+        | "amount_exceeds_refundable"
+        | "refund_abandoned"
+        | "payment_refund_failed"
+        | "payment_refund_not_attempted"
+        | "refund_failed"
+        | (string & {}))
+        | (null));
+    /**
+     * The payment summary for `payment_intent_id`. Buyer refund endpoints take no `expand`
+     * parameter, so it is never expanded here. `null` when the refund is not expanded. anyOf[1]
+     * (Value): {@link BuyerExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "payment_intent"?: ((BuyerExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+    /**
+     * The payment this part of the refund returned money through. anyOf[1] (Value): string. The
+     * payment this part of the refund returned money through. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * The platform fee this payment refund returns to you, present when the payment carries a
+     * collected platform fee: its share when the refund was created with refund_platform_fee true,
+     * 0 when the partner app keeps the fee. Flint returns it once this payment refund succeeds. If
+     * this payment refund then fails, Flint doesn't take the returned fee back. See [Platform
+     * fees](/docs/guides/platform-fees). anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "refunded_platform_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Share of `amount_money` that refunds tips. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "refunded_tip_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Status of this payment refund or tender allocation. A succeeded refund can still fail after
+     * a bank rejection. Parent status transitions send refund.succeeded,
+     * refund.partially_succeeded, or refund.failed; other public changes send refund.updated.
+     * Value enum: "pending", "requires_action", "succeeded", "failed", "canceled". anyOf[1]
+     * (Value): string. Status of this payment refund or tender allocation. A succeeded refund can
+     * still fail after a bank rejection. Parent status transitions send refund.succeeded,
+     * refund.partially_succeeded, or refund.failed; other public changes send refund.updated.
+     * Value enum: "pending", "requires_action", "succeeded", "failed", "canceled". anyOf[2]
+     * (Value): null.
+     */
+    "status"?: (("pending" | "requires_action" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+    /**
+     * When this payment refund's `status` first became `succeeded`, as Flint recorded the
+     * processor's outcome. It keeps that time if the part fails and later succeeds again. The
+     * refund's `tender_allocations` entry for the same payment has the same value. Present only
+     * while `status` is `succeeded`. anyOf[1] (Value): string. When this payment refund's `status`
+     * first became `succeeded`, as Flint recorded the processor's outcome. It keeps that time if
+     * the part fails and later succeeds again. The refund's `tender_allocations` entry for the
+     * same payment has the same value. Present only while `status` is `succeeded`. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "succeeded_at"?: ((string) | (null));
+};
+/** The requested catalog lines and their prices for the current buyer. */
+export type BuyerPricePreview = {
+    /**
+     * The priced lines in request order. [] (Value): {@link BuyerPricePreviewLine}. The buyer's
+     * price for one catalog line.
+     */
+    "line_items": Array<BuyerPricePreviewLine>;
+};
+/** The buyer's price for one catalog line. */
+export type BuyerPricePreviewLine = {
+    /**
+     * Base price and quantity breaks used to select this unit price. The schedule used to select
+     * the line's net unit price.
+     */
+    "price_schedule": PricePreviewSchedule;
+    /**
+     * The requested whole-number quantity, since fractional quantities are not supported. Format:
+     * int64.
+     */
+    "quantity": number;
+    /**
+     * Net unit price for the requested quantity, before modifiers, promotions, tax, and delivery.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /** The requested variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
+/** The result of a buyer's catalog price preview. */
+export type BuyerPricePreviewResponse = {
+    /** The previewed prices. The requested catalog lines and their prices for the current buyer. */
+    "data": BuyerPricePreview;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Money returned against a collected payment. */
+export type BuyerRefund = {
+    /**
+     * Total refunded across all tenders, including `refunded_tip_money`. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Money paid for Return resolution credits, included in amount_money. It carries no
+     * merchandise, shipping, tax, or tip allocation. Zero for refunds without credits. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "credit_adjustment_money": MoneyValue;
+    /**
+     * The credit note that requested the refund or whose balance the direct refund claimed.
+     * Omitted if a direct refund claimed more than one note. Example:
+     * "cn_01KEZF7C00N1TRRCVDNY8S471H".
+     */
+    "credit_note_id"?: string;
+    /**
+     * The customer summary for `customer_id`. Buyer refund endpoints take no `expand` parameter,
+     * so it is never expanded here. `null` when the refund is not expanded. anyOf[1] (Value):
+     * {@link ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+     * customer ID when the customer is expanded. anyOf[2] (Value): null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /**
+     * ID of the customer on the refunded order or payment. Absent when neither has one. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * A coarse buyer-visible failure category. refund_abandoned means the refund could not be
+     * completed; contact the store to get your money back. refund_failed means the refund failed.
+     * Omitted when there is no failure. Value enum: "refund_failed", "refund_abandoned".
+     */
+    "failure_reason"?: "refund_failed" | "refund_abandoned" | (string & {});
+    /**
+     * The invoice for a refund issued through a credit note or a direct refund that claimed credit
+     * from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * How the refund applied to each order line item it covered, with quantity, tax, and
+     * adjustments. [] (Value): {@link RefundLineItemAllocation}. How a refund applied to one order
+     * line item: quantity, refunded amount, tax, adjustments, and modifier allocations.
+     */
+    "line_item_allocations"?: Array<RefundLineItemAllocation>;
+    /**
+     * The order summary for `order_id`. Buyer refund endpoints take no `expand` parameter, so it
+     * is never expanded here. `null` when the refund is not expanded. anyOf[1] (Value): {@link
+     * BuyerExpandedOrderSummary}. An order summary in a buyer response, with order status and
+     * totals. Recorded buyer contact is omitted. anyOf[2] (Value): null.
+     */
+    "order"?: ((BuyerExpandedOrderSummary) | (null));
+    /**
+     * ID of the paid-order edit that created this refund. Present only on refunds issued through
+     * an order edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
+     */
+    "order_edit_id"?: string;
+    /**
+     * ID of the order the refund was issued against. For a refund with `reason`
+     * `payment_returned`, the order the returned payment was for; the order never received this
+     * money. Absent for a refund of a payment that has no order, and for a standalone gift card
+     * refund. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside
+     * Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported".
+     */
+    "origin": "flint" | "provider_dashboard" | "imported" | (string & {});
+    /**
+     * The payment summary for `payment_intent_id`. Buyer refund endpoints take no `expand`
+     * parameter, so it is never expanded here. `null` when the refund is not expanded. anyOf[1]
+     * (Value): {@link BuyerExpandedPaymentIntentSummary}. A payment intent summary in a buyer
+     * response, with its amount, status, payment source, and capture method. anyOf[2] (Value):
+     * null.
+     */
+    "payment_intent"?: ((BuyerExpandedPaymentIntentSummary) | (null));
+    /**
+     * ID of the payment the refund was issued against, when it targeted one payment.
+     * `payment_refunds` lists every payment it returned money through. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * The part of the refund returned through each payment, with its own status. Absent when the
+     * refund was all gift card credit or store credit. [] (Value): {@link BuyerPaymentRefund}. The
+     * part of a refund returned through one payment, with the amount, tip, status, and any failure
+     * reason.
+     */
+    "payment_refunds"?: Array<BuyerPaymentRefund>;
+    /**
+     * Why a pending refund is waiting. `null` when the refund has no reported hold or its status
+     * is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
+     */
+    "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
+    /**
+     * Who moved or is moving the money for this refund. Flint processes refunds through a
+     * processor or a gift card; merchant means the merchant returned the money outside Flint and
+     * recorded it here. Existing refunds are processed by Flint. Value enum: "flint", "merchant".
+     */
+    "processed_by": "flint" | "merchant" | (string & {});
+    /**
+     * `payment_returned` when Flint refunded a payment it couldn't apply to the order. `null` when
+     * the store made the refund, because a store's reasons aren't shared with buyers. Value enum:
+     * "payment_returned", null.
+     */
+    "reason": "payment_returned" | null | (string & {}) | null;
+    /** Note explaining the refund, up to 1,024 characters. */
+    "reason_message"?: string;
+    /**
+     * Unique identifier for this refund, prefixed `ref_`. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id": string;
+    /**
+     * The merchant's opaque check, wire, or other reference for money returned outside Flint,
+     * preserved exactly. Present only when processed_by is merchant and a reference was supplied.
+     * external_reference_id is the merchant's own refund ID. minLength: 1. maxLength: 255.
+     */
+    "refund_reference"?: string;
+    /**
+     * When the merchant reports that the money was returned outside Flint. Present only when
+     * processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "refunded_at"?: string;
+    /**
+     * Share of `amount_money` that refunds tips. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "refunded_tip_money": MoneyValue;
+    /**
+     * ID of the return this refund paid out. Present only on refunds issued by a return. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id"?: string;
+    /**
+     * ID of the return resolution that issued this refund. Present only on refunds issued by a
+     * return. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * Summary of payment_refunds and tender_allocations. Only failed is final: succeeded and
+     * partially_succeeded can still change when a bank rejects a refund after accepting it. A
+     * refund Flint made to return a payment it couldn't accept goes from succeeded back to
+     * pending, with pending_reason manual_review, when a bank reverses it. Follow refund.created
+     * when it is accepted, refund.succeeded, refund.partially_succeeded, or refund.failed when its
+     * outcome changes, and refund.updated for other changes. Value enum: "pending", "succeeded",
+     * "partially_succeeded", "failed".
+     */
+    "status": "pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {});
+    /**
+     * When `status` first became `succeeded`. For a refund with `payment_refunds` or
+     * `tender_allocations`, it's when the last of them first succeeded, so it equals the latest
+     * `succeeded_at` among them. For a refund Flint processes, it's when Flint recorded the
+     * outcome; with `processed_by` `merchant`, it equals `refunded_at`. Present only while
+     * `status` is `succeeded`; absent for every other status, including `partially_succeeded` and
+     * a refund that failed after it succeeded. A refund that succeeds again shows its first
+     * success time. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "succeeded_at"?: string;
+    /**
+     * Tax reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
+     * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`. [] (Value):
+     * {@link RefundTaxBreakdownRefund}. The tax refunded for one tax breakdown on an order.
+     */
+    "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefund>;
+    /**
+     * Every tender the refund drew from, payment or gift card, with its amount, tip share, status,
+     * and destination. [] (Value): {@link RefundTenderAllocation}. One tender's share of a refund,
+     * listed in the refund's tender allocations.
+     */
+    "tender_allocations"?: Array<RefundTenderAllocation>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** A page of `BuyerRefund` objects. */
+export type BuyerRefundListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerRefund}. Money returned against a collected payment.
+     */
+    "data": Array<BuyerRefund>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `BuyerRefund` data. */
+export type BuyerRefundResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Money returned against a
+     * collected payment.
+     */
+    "data": BuyerRefund;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A store-reach remembered identity for the current customer at this business and environment.
+ * Customer sessions never receive code_channel.
+ */
+export type BuyerRememberedBuyer = {
+    /**
+     * When the buyer was first remembered on this device. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /** Always masked to the first character and domain, such as m•••@gmail.com. */
+    "email": string;
+    /**
+     * 90 days after the last confirmed code. Lookups and code requests do not renew it. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * When a code was last confirmed on the device or requested from it. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "last_used_at": string;
+    /**
+     * ID of the remembered identity. Token replacement keeps this ID. Example:
+     * "rbuy_01KEZF7C006G3NNTKE2C2ZTVM0".
+     */
+    "remembered_buyer_id": string;
+    /**
+     * Contains revoke while the identity works; empty in a revoke response. [] enum: "revoke". []
+     * (Value): string. Value enum: "revoke".
+     */
+    "supported_actions": Array<"revoke" | (string & {})>;
+};
+/**
+ * Every working store-reach remembered buyer for the current customer's email, at most ten. This
+ * bounded list has no pagination.
+ */
+export type BuyerRememberedBuyerListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. maxItems: 10. []
+     * (Value): {@link BuyerRememberedBuyer}. A store-reach remembered identity for the current
+     * customer at this business and environment. Customer sessions never receive code_channel.
+     */
+    "data": Array<BuyerRememberedBuyer>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `BuyerRememberedBuyer` data. */
+export type BuyerRememberedBuyerResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A store-reach remembered
+     * identity for the current customer at this business and environment. Customer sessions never
+     * receive code_channel.
+     */
+    "data": BuyerRememberedBuyer;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The offer a buyer sees before canceling. Send at least one field. minProperties: 1. */
+export type BuyerRetentionOffer = {
+    /**
+     * none: no offer. pause_instead: offer to pause for pause_cycles billing periods instead of
+     * canceling. pause_instead needs pausing turned on. Default: "none". Value enum: "none",
+     * "pause_instead".
+     */
+    "kind"?: "none" | "pause_instead" | (string & {});
+    /**
+     * Billing periods the offered pause lasts. Required when kind is pause_instead, and at most
+     * pause.max_cycles when that is set. Not allowed with kind none. Format: int32. minimum: 1.
+     * maximum: 12.
+     */
+    "pause_cycles"?: number;
+};
 /** The offer a buyer sees before canceling. Send at least one field. minProperties: 1. */
 export type BuyerRetentionOfferRequestInput = {
     /**
@@ -594,6 +1132,11 @@ export type BuyerReturnLineItem = {
      * confirms its price during resolution.
      */
     "requested_variant"?: string;
+    /**
+     * ID of the variant requested for this exchange. The merchant chooses the replacement and
+     * confirms its price during resolution.
+     */
+    "requested_variant_id"?: string;
     /**
      * Catalog name of the variant requested for this exchange, when available on a return detail
      * read.
@@ -1364,8 +1907,9 @@ export type BuyerReturnResolution = {
      * resolution. Value enum: "refund_payment_balance_unavailable", "refund_payment_disputed",
      * "gift_card_refund_destination_required", "store_credit_unavailable",
      * "refund_creation_failed", "refund_failed", "refund_line_value_unavailable",
-     * "payment_intent_creation_failed", "payment_failed", "replacement_order_creation_failed",
-     * "replacement_fulfillment_canceled", "resolution_effect_failed".
+     * "payment_intent_creation_failed", "payment_failed", "exchange_funding_changed",
+     * "replacement_order_creation_failed", "replacement_fulfillment_canceled",
+     * "resolution_effect_failed".
      */
     "failure_code"?: "refund_payment_balance_unavailable"
         | "refund_payment_disputed"
@@ -1376,6 +1920,7 @@ export type BuyerReturnResolution = {
         | "refund_line_value_unavailable"
         | "payment_intent_creation_failed"
         | "payment_failed"
+        | "exchange_funding_changed"
         | "replacement_order_creation_failed"
         | "replacement_fulfillment_canceled"
         | "resolution_effect_failed"
@@ -2011,7 +2556,7 @@ export type BuyerSubscription = {
      * created directly or before Flint recorded this link. Example:
      * "cs_01KEZF7C004JRWFW43H037MQRN".
      */
-    "checkout_session_id": string | null;
+    "checkout_session_id"?: string | null;
     /**
      * Billing cycles charged so far, including cycles imported with
      * `billing_start.completed_cycles`. The next renewal order's `subscription_cycle` is this
@@ -2328,10 +2873,11 @@ export type BuyerSubscription = {
      */
     "resume_requested_at": string | null;
     /**
-     * When the scheduled cancellation takes effect: trial_end_at while trialing,
-     * current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend
-     * it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no
-     * cancellation time is available. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * When the scheduled cancellation takes effect. This is trial_end_at while trialing,
+     * current_period_end_at while active, or the automatic retry date that the cancellation
+     * replaced while past_due. Paid deliveries extend it to the last paid delivery when it is
+     * later. Null when cancel_at_period_end is false or no cancellation time is available. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
     "scheduled_cancel_at": string | null;
     /**
@@ -2400,6 +2946,11 @@ export type BuyerSubscription = {
      * "subscription_offer".
      */
     "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
+    /**
+     * The subscription's effective current time when read. Present only for a subscription bound
+     * to a sandbox test clock. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "test_clock_frozen_at"?: string;
     /**
      * The subscription's effective current time when read. Present only for a subscription bound
      * to a sandbox test clock. Format: date-time. Example: "2026-08-02T16:00:00Z".
@@ -2884,595 +3435,3 @@ export type BuyerSubscriptionPlanLineItem = ({
     | (Exclude<BuyerSubscriptionPlanLineItemBundle & object, readonly unknown[]>)
     | (Exclude<BuyerSubscriptionPlanLineItemCustom & object, readonly unknown[]>)
     | (Record<string, unknown>));
-/** A line item on a subscription plan. */
-export type BuyerSubscriptionPlanLineItemBundle = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
-     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
-     * ID, handle, and name.
-     */
-    "categories"?: Array<CategoryReference>;
-    /**
-     * Description of the line. A variant line uses the product description and a bundle line uses
-     * the bundle description; Flint copied it when the line was added. A custom line uses the
-     * description you sent. Omitted when there is none.
-     */
-    "description"?: string;
-    /**
-     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
-     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
-     * text.
-     */
-    "image"?: Image;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name"?: string;
-    /**
-     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
-     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "quantity": number;
-    /**
-     * Option values that identify the variant, such as size and color, fixed when the line was
-     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
-     * option and value chosen for a product variant, such as size Large.
-     */
-    "selected_options"?: Array<SelectedProductOption>;
-    /**
-     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
-     * when the item has no SKU.
-     */
-    "sku"?: string;
-    /**
-     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
-     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id": string;
-    /**
-     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
-     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
-     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids": Array<string>;
-    /**
-     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
-     * and variants priced in a different currency. Present on variant lines, including an empty
-     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
-     * can swap to on a plan line, with its name, options, and price.
-     */
-    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
-    /**
-     * How tax applies to the line. A variant line takes its taxable setting and tax category from
-     * the variant, and a bundle line from its components; Flint copied them when the line was
-     * added. A taxable variant or bundle line with no tax category gets your default line item tax
-     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
-     * whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "bundle".
-     */
-    "type": "bundle" | (string & {});
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant the line sells. Present on a variant line. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "bundle".
-     */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** A line item on a subscription plan. */
-export type BuyerSubscriptionPlanLineItemCustom = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
-     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
-     * ID, handle, and name.
-     */
-    "categories"?: Array<CategoryReference>;
-    /**
-     * Description of the line. A variant line uses the product description and a bundle line uses
-     * the bundle description; Flint copied it when the line was added. A custom line uses the
-     * description you sent. Omitted when there is none.
-     */
-    "description"?: string;
-    /**
-     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
-     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
-     * text.
-     */
-    "image"?: Image;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name": string;
-    /**
-     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
-     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "quantity": number;
-    /**
-     * Option values that identify the variant, such as size and color, fixed when the line was
-     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
-     * option and value chosen for a product variant, such as size Large.
-     */
-    "selected_options"?: Array<SelectedProductOption>;
-    /**
-     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
-     * when the item has no SKU.
-     */
-    "sku"?: string;
-    /**
-     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
-     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id": string;
-    /**
-     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
-     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
-     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids": Array<string>;
-    /**
-     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
-     * and variants priced in a different currency. Present on variant lines, including an empty
-     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
-     * can swap to on a plan line, with its name, options, and price.
-     */
-    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
-    /**
-     * How tax applies to the line. A variant line takes its taxable setting and tax category from
-     * the variant, and a bundle line from its components; Flint copied them when the line was
-     * added. A taxable variant or bundle line with no tax category gets your default line item tax
-     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
-     * whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * ID of the catalog variant the line sells. Present on a variant line. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name": string;
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-}));
-/** A line item on a subscription plan. */
-export type BuyerSubscriptionPlanLineItemVariant = ({
-    /**
-     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
-     * may allow adjustment. Default: false.
-     */
-    "allow_quantity_adjustment"?: boolean;
-    /**
-     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
-     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
-     * ID, handle, and name.
-     */
-    "categories"?: Array<CategoryReference>;
-    /**
-     * Description of the line. A variant line uses the product description and a bundle line uses
-     * the bundle description; Flint copied it when the line was added. A custom line uses the
-     * description you sent. Omitted when there is none.
-     */
-    "description"?: string;
-    /**
-     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
-     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
-     * text.
-     */
-    "image"?: Image;
-    /**
-     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
-     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
-     * minimum: 1. maximum: 9999. Default: 9999.
-     */
-    "max_quantity"?: number;
-    /**
-     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
-     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
-     * maximum: 9999. Default: 1.
-     */
-    "min_quantity"?: number;
-    /**
-     * Name of the line. A variant line uses the product name, followed by the variant name when
-     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
-     * line was added. A custom line uses the name you sent.
-     */
-    "name"?: string;
-    /**
-     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
-     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "quantity": number;
-    /**
-     * Option values that identify the variant, such as size and color, fixed when the line was
-     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
-     * option and value chosen for a product variant, such as size Large.
-     */
-    "selected_options"?: Array<SelectedProductOption>;
-    /**
-     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
-     * when the item has no SKU.
-     */
-    "sku"?: string;
-    /**
-     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
-     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
-     */
-    "subscription_plan_line_item_id": string;
-    /**
-     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
-     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
-     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "swap_variant_ids": Array<string>;
-    /**
-     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
-     * and variants priced in a different currency. Present on variant lines, including an empty
-     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
-     * can swap to on a plan line, with its name, options, and price.
-     */
-    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
-    /**
-     * How tax applies to the line. A variant line takes its taxable setting and tax category from
-     * the variant, and a bundle line from its components; Flint copied them when the line was
-     * added. A taxable variant or bundle line with no tax category gets your default line item tax
-     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
-     * whether it is taxable.
-     */
-    "tax"?: OrderLineItemTax;
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "variant".
-     */
-    "type": "variant" | (string & {});
-    /**
-     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
-     * bundle line keeps the catalog price from when the line was added. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the catalog variant the line sells. Present on a variant line. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /**
-     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
-     * Value enum: "variant".
-     */
-    "type": "variant" | (string & {});
-    /**
-     * ID of the catalog variant the line sells. Present on a variant line. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-}));
-/** The response for: Preview subscription. */
-export type BuyerSubscriptionPreviewResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. oneOf[1] (Value): {@link
-     * SubscriptionPreview}. Available subscription delivery methods shown to the buyer. oneOf[2]
-     * (Value): {@link SubscriptionRenewalPreview}. A preview of a subscription's next renewal and
-     * its estimated pricing. oneOf[3] (Value): {@link SubscriptionPlanChangePreview}. Estimated
-     * pricing for a subscription plan change, including the recurring item subtotal and renewal
-     * amounts. oneOf[4] (Value): {@link SubscriptionQuantityChangePreview}. Estimated pricing for
-     * a quantity change that keeps the billing period and anchor.
-     */
-    "data": ((SubscriptionPreview)
-        | (SubscriptionRenewalPreview)
-        | (SubscriptionPlanChangePreview)
-        | (SubscriptionQuantityChangePreview)
-        | (Record<string, unknown>));
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * The subscription and any immediate prorated billing outcome. A decline leaves the subscription
- * unchanged.
- */
-export type BuyerSubscriptionQuantityChangeResult = {
-    /**
-     * The resolved billing timing for this quantity change. Value enum: "prorated_now",
-     * "next_renewal", "period_end".
-     */
-    "billing_starts": "prorated_now" | "next_renewal" | "period_end" | (string & {});
-    /**
-     * The proration order, including a closed unpaid order on decline. Null when billing_starts is
-     * next_renewal or period_end, or the net charge is zero. anyOf[1] (Value): {@link BuyerOrder}.
-     * A customer's purchase and its payment and fulfillment progress. anyOf[2] (Value): null.
-     */
-    "order": ((BuyerOrder) | (null));
-    /**
-     * The payment attempt, including declines. Null when billing_starts is next_renewal or
-     * period_end, or the net charge is zero. anyOf[1] (Value): {@link BuyerOrderPaymentAttempt}.
-     * An attempt to pay an order. anyOf[2] (Value): null.
-     */
-    "order_payment_attempt": ((BuyerOrderPaymentAttempt) | (null));
-    /**
-     * The updated subscription, or the unchanged subscription when payment fails. A customer's
-     * recurring purchase.
-     */
-    "subscription": BuyerSubscription;
-};
-/** A response containing `BuyerSubscriptionQuantityChangeResult` data. */
-export type BuyerSubscriptionQuantityChangeResultResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The subscription and any
-     * immediate prorated billing outcome. A decline leaves the subscription unchanged.
-     */
-    "data": BuyerSubscriptionQuantityChangeResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * The subscription is the primary resource and expected_version target; the result uses the same
- * subscription and order fields as the corresponding /v1/me reads.
- */
-export type BuyerSubscriptionRenewalResult = {
-    /**
-     * The renewal order the attempt charged. A customer's purchase and its payment and fulfillment
-     * progress.
-     */
-    "order": BuyerOrder;
-    /**
-     * The payment attempt that charged the renewal order, including when the payment was declined.
-     * Read `last_payment_error` on it for a failed payment. An attempt to pay an order.
-     */
-    "order_payment_attempt": BuyerOrderPaymentAttempt;
-    /** The subscription after the renewal attempt. A customer's recurring purchase. */
-    "subscription": BuyerSubscription;
-};
-/** A response containing `BuyerSubscriptionRenewalResult` data. */
-export type BuyerSubscriptionRenewalResultResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The subscription is the
-     * primary resource and expected_version target; the result uses the same subscription and
-     * order fields as the corresponding /v1/me reads.
-     */
-    "data": BuyerSubscriptionRenewalResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `BuyerSubscription` data. */
-export type BuyerSubscriptionResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A customer's recurring
-     * purchase.
-     */
-    "data": BuyerSubscription;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Frozen target terms that apply at the next charged renewal. */
-export type BuyerSubscriptionScheduledPlanChange = {
-    /** The frozen target billing interval. Value enum: "daily", "weekly", "monthly", "yearly". */
-    "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /** Number of target billing_interval units between charges. Format: int32. */
-    "billing_interval_count": number;
-    /**
-     * Expected boundary from the current billing schedule. Null when the subscription is paused
-     * without a scheduled resume or is waiting for an external billing date. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "effective_at": string | null;
-    /**
-     * Frozen target lines, including buyer quantity permissions and bounds. [] (Value): {@link
-     * BuyerSubscriptionLineItem}. An item included in a customer's recurring purchase.
-     */
-    "line_items": Array<BuyerSubscriptionLineItem>;
-    /**
-     * Frozen item subtotal per target billing period, before discounts, shipping, and tax.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "recurring_subtotal_money": MoneyValue;
-    /** Who scheduled the plan change. Value enum: "buyer", "merchant". */
-    "requested_by": "buyer" | "merchant" | (string & {});
-    /** When the plan change was scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "scheduled_at": string;
-    /**
-     * The scheduled target plan summary, including archived plans. A subscription plan expanded on
-     * a buyer's order: billing interval, setup fee, trial length, status, and line items.
-     */
-    "subscription_plan": BuyerExpandedSubscriptionPlanSummary;
-    /**
-     * The scheduled target subscription plan. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-};
-/** The customer address reference or address used as the buyer's subscription service location. */
-export type BuyerSubscriptionServiceLocation = {
-    /**
-     * The address where the service is performed. Flint copies it when the subscription is
-     * created, so later edits to the customer's saved address don't change it. A postal address.
-     * Every address has country. Addresses Flint checked as complete (customer and saved
-     * addresses, merchant, location, invoice, order delivery destination, tax identity,
-     * fulfillment recipient and pickup addresses) always have line1 and city, and US ones always
-     * have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax
-     * locations hold only what was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /**
-     * Customer that owns customer_address_id. Null when customer_address_id is absent or withheld
-     * from the buyer projection. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-};
-/** One of the buyer's event tickets, with the admission code its QR code holds. */
-export type BuyerTicket = {
-    /**
-     * The 16-character Crockford base32 admission code to show as a QR code and print as
-     * XXXX-XXXX-XXXX-XXXX. A bearer secret. Absent when the ticket is voided, on orders whose
-     * buyer_email differs from the email Flint verified, and for sessions Flint didn't verify:
-     * merchant access links, customer sessions created with an API key, links emailed to another
-     * address, and checkout links a merchant reads or requests after payment. minLength: 16.
-     * maxLength: 16.
-     */
-    "admission_code"?: string;
-    /** Attendee name. Null when none was given. minLength: 1. maxLength: 200. */
-    "attendee_name": string | null;
-    /**
-     * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there
-     * is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "checked_in_at": string | null;
-    /** When the ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The event details the order captured at checkout. Absent when the order didn't record them.
-     * Event details captured when the ticket's order was placed.
-     */
-    "event"?: BuyerTicketEvent;
-    /** The buyer's order that purchased this ticket. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** The admission lifecycle. Value enum: "issued", "checked_in", "voided". */
-    "status": "issued" | "checked_in" | "voided" | (string & {});
-    /** Unique ticket identity with the tkt_ prefix. Example: "tkt_01KEZF7C00AWVKS6GAX8RMEBZ8". */
-    "ticket_id": string;
-    /** The event prefix and sequence, such as GAL001. It doesn't admit anyone on its own. */
-    "ticket_number": string;
-    /** Name of the ticket tier on the purchased order line. */
-    "tier_name"?: string;
-};

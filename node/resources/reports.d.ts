@@ -42,10 +42,9 @@ export type { CreateReportRequestInput, CreateReceivablesAgingReportRequestInput
 export type { CreateIntervalReportRequestInput } from '../declarations/types-11.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { PublicDownload } from '../declarations/types-64.js';
+export type { PublicDownload, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export { makeCreateIntervalReportRequest } from '../declarations/types-90.js';
 export { makeCreateReceivablesAgingReportRequest, makeCreateReportRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';

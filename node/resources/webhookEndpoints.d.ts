@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-67.js';
-import type { SignedWebhookEndpointDelivery, SignedWebhookEndpointDeliveryResponse } from '../declarations/types-74.js';
+import type { SignedWebhookEndpointDelivery, SignedWebhookEndpointDeliveryResponse } from '../declarations/types-75.js';
 import type {
     WebhookDeliveryAction,
     WebhookEndpoint,
@@ -9,7 +9,9 @@ import type {
     WebhookEndpointResponse,
     WebhookEndpointWithSecret,
     WebhookEndpointWithSecretResponse,
-    WebhookEndpointsCreateParams,
+    WebhookEndpointsCreateParams
+} from '../declarations/types-85.js';
+import type {
     WebhookEndpointsCreateTestEventParams,
     WebhookEndpointsDeleteParams,
     WebhookEndpointsGetParams,
@@ -17,9 +19,8 @@ import type {
     WebhookEndpointsRotateSecretParams,
     WebhookEndpointsSignDeliveryParams,
     WebhookEndpointsUpdateParams
-} from '../declarations/types-85.js';
-import type { WebhookStreamTestEvent, WebhookTestEventResponse } from '../declarations/types-86.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+} from '../declarations/types-86.js';
+import type { WebhookStreamTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -38,29 +39,31 @@ export type {
     WebhookEndpointsCreateParams,
     WebhookEndpointWithSecret,
     WebhookEndpointWithSecretResponse,
-    WebhookEndpointsCreateTestEventParams,
     WebhookDeliveryAction,
-    WebhookEndpointsDeleteParams,
     WebhookEndpoint,
     WebhookEndpointResponse,
-    WebhookEndpointsGetParams,
-    WebhookEndpointsListParams,
     WebhookEndpointListResponse,
-    WebhookEndpointsRotateSecretParams,
-    WebhookEndpointsSignDeliveryParams,
-    WebhookEndpointsUpdateParams,
     WebhookDeliveryActionResponse,
     UpdateWebhookEndpointRequestInput
 } from '../declarations/types-85.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { WebhookStreamTestEvent, WebhookTestEventResponse, WebhookSigningMethodInput } from '../declarations/types-86.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type {
+    WebhookEndpointsCreateTestEventParams,
+    WebhookEndpointsDeleteParams,
+    WebhookEndpointsGetParams,
+    WebhookEndpointsListParams,
+    WebhookEndpointsRotateSecretParams,
+    WebhookEndpointsSignDeliveryParams,
+    WebhookEndpointsUpdateParams,
+    WebhookSigningMethodInput
+} from '../declarations/types-86.js';
+export type { WebhookStreamTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     SignedWebhookEndpointDelivery,
     SignedWebhookEndpointDeliveryResponse,
     SignWebhookEndpointDeliveryRequestInput,
     SignWebhookEndpointDeliveryRequest
-} from '../declarations/types-74.js';
+} from '../declarations/types-75.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateWebhookEndpointRequestInput, Credentials, CreateWebhookTestEventRequestInput } from '../declarations/types-16.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -68,7 +71,7 @@ export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declar
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { RotateWebhookSecretRequestInput } from '../declarations/types-73.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateWebhookEndpointRequest, makeCreateWebhookTestEventRequest } from '../declarations/types-92.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeRotateWebhookSecretRequest, makeSignWebhookEndpointDeliveryRequest } from '../declarations/types-100.js';

@@ -1,1 +1,1 @@
-{"shared":"BuyerCustomerSession","dependencies":["BuyerCustomerSession"]}
+{"shared":"BuyerCustomerSession","dependencies":["BuyerCustomerSession","SharedCodec128"]}

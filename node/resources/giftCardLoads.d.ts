@@ -33,12 +33,19 @@ export type {
     GiftCardLoadsListParams,
     GiftCardLoadListResponse,
     GiftCardFundingSourceRequestInput,
+    GiftCardFundingSourceExternalPaymentRequestInput,
+    GiftCardFundingSourceFlintPaymentRequestInput,
+    GiftCardFundingSourceFlintManualPaymentRequestInput,
     GiftCardFundingSourceImportRequestInput,
     GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
     GiftCardFundingSourceStoreCreditRequestInput,
+    GiftCardFundingSourceExternalPayment,
+    GiftCardFundingSourceFlintPayment,
+    GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceImport,
     GiftCardFundingSourceGiftCardRefund,
+    GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
     GiftCardFundingSourceStoreCredit
 } from '../declarations/types-31.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -47,19 +54,12 @@ export type { CreateGiftCardLoadResult, CreateGiftCardLoadResultResponse, Create
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-49.js';
 export type {
-    GiftCardFundingSourceExternalPaymentRequestInput,
-    GiftCardFundingSourceFlintPaymentRequestInput,
-    GiftCardFundingSourceFlintManualPaymentRequestInput,
     GiftCardFundingSourceAdjustmentRequestInput,
     GiftCard,
     GiftCardFundingDispute,
     GiftCardFundingLossResolution,
     GiftCardFundingSource,
-    GiftCardFundingSourceExternalPayment,
-    GiftCardFundingSourceFlintPayment,
-    GiftCardFundingSourceFlintManualPayment,
-    GiftCardFundingSourceAdjustment,
-    GiftCardFundingSourceGiftCardPurchaseRefundRecovery
+    GiftCardFundingSourceAdjustment
 } from '../declarations/types-30.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -76,8 +76,8 @@ export type {
 } from '../declarations/types-32.js';
 export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateGiftCardLoadRequest } from '../declarations/types-89.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
+export { makeCreateGiftCardLoadRequest } from '../declarations/types-90.js';
 export {
     makeGiftCardFundingSourceAdjustmentRequest,
     makeGiftCardFundingSourceExternalPaymentRequest,

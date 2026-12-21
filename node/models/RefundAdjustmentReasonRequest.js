@@ -1,7 +1,7 @@
-import { d11336 as c0 } from '../descriptors/data/542.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
-import { d11336 as d11336 } from '../descriptors/data/542.js?sdk=29af859137aa97b8a7bcf7cc7568eb390228d4b03feff91d2e08d21024b25537';
+import { d11381 as c0 } from '../descriptors/data/545.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11381 as d11381 } from '../descriptors/data/545.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11336;
+const read = d11381;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["RefundAdjustmentReasonRequest"]:c0()}); }
 export { codec as _validate };

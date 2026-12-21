@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# DeliveryRateCallbackArchivedMerchantEvent to DeliveryWeeklyInterval
+# DeliveryQuoteResponse to DeliveryTieredPricingStrategyInputQuantityOrMoneyInput
 
+- [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
+- [DeliveryRadiusCondition](DeliveryRadiusCondition.md)
+- [DeliveryRadiusConditionPreviousAttributes](DeliveryRadiusConditionPreviousAttributes.md)
+- [DeliveryRadiusConditionRequestInput](DeliveryRadiusConditionRequestInput.md)
+- [DeliveryRadiusOrigin](DeliveryRadiusOrigin.md)
+- [DeliveryRadiusOriginInput](DeliveryRadiusOriginInput.md)
+- [DeliveryRadiusOriginPreviousAttributes](DeliveryRadiusOriginPreviousAttributes.md)
+- [DeliveryRateCallback](DeliveryRateCallback.md)
+- [DeliveryRateCallbackActivatedInstalledMerchantsEvent](DeliveryRateCallbackActivatedInstalledMerchantsEvent.md)
+- [DeliveryRateCallbackActivatedMerchantEvent](DeliveryRateCallbackActivatedMerchantEvent.md)
+- [DeliveryRateCallbackArchivedInstalledMerchantsEvent](DeliveryRateCallbackArchivedInstalledMerchantsEvent.md)
 - [DeliveryRateCallbackArchivedMerchantEvent](DeliveryRateCallbackArchivedMerchantEvent.md)
 - [DeliveryRateCallbackConfiguration](DeliveryRateCallbackConfiguration.md)
 - [DeliveryRateCallbackConfigurationPatchRequest](DeliveryRateCallbackConfigurationPatchRequest.md)
@@ -91,15 +102,4 @@
 - [DeliveryStateConditionRequestInput](DeliveryStateConditionRequestInput.md)
 - [DeliveryTieredPricingStrategy](DeliveryTieredPricingStrategy.md)
 - [DeliveryTieredPricingStrategyInputQuantityOrMoneyInput](DeliveryTieredPricingStrategyInputQuantityOrMoneyInput.md)
-- [DeliveryTieredPricingStrategyInputWeightInput](DeliveryTieredPricingStrategyInputWeightInput.md)
-- [DeliveryTieredPricingStrategyPreviousAttributes](DeliveryTieredPricingStrategyPreviousAttributes.md)
-- [DeliveryTieredPricingStrategyQuantityOrMoney](DeliveryTieredPricingStrategyQuantityOrMoney.md)
-- [DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes](DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes.md)
-- [DeliveryTieredPricingStrategyRequestInput](DeliveryTieredPricingStrategyRequestInput.md)
-- [DeliveryTieredPricingStrategyWeight](DeliveryTieredPricingStrategyWeight.md)
-- [DeliveryTieredPricingStrategyWeightPreviousAttributes](DeliveryTieredPricingStrategyWeightPreviousAttributes.md)
-- [DeliveryTransitTimeRule](DeliveryTransitTimeRule.md)
-- [DeliveryTransitTimeRulePreviousAttributes](DeliveryTransitTimeRulePreviousAttributes.md)
-- [DeliveryTransitTimeRuleRequestInput](DeliveryTransitTimeRuleRequestInput.md)
-- [DeliveryWeeklyInterval](DeliveryWeeklyInterval.md)
 

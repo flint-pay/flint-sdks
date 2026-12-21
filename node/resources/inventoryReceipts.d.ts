@@ -36,24 +36,24 @@ export type {
     InventoryReceiptsListParams,
     InventoryReceiptListResponse,
     InventoryReceiptLineRequestInput,
+    InventoryLevel,
     InventoryReceiptLine
 } from '../declarations/types-35.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateInventoryReceiptRequestInput } from '../declarations/types-11.js';
+export type { CreateInventoryReceiptRequestInput } from '../declarations/types-12.js';
 export type { InventorySourceSystemRequestInput, InventorySourceSystem } from '../declarations/types-36.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
-export type { InventoryLevel, InventoryItem } from '../declarations/types-34.js';
+export type { InventoryItem } from '../declarations/types-34.js';
 export type { MetadataMap } from '../declarations/types-48.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateInventoryReceiptRequest } from '../declarations/types-90.js';
-export { makeInventoryReceiptLineRequest } from '../declarations/types-94.js';
-export { makeInventorySourceSystemRequest } from '../declarations/types-95.js';
+export { makeInventoryReceiptLineRequest, makeInventorySourceSystemRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface InventoryReceiptsResource {
     /**

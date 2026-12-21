@@ -37,6 +37,7 @@ namespace Flint;
  * @property-read int $requested_quantity
  * @property-read string $requested_resolution_type
  * @property-read string $requested_variant
+ * @property-read string $requested_variant_id
  * @property-read string $requested_variant_name
  * @property-read string $resolution_status
  * @property-read int $resolved_quantity
@@ -56,7 +57,7 @@ namespace Flint;
  * @property-read string $variant_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerReturnLineItemInput extends Model {
-    /** @param array{'accepted_quantity': int, 'allowed_resolution_types': list<string>, 'approved_quantity': int, 'automatic_resolution_type'?: string, 'available_resolution_quantity': int, 'bundle_components': list<BundleComponentInput|array<array-key, mixed>|\stdClass>, 'bundle_id'?: string, 'buyer_note'?: string, 'canceled_quantity': int, 'created_at': string|\DateTimeInterface, 'decision_at'?: string|\DateTimeInterface, 'decline_reason'?: string, 'decline_reason_message'?: string, 'declined_quantity': int, 'description'?: string, 'dispositioned_quantity': int, 'eligibility': BuyerReturnLineItemEligibilityInput|array<array-key, mixed>|\stdClass, 'fulfillment_id': string, 'handed_off_quantity': int, 'image'?: ImageInput|array<array-key, mixed>|\stdClass, 'inspected_quantity': int, 'is_inspection_required'?: bool, 'is_policy_overridden': bool, 'merchandise_status': string, 'modifiers': list<BuyerReturnLineItemModifierInput|array<array-key, mixed>|\stdClass>, 'name': string, 'order_id': string, 'order_line_item_id': string, 'product_id'?: string, 'received_quantity': int, 'rejected_quantity': int, 'release_timing'?: string, 'requested_quantity': int, 'requested_resolution_type'?: string, 'requested_variant'?: string, 'requested_variant_name'?: string, 'resolution_status': string, 'resolved_quantity': int, 'return_id': string, 'return_line_item_id': string, 'return_reason_handle': string, 'return_reason_id': string, 'return_reason_name': string, 'return_required_quantity': int, 'return_resolution_ids': list<string>, 'return_value': ReturnLineItemValueInput|array<array-key, mixed>|\stdClass, 'review_required_quantity': int, 'selected_options': list<SelectedProductOptionInput|array<array-key, mixed>|\stdClass>, 'sku'?: string, 'status': string, 'updated_at': string|\DateTimeInterface, 'variant_id'?: string, ...}|object $values */
+    /** @param array{'accepted_quantity': int, 'allowed_resolution_types': list<string>, 'approved_quantity': int, 'automatic_resolution_type'?: string, 'available_resolution_quantity': int, 'bundle_components': list<BundleComponentInput|array<array-key, mixed>|\stdClass>, 'bundle_id'?: string, 'buyer_note'?: string, 'canceled_quantity': int, 'created_at': string|\DateTimeInterface, 'decision_at'?: string|\DateTimeInterface, 'decline_reason'?: string, 'decline_reason_message'?: string, 'declined_quantity': int, 'description'?: string, 'dispositioned_quantity': int, 'eligibility': BuyerReturnLineItemEligibilityInput|array<array-key, mixed>|\stdClass, 'fulfillment_id': string, 'handed_off_quantity': int, 'image'?: ImageInput|array<array-key, mixed>|\stdClass, 'inspected_quantity': int, 'is_inspection_required'?: bool, 'is_policy_overridden': bool, 'merchandise_status': string, 'modifiers': list<BuyerReturnLineItemModifierInput|array<array-key, mixed>|\stdClass>, 'name': string, 'order_id': string, 'order_line_item_id': string, 'product_id'?: string, 'received_quantity': int, 'rejected_quantity': int, 'release_timing'?: string, 'requested_quantity': int, 'requested_resolution_type'?: string, 'requested_variant'?: string, 'requested_variant_id'?: string, 'requested_variant_name'?: string, 'resolution_status': string, 'resolved_quantity': int, 'return_id': string, 'return_line_item_id': string, 'return_reason_handle': string, 'return_reason_id': string, 'return_reason_name': string, 'return_required_quantity': int, 'return_resolution_ids': list<string>, 'return_value': ReturnLineItemValueInput|array<array-key, mixed>|\stdClass, 'review_required_quantity': int, 'selected_options': list<SelectedProductOptionInput|array<array-key, mixed>|\stdClass>, 'sku'?: string, 'status': string, 'updated_at': string|\DateTimeInterface, 'variant_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerReturnLineItemInput')); }
     /** Inspected units that were accepted. Whole-number quantity; fractional quantities are not supported. Format: int64.
      * @return int
@@ -268,6 +269,12 @@ final class BuyerReturnLineItemInput extends Model {
      */
     public function getRequestedVariant(): string { return $this->get('requested_variant'); }
     public function hasRequestedVariant(): bool { return $this->has('requested_variant'); }
+    /** ID of the variant requested for this exchange. The merchant chooses the replacement and confirms its price during resolution.
+     * @return string
+     * @throws SdkError When requested_variant_id is omitted; use hasRequestedVariantId() or valueOrDefault().
+     */
+    public function getRequestedVariantId(): string { return $this->get('requested_variant_id'); }
+    public function hasRequestedVariantId(): bool { return $this->has('requested_variant_id'); }
     /** Catalog name of the variant requested for this exchange, when available on a return detail read.
      * @return string
      * @throws SdkError When requested_variant_name is omitted; use hasRequestedVariantName() or valueOrDefault().

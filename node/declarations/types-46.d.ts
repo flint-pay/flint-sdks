@@ -1,10 +1,32 @@
 import type { InputValue } from '../runtime.js';
+import type {
+    CreateMeLoyaltyAccountRequestInput,
+    CreateMePricePreviewRequestInput,
+    CreateMeSubscriptionPreviewRequestInput
+} from './types-12.js';
+import type { SaveMePaymentMethodRequestInput } from './types-73.js';
+import type { BuyerCreateReturnRequestInput, BuyerCreateReturnPreviewRequestInput } from './types-2.js';
 import type { CheckoutSessionsListCustomerVerificationsParams } from './types-8.js';
-import type { PauseSubscriptionRequestInput } from './types-55.js';
-import type { RenewSubscriptionRequestInput } from './types-67.js';
-import type { ResourceVersionRequestInput } from './types-68.js';
-import type { SaveMeGiftCardRequestInput } from './types-73.js';
-import type { SkipMeSubscriptionCycleRequestInput } from './types-75.js';
+export type MeCreateFlintWalletStoreSetupParams = {};
+export type MeCreateLoyaltyAccountParams = (InputValue<CreateMeLoyaltyAccountRequestInput>);
+export type MeCreatePaymentMethodParams = (InputValue<SaveMePaymentMethodRequestInput>);
+export type MeCreatePricePreviewParams = (InputValue<CreateMePricePreviewRequestInput>);
+export type MeCreateReturnParams = (InputValue<BuyerCreateReturnRequestInput>);
+export type MeCreateReturnPreviewParams = (BuyerCreateReturnPreviewRequestInput);
+export type MeCreateSubscriptionPaymentRetryParams = (InputValue<{}>);
+export type MeCreateSubscriptionPreviewParams = (CreateMeSubscriptionPreviewRequestInput);
+export type MeDeleteAddressParams = {
+    /**
+     * Optional address version last read by the caller. Format: uint64. minimum: 1. maximum:
+     * 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+};
+export type MeDeleteLoyaltyAccountParams = {
+    /** Version last read by the caller. Format: uint64. minimum: 1. maximum: 9007199254740991. */
+    "expected_version"?: InputValue<number>;
+};
+export type MeDeletePaymentMethodParams = {};
 export type MeGetAddressParams = {};
 export type MeGetCreditNotePDFParams = {};
 export type MeGetCreditNotePDFResponse = Uint8Array;
@@ -1368,14 +1390,3 @@ export type MeListTicketsParams = {
      */
     "page_token"?: InputValue<string>;
 };
-export type MePauseSubscriptionParams = (InputValue<PauseSubscriptionRequestInput>);
-export type MeReleaseLicenseKeyActivationParams = {};
-export type MeRemoveGiftCardParams = {};
-export type MeRenewSubscriptionParams = (InputValue<RenewSubscriptionRequestInput>);
-export type MeResendLicenseKeyParams = {};
-export type MeResumeSubscriptionParams = (InputValue<ResourceVersionRequestInput>);
-export type MeRevokeRememberedBuyerParams = {};
-export type MeRevokeSessionParams = {};
-export type MeSaveGiftCardParams = (SaveMeGiftCardRequestInput);
-export type MeSendOrderReceiptParams = {};
-export type MeSkipSubscriptionCycleParams = (InputValue<SkipMeSubscriptionCycleRequestInput>);

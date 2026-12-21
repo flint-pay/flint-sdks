@@ -1,23 +1,69 @@
-import type { DeliverySelectionRecipientRequest, DeliverySelection, DeliverySelectionOrder } from './types-25.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type {
+    DeliveryBuyerLocationResource,
+    DeliveryBuyerLocationResourcePreviousAttributes,
+    DeliveryBusinessDayRange,
+    DeliveryBusinessDayRangePreviousAttributes,
+    DeliveryBusinessDayRangeRequestInput,
+    DeliveryCountryConditionRequestInput
+} from './types-20.js';
+import type {
+    DeliveryInputRequirement,
+    DeliveryInputRequirementPreviousAttributes,
+    DeliveryInventoryReservationSummary
+} from './types-21.js';
+import type {
+    DeliveryRecipientResource,
+    DeliveryRecipientResourcePreviousAttributes,
+    DeliverySelectionChoiceResource,
+    DeliverySelectionChoiceResourcePreviousAttributes,
+    DeliverySelection
+} from './types-25.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ResponseMeta } from './types-68.js';
+import type { BillingContact } from './types-1.js';
+import type { BuyerAction } from './types-2.js';
+import type { CheckoutBillingContact, CheckoutBuyerContact } from './types-6.js';
+import type { CustomFieldAnswer } from './types-17.js';
+import type { DeferredPromotion } from './types-19.js';
+import type {
+    ExpandedCustomerSummary,
+    ExpandedPaymentIntentSummary,
+    ExpandedSubscriptionPlanSummary,
+    ExpandedSubscriptionSummary,
+    DisputesAcceptParams
+} from './types-28.js';
+import type { Fulfillment } from './types-29.js';
+import type { InventoryRoutingSource } from './types-36.js';
+import type {
+    OrderAuthorizationAmounts,
+    OrderCharge,
+    OrderDeliveryDestination,
+    OrderDeliverySummary,
+    OrderDiscount
+} from './types-50.js';
+import type {
+    OrderGiftCardEstimate,
+    OrderGiftCardSelection,
+    OrderGiftCardSettlement,
+    OrderHandover,
+    OrderLineItem
+} from './types-51.js';
+import type { OrderLoyalty, OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-52.js';
+import type { PaymentCollection } from './types-56.js';
+import type { PricingAmounts } from './types-62.js';
+import type { SetupCollection } from './types-74.js';
+import type { TicketedEvent, Tip } from './types-82.js';
 import type { CheckoutSession } from './types-7.js';
-import type { DeliveryInventoryReservationSummary, DeliveryLocationSetsDeleteParams } from './types-21.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateDeliverySelectionRequestInput, CreateDeliveryZoneRequestInput } from './types-10.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { CreateDeliverySelectionRequestInput } from './types-10.js';
 import type {
     DeliveryPricingTierBand,
     DeliveryPricingTierBandRequestInput,
     DeliveryPricingTierBandPreviousAttributes
 } from './types-23.js';
-import type {
-    DeliveryBusinessDayRange,
-    DeliveryBusinessDayRangePreviousAttributes,
-    DeliveryBusinessDayRangeRequestInput
-} from './types-19.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
 import type {
     DeliveryPostalCodeCondition,
     DeliveryPostalCodeConditionPreviousAttributes,
@@ -28,8 +74,2596 @@ import type {
     DeliveryRadiusConditionPreviousAttributes,
     DeliveryRadiusConditionRequestInput
 } from './types-24.js';
-import type { DeliveryCountryConditionRequestInput } from './types-20.js';
-import type { UpdateDeliveryZoneRequestInput } from './types-82.js';
+export type DeliverySelectionCommittedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "buyer_location"?: DeliveryBuyerLocationResource;
+            "calculation_expires_at"?: string;
+            "checkout_session_id"?: string;
+            "choices": Array<DeliverySelectionChoiceResource>;
+            "created_at"?: string;
+            "delivery_quote_id": string;
+            "delivery_selection_id": string;
+            "destination_address"?: Address;
+            "expires_at": string;
+            "input_requirements": Array<DeliveryInputRequirement>;
+            "instructions"?: string;
+            "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+            "lifecycle_updated_at"?: string;
+            "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+            "order_id"?: string;
+            "private_data_status"?: "available" | "redacted" | (string & {});
+            "recipient"?: DeliveryRecipientResource;
+            "redacted_at"?: string;
+            "status": "selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "buyer_location"?: ((DeliveryBuyerLocationResourcePreviousAttributes) | (null));
+            "calculation_expires_at"?: ((string) | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "choices"?: ((Array<DeliverySelectionChoiceResourcePreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_quote_id"?: ((string) | (null));
+            "delivery_selection_id"?: ((string) | (null));
+            "destination_address"?: ((AddressPreviousAttributes) | (null));
+            "expires_at"?: ((string) | (null));
+            "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+            "instructions"?: ((string) | (null));
+            "lifecycle_events"?: ((Array<DeliverySelectionLifecycleEventResourcePreviousAttributes>) | (null));
+            "lifecycle_updated_at"?: ((string) | (null));
+            "limiting_deadline_reason"?: (("selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {}))
+                | (null));
+            "order_id"?: ((string) | (null));
+            "private_data_status"?: (("available" | "redacted" | (string & {})) | (null));
+            "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+            "redacted_at"?: ((string) | (null));
+            "status"?: (("selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {}))
+                | (null));
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "delivery_selection.committed";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "buyer_location"?: DeliveryBuyerLocationResource;
+            "calculation_expires_at"?: string;
+            "checkout_session_id"?: string;
+            "choices": Array<DeliverySelectionChoiceResource>;
+            "created_at"?: string;
+            "delivery_quote_id": string;
+            "delivery_selection_id": string;
+            "destination_address"?: Address;
+            "expires_at": string;
+            "input_requirements": Array<DeliveryInputRequirement>;
+            "instructions"?: string;
+            "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+            "lifecycle_updated_at"?: string;
+            "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+            "order_id"?: string;
+            "private_data_status"?: "available" | "redacted" | (string & {});
+            "recipient"?: DeliveryRecipientResource;
+            "redacted_at"?: string;
+            "status": "selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "buyer_location"?: ((DeliveryBuyerLocationResourcePreviousAttributes) | (null));
+            "calculation_expires_at"?: ((string) | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "choices"?: ((Array<DeliverySelectionChoiceResourcePreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_quote_id"?: ((string) | (null));
+            "delivery_selection_id"?: ((string) | (null));
+            "destination_address"?: ((AddressPreviousAttributes) | (null));
+            "expires_at"?: ((string) | (null));
+            "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+            "instructions"?: ((string) | (null));
+            "lifecycle_events"?: ((Array<DeliverySelectionLifecycleEventResourcePreviousAttributes>) | (null));
+            "lifecycle_updated_at"?: ((string) | (null));
+            "limiting_deadline_reason"?: (("selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {}))
+                | (null));
+            "order_id"?: ((string) | (null));
+            "private_data_status"?: (("available" | "redacted" | (string & {})) | (null));
+            "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+            "redacted_at"?: ((string) | (null));
+            "status"?: (("selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {}))
+                | (null));
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "delivery_selection.committed";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "delivery_selection.committed";
+});
+/**
+ * The `delivery_selection.committed` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type DeliverySelectionCommittedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Delivery charge
+     * committed by this selection. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code. object.buyer_location (Optional): {@link DeliveryBuyerLocationResource}.
+     * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key or
+     * dashboard credential. The normalized buyer address or coordinate used for this quote.
+     * object.calculation_expires_at (Optional): string. Deadline after which calculated pricing
+     * evidence is no longer valid. Always present with an API key or dashboard credential. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.checkout_session_id (Optional): string.
+     * Checkout session that owns the selection. Always present with an API key or dashboard
+     * credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN". object.choices (Required): Array of
+     * {@link DeliverySelectionChoiceResource}. One chosen option for each required choice group.
+     * object.choices[] (Value): {@link DeliverySelectionChoiceResource}. A delivery option chosen
+     * for one choice group in a delivery selection, with its method, amounts, type-specific
+     * details, timezone, and any chosen delivery window. object.created_at (Optional): string.
+     * Time the selection was created. Always present with an API key or dashboard credential.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.delivery_quote_id (Required):
+     * string. Quote from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+     * object.delivery_selection_id (Required): string. Stable delivery selection ID. Example:
+     * "dsel_01KEZF7C00QC35XBXVXQSCEB2D". object.destination_address (Optional): {@link Address}.
+     * Destination address snapshot used for delivery evaluation. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country. object.expires_at (Required):
+     * string. Deadline after which this provisional selection can no longer be committed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.input_requirements (Required): Array of
+     * {@link DeliveryInputRequirement}. Inputs this selection still needs before payment: each
+     * destination_address member a chosen shipment or local delivery needs that the stored address
+     * lacks (line1, city, and country, plus state and postal_code in the US), and each recipient
+     * field a chosen option requires that the selection does not include. Each entry repeats the
+     * quote's requirement for that option, with the same delivery_input_requirement_id. Payment
+     * fails with ACTION_NOT_ALLOWED, reason configuration_required, and the delivery_selection
+     * reference until a new delivery selection includes them. Empty when nothing is missing, and
+     * always empty unless status is selected. object.input_requirements[] (Value): {@link
+     * DeliveryInputRequirement}. An input a delivery method needs, such as an address field or
+     * time window, with its `field_path`, purpose, and constraint. object.instructions (Optional):
+     * string. Buyer-provided delivery instructions. Returned with an API key or dashboard
+     * credential. object.lifecycle_events (Optional): Array of {@link
+     * DeliverySelectionLifecycleEventResource}. Ordered lifecycle events recorded for this
+     * selection. object.lifecycle_events[] (Value): {@link
+     * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's history,
+     * with the new `status`, the `reason`, and when it happened. object.lifecycle_updated_at
+     * (Optional): string. Time the selection lifecycle last changed. Always present with an API
+     * key or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.limiting_deadline_reason (Optional): string. The deadline that set expires_at: the
+     * earliest of the chosen options' guarantee, the calculation expiry, and the maximum selection
+     * lifetime. A tie between the calculation and the guarantee reports calculation_expiry. Always
+     * present with an API key or dashboard credential. - `selection_guarantee_expiry`: The
+     * earliest guarantee among the chosen options and delivery windows comes first. When the
+     * selection holds stock, the hold ends at this deadline too. - `calculation_expiry`: The
+     * calculation the selection was priced against expires first. It ends no later than the
+     * checkout session's expires_at, and earlier when an applied promotion ends first. -
+     * `selection_maximum_lifetime`: The selection reaches the longest a provisional selection can
+     * last, 24 hours after it was created. Value enum: "selection_guarantee_expiry",
+     * "calculation_expiry", "selection_maximum_lifetime". object.order_id (Optional): string.
+     * Order affected by the selection. Always present with an API key or dashboard credential.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.private_data_status (Optional): string.
+     * Availability state of merchant-private selection evidence. Value enum: "available",
+     * "redacted". object.recipient (Optional): {@link DeliveryRecipientResource}. Recipient
+     * details captured with the selection. Omitted for a checkout session credential that doesn't
+     * act for the customer the buyer verified. The person receiving a delivery selection, with
+     * optional `name`, `email`, and `phone`. object.redacted_at (Optional): string. Time
+     * merchant-private selection evidence was redacted. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.status (Required): string. Current selection lifecycle
+     * status. - `selected`: These choices are provisional and can be replaced before payment. -
+     * `locked_for_payment`: A payment attempt owns these choices. They are frozen until payment
+     * finishes. - `committed`: Payment fixed these choices on the order. - `superseded`: A newer
+     * selection replaced these choices. - `expired`: The selection is no longer usable because its
+     * deadline passed. - `released`: These choices were withdrawn. Create a new selection before
+     * paying for delivery. Value enum: "selected", "locked_for_payment", "committed",
+     * "superseded", "expired", "released". object.supported_actions (Required): Array of string.
+     * Contains release while status is selected and the selection belongs to a checkout session:
+     * POST /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+     * Empty in every other status. Independent of caller permissions. [] enum: "release".
+     * object.supported_actions[] (Value): string. Value enum: "release". previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.amount_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Delivery charge committed by this
+     * selection. previous_attributes.amount_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.buyer_location (Optional): {@link
+     * DeliveryBuyerLocationResourcePreviousAttributes} or null. Buyer location snapshot used to
+     * evaluate pickup proximity. Returned with an API key or dashboard credential.
+     * previous_attributes.buyer_location.anyOf[1] (Value): {@link
+     * DeliveryBuyerLocationResourcePreviousAttributes}.
+     * previous_attributes.buyer_location.anyOf[2] (Value): null.
+     * previous_attributes.calculation_expires_at (Optional): string or null. Deadline after which
+     * calculated pricing evidence is no longer valid. Always present with an API key or dashboard
+     * credential. previous_attributes.calculation_expires_at.anyOf[1] (Value): string. Deadline
+     * after which calculated pricing evidence is no longer valid. Always present with an API key
+     * or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.calculation_expires_at.anyOf[2] (Value): null.
+     * previous_attributes.checkout_session_id (Optional): string or null. Checkout session that
+     * owns the selection. Always present with an API key or dashboard credential.
+     * previous_attributes.checkout_session_id.anyOf[1] (Value): string. Checkout session that owns
+     * the selection. Always present with an API key or dashboard credential. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
+     * null. previous_attributes.choices (Optional): Array of {@link
+     * DeliverySelectionChoiceResourcePreviousAttributes} or null. One chosen option for each
+     * required choice group. previous_attributes.choices.anyOf[1] (Value): Array of {@link
+     * DeliverySelectionChoiceResourcePreviousAttributes}. One chosen option for each required
+     * choice group. previous_attributes.choices.anyOf[1][] (Value): {@link
+     * DeliverySelectionChoiceResourcePreviousAttributes}. previous_attributes.choices.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the selection
+     * was created. Always present with an API key or dashboard credential.
+     * previous_attributes.created_at.anyOf[1] (Value): string. Time the selection was created.
+     * Always present with an API key or dashboard credential. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_quote_id (Optional): string or null. Quote from which this
+     * selection was made. previous_attributes.delivery_quote_id.anyOf[1] (Value): string. Quote
+     * from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+     * previous_attributes.delivery_quote_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_selection_id (Optional): string or null. Stable delivery
+     * selection ID. previous_attributes.delivery_selection_id.anyOf[1] (Value): string. Stable
+     * delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     * previous_attributes.delivery_selection_id.anyOf[2] (Value): null.
+     * previous_attributes.destination_address (Optional): {@link AddressPreviousAttributes} or
+     * null. Destination address snapshot used for delivery evaluation. Omitted for a checkout
+     * session credential that doesn't act for the customer the buyer verified.
+     * previous_attributes.destination_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
+     * previous_attributes.destination_address.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. Deadline after which this
+     * provisional selection can no longer be committed. previous_attributes.expires_at.anyOf[1]
+     * (Value): string. Deadline after which this provisional selection can no longer be committed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2]
+     * (Value): null. previous_attributes.input_requirements (Optional): Array of {@link
+     * DeliveryInputRequirementPreviousAttributes} or null. Inputs this selection still needs
+     * before payment: each destination_address member a chosen shipment or local delivery needs
+     * that the stored address lacks (line1, city, and country, plus state and postal_code in the
+     * US), and each recipient field a chosen option requires that the selection does not include.
+     * Each entry repeats the quote's requirement for that option, with the same
+     * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+     * configuration_required, and the delivery_selection reference until a new delivery selection
+     * includes them. Empty when nothing is missing, and always empty unless status is selected.
+     * previous_attributes.input_requirements.anyOf[1] (Value): Array of {@link
+     * DeliveryInputRequirementPreviousAttributes}. Inputs this selection still needs before
+     * payment: each destination_address member a chosen shipment or local delivery needs that the
+     * stored address lacks (line1, city, and country, plus state and postal_code in the US), and
+     * each recipient field a chosen option requires that the selection does not include. Each
+     * entry repeats the quote's requirement for that option, with the same
+     * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+     * configuration_required, and the delivery_selection reference until a new delivery selection
+     * includes them. Empty when nothing is missing, and always empty unless status is selected.
+     * previous_attributes.input_requirements.anyOf[1][] (Value): {@link
+     * DeliveryInputRequirementPreviousAttributes}. previous_attributes.input_requirements.anyOf[2]
+     * (Value): null. previous_attributes.instructions (Optional): string or null. Buyer-provided
+     * delivery instructions. Returned with an API key or dashboard credential.
+     * previous_attributes.instructions.anyOf[1] (Value): string. Buyer-provided delivery
+     * instructions. Returned with an API key or dashboard credential.
+     * previous_attributes.instructions.anyOf[2] (Value): null.
+     * previous_attributes.lifecycle_events (Optional): Array of {@link
+     * DeliverySelectionLifecycleEventResourcePreviousAttributes} or null. Ordered lifecycle events
+     * recorded for this selection. previous_attributes.lifecycle_events.anyOf[1] (Value): Array of
+     * {@link DeliverySelectionLifecycleEventResourcePreviousAttributes}. Ordered lifecycle events
+     * recorded for this selection. previous_attributes.lifecycle_events.anyOf[1][] (Value): {@link
+     * DeliverySelectionLifecycleEventResourcePreviousAttributes}.
+     * previous_attributes.lifecycle_events.anyOf[2] (Value): null.
+     * previous_attributes.lifecycle_updated_at (Optional): string or null. Time the selection
+     * lifecycle last changed. Always present with an API key or dashboard credential.
+     * previous_attributes.lifecycle_updated_at.anyOf[1] (Value): string. Time the selection
+     * lifecycle last changed. Always present with an API key or dashboard credential. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.lifecycle_updated_at.anyOf[2] (Value): null.
+     * previous_attributes.limiting_deadline_reason (Optional): string or null. The deadline that
+     * set expires_at: the earliest of the chosen options' guarantee, the calculation expiry, and
+     * the maximum selection lifetime. A tie between the calculation and the guarantee reports
+     * calculation_expiry. Always present with an API key or dashboard credential. -
+     * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and delivery
+     * windows comes first. When the selection holds stock, the hold ends at this deadline too. -
+     * `calculation_expiry`: The calculation the selection was priced against expires first. It
+     * ends no later than the checkout session's expires_at, and earlier when an applied promotion
+     * ends first. - `selection_maximum_lifetime`: The selection reaches the longest a provisional
+     * selection can last, 24 hours after it was created. Value enum: "selection_guarantee_expiry",
+     * "calculation_expiry", "selection_maximum_lifetime".
+     * previous_attributes.limiting_deadline_reason.anyOf[1] (Value): string. The deadline that set
+     * expires_at: the earliest of the chosen options' guarantee, the calculation expiry, and the
+     * maximum selection lifetime. A tie between the calculation and the guarantee reports
+     * calculation_expiry. Always present with an API key or dashboard credential. -
+     * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and delivery
+     * windows comes first. When the selection holds stock, the hold ends at this deadline too. -
+     * `calculation_expiry`: The calculation the selection was priced against expires first. It
+     * ends no later than the checkout session's expires_at, and earlier when an applied promotion
+     * ends first. - `selection_maximum_lifetime`: The selection reaches the longest a provisional
+     * selection can last, 24 hours after it was created. Value enum: "selection_guarantee_expiry",
+     * "calculation_expiry", "selection_maximum_lifetime".
+     * previous_attributes.limiting_deadline_reason.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. Order affected by the selection.
+     * Always present with an API key or dashboard credential.
+     * previous_attributes.order_id.anyOf[1] (Value): string. Order affected by the selection.
+     * Always present with an API key or dashboard credential. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.private_data_status (Optional): string or null. Availability state of
+     * merchant-private selection evidence. Value enum: "available", "redacted".
+     * previous_attributes.private_data_status.anyOf[1] (Value): string. Availability state of
+     * merchant-private selection evidence. Value enum: "available", "redacted".
+     * previous_attributes.private_data_status.anyOf[2] (Value): null.
+     * previous_attributes.recipient (Optional): {@link
+     * DeliveryRecipientResourcePreviousAttributes} or null. Recipient details captured with the
+     * selection. Omitted for a checkout session credential that doesn't act for the customer the
+     * buyer verified. previous_attributes.recipient.anyOf[1] (Value): {@link
+     * DeliveryRecipientResourcePreviousAttributes}. previous_attributes.recipient.anyOf[2]
+     * (Value): null. previous_attributes.redacted_at (Optional): string or null. Time
+     * merchant-private selection evidence was redacted. previous_attributes.redacted_at.anyOf[1]
+     * (Value): string. Time merchant-private selection evidence was redacted. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.redacted_at.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Current selection lifecycle status. -
+     * `selected`: These choices are provisional and can be replaced before payment. -
+     * `locked_for_payment`: A payment attempt owns these choices. They are frozen until payment
+     * finishes. - `committed`: Payment fixed these choices on the order. - `superseded`: A newer
+     * selection replaced these choices. - `expired`: The selection is no longer usable because its
+     * deadline passed. - `released`: These choices were withdrawn. Create a new selection before
+     * paying for delivery. Value enum: "selected", "locked_for_payment", "committed",
+     * "superseded", "expired", "released". previous_attributes.status.anyOf[1] (Value): string.
+     * Current selection lifecycle status. - `selected`: These choices are provisional and can be
+     * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices. They
+     * are frozen until payment finishes. - `committed`: Payment fixed these choices on the order.
+     * - `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+     * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+     * Create a new selection before paying for delivery. Value enum: "selected",
+     * "locked_for_payment", "committed", "superseded", "expired", "released".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
+     * (Optional): Array of string or null. Contains release while status is selected and the
+     * selection belongs to a checkout session: POST
+     * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout. Empty
+     * in every other status. Independent of caller permissions. [] enum: "release".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Contains release
+     * while status is selected and the selection belongs to a checkout session: POST
+     * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout. Empty
+     * in every other status. Independent of caller permissions. [] enum: "release".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "release".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Delivery charge committed by this
+         * selection. Monetary amount represented as integer minor units plus an ISO 4217 currency
+         * code. buyer_location (Optional): {@link DeliveryBuyerLocationResource}. Buyer location
+         * snapshot used to evaluate pickup proximity. Returned with an API key or dashboard
+         * credential. The normalized buyer address or coordinate used for this quote.
+         * calculation_expires_at (Optional): string. Deadline after which calculated pricing
+         * evidence is no longer valid. Always present with an API key or dashboard credential.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". checkout_session_id (Optional):
+         * string. Checkout session that owns the selection. Always present with an API key or
+         * dashboard credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN". choices (Required):
+         * Array of {@link DeliverySelectionChoiceResource}. One chosen option for each required
+         * choice group. choices[] (Value): {@link DeliverySelectionChoiceResource}. A delivery
+         * option chosen for one choice group in a delivery selection, with its method, amounts,
+         * type-specific details, timezone, and any chosen delivery window. created_at (Optional):
+         * string. Time the selection was created. Always present with an API key or dashboard
+         * credential. Format: date-time. Example: "2026-08-02T16:00:00Z". delivery_quote_id
+         * (Required): string. Quote from which this selection was made. Example:
+         * "dqt_01KEZF7C009EB1AVCDJBN4BBVV". delivery_selection_id (Required): string. Stable
+         * delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". destination_address
+         * (Optional): {@link Address}. Destination address snapshot used for delivery evaluation.
+         * Omitted for a checkout session credential that doesn't act for the customer the buyer
+         * verified. A postal address. Every address has country. Addresses Flint checked as
+         * complete (customer and saved addresses, merchant, location, invoice, order delivery
+         * destination, tax identity, fulfillment recipient and pickup addresses) always have line1
+         * and city, and US ones always have state and postal_code. Delivery quote destinations,
+         * buyer locations and postal-code tax locations hold only what was provided, such as
+         * postal_code and country. expires_at (Required): string. Deadline after which this
+         * provisional selection can no longer be committed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". input_requirements (Required): Array of {@link
+         * DeliveryInputRequirement}. Inputs this selection still needs before payment: each
+         * destination_address member a chosen shipment or local delivery needs that the stored
+         * address lacks (line1, city, and country, plus state and postal_code in the US), and each
+         * recipient field a chosen option requires that the selection does not include. Each entry
+         * repeats the quote's requirement for that option, with the same
+         * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+         * configuration_required, and the delivery_selection reference until a new delivery
+         * selection includes them. Empty when nothing is missing, and always empty unless status
+         * is selected. input_requirements[] (Value): {@link DeliveryInputRequirement}. An input a
+         * delivery method needs, such as an address field or time window, with its `field_path`,
+         * purpose, and constraint. instructions (Optional): string. Buyer-provided delivery
+         * instructions. Returned with an API key or dashboard credential. lifecycle_events
+         * (Optional): Array of {@link DeliverySelectionLifecycleEventResource}. Ordered lifecycle
+         * events recorded for this selection. lifecycle_events[] (Value): {@link
+         * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's
+         * history, with the new `status`, the `reason`, and when it happened. lifecycle_updated_at
+         * (Optional): string. Time the selection lifecycle last changed. Always present with an
+         * API key or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * limiting_deadline_reason (Optional): string. The deadline that set expires_at: the
+         * earliest of the chosen options' guarantee, the calculation expiry, and the maximum
+         * selection lifetime. A tie between the calculation and the guarantee reports
+         * calculation_expiry. Always present with an API key or dashboard credential. -
+         * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+         * delivery windows comes first. When the selection holds stock, the hold ends at this
+         * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+         * expires first. It ends no later than the checkout session's expires_at, and earlier when
+         * an applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches
+         * the longest a provisional selection can last, 24 hours after it was created. Value enum:
+         * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+         * order_id (Optional): string. Order affected by the selection. Always present with an API
+         * key or dashboard credential. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * private_data_status (Optional): string. Availability state of merchant-private selection
+         * evidence. Value enum: "available", "redacted". recipient (Optional): {@link
+         * DeliveryRecipientResource}. Recipient details captured with the selection. Omitted for a
+         * checkout session credential that doesn't act for the customer the buyer verified. The
+         * person receiving a delivery selection, with optional `name`, `email`, and `phone`.
+         * redacted_at (Optional): string. Time merchant-private selection evidence was redacted.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required): string. Current
+         * selection lifecycle status. - `selected`: These choices are provisional and can be
+         * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices.
+         * They are frozen until payment finishes. - `committed`: Payment fixed these choices on
+         * the order. - `superseded`: A newer selection replaced these choices. - `expired`: The
+         * selection is no longer usable because its deadline passed. - `released`: These choices
+         * were withdrawn. Create a new selection before paying for delivery. Value enum:
+         * "selected", "locked_for_payment", "committed", "superseded", "expired", "released".
+         * supported_actions (Required): Array of string. Contains release while status is selected
+         * and the selection belongs to a checkout session: POST
+         * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+         * Empty in every other status. Independent of caller permissions. [] enum: "release".
+         * supported_actions[] (Value): string. Value enum: "release".
+         */
+        "object": {
+            /**
+             * Delivery charge committed by this selection. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key
+             * or dashboard credential. The normalized buyer address or coordinate used for this
+             * quote.
+             */
+            "buyer_location"?: DeliveryBuyerLocationResource;
+            /**
+             * Deadline after which calculated pricing evidence is no longer valid. Always present
+             * with an API key or dashboard credential. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "calculation_expires_at"?: string;
+            /**
+             * Checkout session that owns the selection. Always present with an API key or
+             * dashboard credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+             */
+            "checkout_session_id"?: string;
+            /**
+             * One chosen option for each required choice group. [] (Value): {@link
+             * DeliverySelectionChoiceResource}. A delivery option chosen for one choice group in a
+             * delivery selection, with its method, amounts, type-specific details, timezone, and
+             * any chosen delivery window.
+             */
+            "choices": Array<DeliverySelectionChoiceResource>;
+            /**
+             * Time the selection was created. Always present with an API key or dashboard
+             * credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at"?: string;
+            /**
+             * Quote from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+             */
+            "delivery_quote_id": string;
+            /** Stable delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". */
+            "delivery_selection_id": string;
+            /**
+             * Destination address snapshot used for delivery evaluation. Omitted for a checkout
+             * session credential that doesn't act for the customer the buyer verified. A postal
+             * address. Every address has country. Addresses Flint checked as complete (customer
+             * and saved addresses, merchant, location, invoice, order delivery destination, tax
+             * identity, fulfillment recipient and pickup addresses) always have line1 and city,
+             * and US ones always have state and postal_code. Delivery quote destinations, buyer
+             * locations and postal-code tax locations hold only what was provided, such as
+             * postal_code and country.
+             */
+            "destination_address"?: Address;
+            /**
+             * Deadline after which this provisional selection can no longer be committed. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string;
+            /**
+             * Inputs this selection still needs before payment: each destination_address member a
+             * chosen shipment or local delivery needs that the stored address lacks (line1, city,
+             * and country, plus state and postal_code in the US), and each recipient field a
+             * chosen option requires that the selection does not include. Each entry repeats the
+             * quote's requirement for that option, with the same delivery_input_requirement_id.
+             * Payment fails with ACTION_NOT_ALLOWED, reason configuration_required, and the
+             * delivery_selection reference until a new delivery selection includes them. Empty
+             * when nothing is missing, and always empty unless status is selected. [] (Value):
+             * {@link DeliveryInputRequirement}. An input a delivery method needs, such as an
+             * address field or time window, with its `field_path`, purpose, and constraint.
+             */
+            "input_requirements": Array<DeliveryInputRequirement>;
+            /**
+             * Buyer-provided delivery instructions. Returned with an API key or dashboard
+             * credential.
+             */
+            "instructions"?: string;
+            /**
+             * Ordered lifecycle events recorded for this selection. [] (Value): {@link
+             * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's
+             * history, with the new `status`, the `reason`, and when it happened.
+             */
+            "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+            /**
+             * Time the selection lifecycle last changed. Always present with an API key or
+             * dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "lifecycle_updated_at"?: string;
+            /**
+             * The deadline that set expires_at: the earliest of the chosen options' guarantee, the
+             * calculation expiry, and the maximum selection lifetime. A tie between the
+             * calculation and the guarantee reports calculation_expiry. Always present with an API
+             * key or dashboard credential. - `selection_guarantee_expiry`: The earliest guarantee
+             * among the chosen options and delivery windows comes first. When the selection holds
+             * stock, the hold ends at this deadline too. - `calculation_expiry`: The calculation
+             * the selection was priced against expires first. It ends no later than the checkout
+             * session's expires_at, and earlier when an applied promotion ends first. -
+             * `selection_maximum_lifetime`: The selection reaches the longest a provisional
+             * selection can last, 24 hours after it was created. Value enum:
+             * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+             */
+            "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+            /**
+             * Order affected by the selection. Always present with an API key or dashboard
+             * credential. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * Availability state of merchant-private selection evidence. Value enum: "available",
+             * "redacted".
+             */
+            "private_data_status"?: "available" | "redacted" | (string & {});
+            /**
+             * Recipient details captured with the selection. Omitted for a checkout session
+             * credential that doesn't act for the customer the buyer verified. The person
+             * receiving a delivery selection, with optional `name`, `email`, and `phone`.
+             */
+            "recipient"?: DeliveryRecipientResource;
+            /**
+             * Time merchant-private selection evidence was redacted. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "redacted_at"?: string;
+            /**
+             * Current selection lifecycle status. - `selected`: These choices are provisional and
+             * can be replaced before payment. - `locked_for_payment`: A payment attempt owns these
+             * choices. They are frozen until payment finishes. - `committed`: Payment fixed these
+             * choices on the order. - `superseded`: A newer selection replaced these choices. -
+             * `expired`: The selection is no longer usable because its deadline passed. -
+             * `released`: These choices were withdrawn. Create a new selection before paying for
+             * delivery. Value enum: "selected", "locked_for_payment", "committed", "superseded",
+             * "expired", "released".
+             */
+            "status": "selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {});
+            /**
+             * Contains release while status is selected and the selection belongs to a checkout
+             * session: POST /v1/delivery-selections/{delivery_selection_id}/release clears it from
+             * the checkout. Empty in every other status. Independent of caller permissions. []
+             * enum: "release". [] (Value): string. Value enum: "release".
+             */
+            "supported_actions": Array<"release" | (string & {})>;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Delivery charge committed by this selection.
+         * amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * amount_money.anyOf[2] (Value): null. buyer_location (Optional): {@link
+         * DeliveryBuyerLocationResourcePreviousAttributes} or null. Buyer location snapshot used
+         * to evaluate pickup proximity. Returned with an API key or dashboard credential.
+         * buyer_location.anyOf[1] (Value): {@link
+         * DeliveryBuyerLocationResourcePreviousAttributes}. buyer_location.anyOf[2] (Value): null.
+         * calculation_expires_at (Optional): string or null. Deadline after which calculated
+         * pricing evidence is no longer valid. Always present with an API key or dashboard
+         * credential. calculation_expires_at.anyOf[1] (Value): string. Deadline after which
+         * calculated pricing evidence is no longer valid. Always present with an API key or
+         * dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * calculation_expires_at.anyOf[2] (Value): null. checkout_session_id (Optional): string or
+         * null. Checkout session that owns the selection. Always present with an API key or
+         * dashboard credential. checkout_session_id.anyOf[1] (Value): string. Checkout session
+         * that owns the selection. Always present with an API key or dashboard credential.
+         * Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_id.anyOf[2] (Value): null.
+         * choices (Optional): Array of {@link DeliverySelectionChoiceResourcePreviousAttributes}
+         * or null. One chosen option for each required choice group. choices.anyOf[1] (Value):
+         * Array of {@link DeliverySelectionChoiceResourcePreviousAttributes}. One chosen option
+         * for each required choice group. choices.anyOf[1][] (Value): {@link
+         * DeliverySelectionChoiceResourcePreviousAttributes}. choices.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. Time the selection was created. Always present
+         * with an API key or dashboard credential. created_at.anyOf[1] (Value): string. Time the
+         * selection was created. Always present with an API key or dashboard credential. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * delivery_quote_id (Optional): string or null. Quote from which this selection was made.
+         * delivery_quote_id.anyOf[1] (Value): string. Quote from which this selection was made.
+         * Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". delivery_quote_id.anyOf[2] (Value): null.
+         * delivery_selection_id (Optional): string or null. Stable delivery selection ID.
+         * delivery_selection_id.anyOf[1] (Value): string. Stable delivery selection ID. Example:
+         * "dsel_01KEZF7C00QC35XBXVXQSCEB2D". delivery_selection_id.anyOf[2] (Value): null.
+         * destination_address (Optional): {@link AddressPreviousAttributes} or null. Destination
+         * address snapshot used for delivery evaluation. Omitted for a checkout session credential
+         * that doesn't act for the customer the buyer verified. destination_address.anyOf[1]
+         * (Value): {@link AddressPreviousAttributes}. destination_address.anyOf[2] (Value): null.
+         * expires_at (Optional): string or null. Deadline after which this provisional selection
+         * can no longer be committed. expires_at.anyOf[1] (Value): string. Deadline after which
+         * this provisional selection can no longer be committed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null. input_requirements
+         * (Optional): Array of {@link DeliveryInputRequirementPreviousAttributes} or null. Inputs
+         * this selection still needs before payment: each destination_address member a chosen
+         * shipment or local delivery needs that the stored address lacks (line1, city, and
+         * country, plus state and postal_code in the US), and each recipient field a chosen option
+         * requires that the selection does not include. Each entry repeats the quote's requirement
+         * for that option, with the same delivery_input_requirement_id. Payment fails with
+         * ACTION_NOT_ALLOWED, reason configuration_required, and the delivery_selection reference
+         * until a new delivery selection includes them. Empty when nothing is missing, and always
+         * empty unless status is selected. input_requirements.anyOf[1] (Value): Array of {@link
+         * DeliveryInputRequirementPreviousAttributes}. Inputs this selection still needs before
+         * payment: each destination_address member a chosen shipment or local delivery needs that
+         * the stored address lacks (line1, city, and country, plus state and postal_code in the
+         * US), and each recipient field a chosen option requires that the selection does not
+         * include. Each entry repeats the quote's requirement for that option, with the same
+         * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+         * configuration_required, and the delivery_selection reference until a new delivery
+         * selection includes them. Empty when nothing is missing, and always empty unless status
+         * is selected. input_requirements.anyOf[1][] (Value): {@link
+         * DeliveryInputRequirementPreviousAttributes}. input_requirements.anyOf[2] (Value): null.
+         * instructions (Optional): string or null. Buyer-provided delivery instructions. Returned
+         * with an API key or dashboard credential. instructions.anyOf[1] (Value): string.
+         * Buyer-provided delivery instructions. Returned with an API key or dashboard credential.
+         * instructions.anyOf[2] (Value): null. lifecycle_events (Optional): Array of {@link
+         * DeliverySelectionLifecycleEventResourcePreviousAttributes} or null. Ordered lifecycle
+         * events recorded for this selection. lifecycle_events.anyOf[1] (Value): Array of {@link
+         * DeliverySelectionLifecycleEventResourcePreviousAttributes}. Ordered lifecycle events
+         * recorded for this selection. lifecycle_events.anyOf[1][] (Value): {@link
+         * DeliverySelectionLifecycleEventResourcePreviousAttributes}. lifecycle_events.anyOf[2]
+         * (Value): null. lifecycle_updated_at (Optional): string or null. Time the selection
+         * lifecycle last changed. Always present with an API key or dashboard credential.
+         * lifecycle_updated_at.anyOf[1] (Value): string. Time the selection lifecycle last
+         * changed. Always present with an API key or dashboard credential. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". lifecycle_updated_at.anyOf[2] (Value): null.
+         * limiting_deadline_reason (Optional): string or null. The deadline that set expires_at:
+         * the earliest of the chosen options' guarantee, the calculation expiry, and the maximum
+         * selection lifetime. A tie between the calculation and the guarantee reports
+         * calculation_expiry. Always present with an API key or dashboard credential. -
+         * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+         * delivery windows comes first. When the selection holds stock, the hold ends at this
+         * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+         * expires first. It ends no later than the checkout session's expires_at, and earlier when
+         * an applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches
+         * the longest a provisional selection can last, 24 hours after it was created. Value enum:
+         * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+         * limiting_deadline_reason.anyOf[1] (Value): string. The deadline that set expires_at: the
+         * earliest of the chosen options' guarantee, the calculation expiry, and the maximum
+         * selection lifetime. A tie between the calculation and the guarantee reports
+         * calculation_expiry. Always present with an API key or dashboard credential. -
+         * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+         * delivery windows comes first. When the selection holds stock, the hold ends at this
+         * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+         * expires first. It ends no later than the checkout session's expires_at, and earlier when
+         * an applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches
+         * the longest a provisional selection can last, 24 hours after it was created. Value enum:
+         * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+         * limiting_deadline_reason.anyOf[2] (Value): null. order_id (Optional): string or null.
+         * Order affected by the selection. Always present with an API key or dashboard credential.
+         * order_id.anyOf[1] (Value): string. Order affected by the selection. Always present with
+         * an API key or dashboard credential. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_id.anyOf[2] (Value): null. private_data_status (Optional): string or null.
+         * Availability state of merchant-private selection evidence. Value enum: "available",
+         * "redacted". private_data_status.anyOf[1] (Value): string. Availability state of
+         * merchant-private selection evidence. Value enum: "available", "redacted".
+         * private_data_status.anyOf[2] (Value): null. recipient (Optional): {@link
+         * DeliveryRecipientResourcePreviousAttributes} or null. Recipient details captured with
+         * the selection. Omitted for a checkout session credential that doesn't act for the
+         * customer the buyer verified. recipient.anyOf[1] (Value): {@link
+         * DeliveryRecipientResourcePreviousAttributes}. recipient.anyOf[2] (Value): null.
+         * redacted_at (Optional): string or null. Time merchant-private selection evidence was
+         * redacted. redacted_at.anyOf[1] (Value): string. Time merchant-private selection evidence
+         * was redacted. Format: date-time. Example: "2026-08-02T16:00:00Z". redacted_at.anyOf[2]
+         * (Value): null. status (Optional): string or null. Current selection lifecycle status. -
+         * `selected`: These choices are provisional and can be replaced before payment. -
+         * `locked_for_payment`: A payment attempt owns these choices. They are frozen until
+         * payment finishes. - `committed`: Payment fixed these choices on the order. -
+         * `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+         * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+         * Create a new selection before paying for delivery. Value enum: "selected",
+         * "locked_for_payment", "committed", "superseded", "expired", "released". status.anyOf[1]
+         * (Value): string. Current selection lifecycle status. - `selected`: These choices are
+         * provisional and can be replaced before payment. - `locked_for_payment`: A payment
+         * attempt owns these choices. They are frozen until payment finishes. - `committed`:
+         * Payment fixed these choices on the order. - `superseded`: A newer selection replaced
+         * these choices. - `expired`: The selection is no longer usable because its deadline
+         * passed. - `released`: These choices were withdrawn. Create a new selection before paying
+         * for delivery. Value enum: "selected", "locked_for_payment", "committed", "superseded",
+         * "expired", "released". status.anyOf[2] (Value): null. supported_actions (Optional):
+         * Array of string or null. Contains release while status is selected and the selection
+         * belongs to a checkout session: POST
+         * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+         * Empty in every other status. Independent of caller permissions. [] enum: "release".
+         * supported_actions.anyOf[1] (Value): Array of string. Contains release while status is
+         * selected and the selection belongs to a checkout session: POST
+         * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+         * Empty in every other status. Independent of caller permissions. [] enum: "release".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "release".
+         * supported_actions.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Delivery charge committed by this selection. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key
+             * or dashboard credential. anyOf[1] (Value): {@link
+             * DeliveryBuyerLocationResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "buyer_location"?: ((DeliveryBuyerLocationResourcePreviousAttributes) | (null));
+            /**
+             * Deadline after which calculated pricing evidence is no longer valid. Always present
+             * with an API key or dashboard credential. anyOf[1] (Value): string. Deadline after
+             * which calculated pricing evidence is no longer valid. Always present with an API key
+             * or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "calculation_expires_at"?: ((string) | (null));
+            /**
+             * Checkout session that owns the selection. Always present with an API key or
+             * dashboard credential. anyOf[1] (Value): string. Checkout session that owns the
+             * selection. Always present with an API key or dashboard credential. Example:
+             * "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
+             */
+            "checkout_session_id"?: ((string) | (null));
+            /**
+             * One chosen option for each required choice group. anyOf[1] (Value): Array of {@link
+             * DeliverySelectionChoiceResourcePreviousAttributes}. One chosen option for each
+             * required choice group. anyOf[1][] (Value): {@link
+             * DeliverySelectionChoiceResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "choices"?: ((Array<DeliverySelectionChoiceResourcePreviousAttributes>) | (null));
+            /**
+             * Time the selection was created. Always present with an API key or dashboard
+             * credential. anyOf[1] (Value): string. Time the selection was created. Always present
+             * with an API key or dashboard credential. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Quote from which this selection was made. anyOf[1] (Value): string. Quote from which
+             * this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". anyOf[2]
+             * (Value): null.
+             */
+            "delivery_quote_id"?: ((string) | (null));
+            /**
+             * Stable delivery selection ID. anyOf[1] (Value): string. Stable delivery selection
+             * ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
+             */
+            "delivery_selection_id"?: ((string) | (null));
+            /**
+             * Destination address snapshot used for delivery evaluation. Omitted for a checkout
+             * session credential that doesn't act for the customer the buyer verified. anyOf[1]
+             * (Value): {@link AddressPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "destination_address"?: ((AddressPreviousAttributes) | (null));
+            /**
+             * Deadline after which this provisional selection can no longer be committed. anyOf[1]
+             * (Value): string. Deadline after which this provisional selection can no longer be
+             * committed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Inputs this selection still needs before payment: each destination_address member a
+             * chosen shipment or local delivery needs that the stored address lacks (line1, city,
+             * and country, plus state and postal_code in the US), and each recipient field a
+             * chosen option requires that the selection does not include. Each entry repeats the
+             * quote's requirement for that option, with the same delivery_input_requirement_id.
+             * Payment fails with ACTION_NOT_ALLOWED, reason configuration_required, and the
+             * delivery_selection reference until a new delivery selection includes them. Empty
+             * when nothing is missing, and always empty unless status is selected. anyOf[1]
+             * (Value): Array of {@link DeliveryInputRequirementPreviousAttributes}. Inputs this
+             * selection still needs before payment: each destination_address member a chosen
+             * shipment or local delivery needs that the stored address lacks (line1, city, and
+             * country, plus state and postal_code in the US), and each recipient field a chosen
+             * option requires that the selection does not include. Each entry repeats the quote's
+             * requirement for that option, with the same delivery_input_requirement_id. Payment
+             * fails with ACTION_NOT_ALLOWED, reason configuration_required, and the
+             * delivery_selection reference until a new delivery selection includes them. Empty
+             * when nothing is missing, and always empty unless status is selected. anyOf[1][]
+             * (Value): {@link DeliveryInputRequirementPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+            /**
+             * Buyer-provided delivery instructions. Returned with an API key or dashboard
+             * credential. anyOf[1] (Value): string. Buyer-provided delivery instructions. Returned
+             * with an API key or dashboard credential. anyOf[2] (Value): null.
+             */
+            "instructions"?: ((string) | (null));
+            /**
+             * Ordered lifecycle events recorded for this selection. anyOf[1] (Value): Array of
+             * {@link DeliverySelectionLifecycleEventResourcePreviousAttributes}. Ordered lifecycle
+             * events recorded for this selection. anyOf[1][] (Value): {@link
+             * DeliverySelectionLifecycleEventResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "lifecycle_events"?: ((Array<DeliverySelectionLifecycleEventResourcePreviousAttributes>) | (null));
+            /**
+             * Time the selection lifecycle last changed. Always present with an API key or
+             * dashboard credential. anyOf[1] (Value): string. Time the selection lifecycle last
+             * changed. Always present with an API key or dashboard credential. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "lifecycle_updated_at"?: ((string) | (null));
+            /**
+             * The deadline that set expires_at: the earliest of the chosen options' guarantee, the
+             * calculation expiry, and the maximum selection lifetime. A tie between the
+             * calculation and the guarantee reports calculation_expiry. Always present with an API
+             * key or dashboard credential. - `selection_guarantee_expiry`: The earliest guarantee
+             * among the chosen options and delivery windows comes first. When the selection holds
+             * stock, the hold ends at this deadline too. - `calculation_expiry`: The calculation
+             * the selection was priced against expires first. It ends no later than the checkout
+             * session's expires_at, and earlier when an applied promotion ends first. -
+             * `selection_maximum_lifetime`: The selection reaches the longest a provisional
+             * selection can last, 24 hours after it was created. Value enum:
+             * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+             * anyOf[1] (Value): string. The deadline that set expires_at: the earliest of the
+             * chosen options' guarantee, the calculation expiry, and the maximum selection
+             * lifetime. A tie between the calculation and the guarantee reports
+             * calculation_expiry. Always present with an API key or dashboard credential. -
+             * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+             * delivery windows comes first. When the selection holds stock, the hold ends at this
+             * deadline too. - `calculation_expiry`: The calculation the selection was priced
+             * against expires first. It ends no later than the checkout session's expires_at, and
+             * earlier when an applied promotion ends first. - `selection_maximum_lifetime`: The
+             * selection reaches the longest a provisional selection can last, 24 hours after it
+             * was created. Value enum: "selection_guarantee_expiry", "calculation_expiry",
+             * "selection_maximum_lifetime". anyOf[2] (Value): null.
+             */
+            "limiting_deadline_reason"?: (("selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {}))
+                | (null));
+            /**
+             * Order affected by the selection. Always present with an API key or dashboard
+             * credential. anyOf[1] (Value): string. Order affected by the selection. Always
+             * present with an API key or dashboard credential. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * Availability state of merchant-private selection evidence. Value enum: "available",
+             * "redacted". anyOf[1] (Value): string. Availability state of merchant-private
+             * selection evidence. Value enum: "available", "redacted". anyOf[2] (Value): null.
+             */
+            "private_data_status"?: (("available" | "redacted" | (string & {})) | (null));
+            /**
+             * Recipient details captured with the selection. Omitted for a checkout session
+             * credential that doesn't act for the customer the buyer verified. anyOf[1] (Value):
+             * {@link DeliveryRecipientResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+            /**
+             * Time merchant-private selection evidence was redacted. anyOf[1] (Value): string.
+             * Time merchant-private selection evidence was redacted. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "redacted_at"?: ((string) | (null));
+            /**
+             * Current selection lifecycle status. - `selected`: These choices are provisional and
+             * can be replaced before payment. - `locked_for_payment`: A payment attempt owns these
+             * choices. They are frozen until payment finishes. - `committed`: Payment fixed these
+             * choices on the order. - `superseded`: A newer selection replaced these choices. -
+             * `expired`: The selection is no longer usable because its deadline passed. -
+             * `released`: These choices were withdrawn. Create a new selection before paying for
+             * delivery. Value enum: "selected", "locked_for_payment", "committed", "superseded",
+             * "expired", "released". anyOf[1] (Value): string. Current selection lifecycle status.
+             * - `selected`: These choices are provisional and can be replaced before payment. -
+             * `locked_for_payment`: A payment attempt owns these choices. They are frozen until
+             * payment finishes. - `committed`: Payment fixed these choices on the order. -
+             * `superseded`: A newer selection replaced these choices. - `expired`: The selection
+             * is no longer usable because its deadline passed. - `released`: These choices were
+             * withdrawn. Create a new selection before paying for delivery. Value enum:
+             * "selected", "locked_for_payment", "committed", "superseded", "expired", "released".
+             * anyOf[2] (Value): null.
+             */
+            "status"?: (("selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {}))
+                | (null));
+            /**
+             * Contains release while status is selected and the selection belongs to a checkout
+             * session: POST /v1/delivery-selections/{delivery_selection_id}/release clears it from
+             * the checkout. Empty in every other status. Independent of caller permissions. []
+             * enum: "release". anyOf[1] (Value): Array of string. Contains release while status is
+             * selected and the selection belongs to a checkout session: POST
+             * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+             * Empty in every other status. Independent of caller permissions. [] enum: "release".
+             * anyOf[1][] (Value): string. Value enum: "release". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "delivery_selection.committed". */
+    "event_type"?: "delivery_selection.committed";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `delivery_selection.committed` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type DeliverySelectionCommittedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Delivery charge
+     * committed by this selection. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code. object.buyer_location (Optional): {@link DeliveryBuyerLocationResource}.
+     * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key or
+     * dashboard credential. The normalized buyer address or coordinate used for this quote.
+     * object.calculation_expires_at (Optional): string. Deadline after which calculated pricing
+     * evidence is no longer valid. Always present with an API key or dashboard credential. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.checkout_session_id (Optional): string.
+     * Checkout session that owns the selection. Always present with an API key or dashboard
+     * credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN". object.choices (Required): Array of
+     * {@link DeliverySelectionChoiceResource}. One chosen option for each required choice group.
+     * object.choices[] (Value): {@link DeliverySelectionChoiceResource}. A delivery option chosen
+     * for one choice group in a delivery selection, with its method, amounts, type-specific
+     * details, timezone, and any chosen delivery window. object.created_at (Optional): string.
+     * Time the selection was created. Always present with an API key or dashboard credential.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.delivery_quote_id (Required):
+     * string. Quote from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+     * object.delivery_selection_id (Required): string. Stable delivery selection ID. Example:
+     * "dsel_01KEZF7C00QC35XBXVXQSCEB2D". object.destination_address (Optional): {@link Address}.
+     * Destination address snapshot used for delivery evaluation. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country. object.expires_at (Required):
+     * string. Deadline after which this provisional selection can no longer be committed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.input_requirements (Required): Array of
+     * {@link DeliveryInputRequirement}. Inputs this selection still needs before payment: each
+     * destination_address member a chosen shipment or local delivery needs that the stored address
+     * lacks (line1, city, and country, plus state and postal_code in the US), and each recipient
+     * field a chosen option requires that the selection does not include. Each entry repeats the
+     * quote's requirement for that option, with the same delivery_input_requirement_id. Payment
+     * fails with ACTION_NOT_ALLOWED, reason configuration_required, and the delivery_selection
+     * reference until a new delivery selection includes them. Empty when nothing is missing, and
+     * always empty unless status is selected. object.input_requirements[] (Value): {@link
+     * DeliveryInputRequirement}. An input a delivery method needs, such as an address field or
+     * time window, with its `field_path`, purpose, and constraint. object.instructions (Optional):
+     * string. Buyer-provided delivery instructions. Returned with an API key or dashboard
+     * credential. object.lifecycle_events (Optional): Array of {@link
+     * DeliverySelectionLifecycleEventResource}. Ordered lifecycle events recorded for this
+     * selection. object.lifecycle_events[] (Value): {@link
+     * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's history,
+     * with the new `status`, the `reason`, and when it happened. object.lifecycle_updated_at
+     * (Optional): string. Time the selection lifecycle last changed. Always present with an API
+     * key or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.limiting_deadline_reason (Optional): string. The deadline that set expires_at: the
+     * earliest of the chosen options' guarantee, the calculation expiry, and the maximum selection
+     * lifetime. A tie between the calculation and the guarantee reports calculation_expiry. Always
+     * present with an API key or dashboard credential. - `selection_guarantee_expiry`: The
+     * earliest guarantee among the chosen options and delivery windows comes first. When the
+     * selection holds stock, the hold ends at this deadline too. - `calculation_expiry`: The
+     * calculation the selection was priced against expires first. It ends no later than the
+     * checkout session's expires_at, and earlier when an applied promotion ends first. -
+     * `selection_maximum_lifetime`: The selection reaches the longest a provisional selection can
+     * last, 24 hours after it was created. Value enum: "selection_guarantee_expiry",
+     * "calculation_expiry", "selection_maximum_lifetime". object.order_id (Optional): string.
+     * Order affected by the selection. Always present with an API key or dashboard credential.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.private_data_status (Optional): string.
+     * Availability state of merchant-private selection evidence. Value enum: "available",
+     * "redacted". object.recipient (Optional): {@link DeliveryRecipientResource}. Recipient
+     * details captured with the selection. Omitted for a checkout session credential that doesn't
+     * act for the customer the buyer verified. The person receiving a delivery selection, with
+     * optional `name`, `email`, and `phone`. object.redacted_at (Optional): string. Time
+     * merchant-private selection evidence was redacted. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.status (Required): string. Current selection lifecycle
+     * status. - `selected`: These choices are provisional and can be replaced before payment. -
+     * `locked_for_payment`: A payment attempt owns these choices. They are frozen until payment
+     * finishes. - `committed`: Payment fixed these choices on the order. - `superseded`: A newer
+     * selection replaced these choices. - `expired`: The selection is no longer usable because its
+     * deadline passed. - `released`: These choices were withdrawn. Create a new selection before
+     * paying for delivery. Value enum: "selected", "locked_for_payment", "committed",
+     * "superseded", "expired", "released". object.supported_actions (Required): Array of string.
+     * Contains release while status is selected and the selection belongs to a checkout session:
+     * POST /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+     * Empty in every other status. Independent of caller permissions. [] enum: "release".
+     * object.supported_actions[] (Value): string. Value enum: "release". previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.amount_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Delivery charge committed by this
+     * selection. previous_attributes.amount_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.buyer_location (Optional): {@link
+     * DeliveryBuyerLocationResourcePreviousAttributes} or null. Buyer location snapshot used to
+     * evaluate pickup proximity. Returned with an API key or dashboard credential.
+     * previous_attributes.buyer_location.anyOf[1] (Value): {@link
+     * DeliveryBuyerLocationResourcePreviousAttributes}.
+     * previous_attributes.buyer_location.anyOf[2] (Value): null.
+     * previous_attributes.calculation_expires_at (Optional): string or null. Deadline after which
+     * calculated pricing evidence is no longer valid. Always present with an API key or dashboard
+     * credential. previous_attributes.calculation_expires_at.anyOf[1] (Value): string. Deadline
+     * after which calculated pricing evidence is no longer valid. Always present with an API key
+     * or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.calculation_expires_at.anyOf[2] (Value): null.
+     * previous_attributes.checkout_session_id (Optional): string or null. Checkout session that
+     * owns the selection. Always present with an API key or dashboard credential.
+     * previous_attributes.checkout_session_id.anyOf[1] (Value): string. Checkout session that owns
+     * the selection. Always present with an API key or dashboard credential. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN". previous_attributes.checkout_session_id.anyOf[2] (Value):
+     * null. previous_attributes.choices (Optional): Array of {@link
+     * DeliverySelectionChoiceResourcePreviousAttributes} or null. One chosen option for each
+     * required choice group. previous_attributes.choices.anyOf[1] (Value): Array of {@link
+     * DeliverySelectionChoiceResourcePreviousAttributes}. One chosen option for each required
+     * choice group. previous_attributes.choices.anyOf[1][] (Value): {@link
+     * DeliverySelectionChoiceResourcePreviousAttributes}. previous_attributes.choices.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the selection
+     * was created. Always present with an API key or dashboard credential.
+     * previous_attributes.created_at.anyOf[1] (Value): string. Time the selection was created.
+     * Always present with an API key or dashboard credential. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.delivery_quote_id (Optional): string or null. Quote from which this
+     * selection was made. previous_attributes.delivery_quote_id.anyOf[1] (Value): string. Quote
+     * from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+     * previous_attributes.delivery_quote_id.anyOf[2] (Value): null.
+     * previous_attributes.delivery_selection_id (Optional): string or null. Stable delivery
+     * selection ID. previous_attributes.delivery_selection_id.anyOf[1] (Value): string. Stable
+     * delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     * previous_attributes.delivery_selection_id.anyOf[2] (Value): null.
+     * previous_attributes.destination_address (Optional): {@link AddressPreviousAttributes} or
+     * null. Destination address snapshot used for delivery evaluation. Omitted for a checkout
+     * session credential that doesn't act for the customer the buyer verified.
+     * previous_attributes.destination_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
+     * previous_attributes.destination_address.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. Deadline after which this
+     * provisional selection can no longer be committed. previous_attributes.expires_at.anyOf[1]
+     * (Value): string. Deadline after which this provisional selection can no longer be committed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2]
+     * (Value): null. previous_attributes.input_requirements (Optional): Array of {@link
+     * DeliveryInputRequirementPreviousAttributes} or null. Inputs this selection still needs
+     * before payment: each destination_address member a chosen shipment or local delivery needs
+     * that the stored address lacks (line1, city, and country, plus state and postal_code in the
+     * US), and each recipient field a chosen option requires that the selection does not include.
+     * Each entry repeats the quote's requirement for that option, with the same
+     * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+     * configuration_required, and the delivery_selection reference until a new delivery selection
+     * includes them. Empty when nothing is missing, and always empty unless status is selected.
+     * previous_attributes.input_requirements.anyOf[1] (Value): Array of {@link
+     * DeliveryInputRequirementPreviousAttributes}. Inputs this selection still needs before
+     * payment: each destination_address member a chosen shipment or local delivery needs that the
+     * stored address lacks (line1, city, and country, plus state and postal_code in the US), and
+     * each recipient field a chosen option requires that the selection does not include. Each
+     * entry repeats the quote's requirement for that option, with the same
+     * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+     * configuration_required, and the delivery_selection reference until a new delivery selection
+     * includes them. Empty when nothing is missing, and always empty unless status is selected.
+     * previous_attributes.input_requirements.anyOf[1][] (Value): {@link
+     * DeliveryInputRequirementPreviousAttributes}. previous_attributes.input_requirements.anyOf[2]
+     * (Value): null. previous_attributes.instructions (Optional): string or null. Buyer-provided
+     * delivery instructions. Returned with an API key or dashboard credential.
+     * previous_attributes.instructions.anyOf[1] (Value): string. Buyer-provided delivery
+     * instructions. Returned with an API key or dashboard credential.
+     * previous_attributes.instructions.anyOf[2] (Value): null.
+     * previous_attributes.lifecycle_events (Optional): Array of {@link
+     * DeliverySelectionLifecycleEventResourcePreviousAttributes} or null. Ordered lifecycle events
+     * recorded for this selection. previous_attributes.lifecycle_events.anyOf[1] (Value): Array of
+     * {@link DeliverySelectionLifecycleEventResourcePreviousAttributes}. Ordered lifecycle events
+     * recorded for this selection. previous_attributes.lifecycle_events.anyOf[1][] (Value): {@link
+     * DeliverySelectionLifecycleEventResourcePreviousAttributes}.
+     * previous_attributes.lifecycle_events.anyOf[2] (Value): null.
+     * previous_attributes.lifecycle_updated_at (Optional): string or null. Time the selection
+     * lifecycle last changed. Always present with an API key or dashboard credential.
+     * previous_attributes.lifecycle_updated_at.anyOf[1] (Value): string. Time the selection
+     * lifecycle last changed. Always present with an API key or dashboard credential. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.lifecycle_updated_at.anyOf[2] (Value): null.
+     * previous_attributes.limiting_deadline_reason (Optional): string or null. The deadline that
+     * set expires_at: the earliest of the chosen options' guarantee, the calculation expiry, and
+     * the maximum selection lifetime. A tie between the calculation and the guarantee reports
+     * calculation_expiry. Always present with an API key or dashboard credential. -
+     * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and delivery
+     * windows comes first. When the selection holds stock, the hold ends at this deadline too. -
+     * `calculation_expiry`: The calculation the selection was priced against expires first. It
+     * ends no later than the checkout session's expires_at, and earlier when an applied promotion
+     * ends first. - `selection_maximum_lifetime`: The selection reaches the longest a provisional
+     * selection can last, 24 hours after it was created. Value enum: "selection_guarantee_expiry",
+     * "calculation_expiry", "selection_maximum_lifetime".
+     * previous_attributes.limiting_deadline_reason.anyOf[1] (Value): string. The deadline that set
+     * expires_at: the earliest of the chosen options' guarantee, the calculation expiry, and the
+     * maximum selection lifetime. A tie between the calculation and the guarantee reports
+     * calculation_expiry. Always present with an API key or dashboard credential. -
+     * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and delivery
+     * windows comes first. When the selection holds stock, the hold ends at this deadline too. -
+     * `calculation_expiry`: The calculation the selection was priced against expires first. It
+     * ends no later than the checkout session's expires_at, and earlier when an applied promotion
+     * ends first. - `selection_maximum_lifetime`: The selection reaches the longest a provisional
+     * selection can last, 24 hours after it was created. Value enum: "selection_guarantee_expiry",
+     * "calculation_expiry", "selection_maximum_lifetime".
+     * previous_attributes.limiting_deadline_reason.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. Order affected by the selection.
+     * Always present with an API key or dashboard credential.
+     * previous_attributes.order_id.anyOf[1] (Value): string. Order affected by the selection.
+     * Always present with an API key or dashboard credential. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.private_data_status (Optional): string or null. Availability state of
+     * merchant-private selection evidence. Value enum: "available", "redacted".
+     * previous_attributes.private_data_status.anyOf[1] (Value): string. Availability state of
+     * merchant-private selection evidence. Value enum: "available", "redacted".
+     * previous_attributes.private_data_status.anyOf[2] (Value): null.
+     * previous_attributes.recipient (Optional): {@link
+     * DeliveryRecipientResourcePreviousAttributes} or null. Recipient details captured with the
+     * selection. Omitted for a checkout session credential that doesn't act for the customer the
+     * buyer verified. previous_attributes.recipient.anyOf[1] (Value): {@link
+     * DeliveryRecipientResourcePreviousAttributes}. previous_attributes.recipient.anyOf[2]
+     * (Value): null. previous_attributes.redacted_at (Optional): string or null. Time
+     * merchant-private selection evidence was redacted. previous_attributes.redacted_at.anyOf[1]
+     * (Value): string. Time merchant-private selection evidence was redacted. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". previous_attributes.redacted_at.anyOf[2] (Value): null.
+     * previous_attributes.status (Optional): string or null. Current selection lifecycle status. -
+     * `selected`: These choices are provisional and can be replaced before payment. -
+     * `locked_for_payment`: A payment attempt owns these choices. They are frozen until payment
+     * finishes. - `committed`: Payment fixed these choices on the order. - `superseded`: A newer
+     * selection replaced these choices. - `expired`: The selection is no longer usable because its
+     * deadline passed. - `released`: These choices were withdrawn. Create a new selection before
+     * paying for delivery. Value enum: "selected", "locked_for_payment", "committed",
+     * "superseded", "expired", "released". previous_attributes.status.anyOf[1] (Value): string.
+     * Current selection lifecycle status. - `selected`: These choices are provisional and can be
+     * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices. They
+     * are frozen until payment finishes. - `committed`: Payment fixed these choices on the order.
+     * - `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+     * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+     * Create a new selection before paying for delivery. Value enum: "selected",
+     * "locked_for_payment", "committed", "superseded", "expired", "released".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
+     * (Optional): Array of string or null. Contains release while status is selected and the
+     * selection belongs to a checkout session: POST
+     * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout. Empty
+     * in every other status. Independent of caller permissions. [] enum: "release".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Contains release
+     * while status is selected and the selection belongs to a checkout session: POST
+     * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout. Empty
+     * in every other status. Independent of caller permissions. [] enum: "release".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "release".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Delivery charge committed by this
+         * selection. Monetary amount represented as integer minor units plus an ISO 4217 currency
+         * code. buyer_location (Optional): {@link DeliveryBuyerLocationResource}. Buyer location
+         * snapshot used to evaluate pickup proximity. Returned with an API key or dashboard
+         * credential. The normalized buyer address or coordinate used for this quote.
+         * calculation_expires_at (Optional): string. Deadline after which calculated pricing
+         * evidence is no longer valid. Always present with an API key or dashboard credential.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". checkout_session_id (Optional):
+         * string. Checkout session that owns the selection. Always present with an API key or
+         * dashboard credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN". choices (Required):
+         * Array of {@link DeliverySelectionChoiceResource}. One chosen option for each required
+         * choice group. choices[] (Value): {@link DeliverySelectionChoiceResource}. A delivery
+         * option chosen for one choice group in a delivery selection, with its method, amounts,
+         * type-specific details, timezone, and any chosen delivery window. created_at (Optional):
+         * string. Time the selection was created. Always present with an API key or dashboard
+         * credential. Format: date-time. Example: "2026-08-02T16:00:00Z". delivery_quote_id
+         * (Required): string. Quote from which this selection was made. Example:
+         * "dqt_01KEZF7C009EB1AVCDJBN4BBVV". delivery_selection_id (Required): string. Stable
+         * delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". destination_address
+         * (Optional): {@link Address}. Destination address snapshot used for delivery evaluation.
+         * Omitted for a checkout session credential that doesn't act for the customer the buyer
+         * verified. A postal address. Every address has country. Addresses Flint checked as
+         * complete (customer and saved addresses, merchant, location, invoice, order delivery
+         * destination, tax identity, fulfillment recipient and pickup addresses) always have line1
+         * and city, and US ones always have state and postal_code. Delivery quote destinations,
+         * buyer locations and postal-code tax locations hold only what was provided, such as
+         * postal_code and country. expires_at (Required): string. Deadline after which this
+         * provisional selection can no longer be committed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". input_requirements (Required): Array of {@link
+         * DeliveryInputRequirement}. Inputs this selection still needs before payment: each
+         * destination_address member a chosen shipment or local delivery needs that the stored
+         * address lacks (line1, city, and country, plus state and postal_code in the US), and each
+         * recipient field a chosen option requires that the selection does not include. Each entry
+         * repeats the quote's requirement for that option, with the same
+         * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+         * configuration_required, and the delivery_selection reference until a new delivery
+         * selection includes them. Empty when nothing is missing, and always empty unless status
+         * is selected. input_requirements[] (Value): {@link DeliveryInputRequirement}. An input a
+         * delivery method needs, such as an address field or time window, with its `field_path`,
+         * purpose, and constraint. instructions (Optional): string. Buyer-provided delivery
+         * instructions. Returned with an API key or dashboard credential. lifecycle_events
+         * (Optional): Array of {@link DeliverySelectionLifecycleEventResource}. Ordered lifecycle
+         * events recorded for this selection. lifecycle_events[] (Value): {@link
+         * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's
+         * history, with the new `status`, the `reason`, and when it happened. lifecycle_updated_at
+         * (Optional): string. Time the selection lifecycle last changed. Always present with an
+         * API key or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * limiting_deadline_reason (Optional): string. The deadline that set expires_at: the
+         * earliest of the chosen options' guarantee, the calculation expiry, and the maximum
+         * selection lifetime. A tie between the calculation and the guarantee reports
+         * calculation_expiry. Always present with an API key or dashboard credential. -
+         * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+         * delivery windows comes first. When the selection holds stock, the hold ends at this
+         * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+         * expires first. It ends no later than the checkout session's expires_at, and earlier when
+         * an applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches
+         * the longest a provisional selection can last, 24 hours after it was created. Value enum:
+         * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+         * order_id (Optional): string. Order affected by the selection. Always present with an API
+         * key or dashboard credential. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * private_data_status (Optional): string. Availability state of merchant-private selection
+         * evidence. Value enum: "available", "redacted". recipient (Optional): {@link
+         * DeliveryRecipientResource}. Recipient details captured with the selection. Omitted for a
+         * checkout session credential that doesn't act for the customer the buyer verified. The
+         * person receiving a delivery selection, with optional `name`, `email`, and `phone`.
+         * redacted_at (Optional): string. Time merchant-private selection evidence was redacted.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required): string. Current
+         * selection lifecycle status. - `selected`: These choices are provisional and can be
+         * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices.
+         * They are frozen until payment finishes. - `committed`: Payment fixed these choices on
+         * the order. - `superseded`: A newer selection replaced these choices. - `expired`: The
+         * selection is no longer usable because its deadline passed. - `released`: These choices
+         * were withdrawn. Create a new selection before paying for delivery. Value enum:
+         * "selected", "locked_for_payment", "committed", "superseded", "expired", "released".
+         * supported_actions (Required): Array of string. Contains release while status is selected
+         * and the selection belongs to a checkout session: POST
+         * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+         * Empty in every other status. Independent of caller permissions. [] enum: "release".
+         * supported_actions[] (Value): string. Value enum: "release".
+         */
+        "object": {
+            /**
+             * Delivery charge committed by this selection. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key
+             * or dashboard credential. The normalized buyer address or coordinate used for this
+             * quote.
+             */
+            "buyer_location"?: DeliveryBuyerLocationResource;
+            /**
+             * Deadline after which calculated pricing evidence is no longer valid. Always present
+             * with an API key or dashboard credential. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "calculation_expires_at"?: string;
+            /**
+             * Checkout session that owns the selection. Always present with an API key or
+             * dashboard credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+             */
+            "checkout_session_id"?: string;
+            /**
+             * One chosen option for each required choice group. [] (Value): {@link
+             * DeliverySelectionChoiceResource}. A delivery option chosen for one choice group in a
+             * delivery selection, with its method, amounts, type-specific details, timezone, and
+             * any chosen delivery window.
+             */
+            "choices": Array<DeliverySelectionChoiceResource>;
+            /**
+             * Time the selection was created. Always present with an API key or dashboard
+             * credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at"?: string;
+            /**
+             * Quote from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+             */
+            "delivery_quote_id": string;
+            /** Stable delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". */
+            "delivery_selection_id": string;
+            /**
+             * Destination address snapshot used for delivery evaluation. Omitted for a checkout
+             * session credential that doesn't act for the customer the buyer verified. A postal
+             * address. Every address has country. Addresses Flint checked as complete (customer
+             * and saved addresses, merchant, location, invoice, order delivery destination, tax
+             * identity, fulfillment recipient and pickup addresses) always have line1 and city,
+             * and US ones always have state and postal_code. Delivery quote destinations, buyer
+             * locations and postal-code tax locations hold only what was provided, such as
+             * postal_code and country.
+             */
+            "destination_address"?: Address;
+            /**
+             * Deadline after which this provisional selection can no longer be committed. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string;
+            /**
+             * Inputs this selection still needs before payment: each destination_address member a
+             * chosen shipment or local delivery needs that the stored address lacks (line1, city,
+             * and country, plus state and postal_code in the US), and each recipient field a
+             * chosen option requires that the selection does not include. Each entry repeats the
+             * quote's requirement for that option, with the same delivery_input_requirement_id.
+             * Payment fails with ACTION_NOT_ALLOWED, reason configuration_required, and the
+             * delivery_selection reference until a new delivery selection includes them. Empty
+             * when nothing is missing, and always empty unless status is selected. [] (Value):
+             * {@link DeliveryInputRequirement}. An input a delivery method needs, such as an
+             * address field or time window, with its `field_path`, purpose, and constraint.
+             */
+            "input_requirements": Array<DeliveryInputRequirement>;
+            /**
+             * Buyer-provided delivery instructions. Returned with an API key or dashboard
+             * credential.
+             */
+            "instructions"?: string;
+            /**
+             * Ordered lifecycle events recorded for this selection. [] (Value): {@link
+             * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's
+             * history, with the new `status`, the `reason`, and when it happened.
+             */
+            "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+            /**
+             * Time the selection lifecycle last changed. Always present with an API key or
+             * dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "lifecycle_updated_at"?: string;
+            /**
+             * The deadline that set expires_at: the earliest of the chosen options' guarantee, the
+             * calculation expiry, and the maximum selection lifetime. A tie between the
+             * calculation and the guarantee reports calculation_expiry. Always present with an API
+             * key or dashboard credential. - `selection_guarantee_expiry`: The earliest guarantee
+             * among the chosen options and delivery windows comes first. When the selection holds
+             * stock, the hold ends at this deadline too. - `calculation_expiry`: The calculation
+             * the selection was priced against expires first. It ends no later than the checkout
+             * session's expires_at, and earlier when an applied promotion ends first. -
+             * `selection_maximum_lifetime`: The selection reaches the longest a provisional
+             * selection can last, 24 hours after it was created. Value enum:
+             * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+             */
+            "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+            /**
+             * Order affected by the selection. Always present with an API key or dashboard
+             * credential. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id"?: string;
+            /**
+             * Availability state of merchant-private selection evidence. Value enum: "available",
+             * "redacted".
+             */
+            "private_data_status"?: "available" | "redacted" | (string & {});
+            /**
+             * Recipient details captured with the selection. Omitted for a checkout session
+             * credential that doesn't act for the customer the buyer verified. The person
+             * receiving a delivery selection, with optional `name`, `email`, and `phone`.
+             */
+            "recipient"?: DeliveryRecipientResource;
+            /**
+             * Time merchant-private selection evidence was redacted. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "redacted_at"?: string;
+            /**
+             * Current selection lifecycle status. - `selected`: These choices are provisional and
+             * can be replaced before payment. - `locked_for_payment`: A payment attempt owns these
+             * choices. They are frozen until payment finishes. - `committed`: Payment fixed these
+             * choices on the order. - `superseded`: A newer selection replaced these choices. -
+             * `expired`: The selection is no longer usable because its deadline passed. -
+             * `released`: These choices were withdrawn. Create a new selection before paying for
+             * delivery. Value enum: "selected", "locked_for_payment", "committed", "superseded",
+             * "expired", "released".
+             */
+            "status": "selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {});
+            /**
+             * Contains release while status is selected and the selection belongs to a checkout
+             * session: POST /v1/delivery-selections/{delivery_selection_id}/release clears it from
+             * the checkout. Empty in every other status. Independent of caller permissions. []
+             * enum: "release". [] (Value): string. Value enum: "release".
+             */
+            "supported_actions": Array<"release" | (string & {})>;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Delivery charge committed by this selection.
+         * amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * amount_money.anyOf[2] (Value): null. buyer_location (Optional): {@link
+         * DeliveryBuyerLocationResourcePreviousAttributes} or null. Buyer location snapshot used
+         * to evaluate pickup proximity. Returned with an API key or dashboard credential.
+         * buyer_location.anyOf[1] (Value): {@link
+         * DeliveryBuyerLocationResourcePreviousAttributes}. buyer_location.anyOf[2] (Value): null.
+         * calculation_expires_at (Optional): string or null. Deadline after which calculated
+         * pricing evidence is no longer valid. Always present with an API key or dashboard
+         * credential. calculation_expires_at.anyOf[1] (Value): string. Deadline after which
+         * calculated pricing evidence is no longer valid. Always present with an API key or
+         * dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * calculation_expires_at.anyOf[2] (Value): null. checkout_session_id (Optional): string or
+         * null. Checkout session that owns the selection. Always present with an API key or
+         * dashboard credential. checkout_session_id.anyOf[1] (Value): string. Checkout session
+         * that owns the selection. Always present with an API key or dashboard credential.
+         * Example: "cs_01KEZF7C004JRWFW43H037MQRN". checkout_session_id.anyOf[2] (Value): null.
+         * choices (Optional): Array of {@link DeliverySelectionChoiceResourcePreviousAttributes}
+         * or null. One chosen option for each required choice group. choices.anyOf[1] (Value):
+         * Array of {@link DeliverySelectionChoiceResourcePreviousAttributes}. One chosen option
+         * for each required choice group. choices.anyOf[1][] (Value): {@link
+         * DeliverySelectionChoiceResourcePreviousAttributes}. choices.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. Time the selection was created. Always present
+         * with an API key or dashboard credential. created_at.anyOf[1] (Value): string. Time the
+         * selection was created. Always present with an API key or dashboard credential. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
+         * delivery_quote_id (Optional): string or null. Quote from which this selection was made.
+         * delivery_quote_id.anyOf[1] (Value): string. Quote from which this selection was made.
+         * Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". delivery_quote_id.anyOf[2] (Value): null.
+         * delivery_selection_id (Optional): string or null. Stable delivery selection ID.
+         * delivery_selection_id.anyOf[1] (Value): string. Stable delivery selection ID. Example:
+         * "dsel_01KEZF7C00QC35XBXVXQSCEB2D". delivery_selection_id.anyOf[2] (Value): null.
+         * destination_address (Optional): {@link AddressPreviousAttributes} or null. Destination
+         * address snapshot used for delivery evaluation. Omitted for a checkout session credential
+         * that doesn't act for the customer the buyer verified. destination_address.anyOf[1]
+         * (Value): {@link AddressPreviousAttributes}. destination_address.anyOf[2] (Value): null.
+         * expires_at (Optional): string or null. Deadline after which this provisional selection
+         * can no longer be committed. expires_at.anyOf[1] (Value): string. Deadline after which
+         * this provisional selection can no longer be committed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null. input_requirements
+         * (Optional): Array of {@link DeliveryInputRequirementPreviousAttributes} or null. Inputs
+         * this selection still needs before payment: each destination_address member a chosen
+         * shipment or local delivery needs that the stored address lacks (line1, city, and
+         * country, plus state and postal_code in the US), and each recipient field a chosen option
+         * requires that the selection does not include. Each entry repeats the quote's requirement
+         * for that option, with the same delivery_input_requirement_id. Payment fails with
+         * ACTION_NOT_ALLOWED, reason configuration_required, and the delivery_selection reference
+         * until a new delivery selection includes them. Empty when nothing is missing, and always
+         * empty unless status is selected. input_requirements.anyOf[1] (Value): Array of {@link
+         * DeliveryInputRequirementPreviousAttributes}. Inputs this selection still needs before
+         * payment: each destination_address member a chosen shipment or local delivery needs that
+         * the stored address lacks (line1, city, and country, plus state and postal_code in the
+         * US), and each recipient field a chosen option requires that the selection does not
+         * include. Each entry repeats the quote's requirement for that option, with the same
+         * delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED, reason
+         * configuration_required, and the delivery_selection reference until a new delivery
+         * selection includes them. Empty when nothing is missing, and always empty unless status
+         * is selected. input_requirements.anyOf[1][] (Value): {@link
+         * DeliveryInputRequirementPreviousAttributes}. input_requirements.anyOf[2] (Value): null.
+         * instructions (Optional): string or null. Buyer-provided delivery instructions. Returned
+         * with an API key or dashboard credential. instructions.anyOf[1] (Value): string.
+         * Buyer-provided delivery instructions. Returned with an API key or dashboard credential.
+         * instructions.anyOf[2] (Value): null. lifecycle_events (Optional): Array of {@link
+         * DeliverySelectionLifecycleEventResourcePreviousAttributes} or null. Ordered lifecycle
+         * events recorded for this selection. lifecycle_events.anyOf[1] (Value): Array of {@link
+         * DeliverySelectionLifecycleEventResourcePreviousAttributes}. Ordered lifecycle events
+         * recorded for this selection. lifecycle_events.anyOf[1][] (Value): {@link
+         * DeliverySelectionLifecycleEventResourcePreviousAttributes}. lifecycle_events.anyOf[2]
+         * (Value): null. lifecycle_updated_at (Optional): string or null. Time the selection
+         * lifecycle last changed. Always present with an API key or dashboard credential.
+         * lifecycle_updated_at.anyOf[1] (Value): string. Time the selection lifecycle last
+         * changed. Always present with an API key or dashboard credential. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". lifecycle_updated_at.anyOf[2] (Value): null.
+         * limiting_deadline_reason (Optional): string or null. The deadline that set expires_at:
+         * the earliest of the chosen options' guarantee, the calculation expiry, and the maximum
+         * selection lifetime. A tie between the calculation and the guarantee reports
+         * calculation_expiry. Always present with an API key or dashboard credential. -
+         * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+         * delivery windows comes first. When the selection holds stock, the hold ends at this
+         * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+         * expires first. It ends no later than the checkout session's expires_at, and earlier when
+         * an applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches
+         * the longest a provisional selection can last, 24 hours after it was created. Value enum:
+         * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+         * limiting_deadline_reason.anyOf[1] (Value): string. The deadline that set expires_at: the
+         * earliest of the chosen options' guarantee, the calculation expiry, and the maximum
+         * selection lifetime. A tie between the calculation and the guarantee reports
+         * calculation_expiry. Always present with an API key or dashboard credential. -
+         * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+         * delivery windows comes first. When the selection holds stock, the hold ends at this
+         * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+         * expires first. It ends no later than the checkout session's expires_at, and earlier when
+         * an applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches
+         * the longest a provisional selection can last, 24 hours after it was created. Value enum:
+         * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+         * limiting_deadline_reason.anyOf[2] (Value): null. order_id (Optional): string or null.
+         * Order affected by the selection. Always present with an API key or dashboard credential.
+         * order_id.anyOf[1] (Value): string. Order affected by the selection. Always present with
+         * an API key or dashboard credential. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_id.anyOf[2] (Value): null. private_data_status (Optional): string or null.
+         * Availability state of merchant-private selection evidence. Value enum: "available",
+         * "redacted". private_data_status.anyOf[1] (Value): string. Availability state of
+         * merchant-private selection evidence. Value enum: "available", "redacted".
+         * private_data_status.anyOf[2] (Value): null. recipient (Optional): {@link
+         * DeliveryRecipientResourcePreviousAttributes} or null. Recipient details captured with
+         * the selection. Omitted for a checkout session credential that doesn't act for the
+         * customer the buyer verified. recipient.anyOf[1] (Value): {@link
+         * DeliveryRecipientResourcePreviousAttributes}. recipient.anyOf[2] (Value): null.
+         * redacted_at (Optional): string or null. Time merchant-private selection evidence was
+         * redacted. redacted_at.anyOf[1] (Value): string. Time merchant-private selection evidence
+         * was redacted. Format: date-time. Example: "2026-08-02T16:00:00Z". redacted_at.anyOf[2]
+         * (Value): null. status (Optional): string or null. Current selection lifecycle status. -
+         * `selected`: These choices are provisional and can be replaced before payment. -
+         * `locked_for_payment`: A payment attempt owns these choices. They are frozen until
+         * payment finishes. - `committed`: Payment fixed these choices on the order. -
+         * `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+         * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+         * Create a new selection before paying for delivery. Value enum: "selected",
+         * "locked_for_payment", "committed", "superseded", "expired", "released". status.anyOf[1]
+         * (Value): string. Current selection lifecycle status. - `selected`: These choices are
+         * provisional and can be replaced before payment. - `locked_for_payment`: A payment
+         * attempt owns these choices. They are frozen until payment finishes. - `committed`:
+         * Payment fixed these choices on the order. - `superseded`: A newer selection replaced
+         * these choices. - `expired`: The selection is no longer usable because its deadline
+         * passed. - `released`: These choices were withdrawn. Create a new selection before paying
+         * for delivery. Value enum: "selected", "locked_for_payment", "committed", "superseded",
+         * "expired", "released". status.anyOf[2] (Value): null. supported_actions (Optional):
+         * Array of string or null. Contains release while status is selected and the selection
+         * belongs to a checkout session: POST
+         * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+         * Empty in every other status. Independent of caller permissions. [] enum: "release".
+         * supported_actions.anyOf[1] (Value): Array of string. Contains release while status is
+         * selected and the selection belongs to a checkout session: POST
+         * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+         * Empty in every other status. Independent of caller permissions. [] enum: "release".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "release".
+         * supported_actions.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Delivery charge committed by this selection. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key
+             * or dashboard credential. anyOf[1] (Value): {@link
+             * DeliveryBuyerLocationResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "buyer_location"?: ((DeliveryBuyerLocationResourcePreviousAttributes) | (null));
+            /**
+             * Deadline after which calculated pricing evidence is no longer valid. Always present
+             * with an API key or dashboard credential. anyOf[1] (Value): string. Deadline after
+             * which calculated pricing evidence is no longer valid. Always present with an API key
+             * or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "calculation_expires_at"?: ((string) | (null));
+            /**
+             * Checkout session that owns the selection. Always present with an API key or
+             * dashboard credential. anyOf[1] (Value): string. Checkout session that owns the
+             * selection. Always present with an API key or dashboard credential. Example:
+             * "cs_01KEZF7C004JRWFW43H037MQRN". anyOf[2] (Value): null.
+             */
+            "checkout_session_id"?: ((string) | (null));
+            /**
+             * One chosen option for each required choice group. anyOf[1] (Value): Array of {@link
+             * DeliverySelectionChoiceResourcePreviousAttributes}. One chosen option for each
+             * required choice group. anyOf[1][] (Value): {@link
+             * DeliverySelectionChoiceResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "choices"?: ((Array<DeliverySelectionChoiceResourcePreviousAttributes>) | (null));
+            /**
+             * Time the selection was created. Always present with an API key or dashboard
+             * credential. anyOf[1] (Value): string. Time the selection was created. Always present
+             * with an API key or dashboard credential. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Quote from which this selection was made. anyOf[1] (Value): string. Quote from which
+             * this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". anyOf[2]
+             * (Value): null.
+             */
+            "delivery_quote_id"?: ((string) | (null));
+            /**
+             * Stable delivery selection ID. anyOf[1] (Value): string. Stable delivery selection
+             * ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
+             */
+            "delivery_selection_id"?: ((string) | (null));
+            /**
+             * Destination address snapshot used for delivery evaluation. Omitted for a checkout
+             * session credential that doesn't act for the customer the buyer verified. anyOf[1]
+             * (Value): {@link AddressPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "destination_address"?: ((AddressPreviousAttributes) | (null));
+            /**
+             * Deadline after which this provisional selection can no longer be committed. anyOf[1]
+             * (Value): string. Deadline after which this provisional selection can no longer be
+             * committed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Inputs this selection still needs before payment: each destination_address member a
+             * chosen shipment or local delivery needs that the stored address lacks (line1, city,
+             * and country, plus state and postal_code in the US), and each recipient field a
+             * chosen option requires that the selection does not include. Each entry repeats the
+             * quote's requirement for that option, with the same delivery_input_requirement_id.
+             * Payment fails with ACTION_NOT_ALLOWED, reason configuration_required, and the
+             * delivery_selection reference until a new delivery selection includes them. Empty
+             * when nothing is missing, and always empty unless status is selected. anyOf[1]
+             * (Value): Array of {@link DeliveryInputRequirementPreviousAttributes}. Inputs this
+             * selection still needs before payment: each destination_address member a chosen
+             * shipment or local delivery needs that the stored address lacks (line1, city, and
+             * country, plus state and postal_code in the US), and each recipient field a chosen
+             * option requires that the selection does not include. Each entry repeats the quote's
+             * requirement for that option, with the same delivery_input_requirement_id. Payment
+             * fails with ACTION_NOT_ALLOWED, reason configuration_required, and the
+             * delivery_selection reference until a new delivery selection includes them. Empty
+             * when nothing is missing, and always empty unless status is selected. anyOf[1][]
+             * (Value): {@link DeliveryInputRequirementPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+            /**
+             * Buyer-provided delivery instructions. Returned with an API key or dashboard
+             * credential. anyOf[1] (Value): string. Buyer-provided delivery instructions. Returned
+             * with an API key or dashboard credential. anyOf[2] (Value): null.
+             */
+            "instructions"?: ((string) | (null));
+            /**
+             * Ordered lifecycle events recorded for this selection. anyOf[1] (Value): Array of
+             * {@link DeliverySelectionLifecycleEventResourcePreviousAttributes}. Ordered lifecycle
+             * events recorded for this selection. anyOf[1][] (Value): {@link
+             * DeliverySelectionLifecycleEventResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "lifecycle_events"?: ((Array<DeliverySelectionLifecycleEventResourcePreviousAttributes>) | (null));
+            /**
+             * Time the selection lifecycle last changed. Always present with an API key or
+             * dashboard credential. anyOf[1] (Value): string. Time the selection lifecycle last
+             * changed. Always present with an API key or dashboard credential. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "lifecycle_updated_at"?: ((string) | (null));
+            /**
+             * The deadline that set expires_at: the earliest of the chosen options' guarantee, the
+             * calculation expiry, and the maximum selection lifetime. A tie between the
+             * calculation and the guarantee reports calculation_expiry. Always present with an API
+             * key or dashboard credential. - `selection_guarantee_expiry`: The earliest guarantee
+             * among the chosen options and delivery windows comes first. When the selection holds
+             * stock, the hold ends at this deadline too. - `calculation_expiry`: The calculation
+             * the selection was priced against expires first. It ends no later than the checkout
+             * session's expires_at, and earlier when an applied promotion ends first. -
+             * `selection_maximum_lifetime`: The selection reaches the longest a provisional
+             * selection can last, 24 hours after it was created. Value enum:
+             * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+             * anyOf[1] (Value): string. The deadline that set expires_at: the earliest of the
+             * chosen options' guarantee, the calculation expiry, and the maximum selection
+             * lifetime. A tie between the calculation and the guarantee reports
+             * calculation_expiry. Always present with an API key or dashboard credential. -
+             * `selection_guarantee_expiry`: The earliest guarantee among the chosen options and
+             * delivery windows comes first. When the selection holds stock, the hold ends at this
+             * deadline too. - `calculation_expiry`: The calculation the selection was priced
+             * against expires first. It ends no later than the checkout session's expires_at, and
+             * earlier when an applied promotion ends first. - `selection_maximum_lifetime`: The
+             * selection reaches the longest a provisional selection can last, 24 hours after it
+             * was created. Value enum: "selection_guarantee_expiry", "calculation_expiry",
+             * "selection_maximum_lifetime". anyOf[2] (Value): null.
+             */
+            "limiting_deadline_reason"?: (("selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {}))
+                | (null));
+            /**
+             * Order affected by the selection. Always present with an API key or dashboard
+             * credential. anyOf[1] (Value): string. Order affected by the selection. Always
+             * present with an API key or dashboard credential. Example:
+             * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * Availability state of merchant-private selection evidence. Value enum: "available",
+             * "redacted". anyOf[1] (Value): string. Availability state of merchant-private
+             * selection evidence. Value enum: "available", "redacted". anyOf[2] (Value): null.
+             */
+            "private_data_status"?: (("available" | "redacted" | (string & {})) | (null));
+            /**
+             * Recipient details captured with the selection. Omitted for a checkout session
+             * credential that doesn't act for the customer the buyer verified. anyOf[1] (Value):
+             * {@link DeliveryRecipientResourcePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+            /**
+             * Time merchant-private selection evidence was redacted. anyOf[1] (Value): string.
+             * Time merchant-private selection evidence was redacted. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "redacted_at"?: ((string) | (null));
+            /**
+             * Current selection lifecycle status. - `selected`: These choices are provisional and
+             * can be replaced before payment. - `locked_for_payment`: A payment attempt owns these
+             * choices. They are frozen until payment finishes. - `committed`: Payment fixed these
+             * choices on the order. - `superseded`: A newer selection replaced these choices. -
+             * `expired`: The selection is no longer usable because its deadline passed. -
+             * `released`: These choices were withdrawn. Create a new selection before paying for
+             * delivery. Value enum: "selected", "locked_for_payment", "committed", "superseded",
+             * "expired", "released". anyOf[1] (Value): string. Current selection lifecycle status.
+             * - `selected`: These choices are provisional and can be replaced before payment. -
+             * `locked_for_payment`: A payment attempt owns these choices. They are frozen until
+             * payment finishes. - `committed`: Payment fixed these choices on the order. -
+             * `superseded`: A newer selection replaced these choices. - `expired`: The selection
+             * is no longer usable because its deadline passed. - `released`: These choices were
+             * withdrawn. Create a new selection before paying for delivery. Value enum:
+             * "selected", "locked_for_payment", "committed", "superseded", "expired", "released".
+             * anyOf[2] (Value): null.
+             */
+            "status"?: (("selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {}))
+                | (null));
+            /**
+             * Contains release while status is selected and the selection belongs to a checkout
+             * session: POST /v1/delivery-selections/{delivery_selection_id}/release clears it from
+             * the checkout. Empty in every other status. Independent of caller permissions. []
+             * enum: "release". anyOf[1] (Value): Array of string. Contains release while status is
+             * selected and the selection belongs to a checkout session: POST
+             * /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+             * Empty in every other status. Independent of caller permissions. [] enum: "release".
+             * anyOf[1][] (Value): string. Value enum: "release". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "delivery_selection.committed". */
+    "event_type"?: "delivery_selection.committed";
+});
+/**
+ * Buyer input for a selected delivery option: a `delivery_window_id` where the option uses
+ * delivery windows, and optional `instructions`.
+ */
+export type DeliverySelectionInstructionsRequest = {
+    /**
+     * ID from the option's offered_windows. Required when window_selection is offered; omit it
+     * otherwise. minLength: 1. Example:
+     * "fwin_f3539d59e7d8e9ea803c681d0d155ecdce9de54aa27b90aec630cae8f086b31d".
+     */
+    "delivery_window_id"?: string;
+    /**
+     * Buyer instructions for the selected option, without leading or trailing whitespace or
+     * Unicode bidirectional embedding, override, or isolate characters. Send this field only when
+     * buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't
+     * act for the customer the buyer verified. minLength: 1. maxLength: 2000.
+     */
+    "instructions"?: string;
+};
+/**
+ * Buyer input for a selected delivery option: a `delivery_window_id` where the option uses
+ * delivery windows, and optional `instructions`.
+ */
+export type DeliverySelectionInstructionsRequestInput = DeliverySelectionInstructionsRequest;
+export type DeliverySelectionInstructionsRequestPreviousAttributes = {
+    /**
+     * ID from the option's offered_windows. Required when window_selection is offered; omit it
+     * otherwise. anyOf[1] (Value): string. ID from the option's offered_windows. Required when
+     * window_selection is offered; omit it otherwise. minLength: 1. Example:
+     * "fwin_f3539d59e7d8e9ea803c681d0d155ecdce9de54aa27b90aec630cae8f086b31d". anyOf[2] (Value):
+     * null.
+     */
+    "delivery_window_id"?: ((string) | (null));
+    /**
+     * Buyer instructions for the selected option, without leading or trailing whitespace or
+     * Unicode bidirectional embedding, override, or isolate characters. Send this field only when
+     * buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't
+     * act for the customer the buyer verified. anyOf[1] (Value): string. Buyer instructions for
+     * the selected option, without leading or trailing whitespace or Unicode bidirectional
+     * embedding, override, or isolate characters. Send this field only when
+     * buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't
+     * act for the customer the buyer verified. minLength: 1. maxLength: 2000. anyOf[2] (Value):
+     * null.
+     */
+    "instructions"?: ((string) | (null));
+};
+/**
+ * A status change in a delivery selection's history, with the new `status`, the `reason`, and when
+ * it happened.
+ */
+export type DeliverySelectionLifecycleEventResource = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** ID of the selection whose status changed. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". */
+    "delivery_selection_id": string;
+    /** ID of this recorded selection status change. Example: "dsle_01KEZF7C00FR4QPRPMM4T248FD". */
+    "delivery_selection_lifecycle_event_id": string;
+    /**
+     * What caused this selection status change. Value enum: "replacement_selected",
+     * "buyer_selected", "payment_started", "payment_failed_selection_restored", "payment_settled",
+     * "placed_on_account", "payment_failed_selection_expired", "calculation_expired",
+     * "selection_expired", "selection_not_current", "dependency_revoked", "buyer_cleared",
+     * "eligibility_context_refreshed", "checkout_replaced", "checkout_terminal", "order_mutated",
+     * "quote_basis_changed", "calculation_changed".
+     */
+    "reason": "replacement_selected"
+        | "buyer_selected"
+        | "payment_started"
+        | "payment_failed_selection_restored"
+        | "payment_settled"
+        | "placed_on_account"
+        | "payment_failed_selection_expired"
+        | "calculation_expired"
+        | "selection_expired"
+        | "selection_not_current"
+        | "dependency_revoked"
+        | "buyer_cleared"
+        | "eligibility_context_refreshed"
+        | "checkout_replaced"
+        | "checkout_terminal"
+        | "order_mutated"
+        | "quote_basis_changed"
+        | "calculation_changed"
+        | (string & {});
+    /**
+     * Selection status after this change. - `selected`: These choices are provisional and can be
+     * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices. They
+     * are frozen until payment finishes. - `committed`: Payment fixed these choices on the order.
+     * - `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+     * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+     * Create a new selection before paying for delivery. Value enum: "selected",
+     * "locked_for_payment", "committed", "superseded", "expired", "released".
+     */
+    "status": "selected"
+        | "locked_for_payment"
+        | "committed"
+        | "superseded"
+        | "expired"
+        | "released"
+        | (string & {});
+};
+export type DeliverySelectionLifecycleEventResourcePreviousAttributes = {
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * ID of the selection whose status changed. anyOf[1] (Value): string. ID of the selection
+     * whose status changed. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
+     */
+    "delivery_selection_id"?: ((string) | (null));
+    /**
+     * ID of this recorded selection status change. anyOf[1] (Value): string. ID of this recorded
+     * selection status change. Example: "dsle_01KEZF7C00FR4QPRPMM4T248FD". anyOf[2] (Value): null.
+     */
+    "delivery_selection_lifecycle_event_id"?: ((string) | (null));
+    /**
+     * What caused this selection status change. Value enum: "replacement_selected",
+     * "buyer_selected", "payment_started", "payment_failed_selection_restored", "payment_settled",
+     * "placed_on_account", "payment_failed_selection_expired", "calculation_expired",
+     * "selection_expired", "selection_not_current", "dependency_revoked", "buyer_cleared",
+     * "eligibility_context_refreshed", "checkout_replaced", "checkout_terminal", "order_mutated",
+     * "quote_basis_changed", "calculation_changed". anyOf[1] (Value): string. What caused this
+     * selection status change. Value enum: "replacement_selected", "buyer_selected",
+     * "payment_started", "payment_failed_selection_restored", "payment_settled",
+     * "placed_on_account", "payment_failed_selection_expired", "calculation_expired",
+     * "selection_expired", "selection_not_current", "dependency_revoked", "buyer_cleared",
+     * "eligibility_context_refreshed", "checkout_replaced", "checkout_terminal", "order_mutated",
+     * "quote_basis_changed", "calculation_changed". anyOf[2] (Value): null.
+     */
+    "reason"?: (("replacement_selected"
+        | "buyer_selected"
+        | "payment_started"
+        | "payment_failed_selection_restored"
+        | "payment_settled"
+        | "placed_on_account"
+        | "payment_failed_selection_expired"
+        | "calculation_expired"
+        | "selection_expired"
+        | "selection_not_current"
+        | "dependency_revoked"
+        | "buyer_cleared"
+        | "eligibility_context_refreshed"
+        | "checkout_replaced"
+        | "checkout_terminal"
+        | "order_mutated"
+        | "quote_basis_changed"
+        | "calculation_changed"
+        | (string & {}))
+        | (null));
+    /**
+     * Selection status after this change. - `selected`: These choices are provisional and can be
+     * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices. They
+     * are frozen until payment finishes. - `committed`: Payment fixed these choices on the order.
+     * - `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+     * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+     * Create a new selection before paying for delivery. Value enum: "selected",
+     * "locked_for_payment", "committed", "superseded", "expired", "released". anyOf[1] (Value):
+     * string. Selection status after this change. - `selected`: These choices are provisional and
+     * can be replaced before payment. - `locked_for_payment`: A payment attempt owns these
+     * choices. They are frozen until payment finishes. - `committed`: Payment fixed these choices
+     * on the order. - `superseded`: A newer selection replaced these choices. - `expired`: The
+     * selection is no longer usable because its deadline passed. - `released`: These choices were
+     * withdrawn. Create a new selection before paying for delivery. Value enum: "selected",
+     * "locked_for_payment", "committed", "superseded", "expired", "released". anyOf[2] (Value):
+     * null.
+     */
+    "status"?: (("selected"
+        | "locked_for_payment"
+        | "committed"
+        | "superseded"
+        | "expired"
+        | "released"
+        | (string & {}))
+        | (null));
+};
+/** A page of `DeliverySelection` objects. */
+export type DeliverySelectionListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * DeliverySelection}. The delivery choice selected for a checkout or order. Poll GET
+     * /v1/delivery-selections/{delivery_selection_id} or list delivery selections to read its
+     * current status.
+     */
+    "data": Array<DeliverySelection>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The complete order returned with a delivery selection. Credential-specific fields are omitted as
+ * annotated.
+ */
+export type DeliverySelectionOrder = {
+    /**
+     * The payment attempt currently collecting this order. Omitted when no attempt is active or
+     * its collection surface belongs to another caller. An attempt to pay an order.
+     */
+    "active_payment_attempt"?: OrderPaymentAttempt;
+    /**
+     * The earliest open or resolving payment review on this order's counted payments. `null` when
+     * no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     */
+    "active_payment_review_id"?: string | null;
+    /**
+     * The amounts authorized and still capturable on the order's payments. The amounts authorized
+     * and still capturable on an order's payments, with the authorization expiry.
+     */
+    "authorization_amounts"?: OrderAuthorizationAmounts;
+    /**
+     * Spendable cards linked to the customer authorized to use store credit in this checkout.
+     * Available with the headless checkout token for a merchant-named customer or a credential
+     * issued by checkout email confirmation. Omitted when no credit is available. [] (Value):
+     * {@link OrderGiftCardSelection}. A gift card available to pay an order, with its available
+     * balance and the last four characters of its code.
+     */
+    "available_store_credit"?: Array<OrderGiftCardSelection>;
+    /**
+     * Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. Billing details from the payment credential in Checkout or an embedded order
+     * payment.
+     */
+    "billing_contact"?: BillingContact;
+    /**
+     * What the buyer can do with the order, in this order: start_return, then resend_receipt. A
+     * buyer's read through a customer session on /v1/me, a checkout credential on GET
+     * /v1/orders/{order_id}, or Flint's buyer account lists both every time. Merchant order
+     * responses omit this field. A list of orders leaves start_return out, since only a read of
+     * one order checks return eligibility. start_return is due when the last open return window
+     * ends. Example: []. [] (Value): {@link BuyerAction}. One thing a buyer can do with an order,
+     * subscription, invoice or return they read through /v1/me. Show the actions with is_required
+     * as what needs the buyer's attention, and the first available action as the primary action on
+     * the resource's page in your account.
+     */
+    "buyer_actions"?: Array<BuyerAction>;
+    /**
+     * Email and phone saved when payment started, from the pay request or checkout session. After
+     * payment, Flint can fill an empty phone field on the linked customer and can also fill an
+     * empty email field for checkout sessions. Buyer contact supplied with payment or saved during
+     * checkout.
+     */
+    "buyer_contact"?: CheckoutBuyerContact;
+    /** A note to the buyer. */
+    "buyer_note"?: string;
+    /**
+     * Charges added to the order, such as delivery or service fees, each with its applied amount,
+     * tax, and refunded amount. [] (Value): {@link OrderCharge}. An additional charge applied to
+     * an order.
+     */
+    "charges": Array<OrderCharge>;
+    /**
+     * Read the order after payment settles for billing details supplied by its Checkout or
+     * embedded payment credential. Omitted for buyer credentials and when no billing details were
+     * recorded. Billing details from the payment credential in Checkout or an embedded order
+     * payment.
+     */
+    "checkout_billing_contact"?: CheckoutBillingContact;
+    /**
+     * IDs of the checkout sessions opened for this order. [] (Value): string. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_ids": Array<string>;
+    /**
+     * Your server sets this reference when it creates the checkout session or order. For checkout
+     * started from a payment link or shop, the buyer's browser sets it. Treat a browser-supplied
+     * reference as a claim and verify it before using it to identify the buyer. `null` when no
+     * reference was set. Available only to merchant credentials and in webhooks. Always present
+     * with merchant credentials. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string | null;
+    /**
+     * When the order last closed. Present exactly when status is closed. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "closed_at"?: string;
+    /**
+     * Why the order closed. Present exactly when status is closed. Flint returns other for an
+     * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+     * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+     * "return_resolution_canceled", "other".
+     */
+    "closed_reason"?: "invoice_voided"
+        | "paid"
+        | "closed_by_merchant"
+        | "checkout_expired"
+        | "written_off"
+        | "superseded"
+        | "return_resolution_canceled"
+        | "other"
+        | (string & {});
+    /**
+     * The caller note supplied when closing the order. System closures leave it absent. It is not
+     * shown to the buyer.
+     */
+    "closed_reason_message"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The buyer’s answers in question order. Flint records payment link answers when the link is
+     * resolved and session-defined answers when payment starts. Each answer keeps the field’s key,
+     * label, and type from that moment. Session-defined checkboxes appear even when unchecked.
+     * Older payment link orders can instead have answers in metadata as custom_field_<key>.
+     * Deleting the customer removes the answers. Returned only to merchant credentials; omitted
+     * for buyer credentials. Always present with merchant credentials. maxItems: 20. [] (Value):
+     * {@link CustomFieldAnswer}. One answer to a checkout session or payment link question.
+     * `custom_field_type` determines the type of `value`.
+     */
+    "custom_field_answers"?: Array<CustomFieldAnswer>;
+    /**
+     * Customer summary included when `expand` names `customer`; `null` when expanded and no
+     * customer is linked. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded. anyOf[2] (Value):
+     * null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /** ID of the customer this order belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
+    "customer_id"?: string;
+    /**
+     * Promotions accepted at subscription signup. They attach when the subscription is provisioned
+     * and first discount its first charged cycle. They do not discount this order and are separate
+     * from discounts and order totals. Always present; empty when no promotions are deferred. []
+     * (Value): {@link DeferredPromotion}. A promotion accepted at subscription signup for the
+     * subscription's first charged cycle. It does not discount the signup order.
+     */
+    "deferred_promotions": Array<DeferredPromotion>;
+    /**
+     * Method, type and recipient of governing_delivery_selection_id. The address remains in
+     * delivery_destination. Omitted when no shipment or local-delivery selection governs the
+     * order. Method, type and recipient of governing_delivery_selection_id. delivery_destination
+     * contains the resolved address. These values describe the same selection.
+     */
+    "delivery"?: OrderDeliverySummary;
+    /**
+     * The shipment or local-delivery destination committed for this order. Payment freezes this
+     * value; fulfillment recipient changes do not replace it. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified. Where an order is
+     * delivered: the address, the recipient, and where the destination came from.
+     */
+    "delivery_destination"?: OrderDeliveryDestination;
+    /**
+     * Discounts applied to the order, each with its amount, status, and the line items and charges
+     * it covers. [] (Value): {@link OrderDiscount}. A discount applied to an order, with its
+     * amount, status, and the line items and charges it covers. It comes from a manual discount or
+     * a promotion.
+     */
+    "discounts": Array<OrderDiscount>;
+    /**
+     * Aggregate dispute state across the order's counted payment intents, excluding
+     * payment_returned. Always returned to merchant credentials and omitted from buyer reads. Open
+     * states take precedence in this order: needs_response, under_review, inquiry_needs_response,
+     * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+     * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
+     * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
+     * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other".
+     */
+    "dispute_status"?: "none"
+        | "inquiry_needs_response"
+        | "inquiry_under_review"
+        | "inquiry_closed"
+        | "needs_response"
+        | "under_review"
+        | "won"
+        | "lost"
+        | "prevented"
+        | "other"
+        | (string & {});
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Aggregate progress across the order's fulfillment quantities. Units refunded before handoff
+     * are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled",
+     * "canceled", "not_applicable", "closed".
+     */
+    "fulfillment_status"?: "not_fulfilled"
+        | "partially_fulfilled"
+        | "fulfilled"
+        | "canceled"
+        | "not_applicable"
+        | "closed"
+        | (string & {});
+    /**
+     * Fulfillments created for the order, each covering a set of its line items. [] (Value):
+     * {@link Fulfillment}. Work required to deliver an order's items.
+     */
+    "fulfillments": Array<Fulfillment>;
+    /**
+     * An estimate of how the order balance splits between gift cards and the payment processor. An
+     * estimate of how an order total splits between gift cards and the payment processor, and
+     * whether gift cards can pay it.
+     */
+    "gift_card_estimate"?: OrderGiftCardEstimate;
+    /**
+     * The gift card redemptions applied to the order's payments. [] (Value): {@link
+     * OrderGiftCardSettlement}. A gift card redemption applied to an order payment, with the
+     * amount, tip, and gift card.
+     */
+    "gift_card_settlements": Array<OrderGiftCardSettlement>;
+    /**
+     * Whether gift cards can pay for this order now. Gift cards pay only USD orders that still
+     * accept changes, are not subscription purchases, and whose merchant has at least one gift
+     * card that is not closed in this environment. Gift cards cannot fund gift card purchases;
+     * this is false when those purchases leave no amount eligible for gift card tender. Recomputed
+     * on each read; a spent but open card still counts.
+     */
+    "gift_card_tender_enabled": boolean;
+    /**
+     * Gift cards available to pay the order, with each card's available balance. [] (Value):
+     * {@link OrderGiftCardSelection}. A gift card available to pay an order, with its available
+     * balance and the last four characters of its code.
+     */
+    "gift_cards": Array<OrderGiftCardSelection>;
+    /**
+     * ID of the delivery selection that governs this order, including pickup choices without a
+     * delivery destination: the checkout's provisional selection before payment, and the selection
+     * a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}.
+     * Null when no selection governs the order. While set, change the destination through the
+     * delivery selection. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     */
+    "governing_delivery_selection_id": string | null;
+    /**
+     * How the buyer receives goods at a location in place of a delivery selection. Payment records
+     * a completed carry-out or creates an open pickup. Absent without a handover. How the buyer
+     * receives goods at a location in place of a delivery selection.
+     */
+    "handover"?: OrderHandover;
+    /**
+     * Whether any quantity is still waiting for handoff. True when fulfillment_status is
+     * not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment,
+     * pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked,
+     * packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups,
+     * dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show
+     * fulfillments count only through quantity they release. This field is computed at read time
+     * and is independent of payment status.
+     */
+    "has_unshipped_quantity"?: boolean;
+    /** A note for your team. Buyer reads leave it out. */
+    "internal_note"?: string;
+    /**
+     * Why inventory could not be committed after payment. The cause remains after resolution.
+     * Omitted when no reason was recorded. Unrecognized reasons are returned as other; new values
+     * may be added. Value enum: "inventory_deduction_failed", "inventory_handoff_failed",
+     * "auto_refund_required", "auto_refund_failed", "policy_resolution_failed", "other".
+     */
+    "inventory_exception_reason"?: "inventory_deduction_failed"
+        | "inventory_handoff_failed"
+        | "auto_refund_required"
+        | "auto_refund_failed"
+        | "policy_resolution_failed"
+        | "other"
+        | (string & {});
+    /**
+     * The merchant note supplied when resolving the inventory exception. It is not shown to the
+     * buyer.
+     */
+    "inventory_exception_resolution_message"?: string;
+    /**
+     * Whether an inventory problem after payment needs attention. Value enum:
+     * "paid_inventory_failed", "resolved".
+     */
+    "inventory_exception_status"?: "paid_inventory_failed" | "resolved" | (string & {});
+    /**
+     * The reservation holding stock for this order, when one exists. Example:
+     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_id"?: string;
+    /**
+     * Where this order's tracked demand is routed. Required before an order containing tracked
+     * variants can hold stock. Where an order, payment link, or reservation routes inventory from:
+     * a fixed Location, an inventory allocation policy, or one policy revision.
+     */
+    "inventory_routing_source"?: InventoryRoutingSource;
+    /**
+     * The invoice associated with this order. Null when the order has no linked invoice. A
+     * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
+     * subscription renewal resumes payment on its order after stock becomes available. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. Fulfillment does not wait for payment while this is true. It
+     * follows the invoice, so it changes without advancing the order's `version`. `false` for an
+     * order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice
+     * that is paid, credited or written off.
+     */
+    "is_on_payment_terms": boolean;
+    /**
+     * Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value):
+     * {@link OrderLineItem}. An item purchased in an order.
+     */
+    "line_items": Array<OrderLineItem>;
+    /**
+     * Loyalty for an active program or a recorded earning decision. Null when there is neither an
+     * active program nor a recorded decision, or when loyalty data is temporarily unavailable.
+     * Points can change without advancing the order version. Order webhooks omit this field. Read
+     * the order for current points, or use loyalty_transaction.created and loyalty_account.updated
+     * to follow postings. anyOf[1] (Value): {@link OrderLoyalty}. Loyalty points earned or
+     * estimated for this order. Example:
+     * {"can_apply_reward":true,"earned_points":null,"estimated_points":42,"loyalty_program_id":"lyp_01KEZF7C0083JRQXG1X4BTTXX3","points_name":{"plural":"beans","singular":"bean"}}.
+     * anyOf[2] (Value): null.
+     */
+    "loyalty"?: ((OrderLoyalty) | (null));
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Unique identifier for this order, prefixed `ord_`. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /** Human-readable order number for receipts and merchant reference. */
+    "order_number"?: string;
+    /**
+     * How the order was created. invoice means a Quick Pay invoice created the order; attaching an
+     * invoice to an existing order preserves its origin. Value enum: "virtual_terminal",
+     * "payment_link", "shop", "checkout", "api", "subscription", "invoice".
+     */
+    "origin"?: "virtual_terminal"
+        | "payment_link"
+        | "shop"
+        | "checkout"
+        | "api"
+        | "subscription"
+        | "invoice"
+        | (string & {});
+    /**
+     * When the current paid state began, including a final capture that releases the remaining
+     * balance. A reversal that reopens the order clears this timestamp. `null` when
+     * `payment_status` isn't `paid`, including an order whose balance was written off without
+     * being paid. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "paid_at": string | null;
+    /**
+     * Payment options and collection instructions for the order's outstanding balance. Omitted
+     * when collection is unavailable to this caller. Client-side details for collecting payment
+     * from the buyer, such as the Stripe settings to initialize Stripe.js.
+     */
+    "payment_collection"?: PaymentCollection;
+    /**
+     * IDs of the payment intents created to collect this order. [] (Value): string. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_ids": Array<string>;
+    /**
+     * Payment intents included when `expand` names `payment_intents`. [] (Value): {@link
+     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
+     * and capture method, returned when the payment intent is expanded.
+     */
+    "payment_intents"?: Array<ExpandedPaymentIntentSummary>;
+    /**
+     * Payment link that created this order or started the subscription it renews. Absent for other
+     * orders. Filter GET /v1/orders by payment_link_id to list a link's orders. Example:
+     * "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * Collection progress. Reversing a recorded invoice payment can move this back to unpaid or
+     * partially_paid. An invoice write-off also completes collection without receiving the
+     * written-off amount. Value enum: "unpaid", "partially_paid", "paid".
+     */
+    "payment_status": "unpaid" | "partially_paid" | "paid" | (string & {});
+    /**
+     * The order edit waiting for its balance payment. While it is set, the units that edit removes
+     * can't join a fulfillment and the order refuses another edit. `null` when there is none.
+     * Omitted for buyer credentials. Always present with merchant credentials. Example:
+     * "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
+     */
+    "pending_order_edit_id"?: string | null;
+    /**
+     * When the buyer placed this order on account at checkout. Null when it was not placed on
+     * account. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "placed_on_account_at"?: string | null;
+    /**
+     * Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "prepayment_order_id": string | null;
+    /**
+     * The order's money totals: subtotal, discounts, charges, tax, requested tip, and total. The
+     * money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and
+     * total.
+     */
+    "pricing_amounts": PricingAmounts;
+    /**
+     * IDs of the refunds that name this order. This includes refunds Flint makes to return a
+     * payment it couldn't accept (`reason` `payment_returned`), which never count toward
+     * `refund_status` or the order's refunded amounts. [] (Value): string. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_ids": Array<string>;
+    /**
+     * Refund progress for collected money. Refunds with `reason` `payment_returned` return money
+     * the order never received and don't count. Value enum: "none", "partially_refunded",
+     * "refunded".
+     */
+    "refund_status": "none" | "partially_refunded" | "refunded" | (string & {});
+    /**
+     * Value applied to this order from items the buyer returned, such as an exchange's replacement
+     * order. Included in settlement_amounts.paid_money. [] (Value): {@link
+     * OrderReturnCreditSettlement}. A return credit applied to an order payment, with the amount
+     * and the return and resolution it came from.
+     */
+    "return_credit_settlements": Array<OrderReturnCreditSettlement>;
+    /**
+     * ID of the return resolution that created this order as a replacement. Omitted for orders a
+     * return did not create. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * How much of the order has been paid, refunded, credited, written off, and settled as tips,
+     * and what is still outstanding. The bill settlement amounts plus order overpayments, settled
+     * tips, debt discharged by final capture, and value order edits removed. Money collected,
+     * returned, waived, and still owed on a bill.
+     */
+    "settlement_amounts": OrderSettlementAmounts;
+    /**
+     * Instructions for saving a payment method for a subscription order. Omitted when setup is
+     * unavailable. Client guidance for saving a payment method on the merchant's connected
+     * account.
+     */
+    "setup_collection"?: SetupCollection;
+    /** ID of the shop that started checkout. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id"?: string;
+    /**
+     * Whether the order still accepts changes and new payments. An order closed as paid reopens if
+     * reversing a recorded invoice payment leaves an outstanding order balance. Refunds,
+     * fulfillment, disputes, returns, and metadata or note edits continue on a closed order. Value
+     * enum: "open", "closed".
+     */
+    "status": "open" | "closed" | (string & {});
+    /**
+     * Subscription summary included when `expand` names `subscription`; `null` when expanded and
+     * this order does not bill a subscription. anyOf[1] (Value): {@link
+     * ExpandedSubscriptionSummary}. A subscription's summary fields, including status, billing
+     * period, and next billing time, returned when the subscription is expanded. anyOf[2] (Value):
+     * null.
+     */
+    "subscription"?: ((ExpandedSubscriptionSummary) | (null));
+    /**
+     * Charged subscription cycle associated with this order. Signup is cycle 1; unpaid retries and
+     * skipped renewals do not advance the cycle. Format: uint64. minimum: 0.
+     */
+    "subscription_cycle"?: number;
+    /**
+     * Time the subscriber changed delivery after this paid renewal was prepared. The order keeps
+     * its committed destination until you correct it or refund and replace it. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "subscription_delivery_changed_at"?: string;
+    /**
+     * Position of this delivery among the deliveries one charge paid for, starting at 2. Null when
+     * this is not a prepaid delivery order. Format: uint32. minimum: 2. maximum: 24.
+     */
+    "subscription_delivery_number": number | null;
+    /**
+     * ID of the subscription this order bills. Absent on an order that isn't from a subscription.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
+    /**
+     * Plan summary included when `expand` names `subscription_plan`; `null` when expanded and this
+     * order does not bill a subscription plan. anyOf[1] (Value): {@link
+     * ExpandedSubscriptionPlanSummary}. A subscription plan's summary fields, including name,
+     * billing interval, currency, and status, returned when the plan is expanded. anyOf[2]
+     * (Value): null.
+     */
+    "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
+    /**
+     * ID of the subscription plan this order bills. Absent on an order that isn't from a
+     * subscription. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: string;
+    /**
+     * Lifecycle actions Flint accepts now, independent of permissions. Includes close when closure
+     * is allowed, and pay while open without an active attempt and with an outstanding balance or
+     * payment-method setup available. Always present with merchant credentials. [] enum: "close",
+     * "pay", "resolve_inventory_exception". [] (Value): string. Value enum: "close", "pay",
+     * "resolve_inventory_exception".
+     */
+    "supported_actions"?: Array<"close" | "pay" | "resolve_inventory_exception" | (string & {})>;
+    /**
+     * The order's tax state: whether tax is enabled, its status, location, exemption, and
+     * per-jurisdiction rows. An order's tax state, including its mode, price mode, status,
+     * location, exemption, and tax breakdowns.
+     */
+    "tax": OrderTax;
+    /**
+     * Event and tickets this order sold through an event payment link. Absent on other orders.
+     * Event details for a ticketed order: name, location, start time, time zone, and the tickets
+     * issued.
+     */
+    "ticketed_event"?: TicketedEvent;
+    /**
+     * Tips on the order, each with its requested, settled, and refunded amounts. A tip cleared
+     * before payment stays listed as canceled. [] (Value): {@link Tip}. A tip on an order, with
+     * its requested, settled, and refunded amounts, status, and how it was paid.
+     */
+    "tips": Array<Tip>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Order version for optimistic concurrency. Send this value as the expected version when
+     * changing the order. Increases with every change to the order. Ignore an order webhook
+     * snapshot whose version is lower than one you have already applied. Format: int64.
+     */
+    "version": number;
+};
+/**
+ * Recipient details you supply with a delivery selection or subscription delivery: optional
+ * `name`, `email`, and `phone`.
+ */
+export type DeliverySelectionRecipientRequest = {
+    /**
+     * Recipient email address. Limited to 254 characters (Unicode code points), counted before
+     * surrounding whitespace is trimmed. When the selected delivery option requires it, payment
+     * needs it: send it with this selection or a later one. Send null to clear it. The local part
+     * before @ must be at most 64 octets (UTF-8 bytes). Format: email. minLength: 1. maxLength:
+     * 254. Example: "buyer@example.com".
+     */
+    "email"?: string | null;
+    /**
+     * Recipient name. Limited to 200 characters (Unicode code points), counted before surrounding
+     * whitespace is trimmed. When the selected delivery option requires it, payment needs it: send
+     * it with this selection or a later one. Send null to clear it. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1. maxLength: 200.
+     */
+    "name"?: string | null;
+    /**
+     * Recipient phone number. After surrounding whitespace is trimmed, use + followed by 7 through
+     * 15 ASCII digits, with a nonzero first digit. Limited to 16 characters (Unicode code points),
+     * counted before trimming. When the selected delivery option requires it, payment needs it:
+     * send it with this selection or a later one. Send null to clear it. minLength: 1. maxLength:
+     * 16.
+     */
+    "phone"?: string | null;
+};
 /**
  * Recipient details you supply with a delivery selection or subscription delivery: optional
  * `name`, `email`, and `phone`.
@@ -2465,902 +5099,6 @@ export type DeliveryZoneResponse = {
      * by a delivery method.
      */
     "data": DeliveryZone;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type DeliveryZoneUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryZoneConfiguration;
-            "created_at": string;
-            "current_delivery_zone_revision_id": string;
-            "delivery_zone_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryZoneConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_zone_revision_id"?: ((string) | (null));
-            "delivery_zone_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "delivery_zone.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryZoneConfiguration;
-            "created_at": string;
-            "current_delivery_zone_revision_id": string;
-            "delivery_zone_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryZoneConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_zone_revision_id"?: ((string) | (null));
-            "delivery_zone_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "delivery_zone.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "delivery_zone.updated";
-});
-/**
- * The `delivery_zone.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type DeliveryZoneUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.configuration (Required): {@link DeliveryZoneConfiguration}.
-     * Current geographic eligibility conditions. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions. object.created_at (Required): string.
-     * Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-     * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". object.delivery_zone_id (Required):
-     * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.metadata
-     * (Optional): {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored
-     * on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Merchant-facing zone name.
-     * object.status (Required): string. Current zone lifecycle status. Value enum: "active",
-     * "archived". object.updated_at (Required): string. Time the zone last changed. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
-     * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.configuration (Optional): {@link
-     * DeliveryZoneConfigurationPreviousAttributes} or null. Current geographic eligibility
-     * conditions. previous_attributes.configuration.anyOf[1] (Value): {@link
-     * DeliveryZoneConfigurationPreviousAttributes}. previous_attributes.configuration.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the zone was
-     * created. previous_attributes.created_at.anyOf[1] (Value): string. Time the zone was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.current_delivery_zone_revision_id (Optional): string or
-     * null. Immutable revision used for new quotes.
-     * previous_attributes.current_delivery_zone_revision_id.anyOf[1] (Value): string. Immutable
-     * revision used for new quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-     * previous_attributes.current_delivery_zone_revision_id.anyOf[2] (Value): null.
-     * previous_attributes.delivery_zone_id (Optional): string or null. Stable delivery zone ID.
-     * previous_attributes.delivery_zone_id.anyOf[1] (Value): string. Stable delivery zone ID.
-     * Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP". previous_attributes.delivery_zone_id.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
-     * string or null. Merchant-facing zone name. previous_attributes.name.anyOf[1] (Value):
-     * string. Merchant-facing zone name. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Current zone lifecycle status. Value
-     * enum: "active", "archived". previous_attributes.status.anyOf[1] (Value): string. Current
-     * zone lifecycle status. Value enum: "active", "archived". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. Time the zone last
-     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. Time the zone last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Optimistic-concurrency version for zone writes.
-     * previous_attributes.version.anyOf[1] (Value): integer. Optimistic-concurrency version for
-     * zone writes. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * configuration (Required): {@link DeliveryZoneConfiguration}. Current geographic
-         * eligibility conditions. A reusable geographic predicate containing only country, state,
-         * postal_code, and radius conditions. created_at (Required): string. Time the zone was
-         * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-         * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". delivery_zone_id (Required):
-         * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-         * external_reference_id (Optional): string. Caller-owned identifier for this resource in
-         * an external system. maxLength: 255. Example: "warehouse-1842". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored on a
-         * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-         * follow the limits on MetadataInput and MetadataPatchInput; maps written before those
-         * limits may not satisfy them. name (Required): string. Merchant-facing zone name. status
-         * (Required): string. Current zone lifecycle status. Value enum: "active", "archived".
-         * updated_at (Required): string. Time the zone last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
-         * zone writes. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Current geographic eligibility conditions. A reusable geographic predicate
-             * containing only country, state, postal_code, and radius conditions.
-             */
-            "configuration": DeliveryZoneConfiguration;
-            /** Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Immutable revision used for new quotes. Example:
-             * "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-             */
-            "current_delivery_zone_revision_id": string;
-            /** Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP". */
-            "delivery_zone_id": string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys
-             * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-             * limits on MetadataInput and MetadataPatchInput; maps written before those limits may
-             * not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /** Merchant-facing zone name. */
-            "name": string;
-            /** Current zone lifecycle status. Value enum: "active", "archived". */
-            "status": "active" | "archived" | (string & {});
-            /** Time the zone last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /** Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1. */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. configuration (Optional): {@link
-         * DeliveryZoneConfigurationPreviousAttributes} or null. Current geographic eligibility
-         * conditions. configuration.anyOf[1] (Value): {@link
-         * DeliveryZoneConfigurationPreviousAttributes}. configuration.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. Time the zone was created. created_at.anyOf[1]
-         * (Value): string. Time the zone was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * current_delivery_zone_revision_id (Optional): string or null. Immutable revision used
-         * for new quotes. current_delivery_zone_revision_id.anyOf[1] (Value): string. Immutable
-         * revision used for new quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-         * current_delivery_zone_revision_id.anyOf[2] (Value): null. delivery_zone_id (Optional):
-         * string or null. Stable delivery zone ID. delivery_zone_id.anyOf[1] (Value): string.
-         * Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-         * delivery_zone_id.anyOf[2] (Value): null. external_reference_id (Optional): string or
-         * null. Caller-owned identifier for this resource in an external system.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap}
-         * or null. Caller-owned metadata. metadata.anyOf[1] (Value): {@link MetadataMap}.
-         * metadata.anyOf[2] (Value): null. name (Optional): string or null. Merchant-facing zone
-         * name. name.anyOf[1] (Value): string. Merchant-facing zone name. name.anyOf[2] (Value):
-         * null. status (Optional): string or null. Current zone lifecycle status. Value enum:
-         * "active", "archived". status.anyOf[1] (Value): string. Current zone lifecycle status.
-         * Value enum: "active", "archived". status.anyOf[2] (Value): null. updated_at (Optional):
-         * string or null. Time the zone last changed. updated_at.anyOf[1] (Value): string. Time
-         * the zone last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null.
-         * Optimistic-concurrency version for zone writes. version.anyOf[1] (Value): integer.
-         * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Current geographic eligibility conditions. anyOf[1] (Value): {@link
-             * DeliveryZoneConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "configuration"?: ((DeliveryZoneConfigurationPreviousAttributes) | (null));
-            /**
-             * Time the zone was created. anyOf[1] (Value): string. Time the zone was created.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Immutable revision used for new quotes. anyOf[1] (Value): string. Immutable revision
-             * used for new quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". anyOf[2] (Value):
-             * null.
-             */
-            "current_delivery_zone_revision_id"?: ((string) | (null));
-            /**
-             * Stable delivery zone ID. anyOf[1] (Value): string. Stable delivery zone ID. Example:
-             * "dzone_01KEZF7C005RY7KGCN4M2CH5WP". anyOf[2] (Value): null.
-             */
-            "delivery_zone_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Merchant-facing zone name. anyOf[1] (Value): string. Merchant-facing zone name.
-             * anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Current zone lifecycle status. Value enum: "active", "archived". anyOf[1] (Value):
-             * string. Current zone lifecycle status. Value enum: "active", "archived". anyOf[2]
-             * (Value): null.
-             */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            /**
-             * Time the zone last changed. anyOf[1] (Value): string. Time the zone last changed.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Optimistic-concurrency version for zone writes. anyOf[1] (Value): integer.
-             * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1. anyOf[2]
-             * (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "delivery_zone.updated". */
-    "event_type"?: "delivery_zone.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `delivery_zone.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type DeliveryZoneUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.configuration (Required): {@link DeliveryZoneConfiguration}.
-     * Current geographic eligibility conditions. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions. object.created_at (Required): string.
-     * Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-     * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". object.delivery_zone_id (Required):
-     * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.metadata
-     * (Optional): {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored
-     * on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Merchant-facing zone name.
-     * object.status (Required): string. Current zone lifecycle status. Value enum: "active",
-     * "archived". object.updated_at (Required): string. Time the zone last changed. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
-     * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.configuration (Optional): {@link
-     * DeliveryZoneConfigurationPreviousAttributes} or null. Current geographic eligibility
-     * conditions. previous_attributes.configuration.anyOf[1] (Value): {@link
-     * DeliveryZoneConfigurationPreviousAttributes}. previous_attributes.configuration.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. Time the zone was
-     * created. previous_attributes.created_at.anyOf[1] (Value): string. Time the zone was created.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.current_delivery_zone_revision_id (Optional): string or
-     * null. Immutable revision used for new quotes.
-     * previous_attributes.current_delivery_zone_revision_id.anyOf[1] (Value): string. Immutable
-     * revision used for new quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-     * previous_attributes.current_delivery_zone_revision_id.anyOf[2] (Value): null.
-     * previous_attributes.delivery_zone_id (Optional): string or null. Stable delivery zone ID.
-     * previous_attributes.delivery_zone_id.anyOf[1] (Value): string. Stable delivery zone ID.
-     * Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP". previous_attributes.delivery_zone_id.anyOf[2]
-     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
-     * Caller-owned identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
-     * string or null. Merchant-facing zone name. previous_attributes.name.anyOf[1] (Value):
-     * string. Merchant-facing zone name. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Current zone lifecycle status. Value
-     * enum: "active", "archived". previous_attributes.status.anyOf[1] (Value): string. Current
-     * zone lifecycle status. Value enum: "active", "archived". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. Time the zone last
-     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. Time the zone last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Optimistic-concurrency version for zone writes.
-     * previous_attributes.version.anyOf[1] (Value): integer. Optimistic-concurrency version for
-     * zone writes. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * configuration (Required): {@link DeliveryZoneConfiguration}. Current geographic
-         * eligibility conditions. A reusable geographic predicate containing only country, state,
-         * postal_code, and radius conditions. created_at (Required): string. Time the zone was
-         * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-         * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". delivery_zone_id (Required):
-         * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-         * external_reference_id (Optional): string. Caller-owned identifier for this resource in
-         * an external system. maxLength: 255. Example: "warehouse-1842". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored on a
-         * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-         * follow the limits on MetadataInput and MetadataPatchInput; maps written before those
-         * limits may not satisfy them. name (Required): string. Merchant-facing zone name. status
-         * (Required): string. Current zone lifecycle status. Value enum: "active", "archived".
-         * updated_at (Required): string. Time the zone last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
-         * zone writes. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Current geographic eligibility conditions. A reusable geographic predicate
-             * containing only country, state, postal_code, and radius conditions.
-             */
-            "configuration": DeliveryZoneConfiguration;
-            /** Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Immutable revision used for new quotes. Example:
-             * "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-             */
-            "current_delivery_zone_revision_id": string;
-            /** Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP". */
-            "delivery_zone_id": string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys
-             * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-             * limits on MetadataInput and MetadataPatchInput; maps written before those limits may
-             * not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /** Merchant-facing zone name. */
-            "name": string;
-            /** Current zone lifecycle status. Value enum: "active", "archived". */
-            "status": "active" | "archived" | (string & {});
-            /** Time the zone last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /** Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1. */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. configuration (Optional): {@link
-         * DeliveryZoneConfigurationPreviousAttributes} or null. Current geographic eligibility
-         * conditions. configuration.anyOf[1] (Value): {@link
-         * DeliveryZoneConfigurationPreviousAttributes}. configuration.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. Time the zone was created. created_at.anyOf[1]
-         * (Value): string. Time the zone was created. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * current_delivery_zone_revision_id (Optional): string or null. Immutable revision used
-         * for new quotes. current_delivery_zone_revision_id.anyOf[1] (Value): string. Immutable
-         * revision used for new quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-         * current_delivery_zone_revision_id.anyOf[2] (Value): null. delivery_zone_id (Optional):
-         * string or null. Stable delivery zone ID. delivery_zone_id.anyOf[1] (Value): string.
-         * Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-         * delivery_zone_id.anyOf[2] (Value): null. external_reference_id (Optional): string or
-         * null. Caller-owned identifier for this resource in an external system.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap}
-         * or null. Caller-owned metadata. metadata.anyOf[1] (Value): {@link MetadataMap}.
-         * metadata.anyOf[2] (Value): null. name (Optional): string or null. Merchant-facing zone
-         * name. name.anyOf[1] (Value): string. Merchant-facing zone name. name.anyOf[2] (Value):
-         * null. status (Optional): string or null. Current zone lifecycle status. Value enum:
-         * "active", "archived". status.anyOf[1] (Value): string. Current zone lifecycle status.
-         * Value enum: "active", "archived". status.anyOf[2] (Value): null. updated_at (Optional):
-         * string or null. Time the zone last changed. updated_at.anyOf[1] (Value): string. Time
-         * the zone last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null.
-         * Optimistic-concurrency version for zone writes. version.anyOf[1] (Value): integer.
-         * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Current geographic eligibility conditions. anyOf[1] (Value): {@link
-             * DeliveryZoneConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "configuration"?: ((DeliveryZoneConfigurationPreviousAttributes) | (null));
-            /**
-             * Time the zone was created. anyOf[1] (Value): string. Time the zone was created.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Immutable revision used for new quotes. anyOf[1] (Value): string. Immutable revision
-             * used for new quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". anyOf[2] (Value):
-             * null.
-             */
-            "current_delivery_zone_revision_id"?: ((string) | (null));
-            /**
-             * Stable delivery zone ID. anyOf[1] (Value): string. Stable delivery zone ID. Example:
-             * "dzone_01KEZF7C005RY7KGCN4M2CH5WP". anyOf[2] (Value): null.
-             */
-            "delivery_zone_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
-             * null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Merchant-facing zone name. anyOf[1] (Value): string. Merchant-facing zone name.
-             * anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Current zone lifecycle status. Value enum: "active", "archived". anyOf[1] (Value):
-             * string. Current zone lifecycle status. Value enum: "active", "archived". anyOf[2]
-             * (Value): null.
-             */
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            /**
-             * Time the zone last changed. anyOf[1] (Value): string. Time the zone last changed.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Optimistic-concurrency version for zone writes. anyOf[1] (Value): integer.
-             * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1. anyOf[2]
-             * (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "delivery_zone.updated". */
-    "event_type"?: "delivery_zone.updated";
-});
-export type DeliveryZonesCreateParams = (InputValue<CreateDeliveryZoneRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type DeliveryZonesDeleteParams = DeliveryLocationSetsDeleteParams;
-export type DeliveryZonesGetParams = DisputesAcceptParams;
-export type DeliveryZonesListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Search across delivery_zone_id, name, and external_reference_id. Text fields match any part
-     * of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the
-     * start and need the type prefix, such as dzone_01. maxLength: 255.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "archived". Value enum: "active", "archived". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "active", "archived". anyOf[1][] (Value): string. Value enum: "active",
-     * "archived". anyOf[2] (Value): string. Value enum: "active", "archived".
-     */
-    "status"?: InputValue<("active" | "archived") | readonly ("active" | "archived")[]>;
-    /**
-     * Filter by an active current method that references this resource. pattern:
-     * ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_id"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type DeliveryZonesUpdateParams = (UpdateDeliveryZoneRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** A demo session with its sandbox, API key, and expiry. */
-export type DemoSession = {
-    /**
-     * The test API key for the session's sandbox. It expires when the session does. The API key
-     * issued for a demo session, with its `secret_key` and the scopes it grants.
-     */
-    "api_key": DemoSessionAPIKey;
-    /**
-     * Unique identifier for this demo session, prefixed `demo_`. Example:
-     * "demo_01KEZF7C001S0675NAS5BPBS0V".
-     */
-    "demo_session_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at": string;
-    /** ID of the sandbox this resource belongs to. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0". */
-    "sandbox_id": string;
-};
-/** The API key issued for a demo session, with its `secret_key` and the scopes it grants. */
-export type DemoSessionAPIKey = {
-    /**
-     * The scopes the key holds: read products, read and write customers, and read and write
-     * orders. The same set for every demo session. [] enum: "accounts.api_keys.read",
-     * "accounts.api_keys.write", "accounts.devices.read", "accounts.devices.write",
-     * "accounts.workload_identities.read", "accounts.workload_identities.write", "analytics.read",
-     * "checkouts.checkout_sessions.read", "checkouts.checkout_sessions.write",
-     * "checkouts.payment_links.read", "checkouts.payment_links.write", "checkouts.shops.read",
-     * "checkouts.shops.write", "commerce.bundles.read", "commerce.bundles.write",
-     * "commerce.catalog.read", "commerce.catalog.write", "commerce.credit_notes.read",
-     * "commerce.credit_notes.write", "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write". [] (Value): string.
-     * Value enum: "accounts.api_keys.read", "accounts.api_keys.write", "accounts.devices.read",
-     * "accounts.devices.write", "accounts.workload_identities.read",
-     * "accounts.workload_identities.write", "analytics.read", "checkouts.checkout_sessions.read",
-     * "checkouts.checkout_sessions.write", "checkouts.payment_links.read",
-     * "checkouts.payment_links.write", "checkouts.shops.read", "checkouts.shops.write",
-     * "commerce.bundles.read", "commerce.bundles.write", "commerce.catalog.read",
-     * "commerce.catalog.write", "commerce.credit_notes.read", "commerce.credit_notes.write",
-     * "commerce.delivery.read", "commerce.delivery.write",
-     * "commerce.gift_cards.adjustments.write", "commerce.gift_cards.read",
-     * "commerce.gift_cards.redemptions.write", "commerce.gift_cards.secrets.write",
-     * "commerce.gift_cards.write", "commerce.inventory.allocation.write",
-     * "commerce.inventory.policies.write", "commerce.inventory.read", "commerce.inventory.write",
-     * "commerce.invoices.read", "commerce.invoices.write", "commerce.license_keys.read",
-     * "commerce.license_keys.secrets.write", "commerce.license_keys.write",
-     * "commerce.loyalty.points.write", "commerce.loyalty.read", "commerce.loyalty.write",
-     * "commerce.orders.read", "commerce.orders.write", "commerce.products.read",
-     * "commerce.products.write", "commerce.promotions.read", "commerce.promotions.write",
-     * "commerce.refunds.read", "commerce.refunds.tax_overrides.write", "commerce.refunds.write",
-     * "commerce.returns.operations.write", "commerce.returns.policies.write",
-     * "commerce.returns.read", "commerce.returns.reasons.write",
-     * "commerce.returns.resolutions.write", "commerce.returns.write",
-     * "commerce.subscription_plans.read", "commerce.subscription_plans.write",
-     * "commerce.subscriptions.read", "commerce.subscriptions.write", "commerce.tickets.read",
-     * "commerce.tickets.write", "customers.read", "customers.sessions.write", "customers.write",
-     * "developer.merchant_signups.read", "developer.merchant_signups.write",
-     * "developer.partner_apps.read", "developer.partner_apps.write",
-     * "developer.request_logs.read", "developer.request_logs.self.read",
-     * "developer.resource_timelines.read", "developer.sandboxes.read",
-     * "developer.sandboxes.write", "developer.test_clocks.read", "developer.test_clocks.write",
-     * "merchant_billing.read", "merchants.account_sessions.write", "merchants.locations.read",
-     * "merchants.locations.write", "merchants.onboarding.read", "merchants.onboarding.write",
-     * "merchants.profile.read", "merchants.profile.write",
-     * "money_movement.balance_transactions.read", "money_movement.balances.read",
-     * "money_movement.payment_splits.read", "money_movement.payout_settings.read",
-     * "money_movement.payout_settings.write", "money_movement.payouts.read",
-     * "money_movement.payouts.write", "money_movement.platform_fees.read",
-     * "payments.disputes.read", "payments.disputes.write", "payments.payment_intents.read",
-     * "payments.payment_intents.write", "payments.payment_method_domains.read",
-     * "payments.payment_method_domains.write", "payments.payment_methods.read",
-     * "payments.payment_methods.write", "payments.readers.read", "payments.readers.write",
-     * "reports.read", "reports.write", "risk.controls.write", "risk.read", "risk.reviews.write",
-     * "settings.read", "settings.write", "webhooks.read", "webhooks.write".
-     */
-    "scopes": Array<"accounts.api_keys.read"
-        | "accounts.api_keys.write"
-        | "accounts.devices.read"
-        | "accounts.devices.write"
-        | "accounts.workload_identities.read"
-        | "accounts.workload_identities.write"
-        | "analytics.read"
-        | "checkouts.checkout_sessions.read"
-        | "checkouts.checkout_sessions.write"
-        | "checkouts.payment_links.read"
-        | "checkouts.payment_links.write"
-        | "checkouts.shops.read"
-        | "checkouts.shops.write"
-        | "commerce.bundles.read"
-        | "commerce.bundles.write"
-        | "commerce.catalog.read"
-        | "commerce.catalog.write"
-        | "commerce.credit_notes.read"
-        | "commerce.credit_notes.write"
-        | "commerce.delivery.read"
-        | "commerce.delivery.write"
-        | "commerce.gift_cards.adjustments.write"
-        | "commerce.gift_cards.read"
-        | "commerce.gift_cards.redemptions.write"
-        | "commerce.gift_cards.secrets.write"
-        | "commerce.gift_cards.write"
-        | "commerce.inventory.allocation.write"
-        | "commerce.inventory.policies.write"
-        | "commerce.inventory.read"
-        | "commerce.inventory.write"
-        | "commerce.invoices.read"
-        | "commerce.invoices.write"
-        | "commerce.license_keys.read"
-        | "commerce.license_keys.secrets.write"
-        | "commerce.license_keys.write"
-        | "commerce.loyalty.points.write"
-        | "commerce.loyalty.read"
-        | "commerce.loyalty.write"
-        | "commerce.orders.read"
-        | "commerce.orders.write"
-        | "commerce.products.read"
-        | "commerce.products.write"
-        | "commerce.promotions.read"
-        | "commerce.promotions.write"
-        | "commerce.refunds.read"
-        | "commerce.refunds.tax_overrides.write"
-        | "commerce.refunds.write"
-        | "commerce.returns.operations.write"
-        | "commerce.returns.policies.write"
-        | "commerce.returns.read"
-        | "commerce.returns.reasons.write"
-        | "commerce.returns.resolutions.write"
-        | "commerce.returns.write"
-        | "commerce.subscription_plans.read"
-        | "commerce.subscription_plans.write"
-        | "commerce.subscriptions.read"
-        | "commerce.subscriptions.write"
-        | "commerce.tickets.read"
-        | "commerce.tickets.write"
-        | "customers.read"
-        | "customers.sessions.write"
-        | "customers.write"
-        | "developer.merchant_signups.read"
-        | "developer.merchant_signups.write"
-        | "developer.partner_apps.read"
-        | "developer.partner_apps.write"
-        | "developer.request_logs.read"
-        | "developer.request_logs.self.read"
-        | "developer.resource_timelines.read"
-        | "developer.sandboxes.read"
-        | "developer.sandboxes.write"
-        | "developer.test_clocks.read"
-        | "developer.test_clocks.write"
-        | "merchant_billing.read"
-        | "merchants.account_sessions.write"
-        | "merchants.locations.read"
-        | "merchants.locations.write"
-        | "merchants.onboarding.read"
-        | "merchants.onboarding.write"
-        | "merchants.profile.read"
-        | "merchants.profile.write"
-        | "money_movement.balance_transactions.read"
-        | "money_movement.balances.read"
-        | "money_movement.payment_splits.read"
-        | "money_movement.payout_settings.read"
-        | "money_movement.payout_settings.write"
-        | "money_movement.payouts.read"
-        | "money_movement.payouts.write"
-        | "money_movement.platform_fees.read"
-        | "payments.disputes.read"
-        | "payments.disputes.write"
-        | "payments.payment_intents.read"
-        | "payments.payment_intents.write"
-        | "payments.payment_method_domains.read"
-        | "payments.payment_method_domains.write"
-        | "payments.payment_methods.read"
-        | "payments.payment_methods.write"
-        | "payments.readers.read"
-        | "payments.readers.write"
-        | "reports.read"
-        | "reports.write"
-        | "risk.controls.write"
-        | "risk.read"
-        | "risk.reviews.write"
-        | "settings.read"
-        | "settings.write"
-        | "webhooks.read"
-        | "webhooks.write"
-        | (string & {})>;
-    /**
-     * The test secret key, sent as a Bearer token. It expires with the session, and a demo session
-     * key can call only a small set of customer, product, and order routes even within its scopes.
-     */
-    "secret_key": string;
-};
-/** A response containing `DemoSession` data. */
-export type DemoSessionResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A demo session with its
-     * sandbox, API key, and expiry.
-     */
-    "data": DemoSession;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.

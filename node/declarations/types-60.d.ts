@@ -1,34 +1,874 @@
-import type {
-    ExpandedPayoutDestinationSummary,
-    ExpandedPayoutDestinationSummaryPreviousAttributes,
-    ExpandedPayoutSummary,
-    ExpandedPayoutSummaryPreviousAttributes
-} from './types-28.js';
-import type {
-    MetadataMap,
-    MerchantWebhookEnvelope,
-    MoneyMovementBlockedReason,
-    MoneyMovementBlockedReasonPreviousAttributes
-} from './types-48.js';
+import type { PaymentSplit } from './types-59.js';
+import type { ResponseMeta, ResourceReference, ResourceReferencePreviousAttributes } from './types-68.js';
 import type {
     MoneyValue,
     MoneyValuePreviousAttributes,
     MoneyMovementListMeta,
+    MoneyMovementBlockedReason,
     NextAction,
-    NextActionPreviousAttributes,
-    MoneyValueInput
+    MoneyMovementBlockedReasonPreviousAttributes,
+    NextActionPreviousAttributes
 } from './types-49.js';
-import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes, ResponseMeta } from './types-68.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { InputValue } from '../runtime.js';
-import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdatePayoutDestinationRequestInput, UpdatePayoutSettingsRequestInput } from './types-83.js';
-import type { Payout } from './types-59.js';
+import type {
+    ExpandedPayoutDestinationSummary,
+    ExpandedPayoutSummary,
+    ExpandedPayoutDestinationSummaryPreviousAttributes,
+    ExpandedPayoutSummaryPreviousAttributes,
+    DisputesAcceptParams
+} from './types-28.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { UpdatePayoutDestinationRequestInput } from './types-83.js';
+import type { UpdatePayoutSettingsRequestInput } from './types-84.js';
 import type { WebhookPayoutSettings } from './types-86.js';
 import type { CancelPayoutRequestInput } from './types-5.js';
-import type { CreatePayoutRequestInput } from './types-13.js';
-import type { PaymentClientAction, PaymentClientActionPreviousAttributes } from './types-56.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type { CreatePayoutRequestInput } from './types-14.js';
+/** A response containing `PaymentSplit` data. */
+export type PaymentSplitResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A top-level child of a
+     * payment intent dividing the collecting merchant's payment funds with one seller. Both
+     * parties read this same resource with their own credentials.
+     */
+    "data": PaymentSplit;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A read-only nested child of a payment split, created by Flint for a refund or dispute. Embedded
+ * whole in PaymentSplit.reversals; no routes of its own.
+ */
+export type PaymentSplitReversal = {
+    /**
+     * The split's share taken back. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** When the reversal was recorded. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Unique identifier for the reversal. Example: "psrev_01KEZF7C00XC1HA7S8YCQJDBDM". */
+    "payment_split_reversal_id": string;
+    /** Why Flint created the reversal. Value enum: "refund", "dispute", "other". */
+    "reason": "refund" | "dispute" | "other" | (string & {});
+    /**
+     * Funds returned to whoever funded the reversal, such as after a won dispute or failed refund.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "reinstated_money": MoneyValue;
+    /**
+     * The part the collecting merchant covered. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
+     */
+    "shortfall_money": MoneyValue;
+    /**
+     * The refund or dispute behind the reversal. A reference to another resource by
+     * `resource_type` and `resource_id`.
+     */
+    "source": ResourceReference;
+    /** The reversal lifecycle status. Value enum: "pending", "succeeded", "canceled". */
+    "status": "pending" | "succeeded" | "canceled" | (string & {});
+    /**
+     * When the split's share was recovered. Present when succeeded. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "succeeded_at"?: string;
+};
+export type PaymentSplitReversalPreviousAttributes = {
+    /**
+     * The split's share taken back. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * When the reversal was recorded. anyOf[1] (Value): string. When the reversal was recorded.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Unique identifier for the reversal. anyOf[1] (Value): string. Unique identifier for the
+     * reversal. Example: "psrev_01KEZF7C00XC1HA7S8YCQJDBDM". anyOf[2] (Value): null.
+     */
+    "payment_split_reversal_id"?: ((string) | (null));
+    /**
+     * Why Flint created the reversal. Value enum: "refund", "dispute", "other". anyOf[1] (Value):
+     * string. Why Flint created the reversal. Value enum: "refund", "dispute", "other". anyOf[2]
+     * (Value): null.
+     */
+    "reason"?: (("refund" | "dispute" | "other" | (string & {})) | (null));
+    /**
+     * Funds returned to whoever funded the reversal, such as after a won dispute or failed refund.
+     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "reinstated_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The part the collecting merchant covered. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The refund or dispute behind the reversal. anyOf[1] (Value): {@link
+     * ResourceReferencePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "source"?: ((ResourceReferencePreviousAttributes) | (null));
+    /**
+     * The reversal lifecycle status. Value enum: "pending", "succeeded", "canceled". anyOf[1]
+     * (Value): string. The reversal lifecycle status. Value enum: "pending", "succeeded",
+     * "canceled". anyOf[2] (Value): null.
+     */
+    "status"?: (("pending" | "succeeded" | "canceled" | (string & {})) | (null));
+    /**
+     * When the split's share was recovered. Present when succeeded. anyOf[1] (Value): string. When
+     * the split's share was recovered. Present when succeeded. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "succeeded_at"?: ((string) | (null));
+};
+export type PaymentSplitSucceededEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+            "collecting_merchant_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+            "funds_available_at"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_split_id"?: ((string) | (null));
+            "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
+                | (null));
+            "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+            "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "seller_merchant_id"?: ((string) | (null));
+            "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "succeeded_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "payment_split.succeeded";
+})
+    & {
+    "event_type": "payment_split.succeeded";
+});
+export type PaymentSplitUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+            "collecting_merchant_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+            "funds_available_at"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_split_id"?: ((string) | (null));
+            "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
+                | (null));
+            "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+            "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "seller_merchant_id"?: ((string) | (null));
+            "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "succeeded_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "payment_split.updated";
+})
+    & {
+    "event_type": "payment_split.updated";
+});
+export type PaymentSplitsGetParams = {};
+export type PaymentSplitsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact match on the payment intent. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: InputValue<string>;
+    /**
+     * Exact match on the collecting merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "collecting_merchant_id"?: InputValue<string>;
+    /**
+     * Exact match on the seller. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "seller_merchant_id"?: InputValue<string>;
+    /**
+     * Exact match on the partner app. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /**
+     * Exact match on the install. pattern: ^pinst_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id"?: InputValue<string>;
+    /**
+     * Exact, case-sensitive match on the collecting merchant's external identifier. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Statuses to include. Omit to include all statuses. Values are trimmed and deduplicated in
+     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
+     * separate filters are ANDed. [] enum: "pending", "processing", "succeeded", "failed",
+     * "canceled". Value enum: "pending", "processing", "succeeded", "failed", "canceled". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "pending", "processing", "succeeded",
+     * "failed", "canceled". anyOf[1][] (Value): string. Value enum: "pending", "processing",
+     * "succeeded", "failed", "canceled". anyOf[2] (Value): string. Value enum: "pending",
+     * "processing", "succeeded", "failed", "canceled".
+     */
+    "status"?: InputValue<("pending" | "processing" | "succeeded" | "failed" | "canceled")
+        | readonly ("pending" | "processing" | "succeeded" | "failed" | "canceled")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+};
+/**
+ * The half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+ * Amounts and payments_count use currency; customer and subscription counts span currencies.
+ */
+export type PaymentVolumeBucket = {
+    /**
+     * Succeeded payments captured in this bucket, restricted to the response currency. The
+     * half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+     * Amounts and payments_count use currency; customer and subscription counts span currencies.
+     * Format: int64.
+     */
+    "payments_count": number;
+    /**
+     * Exclusive bucket end instant, clipped to the resolved period. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_end_at": string;
+    /**
+     * Inclusive start instant. The half-open period [period_start_at, period_end_at) includes its
+     * start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_start_at": string;
+    /**
+     * Captured amounts for succeeded payments captured in this bucket, in the response currency.
+     * Excludes gift card and store credit redemptions. The half-open period [period_start_at,
+     * period_end_at) includes its start and excludes its end. Amounts and payments_count use
+     * currency; customer and subscription counts span currencies. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "volume_money": MoneyValue;
+};
+/**
+ * The half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+ * Amounts and payments_count use currency; customer and subscription counts span currencies.
+ */
+export type PaymentVolumeTimeseries = {
+    /**
+     * Payment capture-time buckets clipped to the period, including empty buckets. Repeated local
+     * hours produce two buckets; skipped hours and days produce none. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. [] (Value):
+     * {@link PaymentVolumeBucket}. The half-open period [period_start_at, period_end_at) includes
+     * its start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies.
+     */
+    "buckets": Array<PaymentVolumeBucket>;
+    /**
+     * Currencies of succeeded payments captured in the period and qualifying refunds that
+     * succeeded in the period, regardless of the currency filter. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. [] (Value):
+     * string.
+     */
+    "currencies": Array<string>;
+    /**
+     * ISO 4217 currency for amounts and payment counts. Defaults to the merchant's default
+     * currency. The half-open period [period_start_at, period_end_at) includes its start and
+     * excludes its end. Amounts and payments_count use currency; customer and subscription counts
+     * span currencies. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Local bucket size: hour, day, week starting Monday, or month. Defaults to day. The half-open
+     * period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Value enum:
+     * "hour", "day", "week", "month".
+     */
+    "granularity": "hour" | "day" | "week" | "month" | (string & {});
+    /**
+     * Exclusive resolved end instant. Omitted or future request ends resolve to the request time
+     * truncated to the second. The half-open period [period_start_at, period_end_at) includes its
+     * start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_end_at": string;
+    /**
+     * Inclusive start instant. The half-open period [period_start_at, period_end_at) includes its
+     * start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_start_at": string;
+    /**
+     * IANA timezone used only for local bucket boundaries. Defaults to the merchant's timezone,
+     * then UTC. The half-open period [period_start_at, period_end_at) includes its start and
+     * excludes its end. Amounts and payments_count use currency; customer and subscription counts
+     * span currencies.
+     */
+    "timezone": string;
+};
+/** A response containing `PaymentVolumeTimeseries` data. */
+export type PaymentVolumeTimeseriesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies.
+     */
+    "data": PaymentVolumeTimeseries;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The account used to process payments in the environment selected by the credential. */
+export type PaymentsAccount = {
+    /** Who controls the payments account. Value enum: "flint", "merchant". */
+    "owner": "flint" | "merchant" | (string & {});
+};
+export type PaymentsAccountPreviousAttributes = {
+    /**
+     * Who controls the payments account. Value enum: "flint", "merchant". anyOf[1] (Value):
+     * string. Who controls the payments account. Value enum: "flint", "merchant". anyOf[2]
+     * (Value): null.
+     */
+    "owner"?: (("flint" | "merchant" | (string & {})) | (null));
+};
+/** Funds sent from a merchant balance to a payout destination. */
+export type Payout = {
+    /**
+     * Amount moved between your bank and Flint. Always positive. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the
+     * expected arrival. Format: date. Example: "2026-08-02".
+     */
+    "arrival_date"?: string;
+    /**
+     * Balance source this payout draws from. Flint chooses the source when balance_source_type is
+     * omitted at create. Clients must accept source types added in future releases. Value enum:
+     * "card", "bank_account".
+     */
+    "balance_source_type": "card" | "bank_account" | (string & {});
+    /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The user, API key, partner app, or other credential that created this payout through Flint.
+     * Absent for scheduled and platform-initiated payouts, payouts created outside Flint, and
+     * payouts created before Flint recorded creators. A reference to another resource by
+     * `resource_type` and `resource_id`.
+     */
+    "created_by"?: ResourceReference;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency": string;
+    /** Description sent when the payout was created. Absent when there is none. */
+    "description"?: string;
+    /**
+     * Direction of the money movement. Outbound payouts deposit funds in your bank; inbound
+     * payouts withdraw funds to cover a negative Flint balance. Value enum: "outbound", "inbound".
+     */
+    "direction": "outbound" | "inbound" | (string & {});
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed".
+     */
+    "failure_code"?: "account_closed"
+        | "account_frozen"
+        | "bank_account_restricted"
+        | "bank_ownership_changed"
+        | "could_not_process"
+        | "debit_not_authorized"
+        | "declined"
+        | "insufficient_funds"
+        | "invalid_account_number"
+        | "incorrect_account_holder_name"
+        | "incorrect_account_holder_address"
+        | "incorrect_account_holder_tax_id"
+        | "invalid_currency"
+        | "no_account"
+        | "unsupported_card"
+        | "payout_failed"
+        | (string & {});
+    /**
+     * Flint-authored payout failure message. This is stable explanatory text, not a raw provider
+     * message.
+     */
+    "failure_message"?: string;
+    /**
+     * Whether the payout fee is estimated or final. not_applicable means no applicable fee status
+     * is known, including unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     */
+    "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+    /**
+     * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your processor
+     * records the payout. `null` when your processor hasn't recorded the payout yet. anyOf[1]
+     * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code. anyOf[2] (Value): null.
+     */
+    "fee_money": ((MoneyValue) | (null));
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     */
+    "idempotency_key": string | null;
+    /**
+     * What started the payout. Inbound payouts are always platform initiated. An outbound payout
+     * imported from your processor follows the processor: scheduled when it sent the payout
+     * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other".
+     */
+    "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+    /** Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
+     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
+     * written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant` appears
+     * only on a payout Flint recorded from the processor that was sent outside Flint. `other` is a
+     * method Flint doesn't map. Value enum: "standard", "instant", "other".
+     */
+    "method": "standard" | "instant" | "other" | (string & {});
+    /**
+     * Signed effect of this payout on your Flint balance. Negative for outbound payouts and
+     * positive for inbound payouts. `null` when your processor hasn't recorded the payout yet.
+     * anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     */
+    "net_money": ((MoneyValue) | (null));
+    /**
+     * The payout this one reverses, inlined when you request expand=original_payout. null when
+     * expanded and original_payout_id is absent. Present only when `expand` includes
+     * `original_payout`; `null` when expanded and there is no related payout. anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. anyOf[2] (Value): null.
+     */
+    "original_payout"?: ((ExpandedPayoutSummary) | (null));
+    /**
+     * On a payout that reverses another payout, the payout it reverses. Present only when Flint
+     * has the matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     */
+    "original_payout_id"?: string;
+    /**
+     * The payout destination, inlined when you request expand=payout_destination. null when
+     * expanded and payout_destination_id is absent. Present only when `expand` includes
+     * `payout_destination`; `null` when expanded and there is no related payout destination.
+     * anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout destination's summary
+     * fields, such as type, bank name, last four digits, and status, returned when the destination
+     * is expanded. anyOf[2] (Value): null.
+     */
+    "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+    /**
+     * Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     */
+    "payout_destination_id"?: string;
+    /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+    "payout_id": string;
+    /**
+     * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed".
+     */
+    "reversal_status": "none" | "reversed" | (string & {});
+    /**
+     * The payout reversing this one, inlined when you request expand=reversed_by_payout. null when
+     * expanded and reversed_by_payout_id is absent. Present only when `expand` includes
+     * `reversed_by_payout`; `null` when expanded and there is no related payout. anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. anyOf[2] (Value): null.
+     */
+    "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+    /**
+     * The separate payout reversing this one, when Flint has the matching payout. Its presence
+     * does not mean the reversal has completed; read reversal_status. A payout has at most one of
+     * original_payout_id and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     */
+    "reversed_by_payout_id"?: string;
+    /** Text shown on your bank statement for the transfer, when one was set. */
+    "statement_descriptor"?: string;
+    /**
+     * Where the payout is: pending until it is sent, in_transit moving between Flint and your
+     * bank, then succeeded or failed. A succeeded payout can still become failed if the bank
+     * returns the transfer, and canceled means a manual payout was canceled while pending. Value
+     * enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+     */
+    "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+    /**
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * [] (Value): string. Value enum: "cancel".
+     */
+    "supported_actions": Array<"cancel" | (string & {})>;
+    /**
+     * The bank's trace number for the transfer, which your bank can use to locate it. Its status
+     * says whether the number is pending, available, or unsupported, and value holds the number
+     * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+     * with whether it is pending, available, or unsupported.
+     */
+    "trace_id"?: PayoutTraceID;
+    /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+};
+export type PayoutCanceledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "created_by"?: ResourceReference;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "arrival_date"?: ((string) | (null));
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "created_by"?: ((ResourceReferencePreviousAttributes) | (null));
+            "currency"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            "failure_message"?: ((string) | (null));
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "original_payout_id"?: ((string) | (null));
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "payout_id"?: ((string) | (null));
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "reversed_by_payout_id"?: ((string) | (null));
+            "statement_descriptor"?: ((string) | (null));
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout.canceled";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "created_by"?: ResourceReference;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "arrival_date"?: ((string) | (null));
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "created_by"?: ((ResourceReferencePreviousAttributes) | (null));
+            "currency"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            "failure_message"?: ((string) | (null));
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "original_payout_id"?: ((string) | (null));
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "payout_id"?: ((string) | (null));
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "reversed_by_payout_id"?: ((string) | (null));
+            "statement_descriptor"?: ((string) | (null));
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout.canceled";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout.canceled";
+});
 /**
  * The `payout.canceled` webhook payload for the `installed_merchants` event source. Fields shared
  * by partner webhook payloads.
@@ -18602,531 +19442,3 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
 });
 export type PayoutsCancelParams = (InputValue<CancelPayoutRequestInput>);
 export type PayoutsCreateParams = (InputValue<CreatePayoutRequestInput>);
-export type PayoutsGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: original_payout,
-     * payout_destination, reversed_by_payout. Expansion requires money_movement.payouts.read plus
-     * the read scope for each expanded resource. Limits: at most 10 unique expand paths per
-     * request. [] enum: "original_payout", "payout_destination", "reversed_by_payout". Value enum:
-     * "original_payout", "payout_destination", "reversed_by_payout". anyOf[1] (Value): Array of
-     * string. [] enum: "original_payout", "payout_destination", "reversed_by_payout". anyOf[1][]
-     * (Value): string. Value enum: "original_payout", "payout_destination", "reversed_by_payout".
-     * anyOf[2] (Value): string. Value enum: "original_payout", "payout_destination",
-     * "reversed_by_payout".
-     */
-    "expand"?: InputValue<("original_payout" | "payout_destination" | "reversed_by_payout")
-        | readonly ("original_payout" | "payout_destination" | "reversed_by_payout")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PayoutsListParams = {
-    /**
-     * Filter by the original Idempotency-Key within the authenticated merchant and environment.
-     * Matching is exact and case-sensitive. Returns current authorized payouts, not the recorded
-     * response. Partner app installs cannot create payouts. A match can show `idempotency_key:
-     * null` when that request sent no key, Flint created the resource, the reader isn't the caller
-     * that created it (another app install, a buyer, or the merchant reading an app's or buyer's
-     * record), or the caller that created an older record is unknown. minLength: 1. maxLength:
-     * 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
-    "currency"?: InputValue<string>;
-    /**
-     * Include related objects in the response. Supported expansions: original_payout,
-     * payout_destination, reversed_by_payout. Include the requested related resources using scoped
-     * batch reads for this page. Each relationship requires its existing target read scopes.
-     * Expansion changes the representation without changing pagination tokens. Limits: at most 10
-     * unique expand paths per request. [] enum: "original_payout", "payout_destination",
-     * "reversed_by_payout". Value enum: "original_payout", "payout_destination",
-     * "reversed_by_payout". anyOf[1] (Value): Array of string. [] enum: "original_payout",
-     * "payout_destination", "reversed_by_payout". anyOf[1][] (Value): string. Value enum:
-     * "original_payout", "payout_destination", "reversed_by_payout". anyOf[2] (Value): string.
-     * Value enum: "original_payout", "payout_destination", "reversed_by_payout".
-     */
-    "expand"?: InputValue<("original_payout" | "payout_destination" | "reversed_by_payout")
-        | readonly ("original_payout" | "payout_destination" | "reversed_by_payout")[]>;
-    /**
-     * Filter recorded payouts by method. Flint sends only standard payouts. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "standard", "instant", "other". Value
-     * enum: "standard", "instant", "other". anyOf[1] (Value): Array of string. minItems: 1. []
-     * enum: "standard", "instant", "other". anyOf[1][] (Value): string. Value enum: "standard",
-     * "instant", "other". anyOf[2] (Value): string. Value enum: "standard", "instant", "other".
-     */
-    "method"?: InputValue<("standard" | "instant" | "other") | readonly ("standard" | "instant" | "other")[]>;
-    /**
-     * Filter by money movement direction. Omit it to list both directions. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "outbound", "inbound". Value enum:
-     * "outbound", "inbound". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "outbound",
-     * "inbound". anyOf[1][] (Value): string. Value enum: "outbound", "inbound". anyOf[2] (Value):
-     * string. Value enum: "outbound", "inbound".
-     */
-    "direction"?: InputValue<("outbound" | "inbound") | readonly ("outbound" | "inbound")[]>;
-    /**
-     * Optional Flint balance source type filter. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "card", "bank_account". Value enum: "card", "bank_account".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "card", "bank_account". anyOf[1][]
-     * (Value): string. Value enum: "card", "bank_account". anyOf[2] (Value): string. Value enum:
-     * "card", "bank_account".
-     */
-    "balance_source_type"?: InputValue<("card" | "bank_account") | readonly ("card" | "bank_account")[]>;
-    /**
-     * Optional payout destination ID filter. pattern: ^pdest_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
-     */
-    "payout_destination_id"?: InputValue<string>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Search across payout ID, external reference ID, description, statement descriptor, and bank
-     * trace number (trace_id.value). Text fields match any part of the value, and %, _ and \ are
-     * ordinary characters, not wildcards. IDs match from the start and need the type prefix, such
-     * as po_01.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Inclusive lower bound on amount_money.amount. Requires currency. Format: int64. minimum: 1.
-     * Example: 500.
-     */
-    "min_amount"?: InputValue<number>;
-    /**
-     * Inclusive upper bound on amount_money.amount. Requires currency. Format: int64. minimum: 1.
-     * Example: 500.
-     */
-    "max_amount"?: InputValue<number>;
-    /**
-     * Optional payout status filter. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "pending", "in_transit", "succeeded", "failed", "canceled". Value enum:
-     * "pending", "in_transit", "succeeded", "failed", "canceled". anyOf[1] (Value): Array of
-     * string. minItems: 1. [] enum: "pending", "in_transit", "succeeded", "failed", "canceled".
-     * anyOf[1][] (Value): string. Value enum: "pending", "in_transit", "succeeded", "failed",
-     * "canceled". anyOf[2] (Value): string. Value enum: "pending", "in_transit", "succeeded",
-     * "failed", "canceled".
-     */
-    "status"?: InputValue<("pending" | "in_transit" | "succeeded" | "failed" | "canceled")
-        | readonly ("pending" | "in_transit" | "succeeded" | "failed" | "canceled")[]>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Inclusive lower bound on arrival_date at midnight UTC. Use YYYY-MM-DD. Format: date.
-     * Example: "2026-08-02".
-     */
-    "arrival_date_from"?: InputValue<string>;
-    /**
-     * Exclusive upper bound on arrival_date at midnight UTC. Use YYYY-MM-DD. Format: date.
-     * Example: "2026-08-02".
-     */
-    "arrival_date_to"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * Client-side action required before continuing a payment. Resume an order through PayOrder with
- * order_payment_attempt_id, or continue a standalone PaymentIntent through its confirm endpoint
- * without a replacement credential.
- */
-export type PendingPaymentAction = {
-    /**
-     * Product-level action type. payment_authentication applies to a payment leg;
-     * payment_method_authentication applies to saving a future-billing payment method.
-     * card_presentment means present the card on the Tap to Pay reader in your app. Value enum:
-     * "payment_authentication", "payment_method_authentication", "card_presentment".
-     */
-    "action_type": "payment_authentication" | "payment_method_authentication" | "card_presentment" | (string & {});
-    /**
-     * How to finish this step before continuing through Flint. Flint's API returns a Stripe client
-     * secret only for client_action_type stripe. The url branch carries a bearer URL; Stripe's
-     * authentication page receives what it needs to run the challenge. How to finish a payment
-     * step. Flint's API returns a Stripe client secret only for client_action_type stripe. With
-     * url, Stripe's authentication page receives what it needs to run the challenge, including the
-     * client secret for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't
-     * approve, Flint doesn't count the charge, returns it to the buyer, and the payment intent
-     * ends canceled with cancellation_reason payment_returned.
-     */
-    "client_action": PaymentClientAction;
-    /**
-     * When this step stops working. For a standalone payment intent, 12 hours after the step was
-     * created; for an order payment, when its attempt is canceled. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Stable Flint action ID. Use this to deduplicate a repeated action projection while resuming
-     * an attempt. Example: "pendact_01KEZF7C00SVMRXWKVZX6R9822".
-     */
-    "pending_action_id": string;
-    /**
-     * The attempt subject that requires client action. Exactly one of payment_intent or
-     * setup_payment_source is present. Typed subject for a pending order payment action. Exactly
-     * one subject is present.
-     */
-    "subject": PendingPaymentActionSubject;
-};
-/** The payment intent that needs buyer authentication in a pending payment action. */
-export type PendingPaymentActionPaymentIntentSubject = {
-    /**
-     * ID of the payment intent that needs the buyer's action. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id": string;
-};
-export type PendingPaymentActionPaymentIntentSubjectPreviousAttributes = {
-    /**
-     * ID of the payment intent that needs the buyer's action. anyOf[1] (Value): string. ID of the
-     * payment intent that needs the buyer's action. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * anyOf[2] (Value): null.
-     */
-    "payment_intent_id"?: ((string) | (null));
-};
-export type PendingPaymentActionPreviousAttributes = {
-    /**
-     * Product-level action type. payment_authentication applies to a payment leg;
-     * payment_method_authentication applies to saving a future-billing payment method.
-     * card_presentment means present the card on the Tap to Pay reader in your app. Value enum:
-     * "payment_authentication", "payment_method_authentication", "card_presentment". anyOf[1]
-     * (Value): string. Product-level action type. payment_authentication applies to a payment leg;
-     * payment_method_authentication applies to saving a future-billing payment method.
-     * card_presentment means present the card on the Tap to Pay reader in your app. Value enum:
-     * "payment_authentication", "payment_method_authentication", "card_presentment". anyOf[2]
-     * (Value): null.
-     */
-    "action_type"?: (("payment_authentication" | "payment_method_authentication" | "card_presentment" | (string & {}))
-        | (null));
-    /**
-     * How to finish this step before continuing through Flint. Flint's API returns a Stripe client
-     * secret only for client_action_type stripe. The url branch carries a bearer URL; Stripe's
-     * authentication page receives what it needs to run the challenge. anyOf[1] (Value): {@link
-     * PaymentClientActionPreviousAttributes}. How to finish a payment step. Flint's API returns a
-     * Stripe client secret only for client_action_type stripe. With url, Stripe's authentication
-     * page receives what it needs to run the challenge, including the client secret for hosted
-     * 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint doesn't
-     * count the charge, returns it to the buyer, and the payment intent ends canceled with
-     * cancellation_reason payment_returned. anyOf[2] (Value): null.
-     */
-    "client_action"?: ((PaymentClientActionPreviousAttributes) | (null) | (unknown));
-    /**
-     * When this step stops working. For a standalone payment intent, 12 hours after the step was
-     * created; for an order payment, when its attempt is canceled. anyOf[1] (Value): string. When
-     * this step stops working. For a standalone payment intent, 12 hours after the step was
-     * created; for an order payment, when its attempt is canceled. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * Stable Flint action ID. Use this to deduplicate a repeated action projection while resuming
-     * an attempt. anyOf[1] (Value): string. Stable Flint action ID. Use this to deduplicate a
-     * repeated action projection while resuming an attempt. Example:
-     * "pendact_01KEZF7C00SVMRXWKVZX6R9822". anyOf[2] (Value): null.
-     */
-    "pending_action_id"?: ((string) | (null));
-    /**
-     * The attempt subject that requires client action. Exactly one of payment_intent or
-     * setup_payment_source is present. anyOf[1] (Value): {@link
-     * PendingPaymentActionSubjectPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subject"?: ((PendingPaymentActionSubjectPreviousAttributes) | (null));
-};
-/** The payment method setup that needs buyer authentication in a pending payment action. */
-export type PendingPaymentActionSetupPaymentSourceSubject = {
-    /**
-     * ID of the payment method being saved, which needs the buyer's authentication first. Example:
-     * "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     */
-    "payment_method_id": string;
-};
-export type PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes = {
-    /**
-     * ID of the payment method being saved, which needs the buyer's authentication first. anyOf[1]
-     * (Value): string. ID of the payment method being saved, which needs the buyer's
-     * authentication first. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
-     */
-    "payment_method_id"?: ((string) | (null));
-};
-/** Typed subject for a pending order payment action. Exactly one subject is present. */
-export type PendingPaymentActionSubject = {
-    /**
-     * PaymentIntent that requires buyer authentication or card presentment. It can be a standalone
-     * intent or an order-owned payment leg. The payment intent that needs buyer authentication in
-     * a pending payment action.
-     */
-    "payment_intent"?: PendingPaymentActionPaymentIntentSubject;
-    /**
-     * Future-billing payment method setup that requires buyer authentication. The payment method
-     * setup that needs buyer authentication in a pending payment action.
-     */
-    "setup_payment_source"?: PendingPaymentActionSetupPaymentSourceSubject;
-};
-export type PendingPaymentActionSubjectPreviousAttributes = {
-    /**
-     * PaymentIntent that requires buyer authentication or card presentment. It can be a standalone
-     * intent or an order-owned payment leg. anyOf[1] (Value): {@link
-     * PendingPaymentActionPaymentIntentSubjectPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "payment_intent"?: ((PendingPaymentActionPaymentIntentSubjectPreviousAttributes) | (null));
-    /**
-     * Future-billing payment method setup that requires buyer authentication. anyOf[1] (Value):
-     * {@link PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "setup_payment_source"?: ((PendingPaymentActionSetupPaymentSourceSubjectPreviousAttributes) | (null));
-};
-/**
- * Pickup details. For a pickup that checkout creates, location_name, address, and instructions
- * name the store the buyer chose and the delivery method's pickup instructions. The note the buyer
- * left for the store is in recipient.instructions.
- */
-export type PickupFulfillmentDetails = {
-    /**
-     * Address where the buyer collects the order. A postal address. Every address has country.
-     * Addresses Flint checked as complete (customer and saved addresses, merchant, location,
-     * invoice, order delivery destination, tax identity, fulfillment recipient and pickup
-     * addresses) always have line1 and city, and US ones always have state and postal_code.
-     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
-     * was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /** Instructions specific to curbside handoff. maxLength: 2048. */
-    "curbside_instructions"?: string;
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "customer_arrived_at"?: string;
-    /** Pickup instructions for the buyer, such as where to go on arrival. */
-    "instructions"?: string;
-    /** Name of the store or place where the buyer collects the order. */
-    "location_name"?: string;
-    /**
-     * When the recipient collected the items, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "picked_up_at"?: string;
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "pickup_due_at"?: string;
-    /**
-     * How the buyer collects the items, such as in store or curbside. Value enum: "in_store",
-     * "curbside", "locker", "other".
-     */
-    "pickup_mode"?: "in_store" | "curbside" | "locker" | "other" | (string & {});
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400.
-     */
-    "pickup_window_duration_seconds"?: number;
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * Format: int64. minimum: 0. maximum: 86400.
-     */
-    "prep_time_duration_seconds"?: number;
-    /**
-     * When the items became ready for pickup, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "ready_at"?: string;
-    /** Timezone used to display the pickup window. Uses an IANA time zone name. */
-    "timezone"?: string;
-    /**
-     * Buyer vehicle description used for curbside handoff. Omitted for a checkout session
-     * credential that doesn't act for the customer the buyer verified. maxLength: 500.
-     */
-    "vehicle_description"?: string;
-    /**
-     * End of the promised pickup window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string;
-    /**
-     * Start of the promised pickup window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string;
-};
-export type PickupFulfillmentDetailsPreviousAttributes = {
-    /**
-     * Address where the buyer collects the order. anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * Instructions specific to curbside handoff. anyOf[1] (Value): string. Instructions specific
-     * to curbside handoff. maxLength: 2048. anyOf[2] (Value): null.
-     */
-    "curbside_instructions"?: ((string) | (null));
-    /**
-     * Buyer-reported arrival time for curbside or counter pickup. anyOf[1] (Value): string.
-     * Buyer-reported arrival time for curbside or counter pickup. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "customer_arrived_at"?: ((string) | (null));
-    /**
-     * Pickup instructions for the buyer, such as where to go on arrival. anyOf[1] (Value): string.
-     * Pickup instructions for the buyer, such as where to go on arrival. anyOf[2] (Value): null.
-     */
-    "instructions"?: ((string) | (null));
-    /**
-     * Name of the store or place where the buyer collects the order. anyOf[1] (Value): string.
-     * Name of the store or place where the buyer collects the order. anyOf[2] (Value): null.
-     */
-    "location_name"?: ((string) | (null));
-    /**
-     * When the recipient collected the items, in RFC3339 format. anyOf[1] (Value): string. When
-     * the recipient collected the items, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "picked_up_at"?: ((string) | (null));
-    /**
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. anyOf[1] (Value): string.
-     * Time by which the buyer should collect the order. Passing it does not change status or emit
-     * an event automatically; the merchant decides how to follow up. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "pickup_due_at"?: ((string) | (null));
-    /**
-     * How the buyer collects the items, such as in store or curbside. Value enum: "in_store",
-     * "curbside", "locker", "other". anyOf[1] (Value): string. How the buyer collects the items,
-     * such as in store or curbside. Value enum: "in_store", "curbside", "locker", "other".
-     * anyOf[2] (Value): null.
-     */
-    "pickup_mode"?: (("in_store" | "curbside" | "locker" | "other" | (string & {})) | (null));
-    /**
-     * Width of the promised pickup window, from 0 to 86400 seconds. anyOf[1] (Value): integer.
-     * Width of the promised pickup window, from 0 to 86400 seconds. Format: int64. minimum: 0.
-     * maximum: 86400. anyOf[2] (Value): null.
-     */
-    "pickup_window_duration_seconds"?: ((number) | (null));
-    /**
-     * Expected preparation time for restaurant and made-to-order pickup, from 0 to 86400 seconds.
-     * anyOf[1] (Value): integer. Expected preparation time for restaurant and made-to-order
-     * pickup, from 0 to 86400 seconds. Format: int64. minimum: 0. maximum: 86400. anyOf[2]
-     * (Value): null.
-     */
-    "prep_time_duration_seconds"?: ((number) | (null));
-    /**
-     * When the items became ready for pickup, in RFC3339 format. anyOf[1] (Value): string. When
-     * the items became ready for pickup, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "ready_at"?: ((string) | (null));
-    /**
-     * Timezone used to display the pickup window. Uses an IANA time zone name. anyOf[1] (Value):
-     * string. Timezone used to display the pickup window. Uses an IANA time zone name. anyOf[2]
-     * (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-    /**
-     * Buyer vehicle description used for curbside handoff. Omitted for a checkout session
-     * credential that doesn't act for the customer the buyer verified. anyOf[1] (Value): string.
-     * Buyer vehicle description used for curbside handoff. Omitted for a checkout session
-     * credential that doesn't act for the customer the buyer verified. maxLength: 500. anyOf[2]
-     * (Value): null.
-     */
-    "vehicle_description"?: ((string) | (null));
-    /**
-     * End of the promised pickup window, in RFC3339 format. anyOf[1] (Value): string. End of the
-     * promised pickup window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "window_end_at"?: ((string) | (null));
-    /**
-     * Start of the promised pickup window, in RFC3339 format. anyOf[1] (Value): string. Start of
-     * the promised pickup window, in RFC3339 format. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "window_start_at"?: ((string) | (null));
-};
-/** The request body for: Place checkout session on account. */
-export type PlaceCheckoutSessionOnAccountRequest = {
-    /**
-     * The outstanding amount the buyer approved. If the amount or currency has changed, refresh
-     * the order before trying again. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "expected_outstanding_money"?: MoneyValue;
-    /**
-     * Apply the placement only if the checkout session still has this version. Format: int64.
-     * minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The buyer's purchase order number. Omit it to use the checkout's po_number custom field
-     * answer, if present. minLength: 1. maxLength: 255.
-     */
-    "po_number"?: string;
-};
-/** The request body for: Place checkout session on account. */
-export type PlaceCheckoutSessionOnAccountRequestInput = {
-    /**
-     * The outstanding amount the buyer approved. If the amount or currency has changed, refresh
-     * the order before trying again. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "expected_outstanding_money"?: MoneyValueInput;
-    /**
-     * Apply the placement only if the checkout session still has this version. Format: int64.
-     * minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The buyer's purchase order number. Omit it to use the checkout's po_number custom field
-     * answer, if present. minLength: 1. maxLength: 255.
-     */
-    "po_number"?: string;
-};

@@ -1,1 +1,1 @@
-{"shared":"OrderTaxComponentRequest","dependencies":["MoneyValue","OrderTaxComponentRequest","OrderTaxJurisdictionRequest","SharedCodec229"]}
+{"shared":"OrderTaxComponentRequest","dependencies":["MoneyValue","OrderTaxComponentRequest","OrderTaxJurisdictionRequest","SharedCodec47"]}

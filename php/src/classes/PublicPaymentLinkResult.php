@@ -16,12 +16,13 @@ namespace Flint;
  * @property-read string $resolution_context
  * @property-read string $resolution_context_expires_at
  * @property-read ?list<PublicResolvedLineItemInfo> $resolved_line_items
+ * @property-read ?string $sale_prices_expires_at
  * @property-read ?string $sale_prices_refresh_at
  * @property-read bool $show_flint_mark
  * @property-read ?PaymentLinkSubscriptionPreview $subscription_preview
  * Presence-aware response; omitted optional fields return null. */
 final class PublicPaymentLinkResult extends Model {
-    /** @param array{'checkout_start_due_at': string, 'checkout_theme'?: mixed, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: mixed, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'payment_link': mixed, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string, 'resolved_line_items'?: list<mixed>, 'sale_prices_refresh_at'?: string, 'show_flint_mark': bool, 'subscription_preview'?: mixed, ...}|object $values */
+    /** @param array{'checkout_start_due_at': string, 'checkout_theme'?: mixed, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: mixed, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'payment_link': mixed, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string, 'resolved_line_items'?: list<mixed>, 'sale_prices_expires_at'?: string, 'sale_prices_refresh_at'?: string, 'show_flint_mark': bool, 'subscription_preview'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicPaymentLinkResult')); }
     /** Start a new checkout before this instant. At or after it, read the public payment link again for a new resolution_context; its credential expiry is resolution_context_expires_at. Format: date-time.
      * @return string
@@ -93,6 +94,11 @@ final class PublicPaymentLinkResult extends Model {
      */
     public function getResolvedLineItems(): ?array { return $this->get('resolved_line_items'); }
     public function hasResolvedLineItems(): bool { return $this->has('resolved_line_items'); }
+    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time.
+     * @return ?string
+     */
+    public function getSalePricesExpiresAt(): ?string { return $this->get('sale_prices_expires_at'); }
+    public function hasSalePricesExpiresAt(): bool { return $this->has('sale_prices_expires_at'); }
     /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time.
      * @return ?string
      */

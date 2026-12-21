@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# ConfirmCustomerVerificationRequest to CreateDeliveryMethodRequestShipmentInput
+# CollectInvoiceResponse to CreateDeliveryFulfillmentDetails
 
+- [CollectInvoiceResponse](CollectInvoiceResponse.md)
+- [CollectInvoiceResult](CollectInvoiceResult.md)
+- [CommitInventoryReservationRequest](CommitInventoryReservationRequest.md)
+- [CommitInventoryReservationRequestInput](CommitInventoryReservationRequestInput.md)
+- [CompleteFulfillmentRequest](CompleteFulfillmentRequest.md)
+- [CompleteFulfillmentRequestInput](CompleteFulfillmentRequestInput.md)
+- [CompleteReturnRequest](CompleteReturnRequest.md)
+- [CompleteReturnRequestInput](CompleteReturnRequestInput.md)
+- [ConfigurationVersionRequestInput](ConfigurationVersionRequestInput.md)
+- [ConfirmCheckoutSessionCustomerVerificationRequest](ConfirmCheckoutSessionCustomerVerificationRequest.md)
+- [ConfirmCheckoutSessionCustomerVerificationRequestInput](ConfirmCheckoutSessionCustomerVerificationRequestInput.md)
 - [ConfirmCustomerVerificationRequest](ConfirmCustomerVerificationRequest.md)
 - [ConfirmCustomerVerificationRequestInput](ConfirmCustomerVerificationRequestInput.md)
 - [ConfirmEmailChangeRequest](ConfirmEmailChangeRequest.md)
@@ -91,15 +102,4 @@
 - [CreateCustomerVerificationRequest](CreateCustomerVerificationRequest.md)
 - [CreateCustomerVerificationRequestInput](CreateCustomerVerificationRequestInput.md)
 - [CreateDeliveryFulfillmentDetails](CreateDeliveryFulfillmentDetails.md)
-- [CreateDeliveryFulfillmentDetailsInput](CreateDeliveryFulfillmentDetailsInput.md)
-- [CreateDeliveryLocationSetRequest](CreateDeliveryLocationSetRequest.md)
-- [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
-- [CreateDeliveryMethodRequest](CreateDeliveryMethodRequest.md)
-- [CreateDeliveryMethodRequestInput](CreateDeliveryMethodRequestInput.md)
-- [CreateDeliveryMethodRequestLocalDelivery](CreateDeliveryMethodRequestLocalDelivery.md)
-- [CreateDeliveryMethodRequestLocalDeliveryInput](CreateDeliveryMethodRequestLocalDeliveryInput.md)
-- [CreateDeliveryMethodRequestPickup](CreateDeliveryMethodRequestPickup.md)
-- [CreateDeliveryMethodRequestPickupInput](CreateDeliveryMethodRequestPickupInput.md)
-- [CreateDeliveryMethodRequestShipment](CreateDeliveryMethodRequestShipment.md)
-- [CreateDeliveryMethodRequestShipmentInput](CreateDeliveryMethodRequestShipmentInput.md)
 

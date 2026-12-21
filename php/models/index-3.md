@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# BuyerRefundListResponseInput to CapturePaymentIntentRequestInput
+# BuyerPaymentIntentListResponseInput to CancelPayoutRequestInput
 
+- [BuyerPaymentIntentListResponseInput](BuyerPaymentIntentListResponseInput.md)
+- [BuyerPaymentIntentResponseInput](BuyerPaymentIntentResponseInput.md)
+- [BuyerPaymentMethodInput](BuyerPaymentMethodInput.md)
+- [BuyerPaymentMethodListResponseInput](BuyerPaymentMethodListResponseInput.md)
+- [BuyerPaymentMethodResponseInput](BuyerPaymentMethodResponseInput.md)
+- [BuyerPaymentMethodWithSetupInput](BuyerPaymentMethodWithSetupInput.md)
+- [BuyerPaymentRefundInput](BuyerPaymentRefundInput.md)
+- [BuyerPaymentRefundPreviousAttributesInput](BuyerPaymentRefundPreviousAttributesInput.md)
+- [BuyerPricePreviewInput](BuyerPricePreviewInput.md)
+- [BuyerPricePreviewLineInput](BuyerPricePreviewLineInput.md)
+- [BuyerPricePreviewResponseInput](BuyerPricePreviewResponseInput.md)
+- [BuyerRefundInput](BuyerRefundInput.md)
 - [BuyerRefundListResponseInput](BuyerRefundListResponseInput.md)
 - [BuyerRefundResponseInput](BuyerRefundResponseInput.md)
 - [BuyerRememberedBuyerInput](BuyerRememberedBuyerInput.md)
@@ -90,16 +102,4 @@
 - [CancelOrderPaymentAttemptResultInput](CancelOrderPaymentAttemptResultInput.md)
 - [CancelPaymentIntentRequestInput](CancelPaymentIntentRequestInput.md)
 - [CancelPayoutRequestInput](CancelPayoutRequestInput.md)
-- [CancelReturnDispositionRequestInput](CancelReturnDispositionRequestInput.md)
-- [CancelReturnDispositionResponseInput](CancelReturnDispositionResponseInput.md)
-- [CancelReturnLineItemRequestInput](CancelReturnLineItemRequestInput.md)
-- [CancelReturnLineItemResponseInput](CancelReturnLineItemResponseInput.md)
-- [CancelReturnRequestInput](CancelReturnRequestInput.md)
-- [CancelReturnResolutionRequestInput](CancelReturnResolutionRequestInput.md)
-- [CancelReturnResolutionResponseInput](CancelReturnResolutionResponseInput.md)
-- [CancelReturnResponseInput](CancelReturnResponseInput.md)
-- [CancelSubscriptionRequestInput](CancelSubscriptionRequestInput.md)
-- [CapabilityReadinessInput](CapabilityReadinessInput.md)
-- [CapabilityReadinessPreviousAttributesInput](CapabilityReadinessPreviousAttributesInput.md)
-- [CapturePaymentIntentRequestInput](CapturePaymentIntentRequestInput.md)
 

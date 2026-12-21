@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# InvoicePaymentAttemptListResponse to InvoiceScheduleEntryWriteInstallment
+# InvoicePartiallyPaidInstalledMerchantsEvent to InvoiceScheduleDueWriteDateInput
 
+- [InvoicePartiallyPaidInstalledMerchantsEvent](InvoicePartiallyPaidInstalledMerchantsEvent.md)
+- [InvoicePartiallyPaidMerchantEvent](InvoicePartiallyPaidMerchantEvent.md)
+- [InvoicePartiallyRefundedInstalledMerchantsEvent](InvoicePartiallyRefundedInstalledMerchantsEvent.md)
+- [InvoicePartiallyRefundedMerchantEvent](InvoicePartiallyRefundedMerchantEvent.md)
+- [InvoicePaymentAttempt](InvoicePaymentAttempt.md)
+- [InvoicePaymentAttemptCanceledInstalledMerchantsEvent](InvoicePaymentAttemptCanceledInstalledMerchantsEvent.md)
+- [InvoicePaymentAttemptCanceledMerchantEvent](InvoicePaymentAttemptCanceledMerchantEvent.md)
+- [InvoicePaymentAttemptExpiredInstalledMerchantsEvent](InvoicePaymentAttemptExpiredInstalledMerchantsEvent.md)
+- [InvoicePaymentAttemptExpiredMerchantEvent](InvoicePaymentAttemptExpiredMerchantEvent.md)
+- [InvoicePaymentAttemptFailedInstalledMerchantsEvent](InvoicePaymentAttemptFailedInstalledMerchantsEvent.md)
+- [InvoicePaymentAttemptFailedMerchantEvent](InvoicePaymentAttemptFailedMerchantEvent.md)
 - [InvoicePaymentAttemptListResponse](InvoicePaymentAttemptListResponse.md)
 - [InvoicePaymentAttemptProcessingInstalledMerchantsEvent](InvoicePaymentAttemptProcessingInstalledMerchantsEvent.md)
 - [InvoicePaymentAttemptProcessingMerchantEvent](InvoicePaymentAttemptProcessingMerchantEvent.md)
@@ -91,15 +102,4 @@
 - [InvoiceScheduleDueWriteAtIssue](InvoiceScheduleDueWriteAtIssue.md)
 - [InvoiceScheduleDueWriteAtIssueInput](InvoiceScheduleDueWriteAtIssueInput.md)
 - [InvoiceScheduleDueWriteDateInput](InvoiceScheduleDueWriteDateInput.md)
-- [InvoiceScheduleDueWriteInvoiceDueDate](InvoiceScheduleDueWriteInvoiceDueDate.md)
-- [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
-- [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
-- [InvoiceScheduleEntryPreviousAttributes](InvoiceScheduleEntryPreviousAttributes.md)
-- [InvoiceScheduleEntryWrite](InvoiceScheduleEntryWrite.md)
-- [InvoiceScheduleEntryWriteInput](InvoiceScheduleEntryWriteInput.md)
-- [InvoiceScheduleEntryWriteBalance](InvoiceScheduleEntryWriteBalance.md)
-- [InvoiceScheduleEntryWriteBalanceInput](InvoiceScheduleEntryWriteBalanceInput.md)
-- [InvoiceScheduleEntryWriteDeposit](InvoiceScheduleEntryWriteDeposit.md)
-- [InvoiceScheduleEntryWriteDepositInput](InvoiceScheduleEntryWriteDepositInput.md)
-- [InvoiceScheduleEntryWriteInstallment](InvoiceScheduleEntryWriteInstallment.md)
 

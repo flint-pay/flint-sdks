@@ -17,7 +17,7 @@ The current result for one record submitted to an import.
 | `outcome` | Optional | string | Whether this entry created or matched a record. Present on a successful entry. Values: `"created"`, `"existing"`. |
 | `position` | Required | integer | The zero-based submission order within the import. Format: `int32`. |
 | `processed_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `removal` | Required | [ImportEntryRemoval](../models/ImportEntryRemoval.md#importentryremoval) or null | The record removal result. Null when Flint has yet to check the entry. |
+| `removal` | Optional | [ImportEntryRemoval](../models/ImportEntryRemoval.md#importentryremoval) or null | The record removal result. Null when Flint has yet to check the entry. |
 | `resource` | Optional | [ResourceReference](../models/ResourceReference.md#resourcereference) | The record this entry created or matched. Can also be present when a product was created but its opening stock failed. A reference to the record associated with an import entry. `resource`: [field definitions](../models/ImportEntry.md#importentryresource). |
 | `source_reference` | Required | string or null | The supplied reference to the source row. Null when the caller omitted the reference. |
 | `status` | Required | string | The current state of the entry. Values: `"pending"`, `"succeeded"`, `"failed"`, `"canceled"`. |

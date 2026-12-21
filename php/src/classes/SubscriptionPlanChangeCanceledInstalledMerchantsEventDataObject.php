@@ -378,7 +378,7 @@ final class SubscriptionPlanChangeCanceledInstalledMerchantsEventDataObject exte
      */
     public function getResumeRequestedAt(): string|null { return $this->get('resume_requested_at'); }
     public function hasResumeRequestedAt(): bool { return $this->has('resume_requested_at'); }
-    /** When the scheduled cancellation takes effect: trial_end_at while trialing, current_period_end_at while active, or next_retry_at while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. Format: date-time.
+    /** When the scheduled cancellation takes effect. This is trial_end_at while trialing, current_period_end_at while active, or the automatic retry date that the cancellation replaced while past_due. Paid deliveries extend it to the last paid delivery when it is later. Null when cancel_at_period_end is false or no cancellation time is available. Format: date-time.
      * @return string|null
      */
     public function getScheduledCancelAt(): string|null { return $this->get('scheduled_cancel_at'); }

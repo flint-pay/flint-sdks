@@ -97,7 +97,7 @@ Body model: [CollectInvoiceRequestInput](../models/CollectInvoiceRequestInput.md
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `invoice_schedule_entry_id` | Optional | string | Optional. The schedule entry to collect. Use currently_due_schedule_entry_id to identify the selected entry. Omit this field to collect that entry. Not allowed on an invoice without a schedule. minLength: `1`. |
+| `invoice_schedule_entry_id` | Optional | string | The schedule entry to collect, identified by currently_due_schedule_entry_id. On an open order, send this field explicitly to collect a later entry while an earlier payment is under verification. Otherwise, omitting it collects the entry that is currently due. Omit it for invoices without a schedule. minLength: `1`. |
 | `payment_method_id` | Optional | string | Optional. The customer's saved payment method to charge. Omit it to charge the invoice's `collection.payment_method_id`. The method must be active, belong to the invoice's customer, allow charges without the buyer present, and be a payment option the invoice allows. If the invoice has no method either, the request is refused. Only invoices collected automatically can be collected this way. minLength: `1`. |
 
 #### Response

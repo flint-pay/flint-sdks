@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# CreditNoteCreatedInstalledMerchantsEvent to CustomerVerification
+# CreditNoteBalanceUpdatedInstalledMerchantsEvent to CustomerTaxExemptionCoveragePreviousAttributes
 
+- [CreditNoteBalanceUpdatedInstalledMerchantsEvent](CreditNoteBalanceUpdatedInstalledMerchantsEvent.md)
+- [CreditNoteBalanceUpdatedMerchantEvent](CreditNoteBalanceUpdatedMerchantEvent.md)
+- [CreditNoteCorrectionRequest](CreditNoteCorrectionRequest.md)
+- [CreditNoteCorrectionRequestAmount](CreditNoteCorrectionRequestAmount.md)
+- [CreditNoteCorrectionRequestAmountPreviousAttributes](CreditNoteCorrectionRequestAmountPreviousAttributes.md)
+- [CreditNoteCorrectionRequestAmountRequestInput](CreditNoteCorrectionRequestAmountRequestInput.md)
+- [CreditNoteCorrectionRequestModelInput](CreditNoteCorrectionRequestModelInput.md)
+- [CreditNoteCorrectionRequestPreviousAttributes](CreditNoteCorrectionRequestPreviousAttributes.md)
+- [CreditNoteCorrectionRequestQuantity](CreditNoteCorrectionRequestQuantity.md)
+- [CreditNoteCorrectionRequestQuantityPreviousAttributes](CreditNoteCorrectionRequestQuantityPreviousAttributes.md)
+- [CreditNoteCorrectionRequestQuantityRequestInput](CreditNoteCorrectionRequestQuantityRequestInput.md)
 - [CreditNoteCreatedInstalledMerchantsEvent](CreditNoteCreatedInstalledMerchantsEvent.md)
 - [CreditNoteCreatedMerchantEvent](CreditNoteCreatedMerchantEvent.md)
 - [CreditNoteIssueAllocationRequest](CreditNoteIssueAllocationRequest.md)
@@ -91,15 +102,4 @@
 - [CustomerTaxExemptionCoverageAllStatesPreviousAttributes](CustomerTaxExemptionCoverageAllStatesPreviousAttributes.md)
 - [CustomerTaxExemptionCoverageAllStatesRequestInput](CustomerTaxExemptionCoverageAllStatesRequestInput.md)
 - [CustomerTaxExemptionCoveragePreviousAttributes](CustomerTaxExemptionCoveragePreviousAttributes.md)
-- [CustomerTaxExemptionCoverageRequestInput](CustomerTaxExemptionCoverageRequestInput.md)
-- [CustomerTaxExemptionCoverageStates](CustomerTaxExemptionCoverageStates.md)
-- [CustomerTaxExemptionCoverageStatesPreviousAttributes](CustomerTaxExemptionCoverageStatesPreviousAttributes.md)
-- [CustomerTaxExemptionCoverageStatesRequestInput](CustomerTaxExemptionCoverageStatesRequestInput.md)
-- [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
-- [CustomerTaxExemptionResponse](CustomerTaxExemptionResponse.md)
-- [CustomerTaxID](CustomerTaxID.md)
-- [CustomerTaxIDPreviousAttributes](CustomerTaxIDPreviousAttributes.md)
-- [CustomerUpdatedInstalledMerchantsEvent](CustomerUpdatedInstalledMerchantsEvent.md)
-- [CustomerUpdatedMerchantEvent](CustomerUpdatedMerchantEvent.md)
-- [CustomerVerification](CustomerVerification.md)
 

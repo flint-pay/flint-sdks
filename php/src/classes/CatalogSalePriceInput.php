@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read bool $is_per_unit
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $original_price_money
  * @property-read bool $per_unit
  * @property-read list<string> $promotion_names
@@ -9,8 +10,14 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $sale_price_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class CatalogSalePriceInput extends Model {
-    /** @param array{'original_price_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'per_unit': bool, 'promotion_names': list<string>, 'quantity': int, 'sale_price_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'is_per_unit'?: bool, 'original_price_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'per_unit'?: bool, 'promotion_names': list<string>, 'quantity': int, 'sale_price_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CatalogSalePriceInput')); }
+    /** When true, multiply the preview by your line quantity if its current catalog unit price still matches original_price_money. When false, use it only for the given quantity and original price.
+     * @return bool
+     * @throws SdkError When is_per_unit is omitted; use hasIsPerUnit() or valueOrDefault().
+     */
+    public function getIsPerUnit(): bool { return $this->get('is_per_unit'); }
+    public function hasIsPerUnit(): bool { return $this->has('is_per_unit'); }
     /** Catalog price before automatic promotions for the given quantity. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When original_price_money is omitted; use hasOriginalPriceMoney() or valueOrDefault().

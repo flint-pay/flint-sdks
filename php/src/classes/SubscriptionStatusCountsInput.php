@@ -13,7 +13,7 @@ namespace Flint;
  * @property-read int $trialing_count
  * Presence-aware input; omitted fields throw when accessed. */
 final class SubscriptionStatusCountsInput extends Model {
-    /** @param array{'active_count': int, 'billing_hold_count': int, 'canceled_count': int, 'canceling_count': int, 'incomplete_count': int, 'past_due_count': int, 'paused_count': int, 'scheduled_count': int, 'trialing_count': int, ...}|object $values */
+    /** @param array{'active_count': int, 'billing_hold_count'?: int, 'canceled_count': int, 'canceling_count': int, 'incomplete_count': int, 'past_due_count': int, 'paused_count': int, 'scheduled_count': int, 'trialing_count': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SubscriptionStatusCountsInput')); }
     /** Active subscriptions across currencies, excluding subscriptions scheduled to cancel or on billing hold. Format: int64.
      * @return int

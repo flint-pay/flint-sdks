@@ -30,10 +30,7 @@ export type {
     PartnerAppInstall,
     PartnerAppInstallsRevokeParams,
     PartnerAppInstallWithEndedAccess,
-    PartnerAppInstallWithEndedAccessResponse,
-    PartnerAppPermissionManifestEntry,
-    PartnerAppMerchantReadiness,
-    PartnerAppMerchantReadinessAxis
+    PartnerAppInstallWithEndedAccessResponse
 } from '../declarations/types-54.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
@@ -43,7 +40,14 @@ export type { Credentials } from '../declarations/types-16.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { NextAction, MoneyValue } from '../declarations/types-49.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { PartnerEnvironmentGrant, PartnerEnvironmentGrantPaymentSplits, PartnerAppPlatformContact } from '../declarations/types-55.js';
+export type {
+    PartnerEnvironmentGrant,
+    PartnerAppPermissionManifestEntry,
+    PartnerAppMerchantReadiness,
+    PartnerAppMerchantReadinessAxis,
+    PartnerEnvironmentGrantPaymentSplits,
+    PartnerAppPlatformContact
+} from '../declarations/types-55.js';
 export type { PlatformFeeCap } from '../declarations/types-61.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface PartnerAppInstallsResource {

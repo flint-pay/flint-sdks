@@ -1,1 +1,1 @@
-{"shared":"ShopListing","dependencies":["MoneyValue","ProductPriceRange","ShopListing"]}
+{"shared":"ShopListing","dependencies":["Image","MoneyValue","ProductPriceRange","ShopListing"]}

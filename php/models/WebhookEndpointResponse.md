@@ -20,8 +20,8 @@ Resource, collection, or operation result returned by this request. A merchant w
 | --- | --- | --- | --- |
 | `api_version` | Required | string | A dated API version pins this endpoint. The value default follows the endpoint owner's merchant default at delivery time, including retries. Deliveries never use a newer version than the event's recorded version. |
 | `api_version_changed_at` | Optional | string | When api_version last changed. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `api_version_previous` | Optional | string | Version this endpoint used before its last upgrade. Present while a rollback is available. To roll back, send it as api_version. |
-| `api_version_rollback_expires_at` | Optional | string | When the rollback offer for api_version_previous ends. You can still set any supported version afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `api_version_previous` | Optional | string | The explicit version this endpoint used before its last upgrade. Present for up to 30 days while that version is supported. To roll back, send it as api_version. |
+| `api_version_rollback_expires_at` | Optional | string | When the 30-day rollback offer for api_version_previous expires. You can still set any supported version afterward. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `created_by` | Optional | [ResourceReference](../models/ResourceReference.md#resourcereference) | The API key, user, partner app, or workload identity that created this endpoint. An API key creator can belong to another mode, such as a live key that creates a sandbox endpoint. Absent when the creator is unavailable, including endpoints created before attribution was recorded. A reference to another resource by `resource_type` and `resource_id`. `created_by`: [field definitions](../models/WebhookEndpointWithSecretResponse.md#webhookendpointwithsecretresponsedatacreated_by). |
 | `description` | Optional | string | Your description of this endpoint. Omitted when none is set. |

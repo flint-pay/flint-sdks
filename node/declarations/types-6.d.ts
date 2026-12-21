@@ -1,19 +1,608 @@
-import type { MoneyValue } from './types-49.js';
+import type { ReadinessAction, ReadinessActionPreviousAttributes } from './types-65.js';
+import type { ReadinessRequirements, ReadinessRequirementsPreviousAttributes } from './types-66.js';
+import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-61.js';
+import type { SplitReversalRequest } from './types-75.js';
+import type { GiftCard } from './types-30.js';
+import type { GiftCardTransaction } from './types-32.js';
+import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateCategoryRequestInput } from './types-9.js';
-import type { DisputesAcceptParams } from './types-27.js';
+import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateCategoryRequestInput } from './types-82.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { ResponseMeta } from './types-68.js';
-import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityChangeLineItemRequestInput } from './types-78.js';
-import type { SubscriptionPlanChangeLineItemRequest, SubscriptionPlanChangeLineItemRequestInput } from './types-77.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
-import type { DeliveryInputRequirement, DeliveryInputRequirementPreviousAttributes } from './types-20.js';
-import type { DeliveryMerchantDiagnostic, DeliveryMerchantDiagnosticPreviousAttributes } from './types-21.js';
-import type { DeliveryQuoteChoiceGroupResource, DeliveryQuoteChoiceGroupResourcePreviousAttributes } from './types-24.js';
-import type { ExpandedCustomerSummary, ExpandedOrderSummary } from './types-28.js';
-import type { LicenseKeyRestriction } from './types-42.js';
+import type {
+    SubscriptionQuantityChangeLineItemRequest,
+    SubscriptionQuantityChangeLineItemRequestInput,
+    SubscriptionPlanChangeLineItemRequest,
+    SubscriptionPlanChangeLineItemRequestInput
+} from './types-78.js';
+import type { Address } from './types-0.js';
+import type {
+    CheckoutMarketingOptIn,
+    CheckoutMarketingOptInPatchRequest,
+    CheckoutMarketingOptInPatchRequestInput,
+    CheckoutMarketingOptInPreviousAttributes,
+    CheckoutMarketingOptInInput
+} from './types-7.js';
+import type { DeliveryInputRequirement, DeliveryMerchantDiagnostic } from './types-21.js';
+import type { DeliveryQuoteChoiceGroupResource } from './types-24.js';
+/** Merchant capability readiness for a payment or money movement capability. */
+export type CapabilityReadiness = {
+    /**
+     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
+     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
+     * part of the same blocked period. Omitted when the status is not blocked or the start is
+     * unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "blocked_since"?: string | null;
+    /**
+     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
+     * money movement capabilities describe payout and balance movement readiness. Value enum:
+     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
+     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
+     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
+     */
+    "capability": "accept_card_payments"
+        | "save_payment_methods"
+        | "accept_affirm_payments"
+        | "accept_ach_debit_payments"
+        | "receive_payouts"
+        | "create_standard_payouts"
+        | "manage_payout_destinations"
+        | "manage_payout_settings"
+        | "accept_apple_pay_payments"
+        | (string & {});
+    /**
+     * Product domain this capability belongs to: payments for payment acceptance or money_movement
+     * for balances and payouts. Value enum: "money_movement", "payments".
+     */
+    "domain": "money_movement" | "payments" | (string & {});
+    /**
+     * Actions that can remediate or refresh this capability when Flint can suggest one. []
+     * (Value): {@link ReadinessAction}. A step to advance readiness or complete a recommendation,
+     * with the party who takes it (`owner`) and any required fields.
+     */
+    "next_actions": Array<ReadinessAction>;
+    /**
+     * Merchant requirements that affect this capability. Account information requirements for a
+     * merchant, grouped as currently due, eventually due, past due, and pending verification.
+     */
+    "requirements": ReadinessRequirements;
+    /**
+     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
+     * "not_requested", "not_available".
+     */
+    "status": "ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {});
+    /**
+     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
+     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other".
+     */
+    "status_reason"?: "provisioning"
+        | "onboarding_not_started"
+        | "requirements_due"
+        | "requirements_past_due"
+        | "pending_verification"
+        | "account_rejected"
+        | "disabled_by_platform_policy"
+        | "billing_suspended"
+        | "platform_review"
+        | "processing_not_enabled"
+        | "platform_funding_unavailable"
+        | "tax_category_required"
+        | "service_unavailable"
+        | "payment_option_access_not_provisioned"
+        | "payment_option_activation_pending"
+        | "payment_option_not_in_plan"
+        | "payment_option_not_available"
+        | "payment_option_declined_by_processor"
+        | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
+        | "other"
+        | (string & {});
+};
+export type CapabilityReadinessPreviousAttributes = {
+    /**
+     * Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to
+     * the reason preserves the start. Flint may treat a brief unblock that it didn't publish as
+     * part of the same blocked period. Omitted when the status is not blocked or the start is
+     * unknown. anyOf[1] (Value): string. Start of the current continuous blocked period, as an RFC
+     * 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief
+     * unblock that it didn't publish as part of the same blocked period. Omitted when the status
+     * is not blocked or the start is unknown. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "blocked_since"?: ((string) | (null));
+    /**
+     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
+     * money movement capabilities describe payout and balance movement readiness. Value enum:
+     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
+     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
+     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
+     * anyOf[1] (Value): string. Flint-owned capability name. Payment capabilities describe
+     * transaction acceptance readiness; money movement capabilities describe payout and balance
+     * movement readiness. Value enum: "accept_card_payments", "save_payment_methods",
+     * "accept_affirm_payments", "accept_ach_debit_payments", "receive_payouts",
+     * "create_standard_payouts", "manage_payout_destinations", "manage_payout_settings",
+     * "accept_apple_pay_payments". anyOf[2] (Value): null.
+     */
+    "capability"?: (("accept_card_payments"
+        | "save_payment_methods"
+        | "accept_affirm_payments"
+        | "accept_ach_debit_payments"
+        | "receive_payouts"
+        | "create_standard_payouts"
+        | "manage_payout_destinations"
+        | "manage_payout_settings"
+        | "accept_apple_pay_payments"
+        | (string & {}))
+        | (null));
+    /**
+     * Product domain this capability belongs to: payments for payment acceptance or money_movement
+     * for balances and payouts. Value enum: "money_movement", "payments". anyOf[1] (Value):
+     * string. Product domain this capability belongs to: payments for payment acceptance or
+     * money_movement for balances and payouts. Value enum: "money_movement", "payments". anyOf[2]
+     * (Value): null.
+     */
+    "domain"?: (("money_movement" | "payments" | (string & {})) | (null));
+    /**
+     * Actions that can remediate or refresh this capability when Flint can suggest one. anyOf[1]
+     * (Value): Array of {@link ReadinessActionPreviousAttributes}. Actions that can remediate or
+     * refresh this capability when Flint can suggest one. anyOf[1][] (Value): {@link
+     * ReadinessActionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "next_actions"?: ((Array<ReadinessActionPreviousAttributes>) | (null));
+    /**
+     * Merchant requirements that affect this capability. anyOf[1] (Value): {@link
+     * ReadinessRequirementsPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "requirements"?: ((ReadinessRequirementsPreviousAttributes) | (null));
+    /**
+     * Current readiness status for this capability. Value enum: "ready", "pending", "blocked",
+     * "not_requested", "not_available". anyOf[1] (Value): string. Current readiness status for
+     * this capability. Value enum: "ready", "pending", "blocked", "not_requested",
+     * "not_available". anyOf[2] (Value): null.
+     */
+    "status"?: (("ready" | "pending" | "blocked" | "not_requested" | "not_available" | (string & {})) | (null));
+    /**
+     * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
+     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other". anyOf[1] (Value): string. Why readiness has its
+     * current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started,
+     * requirements_due, requirements_past_due and pending_verification, and platform_review when
+     * Flint pauses payments, payouts, or both for its own review. `null` when no reason applies.
+     * Value enum: "provisioning", "onboarding_not_started", "requirements_due",
+     * "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "payment_option_declined_by_processor",
+     * "capability_not_active", "payment_account_disconnected", "managed_externally",
+     * "business_website_required", "other". anyOf[2] (Value): null.
+     */
+    "status_reason"?: (("provisioning"
+        | "onboarding_not_started"
+        | "requirements_due"
+        | "requirements_past_due"
+        | "pending_verification"
+        | "account_rejected"
+        | "disabled_by_platform_policy"
+        | "billing_suspended"
+        | "platform_review"
+        | "processing_not_enabled"
+        | "platform_funding_unavailable"
+        | "tax_category_required"
+        | "service_unavailable"
+        | "payment_option_access_not_provisioned"
+        | "payment_option_activation_pending"
+        | "payment_option_not_in_plan"
+        | "payment_option_not_available"
+        | "payment_option_declined_by_processor"
+        | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
+        | "other"
+        | (string & {}))
+        | (null));
+};
+/** The request body for: Capture payment intent. */
+export type CapturePaymentIntentRequest = {
+    /**
+     * Amount to capture, in the authorization's currency. Omit it to capture all of
+     * capturable_money. A smaller amount is a partial capture: Flint releases the rest in the same
+     * request, and the payment intent can't be captured again. Must be greater than zero and at
+     * most capturable_money. Affirm payments can only be captured in full. Can't be combined with
+     * final_amount_money or tip_money. amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "amount_money"?: {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
+     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
+     * uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * The bill without the tip. The capture collects final_amount_money plus tip_money in one
+     * charge. With only tip_money, the bill is the authorization minus the tip it carries; when
+     * the authorization is all tip, final_amount_money is required. Must be greater than zero, in
+     * the payment's currency. On an order's payment, it is at most the authorization minus the tip
+     * it carries, so the order's items, charges and tax can't grow; above it LIMIT_EXCEEDED with
+     * maximum_money on final_amount_money. The order releases the difference. Not accepted on
+     * Affirm or ACH debit payments. amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "final_amount_money"?: {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * A platform fee your partner app charges on this payment, set when you know the final bill
+     * and tip. Only the partner app install token that created the payment can send it; from any
+     * other credential it is INVALID_REQUEST with NOT_ALLOWED on platform_fee. It replaces the fee
+     * the payment was created with, or adds one if it had none, after the same consent, capability
+     * and currency checks as at create: amount_money.amount must be at least 1 minor unit,
+     * otherwise INVALID_REQUEST with INVALID_VALUE on platform_fee.amount_money.amount. Its
+     * currency must match the payment's currency, otherwise INVALID_REQUEST with INVALID_VALUE on
+     * platform_fee.amount_money. Omit platform_fee to keep the existing fee. Without an approved
+     * cap in this currency it is ACTION_NOT_ALLOWED with reason platform_fee_consent_required; in
+     * live mode the partner app's platform_fees capability must be active. A fee that already
+     * ended is ACTION_NOT_ALLOWED with reason terminal_status. The cap and Flint's own fees apply
+     * to the captured total, so Flint lowers the fee rather than refusing the capture. A payment
+     * that belongs to an order can't take it at capture: INVALID_REQUEST with NOT_ALLOWED on
+     * platform_fee. Part of the request fingerprint. See [Platform
+     * fees](/docs/guides/platform-fees). A platform fee the partner app charges on the payment,
+     * beside Flint's fees. The installed merchant pays it, and Flint takes no share of it.
+     */
+    "platform_fee"?: PlatformFeeRequest;
+    /**
+     * Final split amounts for this capture. List every split that isn't canceled, once each, with
+     * an amount above zero in the payment's currency. Omit splits to keep the stored amounts. The
+     * total must fit after Flint's fees and one minor unit for the collecting merchant; otherwise
+     * INVALID_REQUEST with INVALID_VALUE on splits and maximum_money. An amount_money too small
+     * for the stored splits is LIMIT_EXCEEDED with minimum_money. A payment created without splits
+     * can't gain them. Part of the idempotency fingerprint. minItems: 1. maxItems: 25. [] (Value):
+     * {@link SplitReversalRequest}. The final amount of an existing split at capture.
+     */
+    "splits"?: Array<SplitReversalRequest>;
+    /**
+     * The tip, replacing the tip the authorization carries. Zero captures without a tip. With only
+     * final_amount_money, the tip is the one the authorization carries, or zero. At most the
+     * larger of 1,000.00 USD and final_amount_money; on an order's payment, the larger of 1,000.00
+     * USD and the payment's share of the order's subtotal after discounts. Above it
+     * INVALID_REQUEST with INVALID_VALUE on tip_money and maximum_money. On an order's payment,
+     * keeping or lowering the tip the authorization carries is never refused, and the tip becomes
+     * this payment's part of the order's tip. A payment that doesn't carry part of the order's
+     * requested tip can't add a tip above zero beside it: INVALID_REQUEST with NOT_ALLOWED on
+     * tip_money. On an order, the bill can't grow, so without overcapture a tip fits only within
+     * what the bill leaves of the hold. The total is at most overcapture.maximum_capturable_money
+     * when overcapture is available, else capturable_money; above it LIMIT_EXCEEDED with
+     * maximum_money. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "tip_money"?: MoneyValue;
+};
+/** The request body for: Capture payment intent. */
+export type CapturePaymentIntentRequestInput = {
+    /**
+     * Amount to capture, in the authorization's currency. Omit it to capture all of
+     * capturable_money. A smaller amount is a partial capture: Flint releases the rest in the same
+     * request, and the payment intent can't be captured again. Must be greater than zero and at
+     * most capturable_money. Affirm payments can only be captured in full. Can't be combined with
+     * final_amount_money or tip_money. amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "amount_money"?: {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
+     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
+     * uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * The bill without the tip. The capture collects final_amount_money plus tip_money in one
+     * charge. With only tip_money, the bill is the authorization minus the tip it carries; when
+     * the authorization is all tip, final_amount_money is required. Must be greater than zero, in
+     * the payment's currency. On an order's payment, it is at most the authorization minus the tip
+     * it carries, so the order's items, charges and tax can't grow; above it LIMIT_EXCEEDED with
+     * maximum_money on final_amount_money. The order releases the difference. Not accepted on
+     * Affirm or ACH debit payments. amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "final_amount_money"?: {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * A platform fee your partner app charges on this payment, set when you know the final bill
+     * and tip. Only the partner app install token that created the payment can send it; from any
+     * other credential it is INVALID_REQUEST with NOT_ALLOWED on platform_fee. It replaces the fee
+     * the payment was created with, or adds one if it had none, after the same consent, capability
+     * and currency checks as at create: amount_money.amount must be at least 1 minor unit,
+     * otherwise INVALID_REQUEST with INVALID_VALUE on platform_fee.amount_money.amount. Its
+     * currency must match the payment's currency, otherwise INVALID_REQUEST with INVALID_VALUE on
+     * platform_fee.amount_money. Omit platform_fee to keep the existing fee. Without an approved
+     * cap in this currency it is ACTION_NOT_ALLOWED with reason platform_fee_consent_required; in
+     * live mode the partner app's platform_fees capability must be active. A fee that already
+     * ended is ACTION_NOT_ALLOWED with reason terminal_status. The cap and Flint's own fees apply
+     * to the captured total, so Flint lowers the fee rather than refusing the capture. A payment
+     * that belongs to an order can't take it at capture: INVALID_REQUEST with NOT_ALLOWED on
+     * platform_fee. Part of the request fingerprint. See [Platform
+     * fees](/docs/guides/platform-fees). A platform fee the partner app charges on the payment,
+     * beside Flint's fees. The installed merchant pays it, and Flint takes no share of it.
+     */
+    "platform_fee"?: PlatformFeeRequestInput;
+    /**
+     * Final split amounts for this capture. List every split that isn't canceled, once each, with
+     * an amount above zero in the payment's currency. Omit splits to keep the stored amounts. The
+     * total must fit after Flint's fees and one minor unit for the collecting merchant; otherwise
+     * INVALID_REQUEST with INVALID_VALUE on splits and maximum_money. An amount_money too small
+     * for the stored splits is LIMIT_EXCEEDED with minimum_money. A payment created without splits
+     * can't gain them. Part of the idempotency fingerprint. minItems: 1. maxItems: 25. [] (Value):
+     * {@link CapturePaymentSplitRequestInput}. The final amount of an existing split at capture.
+     */
+    "splits"?: Array<CapturePaymentSplitRequestInput>;
+    /**
+     * The tip, replacing the tip the authorization carries. Zero captures without a tip. With only
+     * final_amount_money, the tip is the one the authorization carries, or zero. At most the
+     * larger of 1,000.00 USD and final_amount_money; on an order's payment, the larger of 1,000.00
+     * USD and the payment's share of the order's subtotal after discounts. Above it
+     * INVALID_REQUEST with INVALID_VALUE on tip_money and maximum_money. On an order's payment,
+     * keeping or lowering the tip the authorization carries is never refused, and the tip becomes
+     * this payment's part of the order's tip. A payment that doesn't carry part of the order's
+     * requested tip can't add a tip above zero beside it: INVALID_REQUEST with NOT_ALLOWED on
+     * tip_money. On an order, the bill can't grow, so without overcapture a tip fits only within
+     * what the bill leaves of the hold. The total is at most overcapture.maximum_capturable_money
+     * when overcapture is available, else capturable_money; above it LIMIT_EXCEEDED with
+     * maximum_money. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "tip_money"?: MoneyValueInput;
+};
+/** The final amount of an existing split at capture. */
+export type CapturePaymentSplitRequestInput = {
+    /**
+     * Final split amount above zero, in the payment's currency. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. amount (Required): integer string. Use
+     * an integer string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0. currency (Required):
+     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+    /**
+     * Existing split of this payment. Include every split that isn't canceled, once each.
+     * minLength: 1. pattern: ^psplit_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8".
+     */
+    "payment_split_id": string;
+};
+/**
+ * Card details on a payment method: brand, expiration month and year, last four digits, and the
+ * wallet when one was used.
+ */
+export type CardDetails = {
+    /**
+     * The card network. Value enum: "visa", "mastercard", "amex", "discover", "diners", "jcb",
+     * "unionpay".
+     */
+    "brand": "visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | (string & {});
+    /** Month the card expires, from 1 to 12. Format: int32. */
+    "exp_month": number;
+    /** Four-digit year the card expires. Format: int32. */
+    "exp_year": number;
+    /** Last four digits of the card number. */
+    "last4": string;
+    /**
+     * The wallet the card came from. Absent for a card entered directly. Value enum: "apple_pay",
+     * "google_pay".
+     */
+    "wallet"?: "apple_pay" | "google_pay" | (string & {});
+};
+export type CardDetailsPreviousAttributes = {
+    /**
+     * The card network. Value enum: "visa", "mastercard", "amex", "discover", "diners", "jcb",
+     * "unionpay". anyOf[1] (Value): string. The card network. Value enum: "visa", "mastercard",
+     * "amex", "discover", "diners", "jcb", "unionpay". anyOf[2] (Value): null.
+     */
+    "brand"?: (("visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | (string & {}))
+        | (null));
+    /**
+     * Month the card expires, from 1 to 12. anyOf[1] (Value): integer. Month the card expires,
+     * from 1 to 12. Format: int32. anyOf[2] (Value): null.
+     */
+    "exp_month"?: ((number) | (null));
+    /**
+     * Four-digit year the card expires. anyOf[1] (Value): integer. Four-digit year the card
+     * expires. Format: int32. anyOf[2] (Value): null.
+     */
+    "exp_year"?: ((number) | (null));
+    /**
+     * Last four digits of the card number. anyOf[1] (Value): string. Last four digits of the card
+     * number. anyOf[2] (Value): null.
+     */
+    "last4"?: ((string) | (null));
+    /**
+     * The wallet the card came from. Absent for a card entered directly. Value enum: "apple_pay",
+     * "google_pay". anyOf[1] (Value): string. The wallet the card came from. Absent for a card
+     * entered directly. Value enum: "apple_pay", "google_pay". anyOf[2] (Value): null.
+     */
+    "wallet"?: (("apple_pay" | "google_pay" | (string & {})) | (null));
+};
+/** The request body for: Record a cash-out. */
+export type CashOutGiftCardRequest = {
+    /**
+     * Amount of cash you paid the buyer outside Flint, taken off the gift card's balance. Above
+     * zero, in the card's currency, and not more than the card's unreserved value. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Your reference for the cash you paid the buyer outside Flint, such as a receipt number.
+     * Required; 1 to 255 characters. The value is preserved exactly as sent. minLength: 1.
+     * maxLength: 255.
+     */
+    "cash_out_reference": string;
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+};
+/** The request body for: Record a cash-out. */
+export type CashOutGiftCardRequestInput = {
+    /**
+     * Amount of cash you paid the buyer outside Flint, taken off the gift card's balance. Above
+     * zero, in the card's currency, and not more than the card's unreserved value. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+    /**
+     * Your reference for the cash you paid the buyer outside Flint, such as a receipt number.
+     * Required; 1 to 255 characters. The value is preserved exactly as sent. minLength: 1.
+     * maxLength: 255.
+     */
+    "cash_out_reference": string;
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+};
+/**
+ * The result of recording a gift card cash-out: the updated gift card and the transactions it
+ * created.
+ */
+export type CashOutGiftCardResult = {
+    /**
+     * The gift card after the cash-out. Merchant-issued purchased gift card. Posted balance
+     * includes reserved value; available value is balance minus reservations. Frozen value remains
+     * part of outstanding liability. Gift cards are independent resources and cannot be
+     * transferred across merchants or currencies.
+     */
+    "gift_card": GiftCard;
+    /**
+     * The transactions the cash-out posted to the card. [] (Value): {@link GiftCardTransaction}.
+     * Immutable posted financial movement with signed amount, per-card sequence, merchant sequence
+     * and balance snapshots. Corrections create new transactions.
+     */
+    "gift_card_transactions": Array<GiftCardTransaction>;
+};
+/** A response containing `CashOutGiftCardResult` data. */
+export type CashOutGiftCardResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The result of recording
+     * a gift card cash-out: the updated gift card and the transactions it created.
+     */
+    "data": CashOutGiftCardResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The source of a catalog variant line's selected net unit price. */
+export type CatalogPricing = {
+    /** Minimum quantity of the applied break. Null when the base price applies. Format: int64. */
+    "minimum_quantity": number | null;
+    /**
+     * Price list providing the selected schedule. Null when the variant's default schedule
+     * applies. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
+     */
+    "price_list_id": string | null;
+    /**
+     * Source of the selected schedule. New source values may be added. Value enum: "variant",
+     * "price_list".
+     */
+    "source": "variant" | "price_list" | (string & {});
+};
 export type CatalogPricingPreviousAttributes = {
     /**
      * Minimum quantity of the applied break. Null when the base price applies. anyOf[1] (Value):
@@ -42,6 +631,12 @@ export type CatalogPricingPreviousAttributes = {
  */
 export type CatalogSalePrice = {
     /**
+     * When true, multiply the preview by your line quantity if its current catalog unit price
+     * still matches original_price_money. When false, use it only for the given quantity and
+     * original price.
+     */
+    "is_per_unit"?: boolean;
+    /**
      * Catalog price before automatic promotions for the given quantity. Monetary amount
      * represented as integer minor units plus an ISO 4217 currency code.
      */
@@ -51,7 +646,7 @@ export type CatalogSalePrice = {
      * still matches original_price_money. When false, use it only for the given quantity and
      * original price.
      */
-    "per_unit": boolean;
+    "per_unit"?: boolean;
     /**
      * Buyer-facing names of the automatic promotions included in the sale price. [] (Value):
      * string.
@@ -2082,18 +2677,6 @@ export type CheckoutBillingContact = {
     /** Billing name from the payment credential. Empty when unavailable. */
     "name": string;
 };
-export type CheckoutBillingContactPreviousAttributes = {
-    /**
-     * Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * Billing name from the payment credential. Empty when unavailable. anyOf[1] (Value): string.
-     * Billing name from the payment credential. Empty when unavailable. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-};
 /** Buyer contact supplied with payment or saved during checkout. */
 export type CheckoutBuyerContact = {
     /**
@@ -2547,9 +3130,10 @@ export type CheckoutDerivedDeliveryResource = {
      * contribute no reasons. Merchant configuration details are never included. [] enum:
      * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
      * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable". [] (Value): string. Value enum: "address_required",
-     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable".
+     * "temporarily_unavailable", "out_of_stock". [] (Value): string. Value enum:
+     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
+     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
+     * "temporarily_unavailable", "out_of_stock".
      */
     "buyer_reasons": Array<"address_required"
         | "address_incomplete"
@@ -2559,6 +3143,7 @@ export type CheckoutDerivedDeliveryResource = {
         | "no_pickup_location_nearby"
         | "unavailable_for_these_items"
         | "temporarily_unavailable"
+        | "out_of_stock"
         | (string & {})>;
     /**
      * Groups of order items that each choose their own delivery option. Empty until the checkout
@@ -2604,353 +3189,4 @@ export type CheckoutDerivedDeliveryResource = {
      * produced no option, with its outcome, recommended action, and eligibility mismatches.
      */
     "merchant_diagnostics"?: Array<DeliveryMerchantDiagnostic>;
-};
-export type CheckoutDerivedDeliveryResourcePreviousAttributes = {
-    /**
-     * Buyer-safe reasons a choice group has no available option. Groups with an available option
-     * contribute no reasons. Merchant configuration details are never included. [] enum:
-     * "address_required", "address_incomplete", "address_needs_review", "country_not_served",
-     * "outside_delivery_area", "no_pickup_location_nearby", "unavailable_for_these_items",
-     * "temporarily_unavailable". anyOf[1] (Value): Array of string. Buyer-safe reasons a choice
-     * group has no available option. Groups with an available option contribute no reasons.
-     * Merchant configuration details are never included. [] enum: "address_required",
-     * "address_incomplete", "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable".
-     * anyOf[1][] (Value): string. Value enum: "address_required", "address_incomplete",
-     * "address_needs_review", "country_not_served", "outside_delivery_area",
-     * "no_pickup_location_nearby", "unavailable_for_these_items", "temporarily_unavailable".
-     * anyOf[2] (Value): null.
-     */
-    "buyer_reasons"?: ((Array<"address_required"
-        | "address_incomplete"
-        | "address_needs_review"
-        | "country_not_served"
-        | "outside_delivery_area"
-        | "no_pickup_location_nearby"
-        | "unavailable_for_these_items"
-        | "temporarily_unavailable"
-        | (string & {})>)
-        | (null));
-    /**
-     * Groups of order items that each choose their own delivery option. Empty until the checkout
-     * has a delivery quote. anyOf[1] (Value): Array of {@link
-     * DeliveryQuoteChoiceGroupResourcePreviousAttributes}. Groups of order items that each choose
-     * their own delivery option. Empty until the checkout has a delivery quote. anyOf[1][]
-     * (Value): {@link DeliveryQuoteChoiceGroupResourcePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "choice_groups"?: ((Array<DeliveryQuoteChoiceGroupResourcePreviousAttributes>) | (null));
-    /**
-     * ID of the checkout's current delivery quote. Omitted until the checkout has one. anyOf[1]
-     * (Value): string. ID of the checkout's current delivery quote. Omitted until the checkout has
-     * one. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". anyOf[2] (Value): null.
-     */
-    "delivery_quote_id"?: ((string) | (null));
-    /**
-     * Current delivery selection ID after reconciliation. `null` when no selection is current.
-     * Assert this value with expected_delivery_selection_id on checkout delivery writes. anyOf[1]
-     * (Value): string. Current delivery selection ID after reconciliation. `null` when no
-     * selection is current. Assert this value with expected_delivery_selection_id on checkout
-     * delivery writes. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". anyOf[2] (Value): null.
-     */
-    "delivery_selection_id"?: ((string) | (null));
-    /**
-     * How completely Flint evaluated the candidate delivery methods. Value enum: "complete",
-     * "incomplete", "degraded", "requires_explicit_quote". anyOf[1] (Value): string. How
-     * completely Flint evaluated the candidate delivery methods. Value enum: "complete",
-     * "incomplete", "degraded", "requires_explicit_quote". anyOf[2] (Value): null.
-     */
-    "evaluation_status"?: (("complete" | "incomplete" | "degraded" | "requires_explicit_quote" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * Inputs the checkout's delivery methods need. Once the checkout has a delivery quote, these
-     * are the quote's input_requirements. Before that, they come from the methods alone and name
-     * no choice group: the fields in each method's quote_input_fields, and each recipient field a
-     * method requires. anyOf[1] (Value): Array of {@link
-     * DeliveryInputRequirementPreviousAttributes}. Inputs the checkout's delivery methods need.
-     * Once the checkout has a delivery quote, these are the quote's input_requirements. Before
-     * that, they come from the methods alone and name no choice group: the fields in each method's
-     * quote_input_fields, and each recipient field a method requires. anyOf[1][] (Value): {@link
-     * DeliveryInputRequirementPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
-    /**
-     * True when a required delivery group has no option and a candidate lacks the requested stock.
-     * anyOf[1] (Value): boolean. True when a required delivery group has no option and a candidate
-     * lacks the requested stock. anyOf[2] (Value): null.
-     */
-    "inventory_unavailable"?: ((boolean) | (null));
-    /**
-     * Always present with an API key or dashboard credential. anyOf[1] (Value): Array of {@link
-     * DeliveryMerchantDiagnosticPreviousAttributes}. Always present with an API key or dashboard
-     * credential. anyOf[1][] (Value): {@link DeliveryMerchantDiagnosticPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "merchant_diagnostics"?: ((Array<DeliveryMerchantDiagnosticPreviousAttributes>) | (null));
-};
-/** A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`. */
-export type CheckoutGiftCardChallenge = {
-    /**
-     * Load this URL in an iframe on page_origin when applying a gift card returns
-     * GIFT_CARD_CHALLENGE_REQUIRED. On a hosted session, Flint's checkout loads it for you, so you
-     * don't need to do anything. The page posts a single-use proof to your page; send it in
-     * Flint-Gift-Card-Challenge. Treat the URL as opaque. It stays the same for the session and
-     * stops working when the session ends. Format: uri. Example: "https://example.com/receipt".
-     */
-    "url": string;
-};
-export type CheckoutGiftCardChallengePreviousAttributes = {
-    /**
-     * Load this URL in an iframe on page_origin when applying a gift card returns
-     * GIFT_CARD_CHALLENGE_REQUIRED. On a hosted session, Flint's checkout loads it for you, so you
-     * don't need to do anything. The page posts a single-use proof to your page; send it in
-     * Flint-Gift-Card-Challenge. Treat the URL as opaque. It stays the same for the session and
-     * stops working when the session ends. anyOf[1] (Value): string. Load this URL in an iframe on
-     * page_origin when applying a gift card returns GIFT_CARD_CHALLENGE_REQUIRED. On a hosted
-     * session, Flint's checkout loads it for you, so you don't need to do anything. The page posts
-     * a single-use proof to your page; send it in Flint-Gift-Card-Challenge. Treat the URL as
-     * opaque. It stays the same for the session and stops working when the session ends. Format:
-     * uri. Example: "https://example.com/receipt". anyOf[2] (Value): null.
-     */
-    "url"?: ((string) | (null));
-};
-export type CheckoutLegalConfigPreviousAttributes = {
-    /**
-     * An `https://` URL of the contract the buyer agrees to, linked in checkout. The URL must not
-     * include a username or password. anyOf[1] (Value): string. An `https://` URL of the contract
-     * the buyer agrees to, linked in checkout. The URL must not include a username or password.
-     * anyOf[2] (Value): null.
-     */
-    "contract_url"?: ((string) | (null));
-    /**
-     * An `https://` URL of your refund policy, linked in checkout. The URL must not include a
-     * username or password. anyOf[1] (Value): string. An `https://` URL of your refund policy,
-     * linked in checkout. The URL must not include a username or password. anyOf[2] (Value): null.
-     */
-    "refund_policy_url"?: ((string) | (null));
-    /**
-     * Whether the buyer must accept the terms of service before paying. anyOf[1] (Value): boolean.
-     * Whether the buyer must accept the terms of service before paying. anyOf[2] (Value): null.
-     */
-    "require_terms_of_service"?: ((boolean) | (null));
-    /**
-     * An `https://` URL of your shipping policy, linked in checkout. The URL must not include a
-     * username or password. anyOf[1] (Value): string. An `https://` URL of your shipping policy,
-     * linked in checkout. The URL must not include a username or password. anyOf[2] (Value): null.
-     */
-    "shipping_policy_url"?: ((string) | (null));
-    /**
-     * An `https://` URL of your terms of service, linked in checkout. The URL must not include a
-     * username or password. anyOf[1] (Value): string. An `https://` URL of your terms of service,
-     * linked in checkout. The URL must not include a username or password. anyOf[2] (Value): null.
-     */
-    "terms_of_service_url"?: ((string) | (null));
-};
-/**
- * Legal settings you supply when creating a checkout session: whether buyers must accept terms,
- * and links to the terms, refund policy, shipping policy, and contract.
- */
-export type CheckoutLegalConfigRequestInput = {
-    /**
-     * An `https://` URL of the contract the buyer agrees to, linked in checkout. The URL must not
-     * include a username or password. minLength: 1.
-     */
-    "contract_url"?: string;
-    /**
-     * An `https://` URL of your refund policy, linked in checkout. The URL must not include a
-     * username or password. minLength: 1.
-     */
-    "refund_policy_url"?: string;
-    /** Whether the buyer must accept the terms of service before paying. */
-    "require_terms_of_service"?: boolean;
-    /**
-     * An `https://` URL of your shipping policy, linked in checkout. The URL must not include a
-     * username or password. minLength: 1.
-     */
-    "shipping_policy_url"?: string;
-    /**
-     * An `https://` URL of your terms of service, linked in checkout. The URL must not include a
-     * username or password. minLength: 1.
-     */
-    "terms_of_service_url"?: string;
-};
-/** A listed license key with an optional holder-only key. */
-export type CheckoutLicenseKey = {
-    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
-    "activation_limit": number | null;
-    /** Number of currently active installations. Format: int32. */
-    "active_activation_count": number;
-    /**
-     * ID of the component in the order line's bundle_components that this key was issued for. Null
-     * when the key belongs to a non-bundle order line or a subscription line. Example:
-     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id": string | null;
-    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The linked customer. Present only when `expand` includes `customer`; `null` when expanded
-     * and there is no related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
-     * customer's summary fields, returned in place of a customer ID when the customer is expanded.
-     * anyOf[2] (Value): null.
-     */
-    "customer"?: ((ExpandedCustomerSummary) | (null));
-    /**
-     * The current customer of the owning order or subscription. Null when the order has no linked
-     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-    /**
-     * When the key expires. Null when no expiry is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | null;
-    /**
-     * The full key, when assigned and requested with the paying checkout credential. Returned only
-     * to the checkout credential; never in webhook payloads.
-     */
-    "key"?: string;
-    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
-    "key_last4": string | null;
-    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
-    "license_key_id": string;
-    /**
-     * The source pool ID. Null when the key is generated. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-     */
-    "license_key_pool_id": string | null;
-    /**
-     * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
-     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
-     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-     * them.
-     */
-    "metadata": MetadataMap;
-    /**
-     * The linked order. Present only when `expand` includes `order`; `null` when expanded and
-     * there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's
-     * summary fields, including status, payment and refund status, and pricing and settlement
-     * amounts, returned when the order is expanded. anyOf[2] (Value): null.
-     */
-    "order"?: ((ExpandedOrderSummary) | (null));
-    /**
-     * The owning order or the order that started the subscription. Null when a subscription has no
-     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string | null;
-    /**
-     * The owning order line. Null when the key belongs to a subscription line. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string | null;
-    /**
-     * The product ID. For a bundle key, this identifies the component's product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One occurrence
-     * of a cause keeping the key disabled.
-     */
-    "restrictions": Array<LicenseKeyRestriction>;
-    /** How the key was supplied. Value enum: "generated", "pool". */
-    "source": "generated" | "pool" | (string & {});
-    /**
-     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
-     * "active", "disabled", "expired".
-     */
-    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-    /**
-     * The owning subscription. Null when the key belongs to an order line. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string | null;
-    /**
-     * The owning subscription line. Null when the key belongs to an order line. Example:
-     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
-     */
-    "subscription_line_item_id": string | null;
-    /**
-     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate". []
-     * (Value): string. Value enum: "disable", "reinstate".
-     */
-    "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-    /**
-     * The key's position on the owning line, starting at 1. For a bundle line, keys are numbered
-     * in bundle_components order. Use bundle_component_id to identify the component. Format:
-     * int32.
-     */
-    "unit_ordinal": number;
-    /**
-     * When the license key version last changed. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-    /**
-     * The product variant ID. For a bundle key, this identifies the component's variant. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/**
- * Optional marketing checkbox shown below the buyer’s email. The buyer chooses whether to check
- * it.
- */
-export type CheckoutMarketingOptIn = {
-    /**
-     * The exact text shown beside the checkbox and recorded with the consent. When omitted for an
-     * enabled checkbox, Flint resolves default text using the merchant’s public name when the
-     * session starts. minLength: 1. maxLength: 500.
-     */
-    "consent_text"?: string;
-    /** Show the checkbox, initially unchecked. Default: false. */
-    "enabled"?: boolean;
-};
-/**
- * Optional marketing checkbox shown below the buyer’s email. The buyer chooses whether to check
- * it.
- */
-export type CheckoutMarketingOptInInput = CheckoutMarketingOptIn;
-/**
- * Patch object: fields you send are applied, fields you omit are unchanged. Send enabled,
- * consent_text, or both. minProperties: 1.
- */
-export type CheckoutMarketingOptInPatchRequest = {
-    /**
-     * The exact wording shown beside the checkbox and recorded with the consent. Send null to use
-     * Flint’s default wording with your business name in new sessions. minLength: 1. maxLength:
-     * 500.
-     */
-    "consent_text"?: string | null;
-    /** Show the checkbox, initially unchecked. Default: false. */
-    "enabled"?: boolean;
-};
-/**
- * Patch object: fields you send are applied, fields you omit are unchanged. Send enabled,
- * consent_text, or both. minProperties: 1.
- */
-export type CheckoutMarketingOptInPatchRequestInput = CheckoutMarketingOptInPatchRequest;
-export type CheckoutMarketingOptInPreviousAttributes = {
-    /**
-     * The exact text shown beside the checkbox and recorded with the consent. When omitted for an
-     * enabled checkbox, Flint resolves default text using the merchant’s public name when the
-     * session starts. anyOf[1] (Value): string. The exact text shown beside the checkbox and
-     * recorded with the consent. When omitted for an enabled checkbox, Flint resolves default text
-     * using the merchant’s public name when the session starts. minLength: 1. maxLength: 500.
-     * anyOf[2] (Value): null.
-     */
-    "consent_text"?: ((string) | (null));
-    /**
-     * Show the checkbox, initially unchecked. anyOf[1] (Value): boolean. Show the checkbox,
-     * initially unchecked. Default: false. anyOf[2] (Value): null.
-     */
-    "enabled"?: ((boolean) | (null));
 };

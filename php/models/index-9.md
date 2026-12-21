@@ -1,7 +1,19 @@
 [Model index](../MODELS.md)
 
-# CustomerReceivablesInput to DeliveryCustomerBooleanConditionInput
+# CustomerEmailPreferencesResponseInput to DeliveryCandidateOutcomeResourceRequiresCheckoutContextInput
 
+- [CustomerEmailPreferencesResponseInput](CustomerEmailPreferencesResponseInput.md)
+- [CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput](CustomerEmailPreferencesUpdatedInstalledMerchantsEventInput.md)
+- [CustomerEmailPreferencesUpdatedMerchantEventInput](CustomerEmailPreferencesUpdatedMerchantEventInput.md)
+- [CustomerImportEntryRequestInput](CustomerImportEntryRequestInput.md)
+- [CustomerListResponseInput](CustomerListResponseInput.md)
+- [CustomerOnAccountInput](CustomerOnAccountInput.md)
+- [CustomerOnAccountPreviousAttributesInput](CustomerOnAccountPreviousAttributesInput.md)
+- [CustomerOnAccountRequestInput](CustomerOnAccountRequestInput.md)
+- [CustomerPurchasesInput](CustomerPurchasesInput.md)
+- [CustomerPurchasesPreviousAttributesInput](CustomerPurchasesPreviousAttributesInput.md)
+- [CustomerReceivableBalanceInput](CustomerReceivableBalanceInput.md)
+- [CustomerReceivableBalancePreviousAttributesInput](CustomerReceivableBalancePreviousAttributesInput.md)
 - [CustomerReceivablesInput](CustomerReceivablesInput.md)
 - [CustomerReceivablesPreviousAttributesInput](CustomerReceivablesPreviousAttributesInput.md)
 - [CustomerResponseInput](CustomerResponseInput.md)
@@ -90,16 +102,4 @@
 - [DeliveryCandidateOutcomeResourceInputRequiredPreviousAttributesInput](DeliveryCandidateOutcomeResourceInputRequiredPreviousAttributesInput.md)
 - [DeliveryCandidateOutcomeResourcePreviousAttributesInput](DeliveryCandidateOutcomeResourcePreviousAttributesInput.md)
 - [DeliveryCandidateOutcomeResourceRequiresCheckoutContextInput](DeliveryCandidateOutcomeResourceRequiresCheckoutContextInput.md)
-- [DeliveryCandidateOutcomeResourceRequiresCheckoutContextPreviousAttributesInput](DeliveryCandidateOutcomeResourceRequiresCheckoutContextPreviousAttributesInput.md)
-- [DeliveryCandidateOutcomeResourceUnavailableInput](DeliveryCandidateOutcomeResourceUnavailableInput.md)
-- [DeliveryCandidateOutcomeResourceUnavailablePreviousAttributesInput](DeliveryCandidateOutcomeResourceUnavailablePreviousAttributesInput.md)
-- [DeliveryChargeTaxCalculationRequestInput](DeliveryChargeTaxCalculationRequestInput.md)
-- [DeliveryChargeTaxCalculationRequestModelInput](DeliveryChargeTaxCalculationRequestModelInput.md)
-- [DeliveryChargeTaxCalculationRequestPreviousAttributesInput](DeliveryChargeTaxCalculationRequestPreviousAttributesInput.md)
-- [DeliveryCoordinateRequestInput](DeliveryCoordinateRequestInput.md)
-- [DeliveryCoordinateRequestPreviousAttributesInput](DeliveryCoordinateRequestPreviousAttributesInput.md)
-- [DeliveryCountryConditionInput](DeliveryCountryConditionInput.md)
-- [DeliveryCountryConditionPreviousAttributesInput](DeliveryCountryConditionPreviousAttributesInput.md)
-- [DeliveryCountryConditionRequestInput](DeliveryCountryConditionRequestInput.md)
-- [DeliveryCustomerBooleanConditionInput](DeliveryCustomerBooleanConditionInput.md)
 

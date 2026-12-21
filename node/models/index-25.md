@@ -1,7 +1,18 @@
 [Model index](../MODELS.md)
 
-# LoyaltyTransactionCreatedMerchantEvent to ModifierSetArchivedInstalledMerchantsEvent
+# LoyaltyRewardResponse to ModifierGroupPreviousAttributes
 
+- [LoyaltyRewardResponse](LoyaltyRewardResponse.md)
+- [LoyaltyRewardUpdatedInstalledMerchantsEvent](LoyaltyRewardUpdatedInstalledMerchantsEvent.md)
+- [LoyaltyRewardUpdatedMerchantEvent](LoyaltyRewardUpdatedMerchantEvent.md)
+- [LoyaltySpendEarningRule](LoyaltySpendEarningRule.md)
+- [LoyaltySpendEarningRuleCreateRequest](LoyaltySpendEarningRuleCreateRequest.md)
+- [LoyaltySpendEarningRuleCreateRequestInput](LoyaltySpendEarningRuleCreateRequestInput.md)
+- [LoyaltySpendEarningRulePreviousAttributes](LoyaltySpendEarningRulePreviousAttributes.md)
+- [LoyaltySpendEarningRuleUpdateRequest](LoyaltySpendEarningRuleUpdateRequest.md)
+- [LoyaltySpendEarningRuleUpdateRequestInput](LoyaltySpendEarningRuleUpdateRequestInput.md)
+- [LoyaltyTransaction](LoyaltyTransaction.md)
+- [LoyaltyTransactionCreatedInstalledMerchantsEvent](LoyaltyTransactionCreatedInstalledMerchantsEvent.md)
 - [LoyaltyTransactionCreatedMerchantEvent](LoyaltyTransactionCreatedMerchantEvent.md)
 - [LoyaltyTransactionEarning](LoyaltyTransactionEarning.md)
 - [LoyaltyTransactionListResponse](LoyaltyTransactionListResponse.md)
@@ -91,15 +102,4 @@
 - [ModifierGroupCreatedMerchantEvent](ModifierGroupCreatedMerchantEvent.md)
 - [ModifierGroupListResponse](ModifierGroupListResponse.md)
 - [ModifierGroupPreviousAttributes](ModifierGroupPreviousAttributes.md)
-- [ModifierGroupResponse](ModifierGroupResponse.md)
-- [ModifierGroupUpdatedInstalledMerchantsEvent](ModifierGroupUpdatedInstalledMerchantsEvent.md)
-- [ModifierGroupUpdatedMerchantEvent](ModifierGroupUpdatedMerchantEvent.md)
-- [ModifierOverride](ModifierOverride.md)
-- [ModifierOverridePreviousAttributes](ModifierOverridePreviousAttributes.md)
-- [ModifierOverrideRequestInput](ModifierOverrideRequestInput.md)
-- [ModifierPreviousAttributes](ModifierPreviousAttributes.md)
-- [ModifierRequest](ModifierRequest.md)
-- [ModifierRequestInput](ModifierRequestInput.md)
-- [ModifierSet](ModifierSet.md)
-- [ModifierSetArchivedInstalledMerchantsEvent](ModifierSetArchivedInstalledMerchantsEvent.md)
 
