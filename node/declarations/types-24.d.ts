@@ -1,4 +1,8 @@
-import type { DeliveryProfile, DeliveryProfileConfigurationPreviousAttributes } from './types-23.js';
+import type {
+    DeliveryProfileOriginPolicyInputFixedLocation,
+    DeliveryProfile,
+    DeliveryProfileConfigurationPreviousAttributes
+} from './types-23.js';
 import type { ResponseMeta } from './types-68.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
@@ -33,25 +37,6 @@ import type { DeliveryAddressAdvisoryResource, DeliveryAddressAdvisoryResourcePr
 import type { MoneyValue } from './types-49.js';
 import type { CreateCheckoutDeliveryQuoteRequestInput } from './types-9.js';
 import type { DisputesAcceptParams } from './types-28.js';
-/** The `fixed_location` variant of `DeliveryProfileOriginPolicyInput`. */
-export type DeliveryProfileOriginPolicyInputFixedLocation = ({
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /** Where items under the profile leave from. Value enum: "fixed_location". */
-    "type": "fixed_location" | (string & {});
-})
-    & ({
-    /** Where items under the profile leave from. Value enum: "fixed_location". */
-    "type": unknown;
-    /**
-     * ID of the Location items leave from. Required for `fixed_location` and not allowed
-     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-});
 /** The `fixed_location` variant of `DeliveryProfileOriginPolicyInput`. */
 export type DeliveryProfileOriginPolicyInputFixedLocationInput = ({
     /**
@@ -5241,3 +5226,93 @@ export type DeliveryRateCallbackTestDeliveryResponse = {
      */
     "request_id": string;
 };
+export type DeliveryRateCallbackUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": DeliveryRateCallbackConfiguration;
+            "created_at": string;
+            "current_delivery_rate_callback_revision_id": string;
+            "delivery_rate_callback_id": string;
+            "delivery_revocation_id": string | null;
+            "external_reference_id"?: string;
+            "name": string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "active" | "inactive" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((DeliveryRateCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_delivery_rate_callback_revision_id"?: ((string) | (null));
+            "delivery_rate_callback_id"?: ((string) | (null));
+            "delivery_revocation_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "delivery_rate_callback.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": DeliveryRateCallbackConfiguration;
+            "created_at": string;
+            "current_delivery_rate_callback_revision_id": string;
+            "delivery_rate_callback_id": string;
+            "delivery_revocation_id": string | null;
+            "external_reference_id"?: string;
+            "name": string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "active" | "inactive" | "archived" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((DeliveryRateCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_delivery_rate_callback_revision_id"?: ((string) | (null));
+            "delivery_rate_callback_id"?: ((string) | (null));
+            "delivery_revocation_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "delivery_rate_callback.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "delivery_rate_callback.updated";
+});

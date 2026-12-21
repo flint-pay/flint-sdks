@@ -1,7 +1,7 @@
-import { d9347 as c0 } from '../descriptors/data/424.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d9347 as d9347 } from '../descriptors/data/424.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9341 as c0 } from '../descriptors/data/423.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d9341 as d9341 } from '../descriptors/data/423.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9347;
+const read = d9341;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["DeliveryPickupAvailabilityMaximumDistanceRequest"]:c0()}); }
 export { codec as _validate };

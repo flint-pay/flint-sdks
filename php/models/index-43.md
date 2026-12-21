@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CheckoutSessionPlacedEvent to PartnerAppPlatform
+# CustomerDeletionRequestFailedEvent to GiftCard
 
-- [CheckoutSessionPlacedEvent](CheckoutSessionPlacedEvent.md)
-- [CustomDomainArchivedEvent](CustomDomainArchivedEvent.md)
-- [CustomDomainUpdatedEvent](CustomDomainUpdatedEvent.md)
-- [CustomerDeletionRequestCompletedEvent](CustomerDeletionRequestCompletedEvent.md)
-- [CustomerDeletionRequestCreatedEvent](CustomerDeletionRequestCreatedEvent.md)
 - [CustomerDeletionRequestFailedEvent](CustomerDeletionRequestFailedEvent.md)
 - [CustomerDeletionRequestProcessingEvent](CustomerDeletionRequestProcessingEvent.md)
 - [CustomerDeletionRequestRejectedEvent](CustomerDeletionRequestRejectedEvent.md)
@@ -102,4 +97,9 @@
 - [PartnerAppPlatformReserve](PartnerAppPlatformReserve.md)
 - [PartnerAppPlatformTermsAcceptance](PartnerAppPlatformTermsAcceptance.md)
 - [PartnerAppPlatform](PartnerAppPlatform.md)
+- [PlatformFeeCap](PlatformFeeCap.md)
+- [PartnerAppPlatformProfile](PartnerAppPlatformProfile.md)
+- [PartnerApp](PartnerApp.md)
+- [GiftCardRestriction](GiftCardRestriction.md)
+- [GiftCard](GiftCard.md)
 

@@ -1,7 +1,7 @@
-import { d11035 as c0, d11036 as c1 } from '../descriptors/data/522.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d11036 as d11036 } from '../descriptors/data/522.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11029 as c0, d11030 as c1 } from '../descriptors/data/521.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11030 as d11030 } from '../descriptors/data/521.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11036;
+const read = d11030;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["OrderPaymentSourceCardSelection"]:c0(),["OrderPaymentSourceSelection"]:c1()}); }
 export { codec as _validate };

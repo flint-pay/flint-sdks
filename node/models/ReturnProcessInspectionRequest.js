@@ -1,7 +1,7 @@
-import { d11630 as c0 } from '../descriptors/data/562.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d11630 as d11630 } from '../descriptors/data/562.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11624 as c0 } from '../descriptors/data/561.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11624 as d11624 } from '../descriptors/data/561.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11630;
+const read = d11624;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["ReturnProcessInspectionRequest"]:c0()}); }
 export { codec as _validate };

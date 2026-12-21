@@ -47,7 +47,7 @@ import type { ReturnReplacementTaxRequestInput } from './types-71.js';
 import type { RiskPredicateNodeRequest, RiskPredicateNodeRequestInput } from './types-73.js';
 import type { BrandingSettingsRequest, BrandingSettingsRequestInput } from './types-1.js';
 import type {
-    CheckoutSettingsRequest,
+    CheckoutSettings,
     CheckoutSettingsRequestInput,
     CheckoutTaxConfig,
     CheckoutTipConfig,
@@ -3015,11 +3015,11 @@ export type UpdateSettingsRequest = ({
     "branding"?: ((BrandingSettingsRequest) | (null));
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Send null to
-     * remove every value you set in this section. anyOf[1] (Value): {@link
-     * CheckoutSettingsRequest}. Changes to merchant checkout defaults. Fields you omit keep their
-     * saved value. anyOf[2] (Value): null.
+     * remove every value you set in this section. anyOf[1] (Value): {@link CheckoutSettings}.
+     * Changes to merchant checkout defaults. Fields you omit keep their saved value. anyOf[2]
+     * (Value): null.
      */
-    "checkout"?: ((CheckoutSettingsRequest) | (null));
+    "checkout"?: ((CheckoutSettings) | (null));
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Send null to
      * remove every value you set in this section. Flint then serves the default Flint-hosted

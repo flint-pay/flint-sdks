@@ -38,8 +38,7 @@ export type {
     DisputesSimulateParams,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
-    ExpandedPaymentIntentSummary,
-    DisputeResponseSessionStripeComponent
+    ExpandedPaymentIntentSummary
 } from '../declarations/types-28.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
@@ -50,7 +49,8 @@ export type {
     DisputeListResponse,
     DisputeResponseSessionClientSession,
     DisputeResponseSessionStripe,
-    DisputeResponseSessionStripeAccountSession
+    DisputeResponseSessionStripeAccountSession,
+    DisputeResponseSessionStripeComponent
 } from '../declarations/types-27.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';

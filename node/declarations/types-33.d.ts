@@ -21,7 +21,7 @@ import type {
 import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-14.js';
 import type { Dimensions, DimensionsRequestInput } from './types-27.js';
 import type { GiftCardProductConfiguration, GiftCardProductConfigurationRequestInput } from './types-32.js';
-import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput, InventoryAdjustmentLine } from './types-34.js';
+import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-34.js';
 import type { LicenseKeyConfigurationRequest, LicenseKeyConfigurationRequestInput } from './types-41.js';
 import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-63.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-65.js';
@@ -29,80 +29,6 @@ import type { Weight, WeightRequestInput } from './types-87.js';
 import type { CreateImportEntriesRequestInput, CreateImportRequestInput } from './types-11.js';
 import type { TextModifierConfigRequest, TextModifierConfigRequestInput } from './types-81.js';
 import type { InventorySourceSystem } from './types-36.js';
-export type GiftCardsListParams = {
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Exact, case-sensitive filter on the customer stored on the gift card. An unknown customer
-     * returns an empty page. pattern: ^cus_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: InputValue<string>;
-    /** Exact, case-sensitive filter. minLength: 1. maxLength: 255. Example: "warehouse-1842". */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
-     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
-     * resources created before caller scoping under the original key. Returns current authorized
-     * resources, not the recorded response. A pending resource does not prove that the operation
-     * succeeded, and an empty list does not prove that it had no effect. A match can show
-     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
-     * reader isn't the caller that created it (another app install, a buyer, or the merchant
-     * reading an app's or buyer's record), or the caller that created an older record is unknown.
-     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /**
-     * Filter by the last four characters of the gift card code. Supply exactly four ASCII letters
-     * or digits. Matching ignores case. Flint returns all cards that match the literal suffix or
-     * the suffix with O mapped to 0 and I and L mapped to 1. minLength: 4. maxLength: 4. pattern:
-     * ^[A-Za-z0-9]{4}$.
-     */
-    "last4"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Exact, case-sensitive filter. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "active", "closed", "frozen", "pending". Value enum: "active", "closed",
-     * "frozen", "pending". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "active",
-     * "closed", "frozen", "pending". anyOf[1][] (Value): string. maxLength: 255. Value enum:
-     * "active", "closed", "frozen", "pending". anyOf[2] (Value): string. maxLength: 255. Value
-     * enum: "active", "closed", "frozen", "pending".
-     */
-    "status"?: InputValue<("active" | "closed" | "frozen" | "pending")
-        | readonly ("active" | "closed" | "frozen" | "pending")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
 export type GiftCardsLookupParams = (InputValue<LookupGiftCardRequestInput>)
     & {
     /**
@@ -2821,3 +2747,26 @@ export type InventoryAdjustmentConditionChangeLineRequestInput = ({
     "to_condition": "sellable" | "quality_control" | "damaged" | "quarantined";
 })
     & ((unknown) & (unknown) & (unknown) & (unknown));
+/**
+ * One line of an inventory adjustment, with the item, Location, movement written, and the change
+ * in on-hand and each non-sellable quantity.
+ */
+export type InventoryAdjustmentLine = {
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "damaged_quantity_delta": number;
+    /** ID of the inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
+    "inventory_item_id": string;
+    /**
+     * Movement this line wrote. `null` when the line changed nothing. Example:
+     * "invm_01KEZF7C00DYPFT9PS0NZY805Z".
+     */
+    "inventory_movement_id": string | null;
+    /** ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+    "location_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "on_hand_quantity_delta": number;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quality_control_quantity_delta": number;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quarantined_quantity_delta": number;
+};

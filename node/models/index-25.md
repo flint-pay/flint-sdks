@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# LoyaltyRewardResponse to ModifierGroupPreviousAttributes
+# LoyaltyRewardUpdatedInstalledMerchantsEvent to ModifierGroupResponse
 
-- [LoyaltyRewardResponse](LoyaltyRewardResponse.md)
 - [LoyaltyRewardUpdatedInstalledMerchantsEvent](LoyaltyRewardUpdatedInstalledMerchantsEvent.md)
 - [LoyaltyRewardUpdatedMerchantEvent](LoyaltyRewardUpdatedMerchantEvent.md)
 - [LoyaltySpendEarningRule](LoyaltySpendEarningRule.md)
@@ -102,4 +101,5 @@
 - [ModifierGroupCreatedMerchantEvent](ModifierGroupCreatedMerchantEvent.md)
 - [ModifierGroupListResponse](ModifierGroupListResponse.md)
 - [ModifierGroupPreviousAttributes](ModifierGroupPreviousAttributes.md)
+- [ModifierGroupResponse](ModifierGroupResponse.md)
 

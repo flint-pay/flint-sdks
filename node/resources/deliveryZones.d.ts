@@ -67,8 +67,8 @@ export type { UpdateDeliveryZoneRequestInput } from '../declarations/types-82.js
 export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-21.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateDeliveryZoneRequest } from '../declarations/types-89.js';
+export { makeDeliveryCountryConditionRequest } from '../declarations/types-92.js';
 export {
-    makeDeliveryCountryConditionRequest,
     makeDeliveryDistanceRequest,
     makeDeliveryPostalCodeConditionRequest,
     makeDeliveryPostalCodeValueRequest,

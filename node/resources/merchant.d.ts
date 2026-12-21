@@ -44,10 +44,10 @@ import type {
     MerchantSignupPermission,
     MerchantSignupResponse,
     MerchantSignupTerms,
-    MerchantSignupTermsAcceptance
+    MerchantSignupTermsAcceptance,
+    MerchantSignupTermsAcceptanceRequest
 } from '../declarations/types-47.js';
 import type {
-    MerchantSignupTermsAcceptanceRequest,
     MerchantSignupTermsAcceptanceRequestInput,
     MerchantSignupVersionRequestInput,
     MerchantSignupWithAuthorizationCodes,
@@ -119,6 +119,7 @@ export type {
     MerchantSignupResponse,
     MerchantSignupTerms,
     MerchantSignupTermsAcceptance,
+    MerchantSignupTermsAcceptanceRequest,
     MerchantAccountSessionsCreateParams,
     MerchantBillingBalancesGetParams,
     MerchantBillingInvoicesGetParams,
@@ -132,7 +133,6 @@ export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     MerchantSimulateParams,
     MerchantUpdateParams,
-    MerchantSignupTermsAcceptanceRequest,
     MerchantSignupTermsAcceptanceRequestInput,
     MerchantSignupVersionRequestInput,
     MerchantSignupWithAuthorizationCodes,
@@ -195,8 +195,8 @@ export type { LicenseKeyVersionRequestInput } from '../declarations/types-42.js'
 export { makeAddressRequest } from '../declarations/types-87.js';
 export { makeCreateMerchantSignupRequest } from '../declarations/types-90.js';
 export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-94.js';
+export { makeLicenseKeyVersionRequest } from '../declarations/types-95.js';
 export {
-    makeLicenseKeyVersionRequest,
     makeMerchantAccountSessionCreateRequest,
     makeMerchantAccountSessionRefreshRequest,
     makeMerchantSignupOwnerRequest,

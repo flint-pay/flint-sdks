@@ -1,14 +1,4 @@
 import type {
-    PaymentIntentRead,
-    PaymentErrorSummaryPreviousAttributes,
-    PaymentFulfillmentHoldPreviousAttributes,
-    PaymentIntentOvercapturePreviousAttributes,
-    PaymentIntentPlatformFeePreviousAttributes,
-    PaymentIntent,
-    PaymentCollection
-} from './types-56.js';
-import type { ResponseMeta } from './types-68.js';
-import type {
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedInvoiceSummaryPreviousAttributes,
     ExpandedOrderSummaryPreviousAttributes,
@@ -20,11 +10,20 @@ import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-49.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type {
+    PaymentErrorSummaryPreviousAttributes,
+    PaymentFulfillmentHoldPreviousAttributes,
+    PaymentIntentOvercapturePreviousAttributes,
+    PaymentIntentPlatformFeePreviousAttributes,
+    PaymentIntent,
+    PaymentCollection
+} from './types-56.js';
+import type {
     PaymentRiskPreviousAttributes,
     PaymentSourceSummaryPreviousAttributes,
     PaymentSplitPreviousAttributes
 } from './types-59.js';
-import type { WebhookPaymentIntent, WebhookSnapshotPaymentLinkSalesSummary } from './types-86.js';
+import type { WebhookPaymentIntent } from './types-86.js';
+import type { ResponseMeta } from './types-68.js';
 import type { PendingPaymentAction, PlatformFeeRule } from './types-61.js';
 import type { InputValue } from '../runtime.js';
 import type { CancelPaymentIntentRequestInput } from './types-5.js';
@@ -43,32 +42,6 @@ import type { ThemeConfig } from './types-81.js';
 import type { InventoryAvailability, InventoryAvailabilityPreviousAttributes } from './types-34.js';
 import type { OrderLineItemTax, OrderLineItemTaxPreviousAttributes, OrderLineItemTaxRequestInput } from './types-52.js';
 import type { ProductPriceRange, ProductPriceRangePreviousAttributes } from './types-62.js';
-/** A response containing `PaymentIntentRead` data. */
-export type PaymentIntentReadResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A payment intent read
-     * with collection guidance and dispute outcomes for eligible buyer credentials. One payment
-     * from a buyer, standalone or as a leg of an order. amount_money is the amount requested. Once
-     * the payment is authorized, authorized_money equals amount_money (on a payment intent
-     * canceled with cancellation_reason payment_returned, the authorization Flint released) and
-     * splits into captured_money (collected), capturable_money (still on hold), and released_money
-     * (returned without being charged), so authorized_money equals the sum of those three whenever
-     * the capture is at most the authorization. An overcapture (see request_overcapture) has
-     * capturable_money and released_money zero and captured_money above authorized_money.
-     * Reconcile revenue from captured_money.
-     */
-    "data": PaymentIntentRead;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
 export type PaymentIntentRequiresActionEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -13833,7 +13806,7 @@ export type PaymentLinkCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "redirects"?: CheckoutRedirects;
             "sales_end_at"?: string;
             "sales_start_at"?: string;
-            "sales_summary"?: WebhookSnapshotPaymentLinkSalesSummary;
+            "sales_summary"?: PaymentLinkSalesSummary;
             "status": "active" | "inactive" | (string & {});
             "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
             "subscription_plan_id"?: string;
@@ -13884,7 +13857,7 @@ export type PaymentLinkCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "redirects"?: CheckoutRedirects;
             "sales_end_at"?: string;
             "sales_start_at"?: string;
-            "sales_summary"?: WebhookSnapshotPaymentLinkSalesSummary;
+            "sales_summary"?: PaymentLinkSalesSummary;
             "status": "active" | "inactive" | (string & {});
             "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
             "subscription_plan_id"?: string;
@@ -14002,18 +13975,18 @@ export type PaymentLinkCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * checkout from this link. Stored to nanosecond precision. Before it, resolve fails with
      * ACTION_NOT_ALLOWED and reason sales_not_started. Must be earlier than the link’s sales end,
      * including the event start when no explicit end is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.sales_summary (Optional): {@link
-     * WebhookSnapshotPaymentLinkSalesSummary}. Present only with expand=sales_summary on GET
-     * /v1/payment-links or GET /v1/payment-links/{payment_link_id}. Available to merchant callers,
-     * including dashboard sessions and API keys with checkouts.payment_links.read. Uses the same
-     * paid-order definition as the merchant sales summary. Paid-order sales totals for a payment
-     * link, computed on request. Paid means the order's collection has completed. Fully and
-     * partially refunded orders still count, and paid_totals reports the amount collected before
-     * refunds. Each order counts once even if it has multiple checkout sessions. object.status
-     * (Required): string. Whether the link can start new checkouts. Value enum: "active",
-     * "inactive". object.subscription_plan (Optional): {@link ExpandedSubscriptionPlanSummary} or
-     * null. Present only when `expand` includes `subscription_plan`; `null` when expanded and
-     * there is no related subscription plan. object.subscription_plan.anyOf[1] (Value): {@link
+     * "2026-08-02T16:00:00Z". object.sales_summary (Optional): {@link PaymentLinkSalesSummary}.
+     * Present only with expand=sales_summary on GET /v1/payment-links or GET
+     * /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard
+     * sessions and API keys with checkouts.payment_links.read. Uses the same paid-order definition
+     * as the merchant sales summary. Paid-order sales totals for a payment link, computed on
+     * request. Paid means the order's collection has completed. Fully and partially refunded
+     * orders still count, and paid_totals reports the amount collected before refunds. Each order
+     * counts once even if it has multiple checkout sessions. object.status (Required): string.
+     * Whether the link can start new checkouts. Value enum: "active", "inactive".
+     * object.subscription_plan (Optional): {@link ExpandedSubscriptionPlanSummary} or null.
+     * Present only when `expand` includes `subscription_plan`; `null` when expanded and there is
+     * no related subscription plan. object.subscription_plan.anyOf[1] (Value): {@link
      * ExpandedSubscriptionPlanSummary}. A subscription plan's summary fields, including name,
      * billing interval, currency, and status, returned when the plan is expanded.
      * object.subscription_plan.anyOf[2] (Value): null. object.subscription_plan_id (Optional):
@@ -14120,36 +14093,35 @@ export type PaymentLinkCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * checkout from this link. Stored to nanosecond precision. Before it, resolve fails with
          * ACTION_NOT_ALLOWED and reason sales_not_started. Must be earlier than the link’s sales
          * end, including the event start when no explicit end is set. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". sales_summary (Optional): {@link
-         * WebhookSnapshotPaymentLinkSalesSummary}. Present only with expand=sales_summary on GET
-         * /v1/payment-links or GET /v1/payment-links/{payment_link_id}. Available to merchant
-         * callers, including dashboard sessions and API keys with checkouts.payment_links.read.
-         * Uses the same paid-order definition as the merchant sales summary. Paid-order sales
-         * totals for a payment link, computed on request. Paid means the order's collection has
-         * completed. Fully and partially refunded orders still count, and paid_totals reports the
-         * amount collected before refunds. Each order counts once even if it has multiple checkout
-         * sessions. status (Required): string. Whether the link can start new checkouts. Value
-         * enum: "active", "inactive". subscription_plan (Optional): {@link
-         * ExpandedSubscriptionPlanSummary} or null. Present only when `expand` includes
-         * `subscription_plan`; `null` when expanded and there is no related subscription plan.
-         * subscription_plan.anyOf[1] (Value): {@link ExpandedSubscriptionPlanSummary}. A
-         * subscription plan's summary fields, including name, billing interval, currency, and
-         * status, returned when the plan is expanded. subscription_plan.anyOf[2] (Value): null.
-         * subscription_plan_id (Optional): string. ID of the subscription plan the link sells.
-         * Absent for a link that doesn't sell a subscription. Example:
-         * "plan_01KEZF7C004CY5ZR33XST2AASV". tax (Optional): {@link CheckoutTaxConfig}. Tax
-         * settings for checkouts started from this link. Whether tax is collected for a checkout
-         * session or payment link. theme (Optional): {@link ThemeConfig}. The title and colors for
-         * checkouts started from this link, over your branding settings. Colors and title applied
-         * to a payment link's checkout page. tip (Optional): {@link CheckoutTipConfig}. Tip
-         * options for checkouts started from this link. Tip settings for a checkout: whether tips
-         * are enabled, the percent or fixed amount options, the default tip, and custom tips.
-         * total_quantity_sold (Required): integer. Whole-number quantity; fractional quantities
-         * are not supported. Format: int32. updated_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. URL buyers
-         * open to use the link. version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64.
+         * "2026-08-02T16:00:00Z". sales_summary (Optional): {@link PaymentLinkSalesSummary}.
+         * Present only with expand=sales_summary on GET /v1/payment-links or GET
+         * /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard
+         * sessions and API keys with checkouts.payment_links.read. Uses the same paid-order
+         * definition as the merchant sales summary. Paid-order sales totals for a payment link,
+         * computed on request. Paid means the order's collection has completed. Fully and
+         * partially refunded orders still count, and paid_totals reports the amount collected
+         * before refunds. Each order counts once even if it has multiple checkout sessions. status
+         * (Required): string. Whether the link can start new checkouts. Value enum: "active",
+         * "inactive". subscription_plan (Optional): {@link ExpandedSubscriptionPlanSummary} or
+         * null. Present only when `expand` includes `subscription_plan`; `null` when expanded and
+         * there is no related subscription plan. subscription_plan.anyOf[1] (Value): {@link
+         * ExpandedSubscriptionPlanSummary}. A subscription plan's summary fields, including name,
+         * billing interval, currency, and status, returned when the plan is expanded.
+         * subscription_plan.anyOf[2] (Value): null. subscription_plan_id (Optional): string. ID of
+         * the subscription plan the link sells. Absent for a link that doesn't sell a
+         * subscription. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". tax (Optional): {@link
+         * CheckoutTaxConfig}. Tax settings for checkouts started from this link. Whether tax is
+         * collected for a checkout session or payment link. theme (Optional): {@link ThemeConfig}.
+         * The title and colors for checkouts started from this link, over your branding settings.
+         * Colors and title applied to a payment link's checkout page. tip (Optional): {@link
+         * CheckoutTipConfig}. Tip options for checkouts started from this link. Tip settings for a
+         * checkout: whether tips are enabled, the percent or fixed amount options, the default
+         * tip, and custom tips. total_quantity_sold (Required): integer. Whole-number quantity;
+         * fractional quantities are not supported. Format: int32. updated_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". url (Required):
+         * string. URL buyers open to use the link. version (Required): integer. Current version of
+         * this resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: int64.
          */
         "object": {
             /**
@@ -14325,7 +14297,7 @@ export type PaymentLinkCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookE
              * collected before refunds. Each order counts once even if it has multiple checkout
              * sessions.
              */
-            "sales_summary"?: WebhookSnapshotPaymentLinkSalesSummary;
+            "sales_summary"?: PaymentLinkSalesSummary;
             /** Whether the link can start new checkouts. Value enum: "active", "inactive". */
             "status": "active" | "inactive" | (string & {});
             /**
@@ -14501,18 +14473,18 @@ export type PaymentLinkCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * checkout from this link. Stored to nanosecond precision. Before it, resolve fails with
      * ACTION_NOT_ALLOWED and reason sales_not_started. Must be earlier than the link’s sales end,
      * including the event start when no explicit end is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.sales_summary (Optional): {@link
-     * WebhookSnapshotPaymentLinkSalesSummary}. Present only with expand=sales_summary on GET
-     * /v1/payment-links or GET /v1/payment-links/{payment_link_id}. Available to merchant callers,
-     * including dashboard sessions and API keys with checkouts.payment_links.read. Uses the same
-     * paid-order definition as the merchant sales summary. Paid-order sales totals for a payment
-     * link, computed on request. Paid means the order's collection has completed. Fully and
-     * partially refunded orders still count, and paid_totals reports the amount collected before
-     * refunds. Each order counts once even if it has multiple checkout sessions. object.status
-     * (Required): string. Whether the link can start new checkouts. Value enum: "active",
-     * "inactive". object.subscription_plan (Optional): {@link ExpandedSubscriptionPlanSummary} or
-     * null. Present only when `expand` includes `subscription_plan`; `null` when expanded and
-     * there is no related subscription plan. object.subscription_plan.anyOf[1] (Value): {@link
+     * "2026-08-02T16:00:00Z". object.sales_summary (Optional): {@link PaymentLinkSalesSummary}.
+     * Present only with expand=sales_summary on GET /v1/payment-links or GET
+     * /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard
+     * sessions and API keys with checkouts.payment_links.read. Uses the same paid-order definition
+     * as the merchant sales summary. Paid-order sales totals for a payment link, computed on
+     * request. Paid means the order's collection has completed. Fully and partially refunded
+     * orders still count, and paid_totals reports the amount collected before refunds. Each order
+     * counts once even if it has multiple checkout sessions. object.status (Required): string.
+     * Whether the link can start new checkouts. Value enum: "active", "inactive".
+     * object.subscription_plan (Optional): {@link ExpandedSubscriptionPlanSummary} or null.
+     * Present only when `expand` includes `subscription_plan`; `null` when expanded and there is
+     * no related subscription plan. object.subscription_plan.anyOf[1] (Value): {@link
      * ExpandedSubscriptionPlanSummary}. A subscription plan's summary fields, including name,
      * billing interval, currency, and status, returned when the plan is expanded.
      * object.subscription_plan.anyOf[2] (Value): null. object.subscription_plan_id (Optional):
@@ -14619,36 +14591,35 @@ export type PaymentLinkCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * checkout from this link. Stored to nanosecond precision. Before it, resolve fails with
          * ACTION_NOT_ALLOWED and reason sales_not_started. Must be earlier than the link’s sales
          * end, including the event start when no explicit end is set. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". sales_summary (Optional): {@link
-         * WebhookSnapshotPaymentLinkSalesSummary}. Present only with expand=sales_summary on GET
-         * /v1/payment-links or GET /v1/payment-links/{payment_link_id}. Available to merchant
-         * callers, including dashboard sessions and API keys with checkouts.payment_links.read.
-         * Uses the same paid-order definition as the merchant sales summary. Paid-order sales
-         * totals for a payment link, computed on request. Paid means the order's collection has
-         * completed. Fully and partially refunded orders still count, and paid_totals reports the
-         * amount collected before refunds. Each order counts once even if it has multiple checkout
-         * sessions. status (Required): string. Whether the link can start new checkouts. Value
-         * enum: "active", "inactive". subscription_plan (Optional): {@link
-         * ExpandedSubscriptionPlanSummary} or null. Present only when `expand` includes
-         * `subscription_plan`; `null` when expanded and there is no related subscription plan.
-         * subscription_plan.anyOf[1] (Value): {@link ExpandedSubscriptionPlanSummary}. A
-         * subscription plan's summary fields, including name, billing interval, currency, and
-         * status, returned when the plan is expanded. subscription_plan.anyOf[2] (Value): null.
-         * subscription_plan_id (Optional): string. ID of the subscription plan the link sells.
-         * Absent for a link that doesn't sell a subscription. Example:
-         * "plan_01KEZF7C004CY5ZR33XST2AASV". tax (Optional): {@link CheckoutTaxConfig}. Tax
-         * settings for checkouts started from this link. Whether tax is collected for a checkout
-         * session or payment link. theme (Optional): {@link ThemeConfig}. The title and colors for
-         * checkouts started from this link, over your branding settings. Colors and title applied
-         * to a payment link's checkout page. tip (Optional): {@link CheckoutTipConfig}. Tip
-         * options for checkouts started from this link. Tip settings for a checkout: whether tips
-         * are enabled, the percent or fixed amount options, the default tip, and custom tips.
-         * total_quantity_sold (Required): integer. Whole-number quantity; fractional quantities
-         * are not supported. Format: int32. updated_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. URL buyers
-         * open to use the link. version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64.
+         * "2026-08-02T16:00:00Z". sales_summary (Optional): {@link PaymentLinkSalesSummary}.
+         * Present only with expand=sales_summary on GET /v1/payment-links or GET
+         * /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard
+         * sessions and API keys with checkouts.payment_links.read. Uses the same paid-order
+         * definition as the merchant sales summary. Paid-order sales totals for a payment link,
+         * computed on request. Paid means the order's collection has completed. Fully and
+         * partially refunded orders still count, and paid_totals reports the amount collected
+         * before refunds. Each order counts once even if it has multiple checkout sessions. status
+         * (Required): string. Whether the link can start new checkouts. Value enum: "active",
+         * "inactive". subscription_plan (Optional): {@link ExpandedSubscriptionPlanSummary} or
+         * null. Present only when `expand` includes `subscription_plan`; `null` when expanded and
+         * there is no related subscription plan. subscription_plan.anyOf[1] (Value): {@link
+         * ExpandedSubscriptionPlanSummary}. A subscription plan's summary fields, including name,
+         * billing interval, currency, and status, returned when the plan is expanded.
+         * subscription_plan.anyOf[2] (Value): null. subscription_plan_id (Optional): string. ID of
+         * the subscription plan the link sells. Absent for a link that doesn't sell a
+         * subscription. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". tax (Optional): {@link
+         * CheckoutTaxConfig}. Tax settings for checkouts started from this link. Whether tax is
+         * collected for a checkout session or payment link. theme (Optional): {@link ThemeConfig}.
+         * The title and colors for checkouts started from this link, over your branding settings.
+         * Colors and title applied to a payment link's checkout page. tip (Optional): {@link
+         * CheckoutTipConfig}. Tip options for checkouts started from this link. Tip settings for a
+         * checkout: whether tips are enabled, the percent or fixed amount options, the default
+         * tip, and custom tips. total_quantity_sold (Required): integer. Whole-number quantity;
+         * fractional quantities are not supported. Format: int32. updated_at (Required): string.
+         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". url (Required):
+         * string. URL buyers open to use the link. version (Required): integer. Current version of
+         * this resource's owned state. Send it as `expected_version` when changing the resource to
+         * reject a stale write. Format: int64.
          */
         "object": {
             /**
@@ -14824,7 +14795,7 @@ export type PaymentLinkCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
              * collected before refunds. Each order counts once even if it has multiple checkout
              * sessions.
              */
-            "sales_summary"?: WebhookSnapshotPaymentLinkSalesSummary;
+            "sales_summary"?: PaymentLinkSalesSummary;
             /** Whether the link can start new checkouts. Value enum: "active", "inactive". */
             "status": "active" | "inactive" | (string & {});
             /**
@@ -17371,3 +17342,158 @@ export type PaymentLinkLineItemInputCustomVariable = ({
      */
     "name": string;
 }));
+/** The `custom_variable` variant of `PaymentLinkLineItemInput`. */
+export type PaymentLinkLineItemInputCustomVariableInput = ({
+    /** Whether the buyer can change the quantity in checkout. */
+    "allow_quantity_adjustment"?: boolean;
+    /** Whether the buyer sets the unit price. Only `custom_variable` lines allow it. */
+    "allow_unit_price_adjustment": boolean;
+    /**
+     * ID of the catalog bundle a `bundle` line sells. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Variant selected when the page opens and used at resolve when the buyer omits a selection.
+     * Must be in variant_ids. Omit it to require a buyer selection. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "default_variant_id"?: string;
+    /** Description of an ad hoc line item. minLength: 1. maxLength: 2048. */
+    "description"?: string;
+    /**
+     * Keys the resolve override maps. Stable line item key used in checkout overrides. Must not
+     * have leading or trailing whitespace. Assigned as line_item_1, line_item_2, and so on when
+     * omitted, skipping numbers already used by explicit keys; retained for an existing line item
+     * when omitted on update. minLength: 1. maxLength: 100.
+     */
+    "key"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "max_quantity"?: number;
+    /**
+     * Optional whole-number admission capacity across all orders for an event tier; fractional
+     * quantities are not supported. Must be at least 1 and cannot exceed
+     * event_config.max_total_quantity when the event is capped. Omit for no tier cap; omitting it
+     * in a line_items replacement removes an existing cap. Format: int32. minimum: 1.
+     */
+    "max_total_quantity"?: number;
+    /**
+     * Highest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Must be
+     * greater than zero and greater than or equal to min_unit_price_money. Omit for no maximum.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "max_unit_price_money"?: MoneyValueInput;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "min_quantity"?: number;
+    /**
+     * Lowest unit price the buyer can enter when `allow_unit_price_adjustment` is true. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "min_unit_price_money"?: MoneyValueInput;
+    /**
+     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
+     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
+     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
+     * classification. Catalog lines use their product's type and reject this input. Value enum:
+     * "physical", "service", "fee", "digital".
+     */
+    "product_type"?: "physical" | "service" | "fee" | "digital";
+    /**
+     * Whole-number default quantity; fractional quantities are not supported. Omission uses 1.
+     * Must be at least 1 for standard links; event tiers also accept 0. Format: int32. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * Unit prices offered as one-tap choices when the buyer sets the price. Use the same currency
+     * for the price, bounds, and suggested prices. [] (Value): {@link MoneyValueInput}. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "suggested_unit_price_money_options"?: Array<MoneyValueInput>;
+    /**
+     * Tax settings for an ad hoc line item. Catalog lines use the catalog's. A line item's tax
+     * category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /** How the line item is defined. Value enum: "custom_variable". */
+    "type": "custom_variable";
+    /**
+     * Price of one unit of a `custom_fixed` line item. amount (Required): integer string. Positive
+     * amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. currency (Required):
+     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "unit_price_money"?: {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    };
+    /**
+     * ID of the catalog variant a `variant` line sells. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+    /**
+     * Variant IDs buyers may choose from, in the order offered. Contains 1 to 100 unique, active,
+     * sellable variants of one product in one currency. Available only on standard payment links.
+     * Mutually exclusive with variant_id, bundle_id, and ad hoc line item fields. minItems: 1.
+     * maxItems: 100. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & (({
+    /** Value enum: true. */
+    "allow_unit_price_adjustment": true;
+    /**
+     *  amount (Required): integer string. Positive amount in the currency's minor unit, such as
+     * cents for USD. Use an integer string (decimal digits), not a floating-point number. Format:
+     * int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217 currency
+     * code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     */
+    "max_unit_price_money"?: {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         */
+        "currency": string;
+    };
+    /** Value enum: "custom_variable". */
+    "type": ("custom_variable") & ("custom_variable");
+    /**
+     * Name of an ad hoc line item. Catalog lines take the catalog name. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1. maxLength: 255.
+     */
+    "name": string;
+})
+    & (({
+    "variant_id"?: never;
+})
+    & ({
+    "variant_ids"?: never;
+})
+    & ({
+    "default_variant_id"?: never;
+})
+    & ({
+    "bundle_id"?: never;
+})));

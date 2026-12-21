@@ -1,12 +1,11 @@
+import type { InputValue } from '../runtime.js';
 import type {
-    LoyaltyRewardPreview,
     LoyaltyRewardPreviewRequestInput,
     LoyaltyReward,
     LoyaltyRewardDiscount,
     LoyaltyRewardDiscountPreviousAttributes
 } from './types-44.js';
 import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type {
@@ -30,27 +29,8 @@ import type { AcceptFulfillmentRequestInput } from './types-0.js';
 import type { BuyerCancelReturnRequestInput } from './types-2.js';
 import type { CancelMeSubscriptionRequestInput } from './types-5.js';
 import type { ChangeMeSubscriptionPlanRequestInput, ChangeMeSubscriptionQuantityRequestInput } from './types-6.js';
-import type { ConfirmEmailChangeRequestInput } from './types-9.js';
-import type { CreateCustomerAddressRequestInput } from './types-10.js';
-import type { CreateEmailChangeRequestInput } from './types-11.js';
-/** A response containing `LoyaltyRewardPreview` data. */
-export type LoyaltyRewardPreviewResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The customer's points
-     * and the availability of each active reward for the order.
-     */
-    "data": LoyaltyRewardPreview;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
+import type { ConfirmEmailChangeRequestInput } from './types-8.js';
+import type { CreateCustomerAddressRequestInput, CreateEmailChangeRequestInput } from './types-10.js';
 export type LoyaltyRewardPreviewsCreateParams = (InputValue<LoyaltyRewardPreviewRequestInput>)
     & {
     /**
@@ -2421,3 +2401,4 @@ export type MeCreateAddressParams = (InputValue<CreateCustomerAddressRequestInpu
 export type MeCreateCheckoutSessionParams = (CreateMeCheckoutSessionRequestInput);
 export type MeCreateDeletionRequestParams = {};
 export type MeCreateEmailChangeRequestParams = (InputValue<CreateEmailChangeRequestInput>);
+export type MeCreateFlintWalletStoreSetupParams = {};

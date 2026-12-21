@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateInventoryCountRequest to CreateOrderLineItemRequestInput
+# CreateInventoryCountRequestInput to CreateOrderLineItemVariant
 
-- [CreateInventoryCountRequest](CreateInventoryCountRequest.md)
 - [CreateInventoryCountRequestInput](CreateInventoryCountRequestInput.md)
 - [CreateInventoryItemRequest](CreateInventoryItemRequest.md)
 - [CreateInventoryItemRequestInput](CreateInventoryItemRequestInput.md)
@@ -102,4 +101,5 @@
 - [CreateOrderLineItemInputVariantInput](CreateOrderLineItemInputVariantInput.md)
 - [CreateOrderLineItemRequest](CreateOrderLineItemRequest.md)
 - [CreateOrderLineItemRequestInput](CreateOrderLineItemRequestInput.md)
+- [CreateOrderLineItemVariant](CreateOrderLineItemVariant.md)
 

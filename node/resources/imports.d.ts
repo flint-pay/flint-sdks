@@ -109,8 +109,7 @@ export type { GiftCardProductConfigurationRequestInput, GiftCardRestriction } fr
 export type {
     GiftCardCustomAmountBoundsRequestInput,
     GeneratedLicenseKeyConfigurationRequestInput,
-    GiftCardFundingSourceAdjustmentRequestInput,
-    FulfillmentRecipient
+    GiftCardFundingSourceAdjustmentRequestInput
 } from '../declarations/types-30.js';
 export type { InventoryItemCreateRequestInput } from '../declarations/types-34.js';
 export type { LicenseKeyConfigurationRequestInput } from '../declarations/types-41.js';
@@ -129,7 +128,14 @@ export type {
     GiftCardFundingSourceStoreCreditRequestInput,
     GiftCardNotificationRecipientInput
 } from '../declarations/types-31.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-29.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
 export type { OrderLineItemModifier } from '../declarations/types-51.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-21.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';

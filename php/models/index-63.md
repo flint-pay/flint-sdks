@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# ReadinessRequirementError to ResourceTimelineEntriesItemApiRequest
+# MerchantReadiness to ResourceTimelineEntriesItemImageMutation
 
-- [ReadinessRequirementError](ReadinessRequirementError.md)
-- [ReadinessRequirements](ReadinessRequirements.md)
-- [CapabilityReadiness](CapabilityReadiness.md)
-- [ReadinessAxis](ReadinessAxis.md)
-- [ReadinessRecommendation](ReadinessRecommendation.md)
 - [MerchantReadiness](MerchantReadiness.md)
 - [Merchant](Merchant.md)
 - [MerchantBillingBalance](MerchantBillingBalance.md)
@@ -102,4 +97,9 @@
 - [PlatformFeeBalanceTransaction](PlatformFeeBalanceTransaction.md)
 - [PlatformFeePayout](PlatformFeePayout.md)
 - [ResourceTimelineEntriesItemApiRequest](ResourceTimelineEntriesItemApiRequest.md)
+- [ResourceTimelineFieldChange](ResourceTimelineFieldChange.md)
+- [PaymentActivityActor](PaymentActivityActor.md)
+- [ResourceTimelineEntriesItemWebhookEvent](ResourceTimelineEntriesItemWebhookEvent.md)
+- [ResourceTimelineEntriesItemWebhookDeliveryAttempt](ResourceTimelineEntriesItemWebhookDeliveryAttempt.md)
+- [ResourceTimelineEntriesItemImageMutation](ResourceTimelineEntriesItemImageMutation.md)
 

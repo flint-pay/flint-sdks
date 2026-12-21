@@ -10,7 +10,7 @@ namespace Flint;
  * @property-read string $recipient_email
  * Presence-aware input; omitted fields throw when accessed. */
 final class CheckoutOnAccountTermsInput extends Model {
-    /** @param array{'due_date': string, 'invoice_number': string|null, 'invoice_public_url': string|null, 'payment_term_name': string, 'po_number': string|null, 'recipient_email': string, ...}|object $values */
+    /** @param array{'due_date': string, 'invoice_number': string|null, 'invoice_public_url': string|null, 'payment_term_name': string, 'po_number'?: string|null, 'recipient_email': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutOnAccountTermsInput')); }
     /** The date an invoice issued now would be due, in the merchant's invoice timezone. Format: date. Example: "2026-08-02".
      * @return string

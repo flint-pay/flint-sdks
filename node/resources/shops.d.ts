@@ -257,10 +257,11 @@ export type {
 } from '../declarations/types-19.js';
 export type { DeliveryRecipientResource, DeliveryRecipientRequirement } from '../declarations/types-25.js';
 export type { Address } from '../declarations/types-0.js';
-export type { FulfillmentChargeLink } from '../declarations/types-29.js';
-export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-30.js';
+export type { FulfillmentChargeLink, FulfillmentRecipient } from '../declarations/types-29.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-32.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-43.js';
+export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
+export type { LineItemInventorySnapshot } from '../declarations/types-43.js';
+export type { LineItemInventoryDemand, LicenseKeyInventoryAvailability } from '../declarations/types-42.js';
 export type { SubscriptionIntervalOption, SubscriptionEndAfterCycles, SubscriptionGiftRecipient } from '../declarations/types-77.js';
 export type {
     TaxCalculationRequest,
@@ -298,7 +299,6 @@ export type {
 } from '../declarations/types-21.js';
 export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-26.js';
 export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-22.js';
-export type { LicenseKeyInventoryAvailability } from '../declarations/types-42.js';
 export type { ExpandedCustomerSummary, DisputesAcceptParams } from '../declarations/types-28.js';
 export type {
     RefundLineItemAllocation,

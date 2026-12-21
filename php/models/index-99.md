@@ -1,14 +1,7 @@
 [Model index](../MODELS.md)
 
-# PayoutCanceledMerchantEventData to PayoutSettingsUpdatedMerchantEvent
+# PayoutCanceledInstalledMerchantsEvent to PriceListArchivedMerchantEventDataPreviousAttributes
 
-- [PayoutCanceledMerchantEventData](PayoutCanceledMerchantEventData.md)
-- [PayoutCanceledMerchantEventRequest](PayoutCanceledMerchantEventRequest.md)
-- [PayoutCanceledMerchantEvent](PayoutCanceledMerchantEvent.md)
-- [PayoutCanceledInstalledMerchantsEventDataObject](PayoutCanceledInstalledMerchantsEventDataObject.md)
-- [PayoutCanceledInstalledMerchantsEventDataPreviousAttributes](PayoutCanceledInstalledMerchantsEventDataPreviousAttributes.md)
-- [PayoutCanceledInstalledMerchantsEventData](PayoutCanceledInstalledMerchantsEventData.md)
-- [PayoutCanceledInstalledMerchantsEventSource](PayoutCanceledInstalledMerchantsEventSource.md)
 - [PayoutCanceledInstalledMerchantsEvent](PayoutCanceledInstalledMerchantsEvent.md)
 - [PayoutCreatedMerchantEventDataObject](PayoutCreatedMerchantEventDataObject.md)
 - [PayoutCreatedMerchantEventData](PayoutCreatedMerchantEventData.md)
@@ -102,4 +95,11 @@
 - [PayoutSettingsUpdatedMerchantEventData](PayoutSettingsUpdatedMerchantEventData.md)
 - [PayoutSettingsUpdatedMerchantEventRequest](PayoutSettingsUpdatedMerchantEventRequest.md)
 - [PayoutSettingsUpdatedMerchantEvent](PayoutSettingsUpdatedMerchantEvent.md)
+- [PayoutSettingsUpdatedInstalledMerchantsEventDataObject](PayoutSettingsUpdatedInstalledMerchantsEventDataObject.md)
+- [PayoutSettingsUpdatedInstalledMerchantsEventDataPreviousAttributes](PayoutSettingsUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
+- [PayoutSettingsUpdatedInstalledMerchantsEventData](PayoutSettingsUpdatedInstalledMerchantsEventData.md)
+- [PayoutSettingsUpdatedInstalledMerchantsEventSource](PayoutSettingsUpdatedInstalledMerchantsEventSource.md)
+- [PayoutSettingsUpdatedInstalledMerchantsEvent](PayoutSettingsUpdatedInstalledMerchantsEvent.md)
+- [PriceListArchivedMerchantEventDataObject](PriceListArchivedMerchantEventDataObject.md)
+- [PriceListArchivedMerchantEventDataPreviousAttributes](PriceListArchivedMerchantEventDataPreviousAttributes.md)
 

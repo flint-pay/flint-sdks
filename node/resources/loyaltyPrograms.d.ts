@@ -39,7 +39,6 @@ export type {
     LoyaltyItemEarningRuleCreateRequestInput,
     LoyaltyPointsNameRequestInput,
     LoyaltyOrderEarningRule,
-    LoyaltyItemEarningRule,
     LoyaltyPointsName,
     LoyaltyOrderEarningRuleUpdateRequestInput,
     LoyaltyItemEarningRuleUpdateRequestInput
@@ -53,6 +52,7 @@ export type {
     LoyaltyEarningScheduleRequestInput,
     LoyaltyEnrollmentEarningRuleCreateRequestInput,
     LoyaltyEarningRule,
+    LoyaltyItemEarningRule,
     LoyaltyEnrollmentEarningRule,
     LoyaltyEarningRuleUpdateRequestInput,
     LoyaltyEnrollmentEarningRuleUpdateRequestInput,
@@ -98,7 +98,7 @@ export {
     makeMetadataRequest,
     makeMoneyValue
 } from '../declarations/types-96.js';
-export { makePromotionRuleGroupRequest, makePromotionRuleRequest, makePromotionRuleValueRequest } from '../declarations/types-99.js';
+export { makePromotionRuleGroupRequest, makePromotionRuleRequest, makePromotionRuleValueRequest } from '../declarations/types-98.js';
 export { makeUpdateLoyaltyProgramRequest } from '../declarations/types-102.js';
 export interface LoyaltyProgramsResource {
     /**

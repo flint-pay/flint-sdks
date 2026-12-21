@@ -1816,7 +1816,7 @@ export type AnalyticsOverview = {
      * payments_count use currency; customer and subscription counts span currencies. Signed
      * monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
-    "disputed_money": MoneyValue;
+    "disputed_money"?: MoneyValue;
     /**
      * Fees on the payments counted in gross_volume_money, as your balance recorded them: Flint's
      * processing fee, add-on fees such as automatic tax and invoice or subscription collection, a
@@ -1830,7 +1830,7 @@ export type AnalyticsOverview = {
      * currency; customer and subscription counts span currencies. Signed monetary amount
      * represented as integer minor units plus an ISO 4217 currency code.
      */
-    "fees_money": MoneyValue;
+    "fees_money"?: MoneyValue;
     /**
      * Payments counted in payments_count whose fees your balance hasn't recorded yet, so
      * fees_money and net_volume_money leave them out. A payment captured moments ago, or one from
@@ -1839,7 +1839,7 @@ export type AnalyticsOverview = {
      * payments_count use currency; customer and subscription counts span currencies. Format:
      * int64.
      */
-    "fees_pending_payments_count": number;
+    "fees_pending_payments_count"?: number;
     /**
      * Sum of captured amounts for succeeded payments captured in the period, in currency. Excludes
      * gift card and store credit redemptions. The half-open period [period_start_at,
@@ -1855,7 +1855,7 @@ export type AnalyticsOverview = {
      * payments_count use currency; customer and subscription counts span currencies. Signed
      * monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
-    "net_volume_money": MoneyValue;
+    "net_volume_money"?: MoneyValue;
     /**
      * Customers selected by customer created_at in the period, across all currencies. The
      * half-open period [period_start_at, period_end_at) includes its start and excludes its end.

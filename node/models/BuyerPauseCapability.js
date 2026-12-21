@@ -1,7 +1,7 @@
-import { d11782 as c0 } from '../descriptors/data/569.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d11782 as d11782 } from '../descriptors/data/569.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11776 as c0 } from '../descriptors/data/568.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11776 as d11776 } from '../descriptors/data/568.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11782;
+const read = d11776;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["BuyerPauseCapability"]:c0()}); }
 export { codec as _validate };

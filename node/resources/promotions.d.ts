@@ -105,15 +105,13 @@ export {
     makePromotionRecurrenceForeverRequest,
     makePromotionRecurrenceOnceRequest,
     makePromotionRecurrenceRepeatingRequest,
-    makePromotionRecurrenceRequest
-} from '../declarations/types-98.js';
-export {
+    makePromotionRecurrenceRequest,
     makePromotionRuleGroupRequest,
     makePromotionRuleRequest,
     makePromotionRuleValueRequest,
     makePromotionSchedulePatch,
     makePromotionScheduleRequest
-} from '../declarations/types-99.js';
+} from '../declarations/types-98.js';
 export { makeUpdatePromotionRequest } from '../declarations/types-102.js';
 export interface PromotionsResource {
     /**

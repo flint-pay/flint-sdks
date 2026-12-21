@@ -1,10 +1,10 @@
 import type {
-    PromotionRuleGroup,
-    PromotionSchedule,
     PromotionRuleGroupRequest,
+    PromotionSchedule,
     PromotionRuleGroupRequestInput,
     PromotionRuleGroupPreviousAttributes,
-    PromotionSchedulePreviousAttributes
+    PromotionSchedulePreviousAttributes,
+    PromotionRuleGroup
 } from './types-64.js';
 import type {
     LoyaltyEarningScheduleRequestInput,
@@ -20,55 +20,6 @@ import type { CreateLoyaltyProgramRequestInput } from './types-12.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateLoyaltyProgramRequestInput } from './types-83.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
-/** The `item` variant of `LoyaltyEarningRule`. */
-export type LoyaltyItemEarningRule = {
-    /**
-     * Matches orders by order.subtotal, order.merchandise_subtotal_before_discounts,
-     * order.merchandise_subtotal_after_line_item_discounts, customer.segment, or
-     * customer.is_merchant_verified. Null when the rule has no additional conditions. anyOf[1]
-     * (Value): {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all
-     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
-     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
-     * list rules before nested groups. Under any, a nested group containing only one rule reads
-     * back as that rule. Under all, nested groups keep their boundaries to preserve
-     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
-     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
-     * same all group, including its nested groups. anyOf[2] (Value): null.
-     */
-    "eligibility_rules": ((PromotionRuleGroup) | (null) | (unknown));
-    /**
-     * Matches eligible items by line_item.product_id, line_item.variant_id, line_item.bundle_id,
-     * or line_item.categories. A rule group is an object with exactly one nonempty all (AND) or
-     * any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are invalid.
-     * Omit the field for no rules, or send null where the field is clearable. Responses list rules
-     * before nested groups. Under any, a nested group containing only one rule reads back as that
-     * rule. Under all, nested groups keep their boundaries to preserve matched_items.subtotal
-     * scope. These deterministic normalizations stabilize after one round trip.
-     * matched_items.subtotal sums the line items matched by the line_item.* rules in the same all
-     * group, including its nested groups.
-     */
-    "item_rules": PromotionRuleGroup;
-    /**
-     * The owned rule ID. Omit on update to add a new rule. minLength: 1. pattern:
-     * ^lyer_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "lyer_01KEZF7C00DE33BV27G0AAT1KS".
-     */
-    "loyalty_earning_rule_id": string;
-    /** Name shown to buyers. Null when the rule has no name. minLength: 1. maxLength: 255. */
-    "name": string | null;
-    /**
-     * Number of points earned each time this rule awards points. Format: int64. minimum: 1.
-     * maximum: 1000000.
-     */
-    "points": number;
-    /**
-     * When the rule applies. Null when there is no schedule. anyOf[1] (Value): {@link
-     * PromotionSchedule}. The time window in which an earning rule applies. anyOf[2] (Value):
-     * null.
-     */
-    "schedule": ((PromotionSchedule) | (null));
-    /** Selects how the rule earns points. Value enum: "item". */
-    "type": "item" | (string & {});
-};
 /** The `item` variant of `LoyaltyEarningRuleCreateInput`. */
 export type LoyaltyItemEarningRuleCreateRequest = {
     /**
@@ -4757,3 +4708,21 @@ export type LoyaltyRewardPreviewRequest = {
 };
 /** The order to evaluate against the loyalty catalog. */
 export type LoyaltyRewardPreviewRequestInput = LoyaltyRewardPreviewRequest;
+/** A response containing `LoyaltyRewardPreview` data. */
+export type LoyaltyRewardPreviewResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The customer's points
+     * and the availability of each active reward for the order.
+     */
+    "data": LoyaltyRewardPreview;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};

@@ -150,7 +150,8 @@ export {
     makeLegalSettingsRequest
 } from '../declarations/types-95.js';
 export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makePaymentLimitSettingsPatch, makePaymentSettingsPatch } from '../declarations/types-98.js';
+export { makePaymentLimitSettingsPatch } from '../declarations/types-97.js';
+export { makePaymentSettingsPatch } from '../declarations/types-98.js';
 export { makePromotionSettingsRequest, makeReceiptSettingsPatch } from '../declarations/types-99.js';
 export {
     makeSubscriptionSettingsRequest,

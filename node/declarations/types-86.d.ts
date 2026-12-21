@@ -16,15 +16,21 @@ import type {
     ExpandedPayoutDestinationSummary,
     ExpandedPayoutSummary
 } from './types-28.js';
-import type { RotateWebhookSecretRequestInput, SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-73.js';
+import type { RotateWebhookSecretRequestInput, SelectedProductOption } from './types-73.js';
 import type { SignWebhookEndpointDeliveryRequestInput, SplitReversalReference } from './types-75.js';
 import type { UpdateWebhookEndpointRequestInput } from './types-85.js';
 import type { ResponseMeta, ReturnActor, ResourceReference, ReturnCompletionBlocker } from './types-68.js';
 import type { DeliveryFulfillmentDetails } from './types-21.js';
-import type { DigitalFulfillmentDetails, Dimensions, DimensionsPreviousAttributes } from './types-27.js';
-import type { FulfillmentChargeLink, FulfillmentHold, FulfillmentOutcome, FraudWarningPaymentSummary } from './types-29.js';
-import type { FulfillmentRecipient } from './types-30.js';
-import type { MetadataMap, ModifierSet, ModifierSetPreviousAttributes } from './types-48.js';
+import type { DigitalFulfillmentDetails, Dimensions } from './types-27.js';
+import type {
+    FulfillmentChargeLink,
+    FulfillmentHold,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient,
+    FraudWarningPaymentSummary
+} from './types-29.js';
+import type { MetadataMap } from './types-48.js';
 import type {
     PickupFulfillmentDetails,
     PlatformFeeRule,
@@ -37,18 +43,12 @@ import type { InvoiceCollection } from './types-37.js';
 import type { InvoiceLateFee } from './types-38.js';
 import type { InvoicePaymentDue, InvoicePaymentTermsSnapshot } from './types-39.js';
 import type { InvoiceScheduleEntry, InvoiceSettlementAmounts, InvoiceSnapshot } from './types-40.js';
-import type { PricingAmounts, ProductOption, ProductPriceRange } from './types-62.js';
-import type { ImageAttachment, InventoryActionRequired, ImageAttachmentPreviousAttributes, Image } from './types-33.js';
+import type { PricingAmounts, ProductOption, ProductPriceRange, ProductVariant } from './types-62.js';
+import type { ImageAttachment, InventoryActionRequired, Image } from './types-33.js';
 import type { MerchantReadiness } from './types-47.js';
 import type { PaymentsAccount, PayoutTraceID } from './types-60.js';
 import type { BillingContact, BundleComponent } from './types-1.js';
-import type {
-    CheckoutBillingContact,
-    CheckoutBuyerContact,
-    CategoryReference,
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig
-} from './types-6.js';
+import type { CheckoutBillingContact, CheckoutBuyerContact, CategoryReference } from './types-6.js';
 import type { CustomFieldAnswer, CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-17.js';
 import type { DeferredPromotion } from './types-19.js';
 import type { InventoryRoutingSource, InventorySourceSystem, InventoryTransferLine } from './types-36.js';
@@ -92,14 +92,10 @@ import type {
     PaymentErrorSummaryPreviousAttributes
 } from './types-56.js';
 import type { PaymentRisk, PaymentSourceSummary, PaymentSplit, PaymentRefund } from './types-59.js';
-import type {
-    GiftCardProductConfiguration,
-    GiftCardRestriction,
-    GiftCardProductConfigurationPreviousAttributes
-} from './types-32.js';
-import type { LicenseKeyConfiguration, LegalSettings, LicenseKeyConfigurationPreviousAttributes } from './types-41.js';
-import type { QuantityPriceBreak, ReaderConnectivity, QuantityPriceBreakPreviousAttributes } from './types-65.js';
-import type { Weight, WeightPreviousAttributes, WebhookSnapshotReturnResolution } from './types-87.js';
+import type { GiftCardProductConfiguration, GiftCardRestriction } from './types-32.js';
+import type { LicenseKeyConfiguration } from './types-41.js';
+import type { QuantityPriceBreak, ReaderConnectivity } from './types-65.js';
+import type { Weight } from './types-87.js';
 import type { PromotionApplicationMethod, PromotionCodesSummary, PromotionCombinesWith } from './types-63.js';
 import type { PromotionExclusivity, PromotionRuleGroup, PromotionSchedule } from './types-64.js';
 import type {
@@ -125,20 +121,12 @@ import type {
 } from './types-66.js';
 import type { RefundTenderAllocationPreviousAttributes, RefundUnissuedGiftCardRecovery } from './types-67.js';
 import type { TaxCurrencyConversion } from './types-80.js';
-import type { TaxIdentity, ThemeConfig } from './types-81.js';
+import type { TaxIdentity } from './types-81.js';
 import type { CustomerOnAccount, CustomerPurchases, CustomerReceivables } from './types-18.js';
 import type { MarketingConsent } from './types-45.js';
-import type {
-    InventoryCountLine,
-    InventoryCountObservationProvenance,
-    InventoryAvailability,
-    InventoryAvailabilityPreviousAttributes
-} from './types-34.js';
+import type { InventoryCountLine, InventoryCountObservationProvenance } from './types-34.js';
 import type { InventoryReceiptLine, InventoryReservationLine, InventoryReservationOwner } from './types-35.js';
 import type { LicenseKeyRestriction } from './types-42.js';
-import type { CheckoutPaymentConfig, CheckoutPromotionConfig, CheckoutRedirects } from './types-7.js';
-import type { CheckoutTaxConfig, CheckoutTipConfig } from './types-8.js';
-import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineItem } from './types-57.js';
 import type {
     ReturnFinancialSummary,
     ReturnHandoffRequirement,
@@ -4702,10 +4690,10 @@ export type WebhookFulfillment = ({
     "idempotency_key": string | null;
     /**
      * Order lines and quantities allocated to this fulfillment. [] (Value): {@link
-     * WebhookSnapshotFulfillmentLineItem}. An order line item and quantity included in a
-     * fulfillment, with the modifiers applied to it.
+     * FulfillmentLineItem}. An order line item and quantity included in a fulfillment, with the
+     * modifiers applied to it.
      */
-    "line_items": Array<WebhookSnapshotFulfillmentLineItem>;
+    "line_items": Array<FulfillmentLineItem>;
     /**
      * Courier, delivery window, and handoff details for a local delivery fulfillment. Details of a
      * local delivery fulfillment: courier, timing window, instructions, and tracking. Some fields
@@ -6543,7 +6531,7 @@ export type WebhookProduct = ({
     /**
      * The product's default variant, when one is set. A specific purchasable version of a product.
      */
-    "default_variant"?: WebhookSnapshotProductVariant;
+    "default_variant"?: ProductVariant;
     /**
      * Identifier of the variant chosen as this product's default, when one is set. Example:
      * "var_01KEZF7C004GSH2KT8CNYVMHGX".
@@ -8495,10 +8483,10 @@ export type WebhookSnapshotFulfillment = {
     "idempotency_key"?: string | null;
     /**
      * Order lines and quantities allocated to this fulfillment. [] (Value): {@link
-     * WebhookSnapshotFulfillmentLineItem}. An order line item and quantity included in a
-     * fulfillment, with the modifiers applied to it.
+     * FulfillmentLineItem}. An order line item and quantity included in a fulfillment, with the
+     * modifiers applied to it.
      */
-    "line_items": Array<WebhookSnapshotFulfillmentLineItem>;
+    "line_items": Array<FulfillmentLineItem>;
     /**
      * Courier, delivery window, and handoff details for a local delivery fulfillment. Details of a
      * local delivery fulfillment: courier, timing window, instructions, and tracking. Some fields
@@ -8668,40 +8656,6 @@ export type WebhookSnapshotFulfillment = {
     "updated_at": string;
     /** Monotonic fulfillment version for expected_version checks. Format: uint64. minimum: 1. */
     "version": number;
-};
-/** An order line item and quantity included in a fulfillment, with the modifiers applied to it. */
-export type WebhookSnapshotFulfillmentLineItem = {
-    /**
-     * Bundle component this row counts, in component units. `null` when the line isn't a bundle
-     * component. Look it up in the order line's bundle_components. Example:
-     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id": string | null;
-    /**
-     * Modifier selections snapshotted from the order line for fulfillment. [] (Value): {@link
-     * OrderLineItemModifier}. A modifier selected on an order line item.
-     */
-    "modifiers"?: Array<OrderLineItemModifier>;
-    /** Order that owns the referenced line item. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /**
-     * Order line whose quantity is allocated to the fulfillment. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /**
-     * Whole-number quantity in component units for a bundle component, or line units otherwise;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "quantity": number;
-    /**
-     * Units on this fulfillment line that the buyer no longer paid for after a refund or order
-     * edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or
-     * ended fulfillments, or when no units on this line were refunded. The count uses component
-     * units for bundle components, and fractional quantities are not supported. Format: int64.
-     * minimum: 0.
-     */
-    "refunded_quantity"?: number;
 };
 /**
  * Merchant-issued purchased gift card. Posted balance includes reserved value; available value is
@@ -9530,7 +9484,7 @@ export type WebhookSnapshotOrderPaymentAttempt = {
      * outcome to the order and terminal attempts list no actions. [] enum: "cancel". [] (Value):
      * string. Value enum: "cancel".
      */
-    "supported_actions": Array<"cancel" | (string & {})>;
+    "supported_actions"?: Array<"cancel" | (string & {})>;
 };
 export type WebhookSnapshotOrderPaymentAttemptPreviousAttributes = {
     /**
@@ -9768,270 +9722,6 @@ export type WebhookSnapshotOrderPaymentAttemptPreviousAttributes = {
      */
     "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
 };
-/** A reusable link that opens checkout. */
-export type WebhookSnapshotPaymentLink = {
-    /**
-     * What checkout asks the buyer for. Address and contact requirements use your checkout
-     * settings when omitted. Company name collection and marketing opt-in are off unless
-     * configured here.
-     */
-    "buyer_fields"?: CheckoutBuyerFields;
-    /**
-     * Seconds each checkout session the link starts stays open, from 60 to 86,400. Omit it to use
-     * your checkout settings, or 24 hours. It doesn't end the link; use sales_end_at for that.
-     * Format: int64. minimum: 60. maximum: 86400.
-     */
-    "checkout_session_expires_in_seconds"?: number;
-    /** Number of paid checkout sessions started from this link. Format: int32. */
-    "completed_count": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Questions buyers answer before paying. Answers are recorded on the order and checkout
-     * session in `custom_field_answers`. [] (Value): {@link PaymentLinkCustomField}. A custom
-     * field on a payment link that collects an answer from the buyer.
-     */
-    "custom_fields"?: Array<PaymentLinkCustomField>;
-    /**
-     * Custom text for checkouts started from this link. Custom text shown in checkout: an order
-     * summary message and a shipping address label.
-     */
-    "custom_text"?: CheckoutCustomTextConfig;
-    /**
-     * Delivery methods the link offers. Empty when the link has none, and then its checkouts offer
-     * settings.checkout.default_delivery_methods when the order has items to deliver. [] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_ids": Array<string>;
-    /** Text about what the link sells, returned to buyers when they open it. */
-    "description"?: string;
-    /**
-     * Largest amount a buyer can give on a donation link. Must be greater than zero and greater
-     * than or equal to donation_min_amount_money. Omit on create for no maximum. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "donation_max_amount_money"?: MoneyValue;
-    /**
-     * Smallest amount a buyer can give on a donation link. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "donation_min_amount_money"?: MoneyValue;
-    /**
-     * Amounts a donation link offers as one-tap choices. Use the same currency for all suggested
-     * amounts and both bounds. [] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "donation_suggested_amount_money_options"?: Array<MoneyValue>;
-    /**
-     * Event details for an `event` link: when and where it takes place and how many tickets it
-     * sells. Event settings on an event payment link, such as its date, venue, ticket limit, and
-     * ticket emails.
-     */
-    "event_config"?: PaymentLinkEventConfig;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Image shown to buyers with the link. An image attached to a resource, with its display
-     * properties and attachment metadata.
-     */
-    "image"?: ImageAttachment;
-    /** Message to show the buyer when the link is inactive. */
-    "inactive_message"?: string;
-    /**
-     * The inventory location or routing policy that supplies stock for the link's catalog lines.
-     * Absent when using the implicit single-Location fallback, which is evaluated again on use.
-     * Where an order, payment link, or reservation routes inventory from: a fixed Location, an
-     * inventory allocation policy, or one policy revision.
-     */
-    "inventory_routing_source"?: InventoryRoutingSource;
-    /**
-     * True when event capacity is exhausted, every event tier is sold out, or a required catalog
-     * line cannot be bought at its minimum. A choice line is sold out when every offered variant
-     * is sold out. Evaluated independently of status and the sales window on reads and when Flint
-     * renders a webhook. Omitted when stock could not be read and on write responses.
-     */
-    "is_sold_out"?: boolean;
-    /**
-     * The terms and policy links checkouts started from this link show the buyer. Legal settings
-     * for a checkout: whether buyers must accept terms, and links to the terms, refund policy,
-     * shipping policy, and contract.
-     */
-    "legal"?: LegalSettings;
-    /**
-     * What the link sells. [] (Value): {@link PaymentLinkLineItem}. A line item on a payment link.
-     */
-    "line_items"?: Array<PaymentLinkLineItem>;
-    /**
-     * Most payments the link accepts, counted by `completed_count`. Absent means no limit. Once
-     * the limit is reached, resolving the link fails with a request error. It can't be set below
-     * `completed_count`. Format: int32.
-     */
-    "max_completions"?: number;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /** Name of the payment link. */
-    "name": string;
-    /**
-     * Unique identifier for this payment link, prefixed `pl_`. Example:
-     * "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     */
-    "payment_link_id": string;
-    /** What kind of link this is. Value enum: "standard", "donation", "event". */
-    "payment_link_type"?: "standard" | "donation" | "event" | (string & {});
-    /**
-     * Payment options for checkouts started from this link. Payment settings for a checkout: the
-     * enabled payment options and a note shown with payment.
-     */
-    "payments"?: CheckoutPaymentConfig;
-    /**
-     * The platform fee rule copied to checkouts started from this link. The rule that sets the
-     * platform fee for each payment.
-     */
-    "platform_fee_rule"?: PlatformFeeRule;
-    /**
-     * Whether automatic promotions apply to checkouts started from this link and whether buyers
-     * can enter promotion codes. Promotion settings for a checkout: whether automatic promotions
-     * apply and whether the buyer can apply promotion codes.
-     */
-    "promotion_config"?: CheckoutPromotionConfig;
-    /**
-     * Where checkout sessions started from this payment link send the buyer after payment,
-     * cancellation, or expiration. Where hosted checkout sends the buyer. Not allowed when surface
-     * is headless; use payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * RFC3339 timestamp after which the link stops starting checkouts and resolve fails with
-     * `ACTION_NOT_ALLOWED` and reason `not_offered`. Unset means sales do not end on their own,
-     * except that an event link without sales_end_at stops selling at event_config.event_at. A
-     * checkout opened before the end can still start payment for up to 15 minutes after it.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sales_end_at"?: string;
-    /**
-     * RFC3339 timestamp when buyers can first start a checkout from this link. Stored to
-     * nanosecond precision. Before it, resolve fails with ACTION_NOT_ALLOWED and reason
-     * sales_not_started. Must be earlier than the link’s sales end, including the event start when
-     * no explicit end is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sales_start_at"?: string;
-    /**
-     * Present only with expand=sales_summary on GET /v1/payment-links or GET
-     * /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard
-     * sessions and API keys with checkouts.payment_links.read. Uses the same paid-order definition
-     * as the merchant sales summary. Paid-order sales totals for a payment link, computed on
-     * request. Paid means the order's collection has completed. Fully and partially refunded
-     * orders still count, and paid_totals reports the amount collected before refunds. Each order
-     * counts once even if it has multiple checkout sessions.
-     */
-    "sales_summary"?: WebhookSnapshotPaymentLinkSalesSummary;
-    /** Whether the link can start new checkouts. Value enum: "active", "inactive". */
-    "status": "active" | "inactive" | (string & {});
-    /**
-     * Present only when `expand` includes `subscription_plan`; `null` when expanded and there is
-     * no related subscription plan. anyOf[1] (Value): {@link ExpandedSubscriptionPlanSummary}. A
-     * subscription plan's summary fields, including name, billing interval, currency, and status,
-     * returned when the plan is expanded. anyOf[2] (Value): null.
-     */
-    "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
-    /**
-     * ID of the subscription plan the link sells. Absent for a link that doesn't sell a
-     * subscription. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id"?: string;
-    /**
-     * Tax settings for checkouts started from this link. Whether tax is collected for a checkout
-     * session or payment link.
-     */
-    "tax"?: CheckoutTaxConfig;
-    /**
-     * The title and colors for checkouts started from this link, over your branding settings.
-     * Colors and title applied to a payment link's checkout page.
-     */
-    "theme"?: ThemeConfig;
-    /**
-     * Tip options for checkouts started from this link. Tip settings for a checkout: whether tips
-     * are enabled, the percent or fixed amount options, the default tip, and custom tips.
-     */
-    "tip"?: CheckoutTipConfig;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
-    "total_quantity_sold": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /** URL buyers open to use the link. */
-    "url": string;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: int64.
-     */
-    "version": number;
-};
-/**
- * Paid-order sales totals for a payment link, computed on request. Paid means the order's
- * collection has completed. Fully and partially refunded orders still count, and paid_totals
- * reports the amount collected before refunds. Each order counts once even if it has multiple
- * checkout sessions.
- */
-export type WebhookSnapshotPaymentLinkSalesSummary = {
-    /**
-     * All recorded card attempts from this link, including pending attempts and retries. Format:
-     * int64.
-     */
-    "attempted_payment_count": number;
-    /**
-     * Tickets for this payment link that are checked in now, counted when the summary is read.
-     * Undoing a check-in or voiding a ticket lowers it. 0 for links that have issued no tickets.
-     * Format: int32. minimum: 0.
-     */
-    "checked_in_ticket_count": number;
-    /**
-     * UTC time at which the summary was computed, at second precision. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "computed_at": string;
-    /**
-     * Principal lost to disputes in integer minor units on the same paid orders as paid_totals.
-     * One Money object per currency with paid orders, sorted by currency, including zero when
-     * there are no losses. Empty array when there are no paid orders. [] (Value): {@link
-     * MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "dispute_lost_totals"?: Array<MoneyValue>;
-    /**
-     * Recorded failed card attempts from this link. A successful retry does not erase previous
-     * failures. Format: int64.
-     */
-    "failed_payment_count": number;
-    /**
-     * Number of orders whose collection has completed, across all currencies, including fully and
-     * partially refunded orders. Format: int64.
-     */
-    "paid_order_count": number;
-    /**
-     * Gross paid totals in integer minor units, one Money object per currency with paid orders,
-     * sorted by currency. Refunds are not subtracted. Empty array when there are no paid orders.
-     * [] (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "paid_totals": Array<MoneyValue>;
-    /**
-     * Refunded totals in integer minor units on the same paid orders as paid_totals. One Money
-     * object per currency with paid orders, sorted by currency, including zero when nothing was
-     * refunded. Empty array when there are no paid orders. [] (Value): {@link MoneyValue}.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "refunded_totals": Array<MoneyValue>;
-};
 /** Funds sent from a merchant balance to a payout destination. */
 export type WebhookSnapshotPayout = {
     /**
@@ -10231,513 +9921,6 @@ export type WebhookSnapshotPayout = {
     "trace_id"?: PayoutTraceID;
     /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "updated_at": string;
-};
-/** A specific purchasable version of a product. */
-export type WebhookSnapshotProductVariant = {
-    /** Barcode assigned to this sellable item. */
-    "barcode"?: string;
-    /**
-     * Reference unit price for sale display, in the same currency and strictly greater than
-     * unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity
-     * price breaks. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
-     */
-    "compare_at_price_money": ((MoneyValue) | (null));
-    /**
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "created_at"?: string;
-    /**
-     * Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive".
-     */
-    "delivery_configuration_reason"?: "delivery_profile_missing" | "delivery_profile_inactive" | (string & {});
-    /**
-     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
-     * Value enum: "configured", "action_required", "not_applicable".
-     */
-    "delivery_configuration_status": "configured" | "action_required" | "not_applicable" | (string & {});
-    /**
-     * Identifier of the assigned delivery profile. Digital and service variants opt in to manual
-     * delivery with a required manual profile whose allowed_types is exactly [digital] or
-     * [service], matching the product type. Without a profile, delivery does not apply. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: string;
-    /**
-     * Link buyers receive once their order is paid, for example to a file on Google Drive,
-     * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt
-     * email, and on the buyer’s order page. Flint does not host or check the file. Flint copies
-     * the link when it creates each order line. Changes affect new lines only. Null when no link
-     * is set. Format: uri. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
-     */
-    "digital_delivery_url"?: string | null;
-    /**
-     * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-     * gallery. [] (Value): {@link ImageAttachment}. An image attached to a resource, with its
-     * display properties and attachment metadata.
-     */
-    "effective_images": Array<ImageAttachment>;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Gift card issuance terms. face_value_money is the reference denomination; unit_price_money
-     * is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with
-     * ties up. Gift card settings on a product variant: its `face_value_money`, price mode (face
-     * value or discounted), and bounds for custom amounts.
-     */
-    "gift_card_configuration"?: GiftCardProductConfiguration;
-    /**
-     * The variant's own images in display order. An empty gallery inherits the product's images.
-     * [] (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata.
-     */
-    "images": Array<ImageAttachment>;
-    /**
-     * Whether one order line can buy this variant now. Imported license keys draw from the pool's
-     * available keys. Generated keys have no stock limit of their own. For tracked inventory,
-     * Flint uses `settings.inventory.default_routing_source` when set or the active Location in
-     * the current environment that has had inventory allocation enabled the longest. Returned by
-     * `GET /v1/products/{product_id}/variants/{variant_id}`, `GET
-     * /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product
-     * reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find
-     * the stock gone. Variants that share an inventory item or pool are each evaluated alone.
-     * Check `is_available_for_sale` for the variant's sale status. Availability has no effect on
-     * `version`. Routed inventory and license key stock for one order line, computed at read time.
-     * Reads hold no stock.
-     */
-    "inventory_availability"?: InventoryAvailability;
-    /**
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: string;
-    /**
-     * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-     * "tracked".
-     */
-    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
-    /**
-     * Whether the variant and its product are both active. Stock isn't considered;
-     * `inventory_availability` reports it on reads.
-     */
-    "is_available_for_sale": boolean;
-    /**
-     * Whether effective_images comes from the product's gallery because this variant's gallery is
-     * empty.
-     */
-    "is_inheriting_product_images": boolean;
-    /**
-     * License key terms. Null when the variant has no license key setting. Replaced as a whole.
-     * Send every field you want to keep. Supported on physical, digital, and service products.
-     * Payment triggers issuance for one-time orders, independent of delivery. Subscription plans
-     * accept generated keys. A pool variant can also track an inventory item. Both sources must
-     * have stock for checkout. Send null to clear the setting. Omission preserves it on update.
-     * anyOf[1] (Value): {@link LicenseKeyConfiguration}. License key terms. Null limits mean
-     * unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2]
-     * (Value): null.
-     */
-    "license_key_configuration": ((LicenseKeyConfiguration) | (null) | (unknown));
-    /**
-     * Stored Flint line-item tax category. New digital-product variants default to digital_goods
-     * when omitted. The stored value remains editable. Unset uses the merchant default. Value
-     * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-     * "professional_services", "food", "prepared_food", "clothing", "medical_goods", "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {});
-    /**
-     * Identifier of the merchant that owns this resource. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     */
-    "merchant_id"?: string;
-    /**
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set, included when expand=modifier_set is requested. Requires
-     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
-     * includes `modifier_set`; `null` when expanded and there is no related modifier set. Also
-     * included when `expand` includes `variants.modifier_set`. anyOf[1] (Value): {@link
-     * ModifierSet}. A reusable collection of customization groups. anyOf[2] (Value): null.
-     */
-    "modifier_set"?: ((ModifierSet) | (null));
-    /**
-     * ID of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id": string | null;
-    /** Variant name that distinguishes it from the product's other variants. */
-    "name"?: string;
-    /** Display order among the product's variants, starting at zero. Format: int32. */
-    "position": number;
-    /**
-     * Identifier of the product this variant belongs to. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Net unit prices in ascending minimum_quantity order. The largest minimum not above the line
-     * quantity applies; otherwise the base unit price applies. Empty when no breaks are
-     * configured. Gift card variants have no breaks. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks": Array<QuantityPriceBreak>;
-    /**
-     * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-     * while this date is after today in the merchant timezone are pre-orders. Existing order lines
-     * keep their release date. Format: date. Example: "2026-08-02".
-     */
-    "release_date": string | null;
-    /**
-     * Always present. Empty collections are returned as []. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** Stock keeping unit assigned to this sellable item. */
-    "sku"?: string;
-    /**
-     * Variant lifecycle status. Archived variants remain readable and cannot be edited. Value
-     * enum: "active", "inactive", "archived".
-     */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /** Whether this item is subject to tax. */
-    "taxable"?: boolean;
-    /**
-     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
-     * and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Base unit price before quantity price breaks, in the currency's smallest unit. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
-     * pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at"?: string;
-    /** Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-    /**
-     * Current resource version. Send it as expected_version to reject a write if the resource has
-     * changed. Format: uint64. minimum: 0.
-     */
-    "version": number;
-};
-export type WebhookSnapshotProductVariantPreviousAttributes = {
-    /**
-     * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. anyOf[2] (Value): null.
-     */
-    "barcode"?: ((string) | (null));
-    /**
-     * Reference unit price for sale display, in the same currency and strictly greater than
-     * unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity
-     * price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string. Reason
-     * the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
-     */
-    "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-    /**
-     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
-     * Value enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
-     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
-     * Value enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-     */
-    "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-    /**
-     * Identifier of the assigned delivery profile. Digital and service variants opt in to manual
-     * delivery with a required manual profile whose allowed_types is exactly [digital] or
-     * [service], matching the product type. Without a profile, delivery does not apply. anyOf[1]
-     * (Value): string. Identifier of the assigned delivery profile. Digital and service variants
-     * opt in to manual delivery with a required manual profile whose allowed_types is exactly
-     * [digital] or [service], matching the product type. Without a profile, delivery does not
-     * apply. Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-     */
-    "delivery_profile_id"?: ((string) | (null));
-    /**
-     * Link buyers receive once their order is paid, for example to a file on Google Drive,
-     * Dropbox, or your own site. Flint shows it on the hosted confirmation page, in the receipt
-     * email, and on the buyer’s order page. Flint does not host or check the file. Flint copies
-     * the link when it creates each order line. Changes affect new lines only. Null when no link
-     * is set. anyOf[1] (Value): string. Link buyers receive once their order is paid, for example
-     * to a file on Google Drive, Dropbox, or your own site. Flint shows it on the hosted
-     * confirmation page, in the receipt email, and on the buyer’s order page. Flint does not host
-     * or check the file. Flint copies the link when it creates each order line. Changes affect new
-     * lines only. Null when no link is set. Format: uri. maxLength: 2048. Example:
-     * "https://downloads.example.com/guide.pdf". anyOf[2] (Value): null.
-     */
-    "digital_delivery_url"?: ((string) | (null));
-    /**
-     * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-     * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown
-     * for the variant: its own gallery when nonempty, otherwise the product's gallery. anyOf[1][]
-     * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-    /**
-     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842". anyOf[2] (Value): null.
-     */
-    "external_reference_id"?: ((string) | (null));
-    /**
-     * Gift card issuance terms. face_value_money is the reference denomination; unit_price_money
-     * is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with
-     * ties up. anyOf[1] (Value): {@link GiftCardProductConfigurationPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-    /**
-     * The variant's own images in display order. An empty gallery inherits the product's images.
-     * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The variant's own
-     * images in display order. An empty gallery inherits the product's images. anyOf[1][] (Value):
-     * {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-    /**
-     * Whether one order line can buy this variant now. Imported license keys draw from the pool's
-     * available keys. Generated keys have no stock limit of their own. For tracked inventory,
-     * Flint uses `settings.inventory.default_routing_source` when set or the active Location in
-     * the current environment that has had inventory allocation enabled the longest. Returned by
-     * `GET /v1/products/{product_id}/variants/{variant_id}`, `GET
-     * /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product
-     * reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find
-     * the stock gone. Variants that share an inventory item or pool are each evaluated alone.
-     * Check `is_available_for_sale` for the variant's sale status. Availability has no effect on
-     * `version`. anyOf[1] (Value): {@link InventoryAvailabilityPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "inventory_availability"?: ((InventoryAvailabilityPreviousAttributes) | (null));
-    /**
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. anyOf[1] (Value): string. The
-     * inventory item this variant consumes. Present exactly when inventory_tracking is tracked.
-     * Several variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * anyOf[2] (Value): null.
-     */
-    "inventory_item_id"?: ((string) | (null));
-    /**
-     * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-     * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an inventory
-     * item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
-     */
-    "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-    /**
-     * Whether the variant and its product are both active. Stock isn't considered;
-     * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the variant
-     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
-     * on reads. anyOf[2] (Value): null.
-     */
-    "is_available_for_sale"?: ((boolean) | (null));
-    /**
-     * Whether effective_images comes from the product's gallery because this variant's gallery is
-     * empty. anyOf[1] (Value): boolean. Whether effective_images comes from the product's gallery
-     * because this variant's gallery is empty. anyOf[2] (Value): null.
-     */
-    "is_inheriting_product_images"?: ((boolean) | (null));
-    /**
-     * License key terms. Null when the variant has no license key setting. Replaced as a whole.
-     * Send every field you want to keep. Supported on physical, digital, and service products.
-     * Payment triggers issuance for one-time orders, independent of delivery. Subscription plans
-     * accept generated keys. A pool variant can also track an inventory item. Both sources must
-     * have stock for checkout. Send null to clear the setting. Omission preserves it on update.
-     * anyOf[1] (Value): ({@link LicenseKeyConfigurationPreviousAttributes} or null). License key
-     * terms. Null when the variant has no license key setting. Replaced as a whole. Send every
-     * field you want to keep. Supported on physical, digital, and service products. Payment
-     * triggers issuance for one-time orders, independent of delivery. Subscription plans accept
-     * generated keys. A pool variant can also track an inventory item. Both sources must have
-     * stock for checkout. Send null to clear the setting. Omission preserves it on update.
-     * anyOf[1].anyOf[1] (Value): {@link LicenseKeyConfigurationPreviousAttributes}.
-     * anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
-     */
-    "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-    /**
-     * Stored Flint line-item tax category. New digital-product variants default to digital_goods
-     * when omitted. The stored value remains editable. Unset uses the merchant default. Value
-     * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-     * "professional_services", "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * anyOf[1] (Value): string. Stored Flint line-item tax category. New digital-product variants
-     * default to digital_goods when omitted. The stored value remains editable. Unset uses the
-     * merchant default. Value enum: "general", "physical_goods", "digital_goods", "software",
-     * "saas", "services", "professional_services", "food", "prepared_food", "clothing",
-     * "medical_goods", "admission". anyOf[2] (Value): null.
-     */
-    "line_item_tax_category"?: (("general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {}))
-        | (null));
-    /**
-     * Identifier of the merchant that owns this resource. anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
-     * (Value): null.
-     */
-    "merchant_id"?: ((string) | (null));
-    /**
-     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
-     * anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Attached modifier set, included when expand=modifier_set is requested. Requires
-     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
-     * includes `modifier_set`; `null` when expanded and there is no related modifier set. Also
-     * included when `expand` includes `variants.modifier_set`. anyOf[1] (Value): {@link
-     * ModifierSetPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "modifier_set"?: ((ModifierSetPreviousAttributes) | (null));
-    /**
-     * ID of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * anyOf[1] (Value): string. ID of the modifier set attached to the variant. `null` when no
-     * modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-     */
-    "modifier_set_id"?: ((string) | (null));
-    /**
-     * Variant name that distinguishes it from the product's other variants. anyOf[1] (Value):
-     * string. Variant name that distinguishes it from the product's other variants. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Display order among the product's variants, starting at zero. anyOf[1] (Value): integer.
-     * Display order among the product's variants, starting at zero. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "position"?: ((number) | (null));
-    /**
-     * Identifier of the product this variant belongs to. anyOf[1] (Value): string. Identifier of
-     * the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
-     * (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Net unit prices in ascending minimum_quantity order. The largest minimum not above the line
-     * quantity applies; otherwise the base unit price applies. Empty when no breaks are
-     * configured. Gift card variants have no breaks. anyOf[1] (Value): Array of {@link
-     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
-     * The largest minimum not above the line quantity applies; otherwise the base unit price
-     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
-     * 10. anyOf[1][] (Value): {@link QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-    /**
-     * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-     * while this date is after today in the merchant timezone are pre-orders. Existing order lines
-     * keep their release date. anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
-     * format. Null when no release date is set. Lines created while this date is after today in
-     * the merchant timezone are pre-orders. Existing order lines keep their release date. Format:
-     * date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "release_date"?: ((string) | (null));
-    /**
-     * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of {@link
-     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
-     * []. anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-    /**
-     * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock keeping
-     * unit assigned to this sellable item. anyOf[2] (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Variant lifecycle status. Archived variants remain readable and cannot be edited. Value
-     * enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant lifecycle status.
-     * Archived variants remain readable and cannot be edited. Value enum: "active", "inactive",
-     * "archived". anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is subject
-     * to tax. anyOf[2] (Value): null.
-     */
-    "taxable"?: ((boolean) | (null));
-    /**
-     * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-     * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-    /**
-     * Base unit price before quantity price breaks, in the currency's smallest unit. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-     * WeightPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_weight"?: ((WeightPreviousAttributes) | (null));
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
-     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Stable identifier of the product variant. anyOf[1] (Value): string. Stable identifier of the
-     * product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
-     */
-    "variant_id"?: ((string) | (null));
-    /**
-     * Current resource version. Send it as expected_version to reject a write if the resource has
-     * changed. anyOf[1] (Value): integer. Current resource version. Send it as expected_version to
-     * reject a write if the resource has changed. Format: uint64. minimum: 0. anyOf[2] (Value):
-     * null.
-     */
-    "version"?: ((number) | (null));
 };
 /** Money returned against a collected payment. */
 export type WebhookSnapshotRefund = {
@@ -11934,3 +11117,61 @@ export type WebhookSnapshotReturnReceipt = {
      */
     "version": number;
 };
+/** The refund, exchange, or other outcome of a return. */
+export interface WebhookSnapshotReturnResolution extends WebhookReturnResolution {
+}
+/**
+ * Sent on the webhook event stream before the server closes it, with the `reason`. After a
+ * backpressure disconnect, resume from `resume_cursor`.
+ */
+export type WebhookStreamDisconnect = {
+    /**
+     * Why Flint is closing the stream. Value enum: "ttl", "authorization_changed", "server_error",
+     * "backpressure", "sandbox_reset".
+     */
+    "reason": "ttl" | "authorization_changed" | "server_error" | "backpressure" | "sandbox_reset" | (string & {});
+    /**
+     * Last event sent before a backpressure disconnect. Reconnect using this value as
+     * Last-Event-ID or after.
+     */
+    "resume_cursor"?: string;
+};
+/**
+ * Sent on the webhook event stream when events could not be replayed from the requested cursor,
+ * with a `resume_cursor` to continue from.
+ */
+export type WebhookStreamGap = {
+    /**
+     * Why events could not be replayed from the requested position. Value enum:
+     * "cursor_unavailable", "payload_expired".
+     */
+    "reason": "cursor_unavailable" | "payload_expired" | (string & {});
+    /**
+     * Event ID from which replay was requested. Omitted when the requested position has no event
+     * ID.
+     */
+    "requested_cursor"?: string;
+    /**
+     * Event ID after which streaming continues following this gap. Omitted when the resume
+     * position has no event ID.
+     */
+    "resume_cursor"?: string;
+};
+/** Sent when a webhook event stream connects, with the current `cursor`. */
+export type WebhookStreamReady = {
+    /**
+     * Event ID after which this connection begins streaming. Omitted when the starting position
+     * has no event ID.
+     */
+    "cursor"?: string;
+};
+/**
+ * A synthetic event published to the webhook event stream for flint listen. Publication confirms
+ * the event was recorded, without confirming receipt by a running listener.
+ */
+export type WebhookStreamTestEvent = ({
+    /** This event is available through the webhook event stream. Value enum: "listener_stream". */
+    "delivery_method"?: "listener_stream" | (string & {});
+    /** ID of the synthetic webhook event. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
+    "webhook_event_id": string;
+});

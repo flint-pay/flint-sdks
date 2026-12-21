@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# ProductSales to PromotionSchedulePreviousAttributes
+# ProductSalesListResponse to PromotionSchedulePreviousAttributes
 
-- [ProductSales](ProductSales.md)
 - [ProductSalesListResponse](ProductSalesListResponse.md)
 - [ProductUpdatedInstalledMerchantsEvent](ProductUpdatedInstalledMerchantsEvent.md)
 - [ProductUpdatedMerchantEvent](ProductUpdatedMerchantEvent.md)
@@ -13,6 +12,7 @@
 - [ProductVariantCreatedMerchantEvent](ProductVariantCreatedMerchantEvent.md)
 - [ProductVariantListResponse](ProductVariantListResponse.md)
 - [ProductVariantMatch](ProductVariantMatch.md)
+- [ProductVariantPreviousAttributes](ProductVariantPreviousAttributes.md)
 - [ProductVariantRequest](ProductVariantRequest.md)
 - [ProductVariantRequestInput](ProductVariantRequestInput.md)
 - [ProductVariantResponse](ProductVariantResponse.md)

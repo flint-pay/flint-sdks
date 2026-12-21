@@ -189,7 +189,7 @@ export type {
 } from '../declarations/types-21.js';
 export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-22.js';
 export type { BuyerInstructionsConfig, BuyerPauseActionOptions, BuyerPayBalanceActionOptions } from '../declarations/types-3.js';
-export type { LicenseKeyInventoryAvailability } from '../declarations/types-42.js';
+export type { LicenseKeyInventoryAvailability, LineItemInventoryDemand } from '../declarations/types-42.js';
 export type { InventoryRoutingSource } from '../declarations/types-36.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
@@ -254,12 +254,19 @@ export type {
     OrderDiscount,
     OrderCalculatedLineItemTax
 } from '../declarations/types-50.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-29.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
 export type { DigitalFulfillmentDetails, Dimensions } from '../declarations/types-27.js';
 export type { TextModifierRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-81.js';
-export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-30.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-32.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand, LocationCoordinate } from '../declarations/types-43.js';
+export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
+export type { LineItemInventorySnapshot, LocationCoordinate } from '../declarations/types-43.js';
 export type {
     TaxCalculationRequest,
     TaxComponentRequest,
@@ -281,11 +288,8 @@ export type { TicketedEvent, Tip, TipPaymentIntentAllocation, TipValueSettlement
 export { makeAddressRequest } from '../declarations/types-87.js';
 export { makeCheckoutMarketingOptIn } from '../declarations/types-88.js';
 export { makeCreateDeliverySelectionChoiceRequest, makeCreateDeliverySelectionRequest } from '../declarations/types-89.js';
-export {
-    makeDeliverySelectionInstructionsRequest,
-    makeDeliverySelectionRecipientRequest,
-    makeDeliveryWindowRequest
-} from '../declarations/types-94.js';
+export { makeDeliverySelectionInstructionsRequest, makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
+export { makeDeliveryWindowRequest } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeTextModifierRequest } from '../declarations/types-101.js';
 export interface DeliverySelectionsResource {

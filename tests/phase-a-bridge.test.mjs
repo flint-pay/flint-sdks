@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
@@ -13,11 +13,14 @@ const source = resolve(import.meta.dirname, "..");
 const root = resolve(process.env.FLINT_SDK_TEST_ROOT ?? source);
 const api = JSON.parse(readFileSync(join(source, "spec/openapi.json"), "utf8"));
 const exec = promisify(execFile);
+const priorApi = JSON.parse(execFileSync("git", ["show", "v8.0.0-beta.16:spec/openapi.json"], {
+  cwd: source, maxBuffer: 64 * 1024 * 1024,
+}));
 const money = { amount: 100, currency: "USD" };
 const at = "2026-11-20T00:00:00Z";
-const example = (route, method, status) => {
-  const content = api.paths[route][method].responses[status].content["application/json"];
-  return structuredClone(content.example ?? content.examples.default.value);
+const example = (route, method, status, name = "default", contract = api) => {
+  const content = contract.paths[route][method].responses[status].content["application/json"];
+  return structuredClone(content.example ?? content.examples[name].value);
 };
 
 function changeOrder(order, final) {
@@ -117,7 +120,8 @@ const calls = [false, true].flatMap((final) => resources.map((route) => {
   let reply;
   const { method, status } = route;
   const params = [...route.params];
-  let path = route.path.replace(/\{[^}]+\}/, params[0]);
+  let index = 0;
+  let path = route.path.replace(/\{[^}]+\}/g, () => params[index++]);
   if (route.operation === "list") {
     const key = final ? "failure_code" : "decline_code";
     params.push({ [key]: "card_declined" });
@@ -138,6 +142,81 @@ const calls = [false, true].flatMap((final) => resources.map((route) => {
   return { ...route, path, reply, params, key, present: final ? route.newPath : route.oldPath,
     absent: final ? route.oldPath : (route.presentInBoth ? null : route.newPath) };
 }));
+
+const priorExample = (path, method, status, name) => example(path, method, status, name, priorApi);
+const payPath = "/v1/orders/{order_id}/pay";
+const cancelPath = "/v1/orders/{order_id}/payment-attempts/{order_payment_attempt_id}/cancel";
+const orderPath = "/v1/orders/{order_id}";
+const checkoutOrderId = "ord_01KEZF7C00JBKMARG3P06Z224B";
+const attemptId = "opat_01ARZ3NDEKTSV4RRFFQ69G5FAV";
+
+function checkoutOrderShape(body, final) {
+  const order = body.data.order ?? body.data;
+  const fulfillment = priorExample("/v1/fulfillments/{fulfillment_id}", "get", 200).data;
+  order.fulfillments = [{ ...fulfillment, order_id: checkoutOrderId, line_items: [
+    { bundle_component_id: null, order_id: checkoutOrderId, order_line_item_id: order.line_items[0].order_line_item_id,
+      quantity: 1, refunded_quantity: 0 },
+  ] }];
+  order.charges = [{ order_charge_id: "och_01KEZF7C00JBKMARG3P06Z224B", order_id: checkoutOrderId,
+    name: "Fixture charge", type: "service_fee", created_at: at, updated_at: at,
+    applied_money: money, refundable_money: money, refunded_money: { ...money, amount: 0 },
+    tax_money: { ...money, amount: 0 }, total_money: money,
+  }];
+  if (final) {
+    for (const line of order.line_items) delete line.refundable;
+    delete order.fulfillments[0].line_items[0].refunded_quantity;
+    delete order.charges[0].refundable_money;
+  }
+  return body;
+}
+
+for (const final of [false, true]) {
+  for (const [path, method, operation, extraParams] of [
+    [orderPath, "GET", "get", []],
+    [payPath, "POST", "pay", [api.paths[payPath].post.requestBody.content["application/json"].examples.pay.value]],
+    [cancelPath, "POST", "cancelPaymentAttempt", [attemptId, { cancellation_reason: "abandoned" }]],
+  ]) {
+    const params = [checkoutOrderId, ...extraParams];
+    let index = 0;
+    calls.push({
+      path: path.replace(/\{[^}]+\}/g, () => params[index++]), method, operation, params, status: 200,
+      namespace: "orders", auth: "checkoutToken", key: method === "POST" ? `retained-${operation}-${final}` : null,
+      reply: checkoutOrderShape(priorExample(path, method.toLowerCase(), 200, "checkout"), final),
+      present: method === "GET" ? ["order_id"] : ["order", "order_id"],
+      absent: final ? (method === "GET" ? [] : ["order"]).concat(["line_items", 0, "refundable"]) : null,
+    });
+  }
+}
+
+for (const [path, status, namespace, operation, auth, present] of [
+  ["/v1/invoices", 201, "invoices", "create", "apiKey", ["invoice_id"]],
+  ["/v1/checkout-sessions", 200, "checkoutSessions", "create", "apiKey", ["checkout_session_id"]],
+  ["/v1/me/checkout-sessions", 200, "me", "createCheckoutSession", "customerToken", ["checkout_session_id"]],
+]) {
+  const content = api.paths[path].post.requestBody.content["application/json"];
+  calls.push({ path, namespace, operation, auth, present, status, method: "POST",
+    params: [content.example ?? content.examples.default.value],
+    key: `historic-${namespace}`, reply: priorExample(path, "post", status),
+  });
+}
+for (const [path, namespace, keyName] of [
+  ["/v1/refunds/{refund_id}", "refunds", "refund_id"],
+  ["/v1/payment-intents/{payment_intent_id}", "paymentIntents", "payment_intent_id"],
+]) {
+  const reply = priorExample(path, "get", 200, "expanded");
+  const id = reply.data[keyName];
+  calls.push({
+    path: path.replace(/\{[^}]+\}/, id) + "?expand=order", namespace, operation: "get",
+    params: [id, { expand: ["order"] }], present: ["order", "order_id"],
+    status: 200, method: "GET", reply,
+  });
+}
+
+const invalidOrder = example(orderPath, "get", 200);
+delete invalidOrder.data.order_id;
+calls.push({ ...calls.find(({ operation, auth }) => operation === "get" && auth === "checkoutToken"),
+  reply: invalidOrder, invalid: true,
+});
 
 const readPath = (obj, path) => path.reduce((parent, key) => parent?.[key], obj);
 
@@ -186,11 +265,18 @@ test("Node and PHP decode both REST generations and replay replies by the origin
   const callFile = join(dir, "calls.json");
   for (const call of calls) {
     current = call;
-    const client = new Client({ baseUrl, apiKey: "fixture-key", allowInsecureHttp: true });
+    const client = new Client({ baseUrl, [call.auth ?? "apiKey"]: "fixture-key", allowInsecureHttp: true });
     try {
       const args = [...call.params, ...(call.key ? [{ idempotencyKey: call.key }] : [])];
       for (let i = 0; i < (call.key ? 2 : 1); i++) {
-        const decoded = await client[call.namespace][call.operation](...args);
+        const result = client[call.namespace][call.operation](...args);
+        if (call.invalid) {
+          await assert.rejects(result, { name: "UnexpectedResponseError", code: "schema_mismatch" });
+          continue;
+        }
+        const decoded = await result.catch((error) => {
+          throw new Error(`${call.method} ${call.path}: ${error.message}`, { cause: error });
+        });
         assert.notEqual(readPath(decoded, call.present), undefined, call.present.join("."));
         if (call.absent) assert.equal(readPath(decoded, call.absent), undefined, call.absent.join("."));
       }
@@ -202,18 +288,25 @@ test("Node and PHP decode both REST generations and replay replies by the origin
   const php = String.raw`
 require 'php/src/autoload.php';
 $call = json_decode(file_get_contents($argv[2]), true, 512, JSON_THROW_ON_ERROR);
-$client = new \Flint\Client(new \Flint\ClientOptions(baseUrl: $argv[1], allowInsecureHttp: true, apiKey: 'fixture-key'));
+$options = ['baseUrl' => $argv[1], 'allowInsecureHttp' => true, ($call['auth'] ?? 'apiKey') => 'fixture-key'];
+$client = new \Flint\Client(new \Flint\ClientOptions(...$options));
 $args = $call['params'];
 if ($call['key']) $args[] = new \Flint\RequestOptions(idempotencyKey: $call['key']);
 for ($i = 0; $i < ($call['key'] ? 2 : 1); $i++) {
-    $value = $client->{$call['namespace']}->{$call['operation']}(...$args);
+    try {
+        $value = $client->{$call['namespace']}->{$call['operation']}(...$args);
+        if (!empty($call['invalid'])) throw new \RuntimeException('Accepted an order without its ID');
+    } catch (\Flint\Errors\UnexpectedResponseError $error) {
+        if (empty($call['invalid']) || $error->code !== 'schema_mismatch') throw $error;
+        continue;
+    }
     $data = json_decode(json_encode($value, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
     $read = function ($path) use ($data) {
         $current = $data;
         foreach ($path as $field) $current = $current[$field] ?? null;
         return $current;
     };
-    if ($read($call['present']) === null || ($call['absent'] && $read($call['absent']) !== null)) {
+    if ($read($call['present']) === null || (!empty($call['absent']) && $read($call['absent']) !== null)) {
         throw new \RuntimeException('Unexpected reply field at ' . implode('.', $call['present']));
     }
 }
@@ -223,7 +316,9 @@ $client->close();
   for (const call of calls) {
     current = call;
     writeFileSync(callFile, JSON.stringify(call));
-    await exec("php", ["-r", php, baseUrl, callFile], { cwd: root, timeout: 30000 });
+    await exec("php", ["-r", php, baseUrl, callFile], { cwd: root, timeout: 30000 }).catch((error) => {
+      throw new Error(`${call.method} ${call.path}: ${error.stderr ?? error.message}`, { cause: error });
+    });
   }
   assert.deepEqual(failures, []);
   assert.equal(served.filter(({ replayed }) => replayed).length, calls.filter(({ key }) => key).length * 2);
@@ -275,8 +370,15 @@ const changeEvent = {
       object.pricing_amounts[final ? "late_fee_money" : "invoice_late_fee_money"] = money;
     }
   },
-  return_resolution: (object, final) => {
-    if (final) object.dispute_covered_money = object.status === "fulfilled" ? money : null;
+  return_resolution: (object, final, type) => {
+    if (!final) return;
+    if (type === "return_resolution.created") {
+      object.status = "proposed";
+      delete object.fulfilled_at;
+      object.dispute_covered_money = null;
+    } else {
+      object.dispute_covered_money = money;
+    }
   },
 };
 
@@ -299,10 +401,10 @@ const deliveries = Object.entries(api.webhooks).flatMap(([type, webhook]) => {
   return Object.entries(samples).flatMap(([audience, example]) => {
     const before = structuredClone(example.value);
     before.api_version = "2026-09-07";
-    change(before.data.object, false);
+    change(before.data.object, false, type);
     const after = structuredClone(example.value);
     after.api_version = "2026-09-07";
-    change(after.data.object, true);
+    change(after.data.object, true, type);
     if (hasPrevious) after.data.previous_attributes = before.data.object;
     const retained = structuredClone(before);
     const object = retained.data.object;
@@ -328,6 +430,9 @@ const deliveries = Object.entries(api.webhooks).flatMap(([type, webhook]) => {
 
 test("both verifiers recognize signed old, new, and retained webhook snapshots", async (t) => {
   for (const name of Object.keys(changeEvent)) assert.ok(deliveries.some(({ label }) => label.startsWith(name + ".")));
+  const malformed = structuredClone(api.webhooks["order.paid"].post.requestBody.content["application/json"].examples.merchant.value);
+  delete malformed.data.object.order_id;
+  const invalidDelivery = signed(malformed, "missing order_id", 1_800_000_000);
   const { verifyWebhookAsync } = await import(pathToFileURL(join(root, "node/webhooks.js")));
   const secretString = "whsec_" + secret.toString("base64");
   const nodeFailures = [];
@@ -335,14 +440,29 @@ test("both verifiers recognize signed old, new, and retained webhook snapshots",
     const checked = await verifyWebhookAsync(Buffer.from(delivery.body), delivery.headers, {
       secrets: secretString, nowSeconds: delivery.now, baseUrl: "https://api.example.invalid",
     });
-    if (!checked.known) nodeFailures.push(`${delivery.label}: ${checked.reason}`);
+    if (!checked.known) {
+      nodeFailures.push(`${delivery.label}: ${checked.reason}`);
+      continue;
+    }
+    const object = JSON.parse(delivery.body).data.object;
+    if (Object.hasOwn(object, "dispute_covered_money")) {
+      const coverage = object.dispute_covered_money;
+      assert.deepEqual(checked.event.data.object.dispute_covered_money,
+        coverage === null ? null : { ...coverage, amount: String(coverage.amount) },
+        delivery.label,
+      );
+    }
   }
   assert.deepEqual(nodeFailures, []);
+  const rejected = await verifyWebhookAsync(Buffer.from(invalidDelivery.body), invalidDelivery.headers, {
+    secrets: secretString, nowSeconds: invalidDelivery.now, baseUrl: "https://api.example.invalid",
+  });
+  assert.equal(rejected.known, false);
 
   const dir = mkdtempSync(join(tmpdir(), "flint-bridge-events-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, "deliveries.json");
-  writeFileSync(file, JSON.stringify(deliveries));
+  writeFileSync(file, JSON.stringify([...deliveries, { ...invalidDelivery, invalid: true }]));
   const php = String.raw`
 require 'php/src/autoload.php';
 $deliveries = json_decode(file_get_contents($argv[1]), true, 512, JSON_THROW_ON_ERROR);
@@ -351,7 +471,23 @@ foreach ($deliveries as $delivery) {
     $checked = \Flint\Webhooks::verifyDelivery($delivery['body'], $delivery['headers'], [
         'secrets' => $argv[2], 'now_seconds' => $delivery['now'], 'base_url' => 'https://api.example.invalid',
     ]);
-    if (!$checked['known']) $failures[] = $delivery['label'] . ': ' . $checked['reason'];
+    if ($checked['known'] === !empty($delivery['invalid'])) {
+        $failures[] = $delivery['label'] . ': unexpected verification result';
+    } elseif ($checked['known']) {
+        $object = json_decode($delivery['body'], true, 512, JSON_THROW_ON_ERROR)['data']['object'];
+        if (array_key_exists('dispute_covered_money', $object)) {
+            $coverage = $object['dispute_covered_money'];
+            if ($coverage !== null) $coverage['amount'] = (string) $coverage['amount'];
+            $decoded = json_decode(json_encode($checked['event'], JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR)['data']['object'];
+            $value = $decoded['dispute_covered_money'] ?? null;
+            $matches = $coverage === null
+                ? $value === null
+                : ($value['amount'] ?? null) === $coverage['amount'] && ($value['currency'] ?? null) === $coverage['currency'];
+            if (!array_key_exists('dispute_covered_money', $decoded) || !$matches) {
+                $failures[] = $delivery['label'] . ': unexpected dispute coverage';
+            }
+        }
+    }
 }
 echo json_encode($failures, JSON_THROW_ON_ERROR);
 `;

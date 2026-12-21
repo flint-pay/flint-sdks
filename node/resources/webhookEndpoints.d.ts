@@ -18,9 +18,10 @@ import type {
     WebhookEndpointsListParams,
     WebhookEndpointsRotateSecretParams,
     WebhookEndpointsSignDeliveryParams,
-    WebhookEndpointsUpdateParams
+    WebhookEndpointsUpdateParams,
+    WebhookStreamTestEvent
 } from '../declarations/types-86.js';
-import type { WebhookStreamTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+import type { WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -49,6 +50,7 @@ export type {
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     WebhookEndpointsCreateTestEventParams,
+    WebhookStreamTestEvent,
     WebhookEndpointsDeleteParams,
     WebhookEndpointsGetParams,
     WebhookEndpointsListParams,
@@ -57,7 +59,7 @@ export type {
     WebhookEndpointsUpdateParams,
     WebhookSigningMethodInput
 } from '../declarations/types-86.js';
-export type { WebhookStreamTestEvent, WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { WebhookTestEventResponse, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
     SignedWebhookEndpointDelivery,
     SignedWebhookEndpointDeliveryResponse,

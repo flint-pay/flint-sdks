@@ -74,7 +74,7 @@ export type { ResourceReference, ResponseMeta, ResponseWarning } from '../declar
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type { UpdateRiskRuleRequestInput } from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeCreateRiskRuleRequest } from '../declarations/types-92.js';
+export { makeCreateRiskRuleRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeRiskPredicateNodeAllRequest,

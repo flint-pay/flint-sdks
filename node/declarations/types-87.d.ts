@@ -1,4 +1,3 @@
-import type { WebhookReturnResolution } from './types-86.js';
 import type { ExpandedCustomerSummary, ExpandedPaymentMethodSummary, ExpandedSubscriptionPlanSummary } from './types-28.js';
 import type { MetadataMap } from './types-48.js';
 import type { MoneyValue } from './types-49.js';
@@ -23,6 +22,7 @@ import type {
 } from './types-79.js';
 import type { ResponseMeta, ResourceReference } from './types-68.js';
 import type { WebhookDeliveryAction, UpdateWorkloadIdentityRequestInput } from './types-85.js';
+import type { WebhookStreamTestEvent } from './types-86.js';
 import type {
     WebhookVerificationOptions as _SdkWebhookVerificationOptions,
     InputValue,
@@ -71,65 +71,16 @@ import type {
     BuyerReturnReplacementLineItemRequestInput,
     BuyerSkipCapabilityInput
 } from './types-4.js';
-import type { CLIContextsRequestInput, CLIDeviceRequestInput, CLIReauthorizeRequestInput } from './types-5.js';
-/** The refund, exchange, or other outcome of a return. */
-export interface WebhookSnapshotReturnResolution extends WebhookReturnResolution {
-}
-/**
- * Sent on the webhook event stream before the server closes it, with the `reason`. After a
- * backpressure disconnect, resume from `resume_cursor`.
- */
-export type WebhookStreamDisconnect = {
-    /**
-     * Why Flint is closing the stream. Value enum: "ttl", "authorization_changed", "server_error",
-     * "backpressure", "sandbox_reset".
-     */
-    "reason": "ttl" | "authorization_changed" | "server_error" | "backpressure" | "sandbox_reset" | (string & {});
-    /**
-     * Last event sent before a backpressure disconnect. Reconnect using this value as
-     * Last-Event-ID or after.
-     */
-    "resume_cursor"?: string;
-};
-/**
- * Sent on the webhook event stream when events could not be replayed from the requested cursor,
- * with a `resume_cursor` to continue from.
- */
-export type WebhookStreamGap = {
-    /**
-     * Why events could not be replayed from the requested position. Value enum:
-     * "cursor_unavailable", "payload_expired".
-     */
-    "reason": "cursor_unavailable" | "payload_expired" | (string & {});
-    /**
-     * Event ID from which replay was requested. Omitted when the requested position has no event
-     * ID.
-     */
-    "requested_cursor"?: string;
-    /**
-     * Event ID after which streaming continues following this gap. Omitted when the resume
-     * position has no event ID.
-     */
-    "resume_cursor"?: string;
-};
-/** Sent when a webhook event stream connects, with the current `cursor`. */
-export type WebhookStreamReady = {
-    /**
-     * Event ID after which this connection begins streaming. Omitted when the starting position
-     * has no event ID.
-     */
-    "cursor"?: string;
-};
-/**
- * A synthetic event published to the webhook event stream for flint listen. Publication confirms
- * the event was recorded, without confirming receipt by a running listener.
- */
-export type WebhookStreamTestEvent = ({
-    /** This event is available through the webhook event stream. Value enum: "listener_stream". */
-    "delivery_method"?: "listener_stream" | (string & {});
-    /** ID of the synthetic webhook event. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
-    "webhook_event_id": string;
-});
+import type {
+    CLIContextsRequestInput,
+    CLIDeviceRequestInput,
+    CLIReauthorizeRequestInput,
+    CallerSuppliedDeliveryMethodResultRequestInput,
+    CallerSuppliedDeliveryOutcomeRequestInput,
+    CallerSuppliedDeliveryOutcomeRequestAvailableInput,
+    CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput,
+    CallerSuppliedDeliveryOutcomeRequestUnavailableInput
+} from './types-5.js';
 /**
  * Sent on the webhook event stream in place of an event that was withheld, such as when the caller
  * lacks a required scope, with the `reason`.
@@ -1709,3 +1660,8 @@ export declare function makeBuyerSkipCapability(value: InputValue<BuyerSkipCapab
 export declare function makeCLIContextsRequest(value: InputValue<CLIContextsRequestInput>): Model<CLIContextsRequestInput>;
 export declare function makeCLIDeviceRequest(value: InputValue<CLIDeviceRequestInput>): Model<CLIDeviceRequestInput>;
 export declare function makeCLIReauthorizeRequest(value: InputValue<CLIReauthorizeRequestInput>): Model<CLIReauthorizeRequestInput>;
+export declare function makeCallerSuppliedDeliveryMethodResultRequest(value: InputValue<CallerSuppliedDeliveryMethodResultRequestInput>): Model<CallerSuppliedDeliveryMethodResultRequestInput>;
+export declare function makeCallerSuppliedDeliveryOutcomeRequest(value: InputValue<CallerSuppliedDeliveryOutcomeRequestInput>): Model<CallerSuppliedDeliveryOutcomeRequestInput>;
+export declare function makeCallerSuppliedDeliveryOutcomeRequestAvailable(value: InputValue<CallerSuppliedDeliveryOutcomeRequestAvailableInput>): Model<CallerSuppliedDeliveryOutcomeRequestAvailableInput>;
+export declare function makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate(value: InputValue<CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput>): Model<CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput>;
+export declare function makeCallerSuppliedDeliveryOutcomeRequestUnavailable(value: InputValue<CallerSuppliedDeliveryOutcomeRequestUnavailableInput>): Model<CallerSuppliedDeliveryOutcomeRequestUnavailableInput>;

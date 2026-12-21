@@ -4,13 +4,10 @@ import type {
     GiftCardNotification,
     GiftCardNotificationListResponse,
     GiftCardNotificationResponse,
-    GiftCardNotificationsCancelParams
+    GiftCardNotificationsCancelParams,
+    GiftCardNotificationsCreateParams
 } from '../declarations/types-31.js';
-import type {
-    GiftCardNotificationsCreateParams,
-    GiftCardNotificationsGetParams,
-    GiftCardNotificationsListParams
-} from '../declarations/types-32.js';
+import type { GiftCardNotificationsGetParams, GiftCardNotificationsListParams } from '../declarations/types-32.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -31,6 +28,7 @@ export type {
     GiftCardNotificationsCancelParams,
     GiftCardNotification,
     GiftCardNotificationResponse,
+    GiftCardNotificationsCreateParams,
     GiftCardNotificationListResponse,
     GiftCardNotificationDelivery,
     GiftCardNotificationDeliveryAttempt,
@@ -39,11 +37,7 @@ export type {
     GiftCardNotificationRecipientInput
 } from '../declarations/types-31.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type {
-    GiftCardNotificationsCreateParams,
-    GiftCardNotificationsGetParams,
-    GiftCardNotificationsListParams
-} from '../declarations/types-32.js';
+export type { GiftCardNotificationsGetParams, GiftCardNotificationsListParams } from '../declarations/types-32.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CancelGiftCardNotificationRequestInput } from '../declarations/types-5.js';

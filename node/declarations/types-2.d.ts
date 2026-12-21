@@ -66,8 +66,7 @@ import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-6
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-59.js';
 import type { SubscriptionIntervalOption } from './types-77.js';
 import type { StripeClientSetup } from './types-75.js';
-import type { FulfillmentChargeLink } from './types-29.js';
-import type { FulfillmentRecipient } from './types-30.js';
+import type { FulfillmentChargeLink, FulfillmentRecipient } from './types-29.js';
 import type { PickupFulfillmentDetails } from './types-61.js';
 import type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-74.js';
 export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
@@ -1987,7 +1986,7 @@ export type BuyerCheckoutSessionLaunch = ({
      * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
      * "placed_on_account", "processing", null.
      */
-    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
+    "completion_outcome"?: "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -2319,7 +2318,7 @@ export type BuyerCheckoutSessionLaunch = ({
      * or version change. Subscribe to subscription.created for new links. [] (Value): string.
      * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      */
-    "subscription_ids": Array<string>;
+    "subscription_ids"?: Array<string>;
     /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
@@ -3466,7 +3465,7 @@ export type BuyerExpandedOrderSummary = {
      * When the buyer placed this order on account at checkout. Null when it was not placed on
      * account. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "placed_on_account_at": string | null;
+    "placed_on_account_at"?: string | null;
     /**
      * Order totals before accounting for collected payments and refunds. The money totals for an
      * order or invoice: subtotal, discounts, charges, tax, requested tip, and total.

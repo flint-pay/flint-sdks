@@ -36,12 +36,11 @@ export type {
     InventoryAdjustmentListResponse,
     InventoryAdjustmentQuantityLineRequestInput,
     InventoryAdjustmentSetLineRequestInput,
-    InventoryItem,
-    InventoryAdjustmentLine
+    InventoryItem
 } from '../declarations/types-34.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { InventoryAdjustment, InventoryAdjustmentConditionChangeLineRequestInput } from '../declarations/types-33.js';
+export type { InventoryAdjustment, InventoryAdjustmentConditionChangeLineRequestInput, InventoryAdjustmentLine } from '../declarations/types-33.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateInventoryAdjustmentRequestInput,
@@ -69,9 +68,9 @@ export {
 export {
     makeInventoryAdjustmentConditionChangeLineRequest,
     makeInventoryAdjustmentQuantityLineRequest,
-    makeInventoryAdjustmentSetLineRequest,
-    makeInventorySourceSystemRequest
-} from '../declarations/types-95.js';
+    makeInventoryAdjustmentSetLineRequest
+} from '../declarations/types-94.js';
+export { makeInventorySourceSystemRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface InventoryAdjustmentsResource {
     /**

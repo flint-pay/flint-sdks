@@ -138,7 +138,7 @@ export type Settings = {
      * checkout: delivery methods, expiration, payment options, required contact fields, promotion
      * codes, recovery email, and saved payment details.
      */
-    "checkout": CheckoutSettings;
+    "checkout"?: CheckoutSettings;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**

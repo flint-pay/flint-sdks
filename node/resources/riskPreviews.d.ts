@@ -52,7 +52,7 @@ export {
     makeCreateRiskPreviewRequest,
     makeCreateRiskPreviewRequestInline,
     makeCreateRiskPreviewRequestStoredRule
-} from '../declarations/types-92.js';
+} from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeRiskPredicateNodeAllRequest,

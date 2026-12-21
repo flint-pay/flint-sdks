@@ -16,7 +16,7 @@ namespace Flint;
  * @property-read ?string $created_at
  * @property-read ?string $customer_id
  * @property-read string $customer_presence
- * @property-read list<PaymentDisputeOutcome> $dispute_outcomes
+ * @property-read ?list<PaymentDisputeOutcome> $dispute_outcomes
  * @property-read ?PaymentFulfillmentHold $fulfillment_hold
  * @property-read ?string $invoice_id
  * @property-read ?string $invoice_schedule_entry_id
@@ -46,7 +46,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerPaymentIntent extends Model {
-    /** @param array{'amount_money': mixed, 'authorization_expires_at'?: string, 'authorized_at'?: string, 'authorized_money'?: mixed, 'cancellation_reason'?: string, 'capturable_money'?: mixed, 'capture_method'?: string, 'captured_at'?: string, 'captured_money'?: mixed, 'captured_tip_money'?: mixed, 'checkout_session_id'?: string, 'created_at'?: string, 'customer_id'?: string, 'customer_presence': string, 'dispute_outcomes': list<mixed>, 'fulfillment_hold'?: mixed, 'invoice_id'?: string, 'invoice_schedule_entry_id'?: string, 'last_payment_error': mixed, 'merchant_id'?: string, 'order_edit_id'?: string, 'order_id'?: string, 'origin': string, 'payment_flow': string, 'payment_intent_id': string, 'payment_options': list<string>, 'payment_source'?: mixed, 'receipt_email'?: string|null, 'refund_status'?: string, 'refunded_money'?: mixed, 'released_money'?: mixed, 'return_id'?: string, 'return_resolution_id'?: string, 'selected_payment_option'?: string, 'statement_descriptor': string|null, 'status': string, 'subscription_id'?: string, 'support_reference': string, 'tip_money'?: mixed, 'transaction_purpose'?: string, 'updated_at'?: string, 'version': int, ...}|object $values */
+    /** @param array{'amount_money': mixed, 'authorization_expires_at'?: string, 'authorized_at'?: string, 'authorized_money'?: mixed, 'cancellation_reason'?: string, 'capturable_money'?: mixed, 'capture_method'?: string, 'captured_at'?: string, 'captured_money'?: mixed, 'captured_tip_money'?: mixed, 'checkout_session_id'?: string, 'created_at'?: string, 'customer_id'?: string, 'customer_presence': string, 'dispute_outcomes'?: list<mixed>, 'fulfillment_hold'?: mixed, 'invoice_id'?: string, 'invoice_schedule_entry_id'?: string, 'last_payment_error': mixed, 'merchant_id'?: string, 'order_edit_id'?: string, 'order_id'?: string, 'origin': string, 'payment_flow': string, 'payment_intent_id': string, 'payment_options': list<string>, 'payment_source'?: mixed, 'receipt_email'?: string|null, 'refund_status'?: string, 'refunded_money'?: mixed, 'released_money'?: mixed, 'return_id'?: string, 'return_resolution_id'?: string, 'selected_payment_option'?: string, 'statement_descriptor': string|null, 'status': string, 'subscription_id'?: string, 'support_reference': string, 'tip_money'?: mixed, 'transaction_purpose'?: string, 'updated_at'?: string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentIntent')); }
     /** The amount requested from the buyer, including any tip_money. Capturing doesn't change it: after a partial capture it still shows the requested amount, and captured_money shows what was collected. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -119,9 +119,9 @@ final class BuyerPaymentIntent extends Model {
     public function getCustomerPresence(): string { return $this->get('customer_presence'); }
     public function hasCustomerPresence(): bool { return $this->has('customer_presence'); }
     /** Disputes and bank returns recorded for this payment, oldest first. Empty when there are none. Read each entry's reversed_money for the confirmed net amount the bank finally reversed. A missing amount means it is not yet known. Treat refunds separately. The outcomes show the latest recorded state when you read the payment. They can change independently of the payment intent's version and updated_at. Payment intent event payloads omit this field. [] (Value): {@see PaymentDisputeOutcome}. A buyer-visible dispute or bank return on a payment.
-     * @return list<PaymentDisputeOutcome>
+     * @return ?list<PaymentDisputeOutcome>
      */
-    public function getDisputeOutcomes(): array { return $this->get('dispute_outcomes'); }
+    public function getDisputeOutcomes(): ?array { return $this->get('dispute_outcomes'); }
     public function hasDisputeOutcomes(): bool { return $this->has('dispute_outcomes'); }
     /** Present when a payment provider asked Flint to pause fulfillment for this payment. While its status is active, open fulfillments are on hold. A hold on fulfillment tied to a payment, with the reason, the action required, and whether the hold is active or released.
      * @return ?PaymentFulfillmentHold

@@ -1,18 +1,13 @@
 [Model index](../MODELS.md)
 
-# WebhookSnapshotInventoryTransferInput to CustomerSessionWithSecretResponse
+# WebhookSnapshotInvoiceManualPaymentInput to DeliveryProfileResponse
 
-- [WebhookSnapshotInventoryTransferInput](WebhookSnapshotInventoryTransferInput.md)
 - [WebhookSnapshotInvoiceManualPaymentInput](WebhookSnapshotInvoiceManualPaymentInput.md)
 - [WebhookSnapshotInvoicePaymentAttemptInput](WebhookSnapshotInvoicePaymentAttemptInput.md)
 - [WebhookSnapshotLicenseKeyInput](WebhookSnapshotLicenseKeyInput.md)
 - [WebhookSnapshotOrderPaymentAttemptInput](WebhookSnapshotOrderPaymentAttemptInput.md)
 - [WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput](WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md)
-- [WebhookSnapshotPaymentLinkInput](WebhookSnapshotPaymentLinkInput.md)
-- [WebhookSnapshotPaymentLinkSalesSummaryInput](WebhookSnapshotPaymentLinkSalesSummaryInput.md)
 - [WebhookSnapshotPayoutInput](WebhookSnapshotPayoutInput.md)
-- [WebhookSnapshotProductVariantInput](WebhookSnapshotProductVariantInput.md)
-- [WebhookSnapshotProductVariantPreviousAttributesInput](WebhookSnapshotProductVariantPreviousAttributesInput.md)
 - [WebhookSnapshotRefundInput](WebhookSnapshotRefundInput.md)
 - [WebhookSnapshotRefundPreviousAttributesInput](WebhookSnapshotRefundPreviousAttributesInput.md)
 - [WebhookSnapshotReturnInput](WebhookSnapshotReturnInput.md)
@@ -102,4 +97,9 @@
 - [CustomerAddressResponse](CustomerAddressResponse.md)
 - [CustomerDeletionRequestResponse](CustomerDeletionRequestResponse.md)
 - [CustomerSessionWithSecretResponse](CustomerSessionWithSecretResponse.md)
+- [CustomerTaxExemptionResponse](CustomerTaxExemptionResponse.md)
+- [DeliveryLocationSetResponse](DeliveryLocationSetResponse.md)
+- [DeliveryMethodResponse](DeliveryMethodResponse.md)
+- [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
+- [DeliveryProfileResponse](DeliveryProfileResponse.md)
 

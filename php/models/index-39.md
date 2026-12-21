@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# CustomerTaxExemptionResponse to WebhookDeliveryResponse
+# DeliveryQuoteResponse to DecideReturnInspectionLineItemResponse
 
-- [CustomerTaxExemptionResponse](CustomerTaxExemptionResponse.md)
-- [DeliveryLocationSetResponse](DeliveryLocationSetResponse.md)
-- [DeliveryMethodResponse](DeliveryMethodResponse.md)
-- [DeliveryPreviewResponse](DeliveryPreviewResponse.md)
-- [DeliveryProfileResponse](DeliveryProfileResponse.md)
 - [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
 - [DeliveryRateCallbackWithSecretResponse](DeliveryRateCallbackWithSecretResponse.md)
 - [DeliveryRateCallbackTestDeliveryResponse](DeliveryRateCallbackTestDeliveryResponse.md)
@@ -102,4 +97,9 @@
 - [TaxCalculationCallbackTestDeliveryResponse](TaxCalculationCallbackTestDeliveryResponse.md)
 - [TaxRegistrationResponse](TaxRegistrationResponse.md)
 - [WebhookDeliveryResponse](WebhookDeliveryResponse.md)
+- [WebhookEndpointWithSecretResponse](WebhookEndpointWithSecretResponse.md)
+- [WebhookTestEventResponse](WebhookTestEventResponse.md)
+- [WorkloadIdentityResponse](WorkloadIdentityResponse.md)
+- [DecideReturnResponse](DecideReturnResponse.md)
+- [DecideReturnInspectionLineItemResponse](DecideReturnInspectionLineItemResponse.md)
 

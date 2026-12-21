@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderPartiallyRefundedInstalledMerchantsEvent to PartnerAppCredentialResponse
+# OrderPartiallyRefundedMerchantEvent to PartnerAppCredentialWorkloadIdentity
 
-- [OrderPartiallyRefundedInstalledMerchantsEvent](OrderPartiallyRefundedInstalledMerchantsEvent.md)
 - [OrderPartiallyRefundedMerchantEvent](OrderPartiallyRefundedMerchantEvent.md)
 - [OrderPaymentAttempt](OrderPaymentAttempt.md)
 - [OrderPaymentAttemptListResponse](OrderPaymentAttemptListResponse.md)
@@ -102,4 +101,5 @@
 - [PartnerAppCredentialPublicKeyRequest](PartnerAppCredentialPublicKeyRequest.md)
 - [PartnerAppCredentialPublicKeyRequestInput](PartnerAppCredentialPublicKeyRequestInput.md)
 - [PartnerAppCredentialResponse](PartnerAppCredentialResponse.md)
+- [PartnerAppCredentialWorkloadIdentity](PartnerAppCredentialWorkloadIdentity.md)
 

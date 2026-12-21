@@ -1,1 +1,1 @@
-{"shared":"CapabilityReadiness","dependencies":["CapabilityReadiness","ReadinessAction","ReadinessMerchantAccountSession","ReadinessRequirementError","ReadinessRequirements","SharedCodec2041","SharedCodec242","SharedCodec2793"]}
+{"shared":"CapabilityReadiness","dependencies":["CapabilityReadiness","ReadinessAction","ReadinessMerchantAccountSession","ReadinessRequirementError","ReadinessRequirements","SharedCodec2040","SharedCodec242","SharedCodec2793"]}

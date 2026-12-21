@@ -1,8 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { ModifierSet, ModifierSetListResponse } from '../declarations/types-48.js';
+import type { ModifierSet, ModifierSetListResponse, ModifierSetResponse } from '../declarations/types-48.js';
 import type {
-    ModifierSetResponse,
     ModifierSetsCreateParams,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
@@ -27,7 +26,6 @@ export type {
 } from '../runtime.js';
 export type {
     ModifierSetsCreateParams,
-    ModifierSetResponse,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
     ModifierSetsListParams,
@@ -39,6 +37,7 @@ export type {
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
     ModifierSet,
+    ModifierSetResponse,
     ModifierSetListResponse,
     MetadataRequestInput,
     ModifierOverrideRequestInput,
@@ -79,7 +78,7 @@ export {
     makeCreateModifierSetGroupRequest,
     makeCreateModifierSetRequest
 } from '../declarations/types-90.js';
-export { makeInlineModifierGroupRequest } from '../declarations/types-95.js';
+export { makeInlineModifierGroupRequest } from '../declarations/types-94.js';
 export {
     makeMetadataPatchRequest,
     makeMetadataRequest,

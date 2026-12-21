@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscribedLine to SubscriptionCancellationDetails
+# TaxComponentRequest to SubscriptionDeliveryHold
 
-- [SubscribedLine](SubscribedLine.md)
-- [SubscriptionIntervalOption](SubscriptionIntervalOption.md)
-- [OrderLineSubscriptionOfferDiscount](OrderLineSubscriptionOfferDiscount.md)
-- [OrderLineSubscriptionOfferSummary](OrderLineSubscriptionOfferSummary.md)
-- [TaxJurisdiction](TaxJurisdiction.md)
 - [TaxComponentRequest](TaxComponentRequest.md)
 - [TaxCalculationRequest](TaxCalculationRequest.md)
 - [OrderCalculatedLineItemTax](OrderCalculatedLineItemTax.md)
@@ -102,4 +97,9 @@
 - [Order](Order.md)
 - [SubscriptionBillingHold](SubscriptionBillingHold.md)
 - [SubscriptionCancellationDetails](SubscriptionCancellationDetails.md)
+- [SubscriptionAddressVerification](SubscriptionAddressVerification.md)
+- [SubscriptionDeliveryMethodSummary](SubscriptionDeliveryMethodSummary.md)
+- [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
+- [SubscriptionDelivery](SubscriptionDelivery.md)
+- [SubscriptionDeliveryHold](SubscriptionDeliveryHold.md)
 

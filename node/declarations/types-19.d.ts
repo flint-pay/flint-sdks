@@ -1,4 +1,5 @@
 import type {
+    CustomerTaxExemptionCoverageAllStatesPreviousAttributes,
     CustomerTaxExemption,
     CustomerOnAccount,
     CustomerOnAccountPreviousAttributes,
@@ -24,10 +25,10 @@ import type {
     CreateCustomerVerificationRequestInput,
     CreateCustomerAccessLinkRequestInput,
     CreateCustomerAddressRequestInput,
+    CreateEmailChangeRequestInput,
     CreateCustomerRequestInput,
     CreateCustomerTaxExemptionRequestInput
 } from './types-10.js';
-import type { CreateEmailChangeRequestInput } from './types-11.js';
 import type { LinkCustomerGuestPurchasesRequestInput } from './types-43.js';
 import type {
     UpdateCustomerAddressRequestInput,
@@ -36,98 +37,16 @@ import type {
 } from './types-82.js';
 import type { GetReturnInspectionResponse, GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse } from './types-30.js';
 import type { ReturnLineDecision, ReturnLineDecisionInput } from './types-69.js';
-import type { DeliveryBlackoutInterval, DeliveryBlackoutIntervalPreviousAttributes } from './types-20.js';
-import type { DeliveryWeeklyInterval, DeliveryWeeklyIntervalPreviousAttributes } from './types-26.js';
-export type CustomerTaxExemptionCoverageAllStatesPreviousAttributes = ({
-    /**
-     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
-     * codes. Value enum: "US". anyOf[1] (Value): string. Country covered by this exemption. Only
-     * US is accepted. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern:
-     * ^[A-Z]{2}$. Example: "US". Value enum: "US". anyOf[2] (Value): null.
-     */
-    "country"?: (("US" | (string & {})) | (null));
-    /**
-     * US postal state codes or DC. Required for states and forbidden for all_states. [] enum:
-     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN",
-     * "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
-     * "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT",
-     * "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of string. US postal state codes
-     * or DC. Required for states and forbidden for all_states. minItems: 1. maxItems: 60.
-     * uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
-     * "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
-     * "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
-     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
-     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
-     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): null.
-     */
-    "states"?: ((Array<"AL"
-        | "AK"
-        | "AZ"
-        | "AR"
-        | "CA"
-        | "CO"
-        | "CT"
-        | "DE"
-        | "DC"
-        | "FL"
-        | "GA"
-        | "HI"
-        | "ID"
-        | "IL"
-        | "IN"
-        | "IA"
-        | "KS"
-        | "KY"
-        | "LA"
-        | "ME"
-        | "MD"
-        | "MA"
-        | "MI"
-        | "MN"
-        | "MS"
-        | "MO"
-        | "MT"
-        | "NE"
-        | "NV"
-        | "NH"
-        | "NJ"
-        | "NM"
-        | "NY"
-        | "NC"
-        | "ND"
-        | "OH"
-        | "OK"
-        | "OR"
-        | "PA"
-        | "RI"
-        | "SC"
-        | "SD"
-        | "TN"
-        | "TX"
-        | "UT"
-        | "VT"
-        | "VA"
-        | "WA"
-        | "WV"
-        | "WI"
-        | "WY"
-        | (string & {})>)
-        | (null));
-    /**
-     * Choose all_states or states explicitly. Value enum: "all_states". anyOf[1] (Value): string.
-     * Choose all_states or states explicitly. Value enum: "all_states". anyOf[2] (Value): null.
-     */
-    "type"?: (("all_states" | (string & {})) | (null));
-})
-    & ({
-    /**
-     * Value enum: "all_states". anyOf[1] (Value): string. Value enum: "all_states". anyOf[2]
-     * (Value): null.
-     */
-    "type"?: (("all_states" | (string & {})) | (null));
-});
+import type {
+    DeliveryBlackoutInterval,
+    DeliveryBlackoutIntervalPreviousAttributes,
+    DeliveryBlackoutIntervalRequestInput
+} from './types-20.js';
+import type {
+    DeliveryWeeklyInterval,
+    DeliveryWeeklyIntervalPreviousAttributes,
+    DeliveryWeeklyIntervalRequestInput
+} from './types-26.js';
 /**
  * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
  * of US states and DC.
@@ -3731,4 +3650,42 @@ export type DeliveryAvailabilityPreviousAttributes = {
      * DeliveryWeeklyIntervalPreviousAttributes}. anyOf[2] (Value): null.
      */
     "weekly_intervals"?: ((Array<DeliveryWeeklyIntervalPreviousAttributes>) | (null));
+};
+/**
+ * When a delivery method can be scheduled: weekly intervals, blackout intervals, lead time, and
+ * how far ahead a buyer can book.
+ */
+export type DeliveryAvailabilityRequestInput = {
+    /**
+     * Local date-time spans in which no window is offered. [] (Value): {@link
+     * DeliveryBlackoutIntervalRequestInput}. A local start and end time during which a delivery
+     * schedule offers no windows.
+     */
+    "blackout_intervals"?: Array<DeliveryBlackoutIntervalRequestInput>;
+    /**
+     * Which of the two instants a local time means when a clock change makes it happen twice.
+     * Defaults to `earlier`. Default: "earlier". Value enum: "earlier", "later".
+     */
+    "dst_disambiguation"?: "earlier" | "later";
+    /** How many days ahead windows are offered, from 1 to 365. */
+    "maximum_scheduling_horizon_days": number;
+    /**
+     * Notice the merchant needs before a window starts, in seconds. A buyer can choose a window
+     * until this long before it starts. Quotes offer only windows that can still be chosen, so a
+     * window already under way is not offered. Format: int64.
+     */
+    "preparation_lead_time_seconds": number;
+    /**
+     * Minute of the day, from 0 to 1439 in the schedule's timezone, after which today's windows
+     * are no longer offered. Omit it to apply no cutoff.
+     */
+    "same_day_cutoff_minute"?: number;
+    /** Uses an IANA time zone name. minLength: 1. */
+    "timezone": string;
+    /**
+     * One to 100 weekly spans in which windows are offered. They cannot overlap. [] (Value):
+     * {@link DeliveryWeeklyIntervalRequestInput}. A recurring weekly span, from a start weekday
+     * and minute to an end weekday and minute, used in a delivery method's availability schedule.
+     */
+    "weekly_intervals": Array<DeliveryWeeklyIntervalRequestInput>;
 };

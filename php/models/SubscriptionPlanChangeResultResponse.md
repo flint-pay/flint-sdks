@@ -287,8 +287,8 @@ The recorded payment attempt when billing_starts is now or prorated_now, includi
 
 anyOf OrderPaymentAttempt: An attempt to pay an order..
 
-- Required: `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `pending_actions`, `status`, `supported_actions`.
-- Optional: `completed_at`, `last_payment_error`, `payment_method_save`, `payment_return_status`, `required_client_action_type`, `started_at`, `status_reason`.
+- Required: `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `pending_actions`, `status`.
+- Optional: `completed_at`, `last_payment_error`, `payment_method_save`, `payment_return_status`, `required_client_action_type`, `started_at`, `status_reason`, `supported_actions`.
 
 ### SubscriptionPlanChangeResultResponse.data.order_payment_attempt variant 2
 

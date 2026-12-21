@@ -310,9 +310,9 @@ export {
 export {
     makeSubscriptionGiftRecipientRequest,
     makeSubscriptionPlanChangeLineItemRequest,
-    makeThemeConfigRequest
+    makeThemeConfigRequest,
+    makeUpdateCheckoutSessionRequest
 } from '../declarations/types-101.js';
-export { makeUpdateCheckoutSessionRequest } from '../declarations/types-102.js';
 export interface CheckoutSessionsResource {
     /**
  * Closes an open checkout session before it expires. For a shop checkout, this also closes its

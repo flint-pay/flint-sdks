@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# CheckoutLegalConfigPreviousAttributes to CollectInvoiceRequestInput
+# CheckoutLegalConfigPreviousAttributes to CollectInvoiceResponse
 
 - [CheckoutLegalConfigPreviousAttributes](CheckoutLegalConfigPreviousAttributes.md)
 - [CheckoutLegalConfigRequestInput](CheckoutLegalConfigRequestInput.md)
@@ -65,7 +65,6 @@
 - [CheckoutSessionUpdatedMerchantEvent](CheckoutSessionUpdatedMerchantEvent.md)
 - [CheckoutSessionWithSecret](CheckoutSessionWithSecret.md)
 - [CheckoutSettings](CheckoutSettings.md)
-- [CheckoutSettingsRequest](CheckoutSettingsRequest.md)
 - [CheckoutSettingsRequestInput](CheckoutSettingsRequestInput.md)
 - [CheckoutSubscriptionPricePhase](CheckoutSubscriptionPricePhase.md)
 - [CheckoutSubscriptionPricePhasePreviousAttributes](CheckoutSubscriptionPricePhasePreviousAttributes.md)
@@ -102,4 +101,5 @@
 - [CloseOrderRequestInput](CloseOrderRequestInput.md)
 - [CollectInvoiceRequest](CollectInvoiceRequest.md)
 - [CollectInvoiceRequestInput](CollectInvoiceRequestInput.md)
+- [CollectInvoiceResponse](CollectInvoiceResponse.md)
 

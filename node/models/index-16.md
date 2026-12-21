@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryTieredPricingStrategyInputWeightInput to ErrorDetail
+# DeliveryTieredPricingStrategyPreviousAttributes to ErrorDetailCode
 
-- [DeliveryTieredPricingStrategyInputWeightInput](DeliveryTieredPricingStrategyInputWeightInput.md)
 - [DeliveryTieredPricingStrategyPreviousAttributes](DeliveryTieredPricingStrategyPreviousAttributes.md)
 - [DeliveryTieredPricingStrategyQuantityOrMoney](DeliveryTieredPricingStrategyQuantityOrMoney.md)
 - [DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes](DeliveryTieredPricingStrategyQuantityOrMoneyPreviousAttributes.md)
@@ -102,4 +101,5 @@
 - [EnvironmentGrantRevokedEvent](EnvironmentGrantRevokedEvent.md)
 - [EnvironmentGrantUpdatedEvent](EnvironmentGrantUpdatedEvent.md)
 - [ErrorDetail](ErrorDetail.md)
+- [ErrorDetailCode](ErrorDetailCode.md)
 

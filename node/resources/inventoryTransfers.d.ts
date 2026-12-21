@@ -4,10 +4,10 @@ import type {
     InventoryTransfer,
     InventoryTransferListResponse,
     InventoryTransferResponse,
-    InventoryTransferResult
+    InventoryTransferResult,
+    InventoryTransferResultResponse
 } from '../declarations/types-36.js';
 import type {
-    InventoryTransferResultResponse,
     InventoryTransfersCancelParams,
     InventoryTransfersCreateParams,
     InventoryTransfersDepartParams,
@@ -36,7 +36,6 @@ export type {
 } from '../runtime.js';
 export type {
     InventoryTransfersCancelParams,
-    InventoryTransferResultResponse,
     InventoryTransfersCreateParams,
     InventoryTransfersDepartParams,
     InventoryTransfersGetParams,
@@ -49,6 +48,7 @@ export type {
 export type { RequestOptions, ReportInventoryTransferLossRequestInput } from '../declarations/types-67.js';
 export type {
     InventoryTransferResult,
+    InventoryTransferResultResponse,
     InventoryTransfer,
     InventoryTransferResponse,
     InventoryTransferListResponse,

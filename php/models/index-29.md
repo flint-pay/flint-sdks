@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# PublishReturnPolicyRevisionRequestInput to RememberedBuyerTokenRequestInput
+# PublicShopResultInput to RememberedBuyerResponseInput
 
+- [PublicShopResultInput](PublicShopResultInput.md)
 - [PublishReturnPolicyRevisionRequestInput](PublishReturnPolicyRevisionRequestInput.md)
 - [PublishReturnPolicyRevisionResponseInput](PublishReturnPolicyRevisionResponseInput.md)
 - [PurchasedGiftCardInput](PurchasedGiftCardInput.md)
@@ -101,5 +102,4 @@
 - [ReleaseReturnResolutionResponseInput](ReleaseReturnResolutionResponseInput.md)
 - [RememberedBuyerInput](RememberedBuyerInput.md)
 - [RememberedBuyerResponseInput](RememberedBuyerResponseInput.md)
-- [RememberedBuyerTokenRequestInput](RememberedBuyerTokenRequestInput.md)
 

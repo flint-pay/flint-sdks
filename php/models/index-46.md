@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionAddressVerification to BuyerSubscriptionPlanChangeOption
+# SubscriptionGiftRecipient to OrderEditChargeRefund
 
-- [SubscriptionAddressVerification](SubscriptionAddressVerification.md)
-- [SubscriptionDeliveryMethodSummary](SubscriptionDeliveryMethodSummary.md)
-- [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
-- [SubscriptionDelivery](SubscriptionDelivery.md)
-- [SubscriptionDeliveryHold](SubscriptionDeliveryHold.md)
 - [SubscriptionGiftRecipient](SubscriptionGiftRecipient.md)
 - [SubscriptionInventoryWait](SubscriptionInventoryWait.md)
 - [SubscriptionLineItem](SubscriptionLineItem.md)
@@ -102,4 +97,9 @@
 - [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustom](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustom.md)
 - [BuyerExpandedSubscriptionPlanSummary](BuyerExpandedSubscriptionPlanSummary.md)
 - [BuyerSubscriptionPlanChangeOption](BuyerSubscriptionPlanChangeOption.md)
+- [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
+- [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
+- [BuyerSubscription](BuyerSubscription.md)
+- [OrderEditLineAddition](OrderEditLineAddition.md)
+- [OrderEditChargeRefund](OrderEditChargeRefund.md)
 

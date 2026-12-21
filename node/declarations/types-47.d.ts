@@ -1,5 +1,4 @@
 import type { InputValue } from '../runtime.js';
-import type { PauseSubscriptionRequestInput, PartnerWebhookEnvelope } from './types-55.js';
 import type { RenewSubscriptionRequestInput } from './types-67.js';
 import type { ResourceVersionRequestInput, ResponseMeta } from './types-68.js';
 import type { SaveMeGiftCardRequestInput } from './types-73.js';
@@ -20,9 +19,9 @@ import type {
     ReadinessRecommendationPreviousAttributes,
     ReadinessRequirementsPreviousAttributes
 } from './types-66.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookMerchant } from './types-86.js';
 import type { PlatformFeeCap } from './types-61.js';
-export type MePauseSubscriptionParams = (InputValue<PauseSubscriptionRequestInput>);
 export type MeReleaseLicenseKeyActivationParams = {};
 export type MeRemoveGiftCardParams = {};
 export type MeRenewSubscriptionParams = (InputValue<RenewSubscriptionRequestInput>);
@@ -2512,4 +2511,22 @@ export type MerchantSignupTermsAcceptance = {
     "accepted_at": string;
     /** The terms version accepted. */
     "merchant_terms_version": string;
+};
+/**
+ * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
+ * The platform terms oblige you to show it and to report real values.
+ */
+export type MerchantSignupTermsAcceptanceRequest = {
+    /**
+     * The owner's browser IP address, IPv4 or IPv6. Request logs redact it. minLength: 2.
+     * maxLength: 64.
+     */
+    "ip_address": string;
+    /** Must equal the signup's `merchant_terms.version`. minLength: 1. */
+    "merchant_terms_version": string;
+    /**
+     * The owner's browser user agent, 1 to 1,024 characters. Request logs redact it. minLength: 1.
+     * maxLength: 1024.
+     */
+    "user_agent": string;
 };

@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# InventoryCountLine to InventoryTransferDepartedInstalledMerchantsEvent
+# InventoryCountLinePreviousAttributes to InventoryTransferDepartedMerchantEvent
 
-- [InventoryCountLine](InventoryCountLine.md)
 - [InventoryCountLinePreviousAttributes](InventoryCountLinePreviousAttributes.md)
 - [InventoryCountListResponse](InventoryCountListResponse.md)
 - [InventoryCountObservationProvenance](InventoryCountObservationProvenance.md)
@@ -102,4 +101,5 @@
 - [InventoryTransferClosedInstalledMerchantsEvent](InventoryTransferClosedInstalledMerchantsEvent.md)
 - [InventoryTransferClosedMerchantEvent](InventoryTransferClosedMerchantEvent.md)
 - [InventoryTransferDepartedInstalledMerchantsEvent](InventoryTransferDepartedInstalledMerchantsEvent.md)
+- [InventoryTransferDepartedMerchantEvent](InventoryTransferDepartedMerchantEvent.md)
 

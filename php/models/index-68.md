@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# PartnerAppPaymentSplitsPreviousAttributes to TaxCalculationCallbackDeactivatedEventDataPreviousAttributes
+# PartnerAppPlatformTermsAcceptancePreviousAttributes to TaxCalculationCallbackUpdatedEventRequest
 
-- [PartnerAppPaymentSplitsPreviousAttributes](PartnerAppPaymentSplitsPreviousAttributes.md)
-- [PartnerAppPlatformCapabilityPreviousAttributes](PartnerAppPlatformCapabilityPreviousAttributes.md)
-- [PartnerAppPlatformCurrentTermsPreviousAttributes](PartnerAppPlatformCurrentTermsPreviousAttributes.md)
-- [PartnerAppPlatformUsagePreviousAttributes](PartnerAppPlatformUsagePreviousAttributes.md)
-- [PartnerAppPlatformLimitsPreviousAttributes](PartnerAppPlatformLimitsPreviousAttributes.md)
-- [PartnerAppPlatformReservePreviousAttributes](PartnerAppPlatformReservePreviousAttributes.md)
 - [PartnerAppPlatformTermsAcceptancePreviousAttributes](PartnerAppPlatformTermsAcceptancePreviousAttributes.md)
 - [PartnerAppPlatformPreviousAttributes](PartnerAppPlatformPreviousAttributes.md)
 - [PartnerAppPlatformProfilePreviousAttributes](PartnerAppPlatformProfilePreviousAttributes.md)
@@ -102,4 +96,10 @@
 - [TaxCalculationCallbackCreatedEventRequest](TaxCalculationCallbackCreatedEventRequest.md)
 - [TaxCalculationCallbackDeactivatedEventDataObject](TaxCalculationCallbackDeactivatedEventDataObject.md)
 - [TaxCalculationCallbackDeactivatedEventDataPreviousAttributes](TaxCalculationCallbackDeactivatedEventDataPreviousAttributes.md)
+- [TaxCalculationCallbackDeactivatedEventData](TaxCalculationCallbackDeactivatedEventData.md)
+- [TaxCalculationCallbackDeactivatedEventRequest](TaxCalculationCallbackDeactivatedEventRequest.md)
+- [TaxCalculationCallbackUpdatedEventDataObject](TaxCalculationCallbackUpdatedEventDataObject.md)
+- [TaxCalculationCallbackUpdatedEventDataPreviousAttributes](TaxCalculationCallbackUpdatedEventDataPreviousAttributes.md)
+- [TaxCalculationCallbackUpdatedEventData](TaxCalculationCallbackUpdatedEventData.md)
+- [TaxCalculationCallbackUpdatedEventRequest](TaxCalculationCallbackUpdatedEventRequest.md)
 

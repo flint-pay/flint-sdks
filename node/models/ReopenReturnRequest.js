@@ -1,7 +1,7 @@
-import { d1910 as c0 } from '../descriptors/data/94.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d1910 as d1910 } from '../descriptors/data/94.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d1911 as c0 } from '../descriptors/data/95.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d1911 as d1911 } from '../descriptors/data/95.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1910;
+const read = d1911;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["ReopenReturnRequest"]:c0()}); }
 export { codec as _validate };

@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryPostalCodeValuePreviousAttributes to DeliveryQuoteMethodResource
+# DeliveryPostalCodeValueRequestInput to DeliveryQuoteResponse
 
-- [DeliveryPostalCodeValuePreviousAttributes](DeliveryPostalCodeValuePreviousAttributes.md)
 - [DeliveryPostalCodeValueRequestInput](DeliveryPostalCodeValueRequestInput.md)
 - [DeliveryPreview](DeliveryPreview.md)
 - [DeliveryPreviewChoiceGroupResource](DeliveryPreviewChoiceGroupResource.md)
@@ -102,4 +101,5 @@
 - [DeliveryQuoteLineItemResourcePreviousAttributes](DeliveryQuoteLineItemResourcePreviousAttributes.md)
 - [DeliveryQuoteListResponse](DeliveryQuoteListResponse.md)
 - [DeliveryQuoteMethodResource](DeliveryQuoteMethodResource.md)
+- [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
 

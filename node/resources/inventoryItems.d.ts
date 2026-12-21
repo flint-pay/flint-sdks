@@ -5,9 +5,10 @@ import type {
     InventoryItemListResponse,
     InventoryItemResponse,
     InventoryItemsCreateParams,
-    InventoryItemsDeleteParams
+    InventoryItemsDeleteParams,
+    InventoryItemsGetParams
 } from '../declarations/types-34.js';
-import type { InventoryItemsGetParams, InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-35.js';
+import type { InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-35.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -29,14 +30,15 @@ export type {
     InventoryItem,
     InventoryItemResponse,
     InventoryItemsDeleteParams,
+    InventoryItemsGetParams,
     InventoryItemListResponse,
     InventoryBackorderPolicyRequestInput,
     InventoryAllocationPoliciesDeleteParams,
     InventoryBackorderPolicyRequest
 } from '../declarations/types-34.js';
 export type { RequestOptions } from '../declarations/types-67.js';
-export type { InventoryItemsGetParams, InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-35.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
+export type { InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-35.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateInventoryItemRequestInput, CreateInventoryBackorderPolicyRequestInput } from '../declarations/types-11.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';

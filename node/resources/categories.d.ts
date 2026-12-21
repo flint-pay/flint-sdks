@@ -50,7 +50,7 @@ export type { UpdateCategoryRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateCategoryRequest } from '../declarations/types-89.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateCategoryRequest } from '../declarations/types-102.js';
+export { makeUpdateCategoryRequest } from '../declarations/types-101.js';
 export interface CategoriesResource {
     /**
  * Creates a reusable category. If handle is omitted, Flint derives it from the name and never

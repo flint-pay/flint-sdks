@@ -137,7 +137,6 @@ export type {
     DeliveryCustomerBooleanConditionInput,
     DeliveryCustomerSegmentConditionInput,
     DeliveryDistanceRequestInput,
-    DeliveryAvailabilityRequestInput,
     DeliveryBlackoutIntervalRequestInput,
     DeliveryBusinessDayRangeRequestInput,
     DeliveryCalculatedPricingStrategyRequestInput,
@@ -174,6 +173,7 @@ export type {
     DeliveryRevocationTargetDeliveryRateCallbackRevision,
     DeliveryRevocationTargetDeliveryMethodRevision
 } from '../declarations/types-25.js';
+export type { DeliveryAvailabilityRequestInput, DeferredPromotion } from '../declarations/types-19.js';
 export type {
     DeliveryPricingStrategyRequestInput,
     DeliveryPricingTierBandRequestInput,
@@ -195,17 +195,22 @@ export type {
     ExpandedShipmentSummary,
     ErrorRemediation
 } from '../declarations/types-28.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-29.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
 export type { DigitalFulfillmentDetails, Dimensions } from '../declarations/types-27.js';
 export type { OrderLineItemModifier } from '../declarations/types-51.js';
 export type { TextModifierRequest } from '../declarations/types-81.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { DeferredPromotion } from '../declarations/types-19.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
 export type { OrderSettlementAmounts } from '../declarations/types-52.js';
 export type { SettlementAmounts, ServiceFulfillmentDetails, ShipmentFulfillmentDetails, Shipment } from '../declarations/types-74.js';
 export type { PickupFulfillmentDetails } from '../declarations/types-61.js';
-export type { FulfillmentRecipient } from '../declarations/types-30.js';
 export type { ReturnHandoffRequirementLineItem } from '../declarations/types-69.js';
 export type { Package } from '../declarations/types-54.js';
 export type { CustomDomain, CustomDomainDNSRecord } from '../declarations/types-17.js';
@@ -229,12 +234,12 @@ export {
     makeDeliveryBusinessDayRangeRequest,
     makeDeliveryCalculatedPricingStrategyRequest,
     makeDeliveryCallbackPricingStrategyRequest,
-    makeDeliveryCallerSuppliedPricingStrategyRequest
-} from '../declarations/types-92.js';
-export {
+    makeDeliveryCallerSuppliedPricingStrategyRequest,
     makeDeliveryCountryConditionRequest,
     makeDeliveryCustomerBooleanCondition,
-    makeDeliveryCustomerSegmentCondition,
+    makeDeliveryCustomerSegmentCondition
+} from '../declarations/types-92.js';
+export {
     makeDeliveryDistanceRequest,
     makeDeliveryDistanceUnitPriceRequest,
     makeDeliveryEligibilityExpressionRequest,
@@ -260,13 +265,13 @@ export {
     makeDeliveryPricingStrategyRequest,
     makeDeliveryPricingTierBandRequest,
     makeDeliveryRadiusConditionRequest,
-    makeDeliveryRadiusOrigin
-} from '../declarations/types-93.js';
-export {
+    makeDeliveryRadiusOrigin,
     makeDeliveryRateTablePricingStrategyRequest,
     makeDeliveryRecipientRequirementRequest,
     makeDeliveryScheduleWindowRuleRequest,
-    makeDeliverySelectionRecipientRequest,
+    makeDeliverySelectionRecipientRequest
+} from '../declarations/types-93.js';
+export {
     makeDeliveryStateConditionRequest,
     makeDeliveryTieredPricingStrategyInputQuantityOrMoney,
     makeDeliveryTieredPricingStrategyInputWeight,

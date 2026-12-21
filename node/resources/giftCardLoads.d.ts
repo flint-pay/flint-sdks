@@ -40,7 +40,6 @@ export type {
     GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
     GiftCardFundingSourceStoreCreditRequestInput,
-    GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceFlintPayment,
     GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceImport,
@@ -59,6 +58,7 @@ export type {
     GiftCardFundingDispute,
     GiftCardFundingLossResolution,
     GiftCardFundingSource,
+    GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceAdjustment
 } from '../declarations/types-30.js';
 export type { AuthMode } from '../declarations/types-1.js';

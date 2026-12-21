@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# TaxCalculationCallbackDeactivatedEventData to BundleUpdatedInstalledMerchantsEvent
+# TaxConnectionUpdatedEventDataObject to CategoryCreatedInstalledMerchantsEventData
 
-- [TaxCalculationCallbackDeactivatedEventData](TaxCalculationCallbackDeactivatedEventData.md)
-- [TaxCalculationCallbackDeactivatedEventRequest](TaxCalculationCallbackDeactivatedEventRequest.md)
-- [TaxCalculationCallbackUpdatedEventDataObject](TaxCalculationCallbackUpdatedEventDataObject.md)
-- [TaxCalculationCallbackUpdatedEventDataPreviousAttributes](TaxCalculationCallbackUpdatedEventDataPreviousAttributes.md)
-- [TaxCalculationCallbackUpdatedEventData](TaxCalculationCallbackUpdatedEventData.md)
-- [TaxCalculationCallbackUpdatedEventRequest](TaxCalculationCallbackUpdatedEventRequest.md)
 - [TaxConnectionUpdatedEventDataObject](TaxConnectionUpdatedEventDataObject.md)
 - [TaxCountryCoveragePreviousAttributes](TaxCountryCoveragePreviousAttributes.md)
 - [TaxDisclosureStatementPreviousAttributes](TaxDisclosureStatementPreviousAttributes.md)
@@ -102,4 +96,10 @@
 - [BundleUpdatedInstalledMerchantsEventData](BundleUpdatedInstalledMerchantsEventData.md)
 - [BundleUpdatedInstalledMerchantsEventSource](BundleUpdatedInstalledMerchantsEventSource.md)
 - [BundleUpdatedInstalledMerchantsEvent](BundleUpdatedInstalledMerchantsEvent.md)
+- [CategoryCreatedMerchantEventDataObject](CategoryCreatedMerchantEventDataObject.md)
+- [CategoryCreatedMerchantEventData](CategoryCreatedMerchantEventData.md)
+- [CategoryCreatedMerchantEventRequest](CategoryCreatedMerchantEventRequest.md)
+- [CategoryCreatedMerchantEvent](CategoryCreatedMerchantEvent.md)
+- [CategoryCreatedInstalledMerchantsEventDataObject](CategoryCreatedInstalledMerchantsEventDataObject.md)
+- [CategoryCreatedInstalledMerchantsEventData](CategoryCreatedInstalledMerchantsEventData.md)
 

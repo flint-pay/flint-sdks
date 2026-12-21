@@ -40,7 +40,6 @@ export type {
     PaymentLinksUpdateParams,
     PaymentLinkLineItemRequestInput,
     PaymentLinkLineItemInputVariantInput,
-    PaymentLinkLineItemInputCustomVariableInput,
     PaymentLinkPaymentConfigInput,
     PaymentLinkThemeConfigInput,
     PaymentLinkLineItemVariant,
@@ -67,6 +66,7 @@ export type {
     PaymentLinkLegalConfigInput,
     PaymentLinkLineItemInputBundleInput,
     PaymentLinkLineItemInputCustomFixedInput,
+    PaymentLinkLineItemInputCustomVariableInput,
     PaymentLinkCustomField,
     PaymentLinkEventConfig,
     PaymentLinkLineItem,
@@ -297,7 +297,7 @@ export type {
 export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-26.js';
 export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-22.js';
 export type { DeliveryRecipientRequirement, DeliveryRecipientResource } from '../declarations/types-25.js';
-export type { LicenseKeyInventoryAvailability } from '../declarations/types-42.js';
+export type { LicenseKeyInventoryAvailability, LineItemInventoryDemand } from '../declarations/types-42.js';
 export type {
     BuyerSelectableOrderPaymentIntent,
     BuyerRefund,
@@ -332,10 +332,10 @@ export type {
     OrderDiscount,
     OrderCalculatedLineItemTax
 } from '../declarations/types-50.js';
-export type { FulfillmentChargeLink } from '../declarations/types-29.js';
-export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-30.js';
+export type { FulfillmentChargeLink, FulfillmentRecipient } from '../declarations/types-29.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-32.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-43.js';
+export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
+export type { LineItemInventorySnapshot } from '../declarations/types-43.js';
 export type {
     TaxCalculationRequest,
     TaxComponentRequest,
@@ -370,10 +370,12 @@ export {
     makeInventoryRoutingSourceRequest
 } from '../declarations/types-95.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeOrderLineItemTaxRequest } from '../declarations/types-97.js';
 export {
+    makeOrderLineItemTaxRequest,
     makePaymentLinkCustomFieldPatchRequest,
-    makePaymentLinkCustomFieldRequest,
+    makePaymentLinkCustomFieldRequest
+} from '../declarations/types-97.js';
+export {
     makePaymentLinkCustomTextConfig,
     makePaymentLinkCustomTextPatchRequest,
     makePaymentLinkEventConfigPatchRequest,

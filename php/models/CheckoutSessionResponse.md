@@ -699,8 +699,8 @@ The order summary for `order_id`. Buyer refund endpoints take no `expand` parame
 
 anyOf BuyerExpandedOrderSummary: An order summary in a buyer response, with order status and totals. Recorded buyer contact is omitted..
 
-- Required: `deferred_promotions`, `governing_delivery_selection_id`, `order_id`, `paid_at`, `payment_status`, `placed_on_account_at`, `pricing_amounts`, `refund_status`, `settlement_amounts`, `status`.
-- Optional: `closed_at`, `closed_reason`, `created_at`, `customer_id`, `fulfillment_status`, `is_on_payment_terms`, `order_number`, `payment_intent_ids`, `updated_at`.
+- Required: `deferred_promotions`, `governing_delivery_selection_id`, `order_id`, `paid_at`, `payment_status`, `pricing_amounts`, `refund_status`, `settlement_amounts`, `status`.
+- Optional: `closed_at`, `closed_reason`, `created_at`, `customer_id`, `fulfillment_status`, `is_on_payment_terms`, `order_number`, `payment_intent_ids`, `placed_on_account_at`, `updated_at`.
 
 ### CheckoutSessionResponse.data.refunds[].order variant 2
 

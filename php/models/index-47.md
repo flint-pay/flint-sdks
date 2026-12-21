@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerSubscriptionScheduledPlanChange to SubscriptionPlanChangeResult
+# OrderEditLineRemoval to CheckoutMarketingOptIn
 
-- [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
-- [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
-- [BuyerSubscription](BuyerSubscription.md)
-- [OrderEditLineAddition](OrderEditLineAddition.md)
-- [OrderEditChargeRefund](OrderEditChargeRefund.md)
 - [OrderEditLineRemoval](OrderEditLineRemoval.md)
 - [OrderEdit](OrderEdit.md)
 - [CancelOrderEditResult](CancelOrderEditResult.md)
@@ -102,4 +97,9 @@
 - [BuyerSubscriptionPlanChangeResult](BuyerSubscriptionPlanChangeResult.md)
 - [BuyerSubscriptionQuantityChangeResult](BuyerSubscriptionQuantityChangeResult.md)
 - [SubscriptionPlanChangeResult](SubscriptionPlanChangeResult.md)
+- [SubscriptionQuantityChangeResult](SubscriptionQuantityChangeResult.md)
+- [DeliveryRateCallbackConnectionCheck](DeliveryRateCallbackConnectionCheck.md)
+- [Ticket](Ticket.md)
+- [TaxCalculationCallbackConnectionCheck](TaxCalculationCallbackConnectionCheck.md)
+- [CheckoutMarketingOptIn](CheckoutMarketingOptIn.md)
 

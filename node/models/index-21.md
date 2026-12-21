@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# InventoryTransferDepartedMerchantEvent to InvoicePaidMerchantEvent
+# InventoryTransferLine to InvoicePartiallyPaidInstalledMerchantsEvent
 
-- [InventoryTransferDepartedMerchantEvent](InventoryTransferDepartedMerchantEvent.md)
 - [InventoryTransferLine](InventoryTransferLine.md)
 - [InventoryTransferLinePreviousAttributes](InventoryTransferLinePreviousAttributes.md)
 - [InventoryTransferLineRequest](InventoryTransferLineRequest.md)
@@ -102,4 +101,5 @@
 - [InvoiceOverdueMerchantEvent](InvoiceOverdueMerchantEvent.md)
 - [InvoicePaidInstalledMerchantsEvent](InvoicePaidInstalledMerchantsEvent.md)
 - [InvoicePaidMerchantEvent](InvoicePaidMerchantEvent.md)
+- [InvoicePartiallyPaidInstalledMerchantsEvent](InvoicePartiallyPaidInstalledMerchantsEvent.md)
 

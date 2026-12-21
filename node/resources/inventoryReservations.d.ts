@@ -48,7 +48,6 @@ export type {
     InventoryRoutingSourceInputPolicyRevisionInput,
     InventoryReservationOwnerRequestInput,
     InventoryRoutingSource,
-    InventoryReservationOwnerMerchant,
     InventoryReservationOwnerOrder
 } from '../declarations/types-36.js';
 export type { RequestOptions, ReleaseInventoryReservationRequestInput } from '../declarations/types-67.js';
@@ -59,7 +58,8 @@ export type {
     InventoryLevel,
     InventoryProvenanceRequestInput,
     InventoryReservationLine,
-    InventoryReservationOwner
+    InventoryReservationOwner,
+    InventoryReservationOwnerMerchant
 } from '../declarations/types-35.js';
 export type { ClientOptions, CommitInventoryReservationRequestInput, CommitInventoryReservationRequest } from '../declarations/types-8.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
@@ -74,8 +74,7 @@ export type { CreateInventoryReservationRequestInput } from '../declarations/typ
 export type { InventoryActionRequired } from '../declarations/types-33.js';
 export type { UpdateInventoryReservationRequestInput } from '../declarations/types-83.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
-export { makeCommitInventoryReservationRequest } from '../declarations/types-88.js';
-export { makeConsumeInventoryReservationRequest } from '../declarations/types-89.js';
+export { makeCommitInventoryReservationRequest, makeConsumeInventoryReservationRequest } from '../declarations/types-88.js';
 export { makeCreateInventoryReservationRequest } from '../declarations/types-90.js';
 export {
     makeInventoryProvenanceRequest,

@@ -1,5 +1,12 @@
 import type {
-    DeliveryWeeklyIntervalRequestInput,
+    DeliveryAddressRequest,
+    DeliveryAddressRequestInput,
+    DeliveryAddressAdvisoryResource,
+    DeliveryAddressAdvisoryResourcePreviousAttributes
+} from './types-19.js';
+import type { LocationCoordinate } from './types-43.js';
+import type { Address, AddressPreviousAttributes, AddRiskListItemsRequest } from './types-0.js';
+import type {
     DeliveryWeightUnitPrice,
     DeliveryWeightUnitPricePreviousAttributes,
     DeliveryWeightUnitPriceRequestInput,
@@ -16,14 +23,6 @@ import type {
     DeliveryTransitTimeRulePreviousAttributes,
     DeliveryTransitTimeRuleRequestInput
 } from './types-26.js';
-import type {
-    DeliveryAddressRequest,
-    DeliveryAddressRequestInput,
-    DeliveryAddressAdvisoryResource,
-    DeliveryAddressAdvisoryResourcePreviousAttributes
-} from './types-19.js';
-import type { LocationCoordinate } from './types-43.js';
-import type { Address, AddressPreviousAttributes, AddRiskListItemsRequest } from './types-0.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { DeliveryInputRequirement, DeliveryInputRequirementPreviousAttributes } from './types-21.js';
 import type {
@@ -44,44 +43,6 @@ import type {
     DeliveryScheduleWindowRulePreviousAttributes,
     DeliveryScheduleWindowRuleRequestInput
 } from './types-25.js';
-/**
- * When a delivery method can be scheduled: weekly intervals, blackout intervals, lead time, and
- * how far ahead a buyer can book.
- */
-export type DeliveryAvailabilityRequestInput = {
-    /**
-     * Local date-time spans in which no window is offered. [] (Value): {@link
-     * DeliveryBlackoutIntervalRequestInput}. A local start and end time during which a delivery
-     * schedule offers no windows.
-     */
-    "blackout_intervals"?: Array<DeliveryBlackoutIntervalRequestInput>;
-    /**
-     * Which of the two instants a local time means when a clock change makes it happen twice.
-     * Defaults to `earlier`. Default: "earlier". Value enum: "earlier", "later".
-     */
-    "dst_disambiguation"?: "earlier" | "later";
-    /** How many days ahead windows are offered, from 1 to 365. */
-    "maximum_scheduling_horizon_days": number;
-    /**
-     * Notice the merchant needs before a window starts, in seconds. A buyer can choose a window
-     * until this long before it starts. Quotes offer only windows that can still be chosen, so a
-     * window already under way is not offered. Format: int64.
-     */
-    "preparation_lead_time_seconds": number;
-    /**
-     * Minute of the day, from 0 to 1439 in the schedule's timezone, after which today's windows
-     * are no longer offered. Omit it to apply no cutoff.
-     */
-    "same_day_cutoff_minute"?: number;
-    /** Uses an IANA time zone name. minLength: 1. */
-    "timezone": string;
-    /**
-     * One to 100 weekly spans in which windows are offered. They cannot overlap. [] (Value):
-     * {@link DeliveryWeeklyIntervalRequestInput}. A recurring weekly span, from a start weekday
-     * and minute to an end weekday and minute, used in a delivery method's availability schedule.
-     */
-    "weekly_intervals": Array<DeliveryWeeklyIntervalRequestInput>;
-};
 /** A local start and end time during which a delivery schedule offers no windows. */
 export type DeliveryBlackoutInterval = {
     /**
@@ -4412,4 +4373,37 @@ export type DeliveryEstimateRuleRequestInput = {
      * "transit_time", "schedule_window".
      */
     "type": "none" | "transit_time" | "schedule_window";
+};
+/**
+ * Delivery pricing that comes from outside Flint, from a delivery rate callback or the caller,
+ * bounded by minimum and maximum fees by currency.
+ */
+export type DeliveryExternalPricingStrategy = {
+    /**
+     * ID of the delivery rate callback that supplies the price. Example:
+     * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     */
+    "delivery_rate_callback_id"?: string;
+    /**
+     * ID of the rate callback revision the method uses. Example:
+     * "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     */
+    "delivery_rate_callback_revision_id"?: string;
+    /**
+     * Maximum delivery fee by ISO currency code. Each key must equal the Money object's currency.
+     * * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "maximum_fee_currency_options": Record<string, MoneyValue>;
+    /**
+     * Minimum delivery fee by ISO currency code. Each key must equal the Money object's currency.
+     * * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
+     */
+    "minimum_fee_currency_options": Record<string, MoneyValue>;
+    /**
+     * Whether delivery previews call the rate callback. Previews call it only when this setting
+     * and the callback's `preview_enabled` setting are both `true`.
+     */
+    "preview_enabled"?: boolean;
 };

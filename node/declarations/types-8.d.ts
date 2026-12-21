@@ -3569,71 +3569,6 @@ export type CheckoutSettings = {
      * list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole:
      * send every field you want to keep. Omit the object on PATCH to leave it unchanged.
      */
-    "default_delivery_methods": CheckoutDefaultDeliveryMethods;
-    /**
-     * Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice
-     * checkout sessions instead use the fixed deadline of the active invoice public-link
-     * generation. Format: int64. minimum: 60. maximum: 86400.
-     */
-    "default_expires_in_seconds"?: number;
-    /**
-     * Payment options checkout offers by default. Effective settings fill in card, apple_pay, and
-     * google_pay when unset; an explicit empty list stays empty. Adding ach_debit in merchant
-     * settings requests ACH Direct Debit for your payment account; Flint refuses it before the
-     * account is set up, for a payment account outside the US, and in location or device settings.
-     * Each option shows only when it is available for the payment account and order. [] enum:
-     * "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. minLength: 1.
-     * Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {})>;
-    /**
-     * Merchant default for whether a checkout session's buyer can apply promotion codes, hosted or
-     * headless; when unset, hosted checkout offers code entry only while an active code promotion
-     * exists in this environment. Read can_apply_promotion_code on the session. Object-level
-     * promotion_config.codes_enabled can override it for a session or payment link.
-     */
-    "promotion_codes_enabled"?: boolean;
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Checkout reminder
-     * email: one email to a buyer who entered an email address in hosted checkout and left without
-     * paying. Merchant scope only. Effective settings default it to off with a 3600 second delay.
-     * Checkout reminder email settings. On update, an omitted field keeps its value.
-     */
-    "recovery_email"?: CheckoutRecoveryEmailSettings;
-    /**
-     * Whether hosted checkout requires the buyer's billing address before payment. Defaults to
-     * false; a payment option can still require billing details. A checkout session or payment
-     * link can override it with `buyer_fields`.
-     */
-    "require_billing_address"?: boolean;
-    /**
-     * Whether hosted checkout requires the buyer's email address before payment. Defaults to true
-     * for checkout sessions, payment links, and shops. Set `buyer_fields.require_email` on a
-     * session, link, or shop to override this setting. Subscription plan and event checkout always
-     * require email.
-     */
-    "require_email"?: boolean;
-    /**
-     * Whether hosted checkout requires the buyer's phone number before payment. Defaults to false.
-     * A checkout session or payment link can override it with `buyer_fields`.
-     */
-    "require_phone"?: boolean;
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Whether hosted
-     * checkout offers buyers the option to save the card they type for faster checkout at this
-     * merchant. Merchant scope only. Effective settings default it to on. Saved payment details
-     * settings for hosted checkout. On update, an omitted field keeps its value.
-     */
-    "saved_payment_details"?: CheckoutSavedPaymentDetailsSettings;
-};
-/** Changes to merchant checkout defaults. Fields you omit keep their saved value. */
-export type CheckoutSettingsRequest = {
-    /**
-     * Replaced as a whole: send every field you want to keep. Default delivery methods for
-     * checkout sessions, payment links, shops, and subscription plans and offers without their own
-     * list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole:
-     * send every field you want to keep. Omit the object on PATCH to leave it unchanged.
-     */
     "default_delivery_methods"?: CheckoutDefaultDeliveryMethods;
     /**
      * Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice
@@ -4896,3 +4831,5 @@ export type ConfirmEmailChangeRequest = {
     /** The six-digit code emailed to the new address. minLength: 1. pattern: ^[0-9]{6}$. */
     "new_email_code": string;
 };
+/** The request body for: Confirm an email change. */
+export type ConfirmEmailChangeRequestInput = ConfirmEmailChangeRequest;

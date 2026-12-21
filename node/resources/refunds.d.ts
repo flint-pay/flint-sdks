@@ -114,7 +114,7 @@ export {
     makeRefundTenderAllocationInputPaymentIntent,
     makeRefundTenderAllocationRequest
 } from '../declarations/types-99.js';
-export { makeSplitReversalRequest } from '../declarations/types-101.js';
+export { makeSplitReversalRequest } from '../declarations/types-100.js';
 export { makeUpdateRefundRequest } from '../declarations/types-102.js';
 export interface RefundsResource {
     /**

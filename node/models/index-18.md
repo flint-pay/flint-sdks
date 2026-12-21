@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# GetReturnPolicyResponse to GiftCardPurchaseRestorationPreviousAttributes
+# GetReturnPolicyRevisionResponse to GiftCardPurchaseSnapshot
 
-- [GetReturnPolicyResponse](GetReturnPolicyResponse.md)
 - [GetReturnPolicyRevisionResponse](GetReturnPolicyRevisionResponse.md)
 - [GetReturnReasonResponse](GetReturnReasonResponse.md)
 - [GetReturnReceiptResponse](GetReturnReceiptResponse.md)
@@ -102,4 +101,5 @@
 - [GiftCardPurchaseRequest](GiftCardPurchaseRequest.md)
 - [GiftCardPurchaseRestoration](GiftCardPurchaseRestoration.md)
 - [GiftCardPurchaseRestorationPreviousAttributes](GiftCardPurchaseRestorationPreviousAttributes.md)
+- [GiftCardPurchaseSnapshot](GiftCardPurchaseSnapshot.md)
 

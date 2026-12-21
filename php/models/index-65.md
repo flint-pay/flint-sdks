@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# User to BuyerExpandedOrderSummaryPreviousAttributes
+# ApiKeyCreatedEventRequest to WebhookSnapshotBuyerRefundPreviousAttributes
 
-- [User](User.md)
-- [OnboardingVerifyEmailResult](OnboardingVerifyEmailResult.md)
-- [VoidShipmentResult](VoidShipmentResult.md)
-- [ApiKeyCreatedEventDataObject](ApiKeyCreatedEventDataObject.md)
-- [ApiKeyCreatedEventData](ApiKeyCreatedEventData.md)
 - [ApiKeyCreatedEventRequest](ApiKeyCreatedEventRequest.md)
 - [ApiKeyRevokedEventDataObject](ApiKeyRevokedEventDataObject.md)
 - [ResourceReferencePreviousAttributes](ResourceReferencePreviousAttributes.md)
@@ -102,4 +97,9 @@
 - [RefundTaxBreakdownRefundPreviousAttributes](RefundTaxBreakdownRefundPreviousAttributes.md)
 - [RefundLineItemAllocationPreviousAttributes](RefundLineItemAllocationPreviousAttributes.md)
 - [BuyerExpandedOrderSummaryPreviousAttributes](BuyerExpandedOrderSummaryPreviousAttributes.md)
+- [BuyerExpandedPaymentIntentSummaryPreviousAttributes](BuyerExpandedPaymentIntentSummaryPreviousAttributes.md)
+- [BuyerPaymentRefundPreviousAttributes](BuyerPaymentRefundPreviousAttributes.md)
+- [RefundGiftCardDestinationPreviousAttributes](RefundGiftCardDestinationPreviousAttributes.md)
+- [RefundTenderAllocationPreviousAttributes](RefundTenderAllocationPreviousAttributes.md)
+- [WebhookSnapshotBuyerRefundPreviousAttributes](WebhookSnapshotBuyerRefundPreviousAttributes.md)
 

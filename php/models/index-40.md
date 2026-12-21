@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# WebhookEndpointWithSecretResponse to CustomerDeletionRequestListResponse
+# DeliveryRateCallbackResponse to DeliveryLocationSetListResponse
 
-- [WebhookEndpointWithSecretResponse](WebhookEndpointWithSecretResponse.md)
-- [WebhookTestEventResponse](WebhookTestEventResponse.md)
-- [WorkloadIdentityResponse](WorkloadIdentityResponse.md)
-- [DecideReturnResponse](DecideReturnResponse.md)
-- [DecideReturnInspectionLineItemResponse](DecideReturnInspectionLineItemResponse.md)
 - [DeliveryRateCallbackResponse](DeliveryRateCallbackResponse.md)
 - [BuyerPaymentMethodResponse](BuyerPaymentMethodResponse.md)
 - [PaymentMethodResponse](PaymentMethodResponse.md)
@@ -102,4 +97,9 @@
 - [CustomDomainListResponse](CustomDomainListResponse.md)
 - [CustomerAddressListResponse](CustomerAddressListResponse.md)
 - [CustomerDeletionRequestListResponse](CustomerDeletionRequestListResponse.md)
+- [EmailChangeRequestListResponse](EmailChangeRequestListResponse.md)
+- [CustomerListResponse](CustomerListResponse.md)
+- [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
+- [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
+- [DeliveryLocationSetListResponse](DeliveryLocationSetListResponse.md)
 

@@ -1,10 +1,5 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
-    CreateFulfillmentRequestDigitalInput,
-    CreateFulfillmentRequestLocalDeliveryInput,
-    CreateFulfillmentRequestPickupInput,
-    CreateFulfillmentRequestServiceInput,
-    CreateFulfillmentRequestShipmentInput,
     CreateGiftCardFundingDispositionRequestInput,
     CreateGiftCardImportEntriesRequestInput,
     CreateGiftCardLoadRequestInput,
@@ -25,10 +20,10 @@ import type {
     CreateInventoryAllocationPolicyRequestInput,
     CreateInventoryBackorderPolicyRequestInput,
     CreateInventoryCountRequestInput,
-    CreateInventoryItemRequestInput
+    CreateInventoryItemRequestInput,
+    CreateInventoryReceiptRequestInput
 } from './types-11.js';
 import type {
-    CreateInventoryReceiptRequestInput,
     CreateInventoryReservationRequestInput,
     CreateInventoryTransferRequestInput,
     CreateInvoiceIssueRequestInput,
@@ -67,13 +62,13 @@ import type {
     CreateModifierSetRequestInput,
     CreateNotificationContactRequestInput,
     CreateOnboardingAccessLinkRequestInput,
-    CreateOrderDiscountInput
+    CreateOrderDiscountInput,
+    CreateOrderDiscountLoyaltyRewardInput,
+    CreateOrderDiscountManualInput,
+    CreateOrderDiscountPromotionInput,
+    CreateOrderEditRequestInput,
+    CreateOrderLineItemInputBundleInput
 } from './types-13.js';
-export declare function makeCreateFulfillmentRequestDigital(value: InputValue<CreateFulfillmentRequestDigitalInput>): Model<CreateFulfillmentRequestDigitalInput>;
-export declare function makeCreateFulfillmentRequestLocalDelivery(value: InputValue<CreateFulfillmentRequestLocalDeliveryInput>): Model<CreateFulfillmentRequestLocalDeliveryInput>;
-export declare function makeCreateFulfillmentRequestPickup(value: InputValue<CreateFulfillmentRequestPickupInput>): Model<CreateFulfillmentRequestPickupInput>;
-export declare function makeCreateFulfillmentRequestService(value: InputValue<CreateFulfillmentRequestServiceInput>): Model<CreateFulfillmentRequestServiceInput>;
-export declare function makeCreateFulfillmentRequestShipment(value: InputValue<CreateFulfillmentRequestShipmentInput>): Model<CreateFulfillmentRequestShipmentInput>;
 export declare function makeCreateGiftCardFundingDispositionRequest(value: InputValue<CreateGiftCardFundingDispositionRequestInput>): Model<CreateGiftCardFundingDispositionRequestInput>;
 export declare function makeCreateGiftCardImportEntriesRequest(value: InputValue<CreateGiftCardImportEntriesRequestInput>): Model<CreateGiftCardImportEntriesRequestInput>;
 export declare function makeCreateGiftCardLoadRequest(value: InputValue<CreateGiftCardLoadRequestInput>): Model<CreateGiftCardLoadRequestInput>;
@@ -136,3 +131,8 @@ export declare function makeCreateModifierSetRequest(value: InputValue<CreateMod
 export declare function makeCreateNotificationContactRequest(value: InputValue<CreateNotificationContactRequestInput>): Model<CreateNotificationContactRequestInput>;
 export declare function makeCreateOnboardingAccessLinkRequest(value: InputValue<CreateOnboardingAccessLinkRequestInput>): Model<CreateOnboardingAccessLinkRequestInput>;
 export declare function makeCreateOrderDiscount(value: InputValue<CreateOrderDiscountInput>): Model<CreateOrderDiscountInput>;
+export declare function makeCreateOrderDiscountLoyaltyReward(value: InputValue<CreateOrderDiscountLoyaltyRewardInput>): Model<CreateOrderDiscountLoyaltyRewardInput>;
+export declare function makeCreateOrderDiscountManual(value: InputValue<CreateOrderDiscountManualInput>): Model<CreateOrderDiscountManualInput>;
+export declare function makeCreateOrderDiscountPromotion(value: InputValue<CreateOrderDiscountPromotionInput>): Model<CreateOrderDiscountPromotionInput>;
+export declare function makeCreateOrderEditRequest(value: InputValue<CreateOrderEditRequestInput>): Model<CreateOrderEditRequestInput>;
+export declare function makeCreateOrderLineItemInputBundle(value: InputValue<CreateOrderLineItemInputBundleInput>): Model<CreateOrderLineItemInputBundleInput>;

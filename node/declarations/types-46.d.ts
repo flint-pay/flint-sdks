@@ -7,7 +7,7 @@ import type {
 import type { SaveMePaymentMethodRequestInput } from './types-73.js';
 import type { BuyerCreateReturnRequestInput, BuyerCreateReturnPreviewRequestInput } from './types-2.js';
 import type { CheckoutSessionsListCustomerVerificationsParams } from './types-8.js';
-export type MeCreateFlintWalletStoreSetupParams = {};
+import type { PauseSubscriptionRequestInput } from './types-55.js';
 export type MeCreateLoyaltyAccountParams = (InputValue<CreateMeLoyaltyAccountRequestInput>);
 export type MeCreatePaymentMethodParams = (InputValue<SaveMePaymentMethodRequestInput>);
 export type MeCreatePricePreviewParams = (InputValue<CreateMePricePreviewRequestInput>);
@@ -1390,3 +1390,4 @@ export type MeListTicketsParams = {
      */
     "page_token"?: InputValue<string>;
 };
+export type MePauseSubscriptionParams = (InputValue<PauseSubscriptionRequestInput>);

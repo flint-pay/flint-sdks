@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# UpdateReaderRequestInput to WebhookSnapshotInventoryReservationInput
+# UpdatePromotionRequestInput to WebhookSnapshotInventoryTransferInput
 
+- [UpdatePromotionRequestInput](UpdatePromotionRequestInput.md)
 - [UpdateReaderRequestInput](UpdateReaderRequestInput.md)
 - [UpdateRefundRequestInput](UpdateRefundRequestInput.md)
 - [UpdateReturnLineItemRequestInput](UpdateReturnLineItemRequestInput.md)
@@ -95,11 +96,10 @@
 - [WebhookSnapshotDisputeInput](WebhookSnapshotDisputeInput.md)
 - [WebhookSnapshotFraudWarningInput](WebhookSnapshotFraudWarningInput.md)
 - [WebhookSnapshotFulfillmentInput](WebhookSnapshotFulfillmentInput.md)
-- [WebhookSnapshotFulfillmentLineItemInput](WebhookSnapshotFulfillmentLineItemInput.md)
-- [WebhookSnapshotFulfillmentLineItemPreviousAttributesInput](WebhookSnapshotFulfillmentLineItemPreviousAttributesInput.md)
 - [WebhookSnapshotFulfillmentPreviousAttributesInput](WebhookSnapshotFulfillmentPreviousAttributesInput.md)
 - [WebhookSnapshotGiftCardInput](WebhookSnapshotGiftCardInput.md)
 - [WebhookSnapshotInventoryCountInput](WebhookSnapshotInventoryCountInput.md)
 - [WebhookSnapshotInventoryReceiptInput](WebhookSnapshotInventoryReceiptInput.md)
 - [WebhookSnapshotInventoryReservationInput](WebhookSnapshotInventoryReservationInput.md)
+- [WebhookSnapshotInventoryTransferInput](WebhookSnapshotInventoryTransferInput.md)
 

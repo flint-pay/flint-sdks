@@ -1,10 +1,4 @@
-import type {
-    Address,
-    AddressPreviousAttributes,
-    AddressRequest,
-    AddressRequestInput,
-    AcceptFulfillmentRequestInput
-} from './types-0.js';
+import type { AddressPreviousAttributes, AddressRequest, AddressRequestInput, AcceptFulfillmentRequestInput } from './types-0.js';
 import type {
     Fulfillment,
     FulfillmentChargeLinkPreviousAttributes,
@@ -52,7 +46,6 @@ import type { ReturnResolution, ReturnResource } from './types-71.js';
 import type { GiftCardRestriction } from './types-32.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type {
-    GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceFlintPayment,
     GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
@@ -60,29 +53,6 @@ import type {
     GiftCardFundingSourceImport,
     GiftCardFundingSourceStoreCredit
 } from './types-31.js';
-/** The recipient of a fulfillment, with name, email, phone, address, and handling instructions. */
-export type FulfillmentRecipient = {
-    /**
-     * Postal address where the recipient receives the items. A postal address. Every address has
-     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
-     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
-     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
-     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
-     * was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /** Recipient's contact email address. */
-    "email"?: string;
-    /**
-     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
-     * the note the buyer left for the store, such as the car to look for.
-     */
-    "instructions"?: string;
-    /** Recipient's name for delivery or pickup. */
-    "name"?: string;
-    /** Recipient's contact phone number. */
-    "phone"?: string;
-};
 export type FulfillmentRecipientPreviousAttributes = {
     /**
      * Postal address where the recipient receives the items. anyOf[1] (Value): {@link
@@ -4389,3 +4359,53 @@ export type GiftCardFundingSourceAdjustmentRequestInput = ({
     /** Where the value came from. Value enum: "adjustment". */
     "funding_source_type"?: ("adjustment") & ("adjustment");
 });
+/** The `external_payment` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceExternalPayment = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "external_payment". */
+    "funding_source_type": "external_payment" | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & (({
+    /** Where the value came from. Value enum: "external_payment". */
+    "funding_source_type"?: unknown;
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+}));

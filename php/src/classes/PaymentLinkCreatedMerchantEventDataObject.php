@@ -33,7 +33,7 @@ namespace Flint;
  * @property-read ?CheckoutRedirects $redirects
  * @property-read ?string $sales_end_at
  * @property-read ?string $sales_start_at
- * @property-read ?WebhookSnapshotPaymentLinkSalesSummary $sales_summary
+ * @property-read ?PaymentLinkSalesSummary $sales_summary
  * @property-read string $status
  * @property-read ExpandedSubscriptionPlanSummary|null $subscription_plan
  * @property-read ?string $subscription_plan_id
@@ -204,9 +204,9 @@ final class PaymentLinkCreatedMerchantEventDataObject extends Model {
     public function getSalesStartAt(): ?string { return $this->get('sales_start_at'); }
     public function hasSalesStartAt(): bool { return $this->has('sales_start_at'); }
     /** Present only with expand=sales_summary on GET /v1/payment-links or GET /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard sessions and API keys with checkouts.payment_links.read. Uses the same paid-order definition as the merchant sales summary. Paid-order sales totals for a payment link, computed on request. Paid means the order's collection has completed. Fully and partially refunded orders still count, and paid_totals reports the amount collected before refunds. Each order counts once even if it has multiple checkout sessions.
-     * @return ?WebhookSnapshotPaymentLinkSalesSummary
+     * @return ?PaymentLinkSalesSummary
      */
-    public function getSalesSummary(): ?WebhookSnapshotPaymentLinkSalesSummary { return $this->get('sales_summary'); }
+    public function getSalesSummary(): ?PaymentLinkSalesSummary { return $this->get('sales_summary'); }
     public function hasSalesSummary(): bool { return $this->has('sales_summary'); }
     /** Whether the link can start new checkouts. Value enum: "active", "inactive".
      * @return string

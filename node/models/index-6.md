@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CollectInvoiceResponse to CreateDeliveryFulfillmentDetails
+# CollectInvoiceResult to CreateDeliveryFulfillmentDetailsInput
 
-- [CollectInvoiceResponse](CollectInvoiceResponse.md)
 - [CollectInvoiceResult](CollectInvoiceResult.md)
 - [CommitInventoryReservationRequest](CommitInventoryReservationRequest.md)
 - [CommitInventoryReservationRequestInput](CommitInventoryReservationRequestInput.md)
@@ -102,4 +101,5 @@
 - [CreateCustomerVerificationRequest](CreateCustomerVerificationRequest.md)
 - [CreateCustomerVerificationRequestInput](CreateCustomerVerificationRequestInput.md)
 - [CreateDeliveryFulfillmentDetails](CreateDeliveryFulfillmentDetails.md)
+- [CreateDeliveryFulfillmentDetailsInput](CreateDeliveryFulfillmentDetailsInput.md)
 

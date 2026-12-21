@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerExpandedPaymentIntentSummaryPreviousAttributes to MerchantBillingInvoiceUpdatedEventDataPreviousAttributes
+# SetupCollectionStripePreviousAttributes to OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown
 
-- [BuyerExpandedPaymentIntentSummaryPreviousAttributes](BuyerExpandedPaymentIntentSummaryPreviousAttributes.md)
-- [BuyerPaymentRefundPreviousAttributes](BuyerPaymentRefundPreviousAttributes.md)
-- [RefundGiftCardDestinationPreviousAttributes](RefundGiftCardDestinationPreviousAttributes.md)
-- [RefundTenderAllocationPreviousAttributes](RefundTenderAllocationPreviousAttributes.md)
-- [WebhookSnapshotBuyerRefundPreviousAttributes](WebhookSnapshotBuyerRefundPreviousAttributes.md)
 - [SetupCollectionStripePreviousAttributes](SetupCollectionStripePreviousAttributes.md)
 - [SetupCollectionPreviousAttributes](SetupCollectionPreviousAttributes.md)
 - [SubscriptionIntervalOptionPreviousAttributes](SubscriptionIntervalOptionPreviousAttributes.md)
@@ -102,4 +97,9 @@
 - [MerchantBillingInvoiceIssuedEventRequest](MerchantBillingInvoiceIssuedEventRequest.md)
 - [MerchantBillingInvoiceUpdatedEventDataObject](MerchantBillingInvoiceUpdatedEventDataObject.md)
 - [MerchantBillingInvoiceUpdatedEventDataPreviousAttributes](MerchantBillingInvoiceUpdatedEventDataPreviousAttributes.md)
+- [MerchantBillingInvoiceUpdatedEventData](MerchantBillingInvoiceUpdatedEventData.md)
+- [MerchantBillingInvoiceUpdatedEventRequest](MerchantBillingInvoiceUpdatedEventRequest.md)
+- [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemText](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemText.md)
+- [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemTextarea](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemTextarea.md)
+- [OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown](OrderPlacedOnAccountEventDataObjectCustomFieldAnswersItemDropdown.md)
 

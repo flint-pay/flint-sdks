@@ -67,9 +67,9 @@ import type {
     WebhookSnapshotReturnDisposition,
     WebhookSnapshotReturnInspection,
     WebhookSnapshotReturnLineItem,
-    WebhookSnapshotReturnReceipt
+    WebhookSnapshotReturnReceipt,
+    WebhookSnapshotReturnResolution
 } from './types-86.js';
-import type { WebhookSnapshotReturnResolution } from './types-87.js';
 /** The request body for: Resend webhook delivery. */
 export type ResendWebhookDeliveryRequest = {
     /** Your note explaining this action. minLength: 1. maxLength: 500. */

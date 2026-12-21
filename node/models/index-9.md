@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateOrderLineItemVariant to CreateReturnPreviewResponse
+# CreateOrderRequest to CreateReturnReasonRequest
 
-- [CreateOrderLineItemVariant](CreateOrderLineItemVariant.md)
 - [CreateOrderRequest](CreateOrderRequest.md)
 - [CreateOrderRequestInput](CreateOrderRequestInput.md)
 - [CreateOrderTip](CreateOrderTip.md)
@@ -102,4 +101,5 @@
 - [CreateReturnPreviewRequestResolution](CreateReturnPreviewRequestResolution.md)
 - [CreateReturnPreviewRequestResolutionInput](CreateReturnPreviewRequestResolutionInput.md)
 - [CreateReturnPreviewResponse](CreateReturnPreviewResponse.md)
+- [CreateReturnReasonRequest](CreateReturnReasonRequest.md)
 

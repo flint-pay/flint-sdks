@@ -53,7 +53,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-65.j
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateReturnReasonRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateReturnReasonRequest } from '../declarations/types-103.js';
+export { makeUpdateReturnReasonRequest } from '../declarations/types-102.js';
 export interface ReturnReasonsResource {
     /**
  * Create a merchant Return reason buyers can select. Buyer reasons are distinct from inspection

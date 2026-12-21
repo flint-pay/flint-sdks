@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# PromotionUpdatedInstalledMerchantsEvent to RefundUpdatedMerchantEventDataObject
+# PromotionCodeArchivedInstalledMerchantsEventData to RefundUpdatedInstalledMerchantsEventSource
 
-- [PromotionUpdatedInstalledMerchantsEvent](PromotionUpdatedInstalledMerchantsEvent.md)
-- [PromotionCodeArchivedMerchantEventDataObject](PromotionCodeArchivedMerchantEventDataObject.md)
-- [PromotionCodeArchivedMerchantEventDataPreviousAttributes](PromotionCodeArchivedMerchantEventDataPreviousAttributes.md)
-- [PromotionCodeArchivedMerchantEventData](PromotionCodeArchivedMerchantEventData.md)
-- [PromotionCodeArchivedMerchantEventRequest](PromotionCodeArchivedMerchantEventRequest.md)
-- [PromotionCodeArchivedMerchantEvent](PromotionCodeArchivedMerchantEvent.md)
-- [PromotionCodeArchivedInstalledMerchantsEventDataObject](PromotionCodeArchivedInstalledMerchantsEventDataObject.md)
-- [PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes](PromotionCodeArchivedInstalledMerchantsEventDataPreviousAttributes.md)
 - [PromotionCodeArchivedInstalledMerchantsEventData](PromotionCodeArchivedInstalledMerchantsEventData.md)
 - [PromotionCodeArchivedInstalledMerchantsEventSource](PromotionCodeArchivedInstalledMerchantsEventSource.md)
 - [PromotionCodeArchivedInstalledMerchantsEvent](PromotionCodeArchivedInstalledMerchantsEvent.md)
@@ -102,4 +94,12 @@
 - [RefundSucceededInstalledMerchantsEventSource](RefundSucceededInstalledMerchantsEventSource.md)
 - [RefundSucceededInstalledMerchantsEvent](RefundSucceededInstalledMerchantsEvent.md)
 - [RefundUpdatedMerchantEventDataObject](RefundUpdatedMerchantEventDataObject.md)
+- [RefundUpdatedMerchantEventDataPreviousAttributes](RefundUpdatedMerchantEventDataPreviousAttributes.md)
+- [RefundUpdatedMerchantEventData](RefundUpdatedMerchantEventData.md)
+- [RefundUpdatedMerchantEventRequest](RefundUpdatedMerchantEventRequest.md)
+- [RefundUpdatedMerchantEvent](RefundUpdatedMerchantEvent.md)
+- [RefundUpdatedInstalledMerchantsEventDataObject](RefundUpdatedInstalledMerchantsEventDataObject.md)
+- [RefundUpdatedInstalledMerchantsEventDataPreviousAttributes](RefundUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
+- [RefundUpdatedInstalledMerchantsEventData](RefundUpdatedInstalledMerchantsEventData.md)
+- [RefundUpdatedInstalledMerchantsEventSource](RefundUpdatedInstalledMerchantsEventSource.md)
 

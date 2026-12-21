@@ -1,8 +1,5 @@
-import type { ResponseMeta } from './types-68.js';
-import type { InputValue } from '../runtime.js';
-import type { ImportsCancelParams } from './types-33.js';
-import type { CreateFileRequestInput, CreateFulfillmentEventRequestInput } from './types-11.js';
 import type {
+    File,
     DisputesAcceptParams,
     ExpandedPaymentIntentSummary,
     ExpandedPaymentIntentSummaryPreviousAttributes,
@@ -13,6 +10,10 @@ import type {
     ExpandedPackageSummaryPreviousAttributes,
     ExpandedShipmentSummaryPreviousAttributes
 } from './types-28.js';
+import type { ResponseMeta } from './types-68.js';
+import type { InputValue } from '../runtime.js';
+import type { ImportsCancelParams } from './types-33.js';
+import type { CreateFileRequestInput, CreateFulfillmentEventRequestInput } from './types-11.js';
 import type {
     Dispute,
     DisputePreviousAttributes,
@@ -24,12 +25,6 @@ import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookSnapshotDispute, WebhookFulfillment } from './types-86.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { DeliveryFulfillmentDetails, DeliveryFulfillmentDetailsPreviousAttributes } from './types-21.js';
-import type {
-    FulfillmentRecipient,
-    FulfillmentRecipientPreviousAttributes,
-    FulfillmentSinglePackageRequest,
-    FulfillmentSinglePackageRequestInput
-} from './types-30.js';
 import type { PickupFulfillmentDetails, PickupFulfillmentDetailsPreviousAttributes } from './types-61.js';
 import type {
     ServiceFulfillmentDetails,
@@ -37,86 +32,16 @@ import type {
     ServiceFulfillmentDetailsPreviousAttributes,
     ShipmentFulfillmentDetailsPreviousAttributes
 } from './types-74.js';
+import type {
+    FulfillmentRecipientPreviousAttributes,
+    FulfillmentSinglePackageRequest,
+    FulfillmentSinglePackageRequestInput
+} from './types-30.js';
 import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './types-13.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-54.js';
 import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput } from './types-75.js';
 import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } from './types-51.js';
-/**
- * An image uploaded to Flint. Create the file, PUT its bytes to upload.url with upload.headers,
- * then complete it. Attach a ready file with images[].file_id on a catalog resource or file_id in
- * a branding image field. A ready unattached file expires after 24 hours; attachment removes that
- * deadline. Each upload has its own file_id, including uploads of identical bytes.
- */
-export type File = {
-    /**
-     * The stored image media type when ready; the declared upload media type otherwise. Value
-     * enum: "image/jpeg", "image/png", "image/webp".
-     */
-    "content_type": "image/jpeg" | "image/png" | "image/webp" | (string & {});
-    /** When the upload was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * When this file expires if it stays in its current status. While awaiting_upload, equals
-     * upload.expires_at. While ready and unattached, 24 hours after processing or 7 days after its
-     * last detachment. Omitted while attached and in every other status. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /**
-     * A safe failure category, present only when failed. Unknown processing causes use
-     * processing_failed. Value enum: "image_unsupported", "image_too_large", "processing_failed".
-     */
-    "failure_code"?: "image_unsupported" | "image_too_large" | "processing_failed" | (string & {});
-    /**
-     * The file's stable Flint ID. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "file_01KEZF7C00BZ179303GY9R0P03".
-     */
-    "file_id": string;
-    /** The stored image height in pixels, present only when ready. Format: int32. */
-    "height"?: number;
-    /**
-     * What the image is used for. Set when the file is created. Value enum: "product",
-     * "product_variant", "bundle", "payment_link", "subscription_plan", "merchant_logo",
-     * "merchant_icon".
-     */
-    "purpose": "product"
-        | "product_variant"
-        | "bundle"
-        | "payment_link"
-        | "subscription_plan"
-        | "merchant_logo"
-        | "merchant_icon"
-        | (string & {});
-    /** The stored image size when ready; the declared upload size otherwise. Format: int64. */
-    "size_bytes": number;
-    /**
-     * Where the file is in its lifecycle. Only a `ready` file can be attached. Value enum:
-     * "awaiting_upload", "processing", "ready", "failed", "expired".
-     */
-    "status": "awaiting_upload" | "processing" | "ready" | "failed" | "expired" | (string & {});
-    /**
-     * Lifecycle actions Flint accepts now. complete is offered while awaiting_upload or processing
-     * and remains accepted for completed files, returning the completed file. It can remain
-     * available after an attachment deadline expires until Flint removes the stored file. An
-     * in-progress completion can still return a transient refusal. [] enum: "complete". []
-     * (Value): string. Value enum: "complete".
-     */
-    "supported_actions": Array<"complete" | (string & {})>;
-    /**
-     * Present only in the create response while awaiting_upload. GET never returns upload
-     * credentials. PUT bytes before upload.expires_at, then complete the file. The signed upload
-     * target for a file: the URL, HTTP method, headers to send, and when the URL expires.
-     */
-    "upload"?: FileUpload;
-    /**
-     * The canonical image URL, present when ready. It serves the image after the file is first
-     * attached. To preview before attaching, display the local image. Attach with images[].file_id
-     * or pass this URL as source_url. Format: uri. Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-    /** The stored image width in pixels, present only when ready. Format: int32. */
-    "width"?: number;
-};
+import type { Address } from './types-0.js';
 /** A response containing `File` data. */
 export type FileResponse = {
     /**
@@ -9322,7 +9247,7 @@ export type FulfillmentLineItem = {
      * units for bundle components, and fractional quantities are not supported. Format: int64.
      * minimum: 0.
      */
-    "refunded_quantity": number;
+    "refunded_quantity"?: number;
 };
 export type FulfillmentLineItemPreviousAttributes = {
     /**
@@ -10325,4 +10250,27 @@ export type FulfillmentPreviousAttributes = {
      * anyOf[2] (Value): null.
      */
     "version"?: ((number) | (null));
+};
+/** The recipient of a fulfillment, with name, email, phone, address, and handling instructions. */
+export type FulfillmentRecipient = {
+    /**
+     * Postal address where the recipient receives the items. A postal address. Every address has
+     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
+     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
+     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
+     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
+     * was provided, such as postal_code and country.
+     */
+    "address"?: Address;
+    /** Recipient's contact email address. */
+    "email"?: string;
+    /**
+     * Instructions for handling the recipient's order. For a pickup that checkout creates, this is
+     * the note the buyer left for the store, such as the car to look for.
+     */
+    "instructions"?: string;
+    /** Recipient's name for delivery or pickup. */
+    "name"?: string;
+    /** Recipient's contact phone number. */
+    "phone"?: string;
 };

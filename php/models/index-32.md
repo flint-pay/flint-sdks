@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# ReturnUpdatedInstalledMerchantsEventInput to ShopListingRequestInput
+# ReturnUnverifiedItemPreviousAttributesInput to ShopListingPatchRequestInput
 
+- [ReturnUnverifiedItemPreviousAttributesInput](ReturnUnverifiedItemPreviousAttributesInput.md)
 - [ReturnUpdatedInstalledMerchantsEventInput](ReturnUpdatedInstalledMerchantsEventInput.md)
 - [ReturnUpdatedMerchantEventInput](ReturnUpdatedMerchantEventInput.md)
 - [ReturnWindowInput](ReturnWindowInput.md)
@@ -101,5 +102,4 @@
 - [ShopListingPatchInputBundleInput](ShopListingPatchInputBundleInput.md)
 - [ShopListingPatchInputProductInput](ShopListingPatchInputProductInput.md)
 - [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
-- [ShopListingRequestInput](ShopListingRequestInput.md)
 

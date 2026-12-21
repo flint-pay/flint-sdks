@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CustomerTaxExemptionCoverageRequestInput to DeliveryEligibilityExpressionPreviousAttributes
+# CustomerTaxExemptionCoverageStates to DeliveryEligibilityExpressionRequest
 
-- [CustomerTaxExemptionCoverageRequestInput](CustomerTaxExemptionCoverageRequestInput.md)
 - [CustomerTaxExemptionCoverageStates](CustomerTaxExemptionCoverageStates.md)
 - [CustomerTaxExemptionCoverageStatesPreviousAttributes](CustomerTaxExemptionCoverageStatesPreviousAttributes.md)
 - [CustomerTaxExemptionCoverageStatesRequestInput](CustomerTaxExemptionCoverageStatesRequestInput.md)
@@ -102,4 +101,5 @@
 - [DeliveryDistanceUnitPriceRequestInput](DeliveryDistanceUnitPriceRequestInput.md)
 - [DeliveryEligibilityExpression](DeliveryEligibilityExpression.md)
 - [DeliveryEligibilityExpressionPreviousAttributes](DeliveryEligibilityExpressionPreviousAttributes.md)
+- [DeliveryEligibilityExpressionRequest](DeliveryEligibilityExpressionRequest.md)
 

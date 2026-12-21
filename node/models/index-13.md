@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryEligibilityExpressionRequest to DeliveryPostalCodeValue
+# DeliveryEligibilityExpressionRequestInput to DeliveryPostalCodeValuePreviousAttributes
 
-- [DeliveryEligibilityExpressionRequest](DeliveryEligibilityExpressionRequest.md)
 - [DeliveryEligibilityExpressionRequestInput](DeliveryEligibilityExpressionRequestInput.md)
 - [DeliveryEligibilityMismatch](DeliveryEligibilityMismatch.md)
 - [DeliveryEligibilityMismatchPreviousAttributes](DeliveryEligibilityMismatchPreviousAttributes.md)
@@ -102,4 +101,5 @@
 - [DeliveryPostalCodeConditionPreviousAttributes](DeliveryPostalCodeConditionPreviousAttributes.md)
 - [DeliveryPostalCodeConditionRequestInput](DeliveryPostalCodeConditionRequestInput.md)
 - [DeliveryPostalCodeValue](DeliveryPostalCodeValue.md)
+- [DeliveryPostalCodeValuePreviousAttributes](DeliveryPostalCodeValuePreviousAttributes.md)
 

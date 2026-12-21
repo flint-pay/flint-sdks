@@ -24,7 +24,7 @@ Request input.
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/BundleArchivedInstalledMerchantsEventInput.md#bundlearchivedinstalledmerchantseventinputdataprevious_attributesexternal_reference_id). |
 | `fulfillment_id` | Optional | string or null | Stable identifier of the fulfillment. `fulfillment_id`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEventInput.md#fulfillmentcanceledinstalledmerchantseventinputdataprevious_attributesfulfillment_id). |
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field. `idempotency_key`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEventInput.md#fulfillmentcanceledinstalledmerchantseventinputdataprevious_attributesidempotency_key). |
-| `line_items` | Optional | Array of [FulfillmentLineItemPreviousAttributesInput](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinput) or null | Order lines and quantities allocated to this fulfillment. `line_items`: [declared alternatives](../models/FulfillmentPreviousAttributesInput.md#fulfillmentpreviousattributesinputline_items). |
+| `line_items` | Optional | Array of [FulfillmentLineItemPreviousAttributesInput](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinput) or null | Order lines and quantities allocated to this fulfillment. `line_items`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEventInput.md#fulfillmentcanceledinstalledmerchantseventinputdataprevious_attributesline_items). |
 | `local_delivery_details` | Optional | [DeliveryFulfillmentDetailsPreviousAttributesInput](../models/DeliveryFulfillmentDetailsPreviousAttributesInput.md#deliveryfulfillmentdetailspreviousattributesinput) or null | Courier, delivery window, and handoff details for a local delivery fulfillment. |
 | `location_id` | Optional | string or null | Merchant location responsible for this fulfillment. `location_id`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEventInput.md#fulfillmentcanceledinstalledmerchantseventinputdataprevious_attributeslocation_id). |
 | `metadata` | Optional | [MetadataMapPreviousAttributesInput](../models/MetadataMapPreviousAttributesInput.md#metadatamappreviousattributesinput) or null | Caller-owned key-value metadata associated with the fulfillment. |
@@ -150,17 +150,7 @@ Declared alternatives: [FulfillmentCanceledInstalledMerchantsEventInput.data.pre
 
 ### FulfillmentPreviousAttributesInput.line_items
 
-### FulfillmentPreviousAttributesInput.line_items variant 1
-
-anyOf variant 1: Order lines and quantities allocated to this fulfillment..
-
-- Value shape: Array of [FulfillmentLineItemPreviousAttributesInput](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinput). Order lines and quantities allocated to this fulfillment. 
-
-### FulfillmentPreviousAttributesInput.line_items variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Order lines and quantities allocated to this fulfillment. 
+Declared alternatives: [FulfillmentCanceledInstalledMerchantsEventInput.data.previous_attributes.line_items](../models/FulfillmentCanceledInstalledMerchantsEventInput.md#fulfillmentcanceledinstalledmerchantseventinputdataprevious_attributesline_items).
 
 ### FulfillmentPreviousAttributesInput.location_id
 

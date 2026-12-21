@@ -1,8 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Customer } from '../declarations/types-17.js';
+import type { Customer, CustomerAccessLink } from '../declarations/types-17.js';
 import type {
-    CustomerAccessLink,
     CustomerAccessLinkResponse,
     CustomerAddress,
     CustomerAddressListResponse,
@@ -99,10 +98,9 @@ export type {
     DocumentTaxID,
     DisputesAcceptParams
 } from '../declarations/types-28.js';
-export type { Customer } from '../declarations/types-17.js';
+export type { Customer, CustomerAccessLink } from '../declarations/types-17.js';
 export type {
     CustomerResponse,
-    CustomerAccessLink,
     CustomerAccessLinkResponse,
     CustomerAddress,
     CustomerAddressResponse,
@@ -135,6 +133,7 @@ export type {
     CreateCustomerRequestInput,
     CreateCustomerAddressRequestInput,
     CreateCustomerAccessLinkRequestInput,
+    CreateEmailChangeRequestInput,
     CreateCustomerTaxExemptionRequestInput,
     CreateEmailChangeRequest
 } from '../declarations/types-10.js';
@@ -148,7 +147,6 @@ export type {
     MarketingConsentGrantRequestInput,
     MarketingConsentWithdrawalRequestInput
 } from '../declarations/types-45.js';
-export type { CreateEmailChangeRequestInput } from '../declarations/types-11.js';
 export type { LinkCustomerGuestPurchasesRequestInput, LinkCustomerGuestPurchasesRequest } from '../declarations/types-43.js';
 export type {
     UpdateCustomerRequestInput,
@@ -170,8 +168,8 @@ export {
     makeCustomerTaxExemptionCoverageStatesRequest
 } from '../declarations/types-92.js';
 export { makeDocumentTaxIDRequest } from '../declarations/types-94.js';
+export { makeLinkCustomerGuestPurchasesRequest } from '../declarations/types-95.js';
 export {
-    makeLinkCustomerGuestPurchasesRequest,
     makeMarketingConsentGrantRequest,
     makeMarketingConsentRequest,
     makeMarketingConsentWithdrawalRequest,

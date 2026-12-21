@@ -1,4 +1,4 @@
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
+import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-49.js';
 import type {
     DeliveryWindowRequest,
     DeliveryWindowResourcePreviousAttributes,
@@ -51,39 +51,6 @@ import type {
     DeliveryPricingStrategyRequestInput,
     DeliveryPricingStrategyPreviousAttributes
 } from './types-23.js';
-/**
- * Delivery pricing that comes from outside Flint, from a delivery rate callback or the caller,
- * bounded by minimum and maximum fees by currency.
- */
-export type DeliveryExternalPricingStrategy = {
-    /**
-     * ID of the delivery rate callback that supplies the price. Example:
-     * "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
-     */
-    "delivery_rate_callback_id"?: string;
-    /**
-     * ID of the rate callback revision the method uses. Example:
-     * "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
-     */
-    "delivery_rate_callback_revision_id"?: string;
-    /**
-     * Maximum delivery fee by ISO currency code. Each key must equal the Money object's currency.
-     * * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "maximum_fee_currency_options": Record<string, MoneyValue>;
-    /**
-     * Minimum delivery fee by ISO currency code. Each key must equal the Money object's currency.
-     * * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "minimum_fee_currency_options": Record<string, MoneyValue>;
-    /**
-     * Whether delivery previews call the rate callback. Previews call it only when this setting
-     * and the callback's `preview_enabled` setting are both `true`.
-     */
-    "preview_enabled"?: boolean;
-};
 export type DeliveryExternalPricingStrategyPreviousAttributes = {
     /**
      * ID of the delivery rate callback that supplies the price. anyOf[1] (Value): string. ID of
@@ -8016,3 +7983,42 @@ export type DeliveryMethodOriginSelectorFixedLocation = ({
      */
     "location_id": string;
 }));
+export type DeliveryMethodOriginSelectorFixedLocationPreviousAttributes = ({
+    /**
+     * ID of the delivery location set that names the Locations in the group. anyOf[1] (Value):
+     * string. ID of the delivery location set that names the Locations in the group. Example:
+     * "dls_01KEZF7C00C4WWN7RYTRF55C4H". anyOf[2] (Value): null.
+     */
+    "delivery_location_set_id"?: ((string) | (null));
+    /**
+     * ID of the location set revision in effect for this method revision. anyOf[1] (Value):
+     * string. ID of the location set revision in effect for this method revision. Example:
+     * "dlsr_01KEZF7C00HN2NT80H5VNQSVFJ". anyOf[2] (Value): null.
+     */
+    "delivery_location_set_revision_id"?: ((string) | (null));
+    /**
+     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
+     * otherwise. anyOf[1] (Value): string. ID of the Location delivery starts from. Required for
+     * `fixed_location` and not allowed otherwise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * anyOf[2] (Value): null.
+     */
+    "location_id"?: ((string) | (null));
+    /**
+     * IDs of the Locations in the group. anyOf[1] (Value): Array of string. IDs of the Locations
+     * in the group. anyOf[1][] (Value): string. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * anyOf[2] (Value): null.
+     */
+    "location_ids"?: ((Array<string>) | (null));
+    /**
+     * Where delivery starts. Value enum: "fixed_location". anyOf[1] (Value): string. Where
+     * delivery starts. Value enum: "fixed_location". anyOf[2] (Value): null.
+     */
+    "type"?: (("fixed_location" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Where delivery starts. Value enum: "fixed_location". anyOf[1] (Value): any. Where delivery
+     * starts. Value enum: "fixed_location". anyOf[2] (Value): null.
+     */
+    "type"?: ((unknown) | (null) | (unknown));
+});

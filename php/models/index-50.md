@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleEntryAmountSpecificationRemainingBalance to DeliveryBlackoutInterval
+# DocumentTaxID to DeliveryTransitTimeRule
 
-- [InvoiceScheduleEntryAmountSpecificationRemainingBalance](InvoiceScheduleEntryAmountSpecificationRemainingBalance.md)
-- [InvoiceScheduleEntryDueAtIssue](InvoiceScheduleEntryDueAtIssue.md)
-- [InvoiceScheduleEntryDueDate](InvoiceScheduleEntryDueDate.md)
-- [InvoiceScheduleEntryDueInvoiceDueDate](InvoiceScheduleEntryDueInvoiceDueDate.md)
-- [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
 - [DocumentTaxID](DocumentTaxID.md)
 - [TaxIdentity](TaxIdentity.md)
 - [InvoiceDiscount](InvoiceDiscount.md)
@@ -102,4 +97,9 @@
 - [DeliveryLocationSetConfiguration](DeliveryLocationSetConfiguration.md)
 - [DeliveryLocationSet](DeliveryLocationSet.md)
 - [DeliveryBlackoutInterval](DeliveryBlackoutInterval.md)
+- [DeliveryWeeklyInterval](DeliveryWeeklyInterval.md)
+- [DeliveryAvailability](DeliveryAvailability.md)
+- [DeliveryScheduleWindowRule](DeliveryScheduleWindowRule.md)
+- [DeliveryBusinessDayRange](DeliveryBusinessDayRange.md)
+- [DeliveryTransitTimeRule](DeliveryTransitTimeRule.md)
 

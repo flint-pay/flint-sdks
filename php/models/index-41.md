@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# EmailChangeRequestListResponse to PaymentLinkListResponse
+# DeliveryMethodListResponse to PayoutDestinationListResponse
 
-- [EmailChangeRequestListResponse](EmailChangeRequestListResponse.md)
-- [CustomerListResponse](CustomerListResponse.md)
-- [CustomerTaxExemptionListResponse](CustomerTaxExemptionListResponse.md)
-- [CustomerVerificationListResponse](CustomerVerificationListResponse.md)
-- [DeliveryLocationSetListResponse](DeliveryLocationSetListResponse.md)
 - [DeliveryMethodListResponse](DeliveryMethodListResponse.md)
 - [DeliveryProfileListResponse](DeliveryProfileListResponse.md)
 - [DeliveryQuoteListResponse](DeliveryQuoteListResponse.md)
@@ -102,4 +97,9 @@
 - [PaymentIntentActivityListResponse](PaymentIntentActivityListResponse.md)
 - [PaymentIntentListResponse](PaymentIntentListResponse.md)
 - [PaymentLinkListResponse](PaymentLinkListResponse.md)
+- [PaymentMethodDomainListResponse](PaymentMethodDomainListResponse.md)
+- [PaymentMethodListResponse](PaymentMethodListResponse.md)
+- [PaymentReviewListResponse](PaymentReviewListResponse.md)
+- [PaymentSplitListResponse](PaymentSplitListResponse.md)
+- [PayoutDestinationListResponse](PayoutDestinationListResponse.md)
 

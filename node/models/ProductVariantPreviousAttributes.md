@@ -1,6 +1,6 @@
 [Model index](../MODELS.md) · [Runtime guide](../RUNTIME.md)
 
-## WebhookSnapshotProductVariantPreviousAttributes
+## ProductVariantPreviousAttributes
 
 
 
@@ -27,7 +27,7 @@
 | `is_available_for_sale` | Optional | boolean or null | Whether the variant and its product are both active. Stock isn't considered; `inventory_availability` reports it on reads. `is_available_for_sale`: [declared alternatives](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesis_available_for_sale). |
 | `is_inheriting_product_images` | Optional | boolean or null | Whether effective_images comes from the product's gallery because this variant's gallery is empty. `is_inheriting_product_images`: [declared alternatives](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesis_inheriting_product_images). |
 | `license_key_configuration` | Optional | ([LicenseKeyConfigurationPreviousAttributes](../models/LicenseKeyConfigurationPreviousAttributes.md#licensekeyconfigurationpreviousattributes) or null) or null | License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. |
-| `line_item_tax_category` | Optional | string or null | Stored Flint line-item tax category. New digital-product variants default to digital_goods when omitted. The stored value remains editable. Unset uses the merchant default. Values: [12 declared values](#webhooksnapshotproductvariantpreviousattributes-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesline_item_tax_category). |
+| `line_item_tax_category` | Optional | string or null | Stored Flint line-item tax category. New digital-product variants default to digital_goods when omitted. The stored value remains editable. Unset uses the merchant default. Values: [12 declared values](#productvariantpreviousattributes-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesline_item_tax_category). |
 | `merchant_id` | Optional | string or null | Identifier of the merchant that owns this resource. `merchant_id`: [declared alternatives](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesmerchant_id). |
 | `metadata` | Optional | [MetadataMap](../models/MetadataMap.md#metadatamap) or null | Caller-owned metadata stored on this resource. `metadata`: [declared alternatives](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesmetadata). |
 | `modifier_set` | Optional | [ModifierSetPreviousAttributes](../models/ModifierSetPreviousAttributes.md#modifiersetpreviousattributes) or null | Attached modifier set, included when expand=modifier_set is requested. Requires commerce.catalog.read in addition to the resource's read scope. Present only when `expand` includes `modifier_set`; `null` when expanded and there is no related modifier set. Also included when `expand` includes `variants.modifier_set`. |
@@ -48,7 +48,7 @@
 | `variant_id` | Optional | string or null | Stable identifier of the product variant. `variant_id`: [declared alternatives](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesvariant_id). |
 | `version` | Optional | integer or null | Current resource version. Send it as expected_version to reject a write if the resource has changed. `version`: [declared alternatives](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesversion). |
 
-#### WebhookSnapshotProductVariantPreviousAttributes line_item_tax_category values
+#### ProductVariantPreviousAttributes line_item_tax_category values
 
 - `"general"`
 - `"physical_goods"`
@@ -63,127 +63,127 @@
 - `"medical_goods"`
 - `"admission"`
 
-### WebhookSnapshotProductVariantPreviousAttributes.barcode
+### ProductVariantPreviousAttributes.barcode
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.barcode](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesbarcode).
 
-### WebhookSnapshotProductVariantPreviousAttributes.compare_at_price_money
+### ProductVariantPreviousAttributes.compare_at_price_money
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.compare_at_price_money](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributescompare_at_price_money).
 
-### WebhookSnapshotProductVariantPreviousAttributes.created_at
+### ProductVariantPreviousAttributes.created_at
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.created_at](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributescreated_at).
 
-### WebhookSnapshotProductVariantPreviousAttributes.delivery_configuration_reason
+### ProductVariantPreviousAttributes.delivery_configuration_reason
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.delivery_configuration_reason](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesdelivery_configuration_reason).
 
-### WebhookSnapshotProductVariantPreviousAttributes.delivery_configuration_status
+### ProductVariantPreviousAttributes.delivery_configuration_status
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.delivery_configuration_status](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesdelivery_configuration_status).
 
-### WebhookSnapshotProductVariantPreviousAttributes.delivery_profile_id
+### ProductVariantPreviousAttributes.delivery_profile_id
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.delivery_profile_id](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesdelivery_profile_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.digital_delivery_url
+### ProductVariantPreviousAttributes.digital_delivery_url
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.digital_delivery_url](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesdigital_delivery_url).
 
-### WebhookSnapshotProductVariantPreviousAttributes.effective_images
+### ProductVariantPreviousAttributes.effective_images
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.effective_images](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributeseffective_images).
 
-### WebhookSnapshotProductVariantPreviousAttributes.external_reference_id
+### ProductVariantPreviousAttributes.external_reference_id
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.external_reference_id](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesexternal_reference_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.images
+### ProductVariantPreviousAttributes.images
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.images](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesimages).
 
-### WebhookSnapshotProductVariantPreviousAttributes.inventory_item_id
+### ProductVariantPreviousAttributes.inventory_item_id
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.inventory_item_id](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesinventory_item_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.inventory_tracking
+### ProductVariantPreviousAttributes.inventory_tracking
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.inventory_tracking](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesinventory_tracking).
 
-### WebhookSnapshotProductVariantPreviousAttributes.is_available_for_sale
+### ProductVariantPreviousAttributes.is_available_for_sale
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.is_available_for_sale](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesis_available_for_sale).
 
-### WebhookSnapshotProductVariantPreviousAttributes.is_inheriting_product_images
+### ProductVariantPreviousAttributes.is_inheriting_product_images
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.is_inheriting_product_images](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesis_inheriting_product_images).
 
-### WebhookSnapshotProductVariantPreviousAttributes.line_item_tax_category
+### ProductVariantPreviousAttributes.line_item_tax_category
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.line_item_tax_category](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesline_item_tax_category).
 
-### WebhookSnapshotProductVariantPreviousAttributes.merchant_id
+### ProductVariantPreviousAttributes.merchant_id
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.merchant_id](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesmerchant_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.metadata
+### ProductVariantPreviousAttributes.metadata
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.metadata](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesmetadata).
 
-### WebhookSnapshotProductVariantPreviousAttributes.modifier_set_id
+### ProductVariantPreviousAttributes.modifier_set_id
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.modifier_set_id](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesmodifier_set_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.name
+### ProductVariantPreviousAttributes.name
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.name](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesname).
 
-### WebhookSnapshotProductVariantPreviousAttributes.position
+### ProductVariantPreviousAttributes.position
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.position](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesposition).
 
-### WebhookSnapshotProductVariantPreviousAttributes.product_id
+### ProductVariantPreviousAttributes.product_id
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.product_id](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesproduct_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.quantity_price_breaks
+### ProductVariantPreviousAttributes.quantity_price_breaks
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.quantity_price_breaks](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesquantity_price_breaks).
 
-### WebhookSnapshotProductVariantPreviousAttributes.release_date
+### ProductVariantPreviousAttributes.release_date
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.release_date](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesrelease_date).
 
-### WebhookSnapshotProductVariantPreviousAttributes.selected_options
+### ProductVariantPreviousAttributes.selected_options
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.selected_options](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesselected_options).
 
-### WebhookSnapshotProductVariantPreviousAttributes.sku
+### ProductVariantPreviousAttributes.sku
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.sku](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributessku).
 
-### WebhookSnapshotProductVariantPreviousAttributes.status
+### ProductVariantPreviousAttributes.status
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.status](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesstatus).
 
-### WebhookSnapshotProductVariantPreviousAttributes.taxable
+### ProductVariantPreviousAttributes.taxable
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.taxable](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributestaxable).
 
-### WebhookSnapshotProductVariantPreviousAttributes.unit_price_money
+### ProductVariantPreviousAttributes.unit_price_money
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.unit_price_money](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesunit_price_money).
 
-### WebhookSnapshotProductVariantPreviousAttributes.updated_at
+### ProductVariantPreviousAttributes.updated_at
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.updated_at](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesupdated_at).
 
-### WebhookSnapshotProductVariantPreviousAttributes.variant_id
+### ProductVariantPreviousAttributes.variant_id
 
 Declared alternatives: [ProductVariantArchivedInstalledMerchantsEvent.data.previous_attributes.variant_id](../models/ProductVariantArchivedInstalledMerchantsEvent.md#productvariantarchivedinstalledmerchantseventdataprevious_attributesvariant_id).
 
-### WebhookSnapshotProductVariantPreviousAttributes.version
+### ProductVariantPreviousAttributes.version
 
 Declared alternatives: [BundleArchivedInstalledMerchantsEvent.data.previous_attributes.version](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesversion).
 

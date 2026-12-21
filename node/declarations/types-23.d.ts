@@ -1,30 +1,30 @@
 import type {
-    DeliveryCalculatedPricingStrategy,
     DeliveryCalculatedPricingStrategyPreviousAttributes,
+    DeliveryCalculatedPricingStrategy,
     DeliveryCallbackPricingStrategyRequest,
     DeliveryCallerSuppliedPricingStrategyRequest,
     DeliveryCalculatedPricingStrategyRequestInput,
     DeliveryCallbackPricingStrategyRequestInput,
-    DeliveryCallerSuppliedPricingStrategyRequestInput
+    DeliveryCallerSuppliedPricingStrategyRequestInput,
+    DeliveryExternalPricingStrategy
 } from './types-20.js';
 import type {
-    DeliveryExternalPricingStrategy,
-    DeliveryFixedPricingStrategy,
     DeliveryExternalPricingStrategyPreviousAttributes,
     DeliveryFixedPricingStrategyPreviousAttributes,
+    DeliveryFixedPricingStrategy,
     DeliveryFixedPricingStrategyRequestInput
 } from './types-21.js';
 import type {
-    DeliveryRateTablePricingStrategy,
     DeliveryRateTablePricingStrategyPreviousAttributes,
     DeliveryRateTablePricingStrategyCreateRequest,
     DeliveryRateTablePricingStrategyCreateRequestInput,
+    DeliveryRateTablePricingStrategy,
     DeliveryRateTablePricingStrategyRequest,
     DeliveryRateTablePricingStrategyRequestInput
 } from './types-25.js';
 import type {
-    DeliveryTieredPricingStrategy,
     DeliveryTieredPricingStrategyPreviousAttributes,
+    DeliveryTieredPricingStrategy,
     DeliveryTieredPricingStrategyRequestInput
 } from './types-26.js';
 import type {
@@ -42,62 +42,6 @@ import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { WebhookDeliveryProfile } from './types-85.js';
 import type { ResponseMeta } from './types-68.js';
-/** The `caller_supplied` variant of `DeliveryPricingStrategy`. */
-export type DeliveryPricingStrategyCallerSupplied = ({
-    /**
-     * Calculated pricing settings. Set only when `type` is `calculated`. Delivery pricing
-     * calculated from a base fee, distance, weight, and per-item handling, with minimum and
-     * maximum fees, by currency.
-     */
-    "calculated"?: DeliveryCalculatedPricingStrategy;
-    /**
-     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing that
-     * comes from outside Flint, from a delivery rate callback or the caller, bounded by minimum
-     * and maximum fees by currency.
-     */
-    "callback"?: DeliveryExternalPricingStrategy;
-    /**
-     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
-     * pricing that comes from outside Flint, from a delivery rate callback or the caller, bounded
-     * by minimum and maximum fees by currency.
-     */
-    "caller_supplied": DeliveryExternalPricingStrategy;
-    /**
-     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price, by
-     * currency.
-     */
-    "fixed"?: DeliveryFixedPricingStrategy;
-    /**
-     * Rate table pricing settings. Set only when `type` is `rate_table`. Pricing strategy that
-     * charges the price of the first matching rate in a list of prioritized rates.
-     * `unmatched_behavior` says what happens when none match.
-     */
-    "rate_table"?: DeliveryRateTablePricingStrategy;
-    /**
-     * Tiered pricing settings. Set only when `type` is `tiered`. Pricing strategy that charges by
-     * band. The `basis` value, such as total weight or subtotal, selects a band, and `unit`
-     * applies to weight bases.
-     */
-    "tiered"?: DeliveryTieredPricingStrategy;
-    /**
-     * How the method sets its price. Set the property named by this value. Value enum:
-     * "caller_supplied".
-     */
-    "type": "caller_supplied" | (string & {});
-})
-    & (({
-    /**
-     * How the method sets its price. Set the property named by this value. Value enum:
-     * "caller_supplied".
-     */
-    "type": unknown;
-    /**
-     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
-     * pricing that comes from outside Flint, from a delivery rate callback or the caller, bounded
-     * by minimum and maximum fees by currency.
-     */
-    "caller_supplied": DeliveryExternalPricingStrategy;
-}));
 export type DeliveryPricingStrategyCallerSuppliedPreviousAttributes = ({
     /**
      * Calculated pricing settings. Set only when `type` is `calculated`. anyOf[1] (Value): {@link
@@ -3693,3 +3637,22 @@ export type DeliveryProfileOriginPolicy = {
      */
     "type": "fixed_location" | "inventory_routing" | "method_origin" | (string & {});
 };
+/** The `fixed_location` variant of `DeliveryProfileOriginPolicyInput`. */
+export type DeliveryProfileOriginPolicyInputFixedLocation = ({
+    /**
+     * ID of the Location items leave from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+    /** Where items under the profile leave from. Value enum: "fixed_location". */
+    "type": "fixed_location" | (string & {});
+})
+    & ({
+    /** Where items under the profile leave from. Value enum: "fixed_location". */
+    "type": unknown;
+    /**
+     * ID of the Location items leave from. Required for `fixed_location` and not allowed
+     * otherwise. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+});

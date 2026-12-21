@@ -1,5 +1,4 @@
 import type {
-    CreateEmailChangeRequest,
     CreateDeliveryFulfillmentDetails,
     CreateDigitalFulfillmentDetails,
     CreateDeliveryFulfillmentDetailsInput,
@@ -54,9 +53,7 @@ import type {
     InventoryAllocationPolicyConfigurationRequestInput,
     InventoryBackorderPolicyRequest
 } from './types-34.js';
-import type { InventoryReceiptLineRequest } from './types-35.js';
-/** The request body for: Request a customer email change; Request an email change. */
-export type CreateEmailChangeRequestInput = CreateEmailChangeRequest;
+import type { InventoryReceiptLineRequest, InventoryReceiptLineRequestInput } from './types-35.js';
 /** The request body for: Create a file. */
 export type CreateFileRequest = {
     /**
@@ -2901,4 +2898,33 @@ export type CreateInventoryReceiptRequest = ({
      * identifier when it applies.
      */
     "source_system"?: InventorySourceSystemRequest;
+});
+/**
+ * Record returned stock against consumed inventory reservations. For supplier deliveries, use POST
+ * /v1/inventory-adjustments with reason: received.
+ */
+export type CreateInventoryReceiptRequestInput = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Received lines, each with the item, receiving Location, quantity, and disposition. []
+     * (Value): {@link InventoryReceiptLineRequestInput}. One line of an inventory receipt you
+     * supply: a quantity of an item received at a Location with its disposition.
+     */
+    "lines": Array<InventoryReceiptLineRequestInput>;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
 });

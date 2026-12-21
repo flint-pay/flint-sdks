@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# WebhookStreamTestEvent to PaymentsAccount
+# PaymentMethod to ReadinessRecommendation
 
-- [WebhookStreamTestEvent](WebhookStreamTestEvent.md)
-- [WorkloadIdentityCreator](WorkloadIdentityCreator.md)
-- [WorkloadIdentity](WorkloadIdentity.md)
-- [DeliveryRateCallback](DeliveryRateCallback.md)
-- [BuyerPaymentMethod](BuyerPaymentMethod.md)
 - [PaymentMethod](PaymentMethod.md)
 - [PayoutDestination](PayoutDestination.md)
 - [WebhookEndpoint](WebhookEndpoint.md)
@@ -102,4 +97,9 @@
 - [PaymentDisputeOutcome](PaymentDisputeOutcome.md)
 - [BuyerPaymentIntent](BuyerPaymentIntent.md)
 - [PaymentsAccount](PaymentsAccount.md)
+- [ReadinessRequirementError](ReadinessRequirementError.md)
+- [ReadinessRequirements](ReadinessRequirements.md)
+- [CapabilityReadiness](CapabilityReadiness.md)
+- [ReadinessAxis](ReadinessAxis.md)
+- [ReadinessRecommendation](ReadinessRecommendation.md)
 

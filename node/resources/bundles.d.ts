@@ -71,7 +71,7 @@ export type { UpdateBundleRequestInput, UpdateBundleComponentRequestInput, Updat
 export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-89.js';
 export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-94.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
-export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-102.js';
+export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-101.js';
 export interface BundlesResource {
     /**
  * Creates a bundle: several product variants sold as one line at a single price. Send `name` and

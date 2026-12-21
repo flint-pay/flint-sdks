@@ -42,7 +42,7 @@ export type {
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateInventoryReceiptRequestInput } from '../declarations/types-12.js';
+export type { CreateInventoryReceiptRequestInput } from '../declarations/types-11.js';
 export type { InventorySourceSystemRequestInput, InventorySourceSystem } from '../declarations/types-36.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';

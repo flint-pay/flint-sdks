@@ -79,12 +79,8 @@ export type { RevealLicenseKeyRequestInput } from '../declarations/types-72.js';
 export type { UpdateLicenseKeyRequestInput } from '../declarations/types-83.js';
 export type { ValidateLicenseKeyRequestInput, ValidateLicenseKeyRequest } from '../declarations/types-85.js';
 export { makeDisableLicenseKeyRequest } from '../declarations/types-94.js';
-export {
-    makeLicenseKeyVersionRequest,
-    makeLookupLicenseKeyRequest,
-    makeMetadataPatchRequest,
-    makeMoneyValue
-} from '../declarations/types-96.js';
+export { makeLicenseKeyVersionRequest } from '../declarations/types-95.js';
+export { makeLookupLicenseKeyRequest, makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makeResendLicenseKeyRequest } from '../declarations/types-99.js';
 export { makeRevealLicenseKeyRequest } from '../declarations/types-100.js';
 export { makeUpdateLicenseKeyRequest } from '../declarations/types-102.js';

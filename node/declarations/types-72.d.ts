@@ -32,9 +32,9 @@ import type {
     WebhookSnapshotReturnDisposition,
     WebhookSnapshotReturnInspection,
     WebhookSnapshotReturnLineItem,
-    WebhookSnapshotReturnReceipt
+    WebhookSnapshotReturnReceipt,
+    WebhookSnapshotReturnResolution
 } from './types-86.js';
-import type { WebhookSnapshotReturnResolution } from './types-87.js';
 import type { InputValue } from '../runtime.js';
 import type { CancelReturnLineItemRequestInput, CancelReturnRequestInput } from './types-5.js';
 import type { CompleteReturnRequestInput } from './types-8.js';

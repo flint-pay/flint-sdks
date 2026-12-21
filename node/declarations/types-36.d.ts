@@ -18,13 +18,6 @@ import type { CreateInventoryReservationRequestInput } from './types-12.js';
 import type { DisputesAcceptParams, ErrorDetail, ErrorObject } from './types-28.js';
 import type { ReleaseInventoryReservationRequestInput } from './types-67.js';
 import type { UpdateInventoryReservationRequestInput } from './types-83.js';
-/** The `merchant` variant of `InventoryReservationOwner`. */
-export type InventoryReservationOwnerMerchant = {
-    /** Your identifier for the claim that holds the stock. */
-    "key": string;
-    /** Who holds the reservation. Value enum: "merchant". */
-    "type": "merchant" | (string & {});
-};
 export type InventoryReservationOwnerMerchantPreviousAttributes = {
     /**
      * Your identifier for the claim that holds the stock. anyOf[1] (Value): string. Your
@@ -8603,4 +8596,23 @@ export type InventoryTransferResult = {
     "inventory_levels": Array<InventoryLevel>;
     /** The inventory transfer. Stock moving between locations. */
     "inventory_transfer": InventoryTransfer;
+};
+/** A response containing `InventoryTransferResult` data. */
+export type InventoryTransferResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. inventory_transfer is
+     * the primary resource and expected_version target. Stock-moving actions return this result
+     * instead of a resource alone.
+     */
+    "data": InventoryTransferResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
 };

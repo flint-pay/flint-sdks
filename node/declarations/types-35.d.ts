@@ -1,5 +1,4 @@
 import type { InputValue } from '../runtime.js';
-import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateInventoryItemRequestInput, UpdateInventoryLevelRequestInput } from './types-83.js';
 import type { InventoryItem, InventoryItemPreviousAttributes } from './types-34.js';
 import type { ResponseMeta, ResourceReference } from './types-68.js';
@@ -12,12 +11,11 @@ import type {
     InventoryRoutingSource,
     InventoryReservationOwnerPreviousAttributes,
     InventoryRoutingSourcePreviousAttributes,
-    InventoryReservationOwnerMerchant,
     InventoryReservationOwnerOrder
 } from './types-36.js';
-import type { CreateInventoryReceiptRequestInput } from './types-12.js';
+import type { CreateInventoryReceiptRequestInput } from './types-11.js';
+import type { DisputesAcceptParams } from './types-28.js';
 import type { InventoryActionRequired, InventoryActionRequiredPreviousAttributes } from './types-33.js';
-export type InventoryItemsGetParams = DisputesAcceptParams;
 export type InventoryItemsListParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
@@ -12486,3 +12484,10 @@ export type InventoryReservationListResponse = {
  * order.
  */
 export type InventoryReservationOwner = ((InventoryReservationOwnerMerchant) | (InventoryReservationOwnerOrder) | (Record<string, unknown>));
+/** The `merchant` variant of `InventoryReservationOwner`. */
+export type InventoryReservationOwnerMerchant = {
+    /** Your identifier for the claim that holds the stock. */
+    "key": string;
+    /** Who holds the reservation. Value enum: "merchant". */
+    "type": "merchant" | (string & {});
+};

@@ -1,4 +1,4 @@
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type { MoneyValueInput } from './types-49.js';
 import type { CreditNoteLineItemRequest, CreditNoteLineItemRequestInput } from './types-17.js';
 import type { AddressRequest, AddressRequestInput, APIKey } from './types-0.js';
 import type {
@@ -40,19 +40,6 @@ import type {
     DeliveryZoneConfigurationRequestInput
 } from './types-26.js';
 import type { Sandbox } from './types-73.js';
-/** The request body for: Allocate credit note. */
-export type CreateCreditNoteAllocationRequest = {
-    /**
-     * Credit to apply, no more than the credit note's available_money or the invoice's outstanding
-     * balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Credit note version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
-     * int64. minimum: 1.
-     */
-    "expected_credit_note_version"?: number;
-};
 /** The request body for: Allocate credit note. */
 export type CreateCreditNoteAllocationRequestInput = {
     /**
@@ -3010,3 +2997,5 @@ export type CreateEmailChangeRequest = {
      */
     "new_email": string;
 };
+/** The request body for: Request a customer email change; Request an email change. */
+export type CreateEmailChangeRequestInput = CreateEmailChangeRequest;

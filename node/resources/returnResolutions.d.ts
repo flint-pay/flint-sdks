@@ -144,13 +144,8 @@ export {
     makeCreateReturnResolutionRequestCorrection,
     makeCreateReturnResolutionRequestStandard
 } from '../declarations/types-91.js';
-export {
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel,
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-96.js';
+export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
@@ -169,7 +164,9 @@ export {
 export {
     makeUpdateReturnReplacementLineItemInputBundle,
     makeUpdateReturnReplacementLineItemInputCustom,
-    makeUpdateReturnReplacementLineItemInputVariant,
+    makeUpdateReturnReplacementLineItemInputVariant
+} from '../declarations/types-102.js';
+export {
     makeUpdateReturnReplacementLineItemRequest,
     makeUpdateReturnResolutionAdjustmentRequest,
     makeUpdateReturnResolutionLineItemRequest,

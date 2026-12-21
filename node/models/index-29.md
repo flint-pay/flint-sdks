@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# PartnerAppCredentialWorkloadIdentity to PaymentIntentOvercapturePreviousAttributes
+# PartnerAppCredentialWorkloadIdentityRequest to PaymentIntentPaymentFailedInstalledMerchantsEvent
 
-- [PartnerAppCredentialWorkloadIdentity](PartnerAppCredentialWorkloadIdentity.md)
 - [PartnerAppCredentialWorkloadIdentityRequest](PartnerAppCredentialWorkloadIdentityRequest.md)
 - [PartnerAppCredentialWorkloadIdentityRequestInput](PartnerAppCredentialWorkloadIdentityRequestInput.md)
 - [PartnerAppInstall](PartnerAppInstall.md)
@@ -102,4 +101,5 @@
 - [PaymentIntentListResponse](PaymentIntentListResponse.md)
 - [PaymentIntentOvercapture](PaymentIntentOvercapture.md)
 - [PaymentIntentOvercapturePreviousAttributes](PaymentIntentOvercapturePreviousAttributes.md)
+- [PaymentIntentPaymentFailedInstalledMerchantsEvent](PaymentIntentPaymentFailedInstalledMerchantsEvent.md)
 

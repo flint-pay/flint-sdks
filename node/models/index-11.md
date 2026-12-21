@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreditNoteBalanceUpdatedInstalledMerchantsEvent to CustomerTaxExemptionCoveragePreviousAttributes
+# CreditNoteBalanceUpdatedMerchantEvent to CustomerTaxExemptionCoverageRequestInput
 
-- [CreditNoteBalanceUpdatedInstalledMerchantsEvent](CreditNoteBalanceUpdatedInstalledMerchantsEvent.md)
 - [CreditNoteBalanceUpdatedMerchantEvent](CreditNoteBalanceUpdatedMerchantEvent.md)
 - [CreditNoteCorrectionRequest](CreditNoteCorrectionRequest.md)
 - [CreditNoteCorrectionRequestAmount](CreditNoteCorrectionRequestAmount.md)
@@ -102,4 +101,5 @@
 - [CustomerTaxExemptionCoverageAllStatesPreviousAttributes](CustomerTaxExemptionCoverageAllStatesPreviousAttributes.md)
 - [CustomerTaxExemptionCoverageAllStatesRequestInput](CustomerTaxExemptionCoverageAllStatesRequestInput.md)
 - [CustomerTaxExemptionCoveragePreviousAttributes](CustomerTaxExemptionCoveragePreviousAttributes.md)
+- [CustomerTaxExemptionCoverageRequestInput](CustomerTaxExemptionCoverageRequestInput.md)
 

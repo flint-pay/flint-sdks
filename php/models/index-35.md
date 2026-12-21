@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# SubscriptionRenewalUpcomingInstalledMerchantsEventInput to TestClockReadyEventInput
+# SubscriptionRenewalResultResponseInput to TestClockListResponseInput
 
+- [SubscriptionRenewalResultResponseInput](SubscriptionRenewalResultResponseInput.md)
 - [SubscriptionRenewalUpcomingInstalledMerchantsEventInput](SubscriptionRenewalUpcomingInstalledMerchantsEventInput.md)
 - [SubscriptionRenewalUpcomingMerchantEventInput](SubscriptionRenewalUpcomingMerchantEventInput.md)
 - [SubscriptionResponseInput](SubscriptionResponseInput.md)
@@ -101,5 +102,4 @@
 - [TestClockCreatedEventInput](TestClockCreatedEventInput.md)
 - [TestClockFailedEventInput](TestClockFailedEventInput.md)
 - [TestClockListResponseInput](TestClockListResponseInput.md)
-- [TestClockReadyEventInput](TestClockReadyEventInput.md)
 

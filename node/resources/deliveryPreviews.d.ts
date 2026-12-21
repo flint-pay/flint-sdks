@@ -141,8 +141,8 @@ export {
     makeCreateDeliveryPickupLocationsPreviewRequest,
     makeCreateDeliveryPreviewRequest
 } from '../declarations/types-89.js';
+export { makeCreateOrderLineItemInputBundle } from '../declarations/types-90.js';
 export {
-    makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
     makeCreateOrderLineItemRequest
@@ -151,9 +151,10 @@ export {
     makeDeliveryAddressRequest,
     makeDeliveryBuyerLocationInputAddress,
     makeDeliveryBuyerLocationInputCoordinate,
-    makeDeliveryBuyerLocationRequest
+    makeDeliveryBuyerLocationRequest,
+    makeDeliveryCoordinateRequest
 } from '../declarations/types-92.js';
-export { makeDeliveryCoordinateRequest, makeDeliveryPickupAvailabilityMaximumDistanceRequest } from '../declarations/types-93.js';
+export { makeDeliveryPickupAvailabilityMaximumDistanceRequest } from '../declarations/types-93.js';
 export {
     makeDeliveryWindowRequest,
     makeDimensionsRequest,
@@ -165,14 +166,11 @@ export {
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
-    makeInventoryRoutingSourceRequest
-} from '../declarations/types-95.js';
-export {
+    makeInventoryRoutingSourceRequest,
     makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel,
-    makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-96.js';
+    makeLineItemFulfillmentRequestModel
+} from '../declarations/types-95.js';
+export { makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeOrderDraftLineItemInventoryDemandRequest,
     makeOrderDraftLineItemTaxCalculationRequestModel,
@@ -183,7 +181,8 @@ export {
     makeOrderLineItemModifierInputTextRequest,
     makeOrderLineItemModifierRequestModel
 } from '../declarations/types-97.js';
-export { makeSubscribedLineRequestModel, makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeSubscribedLineRequestModel } from '../declarations/types-100.js';
+export { makeTextModifierRequest } from '../declarations/types-101.js';
 export { makeWeightRequest } from '../declarations/types-103.js';
 export interface DeliveryPreviewsResource {
     /**

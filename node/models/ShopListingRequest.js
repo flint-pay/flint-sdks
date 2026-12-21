@@ -1,8 +1,8 @@
-import { d11840 as c0, d11841 as c1 } from '../descriptors/data/573.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d11875 as c2 } from '../descriptors/data/574.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d11875 as d11875 } from '../descriptors/data/574.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d11834 as c0, d11835 as c1 } from '../descriptors/data/572.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11869 as c2 } from '../descriptors/data/573.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d11869 as d11869 } from '../descriptors/data/573.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11875;
+const read = d11869;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3123"]:c0(),["SharedCodec3124"]:c1(),["ShopListingRequest"]:c2()}); }
 export { codec as _validate };

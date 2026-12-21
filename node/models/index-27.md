@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# OrderDeliveryDestinationRecipientRequest to OrderPartiallyPaidMerchantEvent
+# OrderDeliveryDestinationRecipientRequestInput to OrderPartiallyRefundedInstalledMerchantsEvent
 
-- [OrderDeliveryDestinationRecipientRequest](OrderDeliveryDestinationRecipientRequest.md)
 - [OrderDeliveryDestinationRecipientRequestInput](OrderDeliveryDestinationRecipientRequestInput.md)
 - [OrderDeliveryDestinationRequest](OrderDeliveryDestinationRequest.md)
 - [OrderDeliveryDestinationRequestInput](OrderDeliveryDestinationRequestInput.md)
@@ -102,4 +101,5 @@
 - [OrderPaidMerchantEvent](OrderPaidMerchantEvent.md)
 - [OrderPartiallyPaidInstalledMerchantsEvent](OrderPartiallyPaidInstalledMerchantsEvent.md)
 - [OrderPartiallyPaidMerchantEvent](OrderPartiallyPaidMerchantEvent.md)
+- [OrderPartiallyRefundedInstalledMerchantsEvent](OrderPartiallyRefundedInstalledMerchantsEvent.md)
 

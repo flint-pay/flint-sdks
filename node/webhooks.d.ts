@@ -71,12 +71,12 @@ export type {
     DeliveryRateCallbackActivatedEvent,
     DeliveryRateCallbackArchivedEvent,
     DeliveryRateCallbackCreatedEvent,
-    DeliveryRateCallbackDeactivatedEvent
+    DeliveryRateCallbackDeactivatedEvent,
+    DeliveryRateCallbackUpdatedEvent
 } from './declarations/types-24.js';
-export type { DeliveryRateCallbackUpdatedEvent, DeliveryRevocationCreatedEvent } from './declarations/types-25.js';
-export type { DeliverySelectionCommittedEvent, DeliveryZoneArchivedEvent, DeliveryZoneCreatedEvent } from './declarations/types-26.js';
+export type { DeliveryRevocationCreatedEvent, DeliverySelectionCommittedEvent } from './declarations/types-25.js';
+export type { DeliveryZoneArchivedEvent, DeliveryZoneCreatedEvent, DeliveryZoneUpdatedEvent } from './declarations/types-26.js';
 export type {
-    DeliveryZoneUpdatedEvent,
     DisputeCreatedEvent,
     DisputeInquiryClosedEvent,
     DisputeLostEvent,
@@ -147,14 +147,14 @@ export type {
     InvoiceCollectionBlockResolvedEvent,
     InvoiceCollectionBlockedEvent,
     InvoiceCreatedEvent,
-    InvoiceCreditedEvent
+    InvoiceCreditedEvent,
+    InvoiceIssueFailedEvent
 } from './declarations/types-37.js';
 export type {
     InvoiceManualPaymentCreatedEvent,
     InvoiceManualPaymentReversedEvent,
     InvoicePaymentAttemptCanceledEvent,
     InvoicePaymentAttemptExpiredEvent,
-    InvoiceIssueFailedEvent,
     InvoiceIssuedEvent,
     InvoiceLateFeeAssessedEvent,
     InvoiceLateFeeDueEvent,
@@ -168,15 +168,10 @@ export type {
 export type {
     InvoicePaymentAttemptFailedEvent,
     InvoicePaymentAttemptProcessingEvent,
-    InvoicePaymentAttemptSucceededEvent
+    InvoicePaymentAttemptSucceededEvent,
+    InvoiceRefundedEvent
 } from './declarations/types-39.js';
-export type {
-    InvoiceRefundedEvent,
-    InvoiceReminderDueEvent,
-    InvoiceReopenedEvent,
-    InvoiceSentEvent,
-    InvoiceUpdatedEvent
-} from './declarations/types-40.js';
+export type { InvoiceReminderDueEvent, InvoiceReopenedEvent, InvoiceSentEvent, InvoiceUpdatedEvent } from './declarations/types-40.js';
 export type {
     LicenseKeyPoolArchivedEvent,
     LicenseKeyPoolCreatedEvent,

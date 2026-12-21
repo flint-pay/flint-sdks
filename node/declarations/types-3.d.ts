@@ -500,7 +500,7 @@ export type BuyerInvoice = {
      * The checkout session whose buyer placed this invoice's order on account. Null when you
      * created the invoice yourself. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
      */
-    "placing_checkout_session_id": string | null;
+    "placing_checkout_session_id"?: string | null;
     /**
      * The buyer's purchase order number, printed on the invoice and PDF. It cannot change after
      * issue. `null` when unset.
@@ -3242,7 +3242,7 @@ export type BuyerPaymentIntent = {
      * [] (Value): {@link PaymentDisputeOutcome}. A buyer-visible dispute or bank return on a
      * payment.
      */
-    "dispute_outcomes": Array<PaymentDisputeOutcome>;
+    "dispute_outcomes"?: Array<PaymentDisputeOutcome>;
     /**
      * Present when a payment provider asked Flint to pause fulfillment for this payment. While its
      * status is active, open fulfillments are on hold. A hold on fulfillment tied to a payment,

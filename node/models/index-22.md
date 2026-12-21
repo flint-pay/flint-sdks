@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoicePartiallyPaidInstalledMerchantsEvent to InvoiceScheduleDueWriteDateInput
+# InvoicePartiallyPaidMerchantEvent to InvoiceScheduleDueWriteInvoiceDueDate
 
-- [InvoicePartiallyPaidInstalledMerchantsEvent](InvoicePartiallyPaidInstalledMerchantsEvent.md)
 - [InvoicePartiallyPaidMerchantEvent](InvoicePartiallyPaidMerchantEvent.md)
 - [InvoicePartiallyRefundedInstalledMerchantsEvent](InvoicePartiallyRefundedInstalledMerchantsEvent.md)
 - [InvoicePartiallyRefundedMerchantEvent](InvoicePartiallyRefundedMerchantEvent.md)
@@ -102,4 +101,5 @@
 - [InvoiceScheduleDueWriteAtIssue](InvoiceScheduleDueWriteAtIssue.md)
 - [InvoiceScheduleDueWriteAtIssueInput](InvoiceScheduleDueWriteAtIssueInput.md)
 - [InvoiceScheduleDueWriteDateInput](InvoiceScheduleDueWriteDateInput.md)
+- [InvoiceScheduleDueWriteInvoiceDueDate](InvoiceScheduleDueWriteInvoiceDueDate.md)
 

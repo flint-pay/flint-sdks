@@ -16,10 +16,10 @@ import type {
     OnboardingStartRequestInput,
     OnboardingStartResponse,
     OnboardingStartResult,
-    OnboardingState
+    OnboardingState,
+    OnboardingStateResponse
 } from '../declarations/types-49.js';
 import type {
-    OnboardingStateResponse,
     OnboardingVerifyEmailParams,
     OnboardingVerifyEmailRequest,
     OnboardingVerifyEmailRequestInput,
@@ -45,6 +45,7 @@ export type {
 export type {
     OnboardingAdvanceParams,
     OnboardingState,
+    OnboardingStateResponse,
     OnboardingCreateAccessLinkParams,
     OnboardingGetStateParams,
     OnboardingStartParams,
@@ -62,16 +63,15 @@ export type {
     MoneyValue
 } from '../declarations/types-49.js';
 export type { RequestOptions } from '../declarations/types-67.js';
+export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type {
-    OnboardingStateResponse,
     OnboardingVerifyEmailParams,
     OnboardingVerifyEmailResult,
     OnboardingVerifyEmailResponse,
     OnboardingVerifyEmailRequest,
     OnboardingVerifyEmailRequestInput
 } from '../declarations/types-50.js';
-export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
@@ -87,13 +87,13 @@ export type { ReadinessRequirements, ReadinessRequirementError } from '../declar
 export type { User } from '../declarations/types-85.js';
 export type { DisputesAcceptParams } from '../declarations/types-28.js';
 export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-90.js';
-export { makeMoneyValue } from '../declarations/types-96.js';
 export {
+    makeMoneyValue,
     makeOnboardingAdvanceRequest,
     makeOnboardingProfileRequest,
     makeOnboardingStartRequest,
     makeOnboardingVerifyEmailRequest
-} from '../declarations/types-97.js';
+} from '../declarations/types-96.js';
 export interface OnboardingResource {
     /**
  * Submits whatever the caller currently knows, re-evaluates onboarding, reconciles onboarding

@@ -1,7 +1,6 @@
 import type {
     MetadataPatchRequest,
     MetadataPatchRequestInput,
-    MerchantSignupTermsAcceptanceRequest,
     MerchantSignupTermsAcceptanceRequestInput,
     MetadataMap
 } from './types-48.js';
@@ -38,6 +37,7 @@ import type {
 } from './types-86.js';
 import type { WorkloadIdentityClaimConditionRequest, WorkloadIdentityClaimConditionRequestInput } from './types-87.js';
 import type { KnownWebhookEvent, LegalSettings } from './types-41.js';
+import type { MerchantSignupTermsAcceptanceRequest } from './types-47.js';
 import type { GetReturnReceiptResponse, GetReturnResponse } from './types-30.js';
 import type { ResponseMeta, ResendWebhookDeliveryRequestInput, ResourceReference } from './types-68.js';
 import type { Package } from './types-54.js';

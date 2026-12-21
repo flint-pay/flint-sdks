@@ -3,13 +3,17 @@ import type {
     DeliveryRateCallbackConfigurationPreviousAttributes,
     DeliveryRateCallback
 } from './types-24.js';
-import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { MerchantWebhookEnvelope } from './types-48.js';
 import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { CreateDeliveryRateCallbackRequestInput, CreateDeliveryRevocationRequestInput } from './types-10.js';
-import type { DeliveryLocationSetsDeleteParams, DeliveryInputRequirement } from './types-21.js';
+import type {
+    DeliveryLocationSetsDeleteParams,
+    DeliveryInputRequirement,
+    DeliveryInputRequirementPreviousAttributes
+} from './types-21.js';
 import type { UpdateDeliveryRateCallbackRequestInput } from './types-82.js';
 import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
@@ -24,106 +28,17 @@ import type {
     DeliveryPickupDetailsPreviousAttributes,
     DeliveryPlanPreviousAttributes
 } from './types-22.js';
-import type { DeliveryAvailability, DeliveryAvailabilityPreviousAttributes } from './types-19.js';
-import type { DeliveryAvailabilityRequestInput, DeliveryBuyerLocationResource } from './types-20.js';
-import type { Address } from './types-0.js';
+import type { DeliveryAvailability, DeliveryAvailabilityPreviousAttributes, DeliveryAvailabilityRequestInput } from './types-19.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type { DeliveryBuyerLocationResource, DeliveryBuyerLocationResourcePreviousAttributes } from './types-20.js';
 import type {
     DeliverySelectionLifecycleEventResource,
     DeliverySelectionInstructionsRequest,
     DeliveryShipmentDetails,
     DeliverySelectionInstructionsRequestPreviousAttributes,
-    DeliveryShipmentDetailsPreviousAttributes
+    DeliveryShipmentDetailsPreviousAttributes,
+    DeliverySelectionLifecycleEventResourcePreviousAttributes
 } from './types-26.js';
-export type DeliveryRateCallbackUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "circuit_failure_count": number;
-            "circuit_state": "closed" | "open" | "half_open" | (string & {});
-            "configuration": DeliveryRateCallbackConfiguration;
-            "created_at": string;
-            "current_delivery_rate_callback_revision_id": string;
-            "delivery_rate_callback_id": string;
-            "delivery_revocation_id": string | null;
-            "external_reference_id"?: string;
-            "name": string;
-            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "circuit_failure_count"?: ((number) | (null));
-            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
-            "configuration"?: ((DeliveryRateCallbackConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_rate_callback_revision_id"?: ((string) | (null));
-            "delivery_rate_callback_id"?: ((string) | (null));
-            "delivery_revocation_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "delivery_rate_callback.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "circuit_failure_count": number;
-            "circuit_state": "closed" | "open" | "half_open" | (string & {});
-            "configuration": DeliveryRateCallbackConfiguration;
-            "created_at": string;
-            "current_delivery_rate_callback_revision_id": string;
-            "delivery_rate_callback_id": string;
-            "delivery_revocation_id": string | null;
-            "external_reference_id"?: string;
-            "name": string;
-            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "circuit_failure_count"?: ((number) | (null));
-            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
-            "configuration"?: ((DeliveryRateCallbackConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_rate_callback_revision_id"?: ((string) | (null));
-            "delivery_rate_callback_id"?: ((string) | (null));
-            "delivery_revocation_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "delivery_rate_callback.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "delivery_rate_callback.updated";
-});
 /**
  * The `delivery_rate_callback.updated` webhook payload for the `installed_merchants` event source.
  * Fields shared by partner webhook payloads.
@@ -3631,3 +3546,153 @@ export type DeliverySelectionChoiceResourcePreviousAttributes = {
      */
     "window_start_at"?: ((string) | (null));
 };
+export type DeliverySelectionCommittedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "buyer_location"?: DeliveryBuyerLocationResource;
+            "calculation_expires_at"?: string;
+            "checkout_session_id"?: string;
+            "choices": Array<DeliverySelectionChoiceResource>;
+            "created_at"?: string;
+            "delivery_quote_id": string;
+            "delivery_selection_id": string;
+            "destination_address"?: Address;
+            "expires_at": string;
+            "input_requirements": Array<DeliveryInputRequirement>;
+            "instructions"?: string;
+            "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+            "lifecycle_updated_at"?: string;
+            "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+            "order_id"?: string;
+            "private_data_status"?: "available" | "redacted" | (string & {});
+            "recipient"?: DeliveryRecipientResource;
+            "redacted_at"?: string;
+            "status": "selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "buyer_location"?: ((DeliveryBuyerLocationResourcePreviousAttributes) | (null));
+            "calculation_expires_at"?: ((string) | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "choices"?: ((Array<DeliverySelectionChoiceResourcePreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_quote_id"?: ((string) | (null));
+            "delivery_selection_id"?: ((string) | (null));
+            "destination_address"?: ((AddressPreviousAttributes) | (null));
+            "expires_at"?: ((string) | (null));
+            "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+            "instructions"?: ((string) | (null));
+            "lifecycle_events"?: ((Array<DeliverySelectionLifecycleEventResourcePreviousAttributes>) | (null));
+            "lifecycle_updated_at"?: ((string) | (null));
+            "limiting_deadline_reason"?: (("selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {}))
+                | (null));
+            "order_id"?: ((string) | (null));
+            "private_data_status"?: (("available" | "redacted" | (string & {})) | (null));
+            "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+            "redacted_at"?: ((string) | (null));
+            "status"?: (("selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {}))
+                | (null));
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "delivery_selection.committed";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "buyer_location"?: DeliveryBuyerLocationResource;
+            "calculation_expires_at"?: string;
+            "checkout_session_id"?: string;
+            "choices": Array<DeliverySelectionChoiceResource>;
+            "created_at"?: string;
+            "delivery_quote_id": string;
+            "delivery_selection_id": string;
+            "destination_address"?: Address;
+            "expires_at": string;
+            "input_requirements": Array<DeliveryInputRequirement>;
+            "instructions"?: string;
+            "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+            "lifecycle_updated_at"?: string;
+            "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+            "order_id"?: string;
+            "private_data_status"?: "available" | "redacted" | (string & {});
+            "recipient"?: DeliveryRecipientResource;
+            "redacted_at"?: string;
+            "status": "selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "buyer_location"?: ((DeliveryBuyerLocationResourcePreviousAttributes) | (null));
+            "calculation_expires_at"?: ((string) | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "choices"?: ((Array<DeliverySelectionChoiceResourcePreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "delivery_quote_id"?: ((string) | (null));
+            "delivery_selection_id"?: ((string) | (null));
+            "destination_address"?: ((AddressPreviousAttributes) | (null));
+            "expires_at"?: ((string) | (null));
+            "input_requirements"?: ((Array<DeliveryInputRequirementPreviousAttributes>) | (null));
+            "instructions"?: ((string) | (null));
+            "lifecycle_events"?: ((Array<DeliverySelectionLifecycleEventResourcePreviousAttributes>) | (null));
+            "lifecycle_updated_at"?: ((string) | (null));
+            "limiting_deadline_reason"?: (("selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {}))
+                | (null));
+            "order_id"?: ((string) | (null));
+            "private_data_status"?: (("available" | "redacted" | (string & {})) | (null));
+            "recipient"?: ((DeliveryRecipientResourcePreviousAttributes) | (null));
+            "redacted_at"?: ((string) | (null));
+            "status"?: (("selected"
+                | "locked_for_payment"
+                | "committed"
+                | "superseded"
+                | "expired"
+                | "released"
+                | (string & {}))
+                | (null));
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "delivery_selection.committed";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "delivery_selection.committed";
+});

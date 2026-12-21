@@ -1,7 +1,7 @@
-import { d1939 as c0 } from '../descriptors/data/96.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d1939 as d1939 } from '../descriptors/data/96.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d1940 as c0 } from '../descriptors/data/97.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d1940 as d1940 } from '../descriptors/data/97.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1939;
+const read = d1940;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["ResourceVersionRequest"]:c0()}); }
 export { codec as _validate };

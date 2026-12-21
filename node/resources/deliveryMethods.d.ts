@@ -50,7 +50,8 @@ export type {
     DeliveryPricingStrategy,
     DeliveryPricingRate,
     DeliveryPricingStrategyCalculated,
-    DeliveryPricingStrategyCallback
+    DeliveryPricingStrategyCallback,
+    DeliveryPricingStrategyCallerSupplied
 } from '../declarations/types-22.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
@@ -63,7 +64,6 @@ export type {
     DeliveryMethodOriginSelector,
     DeliveryMethodOriginSelectorFixedLocation,
     DeliveryMethodOriginSelectorAllocatedOriginGroup,
-    DeliveryExternalPricingStrategy,
     DeliveryFixedPricingStrategy,
     DeliveryMethodConfigurationPatchRequestInput,
     DeliveryLocationSetsDeleteParams
@@ -84,7 +84,6 @@ export type {
     DeliveryCustomerSegmentConditionInput,
     DeliveryDistanceRequestInput,
     DeliveryEstimateRuleRequestInput,
-    DeliveryAvailabilityRequestInput,
     DeliveryBlackoutIntervalRequestInput,
     DeliveryBusinessDayRangeRequestInput,
     DeliveryCalculatedPricingStrategyRequestInput,
@@ -98,7 +97,8 @@ export type {
     DeliveryBlackoutInterval,
     DeliveryBusinessDayRange,
     DeliveryCalculatedPricingStrategy,
-    DeliveryDistanceUnitPrice
+    DeliveryDistanceUnitPrice,
+    DeliveryExternalPricingStrategy
 } from '../declarations/types-20.js';
 export type {
     DeliveryRadiusConditionRequestInput,
@@ -135,6 +135,7 @@ export type {
     DeliveryRateTablePricingStrategy,
     DeliveryRecipientRequirement
 } from '../declarations/types-25.js';
+export type { DeliveryAvailabilityRequestInput, DeliveryAvailability } from '../declarations/types-19.js';
 export type {
     DeliveryPricingStrategyCreateRequestInput,
     DeliveryPricingTierBandRequestInput,
@@ -152,7 +153,6 @@ export type {
     DeliveryPricingStrategyInputRateTableInput,
     DeliveryPricingStrategyInputTieredInput,
     DeliveryPricingTierBand,
-    DeliveryPricingStrategyCallerSupplied,
     DeliveryPricingStrategyFixed,
     DeliveryPricingStrategyRateTable,
     DeliveryPricingStrategyTiered
@@ -162,7 +162,6 @@ export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, Meta
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-16.js';
 export type { AddRiskListItemsRequest } from '../declarations/types-0.js';
-export type { DeliveryAvailability } from '../declarations/types-19.js';
 export type { SubscriptionCounts } from '../declarations/types-76.js';
 export type { ResponseMeta, ResponseWarning, ResourceReference } from '../declarations/types-68.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
@@ -181,12 +180,12 @@ export {
     makeDeliveryBusinessDayRangeRequest,
     makeDeliveryCalculatedPricingStrategyRequest,
     makeDeliveryCallbackPricingStrategyRequest,
-    makeDeliveryCallerSuppliedPricingStrategyRequest
-} from '../declarations/types-92.js';
-export {
+    makeDeliveryCallerSuppliedPricingStrategyRequest,
     makeDeliveryCountryConditionRequest,
     makeDeliveryCustomerBooleanCondition,
-    makeDeliveryCustomerSegmentCondition,
+    makeDeliveryCustomerSegmentCondition
+} from '../declarations/types-92.js';
+export {
     makeDeliveryDistanceRequest,
     makeDeliveryDistanceUnitPriceRequest,
     makeDeliveryEligibilityExpressionRequest,
@@ -224,12 +223,12 @@ export {
     makeDeliveryPricingTierBandRequest,
     makeDeliveryRadiusConditionRequest,
     makeDeliveryRadiusOrigin,
-    makeDeliveryRateTablePricingStrategyCreateRequest
-} from '../declarations/types-93.js';
-export {
+    makeDeliveryRateTablePricingStrategyCreateRequest,
     makeDeliveryRateTablePricingStrategyRequest,
     makeDeliveryRecipientRequirementRequest,
-    makeDeliveryScheduleWindowRuleRequest,
+    makeDeliveryScheduleWindowRuleRequest
+} from '../declarations/types-93.js';
+export {
     makeDeliveryStateConditionRequest,
     makeDeliveryTieredPricingStrategyInputQuantityOrMoney,
     makeDeliveryTieredPricingStrategyInputWeight,

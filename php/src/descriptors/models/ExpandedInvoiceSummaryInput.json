@@ -1,1 +1,1 @@
-{"shared":"ExpandedInvoiceSummary","dependencies":["ExpandedInvoiceSummary","InvoiceSettlementAmounts","MoneyValue","PricingAmounts","SharedCodec1880"]}
+{"shared":"ExpandedInvoiceSummary","dependencies":["ExpandedInvoiceSummary","InvoiceSettlementAmounts","MoneyValue","PricingAmounts","SharedCodec1879"]}

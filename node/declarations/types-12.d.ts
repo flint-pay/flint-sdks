@@ -1,6 +1,4 @@
-import type { InventoryReceiptLineRequestInput } from './types-35.js';
 import type {
-    InventorySourceSystemRequestInput,
     InventoryRoutingDemand,
     InventoryRoutingSourceRequest,
     InventoryReservationOwnerRequestInput,
@@ -57,35 +55,6 @@ import type { SubscriptionQuantityChangeLineItemRequest, SubscriptionQuantityCha
 import type { MerchantSignupOwner, MerchantSignupOwnerRequestInput } from './types-47.js';
 import type { TextModifierConfigRequest } from './types-81.js';
 import type { CreateInlineModifierGroupRequestInput } from './types-11.js';
-/**
- * Record returned stock against consumed inventory reservations. For supplier deliveries, use POST
- * /v1/inventory-adjustments with reason: received.
- */
-export type CreateInventoryReceiptRequestInput = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Received lines, each with the item, receiving Location, quantity, and disposition. []
-     * (Value): {@link InventoryReceiptLineRequestInput}. One line of an inventory receipt you
-     * supply: a quantity of an item received at a Location with its disposition.
-     */
-    "lines": Array<InventoryReceiptLineRequestInput>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-});
 /** The request body for: Create inventory reservation. */
 export type CreateInventoryReservationRequest = {
     /**
@@ -3099,3 +3068,63 @@ export type CreateModifierSetGroupInputInlineInput = ({
     & ({
     "modifier_group_id"?: never;
 }));
+/**
+ * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
+ * chosen by `source`.
+ */
+export type CreateModifierSetGroupRequest = ({
+    /**
+     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
+     * maxLength: 255.
+     */
+    "display_name"?: string;
+    /**
+     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
+     * only for list groups; if neither value is set, there is no limit. Format: int32.
+     */
+    "max_selected"?: number;
+    /**
+     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
+     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
+     * the minimum is 0. Format: int32.
+     */
+    "min_selected"?: number;
+    /**
+     * Modifier group owned by this set when source is inline. Read this group through GET
+     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
+     * defined inline when creating a modifier set, with its selection limits, modifiers or text
+     * rules, and display flags.
+     */
+    "modifier_group"?: CreateModifierGroupRequest;
+    /**
+     * Identifier of the independent modifier group referenced when source is existing. minLength:
+     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
+     */
+    "modifier_group_id"?: string;
+    /**
+     * Overrides for individual list modifiers in this set. A choice is offered only when its
+     * status is active and its override's available is not false. [] (Value): {@link
+     * ModifierOverride}. Settings for one modifier that apply only within a modifier set group,
+     * overriding the modifier group's own values.
+     */
+    "modifier_overrides"?: Array<ModifierOverride>;
+    /** Display position of this group within the set; lower values appear first. Format: int32. */
+    "position"?: number;
+    /**
+     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
+     * only for text groups; for a list group, set min_selected: 1 to require a selection.
+     */
+    "required"?: boolean;
+    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
+    "show_on_fulfillment"?: boolean;
+    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
+    "show_on_receipt"?: boolean;
+    /**
+     * Use inline for a modifier group owned by this modifier set, or existing to reference an
+     * independent modifier group. Value enum: "existing", "inline".
+     */
+    "source": "existing" | "inline" | (string & {});
+})
+    & ((Exclude<CreateModifierSetGroupInputExisting & object, readonly unknown[]>)
+    | (Exclude<CreateModifierSetGroupInputInline & object, readonly unknown[]>)
+    | (Record<string, unknown>));

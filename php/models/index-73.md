@@ -1,13 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreditNoteVoidedInstalledMerchantsEventSource to DeliveryBlackoutIntervalPreviousAttributes
+# CreditNoteAllocationCreatedInstalledMerchantsEventDataObject to DeliveryEstimateRulePreviousAttributes
 
-- [CreditNoteVoidedInstalledMerchantsEventSource](CreditNoteVoidedInstalledMerchantsEventSource.md)
-- [CreditNoteVoidedInstalledMerchantsEvent](CreditNoteVoidedInstalledMerchantsEvent.md)
-- [CreditNoteAllocationCreatedMerchantEventDataObject](CreditNoteAllocationCreatedMerchantEventDataObject.md)
-- [CreditNoteAllocationCreatedMerchantEventData](CreditNoteAllocationCreatedMerchantEventData.md)
-- [CreditNoteAllocationCreatedMerchantEventRequest](CreditNoteAllocationCreatedMerchantEventRequest.md)
-- [CreditNoteAllocationCreatedMerchantEvent](CreditNoteAllocationCreatedMerchantEvent.md)
 - [CreditNoteAllocationCreatedInstalledMerchantsEventDataObject](CreditNoteAllocationCreatedInstalledMerchantsEventDataObject.md)
 - [CreditNoteAllocationCreatedInstalledMerchantsEventData](CreditNoteAllocationCreatedInstalledMerchantsEventData.md)
 - [CreditNoteAllocationCreatedInstalledMerchantsEventSource](CreditNoteAllocationCreatedInstalledMerchantsEventSource.md)
@@ -102,4 +96,10 @@
 - [DeliveryLocationSetUpdatedInstalledMerchantsEvent](DeliveryLocationSetUpdatedInstalledMerchantsEvent.md)
 - [DeliveryMethodActivatedMerchantEventDataObject](DeliveryMethodActivatedMerchantEventDataObject.md)
 - [DeliveryBlackoutIntervalPreviousAttributes](DeliveryBlackoutIntervalPreviousAttributes.md)
+- [DeliveryWeeklyIntervalPreviousAttributes](DeliveryWeeklyIntervalPreviousAttributes.md)
+- [DeliveryAvailabilityPreviousAttributes](DeliveryAvailabilityPreviousAttributes.md)
+- [DeliveryScheduleWindowRulePreviousAttributes](DeliveryScheduleWindowRulePreviousAttributes.md)
+- [DeliveryBusinessDayRangePreviousAttributes](DeliveryBusinessDayRangePreviousAttributes.md)
+- [DeliveryTransitTimeRulePreviousAttributes](DeliveryTransitTimeRulePreviousAttributes.md)
+- [DeliveryEstimateRulePreviousAttributes](DeliveryEstimateRulePreviousAttributes.md)
 

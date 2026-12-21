@@ -12,15 +12,10 @@ import type {
     GiftCardsCloseParams,
     GiftCardsCreateParams,
     GiftCardsFreezeParams,
-    GiftCardsGetParams
+    GiftCardsGetParams,
+    GiftCardsListParams
 } from '../declarations/types-32.js';
-import type {
-    GiftCardsListParams,
-    GiftCardsLookupParams,
-    GiftCardsRotateCodeParams,
-    GiftCardsUnfreezeParams,
-    GiftCardsUpdateParams
-} from '../declarations/types-33.js';
+import type { GiftCardsLookupParams, GiftCardsRotateCodeParams, GiftCardsUnfreezeParams, GiftCardsUpdateParams } from '../declarations/types-33.js';
 import type { RequestOptions } from '../declarations/types-67.js';
 import type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse } from '../declarations/types-73.js';
 import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-87.js';
@@ -46,6 +41,7 @@ export type {
     GiftCardsCreateParams,
     GiftCardsFreezeParams,
     GiftCardsGetParams,
+    GiftCardsListParams,
     GiftCardPurchaseRefundValueHold,
     GiftCardPurchaseRefundAllocation,
     GiftCardPurchaseRefundRecovery,
@@ -69,22 +65,14 @@ export type {
     GiftCardFundingDispute,
     GiftCardFundingLossResolution,
     GiftCardFundingSource,
+    GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceAdjustment,
     GiftCardFundingSourceAdjustmentRequestInput
 } from '../declarations/types-30.js';
 export type { CreateGiftCardResult, CreateGiftCardResultResponse, CreateGiftCardRequestInput } from '../declarations/types-11.js';
 export type {
-    GiftCardsListParams,
-    GiftCardsLookupParams,
-    GiftCardsRotateCodeParams,
-    GiftCardsUnfreezeParams,
-    GiftCardsUpdateParams,
-    InitialGiftCardFundingInput
-} from '../declarations/types-33.js';
-export type {
     GiftCardListResponse,
     GiftCardLoad,
-    GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceFlintPayment,
     GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceImport,
@@ -106,6 +94,13 @@ export type {
     GiftCardNotificationDeliveryEvent,
     GiftCardNotificationRecipient
 } from '../declarations/types-31.js';
+export type {
+    GiftCardsLookupParams,
+    GiftCardsRotateCodeParams,
+    GiftCardsUnfreezeParams,
+    GiftCardsUpdateParams,
+    InitialGiftCardFundingInput
+} from '../declarations/types-33.js';
 export type { RotateGiftCardCodeResult, RotateGiftCardCodeResultResponse, RotateGiftCardCodeRequestInput } from '../declarations/types-73.js';
 export type { ClientOptions, CloseGiftCardRequestInput, CloseGiftCardRequest } from '../declarations/types-8.js';
 export type { SignedMoneyRequestInput } from '../declarations/types-75.js';

@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# GiftCardPurchaseSnapshot to InventoryCountAppliedMerchantEvent
+# GiftCardPurchaseSnapshotPreviousAttributes to InventoryCountLine
 
-- [GiftCardPurchaseSnapshot](GiftCardPurchaseSnapshot.md)
 - [GiftCardPurchaseSnapshotPreviousAttributes](GiftCardPurchaseSnapshotPreviousAttributes.md)
 - [GiftCardRedemption](GiftCardRedemption.md)
 - [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
@@ -102,4 +101,5 @@
 - [InventoryCount](InventoryCount.md)
 - [InventoryCountAppliedInstalledMerchantsEvent](InventoryCountAppliedInstalledMerchantsEvent.md)
 - [InventoryCountAppliedMerchantEvent](InventoryCountAppliedMerchantEvent.md)
+- [InventoryCountLine](InventoryCountLine.md)
 

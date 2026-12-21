@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# ErrorDetailCode to GetReturnLineItemResponse
+# ErrorEnvelope to GetReturnPolicyResponse
 
-- [ErrorDetailCode](ErrorDetailCode.md)
 - [ErrorEnvelope](ErrorEnvelope.md)
 - [ErrorObject](ErrorObject.md)
 - [ErrorRemediation](ErrorRemediation.md)
@@ -102,4 +101,5 @@
 - [GetReturnDispositionResponse](GetReturnDispositionResponse.md)
 - [GetReturnInspectionResponse](GetReturnInspectionResponse.md)
 - [GetReturnLineItemResponse](GetReturnLineItemResponse.md)
+- [GetReturnPolicyResponse](GetReturnPolicyResponse.md)
 

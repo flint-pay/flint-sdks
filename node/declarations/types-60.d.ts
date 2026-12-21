@@ -1,5 +1,3 @@
-import type { PaymentSplit } from './types-59.js';
-import type { ResponseMeta, ResourceReference, ResourceReferencePreviousAttributes } from './types-68.js';
 import type {
     MoneyValue,
     MoneyValuePreviousAttributes,
@@ -9,6 +7,7 @@ import type {
     MoneyMovementBlockedReasonPreviousAttributes,
     NextActionPreviousAttributes
 } from './types-49.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes, ResponseMeta } from './types-68.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
 import type { InputValue } from '../runtime.js';
 import type {
@@ -24,25 +23,6 @@ import type { UpdatePayoutSettingsRequestInput } from './types-84.js';
 import type { WebhookPayoutSettings } from './types-86.js';
 import type { CancelPayoutRequestInput } from './types-5.js';
 import type { CreatePayoutRequestInput } from './types-14.js';
-/** A response containing `PaymentSplit` data. */
-export type PaymentSplitResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A top-level child of a
-     * payment intent dividing the collecting merchant's payment funds with one seller. Both
-     * parties read this same resource with their own credentials.
-     */
-    "data": PaymentSplit;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
 /**
  * A read-only nested child of a payment split, created by Flint for a refund or dispute. Embedded
  * whole in PaymentSplit.reversals; no routes of its own.
@@ -19442,3 +19422,36 @@ export type PayoutUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
 });
 export type PayoutsCancelParams = (InputValue<CancelPayoutRequestInput>);
 export type PayoutsCreateParams = (InputValue<CreatePayoutRequestInput>);
+export type PayoutsGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: original_payout,
+     * payout_destination, reversed_by_payout. Expansion requires money_movement.payouts.read plus
+     * the read scope for each expanded resource. Limits: at most 10 unique expand paths per
+     * request. [] enum: "original_payout", "payout_destination", "reversed_by_payout". Value enum:
+     * "original_payout", "payout_destination", "reversed_by_payout". anyOf[1] (Value): Array of
+     * string. [] enum: "original_payout", "payout_destination", "reversed_by_payout". anyOf[1][]
+     * (Value): string. Value enum: "original_payout", "payout_destination", "reversed_by_payout".
+     * anyOf[2] (Value): string. Value enum: "original_payout", "payout_destination",
+     * "reversed_by_payout".
+     */
+    "expand"?: InputValue<("original_payout" | "payout_destination" | "reversed_by_payout")
+        | readonly ("original_payout" | "payout_destination" | "reversed_by_payout")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};

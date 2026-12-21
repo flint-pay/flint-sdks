@@ -309,7 +309,14 @@ export type {
     CustomerTaxID,
     CustomersListAddressesParams
 } from '../declarations/types-19.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-29.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
 export type { DigitalFulfillmentDetails, Dimensions } from '../declarations/types-27.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-21.js';
 export type { PricingAmounts } from '../declarations/types-62.js';
@@ -320,11 +327,12 @@ export type {
     SetupCollection,
     SetupCollectionStripe
 } from '../declarations/types-74.js';
-export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-30.js';
 export type { InventoryRoutingSource } from '../declarations/types-36.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-40.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-32.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-43.js';
+export type { GiftCardCustomAmountBounds } from '../declarations/types-30.js';
+export type { LineItemInventorySnapshot } from '../declarations/types-43.js';
+export type { LineItemInventoryDemand } from '../declarations/types-42.js';
 export type { LoyaltyPointsName } from '../declarations/types-44.js';
 export type {
     PaymentSourceSummary,
@@ -363,7 +371,7 @@ export {
     makeCreateSubscriptionLineItemRequestVariant,
     makeCreateSubscriptionRequest
 } from '../declarations/types-92.js';
-export { makeDeliverySelectionRecipientRequest } from '../declarations/types-94.js';
+export { makeDeliverySelectionRecipientRequest } from '../declarations/types-93.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export { makePauseSubscriptionRequest } from '../declarations/types-97.js';
 export {
@@ -377,8 +385,8 @@ export {
     makeRenewSubscriptionRequest,
     makeResourceVersionRequest
 } from '../declarations/types-99.js';
+export { makeSkipSubscriptionCycleRequest } from '../declarations/types-100.js';
 export {
-    makeSkipSubscriptionCycleRequest,
     makeSubscriptionBillingScheduleInputExternal,
     makeSubscriptionBillingScheduleInputFlint,
     makeSubscriptionBillingScheduleRequest,

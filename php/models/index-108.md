@@ -1,16 +1,7 @@
 [Model index](../MODELS.md)
 
-# SubscriptionTrialEndingMerchantEvent to TicketVoidedInstalledMerchantsEventDataPreviousAttributes
+# SubscriptionUpdatedMerchantEventData to TicketVoidedInstalledMerchantsEvent
 
-- [SubscriptionTrialEndingMerchantEvent](SubscriptionTrialEndingMerchantEvent.md)
-- [SubscriptionTrialEndingInstalledMerchantsEventDataActor](SubscriptionTrialEndingInstalledMerchantsEventDataActor.md)
-- [SubscriptionTrialEndingInstalledMerchantsEventDataObject](SubscriptionTrialEndingInstalledMerchantsEventDataObject.md)
-- [SubscriptionTrialEndingInstalledMerchantsEventData](SubscriptionTrialEndingInstalledMerchantsEventData.md)
-- [SubscriptionTrialEndingInstalledMerchantsEventSource](SubscriptionTrialEndingInstalledMerchantsEventSource.md)
-- [SubscriptionTrialEndingInstalledMerchantsEvent](SubscriptionTrialEndingInstalledMerchantsEvent.md)
-- [SubscriptionUpdatedMerchantEventDataActor](SubscriptionUpdatedMerchantEventDataActor.md)
-- [SubscriptionUpdatedMerchantEventDataObject](SubscriptionUpdatedMerchantEventDataObject.md)
-- [SubscriptionUpdatedMerchantEventDataPreviousAttributes](SubscriptionUpdatedMerchantEventDataPreviousAttributes.md)
 - [SubscriptionUpdatedMerchantEventData](SubscriptionUpdatedMerchantEventData.md)
 - [SubscriptionUpdatedMerchantEventRequest](SubscriptionUpdatedMerchantEventRequest.md)
 - [SubscriptionUpdatedMerchantEvent](SubscriptionUpdatedMerchantEvent.md)
@@ -102,4 +93,7 @@
 - [TicketVoidedInstalledMerchantsEventDataActor](TicketVoidedInstalledMerchantsEventDataActor.md)
 - [TicketVoidedInstalledMerchantsEventDataObject](TicketVoidedInstalledMerchantsEventDataObject.md)
 - [TicketVoidedInstalledMerchantsEventDataPreviousAttributes](TicketVoidedInstalledMerchantsEventDataPreviousAttributes.md)
+- [TicketVoidedInstalledMerchantsEventData](TicketVoidedInstalledMerchantsEventData.md)
+- [TicketVoidedInstalledMerchantsEventSource](TicketVoidedInstalledMerchantsEventSource.md)
+- [TicketVoidedInstalledMerchantsEvent](TicketVoidedInstalledMerchantsEvent.md)
 

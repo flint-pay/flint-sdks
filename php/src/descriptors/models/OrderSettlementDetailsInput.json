@@ -1,1 +1,1 @@
-{"shared":"OrderSettlementDetails","dependencies":["MoneyValue","OrderSettlementDetails","SharedCodec1880","SharedCodec2242","SignedMoney"]}
+{"shared":"OrderSettlementDetails","dependencies":["MoneyValue","OrderSettlementDetails","SharedCodec1879","SharedCodec2241","SignedMoney"]}

@@ -105,7 +105,7 @@ export type {
     AddReturnLineItemRequestInput
 } from '../declarations/types-0.js';
 export type { DecideReturnResponse, DeleteReturnLineItemResponse, DeferredPromotion, DecideReturnRequestInput } from '../declarations/types-19.js';
-export type { GetReturnResponse, GetReturnLineItemResponse, FulfillmentRecipient } from '../declarations/types-30.js';
+export type { GetReturnResponse, GetReturnLineItemResponse } from '../declarations/types-30.js';
 export type {
     ReturnLineItem,
     ReturnFinancialSummary,
@@ -197,7 +197,14 @@ export type {
 } from '../declarations/types-66.js';
 export type { SplitReversalReference } from '../declarations/types-75.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-29.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
 export type { DigitalFulfillmentDetails } from '../declarations/types-27.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-21.js';
 export type { PickupFulfillmentDetails } from '../declarations/types-61.js';
@@ -211,24 +218,23 @@ export { makeAddReturnLineItemRequest } from '../declarations/types-87.js';
 export { makeCancelReturnLineItemRequest, makeCancelReturnRequest, makeCompleteReturnRequest } from '../declarations/types-88.js';
 export { makeCreateReturnRequest } from '../declarations/types-91.js';
 export { makeDecideReturnRequest } from '../declarations/types-92.js';
-export {
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel,
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-96.js';
+export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
 export {
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel
 } from '../declarations/types-97.js';
 export { makeProcessExistingReturnLineItemRequest, makeProcessExistingReturnRequest } from '../declarations/types-98.js';
-export { makeReopenReturnRequest, makeReturnLineDecision, makeReturnLineItemRequest } from '../declarations/types-99.js';
 export {
+    makeReopenReturnRequest,
+    makeReturnLineDecision,
+    makeReturnLineItemRequest,
     makeReturnProcessDecision,
     makeReturnProcessDispositionRequest,
-    makeReturnProcessInspectionRequest,
+    makeReturnProcessInspectionRequest
+} from '../declarations/types-99.js';
+export {
     makeReturnProcessReceiptRequest,
     makeReturnProcessResolutionRequest,
     makeReturnReplacementLineItemInputBundle,

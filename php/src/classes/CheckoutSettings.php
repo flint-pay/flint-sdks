@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass $default_delivery_methods
+ * @property-read CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass|null $default_delivery_methods
  * @property-read ?int $default_expires_in_seconds
  * @property-read ?list<string> $enabled_payment_options
  * @property-read ?bool $promotion_codes_enabled
@@ -13,12 +13,12 @@ namespace Flint;
  * @property-read ?CheckoutSavedPaymentDetailsSettings $saved_payment_details
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutSettings extends Model {
-    /** @param array{'default_delivery_methods': mixed, 'default_expires_in_seconds'?: int, 'enabled_payment_options'?: list<string>, 'promotion_codes_enabled'?: bool, 'recovery_email'?: mixed, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, 'saved_payment_details'?: mixed, ...}|object $values */
+    /** @param array{'default_delivery_methods'?: mixed, 'default_expires_in_seconds'?: int, 'enabled_payment_options'?: list<string>, 'promotion_codes_enabled'?: bool, 'recovery_email'?: mixed, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, 'saved_payment_details'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSettings')); }
     /** Replaced as a whole: send every field you want to keep. Default delivery methods for checkout sessions, payment links, shops, and subscription plans and offers without their own list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it unchanged.
-     * @return CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass
+     * @return CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass|null
      */
-    public function getDefaultDeliveryMethods(): CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass { return $this->get('default_delivery_methods'); }
+    public function getDefaultDeliveryMethods(): CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass|null { return $this->get('default_delivery_methods'); }
     public function hasDefaultDeliveryMethods(): bool { return $this->has('default_delivery_methods'); }
     /** Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice checkout sessions instead use the fixed deadline of the active invoice public-link generation. Format: int64. minimum: 60. maximum: 86400.
      * @return ?int

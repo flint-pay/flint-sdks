@@ -39,8 +39,7 @@ export type {
     MerchantSignupWithAuthorizationCodesResponse,
     MerchantSignupsVerifyParams,
     MerchantSignupVersionRequestInput,
-    MerchantSignupTermsAcceptanceRequestInput,
-    MerchantSignupTermsAcceptanceRequest
+    MerchantSignupTermsAcceptanceRequestInput
 } from '../declarations/types-48.js';
 export type { RequestOptions } from '../declarations/types-67.js';
 export type {
@@ -51,7 +50,8 @@ export type {
     MerchantSignupOwner,
     MerchantSignupPermission,
     MerchantSignupTermsAcceptance,
-    MerchantSignupOwnerRequestInput
+    MerchantSignupOwnerRequestInput,
+    MerchantSignupTermsAcceptanceRequest
 } from '../declarations/types-47.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-87.js';
 export type { ClientOptions } from '../declarations/types-8.js';
@@ -65,8 +65,8 @@ export type { CreateMerchantSignupRequestInput } from '../declarations/types-12.
 export type { VerifyMerchantSignupRequestInput } from '../declarations/types-85.js';
 export type { LicenseKeyVersionRequestInput } from '../declarations/types-42.js';
 export { makeCreateMerchantSignupRequest } from '../declarations/types-90.js';
+export { makeLicenseKeyVersionRequest } from '../declarations/types-95.js';
 export {
-    makeLicenseKeyVersionRequest,
     makeMerchantSignupOwnerRequest,
     makeMerchantSignupTermsAcceptanceRequest,
     makeMerchantSignupVersionRequest,

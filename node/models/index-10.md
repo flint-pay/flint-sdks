@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateReturnReasonRequest to CreditNoteAllocationReversedMerchantEvent
+# CreateReturnReasonRequestInput to CreditNoteBalanceUpdatedInstalledMerchantsEvent
 
-- [CreateReturnReasonRequest](CreateReturnReasonRequest.md)
 - [CreateReturnReasonRequestInput](CreateReturnReasonRequestInput.md)
 - [CreateReturnReceiptRequest](CreateReturnReceiptRequest.md)
 - [CreateReturnReceiptRequestInput](CreateReturnReceiptRequestInput.md)
@@ -102,4 +101,5 @@
 - [CreditNoteAllocationResultResponse](CreditNoteAllocationResultResponse.md)
 - [CreditNoteAllocationReversedInstalledMerchantsEvent](CreditNoteAllocationReversedInstalledMerchantsEvent.md)
 - [CreditNoteAllocationReversedMerchantEvent](CreditNoteAllocationReversedMerchantEvent.md)
+- [CreditNoteBalanceUpdatedInstalledMerchantsEvent](CreditNoteBalanceUpdatedInstalledMerchantsEvent.md)
 

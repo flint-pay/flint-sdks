@@ -27,59 +27,9 @@ import type {
     GiftCardRefundProvenancePreviousAttributes
 } from './types-32.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
-import type { CreateGiftCardLoadRequestInput } from './types-11.js';
+import type { CreateGiftCardLoadRequestInput, CreateGiftCardNotificationRequestInput } from './types-11.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { CancelGiftCardNotificationRequestInput } from './types-5.js';
-/** The `external_payment` variant of `GiftCardFundingSource`. */
-export type GiftCardFundingSourceExternalPayment = ({
-    /**
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /**
-     * Your reference for the payment or import record that funded this value, such as a POS sale
-     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string;
-    /** Where the value came from. Value enum: "external_payment". */
-    "funding_source_type": "external_payment" | (string & {});
-    /**
-     * ID of the order that funded the value. Required for `flint_manual_payment` and
-     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
-     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /**
-     * ID of the manual payment on the order that funded the value. Required for
-     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
-     * "omp_01KEZF7C007J18203RBJKB9TYE".
-     */
-    "order_manual_payment_id"?: string;
-    /**
-     * The original payment for flint_payment or store_credit value. For standalone paid funding,
-     * use a captured payment intent without an order_id. Order-linked payments fund purchased
-     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Refund that issued this value. Present only when funding_source_type is store_credit.
-     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_id"?: string;
-})
-    & (({
-    /** Where the value came from. Value enum: "external_payment". */
-    "funding_source_type"?: unknown;
-    /**
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-}));
 export type GiftCardFundingSourceExternalPaymentPreviousAttributes = ({
     /**
      * ID of the customer the funding is attributed to. Required for `external_payment` and
@@ -5465,6 +5415,27 @@ export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookE
     "event_type"?: "gift_card_notification.updated";
 });
 export type GiftCardNotificationsCancelParams = (InputValue<CancelGiftCardNotificationRequestInput> | {})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardNotificationsCreateParams = (InputValue<CreateGiftCardNotificationRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with

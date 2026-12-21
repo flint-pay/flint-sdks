@@ -58,7 +58,6 @@ export type {
     FulfillmentsScheduleParams,
     FulfillmentsStartParams,
     FulfillmentsUpdateParams,
-    FulfillmentRecipient,
     FulfillmentRecipientRequestInput,
     FulfillmentSinglePackageRequestInput
 } from '../declarations/types-30.js';
@@ -70,6 +69,7 @@ export type {
     FulfillmentChargeLink,
     FulfillmentLineItem,
     FulfillmentOutcome,
+    FulfillmentRecipient,
     FulfillmentLineItemRequestInput,
     FulfillmentPackagingRequestInput,
     FulfillmentItemizedPackagesRequestInput,
@@ -145,15 +145,13 @@ export { makeCancelFulfillmentRequest, makeCompleteFulfillmentRequest } from '..
 export {
     makeCreateDeliveryFulfillmentDetails,
     makeCreateDigitalFulfillmentDetails,
-    makeCreateFulfillmentRequest
-} from '../declarations/types-89.js';
-export {
+    makeCreateFulfillmentRequest,
     makeCreateFulfillmentRequestDigital,
     makeCreateFulfillmentRequestLocalDelivery,
     makeCreateFulfillmentRequestPickup,
     makeCreateFulfillmentRequestService,
     makeCreateFulfillmentRequestShipment
-} from '../declarations/types-90.js';
+} from '../declarations/types-89.js';
 export { makeCreatePackageItemRequest, makeCreatePickupFulfillmentDetails } from '../declarations/types-91.js';
 export { makeCreateServiceFulfillmentDetails } from '../declarations/types-92.js';
 export {
@@ -184,9 +182,10 @@ export {
     makeScheduleFulfillmentRequest,
     makeSinglePackageCreateInputCreated,
     makeSinglePackageCreateInputShipped,
-    makeSinglePackageCreateRequest
+    makeSinglePackageCreateRequest,
+    makeStartFulfillmentRequest
 } from '../declarations/types-100.js';
-export { makeStartFulfillmentRequest, makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeTextModifierRequest } from '../declarations/types-101.js';
 export {
     makeUpdateDeliveryFulfillmentDetails,
     makeUpdateDigitalFulfillmentDetails,

@@ -83,16 +83,12 @@ export {
     makeReturnPolicyRevisionInputIneligible,
     makeReturnPolicyRevisionInputReturnable,
     makeReturnPolicyRevisionRequest,
-    makeReturnPolicyScopeAllRequest
-} from '../declarations/types-99.js';
-export {
+    makeReturnPolicyScopeAllRequest,
     makeReturnPolicyScopeIncludeRequest,
-    makeReturnPolicyScopeRequest,
-    makeReturnRestockingFeePolicyRequest,
-    makeReturnShippingPolicyRequest,
-    makeReturnWindowRequest
-} from '../declarations/types-100.js';
-export { makeUpdateReturnPolicyRequest } from '../declarations/types-103.js';
+    makeReturnPolicyScopeRequest
+} from '../declarations/types-99.js';
+export { makeReturnRestockingFeePolicyRequest, makeReturnShippingPolicyRequest, makeReturnWindowRequest } from '../declarations/types-100.js';
+export { makeUpdateReturnPolicyRequest } from '../declarations/types-102.js';
 export interface ReturnPoliciesResource {
     /**
  * Create a Return policy with its first revision. The policy ID is stable across revisions, and

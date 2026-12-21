@@ -1,5 +1,5 @@
 import type { DeliveryZoneConfiguration, DeliveryZoneConfigurationPreviousAttributes } from './types-26.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateDeliveryZoneRequestInput, CreateDemoSessionRequestInput, CreateDeviceRequestInput } from './types-10.js';
@@ -11,8 +11,7 @@ import type {
     ExpandedPaymentIntentSummary,
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedOrderSummaryPreviousAttributes,
-    ExpandedPaymentIntentSummaryPreviousAttributes,
-    DisputeResponseSessionStripeComponent
+    ExpandedPaymentIntentSummaryPreviousAttributes
 } from './types-28.js';
 import type { UpdateDeliveryZoneRequestInput, UpdateDeviceRequestInput } from './types-82.js';
 import type { ResponseMeta, ResetDemoSessionRequestInput } from './types-68.js';
@@ -24,84 +23,6 @@ import type { PromotionRefRequest, PromotionRefRequestInput } from './types-64.j
 import type { CompleteFulfillmentRequestInput } from './types-8.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { SplitReversalReference, SplitReversalReferencePreviousAttributes } from './types-75.js';
-export type DeliveryZoneUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryZoneConfiguration;
-            "created_at": string;
-            "current_delivery_zone_revision_id": string;
-            "delivery_zone_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryZoneConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_zone_revision_id"?: ((string) | (null));
-            "delivery_zone_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "delivery_zone.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryZoneConfiguration;
-            "created_at": string;
-            "current_delivery_zone_revision_id": string;
-            "delivery_zone_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "configuration"?: ((DeliveryZoneConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_delivery_zone_revision_id"?: ((string) | (null));
-            "delivery_zone_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "delivery_zone.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "delivery_zone.updated";
-});
 /**
  * The `delivery_zone.updated` webhook payload for the `installed_merchants` event source. Fields
  * shared by partner webhook payloads.
@@ -14077,4 +13998,19 @@ export type DisputeResponseSessionStripeAccountSession = {
      * "load_connect_and_initialize".
      */
     "stripe_js_call": "load_connect_and_initialize" | (string & {});
+};
+/**
+ * An embedded Stripe component to render for the dispute response session, with the payment
+ * reference to pass to it.
+ */
+export type DisputeResponseSessionStripeComponent = {
+    /** Which embedded Stripe component to render. Value enum: "payment_disputes". */
+    "component": "payment_disputes" | (string & {});
+    /**
+     * Stripe payment reference to pass to setPayment or the React payment prop: a PaymentIntent ID
+     * for an ordinary payment, or the destination payment ID (py_) for a payment with splits. This
+     * is separate from the dispute's Flint payment_intent_id. Example:
+     * "pi_3QJ9oD2eZvKYlo2C0gP8kM3L".
+     */
+    "stripe_payment_id": string;
 };

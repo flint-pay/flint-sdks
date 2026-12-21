@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# RemoveDiscountsRequestInput to ReturnInspectionCreatedMerchantEventInput
+# RememberedBuyerTokenRequestInput to ReturnInspectionCreatedInstalledMerchantsEventInput
 
+- [RememberedBuyerTokenRequestInput](RememberedBuyerTokenRequestInput.md)
 - [RemoveDiscountsRequestInput](RemoveDiscountsRequestInput.md)
 - [RemoveLicenseKeyPoolKeysRequestInput](RemoveLicenseKeyPoolKeysRequestInput.md)
 - [RemoveSubscriptionPromotionsRequestInput](RemoveSubscriptionPromotionsRequestInput.md)
@@ -101,5 +102,4 @@
 - [ReturnInspectionAcceptanceDecidedInstalledMerchantsEventInput](ReturnInspectionAcceptanceDecidedInstalledMerchantsEventInput.md)
 - [ReturnInspectionAcceptanceDecidedMerchantEventInput](ReturnInspectionAcceptanceDecidedMerchantEventInput.md)
 - [ReturnInspectionCreatedInstalledMerchantsEventInput](ReturnInspectionCreatedInstalledMerchantsEventInput.md)
-- [ReturnInspectionCreatedMerchantEventInput](ReturnInspectionCreatedMerchantEventInput.md)
 

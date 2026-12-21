@@ -1,4 +1,4 @@
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-49.js';
+import type { MoneyValueInput, MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type {
     ExpandedInvoiceSummary,
     ExpandedInvoiceSummaryPreviousAttributes,
@@ -31,19 +31,14 @@ import type {
 import type { IssueCreditNoteRequestInput, InvoicesMarkUncollectibleParams } from './types-41.js';
 import type { UpdateCreditNoteRequestInput } from './types-82.js';
 import type { Address } from './types-0.js';
-import type { CustomerOnAccount, CustomerPurchases, CustomerReceivables } from './types-18.js';
+import type {
+    CustomerOnAccount,
+    CustomerPurchases,
+    CustomerReceivables,
+    CustomerAccessLinkEmailed,
+    CustomerAccessLinkReturned
+} from './types-18.js';
 import type { MarketingConsent } from './types-45.js';
-/** Credit to apply to the invoice when issuing a credit note. */
-export type CreditNoteIssueAllocationRequest = {
-    /**
-     * Credit to apply. Omit to apply the smaller of the credit available after issue and the
-     * invoice's outstanding balance. An explicit amount must be positive, use the invoice's
-     * currency, and fit both balances. Either way, the allocation must leave the order's unpaid
-     * tip outstanding. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "amount_money"?: MoneyValue;
-};
 /** Credit to apply to the invoice when issuing a credit note. */
 export type CreditNoteIssueAllocationRequestInput = {
     /**
@@ -7511,3 +7506,39 @@ export type Customer = {
      */
     "version": number;
 };
+/**
+ * The result of creating a customer access link. A link delivery returns the single-use sign-in
+ * link. An email delivery confirms Flint queued the message and gives a masked recipient address.
+ */
+export type CustomerAccessLink = ({
+    /** Whether the credential was returned or emailed. Value enum: "link", "email". */
+    "delivery": "link" | "email" | (string & {});
+    /** When a returned link expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * What the returned or emailed link opens. New purposes may be added. Value enum:
+     * "customer_account", "payment_method_setup".
+     */
+    "purpose": "customer_account" | "payment_method_setup" | (string & {});
+    /**
+     * Masked customer address receiving the account link. No credential is returned with email
+     * delivery.
+     */
+    "recipient_email"?: string;
+    /** The return_url from the request. Null when the request omitted it. */
+    "return_url": string | null;
+    /**
+     * True when Flint accepted the email into its durable delivery queue. Provider delivery runs
+     * asynchronously. Value enum: true.
+     */
+    "sent"?: boolean;
+    /**
+     * The single-use bearer URL, present only with link delivery. Returned only to the credential
+     * that created it, and omitted when another credential replays the request. Format: uri.
+     * Example: "https://example.com/receipt".
+     */
+    "url"?: string;
+})
+    & ((Exclude<CustomerAccessLinkReturned & object, readonly unknown[]>)
+    | (Exclude<CustomerAccessLinkEmailed & object, readonly unknown[]>)
+    | (Record<string, unknown>));

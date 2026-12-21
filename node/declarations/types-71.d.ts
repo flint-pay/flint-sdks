@@ -25,6 +25,7 @@ import type {
     WebhookSnapshotReturnInspection,
     WebhookSnapshotReturnLineItem,
     WebhookSnapshotReturnReceipt,
+    WebhookSnapshotReturnResolution,
     WebhookReturnResolution
 } from './types-86.js';
 import type { InputValue } from '../runtime.js';
@@ -51,7 +52,6 @@ import type {
     ResourceReferencePreviousAttributes,
     RetryReturnResolutionRequestInput
 } from './types-68.js';
-import type { WebhookSnapshotReturnResolution } from './types-87.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
 import type { OrderCalculatedLineItemTax, OrderDraftLineItemTaxCalculationRequestModelInput } from './types-50.js';
 import type { TaxCalculationRequest } from './types-80.js';

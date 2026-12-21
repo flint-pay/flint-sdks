@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# ListReturnInspectionsResponse to LoyaltyRewardRefRequestInput
+# ListReturnLineItemsResponse to LoyaltyRewardResponse
 
-- [ListReturnInspectionsResponse](ListReturnInspectionsResponse.md)
 - [ListReturnLineItemsResponse](ListReturnLineItemsResponse.md)
 - [ListReturnPoliciesResponse](ListReturnPoliciesResponse.md)
 - [ListReturnPolicyRevisionsResponse](ListReturnPolicyRevisionsResponse.md)
@@ -102,4 +101,5 @@
 - [LoyaltyRewardPreviewResponse](LoyaltyRewardPreviewResponse.md)
 - [LoyaltyRewardRefRequest](LoyaltyRewardRefRequest.md)
 - [LoyaltyRewardRefRequestInput](LoyaltyRewardRefRequestInput.md)
+- [LoyaltyRewardResponse](LoyaltyRewardResponse.md)
 

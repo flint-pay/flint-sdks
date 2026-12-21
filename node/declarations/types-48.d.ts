@@ -1,5 +1,5 @@
+import type { MerchantSignupTermsAcceptanceRequest, MerchantSignup, MerchantReadinessPreviousAttributes } from './types-47.js';
 import type { LicenseKeyVersionRequestInput } from './types-42.js';
-import type { MerchantSignup, MerchantReadinessPreviousAttributes } from './types-47.js';
 import type { ResponseMeta, ReturnActor } from './types-68.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateMerchantSignupRequestInput, CreateModifierGroupRequestInput } from './types-12.js';
@@ -14,24 +14,6 @@ import type { WebhookMerchant } from './types-86.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-49.js';
 import type { TextModifierConfig, TextModifierConfigPreviousAttributes } from './types-81.js';
 import type { DisputesAcceptParams } from './types-28.js';
-/**
- * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
- * The platform terms oblige you to show it and to report real values.
- */
-export type MerchantSignupTermsAcceptanceRequest = {
-    /**
-     * The owner's browser IP address, IPv4 or IPv6. Request logs redact it. minLength: 2.
-     * maxLength: 64.
-     */
-    "ip_address": string;
-    /** Must equal the signup's `merchant_terms.version`. minLength: 1. */
-    "merchant_terms_version": string;
-    /**
-     * The owner's browser user agent, 1 to 1,024 characters. Request logs redact it. minLength: 1.
-     * maxLength: 1024.
-     */
-    "user_agent": string;
-};
 /**
  * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
  * The platform terms oblige you to show it and to report real values.
@@ -7338,4 +7320,22 @@ export type ModifierSetPreviousAttributes = {
      * anyOf[2] (Value): null.
      */
     "version"?: ((number) | (null));
+};
+/** A response containing `ModifierSet` data. */
+export type ModifierSetResponse = {
+    /**
+     * The modifier set returned by this operation. A reusable collection of customization groups.
+     */
+    "data": ModifierSet;
+    /**
+     * Response metadata, including API version, trace identifier, and warnings when present.
+     * Metadata returned with a response: the `api_version`, `trace_id`, whether an idempotent
+     * request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting Flint support. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
 };

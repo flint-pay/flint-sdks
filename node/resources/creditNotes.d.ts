@@ -196,8 +196,7 @@ export {
 export { makeIssueCreditNoteRequest } from '../declarations/types-95.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export { makeResourceVersionRequest } from '../declarations/types-99.js';
-export { makeTextModifierRequest } from '../declarations/types-101.js';
-export { makeUpdateCreditNoteRequest } from '../declarations/types-102.js';
+export { makeTextModifierRequest, makeUpdateCreditNoteRequest } from '../declarations/types-101.js';
 export interface CreditNotesResource {
     /**
  * Creates a draft credit note against an invoice that has been issued and not voided. Include

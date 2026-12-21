@@ -1,11 +1,4 @@
-import type {
-    ModifierSet,
-    MerchantWebhookEnvelope,
-    MetadataMap,
-    ModifierSetGroup,
-    ModifierSetGroupPreviousAttributes
-} from './types-48.js';
-import type { ResponseMeta, ResponseWarning, ResourceReference, ResourceReferencePreviousAttributes } from './types-68.js';
+import type { MerchantWebhookEnvelope, MetadataMap, ModifierSetGroup, ModifierSetGroupPreviousAttributes } from './types-48.js';
 import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { InputValue } from '../runtime.js';
 import type {
@@ -15,6 +8,7 @@ import type {
 } from './types-13.js';
 import type { DisputesAcceptParams } from './types-28.js';
 import type { UpdateModifierSetRequestInput, UpdateNotificationContactRequestInput } from './types-83.js';
+import type { ResponseWarning, ResourceReference, ResourceReferencePreviousAttributes, ResponseMeta } from './types-68.js';
 import type {
     ReadinessMerchantAccountSession,
     ReadinessMerchantAccountSessionPreviousAttributes,
@@ -22,24 +16,6 @@ import type {
 } from './types-65.js';
 import type { SendNotificationContactConfirmationRequestInput } from './types-73.js';
 import type { CLIDeviceRequestInput, CLIContextsRequestInput, CLIReauthorizeRequestInput } from './types-5.js';
-/** A response containing `ModifierSet` data. */
-export type ModifierSetResponse = {
-    /**
-     * The modifier set returned by this operation. A reusable collection of customization groups.
-     */
-    "data": ModifierSet;
-    /**
-     * Response metadata, including API version, trace identifier, and warnings when present.
-     * Metadata returned with a response: the `api_version`, `trace_id`, whether an idempotent
-     * request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting Flint support. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
 export type ModifierSetUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -3869,4 +3845,22 @@ export type OnboardingState = {
      * "needs_input".
      */
     "status": "complete" | "waiting_for_review" | "needs_external_action" | "needs_input" | (string & {});
+};
+/** A response containing `OnboardingState` data. */
+export type OnboardingStateResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A merchant's onboarding
+     * status, profile, next step, requested capabilities, and whether an API key can be issued.
+     */
+    "data": OnboardingState;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
 };

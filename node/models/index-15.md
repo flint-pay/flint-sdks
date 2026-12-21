@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# DeliveryQuoteResponse to DeliveryTieredPricingStrategyInputQuantityOrMoneyInput
+# DeliveryRadiusCondition to DeliveryTieredPricingStrategyInputWeightInput
 
-- [DeliveryQuoteResponse](DeliveryQuoteResponse.md)
 - [DeliveryRadiusCondition](DeliveryRadiusCondition.md)
 - [DeliveryRadiusConditionPreviousAttributes](DeliveryRadiusConditionPreviousAttributes.md)
 - [DeliveryRadiusConditionRequestInput](DeliveryRadiusConditionRequestInput.md)
@@ -102,4 +101,5 @@
 - [DeliveryStateConditionRequestInput](DeliveryStateConditionRequestInput.md)
 - [DeliveryTieredPricingStrategy](DeliveryTieredPricingStrategy.md)
 - [DeliveryTieredPricingStrategyInputQuantityOrMoneyInput](DeliveryTieredPricingStrategyInputQuantityOrMoneyInput.md)
+- [DeliveryTieredPricingStrategyInputWeightInput](DeliveryTieredPricingStrategyInputWeightInput.md)
 

@@ -1,3 +1,4 @@
+import type { CustomerAccessLink, Customer } from './types-17.js';
 import type { ResponseMeta, ReturnActor, ResolveCustomerDeletionRequestInput } from './types-68.js';
 import type { BuyerCapabilities, BuyerCapabilitiesRequestInput } from './types-2.js';
 import type { Address } from './types-0.js';
@@ -14,46 +15,9 @@ import type {
     CreateCustomerSessionRequestInput
 } from './types-10.js';
 import type { ImportEntryRejection, ImportEntryRejectionInput } from './types-33.js';
-import type { Customer } from './types-17.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-49.js';
 import type { RefreshCustomerSessionRequestInput } from './types-66.js';
 import type { CustomerTaxExemptionCoverageStates } from './types-19.js';
-/**
- * The result of creating a customer access link. A link delivery returns the single-use sign-in
- * link. An email delivery confirms Flint queued the message and gives a masked recipient address.
- */
-export type CustomerAccessLink = ({
-    /** Whether the credential was returned or emailed. Value enum: "link", "email". */
-    "delivery": "link" | "email" | (string & {});
-    /** When a returned link expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * What the returned or emailed link opens. New purposes may be added. Value enum:
-     * "customer_account", "payment_method_setup".
-     */
-    "purpose": "customer_account" | "payment_method_setup" | (string & {});
-    /**
-     * Masked customer address receiving the account link. No credential is returned with email
-     * delivery.
-     */
-    "recipient_email"?: string;
-    /** The return_url from the request. Null when the request omitted it. */
-    "return_url": string | null;
-    /**
-     * True when Flint accepted the email into its durable delivery queue. Provider delivery runs
-     * asynchronously. Value enum: true.
-     */
-    "sent"?: boolean;
-    /**
-     * The single-use bearer URL, present only with link delivery. Returned only to the credential
-     * that created it, and omitted when another credential replays the request. Format: uri.
-     * Example: "https://example.com/receipt".
-     */
-    "url"?: string;
-})
-    & ((Exclude<CustomerAccessLinkReturned & object, readonly unknown[]>)
-    | (Exclude<CustomerAccessLinkEmailed & object, readonly unknown[]>)
-    | (Record<string, unknown>));
 /**
  * The result of creating a customer access link. A link delivery returns the single-use sign-in
  * link. An email delivery confirms Flint queued the message and gives a masked recipient address.
@@ -4075,3 +4039,93 @@ export type CustomerTaxExemptionCoverageAllStates = ({
     /** Value enum: "all_states". */
     "type"?: "all_states" | (string & {});
 }));
+export type CustomerTaxExemptionCoverageAllStatesPreviousAttributes = ({
+    /**
+     * Country covered by this exemption. Only US is accepted. Uses ISO 3166-1 alpha-2 country
+     * codes. Value enum: "US". anyOf[1] (Value): string. Country covered by this exemption. Only
+     * US is accepted. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern:
+     * ^[A-Z]{2}$. Example: "US". Value enum: "US". anyOf[2] (Value): null.
+     */
+    "country"?: (("US" | (string & {})) | (null));
+    /**
+     * US postal state codes or DC. Required for states and forbidden for all_states. [] enum:
+     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN",
+     * "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
+     * "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT",
+     * "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of string. US postal state codes
+     * or DC. Required for states and forbidden for all_states. minItems: 1. maxItems: 60.
+     * uniqueItems: true. [] enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
+     * "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
+     * "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
+     * string. Value enum: "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+     * "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+     * "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+     * "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): null.
+     */
+    "states"?: ((Array<"AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DE"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "MT"
+        | "NE"
+        | "NV"
+        | "NH"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "OR"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY"
+        | (string & {})>)
+        | (null));
+    /**
+     * Choose all_states or states explicitly. Value enum: "all_states". anyOf[1] (Value): string.
+     * Choose all_states or states explicitly. Value enum: "all_states". anyOf[2] (Value): null.
+     */
+    "type"?: (("all_states" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Value enum: "all_states". anyOf[1] (Value): string. Value enum: "all_states". anyOf[2]
+     * (Value): null.
+     */
+    "type"?: (("all_states" | (string & {})) | (null));
+});

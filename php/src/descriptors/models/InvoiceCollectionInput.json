@@ -1,1 +1,1 @@
-{"shared":"InvoiceCollection","dependencies":["InvoiceCollection","InvoicePaymentOptionLimit","InvoicePaymentPolicy","MoneyValue","SharedCodec1653","SharedCodec1654","SharedCodec1655","SharedCodec1656","SharedCodec1657","SharedCodec1658","SharedCodec1659"]}
+{"shared":"InvoiceCollection","dependencies":["InvoiceCollection","InvoicePaymentOptionLimit","InvoicePaymentPolicy","MoneyValue","SharedCodec1652","SharedCodec1653","SharedCodec1654","SharedCodec1655","SharedCodec1656","SharedCodec1657","SharedCodec1658"]}

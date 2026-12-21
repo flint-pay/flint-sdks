@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleDueWriteInvoiceDueDate to ListReturnDispositionsResponse
+# InvoiceScheduleDueWriteInvoiceDueDateInput to ListReturnInspectionsResponse
 
-- [InvoiceScheduleDueWriteInvoiceDueDate](InvoiceScheduleDueWriteInvoiceDueDate.md)
 - [InvoiceScheduleDueWriteInvoiceDueDateInput](InvoiceScheduleDueWriteInvoiceDueDateInput.md)
 - [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
 - [InvoiceScheduleEntryPreviousAttributes](InvoiceScheduleEntryPreviousAttributes.md)
@@ -102,4 +101,5 @@
 - [LinkCustomerGuestPurchasesRequestInput](LinkCustomerGuestPurchasesRequestInput.md)
 - [ListReturnActivitiesResponse](ListReturnActivitiesResponse.md)
 - [ListReturnDispositionsResponse](ListReturnDispositionsResponse.md)
+- [ListReturnInspectionsResponse](ListReturnInspectionsResponse.md)
 

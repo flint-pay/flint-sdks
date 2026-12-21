@@ -1,12 +1,3 @@
-import type {
-    ConfirmEmailChangeRequest,
-    CheckoutTipConfig,
-    CheckoutTipConfigRequestInput,
-    CheckoutTaxConfig,
-    CheckoutTaxConfigRequestInput,
-    CheckoutSubscriptionTermsRequest,
-    CheckoutSubscriptionTermsRequestInput
-} from './types-8.js';
 import type { PaymentSourceCredential, PaymentSourceCredentialInput } from './types-59.js';
 import type { PaymentIntentWithAction } from './types-57.js';
 import type { ResponseMeta } from './types-68.js';
@@ -42,12 +33,18 @@ import type {
     CheckoutBuyerFieldsRequestInput,
     CheckoutCustomTextWriteConfigInput
 } from './types-6.js';
+import type {
+    CheckoutTipConfig,
+    CheckoutTipConfigRequestInput,
+    CheckoutTaxConfig,
+    CheckoutTaxConfigRequestInput,
+    CheckoutSubscriptionTermsRequest,
+    CheckoutSubscriptionTermsRequestInput
+} from './types-8.js';
 import type { CustomFieldRequest, CustomFieldRequestInput } from './types-17.js';
 import type { LegalSettings } from './types-41.js';
 import type { PlatformFeeRequest, PlatformFeeRuleRequest, PlatformFeeRequestInput, PlatformFeeRuleRequestInput } from './types-61.js';
 import type { ThemeConfig, ThemeConfigRequestInput } from './types-81.js';
-/** The request body for: Confirm an email change. */
-export type ConfirmEmailChangeRequestInput = ConfirmEmailChangeRequest;
 /** The request body for: Confirm payment intent. */
 export type ConfirmPaymentIntentRequest = ({
     /**
@@ -5637,3 +5634,16 @@ export type CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequestInput 
 })
     & ((Exclude<CreateCheckoutSessionUseSavedPaymentMethodsByEmailRequestInput & object, readonly unknown[]>)
     | (Exclude<CreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequestInput & object, readonly unknown[]>));
+/** The request body for: Allocate credit note. */
+export type CreateCreditNoteAllocationRequest = {
+    /**
+     * Credit to apply, no more than the credit note's available_money or the invoice's outstanding
+     * balance. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Credit note version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
+     * int64. minimum: 1.
+     */
+    "expected_credit_note_version"?: number;
+};

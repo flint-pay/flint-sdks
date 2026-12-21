@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# TestClockResponseInput to UpdatePromotionRequestInput
+# TestClockReadyEventInput to UpdatePromotionCodeRequestInput
 
+- [TestClockReadyEventInput](TestClockReadyEventInput.md)
 - [TestClockResponseInput](TestClockResponseInput.md)
 - [TextModifierConfigInput](TextModifierConfigInput.md)
 - [TextModifierConfigPatchRequestInput](TextModifierConfigPatchRequestInput.md)
@@ -101,5 +102,4 @@
 - [UpdateProductRequestInput](UpdateProductRequestInput.md)
 - [UpdateProductVariantRequestInput](UpdateProductVariantRequestInput.md)
 - [UpdatePromotionCodeRequestInput](UpdatePromotionCodeRequestInput.md)
-- [UpdatePromotionRequestInput](UpdatePromotionRequestInput.md)
 

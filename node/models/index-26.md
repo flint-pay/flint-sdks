@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# ModifierGroupResponse to OrderDeliveryDestinationRecipientPreviousAttributes
+# ModifierGroupUpdatedInstalledMerchantsEvent to OrderDeliveryDestinationRecipientRequest
 
-- [ModifierGroupResponse](ModifierGroupResponse.md)
 - [ModifierGroupUpdatedInstalledMerchantsEvent](ModifierGroupUpdatedInstalledMerchantsEvent.md)
 - [ModifierGroupUpdatedMerchantEvent](ModifierGroupUpdatedMerchantEvent.md)
 - [ModifierOverride](ModifierOverride.md)
@@ -102,4 +101,5 @@
 - [OrderDeliveryDestinationPreviousAttributes](OrderDeliveryDestinationPreviousAttributes.md)
 - [OrderDeliveryDestinationRecipient](OrderDeliveryDestinationRecipient.md)
 - [OrderDeliveryDestinationRecipientPreviousAttributes](OrderDeliveryDestinationRecipientPreviousAttributes.md)
+- [OrderDeliveryDestinationRecipientRequest](OrderDeliveryDestinationRecipientRequest.md)
 

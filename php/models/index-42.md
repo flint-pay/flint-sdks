@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodDomainListResponse to ApiKeyUpdatedEvent
+# PayoutListResponse to CustomerDeletionRequestCreatedEvent
 
-- [PaymentMethodDomainListResponse](PaymentMethodDomainListResponse.md)
-- [PaymentMethodListResponse](PaymentMethodListResponse.md)
-- [PaymentReviewListResponse](PaymentReviewListResponse.md)
-- [PaymentSplitListResponse](PaymentSplitListResponse.md)
-- [PayoutDestinationListResponse](PayoutDestinationListResponse.md)
 - [PayoutListResponse](PayoutListResponse.md)
 - [PlatformFeeBalanceListResponse](PlatformFeeBalanceListResponse.md)
 - [PlatformFeeBalanceTransactionListResponse](PlatformFeeBalanceTransactionListResponse.md)
@@ -102,4 +97,9 @@
 - [ApiKeyCreatedEvent](ApiKeyCreatedEvent.md)
 - [ApiKeyRevokedEvent](ApiKeyRevokedEvent.md)
 - [ApiKeyUpdatedEvent](ApiKeyUpdatedEvent.md)
+- [CheckoutSessionPlacedEvent](CheckoutSessionPlacedEvent.md)
+- [CustomDomainArchivedEvent](CustomDomainArchivedEvent.md)
+- [CustomDomainUpdatedEvent](CustomDomainUpdatedEvent.md)
+- [CustomerDeletionRequestCompletedEvent](CustomerDeletionRequestCompletedEvent.md)
+- [CustomerDeletionRequestCreatedEvent](CustomerDeletionRequestCreatedEvent.md)
 

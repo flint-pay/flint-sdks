@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# SubscriptionDeliveryPreviousAttributesInput to SubscriptionRenewalResultResponseInput
+# SubscriptionDeliveryPauseUpcomingMerchantEventInput to SubscriptionRenewalResultInput
 
+- [SubscriptionDeliveryPauseUpcomingMerchantEventInput](SubscriptionDeliveryPauseUpcomingMerchantEventInput.md)
 - [SubscriptionDeliveryPreviousAttributesInput](SubscriptionDeliveryPreviousAttributesInput.md)
 - [SubscriptionDeliveryRequestInput](SubscriptionDeliveryRequestInput.md)
 - [SubscriptionDeliveryUpdatedInstalledMerchantsEventInput](SubscriptionDeliveryUpdatedInstalledMerchantsEventInput.md)
@@ -101,5 +102,4 @@
 - [SubscriptionRenewalEstimateLineItemInput](SubscriptionRenewalEstimateLineItemInput.md)
 - [SubscriptionRenewalPreviewInput](SubscriptionRenewalPreviewInput.md)
 - [SubscriptionRenewalResultInput](SubscriptionRenewalResultInput.md)
-- [SubscriptionRenewalResultResponseInput](SubscriptionRenewalResultResponseInput.md)
 

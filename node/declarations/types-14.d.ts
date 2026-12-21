@@ -1,8 +1,8 @@
-import type { MetadataMap, MetadataRequestInput } from './types-48.js';
-import type { MoneyValue, MoneyValueInput } from './types-49.js';
+import type { MetadataRequestInput, MetadataMap } from './types-48.js';
+import type { MoneyValueInput, MoneyValue } from './types-49.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
+import type { PriceListPriceRequest, PriceList, PriceListPriceAddition } from './types-61.js';
 import type {
-    PriceListPriceRequest,
     PriceListPriceRequestInput,
     PricePreviewLineRequest,
     PricePreviewLineRequestInput,
@@ -10,7 +10,6 @@ import type {
     ProductImportEntryRequestInput
 } from './types-62.js';
 import type { ResponseMeta } from './types-68.js';
-import type { PriceList, PriceListPriceAddition } from './types-61.js';
 import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type {
     ProductVariantRequest,
@@ -33,7 +32,6 @@ import type {
 import type {
     CreateSmartReaderRequest,
     CreateSmartReaderRequestInput,
-    CreateReturnPreviewRequestEligibility,
     CreateReturnPreviewRequestResolution,
     CreateReturnResolutionPreviewRequest
 } from './types-15.js';
@@ -62,45 +60,6 @@ import type {
 import type { ReturnSourceSystemRequest, ReturnSourceSystemRequestInput } from './types-72.js';
 import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-70.js';
 import type { ReturnResolutionPreview } from './types-71.js';
-/** The request body for: Create a payout. */
-export type CreatePayoutRequest = {
-    /**
-     * Amount to send, above zero. It can't exceed what one balance source has in
-     * available_by_source_type. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Balance source this payout draws from. Flint chooses the source when omitted. Value enum:
-     * "card", "bank_account".
-     */
-    "balance_source_type"?: "card" | "bank_account" | (string & {});
-    /** Your description of the payout, returned on the payout. minLength: 1. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /** Only `standard`. Flint doesn't offer instant payouts. Value enum: "standard". */
-    "method"?: "standard" | (string & {});
-    /**
-     * Destination to pay. It must be active and in the payout's currency. Omit it to pay the
-     * currency's default destination. minLength: 1. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
-     */
-    "payout_destination_id"?: string;
-    /** Text shown on your bank statement for this deposit, 22 characters or fewer. minLength: 1. */
-    "statement_descriptor"?: string;
-};
 /** The request body for: Create a payout. */
 export type CreatePayoutRequestInput = {
     /**
@@ -4189,3 +4148,28 @@ export type CreateReturnPreviewRequest = ({
     & ((Exclude<CreateReturnPreviewRequestEligibility & object, readonly unknown[]>)
     | (Exclude<CreateReturnPreviewRequestResolution & object, readonly unknown[]>)
     | (Record<string, unknown>));
+/** The `eligibility` variant of `CreateReturnPreviewRequest`. */
+export type CreateReturnPreviewRequestEligibility = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility": CreateReturnEligibilityPreviewRequest;
+    /** Which preview to run. Value enum: "eligibility". */
+    "mode": "eligibility" | (string & {});
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
+     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
+     * replacement, no monetary action, or correction.
+     */
+    "resolution"?: CreateReturnResolutionPreviewRequest;
+})
+    & (({
+    /** Which preview to run. Value enum: "eligibility". */
+    "mode": unknown;
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
+     * items of an order can be returned, given an order and a selection.
+     */
+    "eligibility": CreateReturnEligibilityPreviewRequest;
+}));

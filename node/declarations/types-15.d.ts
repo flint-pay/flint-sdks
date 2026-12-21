@@ -1,6 +1,6 @@
 import type {
-    CreateReturnEligibilityPreviewRequest,
     CreateReturnEligibilityPreviewRequestInput,
+    CreateReturnEligibilityPreviewRequest,
     CreateReturnPreviewData
 } from './types-14.js';
 import type { ResponseMeta } from './types-68.js';
@@ -50,32 +50,9 @@ import type { ImageRequest, ImageRequestInput } from './types-33.js';
 import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-36.js';
 import type { LegalSettings } from './types-41.js';
 import type { ShopListingRequest, ShopListingRequestInput } from './types-74.js';
-import type { SubscriptionIntervalOption, SubscriptionIntervalOptionRequestInput } from './types-77.js';
-/** The `eligibility` variant of `CreateReturnPreviewRequest`. */
-export type CreateReturnPreviewRequestEligibility = ({
-    /**
-     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
-     * items of an order can be returned, given an order and a selection.
-     */
-    "eligibility": CreateReturnEligibilityPreviewRequest;
-    /** Which preview to run. Value enum: "eligibility". */
-    "mode": "eligibility" | (string & {});
-    /**
-     * The priced resolution. Present when `mode` is `resolution`. A request to preview the amounts
-     * of a return resolution for a return, selected by `resolution_type`: refund, exchange,
-     * replacement, no monetary action, or correction.
-     */
-    "resolution"?: CreateReturnResolutionPreviewRequest;
-})
-    & (({
-    /** Which preview to run. Value enum: "eligibility". */
-    "mode": unknown;
-    /**
-     * The eligibility check. Present when `mode` is `eligibility`. A request to preview which
-     * items of an order can be returned, given an order and a selection.
-     */
-    "eligibility": CreateReturnEligibilityPreviewRequest;
-}));
+import type { SubscriptionIntervalOption, SubscriptionIntervalOptionRequestInput, SubscriptionEndAfterCycles } from './types-77.js';
+import type { MoneyValue } from './types-49.js';
+import type { SubscriptionPlanChangeOption, SubscriptionPlanLineItemRequest } from './types-78.js';
 /** The `eligibility` variant of `CreateReturnPreviewRequest`. */
 export type CreateReturnPreviewRequestEligibilityInput = ({
     /**
@@ -3648,4 +3625,155 @@ export type CreateSubscriptionOfferRequestInput = {
      * "var_01KEZF7C004GSH2KT8CNYVMHGX".
      */
     "variant_ids"?: Array<string>;
+};
+/** The request body for: Create subscription plan. */
+export type CreateSubscriptionPlanRequest = {
+    /**
+     * Unit of the plan's default billing period. Read with `billing_interval_count`: monthly with
+     * a count of 3 bills every three months. Add other choices with `billing_interval_options`.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /**
+     * Number of `billing_interval` units between charges on the plan's default pair, up to 365.
+     * Format: int32.
+     */
+    "billing_interval_count": number;
+    /**
+     * Offered billing interval and count pairs, including the plan's default pair. Prices of lines
+     * that ship are per delivery. Each option charges for all deliveries in its period. Use
+     * separate plans or promotions for different prices per interval. maxItems: 12. uniqueItems:
+     * true. [] (Value): {@link SubscriptionIntervalOption}. A billing interval, such as every 2
+     * months, that a plan, offer, or subscription lets buyers choose. Prices of lines that ship
+     * are per delivery, and each option charges for all deliveries in its period. Without a
+     * delivery cadence there is one delivery per period, so every option bills the same line
+     * prices once per period. With a delivery cadence, a longer period bills more deliveries of
+     * the lines that ship; other lines bill once per period. For a different price per interval
+     * with no delivery cadence, create separate plans.
+     */
+    "billing_interval_options"?: Array<SubscriptionIntervalOption>;
+    /**
+     * A commitment period you agree with the buyer, 1 to 120 months. Flint shows it at checkout
+     * and records it on each new subscription (contract_start_at, contract_end_at). Flint does not
+     * stop the buyer from canceling earlier. Format: int32. minimum: 1. maximum: 120.
+     */
+    "contract_term_months"?: number;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency": string;
+    /**
+     * Delivery cadence, set together with delivery_interval_count. Null when no separate delivery
+     * cadence is set; one delivery is made per billing period. Each billing option must be a whole
+     * multiple in the same unit family (days/weeks or months/years), with 1 to 24 deliveries per
+     * period. Existing subscriptions keep their frozen cadence. Omit both fields on PATCH to keep
+     * the cadence; send both as null to clear it. Value enum: "daily", "weekly", "monthly",
+     * "yearly", null.
+     */
+    "delivery_interval"?: "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
+    /**
+     * Positive number of delivery intervals between deliveries. Set or clear together with
+     * delivery_interval. Null when no separate delivery cadence is set; one delivery is made per
+     * billing period. Format: int32. minimum: 1.
+     */
+    "delivery_interval_count"?: number | null;
+    /** Description of the plan, up to 2,048 characters. Omit for none. minLength: 1. */
+    "description"?: string;
+    /**
+     * A fee you agree the buyer owes for canceling before the contract term ends. Flint shows it
+     * at checkout and records it on each new subscription, but never charges it. To collect it,
+     * charge the buyer yourself, for example with an order on their saved payment method. Requires
+     * contract_term_months. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "early_termination_fee_money"?: MoneyValue;
+    /**
+     * Default automatic end for new subscriptions. Counts charged billing cycles, from 1 to 1200.
+     * Send null for no automatic end. Existing subscriptions keep their recorded condition. Null
+     * when no default automatic end is set. anyOf[1] (Value): {@link SubscriptionEndAfterCycles}.
+     * A subscription automatic end measured by the total number of charged billing cycles.
+     * anyOf[2] (Value): null.
+     */
+    "end_after"?: ((SubscriptionEndAfterCycles) | (null));
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Whether checkout buyers can name a gift recipient. Checkout sessions freeze it when they are
+     * created. Defaults to false. You can set gift_recipient on a subscription through the API
+     * either way.
+     */
+    "gifts_enabled"?: boolean;
+    /**
+     * The complete desired gallery in display order. The first image is primary. Send [] to clear
+     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
+     * by `source_url`, with optional `alt` text and external reference.
+     */
+    "images"?: Array<ImageRequest>;
+    /**
+     * Where tracked demand from this plan is routed: a fixed Location, an allocation policy, or an
+     * immutable policy revision. When omitted for tracked demand, Flint stores
+     * settings.inventory.default_routing_source if set. Otherwise, Flint uses the active Location
+     * in the current environment that has had inventory allocation enabled the longest. The plan
+     * resolves that fallback again each time it is used. If no Location is eligible, send a
+     * routing source or configure the merchant default. New subscriptions and payment links for
+     * the plan copy an explicit or stored default source, unless the payment link sends its own.
+     * Where you want inventory routed from: a fixed Location, an inventory allocation policy, or
+     * one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    /**
+     * The lines a subscription on this plan bills each period. At least one. Each line sells a
+     * catalog variant, a catalog bundle, or a custom item you price yourself. minItems: 1. []
+     * (Value): {@link SubscriptionPlanLineItemRequest}. A line item to put on a new subscription
+     * plan, from a variant, a bundle, or a custom name and price.
+     */
+    "line_items": Array<SubscriptionPlanLineItemRequest>;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Name of the plan. Buyers see it at checkout and on their subscription. Required, and can't
+     * be empty. Surrounding whitespace is trimmed before length validation. A supplied value
+     * cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Plans subscribers may switch to, in display order, with the billing timing for each target.
+     * Empty means plan changes are off. Omission on PATCH keeps the options; an array replaces
+     * them and requires expected_version. Send [] to clear. Null is invalid. maxItems: 25. []
+     * (Value): {@link SubscriptionPlanChangeOption}. A target plan subscribers may switch to and
+     * the billing timing for that change.
+     */
+    "plan_change_options"?: Array<SubscriptionPlanChangeOption>;
+    /**
+     * One-time fee charged with the first payment of a new subscription, except one that continues
+     * an imported paid period. Must be above zero and in the plan's currency. Omit for no setup
+     * fee. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "setup_fee_money"?: MoneyValue;
+    /**
+     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
+     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
+     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Default: "active". Value
+     * enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * IDs of the delivery methods a subscriber can choose for this plan's lines that ship. Omit to
+     * use the delivery methods in your checkout settings. [] (Value): string. minLength: 1.
+     * Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "subscription_delivery_method_ids"?: Array<string>;
+    /**
+     * Days of free trial before the first charge, from 0 to 365; 0 means no trial. Not allowed on
+     * plans with lines that ship. Format: int32. minimum: 0. maximum: 365.
+     */
+    "trial_period_days"?: number;
 };

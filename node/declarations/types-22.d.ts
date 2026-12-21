@@ -1,5 +1,6 @@
 import type {
     DeliveryMethodOriginSelectorAllocatedOriginGroupPreviousAttributes,
+    DeliveryMethodOriginSelectorFixedLocationPreviousAttributes,
     DeliveryMethod,
     DeliveryMethodConfiguration,
     DeliveryMethodConfigurationPreviousAttributes,
@@ -8,7 +9,6 @@ import type {
     DeliveryLocationSummaryResource,
     DeliveryLocationSummaryResourcePreviousAttributes,
     DeliveryMerchantDiagnostic,
-    DeliveryExternalPricingStrategy,
     DeliveryFixedPricingStrategy,
     DeliveryExternalPricingStrategyPreviousAttributes,
     DeliveryFixedPricingStrategyPreviousAttributes
@@ -57,53 +57,10 @@ import type {
     DeliveryEligibilityExpressionRequestInput,
     DeliveryEligibilityExpressionPreviousAttributes,
     DeliveryCalculatedPricingStrategy,
+    DeliveryExternalPricingStrategy,
     DeliveryCalculatedPricingStrategyPreviousAttributes
 } from './types-20.js';
-import type {
-    DeliveryPricingStrategyCallerSupplied,
-    DeliveryPricingStrategyFixed,
-    DeliveryPricingStrategyRateTable,
-    DeliveryPricingStrategyTiered
-} from './types-23.js';
-export type DeliveryMethodOriginSelectorFixedLocationPreviousAttributes = ({
-    /**
-     * ID of the delivery location set that names the Locations in the group. anyOf[1] (Value):
-     * string. ID of the delivery location set that names the Locations in the group. Example:
-     * "dls_01KEZF7C00C4WWN7RYTRF55C4H". anyOf[2] (Value): null.
-     */
-    "delivery_location_set_id"?: ((string) | (null));
-    /**
-     * ID of the location set revision in effect for this method revision. anyOf[1] (Value):
-     * string. ID of the location set revision in effect for this method revision. Example:
-     * "dlsr_01KEZF7C00HN2NT80H5VNQSVFJ". anyOf[2] (Value): null.
-     */
-    "delivery_location_set_revision_id"?: ((string) | (null));
-    /**
-     * ID of the Location delivery starts from. Required for `fixed_location` and not allowed
-     * otherwise. anyOf[1] (Value): string. ID of the Location delivery starts from. Required for
-     * `fixed_location` and not allowed otherwise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * anyOf[2] (Value): null.
-     */
-    "location_id"?: ((string) | (null));
-    /**
-     * IDs of the Locations in the group. anyOf[1] (Value): Array of string. IDs of the Locations
-     * in the group. anyOf[1][] (Value): string. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * anyOf[2] (Value): null.
-     */
-    "location_ids"?: ((Array<string>) | (null));
-    /**
-     * Where delivery starts. Value enum: "fixed_location". anyOf[1] (Value): string. Where
-     * delivery starts. Value enum: "fixed_location". anyOf[2] (Value): null.
-     */
-    "type"?: (("fixed_location" | (string & {})) | (null));
-})
-    & ({
-    /**
-     * Where delivery starts. Value enum: "fixed_location". anyOf[1] (Value): any. Where delivery
-     * starts. Value enum: "fixed_location". anyOf[2] (Value): null.
-     */
-    "type"?: ((unknown) | (null) | (unknown));
-});
+import type { DeliveryPricingStrategyFixed, DeliveryPricingStrategyRateTable, DeliveryPricingStrategyTiered } from './types-23.js';
 /** The `allocated_origin_group` variant of `DeliveryMethodOriginSelectorInput`. */
 export type DeliveryMethodOriginSelectorInputAllocatedOriginGroup = ({
     /**
@@ -3116,3 +3073,59 @@ export type DeliveryPricingStrategyCallbackPreviousAttributes = ({
      */
     "type"?: ((unknown) | (null) | (unknown));
 });
+/** The `caller_supplied` variant of `DeliveryPricingStrategy`. */
+export type DeliveryPricingStrategyCallerSupplied = ({
+    /**
+     * Calculated pricing settings. Set only when `type` is `calculated`. Delivery pricing
+     * calculated from a base fee, distance, weight, and per-item handling, with minimum and
+     * maximum fees, by currency.
+     */
+    "calculated"?: DeliveryCalculatedPricingStrategy;
+    /**
+     * Rate callback pricing settings. Set only when `type` is `callback`. Delivery pricing that
+     * comes from outside Flint, from a delivery rate callback or the caller, bounded by minimum
+     * and maximum fees by currency.
+     */
+    "callback"?: DeliveryExternalPricingStrategy;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing that comes from outside Flint, from a delivery rate callback or the caller, bounded
+     * by minimum and maximum fees by currency.
+     */
+    "caller_supplied": DeliveryExternalPricingStrategy;
+    /**
+     * Fixed pricing settings. Set only when `type` is `fixed`. A fixed delivery price, by
+     * currency.
+     */
+    "fixed"?: DeliveryFixedPricingStrategy;
+    /**
+     * Rate table pricing settings. Set only when `type` is `rate_table`. Pricing strategy that
+     * charges the price of the first matching rate in a list of prioritized rates.
+     * `unmatched_behavior` says what happens when none match.
+     */
+    "rate_table"?: DeliveryRateTablePricingStrategy;
+    /**
+     * Tiered pricing settings. Set only when `type` is `tiered`. Pricing strategy that charges by
+     * band. The `basis` value, such as total weight or subtotal, selects a band, and `unit`
+     * applies to weight bases.
+     */
+    "tiered"?: DeliveryTieredPricingStrategy;
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied".
+     */
+    "type": "caller_supplied" | (string & {});
+})
+    & (({
+    /**
+     * How the method sets its price. Set the property named by this value. Value enum:
+     * "caller_supplied".
+     */
+    "type": unknown;
+    /**
+     * Caller-supplied pricing settings. Set only when `type` is `caller_supplied`. Delivery
+     * pricing that comes from outside Flint, from a delivery rate callback or the caller, bounded
+     * by minimum and maximum fees by currency.
+     */
+    "caller_supplied": DeliveryExternalPricingStrategy;
+}));

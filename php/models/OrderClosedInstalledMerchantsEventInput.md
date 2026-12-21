@@ -429,7 +429,7 @@ Declared alternatives: [BuyerExpandedOrderSummaryPreviousAttributesInput.fulfill
 
 anyOf variant 1: Fulfillments created for the order, each covering a set of its line items..
 
-- Value shape: Array of [WebhookSnapshotFulfillmentPreviousAttributesInput](../models/WebhookSnapshotFulfillmentPreviousAttributesInput.md#webhooksnapshotfulfillmentpreviousattributesinput). Fulfillments created for the order, each covering a set of its line items. 
+- Value shape: Array of ([WebhookSnapshotFulfillmentPreviousAttributesInput](../models/WebhookSnapshotFulfillmentPreviousAttributesInput.md#webhooksnapshotfulfillmentpreviousattributesinput) and [FulfillmentPreviousAttributesInput](../models/FulfillmentPreviousAttributesInput.md#fulfillmentpreviousattributesinput)). Fulfillments created for the order, each covering a set of its line items. 
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.fulfillments variant 2
 

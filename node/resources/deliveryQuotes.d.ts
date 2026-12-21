@@ -95,15 +95,16 @@ export {
     makeCallerSuppliedDeliveryOutcomeRequestAvailable,
     makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate,
     makeCallerSuppliedDeliveryOutcomeRequestUnavailable
-} from '../declarations/types-88.js';
+} from '../declarations/types-87.js';
 export { makeCreateCheckoutDeliveryQuoteRequest } from '../declarations/types-89.js';
 export {
     makeDeliveryAddressRequest,
     makeDeliveryBuyerLocationInputAddress,
     makeDeliveryBuyerLocationInputCoordinate,
-    makeDeliveryBuyerLocationRequest
+    makeDeliveryBuyerLocationRequest,
+    makeDeliveryCoordinateRequest
 } from '../declarations/types-92.js';
-export { makeDeliveryCoordinateRequest, makeDeliveryInventoryAssignmentRequest } from '../declarations/types-93.js';
+export { makeDeliveryInventoryAssignmentRequest } from '../declarations/types-93.js';
 export { makeDeliveryWindowRequest } from '../declarations/types-94.js';
 export { makeMoneyValue } from '../declarations/types-96.js';
 export interface DeliveryQuotesResource {

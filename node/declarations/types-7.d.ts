@@ -445,7 +445,7 @@ export type CheckoutOnAccountTerms = {
      * The PO number on the invoice this order was placed with. Null when the invoice has no PO
      * number or the order has yet to be placed.
      */
-    "po_number": string | null;
+    "po_number"?: string | null;
     /** Email address where the invoice will go. */
     "recipient_email": string;
 };
@@ -11222,7 +11222,7 @@ export type CheckoutSessionLaunch = ({
      * is settling, without advancing the session version. Value enum: "paid", "partially_paid",
      * "placed_on_account", "processing", null.
      */
-    "completion_outcome": "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
+    "completion_outcome"?: "paid" | "partially_paid" | "placed_on_account" | "processing" | null | (string & {}) | null;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
@@ -11639,7 +11639,7 @@ export type CheckoutSessionLaunch = ({
      * or version change. Subscribe to subscription.created for new links. [] (Value): string.
      * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      */
-    "subscription_ids": Array<string>;
+    "subscription_ids"?: Array<string>;
     /**
      * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
      * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".

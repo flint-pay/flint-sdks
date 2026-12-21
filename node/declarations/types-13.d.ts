@@ -1,12 +1,10 @@
-import type {
-    CreateModifierGroupRequest,
-    CreateModifierSetGroupInputExisting,
-    CreateModifierSetGroupInputInline,
-    CreateModifierSetGroupInputExistingInput,
-    CreateModifierSetGroupInputInlineInput
-} from './types-12.js';
-import type { ModifierOverride, ModifierOverrideRequestInput, MetadataMap, MetadataRequestInput } from './types-48.js';
 import type { CreateInlineModifierGroupRequestInput } from './types-11.js';
+import type {
+    CreateModifierSetGroupInputExistingInput,
+    CreateModifierSetGroupInputInlineInput,
+    CreateModifierSetGroupRequest
+} from './types-12.js';
+import type { ModifierOverrideRequestInput, MetadataMap, MetadataRequestInput } from './types-48.js';
 import type {
     LoyaltyRewardRefRequest,
     ManualDiscountRequest,
@@ -102,66 +100,6 @@ import type {
     PaymentLinkThemeConfigInput
 } from './types-58.js';
 import type { ThemeConfig } from './types-81.js';
-/**
- * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
- * chosen by `source`.
- */
-export type CreateModifierSetGroupRequest = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group"?: CreateModifierGroupRequest;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverride}. Settings for one modifier that apply only within a modifier set group,
-     * overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverride>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "existing", "inline".
-     */
-    "source": "existing" | "inline" | (string & {});
-})
-    & ((Exclude<CreateModifierSetGroupInputExisting & object, readonly unknown[]>)
-    | (Exclude<CreateModifierSetGroupInputInline & object, readonly unknown[]>)
-    | (Record<string, unknown>));
 /**
  * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
  * chosen by `source`.
@@ -4891,3 +4829,42 @@ export type CreatePaymentMethodDomainRequest = {
 };
 /** The request body for: Register payment method domain. */
 export type CreatePaymentMethodDomainRequestInput = CreatePaymentMethodDomainRequest;
+/** The request body for: Create a payout. */
+export type CreatePayoutRequest = {
+    /**
+     * Amount to send, above zero. It can't exceed what one balance source has in
+     * available_by_source_type. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Balance source this payout draws from. Flint chooses the source when omitted. Value enum:
+     * "card", "bank_account".
+     */
+    "balance_source_type"?: "card" | "bank_account" | (string & {});
+    /** Your description of the payout, returned on the payout. minLength: 1. */
+    "description"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /** Only `standard`. Flint doesn't offer instant payouts. Value enum: "standard". */
+    "method"?: "standard" | (string & {});
+    /**
+     * Destination to pay. It must be active and in the payout's currency. Omit it to pay the
+     * currency's default destination. minLength: 1. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     */
+    "payout_destination_id"?: string;
+    /** Text shown on your bank statement for this deposit, 22 characters or fewer. minLength: 1. */
+    "statement_descriptor"?: string;
+};

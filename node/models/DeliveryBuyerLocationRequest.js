@@ -1,8 +1,8 @@
-import { d9381 as c0, d9376 as c2, d9382 as c3, d9377 as c4, d9378 as c5, d9374 as c7 } from '../descriptors/data/426.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d9372 as c1, d9373 as c6 } from '../descriptors/data/425.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
-import { d9372 as d9372 } from '../descriptors/data/425.js?sdk=51bca92cafb2d397d45e383f2247f965fbaf05cba442f84d4c89b6ce34651919';
+import { d9375 as c0, d9370 as c2, d9376 as c3, d9371 as c4, d9372 as c5, d9368 as c7 } from '../descriptors/data/425.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d9366 as c1, d9367 as c6 } from '../descriptors/data/424.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
+import { d9366 as d9366 } from '../descriptors/data/424.js?sdk=a448a873065c5ac1561f0f7bb3857cdca612c76d2f2590a8daf8a66a8b582aab';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9372;
+const read = d9366;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["DeliveryAddressRequest"]:c0(),["DeliveryBuyerLocationRequest"]:c1(),["DeliveryCoordinateRequest"]:c2(),["SharedCodec861"]:c3(),["SharedCodec867"]:c4(),["SharedCodec868"]:c5(),["SharedCodec869"]:c6(),["SharedCodec870"]:c7()}); }
 export { codec as _validate };

@@ -21,29 +21,6 @@ import type { PartnerWebhookEnvelope } from './types-55.js';
 import type { ApplyInventoryCountRequestInput } from './types-0.js';
 import type { CancelInventoryCountRequestInput } from './types-5.js';
 import type { BackorderPolicy, BackorderPolicyPreviousAttributes } from './types-1.js';
-/**
- * One line of an inventory adjustment, with the item, Location, movement written, and the change
- * in on-hand and each non-sellable quantity.
- */
-export type InventoryAdjustmentLine = {
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "damaged_quantity_delta": number;
-    /** ID of the inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
-    "inventory_item_id": string;
-    /**
-     * Movement this line wrote. `null` when the line changed nothing. Example:
-     * "invm_01KEZF7C00DYPFT9PS0NZY805Z".
-     */
-    "inventory_movement_id": string | null;
-    /** ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "on_hand_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quality_control_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quarantined_quantity_delta": number;
-};
 /** A page of `InventoryAdjustment` objects. */
 export type InventoryAdjustmentListResponse = {
     /**
@@ -3360,3 +3337,4 @@ export type InventoryItemsCreateParams = (InputValue<CreateInventoryItemRequestI
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
 export type InventoryItemsDeleteParams = InventoryAllocationPoliciesDeleteParams;
+export type InventoryItemsGetParams = DisputesAcceptParams;

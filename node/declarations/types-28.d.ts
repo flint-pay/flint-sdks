@@ -16,7 +16,7 @@ import type { LookupEmailPreferencesRequestInput } from './types-43.js';
 import type { PlatformFeeCap, PlatformFeeCapPreviousAttributes } from './types-61.js';
 import type { CustomDomain } from './types-17.js';
 import type { DeliveryRevocation } from './types-25.js';
-import type { Fulfillment } from './types-29.js';
+import type { Fulfillment, FileUpload } from './types-29.js';
 import type { GiftCardRestriction } from './types-32.js';
 import type { Package } from './types-54.js';
 import type { QuotaDetails } from './types-65.js';
@@ -40,21 +40,6 @@ import type {
 } from './types-59.js';
 import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-77.js';
 import type { SubscriptionPlanLineItem, SubscriptionPlanLineItemPreviousAttributes } from './types-78.js';
-/**
- * An embedded Stripe component to render for the dispute response session, with the payment
- * reference to pass to it.
- */
-export type DisputeResponseSessionStripeComponent = {
-    /** Which embedded Stripe component to render. Value enum: "payment_disputes". */
-    "component": "payment_disputes" | (string & {});
-    /**
-     * Stripe payment reference to pass to setPayment or the React payment prop: a PaymentIntent ID
-     * for an ordinary payment, or the destination payment ID (py_) for a payment with splits. This
-     * is separate from the dispute's Flint payment_intent_id. Example:
-     * "pi_3QJ9oD2eZvKYlo2C0gP8kM3L".
-     */
-    "stripe_payment_id": string;
-};
 export type DisputeUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -8398,7 +8383,7 @@ export type ExpandedOrderSummary = {
      * When the buyer placed this order on account at checkout. Null when it was not placed on
      * account. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "placed_on_account_at": string | null;
+    "placed_on_account_at"?: string | null;
     /**
      * Order totals before accounting for collected payments and refunds. The money totals for an
      * order or invoice: subtotal, discounts, charges, tax, requested tip, and total.
@@ -10354,4 +10339,80 @@ export type FailedPaymentAttemptPreviousAttributes = {
      * order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". anyOf[2] (Value): null.
      */
     "shop_id"?: ((string) | (null));
+};
+/**
+ * An image uploaded to Flint. Create the file, PUT its bytes to upload.url with upload.headers,
+ * then complete it. Attach a ready file with images[].file_id on a catalog resource or file_id in
+ * a branding image field. A ready unattached file expires after 24 hours; attachment removes that
+ * deadline. Each upload has its own file_id, including uploads of identical bytes.
+ */
+export type File = {
+    /**
+     * The stored image media type when ready; the declared upload media type otherwise. Value
+     * enum: "image/jpeg", "image/png", "image/webp".
+     */
+    "content_type": "image/jpeg" | "image/png" | "image/webp" | (string & {});
+    /** When the upload was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * When this file expires if it stays in its current status. While awaiting_upload, equals
+     * upload.expires_at. While ready and unattached, 24 hours after processing or 7 days after its
+     * last detachment. Omitted while attached and in every other status. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+    /**
+     * A safe failure category, present only when failed. Unknown processing causes use
+     * processing_failed. Value enum: "image_unsupported", "image_too_large", "processing_failed".
+     */
+    "failure_code"?: "image_unsupported" | "image_too_large" | "processing_failed" | (string & {});
+    /**
+     * The file's stable Flint ID. pattern: ^file_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "file_01KEZF7C00BZ179303GY9R0P03".
+     */
+    "file_id": string;
+    /** The stored image height in pixels, present only when ready. Format: int32. */
+    "height"?: number;
+    /**
+     * What the image is used for. Set when the file is created. Value enum: "product",
+     * "product_variant", "bundle", "payment_link", "subscription_plan", "merchant_logo",
+     * "merchant_icon".
+     */
+    "purpose": "product"
+        | "product_variant"
+        | "bundle"
+        | "payment_link"
+        | "subscription_plan"
+        | "merchant_logo"
+        | "merchant_icon"
+        | (string & {});
+    /** The stored image size when ready; the declared upload size otherwise. Format: int64. */
+    "size_bytes": number;
+    /**
+     * Where the file is in its lifecycle. Only a `ready` file can be attached. Value enum:
+     * "awaiting_upload", "processing", "ready", "failed", "expired".
+     */
+    "status": "awaiting_upload" | "processing" | "ready" | "failed" | "expired" | (string & {});
+    /**
+     * Lifecycle actions Flint accepts now. complete is offered while awaiting_upload or processing
+     * and remains accepted for completed files, returning the completed file. It can remain
+     * available after an attachment deadline expires until Flint removes the stored file. An
+     * in-progress completion can still return a transient refusal. [] enum: "complete". []
+     * (Value): string. Value enum: "complete".
+     */
+    "supported_actions": Array<"complete" | (string & {})>;
+    /**
+     * Present only in the create response while awaiting_upload. GET never returns upload
+     * credentials. PUT bytes before upload.expires_at, then complete the file. The signed upload
+     * target for a file: the URL, HTTP method, headers to send, and when the URL expires.
+     */
+    "upload"?: FileUpload;
+    /**
+     * The canonical image URL, present when ready. It serves the image after the file is first
+     * attached. To preview before attaching, display the local image. Attach with images[].file_id
+     * or pass this URL as source_url. Format: uri. Example: "https://example.com/receipt".
+     */
+    "url"?: string;
+    /** The stored image width in pixels, present only when ready. Format: int32. */
+    "width"?: number;
 };

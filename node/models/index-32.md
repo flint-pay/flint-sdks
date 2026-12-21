@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# PayoutSettings to ProductResponse
+# PayoutSettingsAutomaticIntervalChange to ProductSales
 
-- [PayoutSettings](PayoutSettings.md)
 - [PayoutSettingsAutomaticIntervalChange](PayoutSettingsAutomaticIntervalChange.md)
 - [PayoutSettingsResponse](PayoutSettingsResponse.md)
 - [PayoutSettingsUpdatedInstalledMerchantsEvent](PayoutSettingsUpdatedInstalledMerchantsEvent.md)
@@ -102,4 +101,5 @@
 - [ProductPriceRange](ProductPriceRange.md)
 - [ProductPriceRangePreviousAttributes](ProductPriceRangePreviousAttributes.md)
 - [ProductResponse](ProductResponse.md)
+- [ProductSales](ProductSales.md)
 

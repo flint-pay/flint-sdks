@@ -78,9 +78,9 @@ export {
     makeOAuthTokenRequestAuthorizationCode,
     makeOAuthTokenRequestClientCredentials,
     makeOAuthTokenRequestDeviceCode,
-    makeOAuthTokenRequestRefreshToken
+    makeOAuthTokenRequestRefreshToken,
+    makeOAuthTokenRequestTokenExchange
 } from '../declarations/types-96.js';
-export { makeOAuthTokenRequestTokenExchange } from '../declarations/types-97.js';
 export interface OauthResource {
     /**
  * First-party public client flint-cli. Uses application/x-www-form-urlencoded and flat OAuth JSON.

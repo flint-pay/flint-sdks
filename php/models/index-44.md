@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# PlatformFeeCap to OrderLineItemRefundable
+# GiftCardFundingLossResolution to TaxJurisdiction
 
-- [PlatformFeeCap](PlatformFeeCap.md)
-- [PartnerAppPlatformProfile](PartnerAppPlatformProfile.md)
-- [PartnerApp](PartnerApp.md)
-- [GiftCardRestriction](GiftCardRestriction.md)
-- [GiftCard](GiftCard.md)
 - [GiftCardFundingLossResolution](GiftCardFundingLossResolution.md)
 - [GiftCardFundingDispute](GiftCardFundingDispute.md)
 - [GiftCardPurchaseRefundValueHold](GiftCardPurchaseRefundValueHold.md)
@@ -102,4 +97,9 @@
 - [LineItemInventorySnapshot](LineItemInventorySnapshot.md)
 - [PurchasedGiftCard](PurchasedGiftCard.md)
 - [OrderLineItemRefundable](OrderLineItemRefundable.md)
+- [SubscribedLine](SubscribedLine.md)
+- [SubscriptionIntervalOption](SubscriptionIntervalOption.md)
+- [OrderLineSubscriptionOfferDiscount](OrderLineSubscriptionOfferDiscount.md)
+- [OrderLineSubscriptionOfferSummary](OrderLineSubscriptionOfferSummary.md)
+- [TaxJurisdiction](TaxJurisdiction.md)
 

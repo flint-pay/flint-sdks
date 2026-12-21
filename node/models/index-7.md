@@ -1,8 +1,7 @@
 [Model index](../MODELS.md)
 
-# CreateDeliveryFulfillmentDetailsInput to CreateInventoryBackorderPolicyRequestInput
+# CreateDeliveryLocationSetRequest to CreateInventoryCountRequest
 
-- [CreateDeliveryFulfillmentDetailsInput](CreateDeliveryFulfillmentDetailsInput.md)
 - [CreateDeliveryLocationSetRequest](CreateDeliveryLocationSetRequest.md)
 - [CreateDeliveryLocationSetRequestInput](CreateDeliveryLocationSetRequestInput.md)
 - [CreateDeliveryMethodRequest](CreateDeliveryMethodRequest.md)
@@ -102,4 +101,5 @@
 - [CreateInventoryAllocationPolicyRequest](CreateInventoryAllocationPolicyRequest.md)
 - [CreateInventoryAllocationPolicyRequestInput](CreateInventoryAllocationPolicyRequestInput.md)
 - [CreateInventoryBackorderPolicyRequestInput](CreateInventoryBackorderPolicyRequestInput.md)
+- [CreateInventoryCountRequest](CreateInventoryCountRequest.md)
 

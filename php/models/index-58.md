@@ -1,12 +1,7 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnPreviewResponseDataResolutionResolutionReturnedTotalMoney to PromotionCode
+# BuyerReturnPreviewResponseDataResolutionResolution to Reader
 
-- [BuyerReturnPreviewResponseDataResolutionResolutionReturnedTotalMoney](BuyerReturnPreviewResponseDataResolutionResolutionReturnedTotalMoney.md)
-- [BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemPaymentIntentAmountMoney](BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemPaymentIntentAmountMoney.md)
-- [BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemPaymentIntent](BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemPaymentIntent.md)
-- [BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemptionAmountMoney](BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemptionAmountMoney.md)
-- [BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemption](BuyerReturnPreviewResponseDataResolutionResolutionTenderEstimatesItemGiftCardRedemption.md)
 - [BuyerReturnPreviewResponseDataResolutionResolution](BuyerReturnPreviewResponseDataResolutionResolution.md)
 - [BuyerReturnPreviewResponseDataResolution](BuyerReturnPreviewResponseDataResolution.md)
 - [BuyerSubscriptionPaymentRetry](BuyerSubscriptionPaymentRetry.md)
@@ -102,4 +97,9 @@
 - [PromotionApplicationMethodBuyXGetYRecurrenceForever](PromotionApplicationMethodBuyXGetYRecurrenceForever.md)
 - [PromotionApplicationMethodBuyXGetY](PromotionApplicationMethodBuyXGetY.md)
 - [PromotionCode](PromotionCode.md)
+- [PromotionCodesSummary](PromotionCodesSummary.md)
+- [PromotionSchedule](PromotionSchedule.md)
+- [Promotion](Promotion.md)
+- [ReaderConnectivity](ReaderConnectivity.md)
+- [Reader](Reader.md)
 

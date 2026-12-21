@@ -1,15 +1,7 @@
 [Model index](../MODELS.md)
 
-# RefundUpdatedMerchantEventDataPreviousAttributes to ReturnReopenedInstalledMerchantsEventDataPreviousAttributes
+# RefundUpdatedInstalledMerchantsEvent to ReturnUpdatedMerchantEvent
 
-- [RefundUpdatedMerchantEventDataPreviousAttributes](RefundUpdatedMerchantEventDataPreviousAttributes.md)
-- [RefundUpdatedMerchantEventData](RefundUpdatedMerchantEventData.md)
-- [RefundUpdatedMerchantEventRequest](RefundUpdatedMerchantEventRequest.md)
-- [RefundUpdatedMerchantEvent](RefundUpdatedMerchantEvent.md)
-- [RefundUpdatedInstalledMerchantsEventDataObject](RefundUpdatedInstalledMerchantsEventDataObject.md)
-- [RefundUpdatedInstalledMerchantsEventDataPreviousAttributes](RefundUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
-- [RefundUpdatedInstalledMerchantsEventData](RefundUpdatedInstalledMerchantsEventData.md)
-- [RefundUpdatedInstalledMerchantsEventSource](RefundUpdatedInstalledMerchantsEventSource.md)
 - [RefundUpdatedInstalledMerchantsEvent](RefundUpdatedInstalledMerchantsEvent.md)
 - [ReturnCanceledMerchantEventDataActor](ReturnCanceledMerchantEventDataActor.md)
 - [WebhookSnapshotReturnLineItem](WebhookSnapshotReturnLineItem.md)
@@ -29,7 +21,6 @@
 - [ReturnPolicyAdjustmentProposalPreviousAttributes](ReturnPolicyAdjustmentProposalPreviousAttributes.md)
 - [ReturnResolutionUnavailabilityPreviousAttributes](ReturnResolutionUnavailabilityPreviousAttributes.md)
 - [ReturnLineItemEligibilityPreviousAttributes](ReturnLineItemEligibilityPreviousAttributes.md)
-- [FulfillmentLineItemPreviousAttributes](FulfillmentLineItemPreviousAttributes.md)
 - [FulfillmentPreviousAttributes](FulfillmentPreviousAttributes.md)
 - [ReturnReasonPreviousAttributes](ReturnReasonPreviousAttributes.md)
 - [ReturnLineItemValuePreviousAttributes](ReturnLineItemValuePreviousAttributes.md)
@@ -102,4 +93,13 @@
 - [ReturnReopenedInstalledMerchantsEventDataActor](ReturnReopenedInstalledMerchantsEventDataActor.md)
 - [ReturnReopenedInstalledMerchantsEventDataObject](ReturnReopenedInstalledMerchantsEventDataObject.md)
 - [ReturnReopenedInstalledMerchantsEventDataPreviousAttributes](ReturnReopenedInstalledMerchantsEventDataPreviousAttributes.md)
+- [ReturnReopenedInstalledMerchantsEventData](ReturnReopenedInstalledMerchantsEventData.md)
+- [ReturnReopenedInstalledMerchantsEventSource](ReturnReopenedInstalledMerchantsEventSource.md)
+- [ReturnReopenedInstalledMerchantsEvent](ReturnReopenedInstalledMerchantsEvent.md)
+- [ReturnUpdatedMerchantEventDataActor](ReturnUpdatedMerchantEventDataActor.md)
+- [ReturnUpdatedMerchantEventDataObject](ReturnUpdatedMerchantEventDataObject.md)
+- [ReturnUpdatedMerchantEventDataPreviousAttributes](ReturnUpdatedMerchantEventDataPreviousAttributes.md)
+- [ReturnUpdatedMerchantEventData](ReturnUpdatedMerchantEventData.md)
+- [ReturnUpdatedMerchantEventRequest](ReturnUpdatedMerchantEventRequest.md)
+- [ReturnUpdatedMerchantEvent](ReturnUpdatedMerchantEvent.md)
 

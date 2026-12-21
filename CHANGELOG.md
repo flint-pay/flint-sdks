@@ -12,6 +12,11 @@ idempotent writes and webhook deliveries on existing endpoint versions.
 - Existing request spellings remain available. Send the current spellings
   before the corresponding API changes ship. Once the service accepts the
   replacements, callers can migrate to them while still using this SDK.
+- The generated snapshot types for `FulfillmentLineItem`, `OrderDiscount`,
+  `OrderLineItem`, `PaymentLink`, `PaymentLinkSalesSummary`, and `ProductVariant`
+  now reuse those resource model names wherever the wire shapes coincide.
+  Update explicit imports of the corresponding `WebhookSnapshot*` types and
+  use the event's `previous_attributes` type for partial changes.
 
 ## 8.0.0
 
